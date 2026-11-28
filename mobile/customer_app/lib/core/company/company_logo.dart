@@ -23,7 +23,8 @@ class CompanyLogo extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: scheme.primaryContainer,
+        // Latar putih, sama seperti APK lain: logo operator biasanya dibuat untuk latar terang.
+        color: Colors.white,
         borderRadius: BorderRadius.circular(radius),
       ),
       clipBehavior: Clip.antiAlias,
@@ -36,7 +37,7 @@ class CompanyLogo extends StatelessWidget {
                 placeholder: (_, __) => SizedBox(
                   width: size * 0.4,
                   height: size * 0.4,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: scheme.onPrimaryContainer),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: scheme.primary),
                 ),
                 errorWidget: (_, __, ___) => _initials(scheme),
               ),
@@ -50,7 +51,7 @@ class CompanyLogo extends StatelessWidget {
     final letter = (name != null && name.isNotEmpty) ? name[0].toUpperCase() : 'S';
     return Text(
       letter,
-      style: TextStyle(fontSize: size * 0.42, fontWeight: FontWeight.bold, color: scheme.onPrimaryContainer),
+      style: TextStyle(fontSize: size * 0.42, fontWeight: FontWeight.bold, color: scheme.primary),
     );
   }
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/crud/crud_list_screen.dart';
@@ -518,16 +519,56 @@ SettingsFormScreen telegramSettings() => SettingsFormScreen(
 SettingsFormScreen telegramBotSettings() => SettingsFormScreen(
   title: 'Bot Telegram',
   load: () async => ((await _api.get('/api/telegram/bot-settings')) as Map).cast<String, dynamic>(),
-  header: (context, s) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(Gap.lg),
-      child: LabeledFigure(
-        label: 'Webhook',
-        value: str(mapOf(s, 'webhook'), 'url') ?? (s['webhook'] is String ? s['webhook'] as String : 'Belum dipasang'),
-        valueSize: 13,
+  header: (context, s) {
+    final hook = mapOf(s, 'webhook');
+    final url = str(hook, 'url');
+    final pending = hook?['pending_update_count'];
+    final error = str(hook, 'last_error_message');
+    final secret = str(s, 'webhookSecret');
+    Widget copyRow(String label, String value) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
+              const SizedBox(height: 2),
+              // Tampil penuh dan bisa diblok: URL webhook panjang, jangan dipotong.
+              SelectableText(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ),
+        IconButton(
+          tooltip: 'Salin',
+          icon: const Icon(Icons.copy_rounded, size: 18),
+          onPressed: () {
+            Clipboard.setData(ClipboardData(text: value));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$label disalin')));
+          },
+        ),
+      ],
+    );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              url != null ? 'Webhook aktif' : 'Webhook belum dipasang',
+              style: TextStyle(fontWeight: FontWeight.w800, color: url != null ? Colors.green.shade700 : context.colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 8),
+            if (url != null) copyRow('URL webhook', url) else const Text('Isi bot token, aktifkan bot, lalu tekan Pasang webhook.', style: TextStyle(fontSize: 13)),
+            if (pending is num && pending > 0) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Menunggu: $pending update', style: const TextStyle(fontSize: 13))),
+            if (error != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Error: $error', style: TextStyle(fontSize: 13, color: context.colors.error))),
+            if (secret != null) ...[const SizedBox(height: 6), copyRow('Webhook secret', secret)],
+          ],
+        ),
       ),
-    ),
-  ),
+    );
+  },
   fields: (_) => const [
     FieldSpec('enabled', 'Bot aktif', type: FieldType.toggle),
     FieldSpec('botToken', 'Bot token', type: FieldType.password),
