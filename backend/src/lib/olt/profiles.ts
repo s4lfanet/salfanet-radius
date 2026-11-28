@@ -165,11 +165,16 @@ const HSGQ_OLD_OPTIC = '1.3.6.1.4.1.50224.3.3.3.1';
 
 const hsgqId = (id: string, statusColumn: number): PonProfile => ({
   ...HSGQ_BASE,
+  // Skema 50224.3.12 = firmware GPON ("ID"), bukan EPON.
+  tech: 'GPON',
   id,
   label: `HSGQ 50224.3.12 (status kolom ${statusColumn})`,
   columns: {
     status: `${HSGQ_ID_TABLE}.${statusColumn}`,
     name: `${HSGQ_ID_TABLE}.2`,
+    // kolom 15 = serial ONU, kolom 9 = model ONU (kolom 8 = vendor)
+    serial: `${HSGQ_ID_TABLE}.15`,
+    type: `${HSGQ_ID_TABLE}.9`,
     distance: `${HSGQ_ID_TABLE}.19`,
     downCause: `${HSGQ_ID_TABLE}.22`,
     rx: `${HSGQ_ID_OPTIC}.4`,
@@ -186,7 +191,8 @@ const hsgqOld = (id: string, statusColumn: number): PonProfile => ({
     name: `${HSGQ_OLD_TABLE}.2`,
     mac: `${HSGQ_OLD_TABLE}.7`,
     distance: `${HSGQ_OLD_TABLE}.15`,
-    type: `${HSGQ_OLD_TABLE}.26`,
+    // kolom 25 = vendor ONU (kolom 26 sebelumnya salah dipakai sebagai tipe)
+    type: `${HSGQ_OLD_TABLE}.25`,
     rx: `${HSGQ_OLD_OPTIC}.4`,
     tx: `${HSGQ_OLD_OPTIC}.5`,
   },

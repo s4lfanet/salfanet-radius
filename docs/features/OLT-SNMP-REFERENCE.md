@@ -167,7 +167,7 @@ Disimpan di kolom `onuType`, tampil di bawah serial dan di Port Map. Nilai yang 
 | ZTE C320 V2.1 | `3902.1012.3.28.1.1.1` |
 | ZTE C300 | `3902.1082.500.20.2.1.2.1.8` |
 | C-Data GPON | `17409.2.8.4.1.1.6` |
-| HSGQ tabel lama | `50224.3.3.2.1.26` |
+| HSGQ tabel lama | `50224.3.3.2.1.25` (vendor ONU) |
 
 ## Perintah ke OLT
 
@@ -207,7 +207,7 @@ Disimpan di kolom `onuType`, tampil di bawah serial dan di Port Map. Nilai yang 
 
 ## HSGQ dan jalur lain
 
-HSGQ adalah merek yang paling sedikit terdokumentasi. Ada dua skema tabel (`50224.3.12` dan `50224.3.3`), indeksnya `0x01000000 | PON << 8 | ONU`, dan tiga sumber menyebut kolom status yang berbeda. Keempat kombinasi dicoba dan dipilih yang jumlah ONU online-nya sama dengan penghitung OLT sendiri (`50224.3.2.3.1.4`). CPU dan memori dibaca dengan GET persis (`50224.3.1.1.17` dan `.18`); subtree sistem di sekitarnya menyimpan kredensial yang bisa dibaca dengan community baca, jadi tidak pernah di-walk. Beberapa proyek komunitas tidak memakai SNMP untuk HSGQ, tetapi membaca API web bawaan OLT (login sesi lalu JSON) atau Telnet. Itu menandakan sebagian model atau firmware HSGQ menyediakan sedikit data lewat SNMP. Jika Uji Koneksi tidak menemukan ONU pada HSGQ Anda, jalur API web atau Telnet bisa menjadi langkah berikutnya. Proyek-proyek itu tidak berlisensi, jadi kodenya tidak dipakai; yang dipelajari hanya cara kerja perangkatnya.
+HSGQ adalah merek yang paling sedikit terdokumentasi. Ada dua skema tabel (`50224.3.12` dan `50224.3.3`), indeksnya `0x01000000 | PON << 8 | ONU`, dan tiga sumber menyebut kolom status yang berbeda. Skema `50224.3.12` dilabeli GPON dan juga membaca serial (kolom 15) serta model ONU (kolom 9); skema lama `50224.3.3` membaca vendor ONU dari kolom 25. Rx dibaca per 1/100 dBm dan nilai 0 atau positif dianggap tidak valid. Keempat kombinasi dicoba dan dipilih yang jumlah ONU online-nya sama dengan penghitung OLT sendiri (`50224.3.2.3.1.4`). CPU dan memori dibaca dengan GET persis (`50224.3.1.1.17` dan `.18`); subtree sistem di sekitarnya menyimpan kredensial yang bisa dibaca dengan community baca, jadi tidak pernah di-walk. Beberapa proyek komunitas tidak memakai SNMP untuk HSGQ, tetapi membaca API web bawaan OLT (login sesi lalu JSON) atau Telnet. Itu menandakan sebagian model atau firmware HSGQ menyediakan sedikit data lewat SNMP. Jika Uji Koneksi tidak menemukan ONU pada HSGQ Anda, jalur API web atau Telnet bisa menjadi langkah berikutnya. Proyek-proyek itu tidak berlisensi, jadi kodenya tidak dipakai; yang dipelajari hanya cara kerja perangkatnya.
 
 ## Sumber
 
