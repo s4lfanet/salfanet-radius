@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../print/receipt_print.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/formatters.dart';
@@ -106,6 +107,20 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
               title: (r['customerName'] ?? r['customerUsername'] ?? '-').toString(),
               subtitle: '${r['invoiceNumber'] ?? ''}${r['paymentMethod'] != null ? ' · ${r['paymentMethod']}' : ''}',
               meta: r['paidAt']?.toString().split('T').first,
+              onTap: () => showReceiptPrintSheet(
+                context,
+                ReceiptData(
+                  invoiceNumber: '${r['invoiceNumber'] ?? '-'}',
+                  customerName: '${r['customerName'] ?? r['customerUsername'] ?? '-'}',
+                  username: r['customerUsername']?.toString(),
+                  customerId: r['customerId']?.toString(),
+                  amount: num.tryParse('${r['amount']}') ?? 0,
+                  method: r['paymentMethod']?.toString(),
+                  paidAt: DateTime.tryParse('${r['paidAt']}')?.toLocal(),
+                  address: r['address']?.toString(),
+                  profileName: r['profileName']?.toString(),
+                ),
+              ),
               trailing: Text(formatCurrency(num.tryParse('${r['amount']}') ?? 0), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
             );
           },

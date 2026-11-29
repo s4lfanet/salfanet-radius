@@ -13,6 +13,7 @@ import '../../core/widgets/detail.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
+import '../print/receipt_print.dart';
 
 /// The collector's working list — mirrors the web portal's customers page:
 /// search, status and area/router filters, the same columns per customer
@@ -550,7 +551,31 @@ Future<void> _markPaid(BuildContext context, Map<String, dynamic> user, Map<Stri
     });
   }, success: 'Pembayaran dicatat.');
   if (done && context.mounted) {
-    Navigator.of(context).maybePop();
+    // Transfer menunggu pengecekan admin, jadi kuitansi hanya ditawarkan untuk tunai.
+    if (method == 'cash') {
+      final doPrint = await confirmAction(
+        context,
+        title: 'Cetak kuitansi?',
+        message: 'Pembayaran tercatat. Cetak kuitansi ke printer thermal Bluetooth?',
+        confirmLabel: 'Cetak',
+      );
+      if (doPrint && context.mounted) {
+        await showReceiptPrintSheet(
+          context,
+          ReceiptData(
+            invoiceNumber: '${inv['number'] ?? inv['invoiceNumber'] ?? '-'}',
+            customerName: '${user['name'] ?? user['username'] ?? '-'}',
+            username: user['username']?.toString(),
+            customerId: user['customerId']?.toString(),
+            amount: num.tryParse('${inv['amount']}') ?? 0,
+            method: method,
+            paidAt: DateTime.now(),
+            address: user['address']?.toString(),
+          ),
+        );
+      }
+    }
+    if (context.mounted) Navigator.of(context).maybePop();
     onChanged();
   }
 }

@@ -15,6 +15,7 @@ import '../../core/widgets/detail.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/guides/guides.dart';
+import '../print/voucher_print.dart';
 
 final _api = ApiClient.instance;
 
@@ -628,6 +629,10 @@ CrudConfig vouchersConfig() {
         );
         return false;
       }),
+      CrudAction('Cetak', Icons.print_rounded, (ctx, v) async {
+        await showVoucherPrintSheet(ctx, [v]);
+        return false;
+      }),
       CrudAction('Kirim ke WhatsApp', Icons.chat_rounded, (ctx, v) => _sendWa(ctx, [v])),
       CrudAction(
         'Hapus seluruh batch',
@@ -648,6 +653,10 @@ CrudConfig vouchersConfig() {
       ),
     ],
     bulkActions: [
+      CrudAction('Cetak', Icons.print_rounded, (ctx, s) async {
+        await showVoucherPrintSheet(ctx, sel(s));
+        return false;
+      }),
       CrudAction('Kirim ke WhatsApp', Icons.chat_rounded, (ctx, s) => _sendWa(ctx, sel(s))),
       CrudAction(
         'Ubah profil / router / agent',
