@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client';
 import type { prisma } from '@/server/db/client';
-import { expiryAfterPayment } from '@/server/services/billing/invoice-schedule';
+import { companyDate, daysBetween, expiryAfterPayment } from '@/server/services/billing/invoice-schedule';
 
 /** A prisma client or a transaction client: only invoice reads are needed. */
 type Db = Prisma.TransactionClient | typeof prisma;
@@ -56,4 +56,25 @@ export async function expiryForInvoicePayment(
 ): Promise<Date> {
   if (await isFirstPeriodInvoice(db, invoiceId, user, now)) return user.expiredAt as Date;
   return expiryAfterPayment(user, validity, invoiceDueDate, now);
+}
+
+/** A bill due on a day before the customer signed up covers days they were not a customer. */
+export function dueBeforeSignup(dueDate: Date, signedUpAt: Date): boolean {
+  return daysBetween(companyDate(dueDate), companyDate(signedUpAt)) > 0;
+}
+
+/**
+ * The customer got a first invoice when they were created. That invoice already bills them from
+ * their first day, so the cron must not also raise the monthly bill of a cycle that started before
+ * they signed up. A customer created without one is still billed for the current month.
+ */
+export async function hasFirstPeriodInvoice(db: Db, user: { id: string; createdAt: Date }): Promise<boolean> {
+  const count = await db.invoice.count({
+    where: {
+      userId: user.id,
+      status: { not: 'CANCELLED' },
+      createdAt: { gte: new Date(user.createdAt.getTime() - DAY_MS), lte: new Date(user.createdAt.getTime() + DAY_MS) },
+    },
+  });
+  return count > 0;
 }

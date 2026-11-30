@@ -28,6 +28,9 @@ class _RegistrationDetailScreenState extends State<RegistrationDetailScreen> {
   bool _acting = false;
 
   Registration get reg => widget.registration;
+
+  static bool _isPostpaid(Map<String, dynamic> v) => v['subscriptionType'] != 'PREPAID';
+  static bool _isPrepaid(Map<String, dynamic> v) => v['subscriptionType'] == 'PREPAID';
   bool get _isPending => reg.status == 'PENDING';
 
   /// Same fields as the web approve dialog: billing, area/router,
@@ -50,6 +53,22 @@ class _RegistrationDetailScreenState extends State<RegistrationDetailScreen> {
           initial: 'POSTPAID',
           options: [('POSTPAID', 'Pascabayar'), ('PREPAID', 'Prabayar')],
         ),
+        const FieldSpec(
+          'prorate',
+          'Hitung prorata tagihan pertama',
+          type: FieldType.toggle,
+          initial: true,
+          helper: 'Tagih hanya sampai tanggal tagihan, lalu tagihan berikutnya jatuh tempo tiap bulan di tanggal itu.',
+          visibleIf: _isPostpaid,
+        ),
+        const FieldSpec(
+          'prorateAwalPrabayar',
+          'Hitung prorata tagihan pertama',
+          type: FieldType.toggle,
+          initial: false,
+          helper: 'Bayar hanya sampai tanggal perpanjangan, lalu perpanjangan berikutnya jatuh di tanggal itu. Hanya untuk paket berdurasi 1 bulan.',
+          visibleIf: _isPrepaid,
+        ),
         FieldSpec(
           'billingDay',
           'Tanggal tagihan (1–28)',
@@ -57,7 +76,8 @@ class _RegistrationDetailScreenState extends State<RegistrationDetailScreen> {
           initial: 1,
           min: 1,
           max: 28,
-          visibleIf: (v) => v['subscriptionType'] == 'POSTPAID',
+          helper: 'Pascabayar: tanggal jatuh tempo tiap bulan. Prabayar dengan prorata: tanggal perpanjangan tetap.',
+          visibleIf: (v) => _isPostpaid(v) || v['prorateAwalPrabayar'] == true,
         ),
         const FieldSpec('installationFee', 'Biaya pasang (Rp)', type: FieldType.integer, initial: 0, min: 0),
         FieldSpec('areaId', 'Area', type: FieldType.select, loadOptions: Lookups.areas),
@@ -78,13 +98,22 @@ class _RegistrationDetailScreenState extends State<RegistrationDetailScreen> {
       ],
       initial: {'areaId': reg.areaId},
       onSubmit: (v) async {
-        if (v['subscriptionType'] != 'POSTPAID') v['billingDay'] = 1;
+        final prorate = _isPrepaid(v) ? v['prorateAwalPrabayar'] == true : v['prorate'] != false;
+        v.remove('prorateAwalPrabayar');
+        v['prorate'] = prorate;
+        if (!_isPostpaid(v) && !prorate) v['billingDay'] = 1;
         res = await provider.approve(reg.id, {...v, 'installationFee': v['installationFee'] ?? 0});
       },
     );
     if (!ok || !mounted) return;
     final username = (res['pppoeUser'] as Map?)?['username']?.toString();
-    showToast(context, username != null ? 'Disetujui. Akun dibuat: $username' : 'Registrasi disetujui.');
+    final amount = (res['invoice'] as Map?)?['amount'];
+    final notice = (res['prorata'] as Map?)?['notice']?.toString();
+    final billed = amount is num ? ' Tagihan ${formatCurrency(amount)}.' : '';
+    showToast(
+      context,
+      '${username != null ? 'Disetujui. Akun dibuat: $username.' : 'Registrasi disetujui.'}$billed${notice != null ? ' $notice' : ''}',
+    );
     Navigator.pop(context);
   }
 

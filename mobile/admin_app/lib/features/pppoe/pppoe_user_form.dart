@@ -49,7 +49,8 @@ List<FieldSpec> _fields({required bool editing, Map<String, dynamic>? installer}
     initial: 1,
     min: 1,
     max: 28,
-    visibleIf: (v) => v['subscriptionType'] == 'POSTPAID',
+    helper: 'Pascabayar: tanggal jatuh tempo tiap bulan. Prabayar dengan prorata: tanggal perpanjangan tetap.',
+    visibleIf: (v) => v['subscriptionType'] == 'POSTPAID' || (!editing && v['firstInvoice'] == 'prorate'),
   ),
   if (editing)
     FieldSpec(
@@ -67,6 +68,7 @@ List<FieldSpec> _fields({required bool editing, Map<String, dynamic>? installer}
       type: FieldType.select,
       initial: 'none',
       required: true,
+      helper: 'Prorata menagih hanya sampai tanggal tagihan. Untuk prabayar, prorata hanya berlaku bagi paket berdurasi 1 bulan; paket lain ditagih penuh.',
       options: [('prorate', 'Prorata sampai tanggal tagihan'), ('full', 'Penuh satu periode'), ('none', 'Tidak dibuat')],
     ),
   const FieldSpec('expiredAt', 'Berlaku sampai', type: FieldType.date, helper: 'Kosongkan untuk dihitung otomatis dari paket.'),

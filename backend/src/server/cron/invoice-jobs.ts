@@ -15,6 +15,7 @@ import {
   postpaidShouldIsolate,
   extendedExpiry,
 } from '@/server/services/billing/invoice-schedule';
+import { dueBeforeSignup, hasFirstPeriodInvoice } from '@/server/services/billing/first-period';
 
 /**
  * Invoice Generate — runs daily.
@@ -101,6 +102,13 @@ export async function runInvoiceGenerate(): Promise<{ generated: number; skipped
       } else {
         dueDate = postpaidDueDate(year, month, (user as any).billingDay);
         invoiceType = 'MONTHLY';
+      }
+
+      // The first invoice already bills a new customer from their first day. A bill due before that
+      // day belongs to a cycle they were not part of.
+      if (subscriptionType !== 'PREPAID' && dueBeforeSignup(dueDate, user.createdAt) && await hasFirstPeriodInvoice(prisma, user)) {
+        skipped++;
+        continue;
       }
 
       if (billedMonths.has(`${user.id}:${monthKey(dueDate)}`)) {

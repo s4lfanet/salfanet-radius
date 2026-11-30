@@ -7,6 +7,7 @@ import { generateExcelBuffer } from '@/lib/utils/export';
 import ExcelJS from 'exceljs';
 import { generateUniqueReferralCode } from '@/server/services/referral.service';
 import { generateInvoiceNumber } from '@/server/services/billing/invoice.service';
+import { quoteFirstPeriod } from '@/server/services/billing/first-period-quote';
 
 function generateCustomerId(prefix = ''): string {
   return prefix + Math.floor(10000000 + Math.random() * 90000000).toString();
@@ -694,19 +695,18 @@ export async function POST(request: NextRequest) {
           const doFirstInvoice = rawFirstInvoice === 'prorate' || rawFirstInvoice === 'full';
           if (doFirstInvoice && newUser.expiredAt && rowProfile) {
             try {
+              // Importing keeps the expiry from the file, so only a postpaid customer is prorated here;
+              // the amount comes from the same calculation as every other first invoice.
               let invoiceAmount = rowProfile.price;
               if (rawFirstInvoice === 'prorate' && subscriptionType !== 'PREPAID') {
-                const regDate = userData.createdAt ? new Date(userData.createdAt) : new Date();
-                regDate.setHours(0, 0, 0, 0);
-                const year = regDate.getFullYear(); const month = regDate.getMonth(); const currentDay = regDate.getDate();
-                const bd = userData.billingDay ? Math.min(Math.max(Number(userData.billingDay), 1), 28) : 1;
-                let nextBilling: Date;
-                if (currentDay < bd) { nextBilling = new Date(year, month, bd); }
-                else { nextBilling = new Date(year, month + 1, bd); }
-                const msPerDay = 1000 * 60 * 60 * 24;
-                const daysActive = Math.max(1, Math.ceil((nextBilling.getTime() - regDate.getTime()) / msPerDay));
-                const daysInMonth = new Date(year, month + 1, 0).getDate();
-                invoiceAmount = Math.ceil((daysActive / daysInMonth) * rowProfile.price);
+                invoiceAmount = quoteFirstPeriod({
+                  subscriptionType: 'POSTPAID',
+                  prorate: true,
+                  activation: userData.createdAt ? new Date(userData.createdAt) : new Date(),
+                  billingDay: userData.billingDay,
+                  price: rowProfile.price,
+                  validity: rowProfile,
+                }).serviceAmount;
               }
               const invId = randomUUID();
               const invNumber = generateInvoiceNumber();

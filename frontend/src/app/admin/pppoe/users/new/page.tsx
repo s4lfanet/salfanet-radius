@@ -1,15 +1,16 @@
 'use client';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { showSuccess, showError } from '@/lib/sweetalert';
 import { ArrowLeft, MapPin, Map, Eye, EyeOff, Loader2, X, ChevronRight, ChevronLeft, CheckCircle, Camera, Wifi, WifiOff } from 'lucide-react';
 import MapPicker from '@/components/MapPicker';
 import { ModalInput, ModalSelect, ModalLabel } from '@/components/cyberpunk';
-import { todayWIBStr, parseDateAsWIB } from '@/lib/timezone';
+import { todayWIBStr } from '@/lib/timezone';
 import { pppoeApi, networkApi, buildUrl } from '@/lib/api';
 import type { PppoeUser } from '@/lib/api';
 import { Toggle } from '@/components/ui/toggle';
 import { InstallerOptions } from '@/components/InstallerFilter';
+import FirstInvoicePanel from '@/components/billing/FirstInvoicePanel';
 
 interface Profile { id: string; name: string; groupName: string; price: number; }
 interface Router { id: string; name: string; nasname: string; ipAddress: string; authMode?: string; }
@@ -227,24 +228,6 @@ export default function NewPppoeUserPage() {
     field('phone', v);
   };
 
-  const prorateInfo = useMemo(() => {
-    if (formData.subscriptionType !== 'POSTPAID') return null;
-    const profile = profiles.find(p => p.id === formData.profileId);
-    if (!profile) return null;
-    const billingDay = parseInt(formData.billingDay) || 1;
-    const today = formData.registeredAt ? parseDateAsWIB(formData.registeredAt) : new Date();
-    const year = today.getUTCFullYear(); const month = today.getUTCMonth(); const currentDay = today.getUTCDate();
-    let nextBilling: Date;
-    if (currentDay < billingDay) { nextBilling = new Date(Date.UTC(year, month, billingDay)); }
-    else { nextBilling = new Date(Date.UTC(year, month + 1, billingDay)); }
-    const msPerDay = 1000 * 60 * 60 * 24;
-    const daysActive = Math.max(1, Math.ceil((nextBilling.getTime() - today.getTime()) / msPerDay));
-    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-    const basePrice = profile.price - (formData.discount ? parseInt(formData.discount) : 0);
-    const prorateAmount = Math.ceil((daysActive / daysInMonth) * basePrice);
-    return { daysActive, daysInMonth, nextBilling, prorateAmount, fullPrice: basePrice, profileName: profile.name, isFullMonth: daysActive >= daysInMonth };
-  }, [formData.subscriptionType, formData.profileId, formData.billingDay, formData.registeredAt, profiles, formData.discount]);
-
   const selectedRouter = routers.find(r => r.id === formData.routerId);
   const showPppSecretCheckbox = selectedRouter?.authMode === 'radius' && hasPppoeAccount && formData.connectionType === 'PPPOE';
 
@@ -440,9 +423,9 @@ export default function NewPppoeUserPage() {
                     <div><p className="text-[10px] font-semibold">🎫 Prepaid</p><p className="text-[9px] text-muted-foreground">Bayar dulu, langsung aktif</p></div>
                   </label>
                 </div>
-                {formData.subscriptionType === 'POSTPAID' && (
+                {(formData.subscriptionType === 'POSTPAID' || firstInvoice === 'prorate') && (
                   <div>
-                    <ModalLabel>Tanggal Tagihan</ModalLabel>
+                    <ModalLabel>{formData.subscriptionType === 'POSTPAID' ? 'Tanggal Tagihan' : 'Tanggal perpanjangan tetap'}</ModalLabel>
                     <ModalSelect value={formData.billingDay} onChange={(e) => field('billingDay', e.target.value)}>
                       {Array.from({ length: 28 }, (_, i) => i + 1).map(day => <option key={day} value={day}>Tanggal {day}</option>)}
                     </ModalSelect>
@@ -487,42 +470,35 @@ export default function NewPppoeUserPage() {
               </div>
 
               {/* Tagihan Pertama */}
-              <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">💳 Tagihan Pertama</p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button type="button" onClick={() => { if (firstInvoice === 'none') setFirstInvoice('prorate'); }}
-                    className={`flex flex-col items-center gap-0.5 p-2.5 border-2 rounded-xl cursor-pointer transition text-center ${firstInvoice !== 'none' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30' : 'border-border bg-muted/40 hover:border-emerald-400'}`}>
-                    <span className="text-base">🏠</span>
-                    <span className={`text-[9px] font-bold ${firstInvoice !== 'none' ? 'text-emerald-700 dark:text-emerald-300' : ''}`}>Bayar di Awal</span>
-                    <span className="text-[8px] text-muted-foreground">Invoice dibuat saat pemasangan</span>
-                  </button>
-                  <button type="button" onClick={() => setFirstInvoice('none')}
-                    className={`flex flex-col items-center gap-0.5 p-2.5 border-2 rounded-xl cursor-pointer transition text-center ${firstInvoice === 'none' ? 'border-border bg-muted' : 'border-border/40 bg-muted/30 hover:border-border'}`}>
-                    <span className="text-base"></span>
-                    <span className="text-[9px] font-bold">Bayar Setelah Pemakaian</span>
-                    <span className="text-[8px] text-muted-foreground">Dibuat otomatis oleh sistem</span>
-                  </button>
-                </div>
-                {firstInvoice !== 'none' && formData.subscriptionType === 'POSTPAID' && (
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <label className={`flex flex-col items-center p-2 border-2 rounded-lg cursor-pointer transition text-center ${firstInvoice === 'prorate' ? 'border-emerald-500 bg-emerald-100 dark:bg-emerald-900/40' : 'border-border bg-background hover:border-emerald-400'}`}>
-                      <input type="radio" name="firstInvoice" value="prorate" checked={firstInvoice === 'prorate'} onChange={() => setFirstInvoice('prorate')} className="sr-only" />
-                      <span className="text-sm"></span>
-                      <span className={`text-[9px] font-bold ${firstInvoice === 'prorate' ? 'text-emerald-700 dark:text-emerald-300' : ''}`}>Prorate</span>
-                      {prorateInfo ? (
-                        <>
-                          <span className="text-[9px] font-bold text-emerald-600">Rp {prorateInfo.prorateAmount.toLocaleString('id-ID')}</span>
-                          <span className="text-[8px] text-muted-foreground">{prorateInfo.daysActive} hari s/d tgl {prorateInfo.nextBilling.getDate()}</span>
-                        </>
-                      ) : <span className="text-[8px] text-muted-foreground">Pilih paket dulu</span>}
-                    </label>
-                    <label className={`flex flex-col items-center p-2 border-2 rounded-lg cursor-pointer transition text-center ${firstInvoice === 'full' ? 'border-primary bg-primary/10' : 'border-border bg-background hover:border-primary/50'}`}>
-                      <input type="radio" name="firstInvoice" value="full" checked={firstInvoice === 'full'} onChange={() => setFirstInvoice('full')} className="sr-only" />
-                      <span className="text-sm">💰</span>
-                      <span className={`text-[9px] font-bold ${firstInvoice === 'full' ? 'text-primary' : ''}`}>Sebulan Penuh</span>
-                      {prorateInfo ? <span className="text-[9px] font-bold">Rp {prorateInfo.fullPrice.toLocaleString('id-ID')}</span> : <span className="text-[8px] text-muted-foreground">1 bulan penuh</span>}
-                    </label>
+              <div className="space-y-3">
+                <div className="bg-card border border-border rounded-xl p-4 space-y-3">
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Tagihan Pertama</p>
+                  <div role="radiogroup" aria-label="Kapan tagihan pertama dibuat" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" role="radio" aria-checked={firstInvoice !== 'none'}
+                      onClick={() => { if (firstInvoice === 'none') setFirstInvoice(formData.subscriptionType === 'PREPAID' ? 'full' : 'prorate'); }}
+                      className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice !== 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
+                      <span className="text-xs font-semibold text-foreground">Bayar di awal</span>
+                      <span className="text-[11px] text-muted-foreground">Tagihan dibuat saat pelanggan didaftarkan</span>
+                    </button>
+                    <button type="button" role="radio" aria-checked={firstInvoice === 'none'}
+                      onClick={() => setFirstInvoice('none')}
+                      className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice === 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
+                      <span className="text-xs font-semibold text-foreground">Bayar setelah pemakaian</span>
+                      <span className="text-[11px] text-muted-foreground">Tagihan dibuat otomatis oleh sistem</span>
+                    </button>
                   </div>
+                </div>
+                {firstInvoice !== 'none' && (
+                  <FirstInvoicePanel
+                    profileId={formData.profileId}
+                    subscriptionType={formData.subscriptionType}
+                    billingDay={parseInt(formData.billingDay) || 1}
+                    prorate={firstInvoice === 'prorate'}
+                    onProrateChange={(on) => setFirstInvoice(on ? 'prorate' : 'full')}
+                    discount={formData.discount ? parseInt(formData.discount) : 0}
+                    activationDate={formData.registeredAt}
+                    manualExpiry={formData.subscriptionType === 'PREPAID' && !!formData.expiredAt}
+                  />
                 )}
               </div>
             </div>

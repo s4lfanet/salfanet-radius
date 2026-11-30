@@ -9,13 +9,13 @@ import { logActivity } from '@/server/services/activity-log.service';
 import { shouldCreatePppSecret, getMikrotikProfileName } from '@/server/services/mikrotik/ppp-secret.service';
 import { resolveOnlineUsernames } from '@/server/services/radius/online-status.service';
 import { invalidateKey, CACHE_KEYS } from '@/server/cache/redis';
-import { toUTC } from '@/lib/timezone';
 import { generateUniqueReferralCode } from '@/server/services/referral.service';
 import { generateInvoiceNumber } from '@/server/services/billing/invoice.service';
 import { randomBytes } from 'crypto';
 import type { NextRequest } from 'next/server';
 import type { Session } from 'next-auth';
-import { firstExpiry, isolirDateAfterPayment } from '@/server/services/billing/invoice-schedule';
+import { isolirDateAfterPayment } from '@/server/services/billing/invoice-schedule';
+import { quoteSignup, formatYMD } from '@/server/services/billing/first-period-quote';
 import { defaultPostpaidIsolirMode, isIsolirMode } from '@/server/services/billing/postpaid-isolir.service';
 
 // ─── MAC address validation ──────────────────────────────────────────────────
@@ -351,23 +351,34 @@ export async function createPppoeUser(
   const profile = await prisma.pppoeProfile.findUnique({ where: { id: profileId } });
   if (!profile) throw Object.assign(new Error('Profile not found'), { code: 'NOT_FOUND' });
 
-  // Calculate expiredAt â€” must be in WIB-as-UTC format (same as nowWIB()) for correct cron comparison
+  // The expiry and the first invoice come from one quote, so what is billed and how long the service
+  // runs always match (see first-period-quote.ts). Without a first invoice nothing is prorated.
   const now = new Date();
-  let finalExpiredAt: Date;
-  if (subscriptionType === 'POSTPAID') {
-    finalExpiredAt = new Date(now);
-    finalExpiredAt.setMonth(finalExpiredAt.getMonth() + 1);
-    const validBillingDay = billingDay ? Math.min(Math.max(parseInt(String(billingDay)), 1), 31) : 1;
-    finalExpiredAt.setDate(validBillingDay);
-    finalExpiredAt.setHours(23, 59, 59, 999);
-    finalExpiredAt = toUTC(finalExpiredAt); // Convert local WIB â†’ WIB-as-UTC for Prisma/MySQL
-  } else {
-    if (expiredAt) {
-      finalExpiredAt = new Date(expiredAt);
-    } else {
-      finalExpiredAt = firstExpiry(profile, now);
-    }
-  }
+  // Only a customer who is created with an account and no approval step gets a first invoice below.
+  // Without one nothing is prorated, or the expiry would be cut short for a bill that never comes.
+  const invoiceFollows = !noPppoeAccount && !!password && !pendingApproval;
+  const firstInvoice = (invoiceFollows ? ((data as { firstInvoice?: string }).firstInvoice ?? 'none') : 'none') as 'none' | 'prorate' | 'full';
+  const quoteType: 'POSTPAID' | 'PREPAID' = subscriptionType === 'PREPAID' ? 'PREPAID' : 'POSTPAID';
+  // Stored below with the same limit, so the first period ends on the day the cron will bill.
+  const storedBillingDay = billingDay ? Math.min(Math.max(parseInt(String(billingDay)), 1), 28) : 1;
+  const userDiscount = typeof data.discount === 'number' ? data.discount : (parseInt(String(data.discount)) || 0);
+  // A prepaid expiry typed in by hand is kept, and then the first invoice is one whole package.
+  const handPickedPrepaidExpiry = quoteType === 'PREPAID' && !!expiredAt;
+  const quoteFrom = (activation: Date) => quoteSignup({
+    subscriptionType: quoteType,
+    prorate: firstInvoice === 'prorate' && !handPickedPrepaidExpiry,
+    activation,
+    billingDay: storedBillingDay,
+    price: profile.price,
+    discount: userDiscount,
+    validity: profile,
+    ppnRate: profile.ppnActive ? Number(profile.ppnRate) : null,
+  });
+  // A past registration date bills from that day while the service then still runs (see quoteSignup).
+  const registeredOn = registeredAt ? new Date(`${String(registeredAt).slice(0, 10)}T12:00:00+07:00`) : null;
+  const startsOn = firstInvoice !== 'none' && registeredOn && !Number.isNaN(registeredOn.getTime()) ? registeredOn : now;
+  const firstPeriod = quoteFrom(startsOn);
+  const finalExpiredAt: Date = handPickedPrepaidExpiry ? new Date(expiredAt as string) : firstPeriod.expiredAt;
 
   // Verify router
   if (routerId) {
@@ -419,7 +430,7 @@ export async function createPppoeUser(
       expiredAt: finalExpiredAt,
       status: pendingApproval ? 'pending_approval' : 'active',
       subscriptionType: subscriptionType || 'POSTPAID',
-      billingDay: billingDay ? Math.min(Math.max(parseInt(String(billingDay)), 1), 28) : 1,
+      billingDay: storedBillingDay,
       postpaidIsolirMode: isIsolirMode(postpaidIsolirMode) ? postpaidIsolirMode : await defaultPostpaidIsolirMode(),
       idCardNumber: idCardNumber || null,
       idCardPhoto: idCardPhoto || null,
@@ -532,32 +543,8 @@ export async function createPppoeUser(
         // FreeRADIUS reload
         await enqueueTask(tx, 'pppoe_user', user.id, 'reload_radius', {});
 
-        // First invoice (if requested) â€” inside transaction
-        const firstInvoice = (data as any).firstInvoice as 'none' | 'prorate' | 'full' | undefined;
-        if (firstInvoice && firstInvoice !== 'none') {
-          const userDiscount = typeof data.discount === 'number' ? data.discount : (parseInt(String(data.discount)) || 0);
-          const baseAmount = Math.max(0, profile.price - userDiscount);
-          let invoiceAmount = baseAmount;
-          if (firstInvoice === 'prorate' && subscriptionType !== 'PREPAID') {
-            const registrationDate = registeredAt ? new Date(registeredAt + 'T00:00:00') : new Date();
-            registrationDate.setHours(0, 0, 0, 0);
-            const year = registrationDate.getFullYear();
-            const month = registrationDate.getMonth();
-            const currentDay = registrationDate.getDate();
-            const bd = billingDay ? Math.min(Math.max(parseInt(String(billingDay)), 1), 28) : 1;
-            let nextBilling: Date;
-            if (currentDay < bd) { nextBilling = new Date(year, month, bd); }
-            else { nextBilling = new Date(year, month + 1, bd); }
-            const msPerDay = 1000 * 60 * 60 * 24;
-            const daysActive = Math.max(1, Math.ceil((nextBilling.getTime() - registrationDate.getTime()) / msPerDay));
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            invoiceAmount = Math.ceil((daysActive / daysInMonth) * baseAmount);
-          }
-          let taxRate: number | null = null;
-          if (profile.ppnActive && profile.ppnRate > 0) {
-            taxRate = Number(profile.ppnRate);
-            invoiceAmount = Math.round(invoiceAmount + (invoiceAmount * taxRate / 100));
-          }
+        // First invoice (if requested), inside the transaction
+        if (firstInvoice !== 'none') {
           const invoiceId = crypto.randomUUID();
           const invoiceNumber = generateInvoiceNumber();
           const company = await tx.company.findFirst({ select: { baseUrl: true } });
@@ -569,9 +556,9 @@ export async function createPppoeUser(
               id: invoiceId,
               invoiceNumber,
               userId: user.id,
-              amount: invoiceAmount,
-              baseAmount,
-              ...(taxRate !== null && { taxRate }),
+              amount: firstPeriod.totalAmount,
+              baseAmount: firstPeriod.baseAmount,
+              ...(firstPeriod.taxRate !== null && { taxRate: firstPeriod.taxRate }),
               dueDate: finalExpiredAt,
               status: 'PENDING',
               invoiceType: 'MONTHLY',
@@ -581,6 +568,9 @@ export async function createPppoeUser(
               paymentToken,
               paymentLink,
               createdAt: new Date(),
+              ...(firstPeriod.prorated && {
+                notes: `Prorata ${formatYMD(firstPeriod.activationDate)} s/d ${formatYMD(firstPeriod.periodEndDate)}: ${firstPeriod.days} dari ${firstPeriod.cycleDays} hari${firstPeriod.bundledNextCycle ? ', ditambah 1 siklus penuh' : ''}`,
+              }),
             },
           });
         }

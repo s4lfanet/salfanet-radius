@@ -6,6 +6,45 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [5.50.0] - 2026-11-30 - Prorata Tagihan Pertama untuk Pelanggan Baru, Prabayar dan Pascabayar
+
+### Prorata tagihan pertama
+- **[NEW]** Saat pendaftaran pelanggan baru ada saklar **Hitung prorata**, untuk prabayar dan pascabayar. Menyala: pelanggan hanya ditagih sampai tanggal tagihannya, dan tagihan berikutnya jatuh tempo tiap bulan di tanggal itu. Mati: ditagih satu paket penuh. Ada di web (persetujuan pendaftaran dan tambah pelanggan) dan di aplikasi admin (persetujuan pendaftaran dan tambah pelanggan)
+- **[NEW]** Rincian jumlah tampil sebelum disimpan: harga paket, jumlah hari yang ditagih, biaya pemasangan, PPN, total, dan tanggal masa aktif berakhir. Angkanya dihitung server, jadi sama dengan yang ditagihkan (`POST /api/billing/first-invoice-preview`)
+- **[NEW]** Prorata prabayar menyelaraskan perpanjangan ke satu tanggal tetap tiap bulan. Hanya untuk paket berdurasi 1 bulan; paket berdurasi hari, jam, atau lebih dari 1 bulan ditagih penuh, dan layar menjelaskan alasannya
+- **[NEW]** Tagihan hasil prorata diberi catatan, misalnya "Prorata 2026-11-20 s/d 2026-12-05: 15 dari 30 hari", agar jumlahnya bisa ditelusuri
+
+### Cara menghitung
+- Jumlah = harga paket setelah diskon × hari yang tersisa ÷ hari dalam siklus yang dipotong tanggal tagihan. Siklusnya dihitung dari tanggal tagihan ke tanggal tagihan (5 Nov ke 5 Des = 30 hari), bukan bulan kalender saat mendaftar. Sebelumnya dibagi jumlah hari di bulan pendaftaran
+- Daftar tepat di tanggal tagihan: satu siklus penuh, tanpa prorata
+- Tanggal tagihan yang tidak ada di bulan itu (31 di bulan April) jatuh di hari terakhir bulan itu
+- Dibulatkan ke atas ke Rp 100 supaya mudah ditagih tunai, dan tidak pernah melebihi harga paket. Sebelumnya dibulatkan ke rupiah
+- Biaya pemasangan tidak diprorata. PPN dihitung dari jumlah prorata ditambah biaya pemasangan
+- **Sisa kurang dari 7 hari** sebelum tanggal tagihan: tagihan pertama sekaligus mencakup satu bulan penuh berikutnya. Tanpa ini, pelanggan yang daftar 3 hari sebelum tanggal tagihan menerima tagihan 3 hari lalu tagihan penuh beberapa hari kemudian
+
+### Perbaikan
+- **[FIX]** Masa aktif pelanggan pascabayar dari persetujuan pendaftaran tidak sama dengan periode yang ditagih. Daftar tanggal 2 dengan tanggal tagihan 5: tagihan prorata hanya 3 hari, tetapi masa aktif diset ke 5 bulan depan. Kini tanggal expired dan periode tagihan selalu dari satu perhitungan
+- **[FIX]** Daftar tanggal 31 Januari menghasilkan expired 5 Maret, melewati Februari, karena penambahan bulan meluber. Kini 5 Februari (tanpa prorata) atau 5 Maret setelah digabung dengan siklus berikutnya (prorata)
+- **[FIX]** Pelanggan baru yang sudah mendapat tagihan pertama tidak lagi bisa menerima tagihan bulanan penuh yang jatuh tempo sebelum tanggal ia mendaftar. Menurut kode, cron hanya menghitung tagihan `MONTHLY` dan `RENEWAL` saat mencegah duplikat, sehingga tagihan pertama bertipe `INSTALLATION` tidak dianggap dan tagihan bulan berjalan bisa dibuat lagi dengan jatuh tempo yang sudah lewat. Ini belum diamati di produksi. Pelanggan tanpa tagihan pertama tetap ditagih seperti biasa
+- **[FIX]** Kolektor yang menandai lunas tagihan bulanan pertama pelanggan baru bisa gagal dengan galat server: data pelanggan yang dimuat tidak menyertakan `createdAt`, padahal dibaca saat memeriksa tagihan pertama
+- **[FIX]** Registrasi pelanggan oleh teknisi (menunggu persetujuan admin) tidak lagi dipersingkat masa aktifnya oleh pilihan prorata, karena jalur itu tidak membuat tagihan
+- **[CHANGE]** Perhitungan tagihan pertama yang tadinya ada di tiga tempat (persetujuan pendaftaran, tambah pelanggan, impor massal) dan satu di formulir web kini satu: `first-period-quote.ts`. Formulir web tidak lagi punya salinan rumus sendiri
+
+### Hal yang perlu diketahui
+- **Belum diuji dengan database dan perangkat sungguhan.** Perhitungannya diuji 74 kasus (`tests/first-period-quote.test.ts`), termasuk pergantian tahun, tanggal tagihan 31, selisih zona waktu, dan tanggal daftar mundur. Rute persetujuan, rute tambah pelanggan, cron, dan tampilan web serta aplikasi hanya diperiksa tipenya dan dianalisis, belum dijalankan
+- **Bawaan tidak berubah untuk klien lama.** Persetujuan pendaftaran tanpa isian `prorate` tetap memprorata pascabayar dan menagih prabayar penuh. Hanya hasilnya yang berbeda: pembulatan Rp 100, siklus yang dipotong tanggal tagihan, dan masa aktif yang kini sama dengan periode tagihan
+- Tanggal daftar mundur di tambah pelanggan ditagih dari tanggal itu selama masa aktifnya masih berjalan; bila tidak, ditagih dari hari ini
+- Prabayar dengan Tanggal Expired yang diisi manual ditagih penuh dan prorata diabaikan
+- Impor massal tetap memakai tanggal expired dari berkas dan hanya memprorata pascabayar. Rumus jumlahnya kini sama dengan jalur lain
+- Pendaftaran lewat portal teknisi tidak membuat tagihan. Tagihan pertamanya dibuat setelah admin menyetujui, oleh cron bulanan seperti sebelumnya
+- Batas 7 hari tidak bisa diatur dari pengaturan. Ubah `MIN_FIRST_PERIOD_DAYS` di `first-period-quote.ts` bila perlu
+- Dua tes lama gagal sebelum perubahan ini dan tidak terkait: `tests/timezone.test.ts` menguji perilaku `nowWIB()` yang lama, dan `tests/cron-timezone-hardening.test.ts` gagal memuat modul
+
+### Catatan Pembaruan
+- Tidak ada perubahan skema. Aplikasi admin 1.0.53. Naikkan versi: root, backend, frontend ke 5.50.0
+
+---
+
 ## [5.49.0] - 2026-11-27 - Aplikasi Android Agen, Cetak Voucher dari HP, dan Perbaikan Notifikasi
 
 ### Aplikasi agen (baru, `mobile/agent_app`, paket `id.my.salfa.agent_app`)

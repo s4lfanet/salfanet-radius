@@ -174,6 +174,7 @@ export const GUIDES: PageGuide[] = [
       'Klik Tambah Pengguna, isi username dan password PPPoE yang sama dengan yang dipasang di ONT/router pelanggan.',
       'Pilih paket dan area. Isi nomor WhatsApp agar tagihan dan pengingat terkirim.',
       'Pilih tipe langganan: Postpaid (jatuh tempo tanggal tetap tiap bulan) atau Prepaid (masa aktif bertambah sejak tanggal bayar).',
+      'Di Tagihan Pertama, pilih Bayar di awal lalu nyalakan Hitung prorata bila pelanggan baru hanya perlu membayar sampai tanggal tagihan. Jumlah, masa aktif, dan tanggal tagihan berikutnya tampil sebelum disimpan.',
       'Pilih Instalatur (pemasang) bila ada. Hanya instalatur aktif yang bisa dipilih; pelanggan yang didaftarkan teknisi lewat PSB otomatis diberi instalatur dari teknisinya.',
       'Isi lokasi GPS bila ingin pelanggan tampil di peta jaringan.',
       'Saring daftar per status (termasuk Stop) dan per Instalatur: Semua, satu instalatur, atau Belum ditentukan. Tabel punya kolom Instalatur.',
@@ -270,6 +271,9 @@ export const GUIDES: PageGuide[] = [
     steps: [
       'Hubungi calon pelanggan dan cek lokasinya di peta.',
       'Klik Terima Pendaftaran: tentukan biaya instalasi, sistem membuat akun PPPoE.',
+      'Nyalakan atau matikan Hitung prorata untuk tagihan pertama. Menyala: pelanggan hanya ditagih sampai tanggal tagihan, sebanding dengan jumlah hari yang tersisa, dan masa aktifnya berakhir di tanggal itu. Mati: ditagih satu paket penuh. Rincian jumlah tampil sebelum disetujui.',
+      'Pascabayar menyala secara bawaan. Prabayar mati secara bawaan, dan prorata prabayar hanya untuk paket berdurasi 1 bulan: pilih Tanggal perpanjangan tetap, dan pelanggan memperpanjang di tanggal itu setiap bulan.',
+      'Bila sisa hari sebelum tanggal tagihan kurang dari 7, tagihan pertama sekaligus mencakup satu bulan berikutnya, supaya pelanggan tidak menerima tagihan kecil lalu tagihan penuh beberapa hari kemudian.',
       'Setelah teknisi memasang, klik Tandai Sudah Terpasang. Invoice instalasi dibuat dan dikirim.',
     ],
   },

@@ -4,11 +4,11 @@ import { genCustomerId } from '@/lib/utils';
 import { sendRegistrationApproval } from '@/server/services/notifications/whatsapp-templates.service';
 import crypto from 'crypto';
 import { generateUniqueReferralCode } from '@/server/services/referral.service';
-import { toUTC, nowWIB } from '@/lib/timezone';
+import { nowWIB } from '@/lib/timezone';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { defaultPostpaidIsolirMode } from '@/server/services/billing/postpaid-isolir.service';
 import { generateInvoiceNumber } from '@/server/services/billing/invoice.service';
-import { firstExpiry } from '@/server/services/billing/invoice-schedule';
+import { quoteFirstPeriod, formatYMD } from '@/server/services/billing/first-period-quote';
 
 // Helper to generate username from name and phone
 function generateUsername(name: string, phone: string): string {
@@ -39,6 +39,7 @@ export async function POST(
       macAddress,
       username: customUsername,
       password: customPassword,
+      prorate: prorateInput,
     } = body;
 
     // Installation fee is optional, default to 0
@@ -121,20 +122,22 @@ export async function POST(
 
     const customerId = await generateUniqueCustomerId();
 
-    // Calculate expiredAt based on subscription type
-    let expiredAt: Date;
+    // The first invoice and the expiry come from one quote, so what is billed and how long the
+    // service runs always match. Without `prorate` the old behaviour holds: postpaid is prorated,
+    // prepaid pays a whole package.
     const now = new Date();
-    
-    if (subscriptionType === 'POSTPAID') {
-      // POSTPAID: expiredAt = billingDay bulan berikutnya
-      expiredAt = new Date(now);
-      expiredAt.setMonth(expiredAt.getMonth() + 1); // Next month
-      expiredAt.setDate(validBillingDay); // Set to billing day
-      expiredAt.setHours(23, 59, 59, 999);
-      expiredAt = toUTC(expiredAt); // Convert local WIB → WIB-as-UTC for Prisma/MySQL
-    } else {
-      expiredAt = firstExpiry(registration.profile, now);
-    }
+    const prorate = typeof prorateInput === 'boolean' ? prorateInput : subscriptionType === 'POSTPAID';
+    const quote = quoteFirstPeriod({
+      subscriptionType: subscriptionType as 'POSTPAID' | 'PREPAID',
+      prorate,
+      activation: now,
+      billingDay: validBillingDay,
+      price: registration.profile.price,
+      validity: registration.profile,
+      ppnRate: registration.profile.ppnActive ? registration.profile.ppnRate : null,
+      installationFee: Math.round(Number(fee)),
+    });
+    const expiredAt = quote.expiredAt;
 
     // Resolve referral code to referrer ID
     let referredById: string | null = null;
@@ -273,44 +276,10 @@ export async function POST(
 
     const invoiceNumber = generateInvoiceNumber();
 
-    // Calculate invoice amounts based on subscription type
-    let baseAmount: number;
-    let invoiceType: string;
-    const profilePrice = registration.profile.price;
-
-    if (subscriptionType === 'PREPAID') {
-      // PREPAID: installation + full paket price
-      baseAmount = Math.round(Number(fee)) + profilePrice;
-      invoiceType = 'INSTALLATION';
-    } else {
-      // POSTPAID: installation + prorate paket price (sesuai billingDay)
-      const regDate = new Date(now);
-      regDate.setHours(0, 0, 0, 0);
-      const y = regDate.getFullYear();
-      const m = regDate.getMonth();
-      const currentDay = regDate.getDate();
-      const bd = Math.min(Math.max(validBillingDay, 1), 28);
-      let nextBilling: Date;
-      if (currentDay < bd) {
-        nextBilling = new Date(y, m, bd);
-      } else {
-        nextBilling = new Date(y, m + 1, bd);
-      }
-      const msPerDay = 1000 * 60 * 60 * 24;
-      const daysActive = Math.max(1, Math.ceil((nextBilling.getTime() - regDate.getTime()) / msPerDay));
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const prorateAmount = Math.ceil((daysActive / daysInMonth) * profilePrice);
-      baseAmount = Math.round(Number(fee)) + prorateAmount;
-      invoiceType = 'INSTALLATION';
-    }
-
-    // Calculate PPN if enabled on profile
-    let invoiceAmount = baseAmount;
-    let taxRate: number | null = null;
-    if (registration.profile.ppnActive && registration.profile.ppnRate > 0) {
-      taxRate = registration.profile.ppnRate;
-      invoiceAmount = Math.round(baseAmount + (baseAmount * taxRate / 100));
-    }
+    const invoiceType = 'INSTALLATION';
+    const baseAmount = quote.baseAmount;
+    const invoiceAmount = quote.totalAmount;
+    const taxRate = quote.taxRate;
 
     // Get company baseUrl from database
     const company = await prisma.company.findFirst();
@@ -336,7 +305,10 @@ export async function POST(
         customerUsername: pppoeUser.username,
         paymentToken,
         paymentLink,
-        invoiceType: invoiceType as any,
+        invoiceType,
+        ...(quote.prorated && {
+          notes: `Prorata ${formatYMD(quote.activationDate)} s/d ${formatYMD(quote.periodEndDate)}: ${quote.days} dari ${quote.cycleDays} hari${quote.bundledNextCycle ? ', ditambah 1 siklus penuh' : ''}`,
+        }),
       },
     });
 
@@ -407,6 +379,14 @@ export async function POST(
         invoiceNumber: invoice.invoiceNumber,
         amount: invoiceAmount,
         paymentLink,
+      },
+      prorata: {
+        applied: quote.prorated,
+        notice: quote.unavailableReason,
+        days: quote.days,
+        cycleDays: quote.cycleDays,
+        bundledNextCycle: quote.bundledNextCycle,
+        expiredAt: quote.expiredAt,
       },
     });
   } catch (error: any) {

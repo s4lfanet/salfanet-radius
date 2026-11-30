@@ -31,6 +31,7 @@ import {
 } from '@/components/cyberpunk';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
+import FirstInvoicePanel from '@/components/billing/FirstInvoicePanel';
 
 interface Registration {
   id: string;
@@ -87,6 +88,7 @@ interface RegistrationsListResponse {
 interface ApproveResponse {
   pppoeUser: { username: string; password: string };
   invoice: { invoiceNumber: string; amount: number };
+  prorata?: { applied: boolean; notice: string | null };
 }
 
 interface MarkInstalledResponse {
@@ -134,6 +136,7 @@ export default function RegistrationsPage() {
   const [installationFee, setInstallationFee] = useState('');
   const [subscriptionType, setSubscriptionType] = useState<'POSTPAID' | 'PREPAID'>('POSTPAID');
   const [billingDay, setBillingDay] = useState('1');
+  const [prorate, setProrate] = useState(true);
   const [approveAreaId, setApproveAreaId] = useState('');
   const [approveRouterId, setApproveRouterId] = useState('');
   const [connectionType, setConnectionType] = useState<'PPPOE' | 'STATIC_IP' | 'HOTSPOT'>('PPPOE');
@@ -153,6 +156,7 @@ export default function RegistrationsPage() {
     setInstallationFee('');
     setSubscriptionType('POSTPAID');
     setBillingDay('1');
+    setProrate(true);
     setApproveAreaId(registration.areaId || '');
     setApproveRouterId('');
     setConnectionType('PPPOE');
@@ -177,7 +181,8 @@ export default function RegistrationsPage() {
         body: JSON.stringify({
           installationFee: installationFee ? parseFloat(installationFee) : 0,
           subscriptionType: subscriptionType,
-          billingDay: subscriptionType === 'POSTPAID' ? parseInt(billingDay) : 1,
+          billingDay: subscriptionType === 'POSTPAID' || prorate ? parseInt(billingDay) : 1,
+          prorate,
           areaId: approveAreaId || null,
           routerId: approveRouterId || null,
           connectionType,
@@ -193,7 +198,9 @@ export default function RegistrationsPage() {
         `Password: ${data.pppoeUser.password}\n\n` +
         `Tagihan dibuat:\n` +
         `${data.invoice.invoiceNumber}\n` +
-        `Total: Rp ${data.invoice.amount.toLocaleString('id-ID')}`
+        `Total: Rp ${data.invoice.amount.toLocaleString('id-ID')}` +
+        (data.prorata?.applied ? '\nTagihan dihitung prorata.' : '') +
+        (data.prorata?.notice ? `\n\n${data.prorata.notice}` : '')
       );
       setApproveModalOpen(false);
       queryClient.invalidateQueries({ queryKey: registrationsQueryKey });
@@ -635,22 +642,22 @@ export default function RegistrationsPage() {
                   <ModalLabel required>{t('pppoe.subscriptionType')}</ModalLabel>
                   <div className="space-y-2">
                     <label className={`flex items-center p-2.5 border rounded-lg cursor-pointer transition ${subscriptionType === 'POSTPAID' ? 'border-brand-500 bg-brand-500/10 ' : 'border-border hover:border-border'}`}>
-                      <input type="radio" name="subscriptionType" value="POSTPAID" checked={subscriptionType === 'POSTPAID'} onChange={(e) => setSubscriptionType(e.target.value as 'POSTPAID')} className="w-4 h-4 text-brand-500 border-border bg-card focus:ring-brand-500" />
+                      <input type="radio" name="subscriptionType" value="POSTPAID" checked={subscriptionType === 'POSTPAID'} onChange={(e) => { setSubscriptionType(e.target.value as 'POSTPAID'); setProrate(true); }} className="w-4 h-4 text-brand-500 border-border bg-card focus:ring-brand-500" />
                       <div className="ml-3 flex-1"><div className="text-xs font-medium text-foreground">{t('pppoe.postpaid')}</div><div className="text-[10px] text-muted-foreground">{t('pppoe.monthlyBillingDesc')}</div></div>
                     </label>
                     <label className={`flex items-center p-2.5 border rounded-lg cursor-pointer transition ${subscriptionType === 'PREPAID' ? 'border-brand-500 bg-brand-500/10 ' : 'border-border hover:border-border'}`}>
-                      <input type="radio" name="subscriptionType" value="PREPAID" checked={subscriptionType === 'PREPAID'} onChange={(e) => setSubscriptionType(e.target.value as 'PREPAID')} className="w-4 h-4 text-brand-500 border-border bg-card focus:ring-brand-500" />
+                      <input type="radio" name="subscriptionType" value="PREPAID" checked={subscriptionType === 'PREPAID'} onChange={(e) => { setSubscriptionType(e.target.value as 'PREPAID'); setProrate(false); }} className="w-4 h-4 text-brand-500 border-border bg-card focus:ring-brand-500" />
                       <div className="ml-3 flex-1"><div className="text-xs font-medium text-foreground">{t('pppoe.prepaid')}</div><div className="text-[10px] text-muted-foreground">{t('pppoe.prepaidValidityDesc')}</div></div>
                     </label>
                   </div>
                 </div>
-                {subscriptionType === 'POSTPAID' && (
+                {(subscriptionType === 'POSTPAID' || prorate) && (
                   <div>
-                    <ModalLabel required>{t('pppoe.billingDate')}</ModalLabel>
+                    <ModalLabel required>{subscriptionType === 'POSTPAID' ? t('pppoe.billingDate') : 'Tanggal perpanjangan tetap'}</ModalLabel>
                     <ModalSelect value={billingDay} onChange={(e) => setBillingDay(e.target.value)}>
                       {Array.from({ length: 31 }, (_, i) => i + 1).map(day => (<option key={day} value={day} className="dark:bg-card">{t('pppoe.dayOf')} {day}</option>))}
                     </ModalSelect>
-                    <p className="text-[10px] text-muted-foreground mt-1">{t('pppoe.monthlyDueDateLabel')}</p>
+                    <p className="text-[10px] text-muted-foreground mt-1">{subscriptionType === 'POSTPAID' ? t('pppoe.monthlyDueDateLabel') : 'Setelah masa prorata, pelanggan memperpanjang setiap bulan di tanggal ini.'}</p>
                   </div>
                 )}
                 <div>
@@ -675,25 +682,14 @@ export default function RegistrationsPage() {
                   </ModalSelect>
                   <p className="text-[10px] text-muted-foreground mt-1">Router MikroTik tempat pelanggan ini terhubung</p>
                 </div>
-                {subscriptionType === 'PREPAID' && (
-                  <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-3 space-y-1">
-                    <div className="text-xs font-medium text-green-500">Rincian Tagihan Prepaid:</div>
-                    <div className="flex justify-between text-xs text-green-500"><span>{t('pppoe.installationFee')}:</span><span>Rp {(installationFee ? parseFloat(installationFee) : 0).toLocaleString('id-ID')}</span></div>
-                    <div className="flex justify-between text-xs text-green-500"><span>{t('pppoe.packageFee')}:</span><span>Rp {selectedRegistration.profile.price.toLocaleString('id-ID')}</span></div>
-                    <div className="flex justify-between text-sm font-bold text-green-500 pt-1 border-t border-green-500/30"><span>{t('pppoe.totalBilling')}:</span><span>Rp {((installationFee ? parseFloat(installationFee) : 0) + selectedRegistration.profile.price).toLocaleString('id-ID')}</span></div>
-                  </div>
-                )}
-                {subscriptionType === 'POSTPAID' && (
-                  <div className="bg-warn-orange/10 border border-warn-orange/30 rounded-lg p-3">
-                    <div className="text-xs font-medium text-warn-orange mb-1">ℹ️ Informasi Postpaid:</div>
-                    <div className="text-[10px] text-warn-orange">
-                      • Tagihan <strong>Rp {selectedRegistration.profile.price.toLocaleString('id-ID')}</strong> setiap bulan<br/>
-                      • Jatuh tempo setiap <strong>tanggal {billingDay}</strong> bulan berikutnya<br/>
-                      • expiredAt otomatis diperpanjang setiap bulan<br/>
-                      {installationFee && parseFloat(installationFee) > 0 && (<span>• Biaya instalasi <strong>Rp {parseFloat(installationFee).toLocaleString('id-ID')}</strong> (sekali di awal)</span>)}
-                    </div>
-                  </div>
-                )}
+                <FirstInvoicePanel
+                  profileId={selectedRegistration.profile.id}
+                  subscriptionType={subscriptionType}
+                  billingDay={parseInt(billingDay) || 1}
+                  prorate={prorate}
+                  onProrateChange={setProrate}
+                  installationFee={installationFee ? parseFloat(installationFee) : 0}
+                />
               </ModalBody>
               <ModalFooter>
                 <ModalButton type="button" variant="secondary" onClick={() => setApproveModalOpen(false)}>{t('common.cancel')}</ModalButton>

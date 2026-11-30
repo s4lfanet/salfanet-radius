@@ -201,6 +201,7 @@
     "Klik Tambah Pengguna, isi username dan password PPPoE yang sama dengan yang dipasang di ONT/router pelanggan.",
     "Pilih paket dan area. Isi nomor WhatsApp agar tagihan dan pengingat terkirim.",
     "Pilih tipe langganan: Postpaid (jatuh tempo tanggal tetap tiap bulan) atau Prepaid (masa aktif bertambah sejak tanggal bayar).",
+    "Di Tagihan Pertama, pilih Bayar di awal lalu nyalakan Hitung prorata bila pelanggan baru hanya perlu membayar sampai tanggal tagihan. Jumlah, masa aktif, dan tanggal tagihan berikutnya tampil sebelum disimpan.",
     "Pilih Instalatur (pemasang) bila ada. Hanya instalatur aktif yang bisa dipilih; pelanggan yang didaftarkan teknisi lewat PSB otomatis diberi instalatur dari teknisinya.",
     "Isi lokasi GPS bila ingin pelanggan tampil di peta jaringan.",
     "Saring daftar per status (termasuk Stop) dan per Instalatur: Semua, satu instalatur, atau Belum ditentukan. Tabel punya kolom Instalatur.",
@@ -354,6 +355,9 @@
    "steps": [
     "Hubungi calon pelanggan dan cek lokasinya di peta.",
     "Klik Terima Pendaftaran: tentukan biaya instalasi, sistem membuat akun PPPoE.",
+    "Nyalakan atau matikan Hitung prorata untuk tagihan pertama. Menyala: pelanggan hanya ditagih sampai tanggal tagihan, sebanding dengan jumlah hari yang tersisa, dan masa aktifnya berakhir di tanggal itu. Mati: ditagih satu paket penuh. Rincian jumlah tampil sebelum disetujui.",
+    "Pascabayar menyala secara bawaan. Prabayar mati secara bawaan, dan prorata prabayar hanya untuk paket berdurasi 1 bulan: pilih Tanggal perpanjangan tetap, dan pelanggan memperpanjang di tanggal itu setiap bulan.",
+    "Bila sisa hari sebelum tanggal tagihan kurang dari 7, tagihan pertama sekaligus mencakup satu bulan berikutnya, supaya pelanggan tidak menerima tagihan kecil lalu tagihan penuh beberapa hari kemudian.",
     "Setelah teknisi memasang, klik Tandai Sudah Terpasang. Invoice instalasi dibuat dan dikirim."
    ]
   },
@@ -418,6 +422,7 @@
     "Pilih profil hotspot dan jumlah voucher, atur format kode, lalu Generate.",
     "Saring per batch, lalu cetak dengan template (PDF atau kartu) atau export Excel.",
     "Kirim voucher ke pembeli lewat WhatsApp dari menu aksi.",
+    "Agen bisa membuat dan mencetak voucher sendiri dari aplikasi agen, memakai desain template yang aktif di sini (A4 atau thermal Bluetooth).",
     "Voucher yang sudah dipakai dan kedaluwarsa terlihat dari statusnya."
    ],
    "notes": [
@@ -481,7 +486,8 @@
    "steps": [
     "Klik Tambah Agen: isi nama, telepon, dan router tempat voucher agen dipakai.",
     "Isi saldo agen lewat Sesuaikan Saldo, atau setujui deposit yang diajukan agen.",
-    "Lihat stok voucher dan riwayat penjualan tiap agen."
+    "Lihat stok voucher dan riwayat penjualan tiap agen.",
+    "Agen juga bisa memakai aplikasi Android agen: bagikan APK dari Download APK. Agar notifikasi push jalan, daftarkan id.my.salfa.agent_app di Firebase dan unggah ulang google-services.json di Download APK."
    ],
    "related": [
     {

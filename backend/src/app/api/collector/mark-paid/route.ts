@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
             username: true,
             password: true,
             status: true,
+            createdAt: true,
             expiredAt: true,
             subscriptionType: true,
             postpaidIsolirMode: true,
