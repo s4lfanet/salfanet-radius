@@ -37,7 +37,7 @@ export async function POST(
         '$.rejectedBy', 'admin'
       )
       WHERE id = ${id}
-        AND JSON_EXTRACT(notes, '$.status') = 'PENDING'
+        AND JSON_UNQUOTE(JSON_EXTRACT(notes, '$.status')) = 'PENDING'
     `;
 
     if (atomicResult === 0) {

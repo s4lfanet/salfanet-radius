@@ -1,6 +1,30 @@
 ﻿# VPS Installer — SALFANET RADIUS
 
-Satu installer untuk semua environment: **Public VPS**, **Proxmox LXC**, **Proxmox VM**, **Bare Metal**.
+Mendukung **Public VPS**, **Proxmox LXC**, **Proxmox VM**, **Bare Metal**.
+
+| Sistem operasi | Installer |
+|---|---|
+| Ubuntu 20.04 / 22.04 / 24.04 | `vps-installer.sh` |
+| Debian 12 / 13 | `vps-installer-debian.sh` (database: MariaDB) |
+
+Debian 11 ke bawah tidak didukung.
+
+---
+
+## Instal di Debian 12 / 13
+
+Masuk sebagai root (`su -`, bukan `su`), lalu:
+
+```bash
+apt-get update && apt-get install -y git
+git clone https://github.com/s4lfanet/salfanet-radius.git /root/salfanet-radius
+cd /root/salfanet-radius
+bash frontend/vps-install/vps-installer-debian.sh
+```
+
+Opsi `--env` dan `--ip` sama dengan installer Ubuntu. Root MariaDB tidak memakai password, masuk dengan `sudo mysql`. Menjalankan ulang installer ini tidak menghapus database: database yang ada dibackup ke `/root/` lalu dipakai terus.
+
+Bagian di bawah untuk Ubuntu.
 
 ---
 

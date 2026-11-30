@@ -565,5 +565,12 @@ main() {
     print_info "Installation log: $INSTALL_LOG"
 }
 
-# Run main function
-main "$@"
+# vps-installer-debian.sh men-source file ini, jadi main hanya jalan bila dieksekusi
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+    # Langkah MySQL di installer ini gagal di Debian, jadi berhenti sebelum mulai
+    if grep -q '^ID=debian$' /etc/os-release 2>/dev/null; then
+        print_error "Server ini Debian. Jalankan: bash frontend/vps-install/vps-installer-debian.sh"
+        exit 1
+    fi
+    main "$@"
+fi

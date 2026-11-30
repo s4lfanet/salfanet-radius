@@ -3,7 +3,7 @@
 Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with FreeRADIUS integration supporting PPPoE and Hotspot authentication.
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
-> **Version:** 5.50.0 - Prorata Tagihan Pertama untuk Pelanggan Baru, Prabayar dan Pascabayar
+> **Version:** 5.51.0 - Installer Terpisah untuk Debian 12 dan 13
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -692,6 +692,8 @@ salfanet-radius/                  # pnpm monorepo root
 
 ## ⚙️ Installation
 
+Perintah di bawah untuk **Ubuntu 20.04 / 22.04 / 24.04**. Untuk **Debian 12 / 13**, pakai `frontend/vps-install/vps-installer-debian.sh` (lihat [panduan installer](frontend/vps-install/README.md#instal-di-debian-12--13)).
+
 ### Metode 1 — Git Clone (Recommended)
 
 ```bash
@@ -1126,6 +1128,27 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### v5.51.0 — 2026-11-30 - Installer Terpisah untuk Debian 12 dan 13
+
+### Installer Debian
+- **[NEW]** `vps-installer-debian.sh` untuk Debian 12 dan 13, memakai MariaDB. Installer Ubuntu tidak diganti. Langkah yang berbeda ada di `frontend/vps-install/debian/`; sisanya dipakai bersama
+- **[NEW]** Menjalankan ulang installer Debian tidak menghapus database: database yang ada dibackup ke `/root/` lalu dipakai terus. Bila backup gagal, instalasi berhenti
+- **[FIX]** Instalasi di Debian selalu gagal karena paket `mysql-server` tidak ada di Debian. Di Debian 13, paket `software-properties-common` dan `ntpdate` juga tidak ada, sehingga seluruh paket dasar batal terpasang tanpa menghentikan installer
+- **[FIX]** fail2ban di Debian diarahkan ke journal systemd karena `/var/log/auth.log` tidak ada
+- **[CHANGE]** `vps-installer.sh` yang dijalankan di Debian kini langsung berhenti dan menunjuk ke installer Debian
+
+### Perbaikan aplikasi
+- **[FIX]** Setujui dan tolak top-up memakai `JSON_UNQUOTE`, agar pemeriksaan status juga benar di MariaDB
+
+### Hal yang perlu diketahui
+- **Installer Debian belum pernah dijalankan di server Debian sungguhan.** Yang sudah diperiksa hanya sintaks skrip, nama paket di Debian 12 dan 13, dan urutan pemanggilan langkahnya. Aplikasi di MariaDB dan login PPPoE lewat FreeRADIUS belum diuji. Coba di server kosong dulu
+- Debian 11 ke bawah tidak didukung
+- Installer Ubuntu masih menghapus database bila dijalankan ulang di server yang sudah terpasang
+- `vps-uninstaller.sh` belum menghapus paket MariaDB
+
+### Catatan Pembaruan
+- Tidak ada perubahan skema. Naikkan versi: root, backend, frontend ke 5.51.0
+
 ### v5.50.0 — 2026-11-30 - Prorata Tagihan Pertama untuk Pelanggan Baru, Prabayar dan Pascabayar
 
 ### Prorata tagihan pertama
@@ -1277,35 +1300,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### Catatan Pembaruan
 - Tidak ada perubahan skema. Aplikasi admin 1.0.48 dan pelanggan 1.1.19. Naikkan versi: root, backend, frontend ke 5.47.0
-
-### v5.46.0 — 2026-11-08 - Tampilan Mobile OLT, Nama ONU N/A, dan Tema Terang/Gelap Seragam
-
-### Tampilan mobile OLT
-- **[FIX]** Detail OLT: judul dan tombol Export/Sync tidak lagi saling menimpa di layar kecil, lima tab bisa digeser ke samping, dan kartu status ONU tidak menggantung sendirian
-- **[NEW]** Daftar ONU di Detail OLT tampil sebagai **kartu per ONU** di HP (tabel 11 kolom tetap dipakai di layar tablet ke atas), lengkap dengan Detail, Assign/Register, Config, Reboot dengan konfirmasi, Hapus, dan Pilih semua untuk reboot massal
-- **[FIX]** OLT Monitoring: tombol dan filter selebar layar, info perangkat 2 kolom, teks 9px dinaikkan, tombol aksi 36px, dan tombol di dalam tautan dihapus
-- **[FIX]** OLT Management: status kartu berlabel Online/Offline (sebelumnya hanya emoji), jumlah ONU/ODC/ODP sejajar, tombol Detail/Edit/Hapus berukuran sentuh
-
-### Nama dan deskripsi ONU
-- **[FIX]** ONU yang namanya belum diisi tampil **N/A** di OLT Hioso dan ZTE secara seragam. Nilai kosong Hioso (`NA`, `N/A`, `NULL`, `-`, nol-biner) kini dinormalkan di jalur web, CLI, dan SNMP
-- **[FIX]** Baris Nama di OLT dan Deskripsi di detail ONU selalu tampil, berisi N/A bila kosong. Tabel rack ikut N/A, bukan `-`
-- **[FIX]** Aplikasi admin membaca field `name` yang tidak ada di data ONU, sehingga Nama dan Deskripsi hilang. Kini satu baris **Nama / Deskripsi** dari `description`, N/A bila kosong
-
-### Warna dan tombol mengikuti tema (terang dan gelap)
-- **[CHANGE]** Komponen `Button` bersama tidak lagi bergaya cyan/neon (gradien, teks hitam, huruf kapital); kini memakai token tema primary, destructive, success, warning, outline, secondary, dan ghost. `CyberButton` di portal ikut memakai token
-- **[CHANGE]** Warna teal dan warna solid acak (biru, indigo, cyan, oranye, ungu, hijau) di PPPoE, Tagihan, Bukti Bayar, Suspend, ONT Removal, Payment Gateway, Deposit Agen, Jaringan, GenieACS, Pengaturan, dan portal customer, agen, teknisi, kolektor diganti token tema
-- **[CHANGE]** Tombol aksi ONU dibedakan menurut fungsi: Detail biru brand, Assign biru lembut, Config netral, Reboot amber, Hapus merah
-- **[NEW]** `ToggleRow` (label di kiri, switch di kanan) dipakai untuk monitoring, SNMP, SSH, dan Telnet di Pengaturan OLT, serta SSH, Telnet, dan Follow road di form tambah/ubah OLT. Track `Switch` nonaktif lebih jelas, checkbox kecil diperbesar
-- **[FIX]** Sekitar 350 teks dan badge berwarna pucat (`-300`/`-400`) yang tidak terbaca di latar putih kini punya varian `-600`/`-700` untuk mode terang. Mode gelap tidak berubah
-- **[FIX]** Aplikasi admin: warna status ONT dan titik lokasi di peta jaringan memakai tone tema
-
-### Hal yang perlu diketahui
-- **Belum dilihat langsung di layar.** Perubahan tampilan hanya diperiksa tipenya dan lint, belum dibandingkan di HP dan browser pada mode terang dan gelap. Dart di aplikasi admin belum dianalisis di mesin pengembangan; build CI yang memverifikasi
-- Peta unified-map dan chip kategori Push Notifications sengaja tidak diubah karena warnanya fungsional
-- Aplikasi collector Flutter tidak termasuk dalam audit tema
-
-### Catatan Pembaruan
-- Tidak ada perubahan skema. Aplikasi admin 1.0.39+40. Naikkan versi: root, backend, frontend ke 5.46.0
 
 <!-- AUTO-CHANGELOG:END -->
 

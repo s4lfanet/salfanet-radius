@@ -6,6 +6,29 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [5.51.0] - 2026-11-30 - Installer Terpisah untuk Debian 12 dan 13
+
+### Installer Debian
+- **[NEW]** `vps-installer-debian.sh` untuk Debian 12 dan 13, memakai MariaDB. Installer Ubuntu tidak diganti. Langkah yang berbeda ada di `frontend/vps-install/debian/`; sisanya dipakai bersama
+- **[NEW]** Menjalankan ulang installer Debian tidak menghapus database: database yang ada dibackup ke `/root/` lalu dipakai terus. Bila backup gagal, instalasi berhenti
+- **[FIX]** Instalasi di Debian selalu gagal karena paket `mysql-server` tidak ada di Debian. Di Debian 13, paket `software-properties-common` dan `ntpdate` juga tidak ada, sehingga seluruh paket dasar batal terpasang tanpa menghentikan installer
+- **[FIX]** fail2ban di Debian diarahkan ke journal systemd karena `/var/log/auth.log` tidak ada
+- **[CHANGE]** `vps-installer.sh` yang dijalankan di Debian kini langsung berhenti dan menunjuk ke installer Debian
+
+### Perbaikan aplikasi
+- **[FIX]** Setujui dan tolak top-up memakai `JSON_UNQUOTE`, agar pemeriksaan status juga benar di MariaDB
+
+### Hal yang perlu diketahui
+- **Installer Debian belum pernah dijalankan di server Debian sungguhan.** Yang sudah diperiksa hanya sintaks skrip, nama paket di Debian 12 dan 13, dan urutan pemanggilan langkahnya. Aplikasi di MariaDB dan login PPPoE lewat FreeRADIUS belum diuji. Coba di server kosong dulu
+- Debian 11 ke bawah tidak didukung
+- Installer Ubuntu masih menghapus database bila dijalankan ulang di server yang sudah terpasang
+- `vps-uninstaller.sh` belum menghapus paket MariaDB
+
+### Catatan Pembaruan
+- Tidak ada perubahan skema. Naikkan versi: root, backend, frontend ke 5.51.0
+
+---
+
 ## [5.50.0] - 2026-11-30 - Prorata Tagihan Pertama untuk Pelanggan Baru, Prabayar dan Pascabayar
 
 ### Prorata tagihan pertama
