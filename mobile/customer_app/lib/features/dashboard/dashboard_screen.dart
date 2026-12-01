@@ -143,6 +143,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                 children: [
+                  Text(
+                    'Halo, ${customer.name.split(' ').first} 👋',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'ID: ${customer.username}',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 12),
                   _StatusHeroCard(customer: customer),
                   // Urutan menurut prioritas aksi: tagihan yang belum dibayar
                   // satu-satunya hal di layar ini yang merugikan bila terlewat.
@@ -221,7 +233,7 @@ class _StatusHeroCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Paket Anda',
+                      'Paket Aktif',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                             color: scheme.onPrimaryContainer.withValues(alpha: 0.7),
                           ),
@@ -239,11 +251,17 @@ class _StatusHeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           if (daysLeft != null && daysLeft > 0)
-            Text.rich(
-              TextSpan(children: [
-                TextSpan(text: '$daysLeft', style: Theme.of(context).textTheme.displayMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -1.5, color: scheme.onPrimaryContainer)),
-                TextSpan(text: '  hari lagi', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onPrimaryContainer.withValues(alpha: 0.8))),
-              ]),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Sisa Masa Aktif', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onPrimaryContainer.withValues(alpha: 0.7))),
+                Text.rich(
+                  TextSpan(children: [
+                    TextSpan(text: '$daysLeft', style: Theme.of(context).textTheme.displayMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -1, color: scheme.onPrimaryContainer)),
+                    TextSpan(text: '  Hari', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onPrimaryContainer.withValues(alpha: 0.8))),
+                  ]),
+                ),
+              ],
             )
           else
             Text(

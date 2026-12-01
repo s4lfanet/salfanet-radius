@@ -93,15 +93,18 @@ class AppTheme {
       // Values carry the weight, labels stay quiet: the repeated typographic
       // gesture behind every stat block in the app.
       textTheme: base.textTheme.copyWith(
-        headlineMedium: base.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5),
-        headlineSmall: base.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.4),
-        titleLarge: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.2),
-        titleMedium: base.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        titleSmall: base.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        bodyLarge: base.textTheme.bodyLarge?.copyWith(height: 1.4),
-        bodyMedium: base.textTheme.bodyMedium?.copyWith(height: 1.4),
-        labelLarge: base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-        labelSmall: base.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w500, letterSpacing: 0.1),
+        displayMedium: base.textTheme.displayMedium?.copyWith(fontSize: 30, fontWeight: FontWeight.w800),
+        headlineMedium: base.textTheme.headlineMedium?.copyWith(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.4),
+        headlineSmall: base.textTheme.headlineSmall?.copyWith(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -0.3),
+        titleLarge: base.textTheme.titleLarge?.copyWith(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+        titleMedium: base.textTheme.titleMedium?.copyWith(fontSize: 14.5, fontWeight: FontWeight.w700),
+        titleSmall: base.textTheme.titleSmall?.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+        bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 14.5, height: 1.4),
+        bodyMedium: base.textTheme.bodyMedium?.copyWith(fontSize: 13.5, height: 1.4),
+        bodySmall: base.textTheme.bodySmall?.copyWith(fontSize: 12),
+        labelLarge: base.textTheme.labelLarge?.copyWith(fontSize: 13.5, fontWeight: FontWeight.w700),
+        labelMedium: base.textTheme.labelMedium?.copyWith(fontSize: 12),
+        labelSmall: base.textTheme.labelSmall?.copyWith(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.1),
       ),
 
       appBarTheme: AppBarTheme(
@@ -112,7 +115,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 19,
+          fontSize: 17,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
           color: scheme.onSurface,

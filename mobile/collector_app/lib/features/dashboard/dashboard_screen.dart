@@ -6,14 +6,19 @@ import '../../core/api/api_client.dart';
 import '../../core/formatters.dart';
 import '../../core/push/push_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
+import '../auth/auth_provider.dart';
 import '../notifications/notifications_provider.dart';
 import '../notifications/notifications_screen.dart';
 
 /// Answers the collector's first question: "berapa yang belum tertagih
 /// bulan ini" — same summary the web portal's dashboard card shows.
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  const DashboardScreen({super.key, this.onOpenTab});
+
+  /// Pindah tab di shell: 1 Tagihan, 2 Pelanggan, 3 Setoran.
+  final void Function(int index)? onOpenTab;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -113,6 +118,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(Gap.page),
             children: [
+              Text('Halo, ${context.watch<AuthProvider>().user?.name.split(' ').first ?? 'Kolektor'} 👋', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
+              const SizedBox(height: 2),
+              Text('Kelola penagihan pelanggan di wilayah Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+              const SizedBox(height: Gap.sm),
               // Period switcher — same prev/month/next strip as the web.
               Row(
                 children: [
@@ -149,9 +158,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: Gap.md),
               Row(
                 children: [
-                  Expanded(child: _StatTile(label: 'Belum Tertagih', value: formatCurrency(_n('unpaid_amount')), sub: '${_n('unpaid_count')} tagihan terbuka', tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success)),
-                  const SizedBox(width: Gap.md),
+                  Expanded(child: _StatTile(label: 'Target', value: '${_n('bill_count')}', sub: 'tagihan terbit', icon: Icons.flag_outlined)),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(child: _StatTile(label: 'Terbayar', value: '${_n('bill_paid_count')}', sub: formatCurrency(_n('bill_paid_amount')), icon: Icons.check_circle_outline_rounded, tone: Tone.success)),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(child: _StatTile(label: 'Belum', value: '${_n('unpaid_count')}', sub: formatCurrency(_n('unpaid_amount')), icon: Icons.hourglass_bottom_rounded, tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success)),
+                ],
+              ),
+              const SizedBox(height: Gap.md),
+              _ProgressCard(paid: _n('bill_paid_count').toInt(), total: _n('bill_count').toInt()),
+              const SizedBox(height: Gap.md),
+              Row(
+                children: [
                   Expanded(child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi')),
+                  const SizedBox(width: Gap.md),
+                  Expanded(child: _StatTile(label: 'Pelanggan Terisolir', value: '${_n('isolir_count')}', icon: Icons.wifi_off_rounded, tone: _n('isolir_count') > 0 ? Tone.warning : Tone.neutral)),
                 ],
               ),
               const SizedBox(height: Gap.md),
@@ -162,20 +183,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Expanded(child: _StatTile(label: 'Transfer', value: formatCurrency(_n('transfer_amount')), icon: Icons.account_balance_outlined)),
                 ],
               ),
-              const SizedBox(height: Gap.md),
-              Row(
-                children: [
-                  Expanded(child: _StatTile(label: 'Tagihan Terbit', value: '${_n('bill_count')}', sub: formatCurrency(_n('bill_amount')))),
-                  const SizedBox(width: Gap.md),
-                  Expanded(child: _StatTile(label: 'Sudah Dibayar', value: '${_n('bill_paid_count')}', sub: formatCurrency(_n('bill_paid_amount')))),
-                ],
-              ),
-              const SizedBox(height: Gap.md),
-              _StatTile(
-                label: 'Pelanggan Terisolir',
-                value: '${_n('isolir_count')}',
-                icon: Icons.wifi_off_rounded,
-                tone: _n('isolir_count') > 0 ? Tone.warning : Tone.neutral,
+              const SizedBox(height: Gap.lg),
+              const SectionHeader('Pintasan'),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    _ShortcutRow(icon: Icons.receipt_long_rounded, tone: Tone.primary, title: 'Tagihan', subtitle: 'Daftar tagihan dan pembayaran', onTap: () => widget.onOpenTab?.call(1)),
+                    const Divider(height: 1, indent: 68),
+                    _ShortcutRow(icon: Icons.people_alt_rounded, tone: Tone.violet, title: 'Pelanggan', subtitle: 'Data pelanggan wilayah', onTap: () => widget.onOpenTab?.call(2)),
+                    const Divider(height: 1, indent: 68),
+                    _ShortcutRow(icon: Icons.account_balance_wallet_rounded, tone: Tone.success, title: 'Setoran', subtitle: 'Setor hasil penagihan', onTap: () => widget.onOpenTab?.call(3)),
+                  ],
+                ),
               ),
             ],
           ),
@@ -268,6 +288,89 @@ class _StatTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text(sub!, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Progres penagihan: persentase tagihan terbit yang sudah dibayar.
+class _ProgressCard extends StatelessWidget {
+  const _ProgressCard({required this.paid, required this.total});
+  final int paid;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final ratio = total <= 0 ? 0.0 : (paid / total).clamp(0.0, 1.0).toDouble();
+    final c = context.tone(Tone.success);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.md),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 68,
+              height: 68,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: 68,
+                    height: 68,
+                    child: CircularProgressIndicator(value: ratio, strokeWidth: 7, color: c, backgroundColor: c.withValues(alpha: 0.15)),
+                  ),
+                  Text('${(ratio * 100).round()}%', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                ],
+              ),
+            ),
+            const SizedBox(width: Gap.lg),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Progress Penagihan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text('$paid dari $total tagihan sudah dibayar', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShortcutRow extends StatelessWidget {
+  const _ShortcutRow({required this.icon, required this.tone, required this.title, required this.subtitle, required this.onTap});
+  final IconData icon;
+  final Tone tone;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.md, Gap.sm, Gap.md, Gap.sm),
+        child: Row(
+          children: [
+            RoleIconTile(icon: icon, color: context.tone(tone), size: 40),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                  Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: context.colors.outline),
           ],
         ),
       ),
