@@ -153,7 +153,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         leadingWidth: 56,
         leading: const Padding(padding: EdgeInsets.only(left: Gap.page), child: Center(child: CompanyMark(icon: Icons.storefront_rounded, size: 32))),
-        title: const Text('Ringkasan'),
+        title: const Text('Beranda'),
         actions: [
           IconButton(
             tooltip: 'Notifikasi',
