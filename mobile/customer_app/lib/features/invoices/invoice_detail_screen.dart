@@ -171,7 +171,6 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                 const SizedBox(height: 8),
                 _kv(context, inv.customer.name, bold: true),
                 if (inv.customer.customerId?.isNotEmpty ?? false) _labelRow(context, 'ID Pelanggan', inv.customer.customerId!),
-                if (inv.customer.username?.isNotEmpty ?? false) _labelRow(context, 'Username', inv.customer.username!),
                 if (inv.customer.area?.isNotEmpty ?? false) _labelRow(context, 'Area', inv.customer.area!),
                 const Divider(height: 28),
                 _groupHeading(context, Icons.description_outlined, 'Invoice'),

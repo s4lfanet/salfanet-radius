@@ -82,6 +82,21 @@ class _Fixtures implements HttpClientAdapter {
         };
       case '/api/customer/me':
         return {'success': true, 'user': _customer};
+      case '/api/customer/usage':
+        return {
+          'success': true,
+          'data': {
+            'sessions': [
+              {
+                'startedAt': '2026-11-29T07:00:00Z',
+                'endedAt': '2026-11-29T11:00:00Z',
+                'download': 2147483648,
+                'upload': 536870912,
+              },
+            ],
+            'hasMore': false,
+          },
+        };
       case '/api/customer/dashboard':
         return {
           'success': true,
@@ -373,6 +388,25 @@ void main() {
     expect(find.text('Unduh 100 Mbps'), findsOneWidget);
     expect(find.text('Unggah 100 Mbps'), findsOneWidget);
     expect(Theme.of(tester.element(renew)).colorScheme.primary, kBrandSeed);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Beranda hides connection identifiers and opens usage history', (tester) async {
+    await pump(tester, const MainShell(), false, 320, textScale: 1.3);
+    expect(find.text('Terkoneksi'), findsOneWidget);
+    expect(find.text('budi.santoso'), findsNothing);
+    expect(find.text('10.20.30.44'), findsNothing);
+    expect(find.text('Akun PPPoE'), findsNothing);
+
+    final historyLink = find.text('Riwayat Pemakaian');
+    await tester.ensureVisible(historyLink);
+    await tester.tap(historyLink);
+    await tester.pumpAndSettle();
+
+    final request = fixtures.requests.singleWhere((r) => r.path == '/api/customer/usage');
+    expect(request.queryParameters['history'], 'sessions');
+    expect(find.text('2.0 GB'), findsOneWidget);
+    expect(find.text('512.0 MB'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

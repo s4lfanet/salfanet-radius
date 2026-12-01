@@ -47,6 +47,39 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    if (request.nextUrl.searchParams.get('history') === 'sessions') {
+      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+      const limit = 50;
+      const sessions = await prisma.radacct.findMany({
+        where: {
+          username: user.username,
+          acctstoptime: { gte: since },
+          acctstarttime: { not: null },
+        },
+        orderBy: [{ acctstoptime: 'desc' }, { radacctid: 'desc' }],
+        take: limit + 1,
+        select: {
+          acctstarttime: true,
+          acctstoptime: true,
+          acctinputoctets: true,
+          acctoutputoctets: true,
+        },
+      });
+
+      return NextResponse.json({
+        success: true,
+        data: {
+          sessions: sessions.slice(0, limit).map((entry) => ({
+            startedAt: entry.acctstarttime,
+            endedAt: entry.acctstoptime,
+            upload: Number(entry.acctinputoctets ?? 0),
+            download: Number(entry.acctoutputoctets ?? 0),
+          })),
+          hasMore: sessions.length > limit,
+        },
+      });
+    }
+
     // Get usage stats for current month
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);

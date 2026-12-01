@@ -48,7 +48,6 @@ Future<Uint8List> buildInvoicePdf(InvoiceDetailData inv) async {
               pw.Text(inv.customer.name, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
               if (inv.customer.customerId?.isNotEmpty ?? false) _labelRow('ID Pelanggan', inv.customer.customerId!),
               if (inv.customer.phone?.isNotEmpty ?? false) _labelRow('Telp', inv.customer.phone!),
-              if (inv.customer.username?.isNotEmpty ?? false) _labelRow('Username', inv.customer.username!),
               if (inv.customer.area?.isNotEmpty ?? false) _labelRow('Area', inv.customer.area!),
             ])),
           ],
