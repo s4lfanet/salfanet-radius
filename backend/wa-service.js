@@ -23,6 +23,32 @@ const fs = require('fs');
 const path = require('path');
 const QRCode = require('qrcode');
 
+// libsignal (inside Baileys) prints whole session records with console.info,
+// including private and root keys, whenever a session is closed or replaced.
+// The pino logger below does not cover console, so those lines ended up in
+// the PM2 log. Drop them before they are written.
+const SESSION_DUMP_PREFIXES = [
+  'Closing open session',
+  'Closing session',
+  'Opening session',
+  'Removing old closed session',
+  'Migrating session',
+  'Session already closed',
+  'Session already open',
+];
+function isSessionDump(args) {
+  const first = args[0];
+  if (typeof first === 'string' && SESSION_DUMP_PREFIXES.some((p) => first.startsWith(p))) return true;
+  return args.some((a) => a && typeof a === 'object' && a.constructor && a.constructor.name === 'SessionEntry');
+}
+for (const level of ['log', 'info', 'warn', 'error', 'debug']) {
+  const original = console[level].bind(console);
+  console[level] = (...args) => {
+    if (isSessionDump(args)) return;
+    original(...args);
+  };
+}
+
 const app = express();
 app.use(express.json());
 
