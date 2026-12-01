@@ -186,6 +186,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         const SectionHeader('Aksi Cepat'),
         _QuickActions(
           actions: [
+            if (can('customers.view')) _Quick(Icons.people_alt_rounded, Tone.primary, 'Pelanggan', _openCustomers),
+            if (can('invoices.view')) _Quick(Icons.receipt_long_rounded, Tone.warning, 'Tagihan', () => _openInvoices(status: 'all')),
             if (can('customers.create')) _Quick(Icons.person_add_alt_1_rounded, Tone.primary, 'Pelanggan Baru', _newCustomer),
             if (can('vouchers.generate')) _Quick(Icons.confirmation_number_rounded, Tone.violet, 'Buat Voucher', _newVouchers),
             if (can('settings.payment')) _Quick(Icons.qr_code_2_rounded, Tone.success, 'Kasir QRIS', () => _open(const QrisCashierScreen())),
@@ -197,19 +199,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
         const SizedBox(height: Gap.lg),
-        const SectionHeader('Ringkasan Pendapatan'),
-        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
-        if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
-          const SizedBox(height: Gap.md),
-          TrendCard(
-            title: 'Tren Pemasukan',
-            subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
-            labels: [for (final m in dash.incomeExpense) monthShort(str(m, 'month') ?? '')],
-            values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
-          ),
-        ],
-        const SizedBox(height: Gap.xl),
-
         const SectionHeader('Perlu Tindakan'),
         _RowsCard(
           dividerIndent: 68,
@@ -255,6 +244,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
 
+
+        const SectionHeader('Ringkasan Pendapatan'),
+        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
+        if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
+          const SizedBox(height: Gap.md),
+          TrendCard(
+            title: 'Tren Pemasukan',
+            subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
+            labels: [for (final m in dash.incomeExpense) monthShort(str(m, 'month') ?? '')],
+            values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
+          ),
+        ],
+        const SizedBox(height: Gap.xl),
 
         if (upcoming.isNotEmpty) ...[
           const SizedBox(height: Gap.xl),

@@ -19,10 +19,11 @@ import '../print/voucher_print.dart';
 /// Daftar voucher agen dengan tab status (Semua / Menunggu / Aktif / Kedaluwarsa),
 /// pencarian kode, dan tombol Buat Voucher — sama dengan halaman voucher portal agen.
 class VouchersScreen extends StatefulWidget {
-  const VouchersScreen({super.key, this.generateSignal});
+  const VouchersScreen({super.key, this.generateSignal, this.initialStatus = 'ALL'});
 
   /// Dinaikkan oleh shell (tombol "Buat Voucher" di Ringkasan) untuk membuka sheet pembuatan.
   final ValueNotifier<int>? generateSignal;
+  final String initialStatus;
 
   @override
   State<VouchersScreen> createState() => _VouchersScreenState();
@@ -76,7 +77,7 @@ class _VouchersScreenState extends State<VouchersScreen> {
   int _page = 1;
   int _totalPages = 1;
   int _total = 0;
-  String _status = 'ALL';
+  late String _status = widget.initialStatus;
   String? _profileFilter;
   String _search = '';
   bool _loading = true;

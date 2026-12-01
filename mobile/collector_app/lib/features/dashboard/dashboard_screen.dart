@@ -182,22 +182,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: Gap.md),
               _ProgressCard(paid: _n('bill_paid_count').toInt(), total: _n('bill_count').toInt()),
               const SizedBox(height: Gap.md),
-              if (_trend.values.any((v) => v > 0)) ...[
-                Builder(builder: (context) {
-                  final now = DateTime.now();
-                  final keys = [for (var i = 5; i >= 0; i--) () {
-                    final d = DateTime(now.year, now.month - i, 1);
-                    return '${d.year}-${d.month.toString().padLeft(2, '0')}';
-                  }()];
-                  return TrendCard(
-                    title: 'Tren Penagihan',
-                    subtitle: 'Total tertagih 6 bulan terakhir',
-                    labels: [for (final k in keys) monthShort(k)],
-                    values: [for (final k in keys) _trend[k] ?? 0.0],
-                  );
-                }),
-                const SizedBox(height: Gap.md),
-              ],
               Row(
                 children: [
                   Expanded(child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi')),
@@ -214,7 +198,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ],
               ),
               const SizedBox(height: Gap.lg),
-              const SectionHeader('Pintasan'),
+              const SectionHeader('Aksi Penagihan'),
               Card(
                 clipBehavior: Clip.antiAlias,
                 child: Column(
@@ -227,6 +211,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: Gap.lg),
+              if (_trend.values.any((v) => v > 0)) ...[
+                Builder(builder: (context) {
+                  final now = DateTime.now();
+                  final keys = [for (var i = 5; i >= 0; i--) () {
+                    final d = DateTime(now.year, now.month - i, 1);
+                    return '${d.year}-${d.month.toString().padLeft(2, '0')}';
+                  }()];
+                  return TrendCard(
+                    title: 'Tren Penagihan',
+                    subtitle: 'Total tertagih 6 bulan terakhir',
+                    labels: [for (final k in keys) monthShort(k)],
+                    values: [for (final k in keys) _trend[k] ?? 0.0],
+                  );
+                }),
+                const SizedBox(height: Gap.md),
+              ],
             ],
           ),
         ),
