@@ -301,6 +301,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* â”€â”€ DESKTOP SIDEBAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <aside
         className={cn(
+          'salfanet-portal-sidebar',
           'fixed top-0 left-0 h-dvh z-50 transition duration-300 ease-in-out',
           'w-64 bg-sidebar border-r border-sidebar-border',
           'shadow-lg flex flex-col safe-area-inset-left',
@@ -398,7 +399,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* â”€â”€ MAIN CONTENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="lg:ml-64 flex flex-col min-h-dvh">
         {/* Desktop Header */}
-        <header className="hidden lg:flex sticky top-0 z-20 bg-background/80 border-b border-border items-center justify-between px-6 py-3">
+        <header className="salfanet-portal-header hidden lg:flex sticky top-0 z-20 bg-background/80 border-b border-border items-center justify-between px-6 py-3">
           <div>
             <h2 className="text-sm font-bold text-foreground">Customer Portal</h2>
             <p className="text-xs text-muted-foreground">{companyName}</p>
@@ -494,7 +495,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-20 bg-background/80 border-b border-border shadow-sm safe-area-inset-top">
+        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 bg-background/80 border-b border-border shadow-sm safe-area-inset-top">
           <div className="px-4 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {/* Menu button (left side) */}

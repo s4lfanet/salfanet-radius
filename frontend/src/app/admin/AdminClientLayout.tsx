@@ -964,6 +964,7 @@ function AdminLayoutContent({
       <aside 
         data-sidebar="sidebar"
         className={cn(
+          'salfanet-portal-sidebar',
           'fixed top-0 left-0 z-50 h-dvh w-64 transition-transform duration-300 ease-out',
           'bg-sidebar/95',
           'border-r border-sidebar-border',
@@ -1101,7 +1102,7 @@ function AdminLayoutContent({
       {/* Main */}
       <div className="lg:pl-64 min-h-dvh flex flex-col relative z-10 transition duration-300">
         {/* Header - optimized for mobile */}
-        <header className="sticky top-0 z-30 bg-background/80 border-b border-gray-200 dark:border-primary/15 shadow-theme-sm safe-area-inset-top">
+        <header className="salfanet-portal-header sticky top-0 z-30 bg-background/80 border-b border-gray-200 dark:border-primary/15 shadow-theme-sm safe-area-inset-top">
           {/* Top neon line - dark mode only */}
           <div className="hidden dark:block absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-400 to-transparent" />
 

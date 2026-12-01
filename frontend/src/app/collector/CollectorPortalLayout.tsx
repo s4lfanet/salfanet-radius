@@ -181,7 +181,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
     <CollectorPushProvider>
     <div className="min-h-dvh bg-background lg:flex" data-role="collector">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 h-dvh sticky top-0 border-r border-border bg-card">
+      <aside className="salfanet-portal-sidebar hidden lg:flex lg:flex-col w-64 shrink-0 h-dvh sticky top-0 border-r border-border bg-card">
         <div className="p-4 border-b border-border">{brand}</div>
         <nav aria-label="Menu portal kolektor" className="flex-1 overflow-y-auto p-3 space-y-1">
           {PRIMARY.map(navLink)}
@@ -213,7 +213,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-14 lg:h-16 sticky top-0 z-30 border-b border-border bg-card flex items-center justify-between gap-2 px-4 lg:px-6">
+        <header className="salfanet-portal-header h-14 lg:h-16 sticky top-0 z-30 border-b border-border bg-card flex items-center justify-between gap-2 px-4 lg:px-6">
           <h1 className="text-sm font-bold text-foreground truncate">{current?.title || 'Portal Kolektor'}</h1>
           <div className="flex items-center gap-1">
             <CollectorNotificationBell />

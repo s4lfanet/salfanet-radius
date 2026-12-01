@@ -2598,3 +2598,14 @@ div[style*="z-index: 9999"].fixed.inset-0 {
   animation: none;
  }
 }
+
+/* Portal chrome follows the same tokens in each role. */
+.salfanet-portal-header {
+ background-color: var(--card);
+ border-color: var(--border);
+ box-shadow: none;
+}
+.salfanet-portal-sidebar {
+ background-color: var(--sidebar);
+ border-color: var(--sidebar-border);
+}
