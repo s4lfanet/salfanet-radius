@@ -18,12 +18,14 @@ class FeatureAccent {
   final Color _dark;
 
   /// Icon/label color for the current theme.
-  Color of(Brightness brightness) => brightness == Brightness.dark ? _dark : _light;
+  Color of(Brightness brightness) =>
+      brightness == Brightness.dark ? _dark : _light;
 
   /// The tinted square behind the icon. Alpha differs per theme because the
   /// same tint reads far weaker over a dark surface than over a light one.
-  Color containerOf(Brightness brightness) =>
-      of(brightness).withValues(alpha: brightness == Brightness.dark ? 0.22 : 0.14);
+  Color containerOf(Brightness brightness) => of(
+    brightness,
+  ).withValues(alpha: brightness == Brightness.dark ? 0.18 : 0.11);
 }
 
 class FeatureColors {
@@ -54,9 +56,12 @@ class StatusColors {
   static const _dangerLight = Color(0xFFB42318);
   static const _dangerDark = Color(0xFFFF8A80);
 
-  static Color success(Brightness b) => b == Brightness.dark ? _successDark : _successLight;
-  static Color warning(Brightness b) => b == Brightness.dark ? _warningDark : _warningLight;
-  static Color danger(Brightness b) => b == Brightness.dark ? _dangerDark : _dangerLight;
+  static Color success(Brightness b) =>
+      b == Brightness.dark ? _successDark : _successLight;
+  static Color warning(Brightness b) =>
+      b == Brightness.dark ? _warningDark : _warningLight;
+  static Color danger(Brightness b) =>
+      b == Brightness.dark ? _dangerDark : _dangerLight;
 }
 
 /// Carries a feature's hue into its own screen, so arriving from the quick
@@ -91,8 +96,8 @@ class FeatureIconTile extends StatelessWidget {
     super.key,
     required this.icon,
     required this.accent,
-    this.size = 48,
-    this.radius = 15,
+    this.size = 44,
+    this.radius = 13,
   });
 
   final IconData icon;

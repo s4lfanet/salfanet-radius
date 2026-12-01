@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import '../../core/company/company_logo.dart';
 import '../../core/company/company_provider.dart';
 import '../../core/formatters.dart';
@@ -113,8 +114,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       customer.name,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                 ],
               ),
@@ -131,7 +132,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             tooltip: 'Notifikasi',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) => NotificationsScreen(onNavigateToTab: widget.onNavigateToTab),
+                builder: (_) => NotificationsScreen(
+                  onNavigateToTab: widget.onNavigateToTab,
+                ),
               ),
             ),
           ),
@@ -141,54 +144,60 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: RefreshIndicator(
         onRefresh: _refresh,
         child: customer == null
-            ? const ScrollableCenter(child: AppLoadingState(label: 'Memuat data akun...'))
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-                children: [
-                  Text(
-                    'Halo, ${customer.name.split(' ').first} 👋',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'ID: ${customer.username}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                  ),
-                  const SizedBox(height: 12),
-                  _StatusHeroCard(customer: customer),
-                  // Urutan menurut prioritas aksi: tagihan yang belum dibayar
-                  // satu-satunya hal di layar ini yang merugikan bila terlewat.
-                  if (invoiceProvider.nextUnpaid != null) ...[
-                    const SizedBox(height: 14),
-                    _UnpaidInvoiceCard(invoice: invoiceProvider.nextUnpaid!),
-                  ],
-                  const SizedBox(height: 22),
-                  _SectionLabel('Menu Cepat'),
-                  const SizedBox(height: 10),
-                  _QuickMenu(onNavigateToTab: widget.onNavigateToTab),
-                  if (banners.isNotEmpty) ...[
-                    const SizedBox(height: 22),
-                    _SectionLabel('Promo & Info'),
-                    const SizedBox(height: 10),
-                    PromoCarousel(banners: banners),
-                  ],
-                  if (dashboardProvider.data != null) ...[
-                    const SizedBox(height: 22),
-                    _SectionLabel('Status Koneksi'),
-                    const SizedBox(height: 10),
-                    _ConnectionCard(
-                      data: dashboardProvider.data!,
-                      pppoeUsername: customer.username,
-                      lastUpdated: dashboardProvider.lastUpdated,
+            ? const ScrollableCenter(
+                child: AppLoadingState(label: 'Memuat data akun...'),
+              )
+            : ResponsiveContainer(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+                  children: [
+                    Text(
+                      'Halo, ${customer.name.split(' ').first}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'ID: ${customer.username}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _StatusHeroCard(customer: customer),
+                    // Urutan menurut prioritas aksi: tagihan yang belum dibayar
+                    // satu-satunya hal di layar ini yang merugikan bila terlewat.
+                    if (invoiceProvider.nextUnpaid != null) ...[
+                      const SizedBox(height: 14),
+                      _UnpaidInvoiceCard(invoice: invoiceProvider.nextUnpaid!),
+                    ],
+                    const SizedBox(height: 18),
+                    _SectionLabel('Menu Cepat'),
+                    const SizedBox(height: 10),
+                    _QuickMenu(onNavigateToTab: widget.onNavigateToTab),
+                    if (banners.isNotEmpty) ...[
+                      const SizedBox(height: 18),
+                      _SectionLabel('Promo & Info'),
+                      const SizedBox(height: 10),
+                      PromoCarousel(banners: banners),
+                    ],
+                    if (dashboardProvider.data != null) ...[
+                      const SizedBox(height: 18),
+                      _SectionLabel('Status Koneksi'),
+                      const SizedBox(height: 10),
+                      _ConnectionCard(
+                        data: dashboardProvider.data!,
+                        pppoeUsername: customer.username,
+                        lastUpdated: dashboardProvider.lastUpdated,
+                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    _SectionLabel('Detail Akun'),
+                    const SizedBox(height: 10),
+                    _AccountDetailCard(customer: customer),
                   ],
-                  const SizedBox(height: 22),
-                  _SectionLabel('Detail Akun'),
-                  const SizedBox(height: 10),
-                  _AccountDetailCard(customer: customer),
-                ],
+                ),
               ),
       ),
     );
@@ -221,9 +230,13 @@ class _StatusHeroCard extends StatelessWidget {
     final expiringSoon = daysLeft != null && daysLeft <= 3;
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: scheme.primaryContainer,
+        color: Color.alphaBlend(
+          scheme.primary.withValues(alpha: 0.10),
+          scheme.surfaceContainerLow,
+        ),
+        border: Border.all(color: scheme.primary.withValues(alpha: 0.22)),
         borderRadius: BorderRadius.circular(AppRadius.hero),
       ),
       child: Column(
@@ -239,13 +252,15 @@ class _StatusHeroCard extends StatelessWidget {
                     Text(
                       'Paket Aktif',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: scheme.onPrimaryContainer.withValues(alpha: 0.7),
-                          ),
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       profile?.name ?? 'Tanpa paket',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(color: scheme.onPrimaryContainer),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleLarge?.copyWith(color: scheme.onSurface),
                     ),
                   ],
                 ),
@@ -253,30 +268,51 @@ class _StatusHeroCard extends StatelessWidget {
               _StatusChip(status: customer.status),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
           if (daysLeft != null && daysLeft > 0)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Sisa Masa Aktif', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onPrimaryContainer.withValues(alpha: 0.7))),
+                Text(
+                  'Sisa Masa Aktif',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
                 Text.rich(
-                  TextSpan(children: [
-                    TextSpan(text: '$daysLeft', style: Theme.of(context).textTheme.displayMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -1, color: scheme.onPrimaryContainer)),
-                    TextSpan(text: '  Hari', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onPrimaryContainer.withValues(alpha: 0.8))),
-                  ]),
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$daysLeft',
+                        style: Theme.of(context).textTheme.displayMedium
+                            ?.copyWith(color: scheme.primary),
+                      ),
+                      TextSpan(
+                        text: '  Hari',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             )
           else
             Text(
               _daysLabel(daysLeft),
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: scheme.onPrimaryContainer),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(color: scheme.onSurface),
             ),
           const SizedBox(height: 2),
           Row(
             children: [
               if (expiringSoon) ...[
-                Icon(Icons.error_outline_rounded, size: 15, color: StatusColors.danger(brightness)),
+                Icon(
+                  Icons.error_outline_rounded,
+                  size: 15,
+                  color: StatusColors.danger(brightness),
+                ),
                 const SizedBox(width: 5),
               ],
               Expanded(
@@ -285,32 +321,41 @@ class _StatusHeroCard extends StatelessWidget {
                       ? 'Tanggal berakhir belum diatur'
                       : 'Berlaku sampai ${formatDate(customer.expiredAt!)}',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: expiringSoon
-                            ? StatusColors.danger(brightness)
-                            : scheme.onPrimaryContainer.withValues(alpha: 0.75),
-                        fontWeight: expiringSoon ? FontWeight.w600 : null,
-                      ),
+                    color: expiringSoon
+                        ? StatusColors.danger(brightness)
+                        : scheme.onSurfaceVariant,
+                    fontWeight: expiringSoon ? FontWeight.w600 : null,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               if (profile?.downloadSpeed != null)
-                _HeroPill(icon: Icons.speed_rounded, text: '${profile!.downloadSpeed} Mbps unduh · ${profile.uploadSpeed} Mbps unggah'),
-              _HeroPill(icon: Icons.account_balance_wallet_outlined, text: 'Saldo ${formatCurrency(customer.balance ?? 0)}'),
+                _HeroPill(
+                  icon: Icons.speed_rounded,
+                  text:
+                      '${profile!.downloadSpeed} Mbps unduh · ${profile.uploadSpeed} Mbps unggah',
+                ),
+              _HeroPill(
+                icon: Icons.account_balance_wallet_outlined,
+                text: 'Saldo ${formatCurrency(customer.balance ?? 0)}',
+              ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RenewalScreen())),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const RenewalScreen()),
+                  ),
                   icon: const Icon(Icons.event_repeat_rounded, size: 18),
                   label: const Text('Perpanjang'),
                 ),
@@ -320,10 +365,14 @@ class _StatusHeroCard extends StatelessWidget {
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(0, 48),
-                    foregroundColor: scheme.onPrimaryContainer,
-                    side: BorderSide(color: scheme.onPrimaryContainer.withValues(alpha: 0.35)),
+                    foregroundColor: scheme.primary,
+                    side: BorderSide(
+                      color: scheme.primary.withValues(alpha: 0.40),
+                    ),
                   ),
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TopupScreen())),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const TopupScreen()),
+                  ),
                   icon: const Icon(Icons.add_card_rounded, size: 18),
                   label: const Text('Isi Saldo'),
                 ),
@@ -354,19 +403,22 @@ class _HeroPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
-        color: scheme.onPrimaryContainer.withValues(alpha: 0.08),
+        color: scheme.onSurfaceVariant.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadius.control),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: scheme.onPrimaryContainer),
+          Icon(icon, size: 16, color: scheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
               text,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -384,19 +436,32 @@ class _StatusChip extends StatelessWidget {
     final brightness = Theme.of(context).brightness;
     final scheme = Theme.of(context).colorScheme;
     final active = status.toUpperCase() == 'ACTIVE';
-    final color = active ? StatusColors.success(brightness) : StatusColors.danger(brightness);
+    final color = active
+        ? StatusColors.success(brightness)
+        : StatusColors.danger(brightness);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-      decoration: BoxDecoration(color: scheme.surface, borderRadius: BorderRadius.circular(AppRadius.pill)),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(active ? Icons.check_circle_rounded : Icons.pause_circle_rounded, size: 13, color: color),
+          Icon(
+            active ? Icons.check_circle_rounded : Icons.pause_circle_rounded,
+            size: 13,
+            color: color,
+          ),
           const SizedBox(width: 5),
           Text(
             active ? 'Aktif' : status,
-            style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 11.5),
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w700,
+              fontSize: 11.5,
+            ),
           ),
         ],
       ),
@@ -429,29 +494,44 @@ class _AccountDetailCard extends StatelessWidget {
                 Expanded(
                   child: StatBlock(
                     label: 'ID Pelanggan',
-                    value: customer.customerId?.isNotEmpty == true ? customer.customerId! : customer.username,
+                    value: customer.customerId?.isNotEmpty == true
+                        ? customer.customerId!
+                        : customer.username,
                   ),
                 ),
-                Expanded(child: StatBlock(label: 'Username', value: customer.username)),
+                Expanded(
+                  child: StatBlock(label: 'Username', value: customer.username),
+                ),
               ],
             ),
             if (profile?.price != null) ...[
               const SizedBox(height: 14),
-              StatBlock(label: 'Harga Paket', value: '${formatCurrency(profile!.price!)} / bulan'),
+              StatBlock(
+                label: 'Harga Paket',
+                value: '${formatCurrency(profile!.price!)} / bulan',
+              ),
             ],
             const Divider(height: 26),
             Row(
               children: [
                 Icon(
-                  autoRenewal ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                  autoRenewal
+                      ? Icons.check_circle_rounded
+                      : Icons.radio_button_unchecked_rounded,
                   size: 16,
-                  color: autoRenewal ? StatusColors.success(Theme.of(context).brightness) : scheme.onSurfaceVariant,
+                  color: autoRenewal
+                      ? StatusColors.success(Theme.of(context).brightness)
+                      : scheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    autoRenewal ? 'Perpanjangan otomatis aktif' : 'Perpanjangan otomatis nonaktif',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    autoRenewal
+                        ? 'Perpanjangan otomatis aktif'
+                        : 'Perpanjangan otomatis nonaktif',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],
@@ -461,12 +541,18 @@ class _AccountDetailCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.location_on_outlined, size: 16, color: scheme.onSurfaceVariant),
+                  Icon(
+                    Icons.location_on_outlined,
+                    size: 16,
+                    color: scheme.onSurfaceVariant,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       customer.address!,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ],
@@ -497,29 +583,71 @@ class _QuickMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _QuickMenuItem(Icons.receipt_long_rounded, 'Tagihan', FeatureColors.invoice, () => onNavigateToTab(1)),
-      _QuickMenuItem(Icons.router_rounded, 'WiFi', FeatureColors.wifi, () => _push(context, const WifiScreen())),
-      _QuickMenuItem(Icons.support_agent_rounded, 'Tiket', FeatureColors.ticket, () => _push(context, const TicketsScreen())),
-      _QuickMenuItem(Icons.account_balance_wallet_rounded, 'Top Up', FeatureColors.topup,
-          () => _push(context, const TopupScreen())),
-      _QuickMenuItem(Icons.event_repeat_rounded, 'Perpanjang', FeatureColors.renewal,
-          () => _push(context, const RenewalScreen())),
-      _QuickMenuItem(Icons.trending_up_rounded, 'Upgrade', FeatureColors.upgrade,
-          () => _push(context, const UpgradeScreen())),
-      _QuickMenuItem(Icons.volunteer_activism_rounded, 'Ajak Teman', FeatureColors.referral,
-          () => _push(context, const ReferralScreen())),
-      _QuickMenuItem(Icons.network_check_rounded, 'Speed Test', FeatureColors.speedtest,
-          () => _push(context, const SpeedtestScreen())),
+      _QuickMenuItem(
+        Icons.receipt_long_rounded,
+        'Tagihan',
+        FeatureColors.invoice,
+        () => onNavigateToTab(1),
+      ),
+      _QuickMenuItem(
+        Icons.router_rounded,
+        'WiFi',
+        FeatureColors.wifi,
+        () => _push(context, const WifiScreen()),
+      ),
+      _QuickMenuItem(
+        Icons.support_agent_rounded,
+        'Tiket',
+        FeatureColors.ticket,
+        () => _push(context, const TicketsScreen()),
+      ),
+      _QuickMenuItem(
+        Icons.account_balance_wallet_rounded,
+        'Top Up',
+        FeatureColors.topup,
+        () => _push(context, const TopupScreen()),
+      ),
+      _QuickMenuItem(
+        Icons.event_repeat_rounded,
+        'Perpanjang',
+        FeatureColors.renewal,
+        () => _push(context, const RenewalScreen()),
+      ),
+      _QuickMenuItem(
+        Icons.trending_up_rounded,
+        'Upgrade',
+        FeatureColors.upgrade,
+        () => _push(context, const UpgradeScreen()),
+      ),
+      _QuickMenuItem(
+        Icons.volunteer_activism_rounded,
+        'Ajak Teman',
+        FeatureColors.referral,
+        () => _push(context, const ReferralScreen()),
+      ),
+      _QuickMenuItem(
+        Icons.network_check_rounded,
+        'Speed Test',
+        FeatureColors.speedtest,
+        () => _push(context, const SpeedtestScreen()),
+      ),
     ];
 
-    return GridView.count(
-      crossAxisCount: 4,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 6,
-      crossAxisSpacing: 4,
-      childAspectRatio: 0.76,
-      children: items.map((item) => _QuickMenuTile(item: item)).toList(),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final itemWidth = (constraints.maxWidth - 12) / 4;
+        return Wrap(
+          spacing: 4,
+          runSpacing: 4,
+          children: [
+            for (final item in items)
+              SizedBox(
+                width: itemWidth,
+                child: _QuickMenuTile(item: item),
+              ),
+          ],
+        );
+      },
     );
   }
 
@@ -543,7 +671,7 @@ class _QuickMenuTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             FeatureIconTile(icon: item.icon, accent: item.accent),
-            const SizedBox(height: 8),
+            const SizedBox(height: 5),
             Text(
               item.label,
               textAlign: TextAlign.center,
@@ -570,7 +698,9 @@ class _UnpaidInvoiceCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final brightness = Theme.of(context).brightness;
     final overdue = invoice.isOverdue;
-    final accentColor = overdue ? StatusColors.danger(brightness) : StatusColors.warning(brightness);
+    final accentColor = overdue
+        ? StatusColors.danger(brightness)
+        : StatusColors.warning(brightness);
 
     // A plain card like the rest of the page: the status reads from the
     // colored icon and label, and the brand button stays the only filled
@@ -593,26 +723,36 @@ class _UnpaidInvoiceCard extends StatelessWidget {
                 color: accentColor,
               ),
               const SizedBox(width: 7),
-              Text(
-                overdue ? 'Tagihan terlambat' : 'Tagihan belum dibayar',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(color: accentColor),
+              Expanded(
+                child: Text(
+                  overdue ? 'Tagihan terlambat' : 'Tagihan belum dibayar',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(color: accentColor),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           Text(
             formatCurrency(invoice.amount),
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: scheme.onSurface),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(color: scheme.onSurface),
           ),
           const SizedBox(height: 3),
           Text(
             'Jatuh tempo ${formatDate(invoice.dueDate)} · ${invoice.invoiceNumber}',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 14),
           FilledButton(
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => InvoiceDetailScreen(invoice: invoice)),
+              MaterialPageRoute(
+                builder: (_) => InvoiceDetailScreen(invoice: invoice),
+              ),
             ),
             child: const Text('Lihat & Bayar'),
           ),
@@ -628,7 +768,11 @@ class _UnpaidInvoiceCard extends StatelessWidget {
 /// anyway. Usage has no progress bar: these packages carry no quota, and a
 /// bar would invent a limit the customer does not have.
 class _ConnectionCard extends StatelessWidget {
-  const _ConnectionCard({required this.data, required this.pppoeUsername, required this.lastUpdated});
+  const _ConnectionCard({
+    required this.data,
+    required this.pppoeUsername,
+    required this.lastUpdated,
+  });
   final DashboardData data;
   final String pppoeUsername;
   final DateTime? lastUpdated;
@@ -637,8 +781,12 @@ class _ConnectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final brightness = Theme.of(context).brightness;
-    final onlineColor = data.isOnline ? StatusColors.success(brightness) : StatusColors.danger(brightness);
-    final sessionDuration = data.sessionStartTime != null ? DateTime.now().difference(data.sessionStartTime!) : null;
+    final onlineColor = data.isOnline
+        ? StatusColors.success(brightness)
+        : StatusColors.danger(brightness);
+    final sessionDuration = data.sessionStartTime != null
+        ? DateTime.now().difference(data.sessionStartTime!)
+        : null;
 
     return Card(
       child: Padding(
@@ -648,32 +796,47 @@ class _ConnectionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(width: 9, height: 9, decoration: BoxDecoration(color: onlineColor, shape: BoxShape.circle)),
+                Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    color: onlineColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
                 const SizedBox(width: 9),
                 Expanded(
                   child: Text(
                     data.isOnline ? 'PPPoE terhubung' : 'PPPoE terputus',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: onlineColor),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleSmall?.copyWith(color: onlineColor),
                   ),
                 ),
                 if (lastUpdated != null)
                   Text(
                     'Diperbarui ${formatRelativeTime(lastUpdated!)}',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
               ],
             ),
             const SizedBox(height: 14),
             Row(
               children: [
-                Expanded(child: StatBlock(label: 'Akun PPPoE', value: pppoeUsername)),
+                Expanded(
+                  child: StatBlock(label: 'Akun PPPoE', value: pppoeUsername),
+                ),
                 Expanded(
                   child: StatBlock(
                     label: 'Alamat IP',
                     // Online with no address means the router answered but the
                     // session carried none — saying so beats a bare dash that
                     // reads like the app failed to load.
-                    value: data.ipAddress ?? (data.isOnline ? 'Belum terbaca' : 'Tidak aktif'),
+                    value:
+                        data.ipAddress ??
+                        (data.isOnline ? 'Belum terbaca' : 'Tidak aktif'),
                   ),
                 ),
               ],
@@ -682,13 +845,17 @@ class _ConnectionCard extends StatelessWidget {
               const SizedBox(height: 14),
               StatBlock(
                 label: 'Terhubung selama',
-                value: sessionDuration != null ? formatDuration(sessionDuration) : 'Belum terbaca',
+                value: sessionDuration != null
+                    ? formatDuration(sessionDuration)
+                    : 'Belum terbaca',
               ),
             ],
             const Divider(height: 26),
             Text(
               'Pemakaian bulan ini',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: 10),
             Row(
