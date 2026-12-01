@@ -227,7 +227,7 @@ class _WlanCard extends StatelessWidget {
               onPressed: () => showWifiEditSheet(context, wlan),
               style: OutlinedButton.styleFrom(
                 // 44dp is the floor for something a thumb has to hit.
-                minimumSize: const Size(68, 44),
+                minimumSize: const Size(68, 48),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 foregroundColor: accent.of(brightness),
                 side: BorderSide(color: accent.of(brightness).withValues(alpha: 0.5)),

@@ -117,6 +117,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Row(
                 children: [
                   IconButton(
+                    tooltip: 'Bulan sebelumnya',
                     onPressed: () {
                       _period = _shiftMonth(-1);
                       _load();
@@ -129,6 +130,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ),
                   IconButton(
+                    tooltip: 'Bulan berikutnya',
                     onPressed: () {
                       _period = _shiftMonth(1);
                       _load();

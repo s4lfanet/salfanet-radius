@@ -306,6 +306,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                 child: Row(
                   children: [
                     IconButton(
+                      tooltip: 'Lampirkan file',
                       onPressed: _sending ? null : _attach,
                       icon: Badge(isLabelVisible: _replyFiles.isNotEmpty, label: Text('${_replyFiles.length}'), child: const Icon(Icons.attach_file_rounded)),
                     ),

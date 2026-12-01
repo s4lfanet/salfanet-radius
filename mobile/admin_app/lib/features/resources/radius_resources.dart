@@ -78,7 +78,7 @@ class _FreeradiusScreenState extends State<FreeradiusScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('FreeRADIUS'),
-        actions: [const GuideAction(), IconButton(icon: const Icon(Icons.refresh_rounded), onPressed: _load)],
+        actions: [const GuideAction(), IconButton(tooltip: 'Muat ulang', icon: const Icon(Icons.refresh_rounded), onPressed: _load)],
       ),
       body: s == null
           ? (_error != null ? ErrorView(message: _error!, onRetry: _load) : const LoadingView())

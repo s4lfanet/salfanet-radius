@@ -101,6 +101,7 @@ class _WifiEditSheetState extends State<_WifiEditSheet> {
                   labelText: 'Password Baru (opsional)',
                   helperText: 'Kosongkan jika tidak ingin mengubah password',
                   suffixIcon: IconButton(
+                    tooltip: _obscure ? 'Tampilkan sandi' : 'Sembunyikan sandi',
                     icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   ),

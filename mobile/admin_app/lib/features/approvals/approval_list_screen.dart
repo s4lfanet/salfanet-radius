@@ -120,7 +120,7 @@ class _View extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => _reject(context, p, u),
-                      style: OutlinedButton.styleFrom(foregroundColor: context.tone(Tone.danger), minimumSize: const Size(0, 40)),
+                      style: OutlinedButton.styleFrom(foregroundColor: context.tone(Tone.danger), minimumSize: const Size(0, 48)),
                       child: const Text('Tolak'),
                     ),
                   ),
@@ -131,7 +131,7 @@ class _View extends StatelessWidget {
                       style: FilledButton.styleFrom(
                         backgroundColor: context.tone(Tone.success),
                         foregroundColor: onColor(context.tone(Tone.success)),
-                        minimumSize: const Size(0, 40),
+                        minimumSize: const Size(0, 48),
                       ),
                       child: const Text('Setujui'),
                     ),

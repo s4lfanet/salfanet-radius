@@ -478,13 +478,13 @@ class _AgentHistoryScreenState extends State<AgentHistoryScreen> {
         children: [
           Row(
             children: [
-              IconButton(icon: const Icon(Icons.chevron_left_rounded), onPressed: () => _shift(-1)),
+              IconButton(tooltip: 'Bulan sebelumnya', icon: const Icon(Icons.chevron_left_rounded), onPressed: () => _shift(-1)),
               Expanded(
                 child: Center(
                   child: Text(formatDate(_month).split(' ').skip(1).join(' '), style: const TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ),
-              IconButton(icon: const Icon(Icons.chevron_right_rounded), onPressed: () => _shift(1)),
+              IconButton(tooltip: 'Bulan berikutnya', icon: const Icon(Icons.chevron_right_rounded), onPressed: () => _shift(1)),
             ],
           ),
           if (_error != null) Text(_error!, style: TextStyle(color: context.tone(Tone.danger))),

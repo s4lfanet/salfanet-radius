@@ -66,6 +66,7 @@ class _OtpScreenState extends State<OtpScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          tooltip: 'Kembali',
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.read<AuthProvider>().cancelOtp(),
         ),

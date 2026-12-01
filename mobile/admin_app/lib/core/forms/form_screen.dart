@@ -469,6 +469,7 @@ class _FormScreenState extends State<FormScreen> {
             f,
             suffix: isPassword
                 ? IconButton(
+                    tooltip: hidden ? 'Tampilkan' : 'Sembunyikan',
                     icon: Icon(hidden ? Icons.visibility_rounded : Icons.visibility_off_rounded),
                     onPressed: () => setState(() => hidden ? _revealed.add(f.key) : _revealed.remove(f.key)),
                   )
