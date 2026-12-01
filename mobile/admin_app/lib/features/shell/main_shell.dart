@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/guides/guides.dart';
 import '../../core/update/app_updater.dart';
+import '../../core/widgets/adaptive_nav.dart';
 
 import '../auth/auth_provider.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -64,18 +65,12 @@ class _MainShellState extends State<MainShell> {
     final user = context.watch<AuthProvider>().user;
     final tabs = [for (final t in _tabs) if (user?.can(t.$3) ?? true) t];
     final index = _index.clamp(0, tabs.length - 1);
-    return Scaffold(
+    return adaptiveNavScaffold(
+      context: context,
       body: IndexedStack(index: index, children: [for (final t in tabs) t.$1]),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
-        child: NavigationBar(
-          height: 64,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          selectedIndex: index,
-          onDestinationSelected: (i) => setState(() => _index = i),
-          destinations: [for (final t in tabs) t.$2],
-        ),
-      ),
+      index: index,
+      onSelected: (i) => setState(() => _index = i),
+      destinations: [for (final t in tabs) t.$2],
     );
   }
 }
