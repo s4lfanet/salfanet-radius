@@ -102,7 +102,7 @@ export default function CollectorDashboardPage() {
       ) : (
         <div className={cn('grid gap-4 lg:grid-cols-5 lg:items-start transition-opacity', loading && 'opacity-60')}>
           {/* Focal point: what is still to collect this month. */}
-          <section className={cn(ui.card, 'p-5 lg:col-span-3')} aria-labelledby="billing-title">
+          <section className={cn(ui.card, 'salfanet-featured p-4 sm:p-5 lg:col-span-3')} aria-labelledby="billing-title">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 id="billing-title" className="text-sm font-semibold text-foreground capitalize">Tagihan {month}</h3>
@@ -113,7 +113,7 @@ export default function CollectorDashboardPage() {
 
             <div className="mt-4">
               <p className="text-xs font-medium text-muted-foreground">Belum dibayar</p>
-              <p className={cn('text-3xl font-extrabold tracking-tight', s.unpaid_amount > 0 ? toneText('red') : 'text-foreground')}>
+              <p className={cn('text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight', s.unpaid_amount > 0 ? toneText('red') : 'text-foreground')}>
                 {fmtRp(s.unpaid_amount)}
               </p>
               <p className="text-sm text-muted-foreground">{s.unpaid_count} tagihan</p>

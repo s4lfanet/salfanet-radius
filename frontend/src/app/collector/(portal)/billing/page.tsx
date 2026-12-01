@@ -506,7 +506,7 @@ export default function CollectorBillingPage() {
         )}
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter tagihan">
+      <div className="flex gap-2 flex-wrap pb-1 lg:pb-0" role="group" aria-label="Filter tagihan">
         {[
           { key: 'unpaid', label: 'Belum bayar' },
           { key: 'paid', label: 'Lunas' },

@@ -76,7 +76,7 @@ export default function CollectorLoginPage() {
   return (
     <div className="min-h-dvh flex flex-col lg:flex-row bg-background">
       {/* Mobile brand header */}
-      <div className="lg:hidden bg-gradient-to-br from-blue-600 to-indigo-600 px-6 pt-10 pb-8 flex-shrink-0">
+      <div className="lg:hidden bg-brand-600 px-6 pt-10 pb-8 flex-shrink-0">
         <span className="text-xs font-semibold text-blue-100">Portal Kolektor</span>
         <h1 className="text-3xl font-extrabold text-white mt-1 leading-tight">{companyName}</h1>
         <p className="text-sm text-blue-50/90 mt-2 leading-relaxed">
@@ -156,7 +156,7 @@ export default function CollectorLoginPage() {
       </div>
 
       {/* Right panel: what this portal is for */}
-      <div className="hidden lg:flex flex-1 bg-gradient-to-br from-slate-100 via-white to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900 items-center justify-center px-12 py-8">
+      <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8">
         <div className="max-w-lg w-full">
           <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Portal Kolektor</span>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mt-2 mb-1 text-foreground">{companyName}</h1>

@@ -118,7 +118,7 @@ export default function TechnicianDashboardPage() {
   };
 
   return (
-    <div className="p-4 lg:p-6 space-y-4">
+    <div className="salfanet-workspace salfanet-monitoring p-4 lg:p-6 space-y-4">
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
@@ -127,11 +127,11 @@ export default function TechnicianDashboardPage() {
           { label: t('technician.activeTasks'), value: stats.active, icon: AlertTriangle, color: 'text-[#00bcd4] dark:text-brand-500', bg: 'bg-cyan-500/10 dark:bg-brand-500/10', border: 'border-cyan-200 dark:border-brand-500/20' },
           { label: t('technician.completedTasks'), value: stats.completed, icon: CheckCircle2, color: 'text-green-500', bg: 'bg-green-500/10', border: 'border-green-200 dark:border-green-500/20' },
         ].map(({ label, value, icon: Icon, color, bg, border }) => (
-          <div key={label} className={`bg-card ${border} border rounded-2xl p-4 transition`}>
+          <div key={label} className={`salfanet-monitoring-card bg-card ${border} border rounded-xl p-4`}>
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground mb-1">{label}</p>
-                <p className="text-2xl font-bold text-foreground">{value}</p>
+                <p className="text-2xl font-semibold tabular-nums text-foreground">{value}</p>
               </div>
               <div className={`p-2.5 ${bg} rounded-xl`}>
                 <Icon className={`w-5 h-5 ${color}`} />
@@ -223,7 +223,7 @@ export default function TechnicianDashboardPage() {
                   <button
                     onClick={() => handleAction(ticket.id, 'claim')}
                     disabled={actionLoading === ticket.id}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-brand-500 to-cyber-teal text-black text-xs font-bold rounded-xl hover:brightness-110 transition disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:brightness-110 transition disabled:opacity-50"
                   >
                     {actionLoading === ticket.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                     {t('technician.takeTask')}
@@ -233,7 +233,7 @@ export default function TechnicianDashboardPage() {
                   <button
                     onClick={() => handleAction(ticket.id, 'update_status', 'RESOLVED')}
                     disabled={actionLoading === ticket.id}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs font-bold rounded-xl hover:brightness-110 transition disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-2 bg-emerald-700 text-white text-sm font-semibold rounded-xl hover:brightness-110 transition disabled:opacity-50"
                   >
                     {actionLoading === ticket.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                     Selesaikan

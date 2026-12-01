@@ -238,7 +238,7 @@ export default function CollectorCustomersPage() {
             </button>
           )}
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-1 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter status">
+        <div className="flex gap-2 flex-wrap pb-1 lg:pb-0" role="group" aria-label="Filter status">
           {STATUS.map((s) => (
             <button key={s.key} type="button" aria-pressed={status === s.key} onClick={() => setStatus(s.key)} className={chipClass(status === s.key)}>
               {s.label} <span className="opacity-75">{counts[s.key]}</span>
