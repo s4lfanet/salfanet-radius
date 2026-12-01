@@ -637,7 +637,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   )}>
                     <Icon className="w-5 h-5" />
                   </span>
-                  <span className="text-[10px] font-bold tracking-wide leading-none text-center">{label}</span>
+                  <span className="text-[11px] font-semibold leading-snug text-center">{label}</span>
                 </button>
               );
             })}

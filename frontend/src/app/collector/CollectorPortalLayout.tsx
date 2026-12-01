@@ -250,7 +250,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex flex-col items-center justify-center gap-0.5 h-16 text-[10px] font-medium focus-visible:outline-none focus-visible:bg-muted',
+                  'flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-medium focus-visible:outline-none focus-visible:bg-muted',
                   active ? 'text-blue-700 dark:text-blue-400' : 'text-muted-foreground',
                 )}
               >
@@ -266,7 +266,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
             className={cn(
-              'flex flex-col items-center justify-center gap-0.5 h-16 text-[10px] font-medium focus-visible:outline-none focus-visible:bg-muted',
+              'flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-medium focus-visible:outline-none focus-visible:bg-muted',
               SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-blue-700 dark:text-blue-400' : 'text-muted-foreground',
             )}
           >
