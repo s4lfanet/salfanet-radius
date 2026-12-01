@@ -13,6 +13,10 @@ on:
         description: 'Publish APKs to the "apk-latest" GitHub Release'
         type: boolean
         default: true
+      update_goldens:
+        description: 'Hanya buat ulang baseline golden shared_ui (tanpa build APK)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,11 +39,23 @@ jobs:
         working-directory: mobile/shared_ui
         run: flutter analyze
       - name: Test
+        if: ${{ inputs.update_goldens != true }}
         working-directory: mobile/shared_ui
         run: flutter test
+      - name: Perbarui baseline golden
+        if: ${{ inputs.update_goldens == true }}
+        working-directory: mobile/shared_ui
+        run: flutter test --update-goldens
+      - name: Unggah baseline golden
+        if: ${{ inputs.update_goldens == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: shared-ui-goldens
+          path: mobile/shared_ui/test/goldens/*.png
 
   build:
     needs: shared_ui
+    if: ${{ inputs.update_goldens != true }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

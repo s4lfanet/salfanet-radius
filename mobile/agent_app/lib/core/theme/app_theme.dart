@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+export 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show RoleIconTile;
 
 /// Agent app: petrol teal on cool grey with an amber signal colour for money.
 ///
@@ -418,28 +419,6 @@ String statusLabel(String status) {
     'closed': 'Ditutup',
   };
   return labels[status.toLowerCase()] ?? status;
-}
-
-/// The app's repeated identity motif (DESIGN.md "Motif"): a tinted
-/// rounded-square holding an icon in its tone.
-class RoleIconTile extends StatelessWidget {
-  const RoleIconTile({super.key, required this.icon, required this.color, this.size = 42});
-  final IconData icon;
-  final Color color;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.16 : 0.10),
-        borderRadius: BorderRadius.circular(size * 0.3),
-      ),
-      child: Icon(icon, color: color, size: size * 0.5),
-    );
-  }
 }
 
 /// Second motif: a small muted label over a large bold figure.
