@@ -114,7 +114,7 @@ export default function EVoucherPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 bg-[#281441]/80 border border-border rounded-xl  mb-3 backdrop-blur-md">
             <Wifi className="w-7 h-7 text-primary drop-" />
           </div>
-          <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-white to-pink-500 drop-">Beli Voucher WiFi</h1>
+          <h1 className="salfanet-page-title">Beli Voucher WiFi</h1>
           <p className="text-sm text-muted-foreground/80 tracking-wide">Pilih paket sesuai kebutuhan Anda</p>
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function EVoucherPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Packages */}
           <div className="lg:col-span-2">
-            <h2 className="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-white mb-4 flex items-center gap-2 drop-">
+            <h2 className="text-base font-bold mb-4 flex items-center gap-2 text-foreground">
               <Zap className="w-5 h-5 text-brand-500 drop-" />
               Paket Tersedia
             </h2>

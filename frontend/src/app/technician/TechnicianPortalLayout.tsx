@@ -240,6 +240,7 @@ function TechSidebar({
 
       <aside
         className={cn(
+          'salfanet-portal-sidebar',
           'fixed top-0 left-0 h-dvh z-50 transition duration-300 ease-in-out',
           'w-64 bg-sidebar border-r border-sidebar-border',
           'shadow-[5px_0_20px_rgba(0,0,0,0.25)]',
@@ -478,7 +479,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-dvh flex flex-col">
         {/* Desktop Header */}
-        <header className="hidden lg:block sticky top-0 z-20 bg-background/80 border-b border-border shadow-theme-sm">
+        <header className="salfanet-portal-header hidden lg:block sticky top-0 z-20 bg-background/80 border-b border-border shadow-theme-sm">
           <div className="px-6 py-3 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-foreground">
@@ -509,7 +510,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile Header */}
-        <header className="lg:hidden sticky top-0 z-20 bg-background/95 border-b border-border shadow-theme-sm safe-area-inset-top">
+        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 bg-background/95 border-b border-border shadow-theme-sm safe-area-inset-top">
           <div className="px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button

@@ -618,13 +618,13 @@ export default function AgentDashboardPage() {
   }
 
   return (
-    <div className="p-4 lg:p-6 space-y-5">
+    <div className="salfanet-workspace p-4 lg:p-6 space-y-5">
       {/* Balance Card - Desktop: smaller, Mobile: full */}
-      <div className="bg-gradient-to-r from-primary to-cyan-600 rounded-2xl shadow-lg p-4 lg:p-5 text-white">
+      <div className="salfanet-featured bg-card border border-primary/25 rounded-xl p-4 lg:p-5 text-foreground">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <p className="text-xs lg:text-sm opacity-90 uppercase tracking-wider flex items-center gap-1.5"><Wallet className="w-4 h-4" />{t('agent.portal.yourBalance')}</p>
-            <p className="text-2xl lg:text-3xl font-bold mt-1">{formatCurrency(agent.balance || 0)}</p>
+            <p className="text-sm font-medium text-muted-foreground flex items-center gap-1.5"><Wallet className="w-4 h-4" />{t('agent.portal.yourBalance')}</p>
+            <p className="text-2xl lg:text-3xl font-semibold tabular-nums mt-1">{formatCurrency(agent.balance || 0)}</p>
             {agent.minBalance > 0 && (
               <p className="text-[10px] lg:text-xs opacity-75 mt-1">{t('agent.portal.minBalance')}: {formatCurrency(agent.minBalance)}</p>
             )}
@@ -632,14 +632,14 @@ export default function AgentDashboardPage() {
           <div className="flex gap-2">
             <button
               onClick={() => setShowDepositModal(true)}
-              className="flex items-center px-3 lg:px-4 py-2 bg-card hover:bg-accent text-violet-600 dark:text-primary rounded-xl text-xs lg:text-sm font-bold transition shadow-lg hover:shadow-xl"
+              className="flex items-center px-3 lg:px-4 py-2 bg-primary hover:bg-brand-600 text-primary-foreground rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               {t('agent.portal.deposit')}
             </button>
             <button
               onClick={() => loadDashboard()}
-              className="flex items-center justify-center px-3 py-2 bg-card hover:bg-accent text-violet-600 dark:text-primary rounded-xl transition shadow-lg hover:shadow-xl min-w-[40px]"
+              className="flex items-center justify-center px-3 py-2 bg-card border border-border hover:bg-muted text-foreground rounded-lg transition-colors min-w-[40px]"
             >
               <RefreshCcw className="h-4 w-4" />
             </button>
@@ -813,7 +813,7 @@ export default function AgentDashboardPage() {
           <button
             onClick={handleGenerate}
             disabled={generating || !selectedProfile}
-            className="mt-4 w-full flex items-center justify-center px-4 py-3 bg-gradient-to-r from-primary to-cyan-600 hover:from-violet-700 hover:to-cyan-700 text-white text-sm font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+            className="mt-4 w-full flex items-center justify-center px-4 py-3 bg-primary hover:bg-brand-600 text-primary-foreground text-sm font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
           >
             {generating ? (
               <>
@@ -1176,7 +1176,7 @@ export default function AgentDashboardPage() {
                   (depositMode === 'gateway' && paymentGateways.length === 0) ||
                   (depositMode === 'manual' && adminBankAccounts.length === 0)
                 }
-                className="px-4 py-2 text-sm font-bold bg-gradient-to-r from-primary to-cyan-600 hover:from-violet-700 hover:to-cyan-700 text-white rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
+                className="px-4 py-2 text-sm font-bold bg-primary hover:bg-brand-600 text-primary-foreground rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
               >
                 {creatingDeposit || creatingManualDeposit || uploadingProof ? (
                   <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin inline-block mr-2"></div>{t('agent.portal.processing')}...</>

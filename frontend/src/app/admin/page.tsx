@@ -350,11 +350,11 @@ export default function AdminDashboard() {
     <div className="bg-background relative">
       <AdminBackgroundGlow />
 
-      <div className="relative z-10 space-y-6 pb-8">
+      <div className="salfanet-overview relative z-10 space-y-6 pb-8">
             {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400">
+            <h1 className="salfanet-page-title">
               {t('dashboard.title')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-2 mt-1">
@@ -405,8 +405,6 @@ export default function AdminDashboard() {
             {statCards.map((card) => {
               const inner = (
                 <>
-                  {/* Background glow */}
-                  <div className={`absolute -top-8 -right-8 w-24 h-24 ${card.bgGlow} rounded-full blur-2xl opacity-50 group-hover:opacity-80 transition-opacity`} />
                   <div className="relative flex items-center justify-between gap-2 min-w-0">
                     <div className="flex-1 min-w-0">
                       <p className="text-[11px] sm:text-xs font-medium text-muted-foreground line-clamp-2 leading-snug" title={card.title}>
@@ -428,7 +426,7 @@ export default function AdminDashboard() {
                   </div>
                 </>
               );
-              const cls = 'relative bg-card/60 rounded-xl border border-white/10 p-3 hover:border-white/20 transition group overflow-hidden';
+              const cls = 'salfanet-overview-card relative rounded-xl p-3 hover:border-primary/40 transition-colors overflow-hidden';
               return card.href ? (
                 <a key={card.title} href={card.href} className={cls}>{inner}</a>
               ) : (
@@ -440,28 +438,15 @@ export default function AdminDashboard() {
 
         {/* Charts + Activities Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* User Status Pie Chart */}
-          <ChartCard
-            title={t('dashboard.customerStatus')}
-            subtitle={t('dashboard.pppoeUsers')}
-            action={<PieChartIcon className="w-4 h-4 text-muted-foreground" />}
-          >
-            <UserStatusPieChart
-              data={analyticsData?.users?.byStatus || []}
-              loading={analyticsLoading}
-              height={220}
-            />
-          </ChartCard>
-
           {/* Upcoming / Overdue Invoices */}
-          <div className="bg-card/60 rounded-xl border border-white/10 flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-3 border-b border-white/10">
+          <div className="bg-card/60 rounded-xl border border-border flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between p-3 border-b border-border">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-pink-500/10 border border-pink-500/20">
                   <CalendarClock className="w-3.5 h-3.5 text-pink-500" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-semibold text-foreground">Tagihan Jatuh Tempo</h2>
+                  <h2 className="text-xs font-semibold text-foreground">Perlu Tindakan</h2>
                   <p className="text-xs text-muted-foreground">
                     {stats?.upcomingInvoices?.length
                       ? `${stats.upcomingInvoices.length} pelanggan (H-7 s/d jatuh tempo)`
@@ -471,7 +456,7 @@ export default function AdminDashboard() {
               </div>
               <a
                 href="/admin/invoices"
-                className="text-[10px] text-pink-500 hover:text-pink-500/80 transition-colors"
+                className="text-xs text-brand-700 hover:underline dark:text-brand-300"
               >
                 Lihat semua
               </a>
@@ -519,9 +504,22 @@ export default function AdminDashboard() {
             </div>
           </div>
 
+          {/* User Status Pie Chart */}
+          <ChartCard
+            title={t('dashboard.customerStatus')}
+            subtitle={t('dashboard.pppoeUsers')}
+            action={<PieChartIcon className="w-4 h-4 text-muted-foreground" />}
+          >
+            <UserStatusPieChart
+              data={analyticsData?.users?.byStatus || []}
+              loading={analyticsLoading}
+              height={220}
+            />
+          </ChartCard>
+
           {/* Payment Activity Log */}
-          <div className="bg-card/60 rounded-xl border border-white/10 flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-3 border-b border-white/10">
+          <div className="bg-card/60 rounded-xl border border-border flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between p-3 border-b border-border">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-success/10 border border-success/20">
                   <Wallet className="w-3.5 h-3.5 text-success" />
@@ -577,7 +575,7 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 gap-4">
 
           {/* Agent Voucher Sales */}
-          <div className="bg-card/60 rounded-xl border border-white/10 p-3 sm:p-4">
+          <div className="bg-card/60 rounded-xl border border-border p-3 sm:p-4">
             <div className="flex items-center justify-between mb-3 min-w-0">
               <div>
                 <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -618,7 +616,7 @@ export default function AdminDashboard() {
                     </span>
                   </div>
                 ))}
-                <div className="flex items-center justify-between p-2 border-t border-white/10 mt-1">
+                <div className="flex items-center justify-between p-2 border-t border-border mt-1">
                   <span className="text-[10px] text-muted-foreground">{t('dashboard.agentTotalRevenue')}</span>
                   <span className="text-xs font-bold text-primary">
                     {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(agentSalesTotal.revenue)}
@@ -631,8 +629,8 @@ export default function AdminDashboard() {
 
         {/* New Customers This Month */}
         <div className="grid grid-cols-1 gap-4">
-          <div className="bg-card/60 rounded-xl border border-white/10 overflow-hidden">
-            <div className="flex items-center justify-between p-3 sm:p-4 border-b border-white/10 min-w-0">
+          <div className="bg-card/60 rounded-xl border border-border overflow-hidden">
+            <div className="flex items-center justify-between p-3 sm:p-4 border-b border-border min-w-0">
               <div>
                 <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
                   <UserPlus className="w-4 h-4 text-primary" />
@@ -658,7 +656,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="border-b border-white/10">
+                    <tr className="border-b border-border">
                       <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('dashboard.customerName')}</th>
                       <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">Username</th>
                       <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('dashboard.package')}</th>

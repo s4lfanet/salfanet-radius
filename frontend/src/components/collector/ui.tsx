@@ -32,21 +32,21 @@ const TONE_BG: Record<Tone, string> = {
 export const toneText = (t: Tone) => TONE_TEXT[t];
 
 export const ui = {
-  card: 'rounded-2xl border border-border bg-card',
+  card: 'rounded-xl border border-border bg-card',
   input:
-    'w-full h-[40px] pointer-coarse:h-[44px] rounded-xl border border-border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60',
+    'w-full h-[40px] pointer-coarse:h-[44px] rounded-xl border border-border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
   btnPrimary:
-    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
   btnSecondary:
-    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl border border-border bg-card text-foreground text-xs font-medium hover:bg-muted disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
+    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl border border-border bg-card text-foreground text-xs font-medium hover:bg-muted disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
   iconBtn:
-    'inline-flex items-center justify-center h-[40px] pointer-coarse:h-[44px] w-[40px] pointer-coarse:w-[44px] rounded-xl border border-border bg-card text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
+    'inline-flex items-center justify-center h-[40px] pointer-coarse:h-[44px] w-[40px] pointer-coarse:w-[44px] rounded-xl border border-border bg-card text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 };
 
 /** Segmented filter chip: selected one filled blue, the rest bordered. */
 export function chipClass(active: boolean) {
   return cn(
-    'shrink-0 h-[40px] px-3.5 rounded-xl text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
+    'shrink-0 h-[40px] px-3.5 rounded-xl text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
     active ? 'bg-primary text-primary-foreground' : 'border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground',
   );
 }
@@ -59,7 +59,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
         <h2 className="sr-only">{title}</h2>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

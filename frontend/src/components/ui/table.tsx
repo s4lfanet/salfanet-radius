@@ -51,7 +51,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "bg-cyan-500/5 border-t-2 border-cyan-500/20 font-medium [&>tr]:last:border-b-0",
+        "bg-muted/60 border-t border-border font-medium [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -80,7 +80,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
       data-slot="table-head"
       className={cn(
         "h-11 sm:h-12 px-3 sm:px-4 text-left align-middle",
-        "font-bold text-xs uppercase tracking-wider",
+        "font-semibold text-sm",
         "text-cyan-400",
         "whitespace-nowrap",
         "[&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",

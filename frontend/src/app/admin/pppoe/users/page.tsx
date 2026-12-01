@@ -1521,7 +1521,7 @@ export default function PppoeUsersPage() {
           <div className="flex items-center gap-3">
             <Users className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">{t('pppoe.title')}</h1>
+              <h1 className="salfanet-page-title">{t('pppoe.title')}</h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.subtitle')}</p>
             </div>
             {/* Tombol Kirim Notifikasi di Header */}

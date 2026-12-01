@@ -168,7 +168,7 @@ function DaftarPageInner() {
           <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-green-500/50 ">
             <CheckCircle className="w-8 h-8 text-green-500 drop-" />
           </div>
-          <h2 className="text-xl font-bold bg-gradient-to-r from-green-500 to-brand-500 bg-clip-text text-transparent mb-2">
+          <h2 className="text-xl font-bold mb-2 text-foreground">
             Pendaftaran Berhasil!
           </h2>
           <p className="text-sm text-muted-foreground/80 mb-6">
@@ -205,7 +205,7 @@ function DaftarPageInner() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary to-brand-500 rounded-2xl  mb-4">
             <Wifi className="w-8 h-8 text-white " />
           </div>
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-brand-500 via-white to-pink-500 bg-clip-text text-transparent drop-">
+          <h1 className="salfanet-page-title">
             {companyName}
           </h1>
           <p className="text-sm text-muted-foreground/80 mt-1">Daftar Layanan Internet</p>

@@ -276,7 +276,7 @@ export default function PaymentPage() {
             </div>
 
             {/* Amount */}
-            <div className="bg-gradient-to-br from-primary/20 to-brand-500/20 rounded-xl p-5 text-center border border-border">
+            <div className="salfanet-featured bg-card rounded-xl p-5 text-center border border-border">
               <p className="text-[10px] text-muted-foreground/60 mb-1">Total Tagihan</p>
               <p className="text-3xl font-bold text-brand-500 drop-">{formatCurrency(invoice.amount)}</p>
             </div>
@@ -435,7 +435,7 @@ export default function PaymentPage() {
         {/* Footer */}
         <div className="text-center space-y-1">
           <p className="text-[10px] text-muted-foreground/50">Pembayaran aman didukung oleh</p>
-          <p className="text-xs font-bold bg-gradient-to-r from-brand-500 to-primary bg-clip-text text-transparent">{company?.name || 'ISP Billing'}</p>
+          <p className="text-sm font-semibold text-foreground">{company?.name || 'ISP Billing'}</p>
         </div>
       </div>
 

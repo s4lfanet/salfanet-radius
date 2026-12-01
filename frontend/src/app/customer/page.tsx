@@ -415,14 +415,14 @@ export default function CustomerDashboard() {
   const daysLeft = Math.ceil((expiredDate.getTime() - nowWIB().getTime()) / (1000 * 60 * 60 * 24));
 
   return (
-    <div className="p-3 lg:p-6 w-full space-y-4">
+    <div className="salfanet-workspace p-3 lg:p-6 w-full space-y-4">
       {/* -- Hero Status Card ------------------------------------------- */}
       <div className={`rounded-2xl p-5 relative overflow-hidden ${
         isExpired
-          ? 'bg-card dark:bg-gradient-to-br dark:from-red-900/60 dark:to-slate-900 border-2 border-red-500/40'
+          ? 'bg-card border border-destructive/40'
           : user.status === 'active'
-          ? 'bg-card dark:bg-gradient-to-br dark:from-cyan-900/50 dark:to-slate-900 border-2 border-primary/40 dark:border-cyan-500/30'
-          : 'bg-card dark:bg-gradient-to-br dark:from-yellow-900/50 dark:to-slate-900 border-2 border-yellow-500/30'
+          ? 'salfanet-featured bg-card border border-primary/25'
+          : 'bg-card border border-warning/40'
       }`}>
         {/* Decorative circles */}
         <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-foreground/5 pointer-events-none" />
@@ -432,7 +432,7 @@ export default function CustomerDashboard() {
           <div className="flex items-start justify-between mb-3 min-w-0">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary">Selamat Datang</p>
-              <h1 className="text-lg lg:text-xl font-extrabold text-foreground mt-0.5 leading-tight">{user.name}</h1>
+              <h1 className="salfanet-page-title mt-0.5">{user.name}</h1>
               <p className="text-xs text-muted-foreground font-mono">@{user.username}</p>
             </div>
             {isExpired
@@ -447,11 +447,11 @@ export default function CustomerDashboard() {
           {/* Package + expiry info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <div className="bg-foreground/5 rounded-xl p-2.5">
-              <p className="text-[9px] font-bold uppercase tracking-wide text-primary/70 mb-0.5">Paket</p>
+              <p className="text-xs font-medium text-muted-foreground mb-1">Paket</p>
               <p className="text-sm font-bold text-foreground leading-tight">{user.profile.name}</p>
             </div>
             <div className={`rounded-xl p-2.5 ${isExpired ? 'bg-destructive/10' : 'bg-foreground/5'}`}>
-              <p className="text-[9px] font-bold uppercase tracking-wide text-primary/70 mb-0.5">Berlaku S/D</p>
+              <p className="text-xs font-medium text-muted-foreground mb-1">Berlaku S/D</p>
               <p className={`text-sm font-bold leading-tight ${isExpired ? 'text-destructive' : 'text-foreground'}`}>
                 {formatWIB(user.expiredAt, 'd MMM yyyy')}
               </p>
@@ -464,7 +464,7 @@ export default function CustomerDashboard() {
           <div className="flex gap-2">
             <button
               onClick={() => router.push('/customer/renewal')}
-              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-bold rounded-xl transition active:scale-95"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-primary hover:bg-brand-600 text-primary-foreground text-sm font-semibold rounded-xl transition active:scale-95"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Perpanjang
@@ -477,34 +477,6 @@ export default function CustomerDashboard() {
               Tagihan
             </button>
           </div>
-        </div>
-      </div>
-
-      {/* -- Promo Banner Slider ------------------------------------------ */}
-      <PromoBannerSlider />
-
-      {/* -- Quick Actions Grid ------------------------------------------ */}
-      <div>
-        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 px-1">Menu Cepat</p>
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2">
-          {([
-            { name: 'Riwayat',      href: '/customer/history',       icon: Receipt,       color: 'text-primary',  bg: 'bg-primary/10 border-border' },
-            { name: 'WiFi',         href: '/customer/wifi',          icon: Wifi,          color: 'text-blue-600 dark:text-blue-400',    bg: 'bg-blue-500/10 border-blue-500/30' },
-            { name: 'Speed Test',   href: '/customer/speedtest',     icon: Gauge,         color: 'text-cyan-700 dark:text-cyan-300',    bg: 'bg-cyan-500/10 border-cyan-500/30' },
-            { name: 'Bantuan',      href: '/customer/tickets',       icon: MessageSquare, color: 'text-yellow-600 dark:text-yellow-400',  bg: 'bg-yellow-500/10 border-yellow-500/30' },
-            { name: 'Upgrade',      href: '/customer/upgrade',       icon: Package,       color: 'text-orange-600 dark:text-orange-400',  bg: 'bg-orange-500/10 border-orange-500/30' },
-            { name: 'Ajak Teman',   href: '/customer/referral',      icon: Gift,          color: 'text-pink-400',    bg: 'bg-pink-500/10 border-pink-500/30' },
-            { name: 'Profil',       href: '/customer/profile',       icon: User,          color: 'text-slate-400',   bg: 'bg-slate-500/10 border-slate-500/30' },
-          ] as const).map(({ name, href, icon: Icon, color, bg }) => (
-            <button
-              key={href}
-              onClick={() => router.push(href)}
-              className={`flex flex-col items-center justify-center gap-2 py-3 px-2 min-h-[80px] rounded-xl border transition active:scale-95 ${bg}`}
-            >
-              <Icon className={`w-5 h-5 shrink-0 ${color}`} />
-              <span className={`text-[10px] font-bold text-center leading-tight break-words ${color}`}>{name}</span>
-            </button>
-          ))}
         </div>
       </div>
 
@@ -555,6 +527,34 @@ export default function CustomerDashboard() {
           )}
         </div>
       )}
+
+      {/* -- Promo Banner Slider ------------------------------------------ */}
+      <PromoBannerSlider />
+
+      {/* -- Quick Actions Grid ------------------------------------------ */}
+      <div>
+        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 px-1">Menu Cepat</p>
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2">
+          {([
+            { name: 'Riwayat',      href: '/customer/history',       icon: Receipt,       color: 'text-primary',  bg: 'bg-primary/10 border-border' },
+            { name: 'WiFi',         href: '/customer/wifi',          icon: Wifi,          color: 'text-blue-600 dark:text-blue-400',    bg: 'bg-blue-500/10 border-blue-500/30' },
+            { name: 'Speed Test',   href: '/customer/speedtest',     icon: Gauge,         color: 'text-cyan-700 dark:text-cyan-300',    bg: 'bg-cyan-500/10 border-cyan-500/30' },
+            { name: 'Bantuan',      href: '/customer/tickets',       icon: MessageSquare, color: 'text-yellow-600 dark:text-yellow-400',  bg: 'bg-yellow-500/10 border-yellow-500/30' },
+            { name: 'Upgrade',      href: '/customer/upgrade',       icon: Package,       color: 'text-orange-600 dark:text-orange-400',  bg: 'bg-orange-500/10 border-orange-500/30' },
+            { name: 'Ajak Teman',   href: '/customer/referral',      icon: Gift,          color: 'text-pink-400',    bg: 'bg-pink-500/10 border-pink-500/30' },
+            { name: 'Profil',       href: '/customer/profile',       icon: User,          color: 'text-slate-400',   bg: 'bg-slate-500/10 border-slate-500/30' },
+          ] as const).map(({ name, href, icon: Icon, color, bg }) => (
+            <button
+              key={href}
+              onClick={() => router.push(href)}
+              className={`flex flex-col items-center justify-center gap-2 py-3 px-2 min-h-[80px] rounded-xl border transition active:scale-95 ${bg}`}
+            >
+              <Icon className={`w-5 h-5 shrink-0 ${color}`} />
+              <span className={`text-[10px] font-bold text-center leading-tight break-words ${color}`}>{name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* -- ONT/WiFi + All Invoices (desktop 2-col) --------------------- */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
