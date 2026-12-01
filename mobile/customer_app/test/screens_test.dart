@@ -83,6 +83,12 @@ class _Fixtures implements HttpClientAdapter {
       case '/api/customer/me':
         return {'success': true, 'user': _customer};
       case '/api/customer/usage':
+        if (legacyUsage) {
+          return {
+            'success': true,
+            'data': {'download': 3221225472, 'upload': 1073741824, 'total': 4294967296},
+          };
+        }
         return {
           'success': true,
           'data': {
@@ -237,6 +243,7 @@ class _Fixtures implements HttpClientAdapter {
     return {'success': true};
   }
 
+  bool legacyUsage = false;
   final requests = <RequestOptions>[];
   String? failGateway;
 
@@ -408,6 +415,27 @@ void main() {
     expect(find.text('2.0 GB'), findsOneWidget);
     expect(find.text('512.0 MB'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Beranda puts address once with the active plan and accepts monthly API', (tester) async {
+    fixtures.legacyUsage = true;
+    await pump(tester, const MainShell(), false, 320, textScale: 1.3);
+    final address = find.text(_Fixtures._customer['address'] as String);
+    expect(address, findsOneWidget);
+    expect(tester.getTopLeft(address).dy, lessThan(tester.getTopLeft(find.text('Menu Cepat')).dy));
+    expect(find.text('Detail Akun'), findsNothing);
+    expect(find.text('budi.santoso'), findsNothing);
+
+    final historyLink = find.text('Riwayat Pemakaian');
+    await tester.ensureVisible(historyLink);
+    await tester.tap(historyLink);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pemakaian bulan ini'), findsOneWidget);
+    expect(find.text('3.0 GB'), findsOneWidget);
+    expect(find.text('1.0 GB'), findsOneWidget);
+    expect(find.textContaining('Riwayat per sesi belum tersedia'), findsOneWidget);
+    expect(find.text('Gagal memuat data'), findsNothing);
   });
 
   testWidgets('paying an invoice with QRIS stays in the app and shows the QR', (tester) async {
