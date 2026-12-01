@@ -253,7 +253,7 @@ void main() {
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Tagihan'), findsWidgets);
-    await _searchMenu(tester, 'Pembayaran Manual');
+    await _searchMenu(tester, 'Pembayaran Man');
     expect(find.text('Pembayaran Manual'), findsOneWidget);
     await _searchMenu(tester, 'Router');
     expect(find.text('Router / NAS'), findsNothing);
@@ -268,9 +268,9 @@ void main() {
     expect(find.text('Cek Transfer'), findsNothing);
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
-    await _searchMenu(tester, 'Persetujuan');
+    await _searchMenu(tester, 'Persetujua');
     expect(find.text('Persetujuan'), findsOneWidget);
-    await _searchMenu(tester, 'Provider WhatsApp');
+    await _searchMenu(tester, 'Provider W');
     expect(find.text('Provider WhatsApp'), findsNothing);
   });
 
@@ -281,11 +281,11 @@ void main() {
     expect(find.text('Pelanggan Baru'), findsNothing);
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
-    await _searchMenu(tester, 'Template WhatsApp');
+    await _searchMenu(tester, 'Template WhatsA');
     expect(find.text('Template WhatsApp'), findsOneWidget);
-    await _searchMenu(tester, 'Pembayaran Manual');
+    await _searchMenu(tester, 'Pembayaran Man');
     expect(find.text('Pembayaran Manual'), findsNothing);
-    await _searchMenu(tester, 'Sesi Online');
+    await _searchMenu(tester, 'Sesi Onl');
     expect(find.text('Sesi Online'), findsNothing);
   });
 

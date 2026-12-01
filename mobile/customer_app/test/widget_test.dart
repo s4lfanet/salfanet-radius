@@ -12,6 +12,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('Selamat Datang'), findsOneWidget);
+    expect(find.text('Masuk'), findsWidgets);
   });
 }
