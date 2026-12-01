@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/guides/guides.dart';
 import '../../core/update/app_updater.dart';
-import '../../core/widgets/adaptive_nav.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 import '../auth/auth_provider.dart';
 import '../dashboard/dashboard_screen.dart';
