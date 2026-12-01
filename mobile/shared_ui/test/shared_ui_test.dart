@@ -55,7 +55,7 @@ void main() {
   });
 
   testWidgets('ResponsiveContainer membatasi lebar', (tester) async {
-    await tester.pumpWidget(_app(const ResponsiveContainer(maxWidth: 300, child: SizedBox(key: Key('c'), height: 10)), width: 1000));
+    await tester.pumpWidget(_app(const ResponsiveContainer(maxWidth: 300, child: SizedBox(key: Key('c'), width: 1000, height: 10)), width: 1000));
     expect(tester.getSize(find.byKey(const Key('c'))).width, 300);
   });
 }
