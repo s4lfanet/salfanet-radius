@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -17,8 +18,10 @@ import '../invoices/invoice_list_screen.dart';
 import '../invoices/invoice_provider.dart';
 import '../keuangan/keuangan_screen.dart';
 import '../manual_payments/manual_payment_list_screen.dart';
-import '../more/more_menu_screen.dart' show WhatsappSendScreen;
+import '../more/more_menu_screen.dart' show MoreMenuScreen, WhatsappSendScreen;
+import '../network_hub/network_hub_screen.dart';
 import '../network_map/network_map_screen.dart';
+import '../olt/olt_status_screen.dart';
 import '../notifications/notifications_provider.dart';
 import '../notifications/notifications_screen.dart';
 import '../pppoe/pppoe_detail_screen.dart';
@@ -85,7 +88,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   /// where the new batch can be shared or printed.
   Future<void> _newVouchers() async {
     final c = vouchersConfig();
-    final saved = await openForm(context, title: c.createLabel ?? 'Buat Voucher', fields: c.fields!(null), onSubmit: c.create!, success: 'Voucher dibuat.');
+    final saved = await openForm(
+      context,
+      title: c.createLabel ?? 'Buat Voucher',
+      fields: c.fields!(null),
+      onSubmit: c.create!,
+      success: 'Voucher dibuat.',
+    );
     if (saved && mounted) _openGuided('/admin/hotspot/voucher', CrudListScreen(config: vouchersConfig()));
   }
 
@@ -113,13 +122,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dashboard'),
+        title: const Text('Salfanet Admin'),
         actions: [
           const GuideAction(),
           IconButton(
             tooltip: 'Notifikasi',
             onPressed: () => _open(const NotificationsScreen()),
-            icon: Badge(isLabelVisible: unread > 0, label: Text(unread > 99 ? '99+' : '$unread'), child: const Icon(Icons.notifications_outlined)),
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text(unread > 99 ? '99+' : '$unread'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
           ),
           const SizedBox(width: Gap.xs),
         ],
@@ -142,258 +155,309 @@ class _DashboardScreenState extends State<DashboardScreen> {
     bool can(String key) => user?.can(key) ?? true;
     final upcoming = s.upcomingInvoices;
 
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(Gap.page, Gap.xs, Gap.page, listBottomPadding(context)),
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Halo, ${user?.name.split(' ').first ?? ''} 👋',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2),
+    final extraActions = <_Quick>[
+      if (can('customers.create')) _Quick(Icons.person_add_alt_1_rounded, Tone.primary, 'Pelanggan Baru', _newCustomer),
+      if (can('vouchers.generate')) _Quick(Icons.confirmation_number_rounded, Tone.violet, 'Buat Voucher', _newVouchers),
+      if (can('settings.payment')) _Quick(Icons.qr_code_2_rounded, Tone.success, 'Kasir QRIS', () => _open(const QrisCashierScreen())),
+      if (can('sessions.view'))
+        _Quick(Icons.wifi_tethering_rounded, Tone.accent, 'Sesi Online', () => _openGuided('/admin/sessions/pppoe', const SessionListScreen())),
+      if (can('whatsapp.send'))
+        _Quick(Icons.chat_rounded, Tone.success, 'Kirim WhatsApp', () => _openGuided('/admin/settings/whatsapp', const WhatsappSendScreen())),
+      if (can('network.view'))
+        _Quick(Icons.map_rounded, Tone.primary, 'Peta Jaringan', () => _openGuided('/admin/network/map', const NetworkMapScreen())),
+    ];
+
+    return ResponsiveContainer(
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(Gap.page, Gap.xs, Gap.page, listBottomPadding(context)),
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Halo, ${user?.name.split(' ').first ?? ''}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Kelola jaringan, pelanggan, dan operasional ISP Anda.',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, height: 1.3, color: context.colors.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+              _MonthPicker(selected: s.monthKey, label: s.periodLabel, onSelected: (m) => context.read<DashboardProvider>().setMonth(m)),
+            ],
+          ),
+          const SizedBox(height: Gap.md),
+          _CustomerHero(
+            total: s.totalPppoeUsers,
+            active: s.activePppoeUsers,
+            inactive: (s.totalPppoeUsers - s.activePppoeUsers).clamp(0, 1 << 30),
+            unpaid: s.unpaidInvoicesCount,
+            onCustomers: () => _openCustomers(),
+            onUnpaid: _openInvoices,
+          ),
+          const SizedBox(height: Gap.lg),
+
+          // Only the shortcuts this account may use (same keys as the menus).
+          const SectionHeader('Aksi Cepat'),
+          _QuickActions(
+            actions: [
+              if (can('customers.view')) _Quick(Icons.people_alt_rounded, Tone.primary, 'Pelanggan', _openCustomers),
+              if (can('invoices.view')) _Quick(Icons.receipt_long_rounded, Tone.warning, 'Tagihan', () => _openInvoices(status: 'all')),
+              if (can('invoices.edit'))
+                _Quick(
+                  Icons.fact_check_rounded,
+                  Tone.success,
+                  'Pembayaran',
+                  () => _openGuided('/admin/manual-payments', const ManualPaymentListScreen()),
+                ),
+              if (can('network.view'))
+                _Quick(Icons.hub_rounded, Tone.primary, 'Jaringan', () => _openGuided('/admin/network/unified-map', const NetworkHubScreen())),
+              if (can('vouchers.view'))
+                _Quick(
+                  Icons.confirmation_number_rounded,
+                  Tone.violet,
+                  'Hotspot',
+                  () => _openGuided('/admin/hotspot/voucher', CrudListScreen(config: vouchersConfig())),
+                ),
+              if (can('network.view'))
+                _Quick(Icons.dns_rounded, Tone.accent, 'OLT / ONU', () => _openGuided('/admin/olt/monitoring', const OltStatusScreen())),
+              if (can('customers.view'))
+                _Quick(Icons.support_agent_rounded, Tone.danger, 'Tiket', () => _openGuided('/admin/tickets', const TicketListScreen())),
+              _Quick(Icons.grid_view_rounded, Tone.neutral, 'Lainnya', () => _open(const MoreMenuScreen())),
+            ],
+          ),
+          if (extraActions.isNotEmpty) ...[
+            const SizedBox(height: Gap.sm),
+            const SectionHeader('Aksi lainnya'),
+            _QuickActions(actions: extraActions),
+          ],
+          const SizedBox(height: Gap.md),
+          const SectionHeader('Perlu Tindakan'),
+          _RowsCard(
+            dividerIndent: 68,
+            children: [
+              if (can('registrations.view'))
+                _ActionRow(
+                  icon: Icons.person_add_alt_1_rounded,
+                  tone: Tone.accent,
+                  label: 'Registrasi baru',
+                  hint: 'Menunggu disetujui',
+                  count: s.newRegistrations,
+                  onTap: () => _open(const RegistrationListScreen()),
+                ),
+              if (can('invoices.view'))
+                _ActionRow(
+                  icon: Icons.receipt_long_rounded,
+                  tone: Tone.warning,
+                  label: 'Tagihan belum dibayar',
+                  hint: upcoming.isEmpty
+                      ? 'Tidak ada yang jatuh tempo minggu ini'
+                      : '${upcoming.length >= 20 ? '20+' : upcoming.length} jatuh tempo dalam 7 hari atau sudah lewat',
+                  count: s.unpaidInvoicesCount,
+                  onTap: _openInvoices,
+                ),
+              if (can('customers.view'))
+                _ActionRow(
+                  icon: Icons.block_rounded,
+                  tone: Tone.danger,
+                  label: 'Pelanggan terisolir',
+                  hint: s.suspendedCount > 0 ? '${s.suspendedCount} lainnya sedang suspend' : 'Koneksi dibatasi karena tagihan',
+                  count: s.isolatedCount,
+                  onTap: () => _open(CrudListScreen(config: isolatedUsersConfig())),
+                ),
+              if (dash.pendingManualPayments != null && can('invoices.edit'))
+                _ActionRow(
+                  icon: Icons.fact_check_rounded,
+                  tone: Tone.success,
+                  label: 'Transfer menunggu dicek',
+                  hint: 'Bukti transfer dari pelanggan',
+                  count: dash.pendingManualPayments!,
+                  onTap: () => _openGuided('/admin/manual-payments', const ManualPaymentListScreen()),
+                ),
+            ],
+          ),
+
+          const SectionHeader('Ringkasan Pendapatan'),
+          _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
+          if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
+            const SizedBox(height: Gap.md),
+            TrendCard(
+              title: 'Tren Pemasukan',
+              subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
+              labels: [for (final m in dash.incomeExpense) monthShort(str(m, 'month') ?? '')],
+              values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
+            ),
+          ],
+          const SizedBox(height: Gap.xl),
+
+          if (upcoming.isNotEmpty) ...[
+            const SizedBox(height: Gap.xl),
+            SectionHeader('Jatuh Tempo 7 Hari', action: 'Semua tagihan', onAction: _openInvoices),
+            _RowsCard(
+              children: [
+                for (final inv in upcoming.take(5))
+                  _DueRow(
+                    invoice: inv,
+                    onTap: () => _openInvoices(search: str(inv, 'invoiceNumber') ?? ''),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Kelola jaringan, pelanggan, dan operasional ISP Anda.',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12, height: 1.3, color: context.colors.onSurfaceVariant),
+              ],
+            ),
+          ],
+
+          if (dash.payments.isNotEmpty) ...[
+            const SizedBox(height: Gap.xl),
+            SectionHeader(
+              'Pembayaran Terbaru',
+              action: 'Tagihan lunas',
+              onAction: () => _openInvoices(status: 'PAID'),
+            ),
+            _RowsCard(
+              children: [
+                for (final p in dash.payments)
+                  _PaymentRow(
+                    payment: p,
+                    onTap: () => _openInvoices(status: 'PAID', search: str(p, 'invoiceNumber') ?? ''),
+                  ),
+              ],
+            ),
+          ],
+
+          const SizedBox(height: Gap.xl),
+          const SectionHeader('Jaringan'),
+          Row(
+            children: [
+              Expanded(
+                child: _MetricCard(
+                  icon: Icons.people_alt_rounded,
+                  tone: Tone.primary,
+                  value: '${s.totalPppoeUsers}',
+                  label: 'Pelanggan',
+                  detail: '${s.activePppoeUsers} aktif',
+                  onTap: () => _openCustomers(),
+                ),
+              ),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: _MetricCard(
+                  icon: Icons.wifi_tethering_rounded,
+                  tone: Tone.success,
+                  value: '${s.activeSessionsPPPoE + s.activeSessionsHotspot}',
+                  label: 'Sesi online',
+                  detail: 'PPPoE ${s.activeSessionsPPPoE} · Hotspot ${s.activeSessionsHotspot}',
+                  onTap: () => _open(const SessionListScreen()),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Gap.md),
+          Row(
+            children: [
+              Expanded(
+                child: _MetricCard(
+                  icon: Icons.confirmation_number_rounded,
+                  tone: Tone.violet,
+                  value: '${s.unusedVouchers}',
+                  label: 'Stok voucher',
+                  detail: 'Belum dipakai',
+                  onTap: () => _open(CrudListScreen(config: vouchersConfig())),
+                ),
+              ),
+              const SizedBox(width: Gap.md),
+              Expanded(
+                child: _MetricCard(
+                  icon: Icons.verified_user_rounded,
+                  tone: s.radiusRejectToday > s.radiusAcceptToday ? Tone.danger : Tone.accent,
+                  value: '${s.radiusAcceptToday}',
+                  label: 'Login RADIUS',
+                  detail: 'Hari ini · ${s.radiusRejectToday} ditolak',
+                  onTap: () => _open(CrudListScreen(config: authLogConfig())),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Gap.md),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Gap.md),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _ServiceStatus(label: 'RADIUS', online: s.radiusOnline),
+                  ),
+                  Container(width: 1, height: 34, color: context.colors.outlineVariant),
+                  Expanded(
+                    child: _ServiceStatus(label: 'Database', online: s.databaseOnline),
+                  ),
+                  Container(width: 1, height: 34, color: context.colors.outlineVariant),
+                  Expanded(
+                    child: _ServiceStatus(label: 'API', online: s.apiOnline),
                   ),
                 ],
               ),
             ),
-            _MonthPicker(selected: s.monthKey, label: s.periodLabel, onSelected: (m) => context.read<DashboardProvider>().setMonth(m)),
-          ],
-        ),
-        const SizedBox(height: Gap.md),
-        _CustomerHero(
-          total: s.totalPppoeUsers,
-          active: s.activePppoeUsers,
-          inactive: (s.totalPppoeUsers - s.activePppoeUsers).clamp(0, 1 << 30),
-          unpaid: s.unpaidInvoicesCount,
-          onCustomers: () => _openCustomers(),
-          onUnpaid: _openInvoices,
-        ),
-        const SizedBox(height: Gap.lg),
-
-        // Only the shortcuts this account may use (same keys as the menus).
-        const SectionHeader('Aksi Cepat'),
-        _QuickActions(
-          actions: [
-            if (can('customers.view')) _Quick(Icons.people_alt_rounded, Tone.primary, 'Pelanggan', _openCustomers),
-            if (can('invoices.view')) _Quick(Icons.receipt_long_rounded, Tone.warning, 'Tagihan', () => _openInvoices(status: 'all')),
-            if (can('customers.create')) _Quick(Icons.person_add_alt_1_rounded, Tone.primary, 'Pelanggan Baru', _newCustomer),
-            if (can('vouchers.generate')) _Quick(Icons.confirmation_number_rounded, Tone.violet, 'Buat Voucher', _newVouchers),
-            if (can('settings.payment')) _Quick(Icons.qr_code_2_rounded, Tone.success, 'Kasir QRIS', () => _open(const QrisCashierScreen())),
-            if (can('invoices.edit')) _Quick(Icons.fact_check_rounded, Tone.warning, 'Cek Transfer', () => _openGuided('/admin/manual-payments', const ManualPaymentListScreen())),
-            if (can('sessions.view')) _Quick(Icons.wifi_tethering_rounded, Tone.accent, 'Sesi Online', () => _openGuided('/admin/sessions/pppoe', const SessionListScreen())),
-            if (can('customers.view')) _Quick(Icons.support_agent_rounded, Tone.danger, 'Tiket', () => _openGuided('/admin/tickets', const TicketListScreen())),
-            if (can('whatsapp.send')) _Quick(Icons.chat_rounded, Tone.success, 'Kirim WhatsApp', () => _openGuided('/admin/settings/whatsapp', const WhatsappSendScreen())),
-            if (can('network.view')) _Quick(Icons.map_rounded, Tone.primary, 'Peta Jaringan', () => _openGuided('/admin/network/map', const NetworkMapScreen())),
-          ],
-        ),
-        const SizedBox(height: Gap.lg),
-        const SectionHeader('Perlu Tindakan'),
-        _RowsCard(
-          dividerIndent: 68,
-          children: [
-            if (can('registrations.view'))
-            _ActionRow(
-              icon: Icons.person_add_alt_1_rounded,
-              tone: Tone.accent,
-              label: 'Registrasi baru',
-              hint: 'Menunggu disetujui',
-              count: s.newRegistrations,
-              onTap: () => _open(const RegistrationListScreen()),
-            ),
-            if (can('invoices.view'))
-            _ActionRow(
-              icon: Icons.receipt_long_rounded,
-              tone: Tone.warning,
-              label: 'Tagihan belum dibayar',
-              hint: upcoming.isEmpty
-                  ? 'Tidak ada yang jatuh tempo minggu ini'
-                  : '${upcoming.length >= 20 ? '20+' : upcoming.length} jatuh tempo dalam 7 hari atau sudah lewat',
-              count: s.unpaidInvoicesCount,
-              onTap: _openInvoices,
-            ),
-            if (can('customers.view'))
-            _ActionRow(
-              icon: Icons.block_rounded,
-              tone: Tone.danger,
-              label: 'Pelanggan terisolir',
-              hint: s.suspendedCount > 0 ? '${s.suspendedCount} lainnya sedang suspend' : 'Koneksi dibatasi karena tagihan',
-              count: s.isolatedCount,
-              onTap: () => _open(CrudListScreen(config: isolatedUsersConfig())),
-            ),
-            if (dash.pendingManualPayments != null && can('invoices.edit'))
-              _ActionRow(
-                icon: Icons.fact_check_rounded,
-                tone: Tone.success,
-                label: 'Transfer menunggu dicek',
-                hint: 'Bukti transfer dari pelanggan',
-                count: dash.pendingManualPayments!,
-                onTap: () => _openGuided('/admin/manual-payments', const ManualPaymentListScreen()),
-              ),
-          ],
-        ),
-
-
-        const SectionHeader('Ringkasan Pendapatan'),
-        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
-        if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
-          const SizedBox(height: Gap.md),
-          TrendCard(
-            title: 'Tren Pemasukan',
-            subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
-            labels: [for (final m in dash.incomeExpense) monthShort(str(m, 'month') ?? '')],
-            values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
           ),
-        ],
-        const SizedBox(height: Gap.xl),
 
-        if (upcoming.isNotEmpty) ...[
-          const SizedBox(height: Gap.xl),
-          SectionHeader('Jatuh Tempo 7 Hari', action: 'Semua tagihan', onAction: _openInvoices),
-          _RowsCard(
-            children: [
-              for (final inv in upcoming.take(5))
-                _DueRow(invoice: inv, onTap: () => _openInvoices(search: str(inv, 'invoiceNumber') ?? '')),
-            ],
-          ),
-        ],
-
-        if (dash.payments.isNotEmpty) ...[
-          const SizedBox(height: Gap.xl),
-          SectionHeader('Pembayaran Terbaru', action: 'Tagihan lunas', onAction: () => _openInvoices(status: 'PAID')),
-          _RowsCard(
-            children: [
-              for (final p in dash.payments)
-                _PaymentRow(payment: p, onTap: () => _openInvoices(status: 'PAID', search: str(p, 'invoiceNumber') ?? '')),
-            ],
-          ),
-        ],
-
-        const SizedBox(height: Gap.xl),
-        const SectionHeader('Jaringan'),
-        Row(
-          children: [
-            Expanded(
-              child: _MetricCard(
-                icon: Icons.people_alt_rounded,
-                tone: Tone.primary,
-                value: '${s.totalPppoeUsers}',
-                label: 'Pelanggan',
-                detail: '${s.activePppoeUsers} aktif',
-                onTap: () => _openCustomers(),
-              ),
-            ),
-            const SizedBox(width: Gap.md),
-            Expanded(
-              child: _MetricCard(
-                icon: Icons.wifi_tethering_rounded,
-                tone: Tone.success,
-                value: '${s.activeSessionsPPPoE + s.activeSessionsHotspot}',
-                label: 'Sesi online',
-                detail: 'PPPoE ${s.activeSessionsPPPoE} · Hotspot ${s.activeSessionsHotspot}',
-                onTap: () => _open(const SessionListScreen()),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: Gap.md),
-        Row(
-          children: [
-            Expanded(
-              child: _MetricCard(
-                icon: Icons.confirmation_number_rounded,
-                tone: Tone.violet,
-                value: '${s.unusedVouchers}',
-                label: 'Stok voucher',
-                detail: 'Belum dipakai',
-                onTap: () => _open(CrudListScreen(config: vouchersConfig())),
-              ),
-            ),
-            const SizedBox(width: Gap.md),
-            Expanded(
-              child: _MetricCard(
-                icon: Icons.verified_user_rounded,
-                tone: s.radiusRejectToday > s.radiusAcceptToday ? Tone.danger : Tone.accent,
-                value: '${s.radiusAcceptToday}',
-                label: 'Login RADIUS',
-                detail: 'Hari ini · ${s.radiusRejectToday} ditolak',
-                onTap: () => _open(CrudListScreen(config: authLogConfig())),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: Gap.md),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Gap.md),
-            child: Row(
+          if (s.agentSales.isNotEmpty) ...[
+            const SizedBox(height: Gap.xl),
+            SectionHeader('Penjualan Agent', action: 'Laporan agent', onAction: () => _open(const AgentReportScreen())),
+            _RowsCard(
               children: [
-                Expanded(child: _ServiceStatus(label: 'RADIUS', online: s.radiusOnline)),
-                Container(width: 1, height: 34, color: context.colors.outlineVariant),
-                Expanded(child: _ServiceStatus(label: 'Database', online: s.databaseOnline)),
-                Container(width: 1, height: 34, color: context.colors.outlineVariant),
-                Expanded(child: _ServiceStatus(label: 'API', online: s.apiOnline)),
+                _TotalRow(label: '${s.agentSalesCount} voucher terjual ${s.periodLabel}', value: formatCurrency(s.agentSalesRevenue)),
+                for (final a in s.agentSales)
+                  _PlainRow(
+                    title: str(a, 'agentName') ?? '-',
+                    subtitle: '${numOf(a, 'sold')} voucher',
+                    value: formatCurrency(numOf(a, 'revenue')),
+                  ),
               ],
             ),
-          ),
-        ),
+          ],
 
-        if (s.agentSales.isNotEmpty) ...[
-          const SizedBox(height: Gap.xl),
-          SectionHeader('Penjualan Agent', action: 'Laporan agent', onAction: () => _open(const AgentReportScreen())),
-          _RowsCard(
-            children: [
-              _TotalRow(label: '${s.agentSalesCount} voucher terjual ${s.periodLabel}', value: formatCurrency(s.agentSalesRevenue)),
-              for (final a in s.agentSales)
-                _PlainRow(title: str(a, 'agentName') ?? '-', subtitle: '${numOf(a, 'sold')} voucher', value: formatCurrency(numOf(a, 'revenue'))),
-            ],
-          ),
-        ],
+          if (dash.newCustomers.isNotEmpty) ...[
+            const SizedBox(height: Gap.xl),
+            SectionHeader('Pelanggan Baru · ${dash.newCustomers.length}'),
+            _RowsCard(
+              children: [
+                for (final c in dash.newCustomers.take(5))
+                  _PlainRow(
+                    title: str(c, 'name') ?? str(c, 'username') ?? '-',
+                    subtitle: [str(mapOf(c, 'profile'), 'name'), str(mapOf(c, 'area'), 'name')].whereType<String>().join(' · '),
+                    value: formatDateOrNull(dateOf(c, 'createdAt')) ?? '',
+                    onTap: () => _open(PppoeDetailScreen(userId: '${c['id']}')),
+                  ),
+              ],
+            ),
+          ],
 
-        if (dash.newCustomers.isNotEmpty) ...[
-          const SizedBox(height: Gap.xl),
-          SectionHeader('Pelanggan Baru · ${dash.newCustomers.length}'),
-          _RowsCard(
-            children: [
-              for (final c in dash.newCustomers.take(5))
-                _PlainRow(
-                  title: str(c, 'name') ?? str(c, 'username') ?? '-',
-                  subtitle: [str(mapOf(c, 'profile'), 'name'), str(mapOf(c, 'area'), 'name')].whereType<String>().join(' · '),
-                  value: formatDateOrNull(dateOf(c, 'createdAt')) ?? '',
-                  onTap: () => _open(PppoeDetailScreen(userId: '${c['id']}')),
-                ),
-            ],
-          ),
-        ],
+          if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0 || numOf(m, 'expense') != 0)) ...[
+            const SizedBox(height: Gap.xl),
+            SectionHeader('Kas 6 Bulan', action: 'Riwayat Transaksi', onAction: () => _open(const KeuanganScreen())),
+            _RowsCard(children: [for (final m in dash.incomeExpense.reversed) _LedgerRow(month: m)]),
+          ],
 
-        if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0 || numOf(m, 'expense') != 0)) ...[
-          const SizedBox(height: Gap.xl),
-          SectionHeader('Kas 6 Bulan', action: 'Riwayat Transaksi', onAction: () => _open(const KeuanganScreen())),
-          _RowsCard(children: [for (final m in dash.incomeExpense.reversed) _LedgerRow(month: m)]),
+          if (s.activities.isNotEmpty) ...[
+            const SizedBox(height: Gap.xl),
+            SectionHeader('Aktivitas Terbaru', action: 'Lihat semua', onAction: () => _open(const ActivityLogScreen())),
+            _RowsCard(
+              dividerIndent: Gap.lg,
+              children: [
+                for (var i = 0; i < s.activities.length && i < 5; i++) _ActivityRow(activity: (s.activities[i] as Map).cast<String, dynamic>()),
+              ],
+            ),
+          ],
         ],
-
-        if (s.activities.isNotEmpty) ...[
-          const SizedBox(height: Gap.xl),
-          SectionHeader('Aktivitas Terbaru', action: 'Lihat semua', onAction: () => _open(const ActivityLogScreen())),
-          _RowsCard(
-            dividerIndent: Gap.lg,
-            children: [
-              for (var i = 0; i < s.activities.length && i < 5; i++) _ActivityRow(activity: (s.activities[i] as Map).cast<String, dynamic>()),
-            ],
-          ),
-        ],
-      ],
+      ),
     );
   }
 }
@@ -470,9 +534,17 @@ class _CustomerHero extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$v', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: c, height: 1.15)),
+                Text(
+                  '$v',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c, height: 1.15),
+                ),
                 const SizedBox(height: 2),
-                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant)),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant),
+                ),
               ],
             ),
           ),
@@ -498,7 +570,7 @@ class _CustomerHero extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Total Pelanggan', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                        Text('$total', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1.15)),
+                        Text('$total', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700, height: 1.15)),
                       ],
                     ),
                   ),
@@ -537,13 +609,11 @@ class _QuickActions extends StatelessWidget {
   const _QuickActions({required this.actions});
   final List<_Quick> actions;
 
-  static const _columns = 4;
-
   @override
   Widget build(BuildContext context) {
-    final rows = <List<_Quick>>[
-      for (var i = 0; i < actions.length; i += _columns) actions.sublist(i, (i + _columns).clamp(0, actions.length)),
-    ];
+    if (actions.isEmpty) return const SizedBox.shrink();
+    final columns = MediaQuery.textScalerOf(context).scale(12) > 16 ? 2 : 4;
+    final rows = <List<_Quick>>[for (var i = 0; i < actions.length; i += columns) actions.sublist(i, (i + columns).clamp(0, actions.length))];
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Gap.xs, vertical: Gap.sm),
@@ -553,8 +623,7 @@ class _QuickActions extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (var i = 0; i < _columns; i++)
-                    Expanded(child: i < row.length ? _QuickButton(action: row[i]) : const SizedBox.shrink()),
+                  for (var i = 0; i < columns; i++) Expanded(child: i < row.length ? _QuickButton(action: row[i]) : const SizedBox.shrink()),
                 ],
               ),
           ],
@@ -626,12 +695,13 @@ class _RevenueHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const onBrand = Colors.white;
-    final soft = Colors.white.withValues(alpha: 0.92);
+    final onBrand = context.colors.primary;
+    final soft = context.colors.onSurfaceVariant;
     final today = stats.isCurrentMonth;
     return Ink(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.brandDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        color: Color.alphaBlend(onBrand.withValues(alpha: 0.08), context.colors.surface),
+        border: Border.all(color: onBrand.withValues(alpha: 0.22)),
         borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
       ),
       child: InkWell(
@@ -661,20 +731,31 @@ class _RevenueHero extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   stats.invoiceRevenueFormatted,
-                  style: const TextStyle(color: onBrand, fontSize: 26, fontWeight: FontWeight.w800, height: 1.15),
+                  style: TextStyle(color: onBrand, fontSize: 23, fontWeight: FontWeight.w700, height: 1.15),
                 ),
               ),
               const SizedBox(height: Gap.md),
-              Container(height: 1, color: Colors.white.withValues(alpha: 0.28)),
+              Container(height: 1, color: onBrand.withValues(alpha: 0.22)),
               const SizedBox(height: Gap.sm),
               Row(
                 children: [
-                  if (today) Expanded(child: _HeroStat(label: 'Invoice hari ini', value: stats.invoiceRevenueTodayFormatted)),
+                  if (today)
+                    Expanded(
+                      child: _HeroStat(label: 'Invoice hari ini', value: stats.invoiceRevenueTodayFormatted),
+                    ),
                   if (today) const SizedBox(width: Gap.sm),
-                  if (today) Expanded(child: _HeroStat(label: 'Voucher hari ini', value: stats.voucherRevenueTodayFormatted)),
+                  if (today)
+                    Expanded(
+                      child: _HeroStat(label: 'Voucher hari ini', value: stats.voucherRevenueTodayFormatted),
+                    ),
                   if (today) const SizedBox(width: Gap.sm),
-                  Expanded(child: _HeroStat(label: 'Voucher sebulan', value: stats.voucherRevenueFormatted)),
-                  if (!today) Expanded(child: _HeroStat(label: 'Invoice terbit', value: '${stats.invoiceCountMonth}')),
+                  Expanded(
+                    child: _HeroStat(label: 'Voucher sebulan', value: stats.voucherRevenueFormatted),
+                  ),
+                  if (!today)
+                    Expanded(
+                      child: _HeroStat(label: 'Invoice terbit', value: '${stats.invoiceCountMonth}'),
+                    ),
                 ],
               ),
               const SizedBox(height: Gap.md),
@@ -701,12 +782,15 @@ class _HeroStat extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, maxLines: 2, style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 11, height: 1.25)),
+        Text(label, maxLines: 2, style: TextStyle(color: context.colors.onSurfaceVariant, fontSize: 11, height: 1.25)),
         const SizedBox(height: 2),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(value, style: const TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w700)),
+          child: Text(
+            value,
+            style: TextStyle(color: context.colors.onSurface, fontSize: 13.5, fontWeight: FontWeight.w700),
+          ),
         ),
       ],
     );
@@ -740,12 +824,20 @@ class _ActionRow extends StatelessWidget {
                 children: [
                   Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
-                  Text(hint, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                  Text(
+                    hint,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant),
+                  ),
                 ],
               ),
             ),
             const SizedBox(width: Gap.sm),
-            Text('$count', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: idle ? context.colors.onSurfaceVariant : c)),
+            Text(
+              '$count',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: idle ? context.colors.onSurfaceVariant : c),
+            ),
             const SizedBox(width: Gap.xs),
             Icon(Icons.chevron_right_rounded, color: context.colors.onSurfaceVariant, size: 20),
           ],
@@ -829,7 +921,9 @@ class _TotalRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.md),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
+          Expanded(
+            child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          ),
           const SizedBox(width: Gap.sm),
           Text(value, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
         ],
@@ -860,10 +954,20 @@ class _PlainRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                ),
                 if (subtitle.isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(subtitle, maxLines: subtitleLines, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: muted, height: 1.35)),
+                  Text(
+                    subtitle,
+                    maxLines: subtitleLines,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.5, color: muted, height: 1.35),
+                  ),
                 ],
               ],
             ),
@@ -876,7 +980,11 @@ class _PlainRow extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: Text(
                 value,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: valueTone == null || valueTone == Tone.neutral ? null : context.tone(valueTone!)),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: valueTone == null || valueTone == Tone.neutral ? null : context.tone(valueTone!),
+                ),
               ),
             ),
           ),
@@ -889,7 +997,14 @@ class _PlainRow extends StatelessWidget {
 }
 
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.icon, required this.tone, required this.value, required this.label, required this.detail, required this.onTap});
+  const _MetricCard({
+    required this.icon,
+    required this.tone,
+    required this.value,
+    required this.label,
+    required this.detail,
+    required this.onTap,
+  });
   final IconData icon;
   final Tone tone;
   final String value;
@@ -910,11 +1025,26 @@ class _MetricCard extends StatelessWidget {
             children: [
               RoleIconTile(icon: icon, color: context.tone(tone), size: 36),
               const SizedBox(height: Gap.md),
-              Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1)),
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1),
+              ),
               const SizedBox(height: 2),
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+              ),
               const SizedBox(height: 2),
-              Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant)),
+              Text(
+                detail,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant),
+              ),
             ],
           ),
         ),
@@ -933,14 +1063,20 @@ class _ServiceStatus extends StatelessWidget {
     final c = context.tone(online ? Tone.success : Tone.danger);
     return Column(
       children: [
-        Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
+        Text(
+          label,
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant),
+        ),
         const SizedBox(height: 4),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(online ? Icons.check_circle_rounded : Icons.error_rounded, size: 15, color: c),
             const SizedBox(width: 4),
-            Text(online ? 'Online' : 'Offline', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c)),
+            Text(
+              online ? 'Online' : 'Offline',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c),
+            ),
           ],
         ),
       ],
