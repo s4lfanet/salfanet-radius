@@ -237,11 +237,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _Quick(Icons.grid_view_rounded, Tone.neutral, 'Lainnya', () => _open(const MoreMenuScreen())),
             ],
           ),
-          if (extraActions.isNotEmpty)
-            ExpansionTile(
-              title: const Text('Aksi lainnya'),
-              children: [_QuickActions(actions: extraActions)],
-            ),
+          if (extraActions.isNotEmpty) ...[
+            const SizedBox(height: Gap.sm),
+            const SectionHeader('Aksi lainnya'),
+            _QuickActions(actions: extraActions),
+          ],
           const SizedBox(height: Gap.md),
           const SectionHeader('Perlu Tindakan'),
           _RowsCard(

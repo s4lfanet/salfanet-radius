@@ -246,7 +246,7 @@ void main() {
 
   testWidgets('Keuangan sees billing tools, not network or customer setup', (tester) async {
     await pump(tester, const MainShell(), false, 360, user: staff('FINANCE', finance));
-    expect(find.text('Cek Transfer'), findsOneWidget);
+    expect(find.text('Pembayaran'), findsOneWidget);
     expect(find.text('Pelanggan Baru'), findsNothing);
     expect(find.text('Kasir QRIS'), findsNothing);
     expect(find.text('Peta Jaringan'), findsNothing);
@@ -265,7 +265,7 @@ void main() {
     await pump(tester, const MainShell(), false, 360, user: staff('CUSTOMER_SERVICE', customerService));
     expect(find.text('Pelanggan Baru'), findsOneWidget);
     expect(find.text('Sesi Online'), findsOneWidget);
-    expect(find.text('Cek Transfer'), findsNothing);
+    expect(find.text('Pembayaran'), findsNothing);
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
     await _searchMenu(tester, 'Persetujua');
