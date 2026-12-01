@@ -50,7 +50,8 @@ module.exports = {
       autorestart: true,
       max_restarts: 10,
       min_uptime: '10s',
-      cron_restart: '0 */6 * * *',
+      // cron_restart dihapus: restart cepat (Ready 0ms) jatuh di detik yang sama dengan jadwal,
+      // sehingga PM2 memicu restart berulang sampai status errored. max_memory_restart sudah cukup.
     },
 
     // ─────────────────────────────────────────────────────────────────────
