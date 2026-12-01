@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/formatters.dart';
 import '../../core/theme/app_theme.dart';
@@ -49,7 +50,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
 
   Widget _buildBody(TicketProvider provider) {
     if (provider.loading && provider.tickets.isEmpty) {
-      return const ScrollableCenter(child: AppLoadingState(label: 'Memuat tiket...'));
+      return const SkeletonList();
     }
     if (provider.error != null && provider.tickets.isEmpty) {
       return ScrollableCenter(

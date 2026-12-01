@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/formatters.dart';
 import '../../core/theme/feature_colors.dart';
@@ -44,7 +45,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   Widget _buildBody(NotificationsProvider provider) {
     if (provider.loading && provider.events.isEmpty) {
-      return const ScrollableCenter(child: AppLoadingState(label: 'Memuat notifikasi...'));
+      return const SkeletonList();
     }
     if (provider.error != null && provider.events.isEmpty) {
       return ScrollableCenter(

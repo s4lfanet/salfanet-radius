@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:customer_app/core/theme/theme_controller.dart';
 import 'package:customer_app/core/api/api_client.dart';
 import 'package:customer_app/core/company/company_provider.dart';
 import 'package:customer_app/core/theme/brand_theme_provider.dart';
@@ -288,6 +289,7 @@ void main() {
       MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: auth),
+          ChangeNotifierProvider(create: (_) => ThemeController()),
           ChangeNotifierProvider(create: (_) => InvoiceProvider()),
           ChangeNotifierProvider(create: (_) => WifiProvider()),
           ChangeNotifierProvider(create: (_) => TicketProvider()),

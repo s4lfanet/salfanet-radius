@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/formatters.dart';
 import '../../core/theme/app_theme.dart';
@@ -39,7 +40,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
 
   Widget _buildBody(InvoiceProvider provider) {
     if (provider.loading && provider.invoices.isEmpty) {
-      return const ScrollableCenter(child: AppLoadingState(label: 'Memuat tagihan...'));
+      return const SkeletonList();
     }
     if (provider.error != null && provider.invoices.isEmpty) {
       return ScrollableCenter(

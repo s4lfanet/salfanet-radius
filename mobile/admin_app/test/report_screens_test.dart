@@ -8,6 +8,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 /// Answers each request with the JSON the matching backend route returns,
@@ -195,7 +197,7 @@ void main() {
     tester.view.physicalSize = Size(width, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(theme: theme, home: screen));
+    await tester.pumpWidget(AuthMaterialApp(theme: theme, home: screen));
     await tester.pumpAndSettle();
   }
 

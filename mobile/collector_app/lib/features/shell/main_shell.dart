@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/update/app_updater.dart';
-import '../../core/widgets/adaptive_nav.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import '../auth/auth_provider.dart';
 import '../billing/billing_screen.dart';
 import '../customers/customers_screen.dart';

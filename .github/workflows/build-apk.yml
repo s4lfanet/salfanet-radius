@@ -18,7 +18,28 @@ permissions:
   contents: write
 
 jobs:
+  shared_ui:
+    # Kualitas paket UI bersama: wajib lulus sebelum APK dibuild.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+          cache: true
+      - name: Pub get
+        working-directory: mobile/shared_ui
+        run: flutter pub get
+      - name: Analyze
+        working-directory: mobile/shared_ui
+        run: flutter analyze
+      - name: Test
+        working-directory: mobile/shared_ui
+        run: flutter test
+
   build:
+    needs: shared_ui
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -67,14 +88,13 @@ jobs:
         run: flutter pub get
 
       # Baseline quality gates: informational only (do not block the APK build).
-      - name: Analyze (non-blocking)
+      # Error wajib 0; info/warning lama (deprecation) belum memblokir.
+      - name: Analyze (error blocking)
         working-directory: ${{ matrix.app_dir }}
-        continue-on-error: true
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      - name: Test (non-blocking)
+      - name: Test
         working-directory: ${{ matrix.app_dir }}
-        continue-on-error: true
         run: |
           if [ -d test ]; then flutter test; else echo "no tests"; fi
 

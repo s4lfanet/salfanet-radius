@@ -1,3 +1,4 @@
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -175,6 +176,9 @@ class _FormScreenState extends State<FormScreen> {
   final Map<String, String> _optionErrors = {};
   final Set<String> _revealed = {};
   bool _saving = false;
+
+  /// Ada isian yang diubah dan belum disimpan (dari Form.onChanged).
+  bool _dirty = false;
   String? _running;
   String? _error;
 
@@ -337,7 +341,20 @@ class _FormScreenState extends State<FormScreen> {
   @override
   Widget build(BuildContext context) {
     final visible = widget.fields.where((f) => f.isVisible(_values)).toList();
-    return Scaffold(
+    return PopScope(
+     canPop: !_dirty || _saving,
+     onPopInvokedWithResult: (didPop, _) async {
+      if (didPop) return;
+      final leave = await confirmAction(
+        context,
+        title: 'Buang perubahan?',
+        message: 'Perubahan yang belum disimpan akan hilang.',
+        confirmLabel: 'Buang',
+        destructive: true,
+      );
+      if (leave && mounted) Navigator.of(context).pop();
+     },
+     child: Scaffold(
       appBar: AppBar(title: Text(widget.title), actions: const [GuideAction()]),
       bottomNavigationBar: ActionBar(
         actions: [
@@ -345,8 +362,12 @@ class _FormScreenState extends State<FormScreen> {
           for (final a in widget.secondary) ActionSpec(a.label, a.icon, _saving || _running != null ? null : () => _runSecondary(a), busy: _running == a.label),
         ],
       ),
-      body: Form(
+      body: ResponsiveContainer(
+       child: Form(
         key: _formKey,
+        onChanged: () {
+          if (!_dirty) setState(() => _dirty = true);
+        },
         child: ListView(
           padding: EdgeInsets.fromLTRB(Gap.page, Gap.md, Gap.page, Gap.xl),
           children: [
@@ -358,7 +379,9 @@ class _FormScreenState extends State<FormScreen> {
             for (final f in visible) KeyedSubtree(key: ValueKey('field:${f.key}'), child: _field(context, f)),
           ],
         ),
+       ),
       ),
+     ),
     );
   }
 

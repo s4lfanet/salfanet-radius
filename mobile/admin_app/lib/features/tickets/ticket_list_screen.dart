@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 import '../../core/formatters.dart';
 import '../../core/theme/app_theme.dart';
@@ -45,12 +46,38 @@ class TicketListScreen extends StatelessWidget {
   }
 }
 
-class _View extends StatelessWidget {
+class _View extends StatefulWidget {
   const _View();
+
+  @override
+  State<_View> createState() => _ViewState();
+}
+
+class _ViewState extends State<_View> {
+  /// Tiket terpilih di tablet (master-detail); null di ponsel.
+  Ticket? _selected;
 
   @override
   Widget build(BuildContext context) {
     final p = context.watch<TicketProvider>();
+    final twoPane = ListDetailLayout.isTwoPane(context);
+    final list = _list(context, p, twoPane);
+    if (!twoPane) return list;
+    final selected = _selected;
+    return ListDetailLayout(
+      master: list,
+      detail: selected == null
+          ? null
+          : TicketDetailScreen(key: ValueKey(selected.id), ticket: selected, onClose: () => setState(() => _selected = null)),
+      placeholder: Scaffold(
+        body: Center(
+          child: Text('Pilih tiket untuk melihat percakapan', style: TextStyle(color: context.colors.onSurfaceVariant)),
+        ),
+      ),
+    );
+  }
+
+  Widget _list(BuildContext context, TicketProvider p, bool twoPane) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tiket Bantuan'),
@@ -82,7 +109,11 @@ class _View extends StatelessWidget {
                 onRefresh: p.load,
                 hasFab: true,
                 itemCount: p.tickets.length,
-                itemBuilder: (context, i) => _Tile(ticket: p.tickets[i]),
+                itemBuilder: (context, i) => _Tile(
+                  ticket: p.tickets[i],
+                  selected: twoPane && _selected?.id == p.tickets[i].id,
+                  onSelect: twoPane ? () => setState(() => _selected = p.tickets[i]) : null,
+                ),
               ),
             ),
           ),
@@ -93,12 +124,16 @@ class _View extends StatelessWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.ticket});
+  const _Tile({required this.ticket, this.selected = false, this.onSelect});
   final Ticket ticket;
+  final bool selected;
+
+  /// Di tablet: pilih tiket untuk panel kanan alih-alih membuka halaman baru.
+  final VoidCallback? onSelect;
 
   @override
   Widget build(BuildContext context) {
-    return EntityTile(
+    final tile = EntityTile(
       icon: Icons.support_agent_rounded,
       tone: priorityTone(ticket.priority),
       title: ticket.subject,
@@ -111,6 +146,10 @@ class _Tile extends StatelessWidget {
       ].join(' · '),
       trailing: StatusPill(label: priorityLabel(ticket.priority), tone: priorityTone(ticket.priority)),
       onTap: () async {
+        if (onSelect != null) {
+          onSelect!();
+          return;
+        }
         final provider = context.read<TicketProvider>();
         await Navigator.of(context).push(
           MaterialPageRoute(
@@ -122,6 +161,14 @@ class _Tile extends StatelessWidget {
         );
         provider.load();
       },
+    );
+    if (!selected) return tile;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.primary, width: 2),
+        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+      ),
+      child: tile,
     );
   }
 }

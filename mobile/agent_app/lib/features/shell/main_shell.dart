@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/update/app_updater.dart';
-import '../../core/widgets/adaptive_nav.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../more/more_screen.dart';
 import '../sessions/sessions_screen.dart';

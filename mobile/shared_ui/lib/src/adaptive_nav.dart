@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Tablet / landscape: tabs move to a side rail so content is not stretched.
+import 'tokens.dart';
+
+/// Kerangka tab utama. Ponsel: NavigationBar di bawah. Tablet (>= 840dp):
+/// NavigationRail di sisi, sehingga konten tidak ikut melebar.
 Widget adaptiveNavScaffold({
   required BuildContext context,
   required Widget body,
@@ -8,12 +11,12 @@ Widget adaptiveNavScaffold({
   required ValueChanged<int> onSelected,
   required List<NavigationDestination> destinations,
 }) {
-  final wide = MediaQuery.sizeOf(context).width >= 840;
-  if (!wide) {
+  final scheme = Theme.of(context).colorScheme;
+  if (WindowSize.of(context) != WindowSize.expanded) {
     return Scaffold(
       body: body,
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: scheme.outlineVariant))),
         child: NavigationBar(
           height: 64,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
@@ -36,7 +39,7 @@ Widget adaptiveNavScaffold({
               NavigationRailDestination(icon: d.icon, selectedIcon: d.selectedIcon, label: Text(d.label)),
           ],
         ),
-        VerticalDivider(width: 1, color: Theme.of(context).colorScheme.outlineVariant),
+        VerticalDivider(width: 1, color: scheme.outlineVariant),
         Expanded(child: body),
       ],
     ),
