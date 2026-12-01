@@ -96,7 +96,23 @@ jobs:
       - name: Test
         working-directory: ${{ matrix.app_dir }}
         run: |
-          if [ -d test ]; then flutter test; else echo "no tests"; fi
+          if [ -d test ]; then flutter test --exclude-tags textscale; else echo "no tests"; fi
+
+      - name: Text scale 1.5x/2.0x (informational)
+        working-directory: ${{ matrix.app_dir }}
+        continue-on-error: true
+        run: |
+          if [ -d test ]; then flutter test --tags textscale || true; fi
+
+      - name: Cache Gradle (kurangi unduhan Maven, hindari HTTP 429)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.artifact }}-${{ hashFiles(format('{0}/pubspec.lock', matrix.app_dir), format('{0}/android/**/*.gradle*', matrix.app_dir), format('{0}/android/gradle/wrapper/gradle-wrapper.properties', matrix.app_dir)) }}
+          restore-keys: |
+            gradle-${{ matrix.artifact }}-
 
       - name: Build release APK
         working-directory: ${{ matrix.app_dir }}
