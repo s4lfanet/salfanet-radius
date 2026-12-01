@@ -158,6 +158,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
             _MonthPicker(selected: s.monthKey, label: s.periodLabel, onSelected: (m) => context.read<DashboardProvider>().setMonth(m)),
           ],
         ),
+        const SizedBox(height: Gap.md),
+        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
+        const SizedBox(height: Gap.md),
+        Row(
+          children: [
+            Expanded(
+              child: _StatTile(
+                value: '${s.activePppoeUsers}',
+                label: 'Pelanggan aktif',
+                tone: Tone.success,
+                onTap: () => _openCustomers(),
+              ),
+            ),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: _StatTile(
+                value: '${(s.totalPppoeUsers - s.activePppoeUsers).clamp(0, 1 << 30)}',
+                label: 'Tidak aktif',
+                tone: Tone.neutral,
+                onTap: () => _openCustomers(),
+              ),
+            ),
+            const SizedBox(width: Gap.sm),
+            Expanded(
+              child: _StatTile(
+                value: '${s.unpaidInvoicesCount}',
+                label: 'Belum bayar',
+                tone: Tone.warning,
+                onTap: _openInvoices,
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: Gap.lg),
 
         // Only the shortcuts this account may use (same keys as the menus).
@@ -220,8 +253,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
 
-        const SizedBox(height: Gap.xl),
-        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
 
         if (upcoming.isNotEmpty) ...[
           const SizedBox(height: Gap.xl),
@@ -509,11 +540,13 @@ class _RevenueHero extends StatelessWidget {
     const onBrand = Colors.white;
     final soft = Colors.white.withValues(alpha: 0.92);
     final today = stats.isCurrentMonth;
-    return Material(
-      color: AppTheme.brand,
-      borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-      clipBehavior: Clip.antiAlias,
+    return Ink(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.brandDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
+      ),
       child: InkWell(
+        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, Gap.md),
@@ -864,6 +897,43 @@ class _ActivityRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Compact headline figure: a big number over a short label, tinted by tone.
+class _StatTile extends StatelessWidget {
+  const _StatTile({required this.value, required this.label, required this.tone, required this.onTap});
+  final String value;
+  final String label;
+  final Tone tone;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(width: 24, height: 4, decoration: BoxDecoration(color: context.tone(tone), borderRadius: BorderRadius.circular(2))),
+              const SizedBox(height: Gap.sm),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1)),
+              ),
+              const SizedBox(height: 2),
+              Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+            ],
+          ),
+        ),
       ),
     );
   }

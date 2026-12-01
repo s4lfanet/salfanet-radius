@@ -80,7 +80,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Widget gap() => Container(width: 1, height: 34, margin: const EdgeInsets.symmetric(horizontal: Gap.md), color: Colors.white.withValues(alpha: 0.18));
     return Container(
       padding: const EdgeInsets.all(Gap.lg),
-      decoration: BoxDecoration(color: AppTheme.brandDeep, borderRadius: BorderRadius.circular(AppTheme.radiusBrand)),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [AppTheme.brandDeep, AppTheme.brand], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -98,7 +98,7 @@ class _EventTile extends StatelessWidget {
     }
   }
 
-  /// MainShell's tab order: Beranda(0), Tagihan(1), WiFi(2), Tiket(3), Lainnya(4).
+  /// MainShell's tab order: Beranda(0), Tagihan(1), Paket(2), Bantuan(3), Akun(4).
   int? get _targetTab {
     switch (event.type) {
       case 'payment_success':
