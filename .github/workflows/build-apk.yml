@@ -46,12 +46,18 @@ jobs:
         if: ${{ inputs.update_goldens == true }}
         working-directory: mobile/shared_ui
         run: flutter test --update-goldens
-      - name: Unggah baseline golden
+      - name: Commit baseline golden ke branch
         if: ${{ inputs.update_goldens == true }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: shared-ui-goldens
-          path: mobile/shared_ui/test/goldens/*.png
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/shared_ui/test/goldens
+          if git diff --cached --quiet; then
+            echo "Baseline golden tidak berubah"
+          else
+            git commit -m "test(shared_ui): perbarui baseline golden"
+            git push
+          fi
 
   build:
     needs: shared_ui
