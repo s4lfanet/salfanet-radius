@@ -261,7 +261,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: Gap.md),
               _hero(context, agent, stats),
               const SizedBox(height: Gap.md),
-              const PromoCarousel(),
+              const SectionHeader('Aksi Cepat'),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Gap.xs, vertical: Gap.xs),
@@ -269,7 +269,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _quick(context, Icons.add_circle_outline_rounded, Tone.primary, 'Buat Voucher', () => open?.call(1, generate: true)),
-                      _quick(context, Icons.receipt_long_rounded, Tone.violet, 'Riwayat Penjualan', () => open?.call(1)),
+                      _quick(context, Icons.receipt_long_rounded, Tone.violet, 'Riwayat Penjualan', () => open?.call(2)),
                       _quick(context, Icons.account_balance_wallet_outlined, Tone.success, 'Deposit', _topUp),
                       _quick(context, Icons.print_outlined, Tone.warning, 'Cetak Voucher', () => open?.call(1)),
                     ],
@@ -278,6 +278,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: Gap.lg),
               _periodCard(context, stats),
+              const PromoCarousel(),
               const SizedBox(height: Gap.lg),
               const SectionHeader('Deposit terakhir'),
               if (deposits.isEmpty)

@@ -21,6 +21,8 @@ import '../renewal/renewal_screen.dart';
 import '../speedtest/speedtest_screen.dart';
 import '../topup/topup_screen.dart';
 import '../upgrade/upgrade_screen.dart';
+import '../wifi/wifi_screen.dart';
+import '../tickets/tickets_screen.dart';
 import 'dashboard_provider.dart';
 import 'promo_carousel.dart';
 import 'promo_provider.dart';
@@ -166,6 +168,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   _SectionLabel('Menu Cepat'),
                   const SizedBox(height: 10),
                   _QuickMenu(onNavigateToTab: widget.onNavigateToTab),
+                  if (banners.isNotEmpty) ...[
+                    const SizedBox(height: 22),
+                    _SectionLabel('Promo & Info'),
+                    const SizedBox(height: 10),
+                    PromoCarousel(banners: banners),
+                  ],
                   if (dashboardProvider.data != null) ...[
                     const SizedBox(height: 22),
                     _SectionLabel('Status Koneksi'),
@@ -175,10 +183,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       pppoeUsername: customer.username,
                       lastUpdated: dashboardProvider.lastUpdated,
                     ),
-                  ],
-                  if (banners.isNotEmpty) ...[
-                    const SizedBox(height: 22),
-                    PromoCarousel(banners: banners),
                   ],
                   const SizedBox(height: 22),
                   _SectionLabel('Detail Akun'),
@@ -494,8 +498,8 @@ class _QuickMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [
       _QuickMenuItem(Icons.receipt_long_rounded, 'Tagihan', FeatureColors.invoice, () => onNavigateToTab(1)),
-      _QuickMenuItem(Icons.router_rounded, 'WiFi', FeatureColors.wifi, () => onNavigateToTab(2)),
-      _QuickMenuItem(Icons.support_agent_rounded, 'Tiket', FeatureColors.ticket, () => onNavigateToTab(3)),
+      _QuickMenuItem(Icons.router_rounded, 'WiFi', FeatureColors.wifi, () => _push(context, const WifiScreen())),
+      _QuickMenuItem(Icons.support_agent_rounded, 'Tiket', FeatureColors.ticket, () => _push(context, const TicketsScreen())),
       _QuickMenuItem(Icons.account_balance_wallet_rounded, 'Top Up', FeatureColors.topup,
           () => _push(context, const TopupScreen())),
       _QuickMenuItem(Icons.event_repeat_rounded, 'Perpanjang', FeatureColors.renewal,

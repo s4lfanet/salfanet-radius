@@ -21,7 +21,11 @@ class _MainShellState extends State<MainShell> {
 
   void _openTab(int i, {bool generate = false}) {
     setState(() => _index = i);
-    if (generate) _generateSignal.value++;
+    if (generate) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _index == i) _generateSignal.value++;
+      });
+    }
   }
 
   @override
@@ -45,7 +49,7 @@ class _MainShellState extends State<MainShell> {
       body: LazyIndexedStack(index: _index, children: [
         DashboardScreen(onOpenTab: _openTab),
         VouchersScreen(generateSignal: _generateSignal),
-        const SessionsScreen(),
+        const _TransactionsScreen(),
         const BalanceScreen(),
         const MoreScreen(),
       ]),
@@ -54,10 +58,52 @@ class _MainShellState extends State<MainShell> {
       destinations: const [
             NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard_rounded), label: 'Beranda'),
             NavigationDestination(icon: Icon(Icons.confirmation_number_outlined), selectedIcon: Icon(Icons.confirmation_number_rounded), label: 'Voucher'),
-            NavigationDestination(icon: Icon(Icons.wifi_outlined), selectedIcon: Icon(Icons.wifi_rounded), label: 'Sesi'),
+            NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long_rounded), label: 'Transaksi'),
             NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), selectedIcon: Icon(Icons.account_balance_wallet_rounded), label: 'Saldo'),
             NavigationDestination(icon: Icon(Icons.grid_view_outlined), selectedIcon: Icon(Icons.grid_view_rounded), label: 'Akun'),
           ],
+    );
+  }
+}
+
+class _TransactionsScreen extends StatelessWidget {
+  const _TransactionsScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Transaksi')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: const Text('Riwayat Penjualan'),
+                  subtitle: const Text('Lihat voucher terjual dan statusnya'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => const VouchersScreen(initialStatus: 'SOLD'),
+                  )),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  leading: const Icon(Icons.wifi_outlined),
+                  title: const Text('Sesi Aktif'),
+                  subtitle: const Text('Lihat voucher yang sedang dipakai'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => const SessionsScreen(),
+                  )),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

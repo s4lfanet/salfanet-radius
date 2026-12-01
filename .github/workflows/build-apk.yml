@@ -1,7 +1,12 @@
 name: Build Native APKs
 
 on:
+  pull_request:
+    branches: [master]
+    paths: ['mobile/**', '.github/workflows/build-apk.yml']
   push:
+    branches: [master]
+    paths: ['mobile/**']
     tags: ["apk-v*"]
   workflow_dispatch:
     inputs:
@@ -86,7 +91,7 @@ jobs:
 
       - name: Prepare release keystore
         run: |
-          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+          if [ "${{ github.event_name }}" != pull_request ] && [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
             echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "${{ matrix.app_dir }}/android/release.keystore"
             printf 'storeFile=../release.keystore\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
               "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" "${{ secrets.KEY_PASSWORD }}" \
