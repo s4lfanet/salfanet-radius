@@ -247,7 +247,13 @@ class RefreshableList extends StatelessWidget {
       child: ListView.separated(
         controller: controller,
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, listBottomPadding(context, hasFab: hasFab)),
+        // On tablets keep rows at a readable width instead of stretching.
+        padding: EdgeInsets.fromLTRB(
+          _sidePad(context),
+          Gap.sm,
+          _sidePad(context),
+          listBottomPadding(context, hasFab: hasFab),
+        ),
         itemCount: itemCount + extra + (loadingMore ? 1 : 0),
         separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
         itemBuilder: (context, i) {
@@ -264,6 +270,13 @@ class RefreshableList extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Horizontal list padding: the page gutter on phones, growing so content
+/// never exceeds 760dp on a tablet.
+double _sidePad(BuildContext context) {
+  final w = MediaQuery.sizeOf(context).width;
+  return w > 760 + 2 * Gap.page ? (w - 760) / 2 : Gap.page;
 }
 
 /// Bottom padding for any scrollable page body.

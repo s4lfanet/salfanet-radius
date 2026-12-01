@@ -10,6 +10,7 @@ import '../../core/widgets/entity_tile.dart';
 import '../auth/auth_provider.dart';
 import '../auth/server_settings_screen.dart';
 import '../notifications/notifications_screen.dart';
+import '../tickets/tickets_screen.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -84,6 +85,7 @@ class MoreScreen extends StatelessWidget {
             ),
           ),
           _heading(context, 'Akun'),
+          _row(context, Icons.support_agent_rounded, Tone.accent, 'Tiket Bantuan', 'Laporkan kendala ke admin', page: const TicketsScreen()),
           _row(context, Icons.notifications_outlined, Tone.neutral, 'Notifikasi', 'Info voucher, deposit, dan saldo', page: const NotificationsScreen()),
           _row(context, Icons.system_update_rounded, Tone.primary, 'Pembaruan Aplikasi', 'Versi terpasang dan update APK', page: const AppUpdateScreen()),
           _heading(context, 'Pengaturan'),
