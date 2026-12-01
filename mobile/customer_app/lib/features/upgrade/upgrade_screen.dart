@@ -87,12 +87,16 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
                       const SizedBox(height: 20),
                       Text('Metode Pembayaran', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),
-                      ...provider.gateways.map((gw) => RadioListTile<String>(
-                            value: gw.provider,
-                            groupValue: _selectedGateway,
-                            title: Text(gw.name),
-                            onChanged: (value) => setState(() => _selectedGateway = value),
-                          )),
+                      RadioGroup<String>(
+                        groupValue: _selectedGateway,
+                        onChanged: (value) => setState(() => _selectedGateway = value),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final gw in provider.gateways) RadioListTile<String>(value: gw.provider, title: Text(gw.name)),
+                          ],
+                        ),
+                      ),
                     ],
                     if (_error != null) ...[
                       const SizedBox(height: 12),

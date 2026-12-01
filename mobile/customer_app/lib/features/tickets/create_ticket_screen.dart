@@ -312,7 +312,8 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
               const SizedBox(height: 14),
               if (categories.isNotEmpty) ...[
                 DropdownButtonFormField<String>(
-                  value: _categoryId,
+                  key: ValueKey(_categoryId),
+                  initialValue: _categoryId,
                   decoration: const InputDecoration(labelText: 'Kategori (opsional)'),
                   items: categories.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name))).toList(),
                   onChanged: (value) => setState(() => _categoryId = value),
@@ -320,7 +321,8 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
                 const SizedBox(height: 14),
               ],
               DropdownButtonFormField<String>(
-                value: _priority,
+                key: ValueKey(_priority),
+                initialValue: _priority,
                 decoration: const InputDecoration(labelText: 'Prioritas'),
                 items: _priorities.map((p) => DropdownMenuItem(value: p.$1, child: Text(p.$2))).toList(),
                 onChanged: (value) => setState(() => _priority = value ?? 'MEDIUM'),

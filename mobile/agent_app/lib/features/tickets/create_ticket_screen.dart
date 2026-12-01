@@ -212,7 +212,8 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
           children: [
             if (_categories.isNotEmpty) ...[
               DropdownButtonFormField<String>(
-                value: _categoryId,
+                key: ValueKey(_categoryId),
+                initialValue: _categoryId,
                 isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Kategori'),
                 items: [for (final k in _categories) DropdownMenuItem(value: str(k, 'id'), child: Text(str(k, 'name') ?? '-', overflow: TextOverflow.ellipsis))],

@@ -246,7 +246,8 @@ class _DepositScreenState extends State<DepositScreen> {
               Text('Belum ada payment gateway aktif. Gunakan transfer manual atau hubungi admin.', style: TextStyle(color: context.tone(Tone.danger)))
             else
               DropdownButtonFormField<String>(
-                value: _gateway,
+                key: ValueKey(_gateway),
+                initialValue: _gateway,
                 isExpanded: true,
                 decoration: const InputDecoration(),
                 items: [for (final g in widget.gateways) DropdownMenuItem(value: str(g, 'provider'), child: Text(str(g, 'name') ?? str(g, 'provider') ?? '-'))],
@@ -260,7 +261,8 @@ class _DepositScreenState extends State<DepositScreen> {
             if (_methods.length > 1) ...[
               _label('Pilih channel'),
               DropdownButtonFormField<String>(
-                value: _method,
+                key: ValueKey(_method),
+                initialValue: _method,
                 isExpanded: true,
                 decoration: const InputDecoration(),
                 items: [
@@ -279,7 +281,8 @@ class _DepositScreenState extends State<DepositScreen> {
               Text('Rekening admin belum diisi. Hubungi admin.', style: TextStyle(color: context.tone(Tone.danger)))
             else
               DropdownButtonFormField<String>(
-                value: _bankKey,
+                key: ValueKey(_bankKey),
+                initialValue: _bankKey,
                 isExpanded: true,
                 decoration: const InputDecoration(),
                 items: [for (final b in _banks) DropdownMenuItem(value: _keyOf(b), child: Text('${str(b, 'bankName')} · ${str(b, 'accountNumber')} (a/n ${str(b, 'accountName')})', overflow: TextOverflow.ellipsis))],
