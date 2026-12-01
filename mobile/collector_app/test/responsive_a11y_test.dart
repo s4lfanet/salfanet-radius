@@ -59,6 +59,28 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('semua filter status dapat dipilih tanpa scroll horizontal', (tester) async {
+    String? selected;
+    await pumpAt(
+      tester,
+      FilterChipRow(
+        wrap: true,
+        options: const [('all', 'Semua 123'), ('active', 'Aktif 100'), ('isolir', 'Isolir 23'), ('unpaid', 'Belum lunas 54'), ('paid', 'Lunas 69')],
+        selected: 'all',
+        onSelected: (value) => selected = value,
+      ),
+      width: 320,
+      scale: 1.3,
+      theme: AppTheme.light,
+    );
+    expect(find.byType(ChoiceChip), findsNWidgets(5));
+    expect(tester.getTopLeft(find.text('Lunas 69')).dy, greaterThan(tester.getTopLeft(find.text('Semua 123')).dy));
+    expect(find.byWidgetPredicate((widget) => widget is Scrollable && widget.axisDirection == AxisDirection.right), findsNothing);
+    await tester.tap(find.text('Belum lunas 54'));
+    expect(selected, 'unpaid');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('LoadingView tampil tanpa error pada 320dp', (tester) async {
     await pumpAt(tester, const SizedBox(height: 400, child: LoadingView()), width: 320, scale: 1.0, theme: AppTheme.light);
     expect(tester.takeException(), isNull);
