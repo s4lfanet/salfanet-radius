@@ -16,7 +16,7 @@ import 'promo_carousel.dart';
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, this.onOpenTab});
 
-  /// Pindah tab di shell: 1 Voucher, 2 Sesi, 3 Tiket.
+  /// Pindah tab di shell: 1 Voucher, 2 Sesi, 3 Saldo.
   final void Function(int index, {bool generate})? onOpenTab;
 
   @override

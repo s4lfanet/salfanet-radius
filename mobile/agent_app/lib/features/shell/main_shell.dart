@@ -5,7 +5,7 @@ import '../../core/widgets/adaptive_nav.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../more/more_screen.dart';
 import '../sessions/sessions_screen.dart';
-import '../tickets/tickets_screen.dart';
+import '../balance/balance_screen.dart';
 import '../vouchers/vouchers_screen.dart';
 
 class MainShell extends StatefulWidget {
@@ -46,7 +46,7 @@ class _MainShellState extends State<MainShell> {
         DashboardScreen(onOpenTab: _openTab),
         VouchersScreen(generateSignal: _generateSignal),
         const SessionsScreen(),
-        const TicketsScreen(),
+        const BalanceScreen(),
         const MoreScreen(),
       ]),
       index: _index,
@@ -55,7 +55,7 @@ class _MainShellState extends State<MainShell> {
             NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard_rounded), label: 'Beranda'),
             NavigationDestination(icon: Icon(Icons.confirmation_number_outlined), selectedIcon: Icon(Icons.confirmation_number_rounded), label: 'Voucher'),
             NavigationDestination(icon: Icon(Icons.wifi_outlined), selectedIcon: Icon(Icons.wifi_rounded), label: 'Sesi'),
-            NavigationDestination(icon: Icon(Icons.support_agent_outlined), selectedIcon: Icon(Icons.support_agent_rounded), label: 'Tiket'),
+            NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), selectedIcon: Icon(Icons.account_balance_wallet_rounded), label: 'Saldo'),
             NavigationDestination(icon: Icon(Icons.grid_view_outlined), selectedIcon: Icon(Icons.grid_view_rounded), label: 'Akun'),
           ],
     );
