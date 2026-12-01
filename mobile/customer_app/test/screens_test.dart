@@ -5,7 +5,7 @@ import 'dart:ui' as ui;
 import 'package:customer_app/core/theme/theme_controller.dart';
 import 'package:customer_app/core/api/api_client.dart';
 import 'package:customer_app/core/company/company_provider.dart';
-import 'package:customer_app/core/theme/brand_theme_provider.dart';
+import 'package:customer_app/core/theme/app_theme.dart';
 import 'package:customer_app/features/auth/auth_provider.dart';
 import 'package:customer_app/features/auth/login_screen.dart';
 import 'package:customer_app/features/dashboard/dashboard_provider.dart';
@@ -62,7 +62,7 @@ class _Fixtures implements HttpClientAdapter {
     'autoRenewal': true,
     'customerId': '20250117',
     'address': 'Perumahan Griya Asri Blok C12 No. 7, Kel. Sukamaju',
-    'profile': {'id': 'p1', 'name': 'Fiber 30 Mbps', 'downloadSpeed': 30, 'uploadSpeed': 10, 'price': 200000},
+    'profile': {'id': 'p1', 'name': 'Fiber 30 Mbps', 'downloadSpeed': 100, 'uploadSpeed': 100, 'price': 200000},
   };
 
   Object _body(String path, Map<String, dynamic> q) {
@@ -277,14 +277,13 @@ void main() {
     ApiClient.instance.initForTest(fixtures);
   });
 
-  Future<void> pump(WidgetTester tester, Widget screen, bool dark, double width, {double height = 1800}) async {
+  Future<void> pump(WidgetTester tester, Widget screen, bool dark, double width, {double height = 1800, double textScale = 1}) async {
     tester.view.physicalSize = Size(width, height);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final auth = AuthProvider()
       ..status = AuthStatus.authenticated
       ..customer = CustomerProfile.fromJson(_Fixtures._customer);
-    final brand = BrandThemeProvider();
     await tester.pumpWidget(
       MultiProvider(
         providers: [
@@ -302,11 +301,14 @@ void main() {
           ChangeNotifierProvider(create: (_) => SuspendProvider()),
           ChangeNotifierProvider(create: (_) => CompanyProvider()..load()),
           ChangeNotifierProvider(create: (_) => PromoProvider()),
-          ChangeNotifierProvider.value(value: brand),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: dark ? brand.darkTheme : brand.lightTheme,
+          theme: dark ? AppTheme.dark() : AppTheme.light(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           home: RepaintBoundary(key: _shotKey, child: screen),
         ),
       ),
@@ -353,6 +355,26 @@ void main() {
       });
     }
   }
+
+  testWidgets('Beranda shows full action labels and speeds on narrow phones', (tester) async {
+    await pump(tester, const MainShell(), false, 320, textScale: 1.3);
+    final renew = find.ancestor(
+      of: find.text('Perpanjang'),
+      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+    );
+    final topUp = find.ancestor(
+      of: find.text('Isi Saldo'),
+      matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
+    );
+    expect(renew, findsOneWidget);
+    expect(topUp, findsOneWidget);
+    expect(tester.widget<Text>(find.descendant(of: renew, matching: find.text('Perpanjang'))).softWrap, isFalse);
+    expect(tester.widget<Text>(find.descendant(of: topUp, matching: find.text('Isi Saldo'))).softWrap, isFalse);
+    expect(find.text('Unduh 100 Mbps'), findsOneWidget);
+    expect(find.text('Unggah 100 Mbps'), findsOneWidget);
+    expect(Theme.of(tester.element(renew)).colorScheme.primary, kBrandSeed);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('paying an invoice with QRIS stays in the app and shows the QR', (tester) async {
     await pump(tester, const InvoicePaymentScreen(invoiceId: 'i1', amount: 200000, invoiceNumber: 'INV-20261005-0001'), false, 360);

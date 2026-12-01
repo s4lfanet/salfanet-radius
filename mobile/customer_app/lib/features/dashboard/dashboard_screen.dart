@@ -335,11 +335,15 @@ class _StatusHeroCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              if (profile?.downloadSpeed != null)
+              if (profile?.downloadSpeed case final download?)
                 _HeroPill(
-                  icon: Icons.speed_rounded,
-                  text:
-                      '${profile!.downloadSpeed} Mbps unduh · ${profile.uploadSpeed} Mbps unggah',
+                  icon: Icons.download_rounded,
+                  text: 'Unduh $download Mbps',
+                ),
+              if (profile?.uploadSpeed case final upload?)
+                _HeroPill(
+                  icon: Icons.upload_rounded,
+                  text: 'Unggah $upload Mbps',
                 ),
               _HeroPill(
                 icon: Icons.account_balance_wallet_outlined,
@@ -348,36 +352,69 @@ class _StatusHeroCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const RenewalScreen()),
-                  ),
-                  icon: const Icon(Icons.event_repeat_rounded, size: 18),
-                  label: const Text('Perpanjang'),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const padding = 10.0;
+              const iconSize = 16.0;
+              const gap = 8.0;
+              final textStyle =
+                  FilledButtonTheme.of(context).style?.textStyle?.resolve({}) ??
+                  Theme.of(context).textTheme.labelLarge;
+              final label = TextPainter(
+                text: TextSpan(text: 'Perpanjang', style: textStyle),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                maxLines: 1,
+              )..layout();
+              final buttonWidth =
+                  label.width.ceilToDouble() + padding * 2 + iconSize + gap + 4;
+              label.dispose();
+
+              final renew = FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: padding),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    foregroundColor: scheme.primary,
-                    side: BorderSide(
-                      color: scheme.primary.withValues(alpha: 0.40),
-                    ),
-                  ),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const TopupScreen()),
-                  ),
-                  icon: const Icon(Icons.add_card_rounded, size: 18),
-                  label: const Text('Isi Saldo'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const RenewalScreen()),
                 ),
-              ),
-            ],
+                icon: const Icon(Icons.event_repeat_rounded, size: iconSize),
+                label: const Text('Perpanjang', softWrap: false),
+              );
+              final topUp = OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: padding),
+                  foregroundColor: scheme.primary,
+                  side: BorderSide(
+                    color: scheme.primary.withValues(alpha: 0.40),
+                  ),
+                ),
+                onPressed: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const TopupScreen())),
+                icon: const Icon(Icons.add_card_rounded, size: iconSize),
+                label: const Text('Isi Saldo', softWrap: false),
+              );
+
+              if (constraints.maxWidth < buttonWidth * 2 + gap) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    renew,
+                    const SizedBox(height: gap),
+                    topUp,
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: renew),
+                  const SizedBox(width: gap),
+                  Expanded(child: topUp),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -401,7 +438,7 @@ class _HeroPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
         color: scheme.onSurfaceVariant.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadius.control),
@@ -414,7 +451,6 @@ class _HeroPill extends StatelessWidget {
           Flexible(
             child: Text(
               text,
-              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
                 fontWeight: FontWeight.w600,
