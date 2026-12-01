@@ -26,19 +26,17 @@ void main() {
 
   Widget content() => Column(
         children: [
-          const SizedBox(
-            height: 300,
-            child: Center(
-              child: AppEmptyState(
-                icon: Icons.receipt_long_rounded,
-                accent: FeatureColors.invoice,
-                title: 'Belum ada tagihan',
-                message: 'Tagihan bulanan akan muncul di sini setelah diterbitkan oleh admin.',
-              ),
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: AppEmptyState(
+              icon: Icons.receipt_long_rounded,
+              accent: FeatureColors.invoice,
+              title: 'Belum ada tagihan',
+              message: 'Tagihan bulanan akan muncul di sini setelah diterbitkan oleh admin.',
             ),
           ),
-          SizedBox(height: 260, child: Center(child: AppErrorState(message: 'Gagal memuat data. Periksa koneksi internet Anda.', onRetry: () {}))),
-          const SizedBox(height: 160, child: Center(child: AppLoadingState(label: 'Memuat data akun...'))),
+          Padding(padding: const EdgeInsets.all(16), child: AppErrorState(message: 'Gagal memuat data. Periksa koneksi internet Anda.', onRetry: () {})),
+          const Padding(padding: EdgeInsets.all(16), child: AppLoadingState(label: 'Memuat data akun...')),
           const Padding(
             padding: EdgeInsets.all(16),
             child: StatBlock(label: 'Sisa masa aktif', value: '23 hari'),
