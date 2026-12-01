@@ -153,42 +153,56 @@ class AmountTrailing extends StatelessWidget {
   }
 }
 
-/// Horizontal filter strip shared by every list with a status filter.
+/// Status filters can wrap on pages that need every option visible.
 class FilterChipRow extends StatelessWidget {
-  const FilterChipRow({super.key, required this.options, required this.selected, required this.onSelected});
+  const FilterChipRow({
+    super.key,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+    this.wrap = false,
+  });
 
   final List<(String value, String label)> options;
   final String? selected;
   final ValueChanged<String> onSelected;
+  final bool wrap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
+    final chips = [
+      for (final (value, label) in options)
+        ChoiceChip(
+          label: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: selected == value ? FontWeight.w700 : FontWeight.w600,
+              color: selected == value ? onColor(scheme.primary) : scheme.onSurface,
+            ),
+          ),
+          selected: selected == value,
+          onSelected: (_) => onSelected(value),
+        ),
+    ];
+    if (wrap) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.page),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Wrap(spacing: Gap.sm, children: chips),
+        ),
+      );
+    }
     return SizedBox(
       height: 48,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: Gap.page, vertical: 6),
-        itemCount: options.length,
+        itemCount: chips.length,
         separatorBuilder: (_, __) => const SizedBox(width: Gap.sm),
-        itemBuilder: (context, i) {
-          final (value, label) = options[i];
-          final isSelected = selected == value;
-          return ChoiceChip(
-            label: Text(
-              label,
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                // Explicit per state: left to the chip theme, the selected
-                // label kept the unselected text color on a blue fill.
-                color: isSelected ? onColor(scheme.primary) : scheme.onSurface,
-              ),
-            ),
-            selected: isSelected,
-            onSelected: (_) => onSelected(value),
-          );
-        },
+        itemBuilder: (_, i) => chips[i],
       ),
     );
   }

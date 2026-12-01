@@ -162,7 +162,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                 _shown = _pageSize;
               })),
           const SizedBox(height: Gap.xs),
-          FilterChipRow(options: _filters, selected: _filter, onSelected: (v) => setState(() {
+          FilterChipRow(wrap: true, options: _filters, selected: _filter, onSelected: (v) => setState(() {
                 _filter = v;
                 _shown = _pageSize;
               })),

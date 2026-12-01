@@ -174,32 +174,35 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
                 const SizedBox(height: Gap.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _StatTile(label: 'Target', value: '${_n('bill_count')}', sub: 'tagihan terbit', icon: Icons.flag_outlined),
-                    ),
-                    const SizedBox(width: Gap.sm),
-                    Expanded(
-                      child: _StatTile(
-                        label: 'Terbayar',
-                        value: '${_n('bill_paid_count')}',
-                        sub: formatCurrency(_n('bill_paid_amount')),
-                        icon: Icons.check_circle_outline_rounded,
-                        tone: Tone.success,
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _StatTile(label: 'Target', value: '${_n('bill_count')}', sub: 'Tagihan', icon: Icons.flag_outlined),
                       ),
-                    ),
-                    const SizedBox(width: Gap.sm),
-                    Expanded(
-                      child: _StatTile(
-                        label: 'Belum',
-                        value: '${_n('unpaid_count')}',
-                        sub: formatCurrency(_n('unpaid_amount')),
-                        icon: Icons.hourglass_bottom_rounded,
-                        tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success,
+                      const SizedBox(width: Gap.sm),
+                      Expanded(
+                        child: _StatTile(
+                          label: 'Terbayar',
+                          value: '${_n('bill_paid_count')}',
+                          sub: formatCurrency(_n('bill_paid_amount')),
+                          icon: Icons.check_circle_outline_rounded,
+                          tone: Tone.success,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: Gap.sm),
+                      Expanded(
+                        child: _StatTile(
+                          label: 'Belum',
+                          value: '${_n('unpaid_count')}',
+                          sub: formatCurrency(_n('unpaid_amount')),
+                          icon: Icons.hourglass_bottom_rounded,
+                          tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: Gap.md),
                 _ProgressCard(paid: _n('bill_paid_count').toInt(), total: _n('bill_count').toInt()),
