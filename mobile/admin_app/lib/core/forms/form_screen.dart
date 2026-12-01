@@ -176,6 +176,9 @@ class _FormScreenState extends State<FormScreen> {
   final Map<String, String> _optionErrors = {};
   final Set<String> _revealed = {};
   bool _saving = false;
+
+  /// Ada isian yang diubah dan belum disimpan (dari Form.onChanged).
+  bool _dirty = false;
   String? _running;
   String? _error;
 
@@ -338,7 +341,20 @@ class _FormScreenState extends State<FormScreen> {
   @override
   Widget build(BuildContext context) {
     final visible = widget.fields.where((f) => f.isVisible(_values)).toList();
-    return Scaffold(
+    return PopScope(
+     canPop: !_dirty || _saving,
+     onPopInvokedWithResult: (didPop, _) async {
+      if (didPop) return;
+      final leave = await confirmAction(
+        context,
+        title: 'Buang perubahan?',
+        message: 'Perubahan yang belum disimpan akan hilang.',
+        confirmLabel: 'Buang',
+        destructive: true,
+      );
+      if (leave && mounted) Navigator.of(context).pop();
+     },
+     child: Scaffold(
       appBar: AppBar(title: Text(widget.title), actions: const [GuideAction()]),
       bottomNavigationBar: ActionBar(
         actions: [
@@ -349,6 +365,9 @@ class _FormScreenState extends State<FormScreen> {
       body: ResponsiveContainer(
        child: Form(
         key: _formKey,
+        onChanged: () {
+          if (!_dirty) setState(() => _dirty = true);
+        },
         child: ListView(
           padding: EdgeInsets.fromLTRB(Gap.page, Gap.md, Gap.page, Gap.xl),
           children: [
@@ -362,6 +381,7 @@ class _FormScreenState extends State<FormScreen> {
         ),
        ),
       ),
+     ),
     );
   }
 

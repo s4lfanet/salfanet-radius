@@ -22,8 +22,11 @@ import 'ticket_tools.dart';
 import '../../core/guides/guides.dart';
 
 class TicketDetailScreen extends StatefulWidget {
-  const TicketDetailScreen({super.key, required this.ticket});
+  const TicketDetailScreen({super.key, required this.ticket, this.onClose});
   final Ticket ticket;
+
+  /// Dipakai saat tampil sebagai panel kanan di tablet: menutup panel, bukan halaman.
+  final VoidCallback? onClose;
 
   @override
   State<TicketDetailScreen> createState() => _TicketDetailScreenState();
@@ -229,7 +232,11 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                 final changed = value == 'edit' ? await editTicket(context, t.raw) : await deleteTicket(context, t.raw);
                 if (changed && context.mounted) {
                   context.read<TicketProvider>().load();
-                  Navigator.pop(context);
+                  if (widget.onClose != null) {
+                    widget.onClose!();
+                  } else {
+                    Navigator.pop(context);
+                  }
                 }
               },
               itemBuilder: (_) => const [

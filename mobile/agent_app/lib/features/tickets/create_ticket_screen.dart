@@ -188,7 +188,6 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     return Scaffold(
       appBar: AppBar(title: const Text('Tiket Baru')),
       bottomNavigationBar: SafeArea(

@@ -162,7 +162,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             tooltip: 'Notifikasi',
             icon: Badge(
               isLabelVisible: _unread > 0,
-              label: Text(_unread > 99 ? '99+' : '${_unread}'),
+              label: Text(_unread > 99 ? '99+' : '$_unread'),
               child: const Icon(Icons.notifications_outlined),
             ),
             onPressed: () async {

@@ -29,3 +29,9 @@ admin 124 lulus / 3 gagal, customer 57 lulus / 1 gagal; ketiganya adalah ekspekt
 
 ## Belum dikerjakan
 Fase 11 (form/filter/dialog standar penuh), Fase 13 (performa, perlu perangkat), golden test, integration test, analyze/test blocking di CI (menunggu baseline bersih).
+
+## Tahap lanjutan
+- Fase 10/12: master-detail nyata di tiket admin (tablet >= 840dp: daftar di kiri, percakapan di kanan; ponsel tidak berubah).
+- Fase 11: konfirmasi "Buang perubahan?" saat keluar dari form admin yang sudah diubah; submit sudah terkunci saat menyimpan (`_saving`).
+- Lint: dihapus impor tak terpakai, kurung kurawal interpolasi, variabel tak terpakai (admin/agen).
+- Fase 13: audit statis (lihat laporan performa).
