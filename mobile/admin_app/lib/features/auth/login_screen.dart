@@ -127,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Masuk', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                      const Text('Masuk', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 6),
                       Text('Masuk dengan akun staf Anda.', style: TextStyle(color: muted, fontSize: 14)),
                       const SizedBox(height: Gap.xl),

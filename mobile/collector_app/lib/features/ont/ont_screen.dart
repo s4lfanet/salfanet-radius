@@ -81,7 +81,7 @@ class _OntScreenState extends State<OntScreen> {
   Widget _stat(BuildContext context, String label, int value) => Expanded(
         child: Column(
           children: [
-            Text('$value', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+            Text('$value', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant)),
           ],
         ),

@@ -75,7 +75,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
-                          child: Text(formatCurrency(total), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                          child: Text(formatCurrency(total), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                         ),
                       ],
                     ),

@@ -352,7 +352,7 @@ class _FormScreenState extends State<FormScreen> {
         confirmLabel: 'Buang',
         destructive: true,
       );
-      if (leave && mounted) Navigator.of(context).pop();
+      if (leave && context.mounted) Navigator.of(context).pop();
      },
      child: Scaffold(
       appBar: AppBar(title: Text(widget.title), actions: const [GuideAction()]),

@@ -140,20 +140,26 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
     setState(() => _attachments.add(a));
     try {
       final url = await uploadTicketFile(file);
-      if (mounted) setState(() {
-        a.url = url;
-        a.uploading = false;
-      });
+      if (mounted) {
+        setState(() {
+          a.url = url;
+          a.uploading = false;
+        });
+      }
     } on ApiException catch (e) {
-      if (mounted) setState(() {
-        a.uploading = false;
-        a.error = e.message;
-      });
+      if (mounted) {
+        setState(() {
+          a.uploading = false;
+          a.error = e.message;
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() {
-        a.uploading = false;
-        a.error = 'Gagal mengunggah.';
-      });
+      if (mounted) {
+        setState(() {
+          a.uploading = false;
+          a.error = 'Gagal mengunggah.';
+        });
+      }
     }
   }
 
