@@ -148,7 +148,7 @@ void main() {
     ApiClient.instance.initForTest(fixtures);
   });
 
-  Future<void> pump(WidgetTester tester, Widget child, ThemeData theme, double width, {double height = 2600}) async {
+  Future<void> pump(WidgetTester tester, Widget child, ThemeData theme, double width, {double height = 3600}) async {
     tester.view.physicalSize = Size(width, height);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
