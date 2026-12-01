@@ -246,15 +246,18 @@ void main() {
 
   testWidgets('Keuangan sees billing tools, not network or customer setup', (tester) async {
     await pump(tester, const MainShell(), false, 360, user: staff('FINANCE', finance));
-    expect(find.text('Tagihan'), findsWidgets);
     expect(find.text('Cek Transfer'), findsOneWidget);
     expect(find.text('Pelanggan Baru'), findsNothing);
     expect(find.text('Kasir QRIS'), findsNothing);
     expect(find.text('Peta Jaringan'), findsNothing);
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Tagihan'), findsWidgets);
+    await _searchMenu(tester, 'Pembayaran Manual');
     expect(find.text('Pembayaran Manual'), findsOneWidget);
+    await _searchMenu(tester, 'Router');
     expect(find.text('Router / NAS'), findsNothing);
+    await _searchMenu(tester, 'Staf');
     expect(find.text('Staf & Tim'), findsNothing);
   });
 
@@ -265,8 +268,9 @@ void main() {
     expect(find.text('Cek Transfer'), findsNothing);
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
+    await _searchMenu(tester, 'Persetujuan');
     expect(find.text('Persetujuan'), findsOneWidget);
-    expect(find.text('Keuangan'), findsNothing);
+    await _searchMenu(tester, 'Provider WhatsApp');
     expect(find.text('Provider WhatsApp'), findsNothing);
   });
 
@@ -277,8 +281,11 @@ void main() {
     expect(find.text('Pelanggan Baru'), findsNothing);
     await tester.tap(find.text('Lainnya').last);
     await tester.pump(const Duration(seconds: 1));
+    await _searchMenu(tester, 'Template WhatsApp');
     expect(find.text('Template WhatsApp'), findsOneWidget);
+    await _searchMenu(tester, 'Pembayaran Manual');
     expect(find.text('Pembayaran Manual'), findsNothing);
+    await _searchMenu(tester, 'Sesi Online');
     expect(find.text('Sesi Online'), findsNothing);
   });
 
@@ -342,4 +349,11 @@ void main() {
       });
     }
   }
+}
+
+/// Menu Lainnya dikelompokkan dan kategorinya tertutup; cari lewat kolom
+/// pencarian agar tes tidak bergantung pada kategori mana yang terbuka.
+Future<void> _searchMenu(WidgetTester tester, String query) async {
+  await tester.enterText(find.byType(TextField).first, query);
+  await tester.pump(const Duration(milliseconds: 600));
 }

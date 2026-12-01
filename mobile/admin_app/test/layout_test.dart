@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_support.dart';
+
 /// Every screen is composed from these shared widgets, so rendering them
 /// with worst-case content at narrow phone widths, in both themes, catches
 /// the overflow class of layout bug without a device. Flutter reports a
@@ -13,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _longName = 'Muhammad Abdurrahman Wiryawan Kusumadinata Saputra';
 const _longSub = 'PAKET-FIBER-100MBPS-UNLIMITED · Perumahan Griya Asri Blok C12 No. 7';
 
-Widget _app(Widget child, ThemeData theme) => MaterialApp(
+Widget _app(Widget child, ThemeData theme) => AuthMaterialApp(
   theme: theme,
   home: Scaffold(body: child),
 );
@@ -178,7 +180,7 @@ void main() {
       tester.view.padding = const FakeViewPadding(bottom: 48);
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        MaterialApp(
+        AuthMaterialApp(
           theme: AppTheme.light,
           home: Scaffold(
             floatingActionButton: hasFab ? FloatingActionButton.extended(onPressed: () {}, label: const Text('Buat')) : null,

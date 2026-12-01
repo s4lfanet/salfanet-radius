@@ -8,6 +8,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 /// Shapes from /api/admin/push-notifications and /api/payment-gateway/qris-mandiri.
@@ -55,7 +57,7 @@ void main() {
     tester.view.physicalSize = const Size(360, 1800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: screen));
+    await tester.pumpWidget(AuthMaterialApp(theme: AppTheme.light, home: screen));
     await tester.pumpAndSettle();
   }
 

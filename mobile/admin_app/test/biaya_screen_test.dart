@@ -7,6 +7,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 /// Answers like GET /api/keuangan/expenses and records writes.
@@ -64,7 +66,7 @@ void main() {
     tester.view.physicalSize = Size(width, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(theme: theme, home: const BiayaScreen()));
+    await tester.pumpWidget(AuthMaterialApp(theme: theme, home: const BiayaScreen()));
     await tester.pumpAndSettle();
   }
 

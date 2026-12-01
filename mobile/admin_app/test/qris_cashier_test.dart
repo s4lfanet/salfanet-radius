@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 /// /api/payment-gateway/qris-mandiri as the server returns it.
@@ -100,7 +102,7 @@ void main() {
     tester.view.physicalSize = Size(width, 1700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(AuthMaterialApp(
       debugShowCheckedModeBanner: false,
       theme: dark ? AppTheme.dark : AppTheme.light,
       home: RepaintBoundary(key: _shotKey, child: const QrisCashierScreen()),

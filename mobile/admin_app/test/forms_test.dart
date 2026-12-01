@@ -5,6 +5,8 @@ import 'package:admin_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 /// Every add/edit screen goes through FormScreen, so its payload rules are
@@ -19,7 +21,7 @@ void main() {
   Future<Map<String, dynamic>?> submit(WidgetTester tester, List<FieldSpec> fields, {Map<String, dynamic>? initial, void Function()? fill}) async {
     Map<String, dynamic>? sent;
     await tester.pumpWidget(
-      MaterialApp(
+      AuthMaterialApp(
         theme: AppTheme.light,
         home: FormScreen(title: 'Uji', fields: fields, initial: initial, onSubmit: (v) async => sent = v),
       ),
@@ -40,7 +42,7 @@ void main() {
   Future<Map<String, dynamic>?> retype(WidgetTester tester, String text) async {
     Map<String, dynamic>? sent;
     await tester.pumpWidget(
-      MaterialApp(
+      AuthMaterialApp(
         theme: AppTheme.light,
         home: FormScreen(title: 'Uji', fields: maxField, initial: was999, onSubmit: (v) async => sent = v),
       ),
@@ -119,7 +121,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        MaterialApp(
+        AuthMaterialApp(
           theme: AppTheme.dark,
           home: FormScreen(
             title: 'Tambah Pelanggan dengan judul yang sangat panjang sekali',
@@ -153,7 +155,7 @@ void main() {
 
   testWidgets('CrudListScreen lists, searches locally and opens the detail sheet', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      AuthMaterialApp(
         theme: AppTheme.light,
         home: CrudListScreen(
           config: CrudConfig(
