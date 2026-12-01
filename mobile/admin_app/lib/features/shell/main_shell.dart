@@ -67,7 +67,7 @@ class _MainShellState extends State<MainShell> {
     final index = _index.clamp(0, tabs.length - 1);
     return adaptiveNavScaffold(
       context: context,
-      body: IndexedStack(index: index, children: [for (final t in tabs) t.$1]),
+      body: LazyIndexedStack(index: index, children: [for (final t in tabs) t.$1]),
       index: index,
       onSelected: (i) => setState(() => _index = i),
       destinations: [for (final t in tabs) t.$2],

@@ -38,7 +38,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return adaptiveNavScaffold(
       context: context,
-      body: IndexedStack(index: _index, children: _screens),
+      body: LazyIndexedStack(index: _index, children: _screens),
       index: _index,
       onSelected: _goToTab,
       destinations: const [

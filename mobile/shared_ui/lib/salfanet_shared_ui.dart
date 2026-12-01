@@ -6,6 +6,7 @@
 library;
 
 export 'src/adaptive_nav.dart';
+export 'src/lazy_indexed_stack.dart';
 export 'src/list_detail_layout.dart';
 export 'src/responsive_container.dart';
 export 'src/skeleton.dart';

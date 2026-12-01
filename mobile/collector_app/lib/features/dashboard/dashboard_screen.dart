@@ -8,6 +8,7 @@ import '../../core/push/push_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
+import '../../core/widgets/trend_card.dart';
 import '../auth/auth_provider.dart';
 import '../notifications/notifications_provider.dart';
 import '../notifications/notifications_screen.dart';
@@ -28,6 +29,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   bool _loading = true;
   String? _error;
   Map<String, dynamic>? _summary;
+
+  /// Total tertagih per bulan (yyyy-MM), dari riwayat kolektor; kosong bila gagal dimuat.
+  Map<String, double> _trend = const {};
   late String _period = _thisMonth();
 
   static String _thisMonth() {
@@ -73,6 +77,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
     try {
       final res = await ApiClient.instance.get('/api/collector/dashboard', query: {'period': _period});
       setState(() => _summary = res is Map ? Map<String, dynamic>.from(res['summary'] as Map? ?? res) : null);
+      try {
+        final h = await ApiClient.instance.get('/api/collector/history', query: {'months': 6});
+        if (mounted && h is Map) {
+          final byMonth = <String, double>{};
+          for (final m in (h['monthly'] as List?) ?? const []) {
+            if (m is Map) byMonth['${m['month']}'] = m['total_amount'] is num ? (m['total_amount'] as num).toDouble() : 0.0;
+          }
+          setState(() => _trend = byMonth);
+        }
+      } on ApiException catch (_) {}
     } on ApiException catch (e) {
       setState(() => _error = e.message);
     } finally {
@@ -168,6 +182,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: Gap.md),
               _ProgressCard(paid: _n('bill_paid_count').toInt(), total: _n('bill_count').toInt()),
               const SizedBox(height: Gap.md),
+              if (_trend.values.any((v) => v > 0)) ...[
+                Builder(builder: (context) {
+                  final now = DateTime.now();
+                  final keys = [for (var i = 5; i >= 0; i--) () {
+                    final d = DateTime(now.year, now.month - i, 1);
+                    return '${d.year}-${d.month.toString().padLeft(2, '0')}';
+                  }()];
+                  return TrendCard(
+                    title: 'Tren Penagihan',
+                    subtitle: 'Total tertagih 6 bulan terakhir',
+                    labels: [for (final k in keys) monthShort(k)],
+                    values: [for (final k in keys) _trend[k] ?? 0.0],
+                  );
+                }),
+                const SizedBox(height: Gap.md),
+              ],
               Row(
                 children: [
                   Expanded(child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi')),

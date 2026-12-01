@@ -43,7 +43,7 @@ class _MainShellState extends State<MainShell> {
     context.watch<AuthProvider>();
     return adaptiveNavScaffold(
       context: context,
-      body: IndexedStack(index: _index, children: _tabs),
+      body: LazyIndexedStack(index: _index, children: _tabs),
       index: _index,
       onSelected: (i) => setState(() => _index = i),
       destinations: const [

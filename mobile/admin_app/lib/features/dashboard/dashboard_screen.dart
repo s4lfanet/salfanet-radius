@@ -9,6 +9,7 @@ import '../../core/push/push_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
+import '../../core/widgets/trend_card.dart';
 import '../../models/dashboard_stats.dart';
 import '../activity_log/activity_log_screen.dart';
 import '../auth/auth_provider.dart';
@@ -198,7 +199,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
         const SizedBox(height: Gap.lg),
         const SectionHeader('Ringkasan Pendapatan'),
         _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
-        const SizedBox(height: Gap.md),
+        if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
+          const SizedBox(height: Gap.md),
+          TrendCard(
+            title: 'Tren Pemasukan',
+            subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
+            labels: [for (final m in dash.incomeExpense) monthShort(str(m, 'month') ?? '')],
+            values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
+          ),
+        ],
         const SizedBox(height: Gap.xl),
 
         const SectionHeader('Perlu Tindakan'),

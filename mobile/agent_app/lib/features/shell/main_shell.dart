@@ -42,7 +42,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return adaptiveNavScaffold(
       context: context,
-      body: IndexedStack(index: _index, children: [
+      body: LazyIndexedStack(index: _index, children: [
         DashboardScreen(onOpenTab: _openTab),
         VouchersScreen(generateSignal: _generateSignal),
         const SessionsScreen(),
