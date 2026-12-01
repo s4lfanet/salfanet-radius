@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -103,20 +104,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Beranda'),
+        title: const Text('Salfanet Kolektor'),
         actions: [
-          Builder(builder: (context) {
-            final unread = context.watch<NotificationsProvider>().unreadCount;
-            return IconButton(
-              tooltip: 'Notifikasi',
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NotificationsScreen())),
-              icon: Badge(
-                isLabelVisible: unread > 0,
-                label: Text(unread > 99 ? '99+' : '$unread'),
-                child: const Icon(Icons.notifications_outlined),
-              ),
-            );
-          }),
+          Builder(
+            builder: (context) {
+              final unread = context.watch<NotificationsProvider>().unreadCount;
+              return IconButton(
+                tooltip: 'Notifikasi',
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NotificationsScreen())),
+                icon: Badge(
+                  isLabelVisible: unread > 0,
+                  label: Text(unread > 99 ? '99+' : '$unread'),
+                  child: const Icon(Icons.notifications_outlined),
+                ),
+              );
+            },
+          ),
         ],
       ),
       body: DataStateView(
@@ -128,107 +131,171 @@ class _DashboardScreenState extends State<DashboardScreen> {
         onRetry: _load,
         child: RefreshIndicator(
           onRefresh: _load,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(Gap.page),
-            children: [
-              Text('Halo, ${context.watch<AuthProvider>().user?.name.split(' ').first ?? 'Kolektor'} 👋', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
-              const SizedBox(height: 2),
-              Text('Kelola penagihan pelanggan di wilayah Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-              const SizedBox(height: Gap.sm),
-              // Period switcher — same prev/month/next strip as the web.
-              Row(
-                children: [
-                  IconButton(
-                    tooltip: 'Bulan sebelumnya',
-                    onPressed: () {
-                      _period = _shiftMonth(-1);
-                      _load();
-                    },
-                    icon: const Icon(Icons.chevron_left_rounded),
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: Text(_monthLabel, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: 'Bulan berikutnya',
-                    onPressed: () {
-                      _period = _shiftMonth(1);
-                      _load();
-                    },
-                    icon: const Icon(Icons.chevron_right_rounded),
-                  ),
-                ],
-              ),
-              const SizedBox(height: Gap.sm),
-              _CollectHero(
-                collected: _n('total_amount'),
-                outstanding: _n('unpaid_amount'),
-                count: _n('invoice_count').toInt(),
-                unpaidCount: _n('unpaid_count').toInt(),
-              ),
-              const SizedBox(height: Gap.md),
-              Row(
-                children: [
-                  Expanded(child: _StatTile(label: 'Target', value: '${_n('bill_count')}', sub: 'tagihan terbit', icon: Icons.flag_outlined)),
-                  const SizedBox(width: Gap.sm),
-                  Expanded(child: _StatTile(label: 'Terbayar', value: '${_n('bill_paid_count')}', sub: formatCurrency(_n('bill_paid_amount')), icon: Icons.check_circle_outline_rounded, tone: Tone.success)),
-                  const SizedBox(width: Gap.sm),
-                  Expanded(child: _StatTile(label: 'Belum', value: '${_n('unpaid_count')}', sub: formatCurrency(_n('unpaid_amount')), icon: Icons.hourglass_bottom_rounded, tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success)),
-                ],
-              ),
-              const SizedBox(height: Gap.md),
-              _ProgressCard(paid: _n('bill_paid_count').toInt(), total: _n('bill_count').toInt()),
-              const SizedBox(height: Gap.md),
-              Row(
-                children: [
-                  Expanded(child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi')),
-                  const SizedBox(width: Gap.md),
-                  Expanded(child: _StatTile(label: 'Pelanggan Terisolir', value: '${_n('isolir_count')}', icon: Icons.wifi_off_rounded, tone: _n('isolir_count') > 0 ? Tone.warning : Tone.neutral)),
-                ],
-              ),
-              const SizedBox(height: Gap.md),
-              Row(
-                children: [
-                  Expanded(child: _StatTile(label: 'Tunai', value: formatCurrency(_n('cash_amount')), icon: Icons.payments_outlined)),
-                  const SizedBox(width: Gap.md),
-                  Expanded(child: _StatTile(label: 'Transfer', value: formatCurrency(_n('transfer_amount')), icon: Icons.account_balance_outlined)),
-                ],
-              ),
-              const SizedBox(height: Gap.lg),
-              const SectionHeader('Aksi Penagihan'),
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: Column(
+          child: ResponsiveContainer(
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(Gap.page),
+              children: [
+                Text(
+                  'Halo, ${context.watch<AuthProvider>().user?.name.split(' ').first ?? 'Kolektor'}',
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25),
+                ),
+                const SizedBox(height: 2),
+                Text('Kelola penagihan pelanggan di wilayah Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                const SizedBox(height: Gap.sm),
+                // Period switcher — same prev/month/next strip as the web.
+                Row(
                   children: [
-                    _ShortcutRow(icon: Icons.receipt_long_rounded, tone: Tone.primary, title: 'Tagihan', subtitle: 'Daftar tagihan dan pembayaran', onTap: () => widget.onOpenTab?.call(1)),
-                    const Divider(height: 1, indent: 68),
-                    _ShortcutRow(icon: Icons.people_alt_rounded, tone: Tone.violet, title: 'Pelanggan', subtitle: 'Data pelanggan wilayah', onTap: () => widget.onOpenTab?.call(2)),
-                    const Divider(height: 1, indent: 68),
-                    _ShortcutRow(icon: Icons.account_balance_wallet_rounded, tone: Tone.success, title: 'Setoran', subtitle: 'Setor hasil penagihan', onTap: () => widget.onOpenTab?.call(3)),
+                    IconButton(
+                      tooltip: 'Bulan sebelumnya',
+                      onPressed: () {
+                        _period = _shiftMonth(-1);
+                        _load();
+                      },
+                      icon: const Icon(Icons.chevron_left_rounded),
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          _monthLabel,
+                          style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Bulan berikutnya',
+                      onPressed: () {
+                        _period = _shiftMonth(1);
+                        _load();
+                      },
+                      icon: const Icon(Icons.chevron_right_rounded),
+                    ),
                   ],
                 ),
-              ),
-              const SizedBox(height: Gap.lg),
-              if (_trend.values.any((v) => v > 0)) ...[
-                Builder(builder: (context) {
-                  final now = DateTime.now();
-                  final keys = [for (var i = 5; i >= 0; i--) () {
-                    final d = DateTime(now.year, now.month - i, 1);
-                    return '${d.year}-${d.month.toString().padLeft(2, '0')}';
-                  }()];
-                  return TrendCard(
-                    title: 'Tren Penagihan',
-                    subtitle: 'Total tertagih 6 bulan terakhir',
-                    labels: [for (final k in keys) monthShort(k)],
-                    values: [for (final k in keys) _trend[k] ?? 0.0],
-                  );
-                }),
+                const SizedBox(height: Gap.sm),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _StatTile(label: 'Target', value: '${_n('bill_count')}', sub: 'tagihan terbit', icon: Icons.flag_outlined),
+                    ),
+                    const SizedBox(width: Gap.sm),
+                    Expanded(
+                      child: _StatTile(
+                        label: 'Terbayar',
+                        value: '${_n('bill_paid_count')}',
+                        sub: formatCurrency(_n('bill_paid_amount')),
+                        icon: Icons.check_circle_outline_rounded,
+                        tone: Tone.success,
+                      ),
+                    ),
+                    const SizedBox(width: Gap.sm),
+                    Expanded(
+                      child: _StatTile(
+                        label: 'Belum',
+                        value: '${_n('unpaid_count')}',
+                        sub: formatCurrency(_n('unpaid_amount')),
+                        icon: Icons.hourglass_bottom_rounded,
+                        tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: Gap.md),
+                _ProgressCard(paid: _n('bill_paid_count').toInt(), total: _n('bill_count').toInt()),
+                const SizedBox(height: Gap.md),
+                const SectionHeader('Aksi Penagihan'),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      _ShortcutRow(
+                        icon: Icons.people_alt_rounded,
+                        tone: Tone.violet,
+                        title: 'Pelanggan',
+                        subtitle: 'Data pelanggan wilayah',
+                        onTap: () => widget.onOpenTab?.call(2),
+                      ),
+                      const Divider(height: 1, indent: 68),
+                      _ShortcutRow(
+                        icon: Icons.receipt_long_rounded,
+                        tone: Tone.primary,
+                        title: 'Pembayaran',
+                        subtitle: 'Buka tagihan dan catat pembayaran',
+                        onTap: () => widget.onOpenTab?.call(1),
+                      ),
+                      const Divider(height: 1, indent: 68),
+                      _ShortcutRow(
+                        icon: Icons.account_balance_wallet_rounded,
+                        tone: Tone.success,
+                        title: 'Setoran',
+                        subtitle: 'Setor hasil penagihan',
+                        onTap: () => widget.onOpenTab?.call(3),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: Gap.md),
+                _CollectHero(
+                  collected: _n('total_amount'),
+                  outstanding: _n('unpaid_amount'),
+                  count: _n('invoice_count').toInt(),
+                  unpaidCount: _n('unpaid_count').toInt(),
+                ),
+                const SizedBox(height: Gap.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi'),
+                    ),
+                    const SizedBox(width: Gap.md),
+                    Expanded(
+                      child: _StatTile(
+                        label: 'Pelanggan Terisolir',
+                        value: '${_n('isolir_count')}',
+                        icon: Icons.wifi_off_rounded,
+                        tone: _n('isolir_count') > 0 ? Tone.warning : Tone.neutral,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Gap.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _StatTile(label: 'Tunai', value: formatCurrency(_n('cash_amount')), icon: Icons.payments_outlined),
+                    ),
+                    const SizedBox(width: Gap.md),
+                    Expanded(
+                      child: _StatTile(label: 'Transfer', value: formatCurrency(_n('transfer_amount')), icon: Icons.account_balance_outlined),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Gap.lg),
+                const SizedBox(height: Gap.lg),
+                if (_trend.values.any((v) => v > 0)) ...[
+                  Builder(
+                    builder: (context) {
+                      final now = DateTime.now();
+                      final keys = [
+                        for (var i = 5; i >= 0; i--)
+                          () {
+                            final d = DateTime(now.year, now.month - i, 1);
+                            return '${d.year}-${d.month.toString().padLeft(2, '0')}';
+                          }(),
+                      ];
+                      return TrendCard(
+                        title: 'Tren Penagihan',
+                        subtitle: 'Total tertagih 6 bulan terakhir',
+                        labels: [for (final k in keys) monthShort(k)],
+                        values: [for (final k in keys) _trend[k] ?? 0.0],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: Gap.md),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -249,33 +316,40 @@ class _CollectHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = context.colors.primary;
-    final fg = onColor(base);
+    final fg = context.colors.onSurfaceVariant;
     final total = collected + outstanding;
     final ratio = total <= 0 ? 0.0 : (collected / total).clamp(0.0, 1.0).toDouble();
     return Container(
-      padding: const EdgeInsets.all(Gap.lg),
+      padding: const EdgeInsets.all(Gap.md),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [base, Color.lerp(base, AppTheme.brandDeep, 0.35)!], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        color: Color.alphaBlend(base.withValues(alpha: 0.10), context.colors.surface),
+        border: Border.all(color: base.withValues(alpha: 0.24)),
         borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tertagih bulan ini', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fg.withValues(alpha: 0.85))),
+          Text(
+            'Tertagih bulan ini',
+            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fg.withValues(alpha: 0.85)),
+          ),
           const SizedBox(height: Gap.xs),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(formatCurrency(collected), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, height: 1.15, color: fg)),
+            child: Text(
+              formatCurrency(collected),
+              style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700, height: 1.15, color: base),
+            ),
           ),
           const SizedBox(height: Gap.md),
           ClipRRect(
             borderRadius: BorderRadius.circular(6),
             child: LinearProgressIndicator(
               value: ratio,
-              minHeight: 8,
+              minHeight: 5,
               backgroundColor: fg.withValues(alpha: 0.22),
-              valueColor: AlwaysStoppedAnimation(fg),
+              valueColor: AlwaysStoppedAnimation(base),
             ),
           ),
           const SizedBox(height: Gap.sm),
@@ -310,14 +384,20 @@ class _StatTile extends StatelessWidget {
             Row(
               children: [
                 if (icon != null) ...[Icon(icon, size: 16, color: c), const SizedBox(width: Gap.xs)],
-                Expanded(child: Text(label, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Expanded(
+                  child: Text(label, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                ),
               ],
             ),
             const SizedBox(height: Gap.sm),
-            Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800), maxLines: 1, overflow: TextOverflow.ellipsis),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(value, maxLines: 1, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
             if (sub != null) ...[
               const SizedBox(height: 2),
-              Text(sub!, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(sub!, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant)),
             ],
           ],
         ),
@@ -342,15 +422,15 @@ class _ProgressCard extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: 68,
-              height: 68,
+              width: 60,
+              height: 60,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   SizedBox(
-                    width: 68,
-                    height: 68,
-                    child: CircularProgressIndicator(value: ratio, strokeWidth: 7, color: c, backgroundColor: c.withValues(alpha: 0.15)),
+                    width: 60,
+                    height: 60,
+                    child: CircularProgressIndicator(value: ratio, strokeWidth: 5, color: c, backgroundColor: c.withValues(alpha: 0.15)),
                   ),
                   Text('${(ratio * 100).round()}%', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 ],
@@ -361,7 +441,7 @@ class _ProgressCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Progress Penagihan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                  const Text('Progres Penagihan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
                   Text('$paid dari $total tagihan sudah dibayar', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                 ],
@@ -397,7 +477,7 @@ class _ShortcutRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                  Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                  Text(subtitle, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                 ],
               ),
             ),
