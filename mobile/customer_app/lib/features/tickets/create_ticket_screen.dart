@@ -585,14 +585,14 @@ class _LocationCard extends StatelessWidget {
                       ? const SizedBox(height: 15, width: 15, child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.my_location_rounded, size: 17),
                   label: Text(loading ? 'Mencari lokasi...' : 'Lokasi Saat Ini'),
-                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                 ),
                 if (canUseRegistered)
                   OutlinedButton.icon(
                     onPressed: onUseRegistered,
                     icon: const Icon(Icons.home_outlined, size: 17),
                     label: const Text('Alamat Terdaftar'),
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                   ),
               ],
             ),

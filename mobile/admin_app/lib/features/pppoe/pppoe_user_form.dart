@@ -475,6 +475,7 @@ class _CustomerAddonsSheetState extends State<CustomerAddonsSheet> {
                 subtitle: '${formatCurrency(numOf(a, 'effective_price'))}${mapOf(a, 'addonType')?['isRecurring'] == true ? ' / bulan' : ' sekali'}',
                 meta: [str(a, 'notes'), formatDateOrNull(dateOf(a, 'startDate'))].whereType<String>().join(' · '),
                 trailing: IconButton(
+                  tooltip: 'Hapus',
                   icon: Icon(Icons.delete_outline_rounded, color: context.tone(Tone.danger)),
                   onPressed: () => _remove(a),
                 ),

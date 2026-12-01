@@ -235,7 +235,7 @@ class _CrudListScreenState extends State<CrudListScreen> {
 
   PreferredSizeWidget _selectionBar() {
     return AppBar(
-      leading: IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
+      leading: IconButton(tooltip: 'Batal pilih', icon: const Icon(Icons.close_rounded), onPressed: () => setState(_selected.clear)),
       title: Text('${_selected.length} dipilih'),
       actions: [
         const GuideAction(),

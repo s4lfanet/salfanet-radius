@@ -247,7 +247,7 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
                         Icon(Icons.location_on_rounded, size: 18, color: context.tone(Tone.success)),
                         const SizedBox(width: 6),
                         Expanded(child: Text('${_lat!.toStringAsFixed(6)}, ${_lng!.toStringAsFixed(6)}', style: const TextStyle(fontWeight: FontWeight.w600))),
-                        IconButton(visualDensity: VisualDensity.compact, onPressed: () => setState(() { _lat = null; _lng = null; }), icon: const Icon(Icons.close_rounded, size: 18)),
+                        IconButton(tooltip: 'Hapus lokasi', visualDensity: VisualDensity.compact, onPressed: () => setState(() { _lat = null; _lng = null; }), icon: const Icon(Icons.close_rounded, size: 18)),
                       ])
                     else
                       OutlinedButton.icon(

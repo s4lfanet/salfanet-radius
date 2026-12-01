@@ -29,7 +29,7 @@ Future<bool> confirmAction(
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(backgroundColor: c, foregroundColor: onColor(c), minimumSize: const Size(0, 42)),
+            style: FilledButton.styleFrom(backgroundColor: c, foregroundColor: onColor(c), minimumSize: const Size(0, 48)),
             child: Text(confirmLabel),
           ),
         ],
@@ -99,7 +99,7 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         ),
         FilledButton(
           onPressed: canSubmit ? () => Navigator.pop(context, _controller.text.trim()) : null,
-          style: FilledButton.styleFrom(backgroundColor: c, foregroundColor: onColor(c), minimumSize: const Size(0, 42)),
+          style: FilledButton.styleFrom(backgroundColor: c, foregroundColor: onColor(c), minimumSize: const Size(0, 48)),
           child: Text(widget.confirmLabel),
         ),
       ],

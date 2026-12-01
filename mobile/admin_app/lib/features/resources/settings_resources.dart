@@ -920,7 +920,7 @@ class _CloudflareTunnelScreenState extends State<CloudflareTunnelScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Cloudflare Tunnel'),
-        actions: [const GuideAction(), IconButton(icon: const Icon(Icons.refresh_rounded), onPressed: _load)],
+        actions: [const GuideAction(), IconButton(tooltip: 'Muat ulang', icon: const Icon(Icons.refresh_rounded), onPressed: _load)],
       ),
       bottomNavigationBar: s == null ? null : ActionBar(actions: [ActionSpec('Konfigurasi', Icons.tune_rounded, _configure)]),
       body: s == null
@@ -1045,7 +1045,7 @@ class _SystemUpdateScreenState extends State<SystemUpdateScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Sistem & Pembaruan'),
-        actions: [const GuideAction(), IconButton(icon: const Icon(Icons.refresh_rounded), onPressed: _load)],
+        actions: [const GuideAction(), IconButton(tooltip: 'Muat ulang', icon: const Icon(Icons.refresh_rounded), onPressed: _load)],
       ),
       bottomNavigationBar: hasUpdate && _poll == null ? ActionBar(actions: [ActionSpec('Perbarui Sekarang', Icons.system_update_rounded, _update)]) : null,
       body: info == null
