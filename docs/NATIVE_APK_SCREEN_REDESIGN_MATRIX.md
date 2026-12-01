@@ -16,4 +16,6 @@ Status implementasi dan verifikasi dipisah. Verifikasi visual di perangkat: PEND
 | Customer | Dashboard, Paket, Bantuan, Akun, tema | IMPLEMENTED | FeatureIconTile, SkeletonList | |
 | Customer | Pembayaran/QRIS/WebView | TIDAK DIUBAH | | PENDING MANUAL VERIFICATION |
 
-Layar yang belum mendapat layout individual baru: detail pelanggan, detail tagihan, alur pembayaran customer, login/OTP (masih memakai pola lama yang sudah konsisten dengan tema).
+Detail pelanggan dan detail tagihan admin memakai `DetailHeader`/`DetailSection` (angka utama, status, bagian info) dan master-detail di tablet. Beranda keempat role mengikuti mockup (sapaan, kartu utama, aksi cepat, ringkasan); grafik tren hanya di admin dan kolektor karena API agen dan customer belum menyediakan data per waktu.
+
+Masih memakai pola lama yang konsisten dengan tema: alur pembayaran customer (QRIS/WebView) dan login/OTP.
