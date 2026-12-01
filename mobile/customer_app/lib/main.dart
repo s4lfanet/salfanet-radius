@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'core/api/api_client.dart';
 import 'core/company/company_provider.dart';
 import 'core/push/push_service.dart';
-import 'core/theme/brand_theme_provider.dart';
+import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/auth/auth_provider.dart';
 import 'features/auth/login_screen.dart';
@@ -55,25 +55,24 @@ class CustomerApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeController()..restore()),
         ChangeNotifierProvider(create: (_) => CompanyProvider()..load()),
         ChangeNotifierProvider(create: (_) => PromoProvider()),
-        // Recolors the app from the operator's logo once it arrives; no-ops
-        // until then, and on every rebuild where the logo hasn't changed.
-        ChangeNotifierProxyProvider<CompanyProvider, BrandThemeProvider>(
-          create: (_) => BrandThemeProvider(),
-          update: (_, company, brand) => brand!..deriveFrom(company.info?.logo),
-        ),
       ],
-      child: Consumer2<BrandThemeProvider, ThemeController>(
-        builder: (context, brand, themeCtl, _) => MaterialApp(
+      child: Consumer<ThemeController>(
+        builder: (context, themeCtl, _) => MaterialApp(
           title: 'Salfanet Customer',
           debugShowCheckedModeBanner: false,
           navigatorKey: PushService.instance.navigatorKey,
-          theme: brand.lightTheme,
-          darkTheme: brand.darkTheme,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
           themeMode: themeCtl.mode,
           builder: (context, child) {
             final mq = MediaQuery.of(context);
             final s = mq.textScaler.scale(14) / 14;
-            return MediaQuery(data: mq.copyWith(textScaler: TextScaler.linear(s.clamp(0.9, 1.3))), child: child!);
+            return MediaQuery(
+              data: mq.copyWith(
+                textScaler: TextScaler.linear(s.clamp(0.9, 1.3)),
+              ),
+              child: child!,
+            );
           },
           home: const _AuthGate(),
         ),
@@ -118,6 +117,9 @@ class _AuthGateState extends State<_AuthGate> {
     } else {
       child = const MainShell(key: ValueKey('shell'));
     }
-    return AnimatedSwitcher(duration: const Duration(milliseconds: 350), child: child);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 350),
+      child: child,
+    );
   }
 }

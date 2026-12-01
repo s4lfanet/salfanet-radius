@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Fallback brand color, matching --color-brand-500 in the web app.
-///
-/// Only used when the operator's logo can't be read or turns out to be
-/// greyscale (see BrandThemeProvider). Also the fixed brand color of the
-/// invoice PDF, which has no theme to inherit from.
+/// Salfanet blue used in the customer preview and the invoice PDF.
 const Color kBrandSeed = Color(0xFF465FFF);
 
 /// Plus Jakarta Sans, bundled rather than fetched at runtime because
@@ -35,30 +31,21 @@ class AppRadius {
 class AppTheme {
   AppTheme._();
 
-  /// [derived] comes from the operator's logo when one could be read.
-  static ThemeData light([ColorScheme? derived]) =>
-      _base(derived ?? schemeFor(kBrandSeed, Brightness.light));
+  static ThemeData light() => _base(_schemeFor(Brightness.light));
 
-  static ThemeData dark([ColorScheme? derived]) =>
-      _base(derived ?? schemeFor(kBrandSeed, Brightness.dark));
+  static ThemeData dark() => _base(_schemeFor(Brightness.dark));
 
-  /// The brand color as the operator chose it, on neutral grey surfaces.
-  ///
-  /// Material's default tonal-spot scheme mutes the seed (brand blue came
-  /// out as a dusty slate indigo) and tints every surface with it, which is
-  /// the lavender wash that makes stock Material 3 apps look alike. Fidelity
-  /// keeps the seed's own chroma for primary; the surfaces are then replaced
-  /// with plain greys so the brand color is the only color on a screen that
-  /// is not a category or status hue.
-  static ColorScheme schemeFor(Color seed, Brightness brightness) {
+  static ColorScheme _schemeFor(Brightness brightness) {
     final light = brightness == Brightness.light;
     final scheme = ColorScheme.fromSeed(
-      seedColor: seed,
+      seedColor: kBrandSeed,
       brightness: brightness,
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
     );
     return light
         ? scheme.copyWith(
+            primary: kBrandSeed,
+            onPrimary: Colors.white,
             surface: const Color(0xFFF5F7FA),
             onSurface: const Color(0xFF1F2937),
             onSurfaceVariant: const Color(0xFF5B6472),
@@ -100,7 +87,7 @@ class AppTheme {
       // gesture behind every stat block in the app.
       textTheme: base.textTheme.copyWith(
         displayMedium: base.textTheme.displayMedium?.copyWith(
-          fontSize: 26,
+          fontSize: 24,
           fontWeight: FontWeight.w700,
         ),
         headlineMedium: base.textTheme.headlineMedium?.copyWith(
@@ -109,17 +96,17 @@ class AppTheme {
           letterSpacing: -0.4,
         ),
         headlineSmall: base.textTheme.headlineSmall?.copyWith(
-          fontSize: 18,
+          fontSize: 17,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.3,
         ),
         titleLarge: base.textTheme.titleLarge?.copyWith(
-          fontSize: 17,
+          fontSize: 16,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
         ),
         titleMedium: base.textTheme.titleMedium?.copyWith(
-          fontSize: 14.5,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
         ),
         titleSmall: base.textTheme.titleSmall?.copyWith(
@@ -127,16 +114,16 @@ class AppTheme {
           fontWeight: FontWeight.w600,
         ),
         bodyLarge: base.textTheme.bodyLarge?.copyWith(
-          fontSize: 14.5,
+          fontSize: 14,
           height: 1.4,
         ),
         bodyMedium: base.textTheme.bodyMedium?.copyWith(
-          fontSize: 13.5,
+          fontSize: 13,
           height: 1.4,
         ),
         bodySmall: base.textTheme.bodySmall?.copyWith(fontSize: 12),
         labelLarge: base.textTheme.labelLarge?.copyWith(
-          fontSize: 13.5,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
         labelMedium: base.textTheme.labelMedium?.copyWith(fontSize: 12),
@@ -155,7 +142,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 17,
+          fontSize: 16,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
           color: scheme.onSurface,
@@ -283,7 +270,7 @@ class AppTheme {
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
             fontFamily: kFontFamily,
-            fontSize: 11.5,
+            fontSize: 11,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w500,
@@ -329,7 +316,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titleTextStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 18,
+          fontSize: 17,
           fontWeight: FontWeight.w700,
           color: scheme.onSurface,
         ),
