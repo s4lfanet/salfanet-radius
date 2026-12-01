@@ -35,3 +35,17 @@ Fase 11 (form/filter/dialog standar penuh), Fase 13 (performa, perlu perangkat),
 - Fase 11: konfirmasi "Buang perubahan?" saat keluar dari form admin yang sudah diubah; submit sudah terkunci saat menyimpan (`_saving`).
 - Lint: dihapus impor tak terpakai, kurung kurawal interpolasi, variabel tak terpakai (admin/agen).
 - Fase 13: audit statis (lihat laporan performa).
+
+## Perbaikan build rilis (run 46583763956)
+- Build rilis kolektor gagal 6 kali karena Maven Central membalas HTTP 429 (Too Many Requests) saat Gradle mengunduh Kotlin; bukan kesalahan kode. Job dijalankan ulang dan sukses; keempat APK terbit.
+- Pencegahan: workflow kini menyimpan cache Gradle per aplikasi (`~/.gradle/caches`, `wrapper`) sehingga unduhan Maven jauh berkurang. Terbukti berjalan di run 46587112678 (semua job sukses).
+
+## Hasil run 46587112678 (branch feature/native-apk-hardening)
+| App | analyze | test |
+|---|---|---|
+| shared_ui | 0 isu | 5 lulus |
+| admin | 7 isu (info/warning lama), 0 error | 127 lulus; skala teks 1.5x/2.0x pada 4 tab: 8 lulus |
+| agen | 16 isu, 0 error | 8 lulus |
+| kolektor | 0 isu | 8 lulus |
+| customer | 6 isu, 0 error | 58 lulus |
+Build 4 APK: sukses (trial).

@@ -349,6 +349,22 @@ void main() {
       });
     }
   }
+
+  // Fase 12: skala teks besar. Berlabel `textscale` agar dijalankan terpisah
+  // (lihat dart_test.yaml dan workflow); hasilnya dipakai memperbaiki overflow.
+  for (final scale in [1.5, 2.0]) {
+    for (final MapEntry(key: name, value: tab) in tabs.entries) {
+      testWidgets('tab $name at text scale $scale', tags: ['textscale'], (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        await pump(tester, const MainShell(), false, 360);
+        await tester.tap(find.text(tab).last);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 }
 
 /// Menu Lainnya dikelompokkan dan kategorinya tertutup; cari lewat kolom
