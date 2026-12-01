@@ -4,8 +4,7 @@ import '../../core/widgets/adaptive_nav.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../invoices/invoices_screen.dart';
 import '../more/more_screen.dart';
-import '../tickets/tickets_screen.dart';
-import '../wifi/wifi_screen.dart';
+import '../hub/hub_screens.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -26,8 +25,8 @@ class _MainShellState extends State<MainShell> {
     _screens = [
       DashboardScreen(onNavigateToTab: _goToTab),
       const InvoicesScreen(),
-      const WifiScreen(),
-      const TicketsScreen(),
+      const PackageHubScreen(),
+      const HelpHubScreen(),
       const MoreScreen(),
     ];
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -45,8 +44,8 @@ class _MainShellState extends State<MainShell> {
       destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Beranda'),
           NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Tagihan'),
-          NavigationDestination(icon: Icon(Icons.wifi_outlined), selectedIcon: Icon(Icons.wifi), label: 'WiFi'),
-          NavigationDestination(icon: Icon(Icons.support_agent_outlined), selectedIcon: Icon(Icons.support_agent), label: 'Tiket'),
+          NavigationDestination(icon: Icon(Icons.inventory_2_outlined), selectedIcon: Icon(Icons.inventory_2_rounded), label: 'Paket'),
+          NavigationDestination(icon: Icon(Icons.help_outline_rounded), selectedIcon: Icon(Icons.help_rounded), label: 'Bantuan'),
           NavigationDestination(icon: Icon(Icons.person_outline_rounded), selectedIcon: Icon(Icons.person_rounded), label: 'Akun'),
         ],
     );

@@ -84,7 +84,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dashboard Kolektor'),
+        title: const Text('Beranda'),
         actions: [
           Builder(builder: (context) {
             final unread = context.watch<NotificationsProvider>().unreadCount;
@@ -140,17 +140,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ],
               ),
               const SizedBox(height: Gap.sm),
-              _HeroCard(
-                title: 'Belum Tertagih',
-                amount: formatCurrency(_n('unpaid_amount')),
-                subtitle: '${_n('unpaid_count')} tagihan terbuka',
-                icon: Icons.receipt_long_outlined,
-                tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success,
+              _CollectHero(
+                collected: _n('total_amount'),
+                outstanding: _n('unpaid_amount'),
+                count: _n('invoice_count').toInt(),
+                unpaidCount: _n('unpaid_count').toInt(),
               ),
               const SizedBox(height: Gap.md),
               Row(
                 children: [
-                  Expanded(child: _StatTile(label: 'Tertagih Bulan Ini', value: formatCurrency(_n('total_amount')), sub: '${_n('invoice_count')} transaksi')),
+                  Expanded(child: _StatTile(label: 'Belum Tertagih', value: formatCurrency(_n('unpaid_amount')), sub: '${_n('unpaid_count')} tagihan terbuka', tone: _n('unpaid_count') > 0 ? Tone.danger : Tone.success)),
                   const SizedBox(width: Gap.md),
                   Expanded(child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi')),
                 ],
@@ -186,44 +185,54 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 }
 
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({required this.title, required this.amount, required this.subtitle, required this.icon, required this.tone});
+/// Month headline: what has been collected, with a progress bar against what
+/// is still open. Text colour follows the brand colour's luminance.
+class _CollectHero extends StatelessWidget {
+  const _CollectHero({required this.collected, required this.outstanding, required this.count, required this.unpaidCount});
 
-  final String title;
-  final String amount;
-  final String subtitle;
-  final IconData icon;
-  final Tone tone;
+  final num collected;
+  final num outstanding;
+  final int count;
+  final int unpaidCount;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tone(tone);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Gap.md),
-        child: Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-              child: Icon(icon, color: c, size: 24),
+    final base = context.colors.primary;
+    final fg = onColor(base);
+    final total = collected + outstanding;
+    final ratio = total <= 0 ? 0.0 : (collected / total).clamp(0.0, 1.0).toDouble();
+    return Container(
+      padding: const EdgeInsets.all(Gap.lg),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [base, Color.lerp(base, AppTheme.brandDeep, 0.35)!], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Tertagih bulan ini', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fg.withValues(alpha: 0.85))),
+          const SizedBox(height: Gap.xs),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(formatCurrency(collected), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, height: 1.15, color: fg)),
+          ),
+          const SizedBox(height: Gap.md),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: ratio,
+              minHeight: 8,
+              backgroundColor: fg.withValues(alpha: 0.22),
+              valueColor: AlwaysStoppedAnimation(fg),
             ),
-            const SizedBox(width: Gap.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
-                  const SizedBox(height: 2),
-                  FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(amount, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1))),
-                  const SizedBox(height: 2),
-                  Text(subtitle, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: Gap.sm),
+          Text(
+            '$count transaksi · ${(ratio * 100).round()}% dari total tagihan · $unpaidCount masih terbuka',
+            style: TextStyle(fontSize: 12, color: fg.withValues(alpha: 0.85)),
+          ),
+        ],
       ),
     );
   }
