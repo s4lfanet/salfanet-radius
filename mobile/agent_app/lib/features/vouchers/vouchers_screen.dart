@@ -294,7 +294,8 @@ class _VouchersScreenState extends State<VouchersScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(Gap.page, Gap.lg, Gap.page, Gap.sm),
       child: DropdownButtonFormField<String?>(
-        value: _profileFilter,
+        key: ValueKey(_profileFilter),
+        initialValue: _profileFilter,
         isExpanded: true,
         isDense: true,
         decoration: const InputDecoration(labelText: 'Paket', prefixIcon: Icon(Icons.filter_list_rounded, size: 20)),
@@ -552,7 +553,8 @@ class _GenerateSheetState extends State<_GenerateSheet> {
               Text('Belum ada paket voucher yang dibuka untuk agen. Hubungi admin.', style: TextStyle(color: context.tone(Tone.danger)))
             else
               DropdownButtonFormField<String>(
-                value: _profileId,
+                key: ValueKey(_profileId),
+                initialValue: _profileId,
                 isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Paket'),
                 items: [
@@ -566,7 +568,8 @@ class _GenerateSheetState extends State<_GenerateSheet> {
               ),
             const SizedBox(height: Gap.md),
             DropdownButtonFormField<String>(
-              value: _voucherType,
+              key: ValueKey(_voucherType),
+              initialValue: _voucherType,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Tipe voucher'),
               items: const [
@@ -589,7 +592,8 @@ class _GenerateSheetState extends State<_GenerateSheet> {
             ),
             const SizedBox(height: Gap.md),
             DropdownButtonFormField<String>(
-              value: _codeType,
+              key: ValueKey(_codeType),
+              initialValue: _codeType,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Jenis kode'),
               items: [for (final t in _codeTypes) DropdownMenuItem(value: t.$1, child: Text(t.$2))],

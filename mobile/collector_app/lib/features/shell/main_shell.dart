@@ -22,12 +22,12 @@ class _MainShellState extends State<MainShell> {
 
   // Same four tabs as the web portal's bottom bar (Ringkasan, Tagihan,
   // Pelanggan, Isolir); the rest sits under Menu, as on the web.
-  static const _tabs = <Widget>[
-    DashboardScreen(),
-    BillingScreen(),
-    CustomersScreen(),
-    SettlementsScreen(),
-    MoreScreen(),
+  late final _tabs = <Widget>[
+    DashboardScreen(onOpenTab: (i) => setState(() => _index = i)),
+    const BillingScreen(),
+    const CustomersScreen(),
+    const SettlementsScreen(),
+    const MoreScreen(),
   ];
 
   @override
@@ -43,7 +43,7 @@ class _MainShellState extends State<MainShell> {
     context.watch<AuthProvider>();
     return adaptiveNavScaffold(
       context: context,
-      body: IndexedStack(index: _index, children: _tabs),
+      body: LazyIndexedStack(index: _index, children: _tabs),
       index: _index,
       onSelected: (i) => setState(() => _index = i),
       destinations: const [

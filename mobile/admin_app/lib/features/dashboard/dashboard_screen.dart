@@ -9,6 +9,7 @@ import '../../core/push/push_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
+import '../../core/widgets/trend_card.dart';
 import '../../models/dashboard_stats.dart';
 import '../activity_log/activity_log_screen.dart';
 import '../auth/auth_provider.dart';
@@ -148,52 +149,41 @@ class _DashboardScreenState extends State<DashboardScreen> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                'Halo, ${user?.name.split(' ').first ?? ''}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.2),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Halo, ${user?.name.split(' ').first ?? ''} 👋',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Kelola jaringan, pelanggan, dan operasional ISP Anda.',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, height: 1.3, color: context.colors.onSurfaceVariant),
+                  ),
+                ],
               ),
             ),
             _MonthPicker(selected: s.monthKey, label: s.periodLabel, onSelected: (m) => context.read<DashboardProvider>().setMonth(m)),
           ],
         ),
         const SizedBox(height: Gap.md),
-        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
-        const SizedBox(height: Gap.md),
-        Row(
-          children: [
-            Expanded(
-              child: _StatTile(
-                value: '${s.activePppoeUsers}',
-                label: 'Pelanggan aktif',
-                tone: Tone.success,
-                onTap: () => _openCustomers(),
-              ),
-            ),
-            const SizedBox(width: Gap.sm),
-            Expanded(
-              child: _StatTile(
-                value: '${(s.totalPppoeUsers - s.activePppoeUsers).clamp(0, 1 << 30)}',
-                label: 'Tidak aktif',
-                tone: Tone.neutral,
-                onTap: () => _openCustomers(),
-              ),
-            ),
-            const SizedBox(width: Gap.sm),
-            Expanded(
-              child: _StatTile(
-                value: '${s.unpaidInvoicesCount}',
-                label: 'Belum bayar',
-                tone: Tone.warning,
-                onTap: _openInvoices,
-              ),
-            ),
-          ],
+        _CustomerHero(
+          total: s.totalPppoeUsers,
+          active: s.activePppoeUsers,
+          inactive: (s.totalPppoeUsers - s.activePppoeUsers).clamp(0, 1 << 30),
+          unpaid: s.unpaidInvoicesCount,
+          onCustomers: () => _openCustomers(),
+          onUnpaid: _openInvoices,
         ),
         const SizedBox(height: Gap.lg),
 
         // Only the shortcuts this account may use (same keys as the menus).
+        const SectionHeader('Aksi Cepat'),
         _QuickActions(
           actions: [
             if (can('customers.create')) _Quick(Icons.person_add_alt_1_rounded, Tone.primary, 'Pelanggan Baru', _newCustomer),
@@ -206,6 +196,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (can('network.view')) _Quick(Icons.map_rounded, Tone.primary, 'Peta Jaringan', () => _openGuided('/admin/network/map', const NetworkMapScreen())),
           ],
         ),
+        const SizedBox(height: Gap.lg),
+        const SectionHeader('Ringkasan Pendapatan'),
+        _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
+        if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
+          const SizedBox(height: Gap.md),
+          TrendCard(
+            title: 'Tren Pemasukan',
+            subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
+            labels: [for (final m in dash.incomeExpense) monthShort(str(m, 'month') ?? '')],
+            values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
+          ),
+        ],
         const SizedBox(height: Gap.xl),
 
         const SectionHeader('Perlu Tindakan'),
@@ -427,6 +429,91 @@ class _MonthPicker extends StatelessWidget {
             Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
             const SizedBox(width: 2),
             Icon(Icons.expand_more_rounded, size: 20, color: context.colors.onSurfaceVariant),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Kartu utama Beranda: total pelanggan dengan rincian aktif / tidak aktif /
+/// belum bayar. Angka dari data yang sama dengan sebelumnya.
+class _CustomerHero extends StatelessWidget {
+  const _CustomerHero({
+    required this.total,
+    required this.active,
+    required this.inactive,
+    required this.unpaid,
+    required this.onCustomers,
+    required this.onUnpaid,
+  });
+  final int total;
+  final int active;
+  final int inactive;
+  final int unpaid;
+  final VoidCallback onCustomers;
+  final VoidCallback onUnpaid;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget mini(String label, int v, Tone tone, VoidCallback onTap) {
+      final c = context.tone(tone);
+      return Expanded(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppTheme.radiusControl),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.sm),
+            decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppTheme.radiusControl)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('$v', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: c, height: 1.15)),
+                const SizedBox(height: 2),
+                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant)),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              onTap: onCustomers,
+              borderRadius: BorderRadius.circular(AppTheme.radiusControl),
+              child: Row(
+                children: [
+                  RoleIconTile(icon: Icons.groups_rounded, color: context.tone(Tone.primary), size: 44),
+                  const SizedBox(width: Gap.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Total Pelanggan', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                        Text('$total', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1.15)),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                ],
+              ),
+            ),
+            const SizedBox(height: Gap.md),
+            Row(
+              children: [
+                mini('Aktif', active, Tone.success, onCustomers),
+                const SizedBox(width: Gap.sm),
+                mini('Tidak aktif', inactive, Tone.neutral, onCustomers),
+                const SizedBox(width: Gap.sm),
+                mini('Belum bayar', unpaid, Tone.warning, onUnpaid),
+              ],
+            ),
           ],
         ),
       ),
@@ -897,43 +984,6 @@ class _ActivityRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-
-/// Compact headline figure: a big number over a short label, tinted by tone.
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.value, required this.label, required this.tone, required this.onTap});
-  final String value;
-  final String label;
-  final Tone tone;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(width: 24, height: 4, decoration: BoxDecoration(color: context.tone(tone), borderRadius: BorderRadius.circular(2))),
-              const SizedBox(height: Gap.sm),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1)),
-              ),
-              const SizedBox(height: 2),
-              Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-            ],
-          ),
-        ),
       ),
     );
   }

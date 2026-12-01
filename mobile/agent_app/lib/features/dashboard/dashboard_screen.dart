@@ -87,13 +87,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(str(agent, 'name') ?? 'Agen', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft)),
+          Row(
+            children: [
+              Expanded(child: Text('Saldo Agen', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft))),
+              FilledButton(
+                onPressed: _topUp,
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: AppTheme.brandDeep,
+                  minimumSize: const Size(0, 32),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  visualDensity: VisualDensity.compact,
+                  textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+                child: const Text('Top Up'),
+              ),
+            ],
+          ),
           const SizedBox(height: Gap.xs),
-          Text('Saldo', style: TextStyle(fontSize: 12, color: soft)),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(formatCurrency(balance), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppTheme.signal, height: 1.15)),
+            child: Text(formatCurrency(balance), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppTheme.signal, height: 1.15)),
           ),
           if (low)
             Padding(
@@ -127,21 +142,76 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final key = _period == 'today' ? 'today' : _period == 'month' ? 'currentMonth' : 'allTime';
     final m = mapOf(stats, key);
     final line = Divider(height: 1, color: context.colors.outlineVariant);
+    Widget tile(IconData icon, Tone tone, String label, String value) {
+      final c = context.tone(tone);
+      return Expanded(
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(Gap.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RoleIconTile(icon: icon, color: c, size: 34),
+                const SizedBox(height: Gap.sm),
+                Text(label, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                const SizedBox(height: 2),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SectionHeader('Statistik Penjualan'),
         UnderlineTabs(
           padding: EdgeInsets.zero,
           options: const [('today', 'Hari ini'), ('month', 'Bulan ini'), ('all', 'Semua')],
           selected: _period,
           onSelected: (v) => setState(() => _period = v),
         ),
-        _row(context, 'Penjualan', formatCurrency(numOf(m, 'income')), big: true),
-        line,
+        const SizedBox(height: Gap.sm),
+        Row(
+          children: [
+            tile(Icons.confirmation_number_outlined, Tone.violet, 'Voucher terjual', '${numOf(m, 'count').toInt()}'),
+            const SizedBox(width: Gap.sm),
+            tile(Icons.payments_outlined, Tone.primary, 'Penjualan', formatCurrency(numOf(m, 'income'))),
+          ],
+        ),
         _row(context, 'Komisi', formatCurrency(numOf(m, 'total')), color: context.tone(Tone.success)),
         line,
-        _row(context, 'Voucher terjual', '${numOf(m, 'count').toInt()}'),
       ],
+    );
+  }
+
+  Widget _quick(BuildContext context, IconData icon, Tone tone, String label, VoidCallback? onTap) {
+    return Expanded(
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppTheme.radiusControl),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: Gap.sm),
+            child: Column(
+              children: [
+                RoleIconTile(icon: icon, color: context.tone(tone), size: 44),
+                const SizedBox(height: 6),
+                Text(label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, height: 1.25)),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -185,28 +255,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, listBottomPadding(context)),
             children: [
+              Text('Halo, ${str(agent, 'name') ?? 'Agen'} 👋', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
+              const SizedBox(height: 2),
+              Text('Kelola voucher, transaksi, dan saldo Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+              const SizedBox(height: Gap.md),
               _hero(context, agent, stats),
               const SizedBox(height: Gap.md),
               const PromoCarousel(),
-              Row(children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                    onPressed: _topUp,
-                    icon: const Icon(Icons.account_balance_wallet_outlined),
-                    label: const Text('Isi saldo'),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.xs, vertical: Gap.xs),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _quick(context, Icons.add_circle_outline_rounded, Tone.primary, 'Buat Voucher', () => open?.call(1, generate: true)),
+                      _quick(context, Icons.receipt_long_rounded, Tone.violet, 'Riwayat Penjualan', () => open?.call(1)),
+                      _quick(context, Icons.account_balance_wallet_outlined, Tone.success, 'Deposit', _topUp),
+                      _quick(context, Icons.print_outlined, Tone.warning, 'Cetak Voucher', () => open?.call(1)),
+                    ],
                   ),
                 ),
-                const SizedBox(width: Gap.sm),
-                Expanded(
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                    onPressed: () => open?.call(1, generate: true),
-                    icon: const Icon(Icons.add_rounded),
-                    label: const Text('Buat voucher'),
-                  ),
-                ),
-              ]),
+              ),
               const SizedBox(height: Gap.lg),
               _periodCard(context, stats),
               const SizedBox(height: Gap.lg),

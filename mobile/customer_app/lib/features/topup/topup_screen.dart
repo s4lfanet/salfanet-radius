@@ -115,19 +115,21 @@ class _DirectTopupTabState extends State<_DirectTopupTab> {
         if (provider.gateways.isNotEmpty)
           Card(
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (var i = 0; i < provider.gateways.length; i++) ...[
-                  RadioListTile<String>(
-                    value: provider.gateways[i].provider,
-                    groupValue: _selectedGateway,
-                    title: Text(provider.gateways[i].name),
-                    onChanged: (value) => setState(() => _selectedGateway = value),
-                  ),
-                  if (i != provider.gateways.length - 1)
-                    Divider(height: 1, color: scheme.outlineVariant.withValues(alpha: 0.5)),
+            child: RadioGroup<String>(
+              groupValue: _selectedGateway,
+              onChanged: (value) => setState(() => _selectedGateway = value),
+              child: Column(
+                children: [
+                  for (var i = 0; i < provider.gateways.length; i++) ...[
+                    RadioListTile<String>(
+                      value: provider.gateways[i].provider,
+                      title: Text(provider.gateways[i].name),
+                    ),
+                    if (i != provider.gateways.length - 1)
+                      Divider(height: 1, color: scheme.outlineVariant.withValues(alpha: 0.5)),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         if (!provider.loadingGateways && provider.gateways.isEmpty)

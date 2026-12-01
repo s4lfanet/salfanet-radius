@@ -58,4 +58,26 @@ void main() {
     await tester.pumpWidget(_app(const ResponsiveContainer(maxWidth: 300, child: SizedBox(key: Key('c'), width: 1000, height: 10)), width: 1000));
     expect(tester.getSize(find.byKey(const Key('c'))).width, 300);
   });
+
+  testWidgets('LazyIndexedStack membangun tab saat pertama dibuka dan menjaganya tetap hidup', (tester) async {
+    var built = 0;
+    Widget stack(int i) => _app(
+          LazyIndexedStack(index: i, children: [
+            const Text('satu'),
+            Builder(builder: (_) {
+              built++;
+              return const Text('dua');
+            }),
+          ]),
+        );
+    await tester.pumpWidget(stack(0));
+    expect(built, 0);
+    expect(find.text('satu'), findsOneWidget);
+    await tester.pumpWidget(stack(1));
+    expect(built, greaterThan(0));
+    expect(find.text('dua'), findsOneWidget);
+    await tester.pumpWidget(stack(0));
+    // Tab kedua tetap ada di tree (offstage) setelah ditinggalkan.
+    expect(find.text('dua', skipOffstage: false), findsOneWidget);
+  });
 }

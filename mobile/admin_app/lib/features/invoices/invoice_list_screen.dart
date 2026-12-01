@@ -12,6 +12,7 @@ import 'invoice_detail_screen.dart';
 import 'invoice_tools.dart';
 import 'invoice_provider.dart';
 import '../../core/guides/guides.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 class InvoiceListScreen extends StatefulWidget {
   const InvoiceListScreen({super.key});
@@ -21,6 +22,9 @@ class InvoiceListScreen extends StatefulWidget {
 }
 
 class _InvoiceListScreenState extends State<InvoiceListScreen> {
+  /// Tagihan terpilih di tablet (master-detail); null di ponsel.
+  Invoice? _detail;
+
   Timer? _debounce;
   final _scrollController = ScrollController();
   // Shows a search preset by whoever opened this list (e.g. the dashboard).
@@ -122,8 +126,31 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final list = _buildList(context);
+    if (!ListDetailLayout.isTwoPane(context)) return list;
+    final d = _detail;
+    return ListDetailLayout(
+      master: list,
+      detail: d == null
+          ? null
+          : InvoiceDetailScreen(
+              key: ValueKey(d.id),
+              invoice: d,
+              onClose: () {
+                setState(() => _detail = null);
+                context.read<InvoiceProvider>().load();
+              },
+            ),
+      placeholder: Scaffold(
+        body: Center(child: Text('Pilih tagihan untuk melihat detail', style: TextStyle(color: context.colors.onSurfaceVariant))),
+      ),
+    );
+  }
+
+  Widget _buildList(BuildContext context) {
     final p = context.watch<InvoiceProvider>();
     final s = p.stats;
+    final twoPane = ListDetailLayout.isTwoPane(context);
 
     return PopScope(
       canPop: _selected.isEmpty,
@@ -191,7 +218,14 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
                   itemCount: p.invoices.length,
                   itemBuilder: (context, i) {
                     final inv = p.invoices[i];
-                    return _InvoiceTile(invoice: inv, selecting: _selected.isNotEmpty, selected: _selected.contains(inv.id), onToggle: () => _toggle(inv.id));
+                    return _InvoiceTile(
+                      invoice: inv,
+                      selecting: _selected.isNotEmpty,
+                      selected: _selected.contains(inv.id),
+                      onToggle: () => _toggle(inv.id),
+                      highlighted: twoPane && _detail?.id == inv.id,
+                      onOpen: twoPane ? () => setState(() => _detail = inv) : null,
+                    );
                   },
                 ),
               ),
@@ -204,15 +238,19 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
 }
 
 class _InvoiceTile extends StatelessWidget {
-  const _InvoiceTile({required this.invoice, required this.selecting, required this.selected, required this.onToggle});
+  const _InvoiceTile({required this.invoice, required this.selecting, required this.selected, required this.onToggle, this.highlighted = false, this.onOpen});
   final Invoice invoice;
+  final bool highlighted;
+
+  /// Di tablet: tampilkan detail di panel kanan, bukan membuka layar baru.
+  final VoidCallback? onOpen;
   final bool selecting;
   final bool selected;
   final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
-    return EntityTile(
+    final tile = EntityTile(
       icon: Icons.receipt_long_rounded,
       tone: statusTone(invoice.status),
       title: invoice.customerName ?? invoice.invoiceNumber,
@@ -222,11 +260,19 @@ class _InvoiceTile extends StatelessWidget {
       leading: selecting ? Checkbox(value: selected, onChanged: (_) => onToggle()) : null,
       onTap: selecting
           ? onToggle
-          : () async {
+          : onOpen ?? () async {
               final changed = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => InvoiceDetailScreen(invoice: invoice)));
               if (changed == true && context.mounted) context.read<InvoiceProvider>().load();
             },
       trailing: AmountTrailing(amount: formatCurrency(invoice.amount), pill: StatusPill.status(invoice.status)),
+    );
+    if (!highlighted) return tile;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppTheme.radiusControl),
+      ),
+      child: tile,
     );
   }
 }

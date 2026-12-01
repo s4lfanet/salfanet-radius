@@ -86,7 +86,7 @@ class _BalanceScreenState extends State<BalanceScreen> {
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: Text(formatCurrency(balance), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppTheme.signal, height: 1.15)),
+                      child: Text(formatCurrency(balance), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppTheme.signal, height: 1.15)),
                     ),
                     if (minBalance > 0) ...[
                       const SizedBox(height: Gap.sm),

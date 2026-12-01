@@ -302,7 +302,8 @@ class _PrintSheetState extends State<_PrintSheet> {
             const LinearProgressIndicator()
           else if (_templates.isNotEmpty)
             DropdownButtonFormField<String>(
-              value: _templateId,
+              key: ValueKey(_templateId),
+              initialValue: _templateId,
               isExpanded: true,
               decoration: const InputDecoration(labelText: 'Desain voucher'),
               items: [for (final t in _templates) DropdownMenuItem(value: t['id'].toString(), child: Text('${t['name']}${t['isDefault'] == true ? ' (default)' : ''}', overflow: TextOverflow.ellipsis))],

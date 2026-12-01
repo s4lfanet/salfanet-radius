@@ -19,8 +19,11 @@ import '../../core/guides/guides.dart';
 /// field set, active session, invoice history and session history, plus the
 /// status / billing actions staff take from there.
 class PppoeDetailScreen extends StatefulWidget {
-  const PppoeDetailScreen({super.key, required this.userId});
+  const PppoeDetailScreen({super.key, required this.userId, this.onClose});
   final String userId;
+
+  /// Diisi saat tampil sebagai panel detail di tablet; menggantikan pop route.
+  final VoidCallback? onClose;
 
   @override
   State<PppoeDetailScreen> createState() => _PppoeDetailScreenState();
@@ -194,7 +197,14 @@ class _PppoeDetailScreenState extends State<PppoeDetailScreen> {
         await sendCustomerNotice(context, raw);
         return;
       case 'delete':
-        if (await deleteCustomer(context, raw) && mounted) Navigator.of(context).pop(true);
+        if (await deleteCustomer(context, raw) && mounted) {
+          final close = widget.onClose;
+          if (close != null) {
+            close();
+          } else {
+            Navigator.of(context).pop(true);
+          }
+        }
         return;
       default:
         return _changeStatus(v);
@@ -218,6 +228,7 @@ class _PppoeDetailScreenState extends State<PppoeDetailScreen> {
     final u = _user;
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: widget.onClose == null,
         title: const Text('Detail Pelanggan'),
         actions: [
           const GuideAction(),

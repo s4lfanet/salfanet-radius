@@ -15,8 +15,11 @@ import '../../core/guides/guides.dart';
 /// Invoice detail with the actions the web invoice page offers: mark paid,
 /// send reminder (WhatsApp/email), and share the customer payment link.
 class InvoiceDetailScreen extends StatefulWidget {
-  const InvoiceDetailScreen({super.key, required this.invoice});
+  const InvoiceDetailScreen({super.key, required this.invoice, this.onClose});
   final Invoice invoice;
+
+  /// Diisi saat tampil sebagai panel detail di tablet; menggantikan pop route.
+  final VoidCallback? onClose;
 
   @override
   State<InvoiceDetailScreen> createState() => _InvoiceDetailScreenState();
@@ -43,7 +46,17 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     );
     if (!mounted) return;
     setState(() => _acting = false);
-    if (done) Navigator.pop(context, true);
+    if (done) _finish();
+  }
+
+  /// Selesai (lunas / terhapus): tutup layar, atau tutup panel di tablet.
+  void _finish() {
+    final close = widget.onClose;
+    if (close != null) {
+      close();
+    } else {
+      Navigator.pop(context, true);
+    }
   }
 
   Future<void> _sendReminder() async {
@@ -85,6 +98,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     final unpaid = !inv.isPaid && inv.status.toUpperCase() != 'CANCELLED';
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: widget.onClose == null,
         title: const Text('Detail Tagihan'),
         actions: [
           const GuideAction(),
@@ -93,7 +107,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
             tooltip: 'Hapus',
             icon: const Icon(Icons.delete_outline_rounded),
             onPressed: () async {
-              if (await InvoiceTools.delete(context, [inv.id], label: inv.invoiceNumber) && context.mounted) Navigator.pop(context, true);
+              if (await InvoiceTools.delete(context, [inv.id], label: inv.invoiceNumber) && context.mounted) _finish();
             },
           ),
         ],

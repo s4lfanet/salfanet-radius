@@ -15,6 +15,7 @@ import 'pppoe_detail_screen.dart';
 import 'pppoe_provider.dart';
 import 'pppoe_user_form.dart';
 import '../../core/guides/guides.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 class PppoeListScreen extends StatefulWidget {
   const PppoeListScreen({super.key, this.initialStatus});
@@ -28,6 +29,9 @@ class PppoeListScreen extends StatefulWidget {
 }
 
 class _PppoeListScreenState extends State<PppoeListScreen> {
+  /// Pelanggan terpilih di tablet (master-detail); null di ponsel.
+  String? _detailId;
+
   Timer? _debounce;
   Timer? _onlinePoll;
   final _scrollController = ScrollController();
@@ -152,7 +156,7 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
     _onlinePoll = Timer.periodic(const Duration(seconds: 30), (_) {
       // Only while this tab is on screen: the shell's IndexedStack keeps it
       // mounted (with tickers disabled) when another tab is showing.
-      if (mounted && TickerMode.of(context)) context.read<PppoeProvider>().refreshOnline();
+      if (mounted && TickerMode.valuesOf(context).enabled) context.read<PppoeProvider>().refreshOnline();
     });
     _scrollController.addListener(() {
       if (_scrollController.position.pixels > _scrollController.position.maxScrollExtent - 300) {
@@ -176,7 +180,30 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final list = _buildList(context);
+    if (!ListDetailLayout.isTwoPane(context)) return list;
+    final id = _detailId;
+    return ListDetailLayout(
+      master: list,
+      detail: id == null
+          ? null
+          : PppoeDetailScreen(
+              key: ValueKey(id),
+              userId: id,
+              onClose: () {
+                setState(() => _detailId = null);
+                context.read<PppoeProvider>().load();
+              },
+            ),
+      placeholder: Scaffold(
+        body: Center(child: Text('Pilih pelanggan untuk melihat detail', style: TextStyle(color: context.colors.onSurfaceVariant))),
+      ),
+    );
+  }
+
+  Widget _buildList(BuildContext context) {
     final p = context.watch<PppoeProvider>();
+    final twoPane = ListDetailLayout.isTwoPane(context);
 
     return PopScope(
       canPop: _selected.isEmpty,
@@ -218,7 +245,14 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
                   itemCount: p.users.length,
                   itemBuilder: (context, i) {
                     final u = p.users[i];
-                    return _UserTile(user: u, selecting: _selected.isNotEmpty, selected: _selected.contains(u.id), onToggle: () => _toggle(u.id));
+                    return _UserTile(
+                      user: u,
+                      selecting: _selected.isNotEmpty,
+                      selected: _selected.contains(u.id),
+                      onToggle: () => _toggle(u.id),
+                      highlighted: twoPane && _detailId == u.id,
+                      onOpen: twoPane ? () => setState(() => _detailId = u.id) : null,
+                    );
                   },
                 ),
               ),
@@ -231,8 +265,12 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
 }
 
 class _UserTile extends StatelessWidget {
-  const _UserTile({required this.user, required this.selecting, required this.selected, required this.onToggle});
+  const _UserTile({required this.user, required this.selecting, required this.selected, required this.onToggle, this.highlighted = false, this.onOpen});
   final PppoeUser user;
+  final bool highlighted;
+
+  /// Di tablet: tampilkan detail di panel kanan, bukan membuka layar baru.
+  final VoidCallback? onOpen;
   final bool selecting;
   final bool selected;
   final VoidCallback onToggle;
@@ -240,7 +278,7 @@ class _UserTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final muted = context.colors.onSurfaceVariant;
-    return EntityTile(
+    final tile = EntityTile(
       icon: Icons.person_rounded,
       tone: statusTone(user.status),
       title: user.name,
@@ -250,7 +288,7 @@ class _UserTile extends StatelessWidget {
       leading: selecting ? Checkbox(value: selected, onChanged: (_) => onToggle()) : null,
       onTap: selecting
           ? onToggle
-          : () async {
+          : onOpen ?? () async {
               await Navigator.of(context).push(MaterialPageRoute(builder: (_) => PppoeDetailScreen(userId: user.id)));
               if (context.mounted) context.read<PppoeProvider>().load();
             },
@@ -270,6 +308,14 @@ class _UserTile extends StatelessWidget {
           ),
         ],
       ),
+    );
+    if (!highlighted) return tile;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppTheme.radiusControl),
+      ),
+      child: tile,
     );
   }
 }
