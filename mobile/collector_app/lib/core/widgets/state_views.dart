@@ -90,11 +90,84 @@ class _Centered extends StatelessWidget {
   }
 }
 
-class LoadingView extends StatelessWidget {
+/// Loading placeholder: grey rows that pulse softly, so the screen keeps its
+/// shape while data arrives. Holds still when the system asks for reduced
+/// motion.
+class LoadingView extends StatefulWidget {
   const LoadingView({super.key});
 
   @override
-  Widget build(BuildContext context) => const Center(child: CircularProgressIndicator());
+  State<LoadingView> createState() => _LoadingViewState();
+}
+
+class _LoadingViewState extends State<LoadingView> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _pulse.stop();
+      _pulse.value = 0.5;
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = context.colors.onSurface;
+    return Semantics(
+      label: 'Memuat data',
+      child: ExcludeSemantics(
+        child: AnimatedBuilder(
+          animation: _pulse,
+          builder: (context, _) {
+            final a = 0.05 + 0.05 * _pulse.value;
+            Widget bar(double w, double h) => Container(
+                  width: w,
+                  height: h,
+                  decoration: BoxDecoration(color: base.withValues(alpha: a), borderRadius: BorderRadius.circular(6)),
+                );
+            return ListView.separated(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(Gap.page),
+              itemCount: 6,
+              separatorBuilder: (_, __) => const SizedBox(height: Gap.md),
+              itemBuilder: (_, __) => Container(
+                padding: const EdgeInsets.all(Gap.lg),
+                decoration: BoxDecoration(
+                  color: base.withValues(alpha: 0.03),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(color: base.withValues(alpha: a), borderRadius: BorderRadius.circular(13)),
+                  ),
+                  const SizedBox(width: Gap.md),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      FractionallySizedBox(widthFactor: 0.6, child: bar(double.infinity, 14)),
+                      const SizedBox(height: Gap.sm),
+                      FractionallySizedBox(widthFactor: 0.9, child: bar(double.infinity, 11)),
+                    ]),
+                  ),
+                ]),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
 }
 
 /// Loading / error / empty / content — the four states every data screen

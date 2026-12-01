@@ -66,6 +66,18 @@ jobs:
         working-directory: ${{ matrix.app_dir }}
         run: flutter pub get
 
+      # Baseline quality gates: informational only (do not block the APK build).
+      - name: Analyze (non-blocking)
+        working-directory: ${{ matrix.app_dir }}
+        continue-on-error: true
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Test (non-blocking)
+        working-directory: ${{ matrix.app_dir }}
+        continue-on-error: true
+        run: |
+          if [ -d test ]; then flutter test; else echo "no tests"; fi
+
       - name: Build release APK
         working-directory: ${{ matrix.app_dir }}
         # Gradle's own distribution is downloaded from GitHub releases; when

@@ -13,8 +13,8 @@ class AppTheme {
 
   /// Brand fill used on fixed-color surfaces (dashboard hero, login mark).
   /// Not theme-dependent on purpose: white text on it is 5.3:1.
-  static const brand = Color(0xFF2563EB);
-  static const brandDeep = Color(0xFF4F46E5);
+  static const brand = Color(0xFF465FFF);
+  static const brandDeep = Color(0xFF3730A3);
 
   static const radiusBrand = 20.0; // login brand mark only
   static const radiusCard = 16.0; // cards, sheets, list rows
@@ -259,7 +259,7 @@ class _Palette {
     borderStrong: Color(0xFF7D8799),
     text: Color(0xFF0F172A),
     textMuted: Color(0xFF5B6678),
-    primary: Color(0xFF2563EB),
+    primary: Color(0xFF465FFF),
     danger: Color(0xFFB91C1C),
     tones: AppTones.light,
   );
@@ -273,7 +273,7 @@ class _Palette {
     borderStrong: Color(0xFF6B7894),
     text: Color(0xFFE6EAF2),
     textMuted: Color(0xFF9AA6BA),
-    primary: Color(0xFF5B8DEF),
+    primary: Color(0xFF7B8CFF),
     danger: Color(0xFFF87171),
     tones: AppTones.dark,
   );
@@ -290,7 +290,7 @@ class AppTones extends ThemeExtension<AppTones> {
   final Map<Tone, Color> colors;
 
   static const light = AppTones({
-    Tone.primary: Color(0xFF2563EB),
+    Tone.primary: Color(0xFF465FFF),
     Tone.accent: Color(0xFF4F46E5),
     Tone.success: Color(0xFF15803D),
     Tone.warning: Color(0xFFB45309),
@@ -302,7 +302,7 @@ class AppTones extends ThemeExtension<AppTones> {
   });
 
   static const dark = AppTones({
-    Tone.primary: Color(0xFF6EA0F7),
+    Tone.primary: Color(0xFF7B8CFF),
     Tone.accent: Color(0xFF8B93F8),
     Tone.success: Color(0xFF4ADE80),
     Tone.warning: Color(0xFFFBBF24),

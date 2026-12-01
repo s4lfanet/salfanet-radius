@@ -8,6 +8,7 @@ import 'core/api/api_client.dart';
 import 'core/company/company_provider.dart';
 import 'core/push/push_service.dart';
 import 'core/theme/brand_theme_provider.dart';
+import 'core/theme/theme_controller.dart';
 import 'features/auth/auth_provider.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/otp_screen.dart';
@@ -51,6 +52,7 @@ class CustomerApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => TopupProvider()),
         ChangeNotifierProvider(create: (_) => UpgradeProvider()),
         ChangeNotifierProvider(create: (_) => SuspendProvider()),
+        ChangeNotifierProvider(create: (_) => ThemeController()..restore()),
         ChangeNotifierProvider(create: (_) => CompanyProvider()..load()),
         ChangeNotifierProvider(create: (_) => PromoProvider()),
         // Recolors the app from the operator's logo once it arrives; no-ops
@@ -60,13 +62,14 @@ class CustomerApp extends StatelessWidget {
           update: (_, company, brand) => brand!..deriveFrom(company.info?.logo),
         ),
       ],
-      child: Consumer<BrandThemeProvider>(
-        builder: (context, brand, _) => MaterialApp(
+      child: Consumer2<BrandThemeProvider, ThemeController>(
+        builder: (context, brand, themeCtl, _) => MaterialApp(
           title: 'Salfanet Customer',
           debugShowCheckedModeBanner: false,
           navigatorKey: PushService.instance.navigatorKey,
           theme: brand.lightTheme,
           darkTheme: brand.darkTheme,
+          themeMode: themeCtl.mode,
           home: const _AuthGate(),
         ),
       ),
