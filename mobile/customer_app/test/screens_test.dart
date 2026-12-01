@@ -358,8 +358,14 @@ void main() {
 
   testWidgets('Beranda shows full action labels and speeds on narrow phones', (tester) async {
     await pump(tester, const MainShell(), false, 320, textScale: 1.3);
-    final renew = find.widgetWithText(FilledButton, 'Perpanjang');
-    final topUp = find.widgetWithText(OutlinedButton, 'Isi Saldo');
+    final renew = find.ancestor(
+      of: find.text('Perpanjang'),
+      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+    );
+    final topUp = find.ancestor(
+      of: find.text('Isi Saldo'),
+      matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
+    );
     expect(renew, findsOneWidget);
     expect(topUp, findsOneWidget);
     expect(tester.widget<Text>(find.descendant(of: renew, matching: find.text('Perpanjang'))).softWrap, isFalse);
