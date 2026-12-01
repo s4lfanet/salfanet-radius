@@ -56,15 +56,13 @@ class MoreScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(customer.name, style: Theme.of(context).textTheme.titleMedium),
-                            const SizedBox(height: 2),
-                            Text(
-                              customer.customerId != null
-                                  ? '${customer.username} · ID ${customer.customerId}'
-                                  : customer.username,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: scheme.onSurfaceVariant,
-                                  ),
-                            ),
+                            if (customer.customerId?.trim().isNotEmpty == true) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                'ID ${customer.customerId}',
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                              ),
+                            ],
                           ],
                         ),
                       ),

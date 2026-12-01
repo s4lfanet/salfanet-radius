@@ -80,7 +80,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _row(context, 'Nama', customer.name),
-                  _row(context, 'Username', customer.username),
                   if (customer.customerId != null) _row(context, 'ID Pelanggan', customer.customerId!),
                   _row(context, 'No. HP', customer.phone),
                   if (customer.email != null && customer.email!.isNotEmpty) _row(context, 'Email', customer.email!),
