@@ -136,7 +136,7 @@ export default function CustomerProfilePage() {
             <User size={32} className="text-primary drop-" />
           </div>
           <div className="flex-1">
-            <h1 className="text-xl font-bold text-foreground">{customer.name}</h1>
+            <h1 className="salfanet-page-title">{customer.name}</h1>
             <p className="text-accent text-sm font-mono">@{customer.username}</p>
           </div>
           <span className={`px-3 py-1 rounded-lg text-xs font-bold ${getStatusBadge(customer.status)}`}>

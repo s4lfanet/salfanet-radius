@@ -198,7 +198,7 @@ export default function TechnicianCustomersPage() {
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-foreground">
+          <h1 className="salfanet-page-title">
             {t('techPortal.customers')}
           </h1>
           <p className="text-xs text-muted-foreground/70 mt-0.5">

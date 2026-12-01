@@ -267,7 +267,7 @@ export default function CustomerInvoicesPage() {
       </div>
 
       {/* Status Filter Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-2 pb-1">
         {STATUS_TABS.map(tab => {
           const Icon = tab.icon;
           const active = statusFilter === tab.key;

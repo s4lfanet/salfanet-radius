@@ -257,7 +257,7 @@ export default function AgentVouchersPage() {
           </div>
 
           {/* Status tabs: Semua / Menunggu / Aktif / Kedaluwarsa */}
-          <div className="mb-3 flex gap-1 overflow-x-auto rounded-xl bg-muted p-1" role="tablist">
+          <div className="mb-3 flex flex-wrap gap-1 rounded-xl bg-muted p-1" role="tablist">
             {[
               { value: '', label: t('agent.portal.allStatus') },
               { value: 'WAITING', label: t('agent.portal.waiting') },

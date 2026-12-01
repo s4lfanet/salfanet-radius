@@ -662,7 +662,7 @@ export default function GenieACSDevicesPage() {
           <div className="space-y-4">
             {/* Header */}
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-3">
+              <h1 className="salfanet-page-title flex items-center gap-3">
                 <Server className="w-6 h-6 text-brand-500" />
                 <div>
                   <span>{t('genieacs.devicesTitle')}</span>
@@ -706,7 +706,7 @@ export default function GenieACSDevicesPage() {
         <div className="space-y-3">
           {/* Header */}
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="salfanet-page-title flex items-center gap-2">
               <Server className="w-6 h-6 text-brand-500" />
               <div>
                 <span>{t('genieacs.devicesTitle')}</span>
