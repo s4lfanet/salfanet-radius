@@ -48,11 +48,15 @@ class _OtpScreenState extends State<OtpScreen> {
     try {
       await context.read<AuthProvider>().resendOtp();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Kode OTP baru telah dikirim')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Kode OTP baru telah dikirim')),
+        );
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Gagal mengirim ulang OTP')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Gagal mengirim ulang OTP')),
+        );
       }
     } finally {
       if (mounted) setState(() => _resending = false);
@@ -81,11 +85,18 @@ class _OtpScreenState extends State<OtpScreen> {
               children: [
                 Icon(Icons.sms_outlined, size: 48, color: scheme.primary),
                 const SizedBox(height: 20),
-                Text('Verifikasi OTP', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Verifikasi OTP',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Text(
                   'Kode OTP telah dikirim via WhatsApp ke ${auth.pendingPhone ?? "-"}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
                 const SizedBox(height: 28),
                 TextField(
@@ -93,8 +104,11 @@ class _OtpScreenState extends State<OtpScreen> {
                   keyboardType: TextInputType.number,
                   textAlign: TextAlign.center,
                   maxLength: 6,
-                  style: const TextStyle(fontSize: 24, letterSpacing: 8),
-                  decoration: const InputDecoration(counterText: '', hintText: '• • • • • •'),
+                  style: const TextStyle(fontSize: 20, letterSpacing: 5),
+                  decoration: const InputDecoration(
+                    counterText: '',
+                    hintText: '• • • • • •',
+                  ),
                 ),
                 if (_errorText != null) ...[
                   const SizedBox(height: 8),
@@ -104,7 +118,11 @@ class _OtpScreenState extends State<OtpScreen> {
                 FilledButton(
                   onPressed: _submitting ? null : _verify,
                   child: _submitting
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
                       : const Text('Verifikasi'),
                 ),
                 const SizedBox(height: 12),
