@@ -24,7 +24,7 @@ export const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'hotspot_sync',          name: 'Hotspot Sync',           description: 'Sinkronisasi voucher hotspot aktif/expired', defaultSchedule: '* * * * *',   defaultScheduleLabel: 'Every minute' },
   { type: 'pppoe_auto_isolir',     name: 'Auto Isolir PPPoE',      description: 'Isolir user PPPoE yang expired (prepaid)',  defaultSchedule: '0 * * * *',   defaultScheduleLabel: 'Every hour' },
   { type: 'agent_sales',           name: 'Agent Sales',            description: 'Catat penjualan voucher agent',             defaultSchedule: '*/5 * * * *',  defaultScheduleLabel: 'Every 5 minutes' },
-  { type: 'invoice_generate',      name: 'Invoice Generate',       description: 'Generate invoice bulanan (postpaid)',        defaultSchedule: '0 7 * * *',   defaultScheduleLabel: 'Daily at 7 AM' },
+  { type: 'invoice_generate',      name: 'Invoice Generate',       description: 'Generate invoice: pascabayar tiap tanggal 1, prabayar saat mendekati masa aktif habis',        defaultSchedule: '0 7 * * *',   defaultScheduleLabel: 'Daily at 7 AM' },
   { type: 'invoice_reminder',      name: 'Invoice Reminder',       description: 'Kirim reminder invoice jatuh tempo',         defaultSchedule: '0 * * * *',   defaultScheduleLabel: 'Every hour' },
   { type: 'invoice_status_update', name: 'Invoice Status Update',  description: 'Update status invoice (overdue/paid)',       defaultSchedule: '0 * * * *',   defaultScheduleLabel: 'Every hour' },
   { type: 'invoice_auto_cancel',  name: 'Invoice Auto-Cancel',    description: 'Batalkan invoice basi (pelanggan sudah perpanjang)', defaultSchedule: '0 6 * * *',   defaultScheduleLabel: 'Daily at 6 AM' },

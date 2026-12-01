@@ -23,6 +23,14 @@ export function companyDate(d: Date): YMD {
   return { year, month, day };
 }
 
+/**
+ * The cron raises POSTPAID bills only on the 1st of the month (company timezone).
+ * PREPAID renewals follow their own expiry and are not tied to this day.
+ */
+export function isPostpaidGenerateDay(now: Date): boolean {
+  return companyDate(now).day === 1;
+}
+
 /** End of a company-timezone calendar day, as a true-UTC instant. */
 export function endOfCompanyDay({ year, month, day }: YMD): Date {
   return new Date(Date.UTC(year, month - 1, day, 23, 59, 59, 999) - getTimezoneOffsetMs());

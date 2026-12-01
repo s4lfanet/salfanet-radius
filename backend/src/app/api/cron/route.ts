@@ -166,7 +166,7 @@ export async function POST(request: NextRequest) {
           result = await runAutoStop()
           break
         case 'invoice_generate':
-          result = await runInvoiceGenerate()
+          result = await runInvoiceGenerate({ manual: !hasCronSecret })
           break
         case 'invoice_status_update':
           result = await runInvoiceStatusUpdate()

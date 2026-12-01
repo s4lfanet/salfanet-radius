@@ -14,6 +14,7 @@ import {
   prepaidIsDue,
   postpaidShouldIsolate,
   extendedExpiry,
+  isPostpaidGenerateDay,
 } from '@/server/services/billing/invoice-schedule';
 import { dueBeforeSignup, hasFirstPeriodInvoice } from '@/server/services/billing/first-period';
 
@@ -23,9 +24,13 @@ import { dueBeforeSignup, hasFirstPeriodInvoice } from '@/server/services/billin
  *   once expiry is within company.invoiceGenerateDays (default 7). A customer
  *   paid through 28 Nov gets no October bill.
  * POSTPAID: invoiceType=MONTHLY, dueDate = billingDay of the current month.
- * At most one MONTHLY/RENEWAL invoice per customer per due-date month.
+ *   Raised for every active/isolated customer on the 1st of the month only.
+ *   `manual` (started by an admin from the cron page) ignores the day.
+ * At most one MONTHLY/RENEWAL invoice per customer per due-date month. An
+ * unpaid bill of an earlier month stays as it is, so a customer who skipped
+ * November has two bills open once December's is raised on 1 December.
  */
-export async function runInvoiceGenerate(): Promise<{ generated: number; skipped: number; total: number; errors: string[] }> {
+export async function runInvoiceGenerate(opts: { manual?: boolean } = {}): Promise<{ generated: number; skipped: number; total: number; errors: string[] }> {
   // Refresh timezone from DB — company might have changed it
   const now = await nowWIBAsync();
   const errors: string[] = [];
@@ -100,6 +105,8 @@ export async function runInvoiceGenerate(): Promise<{ generated: number; skipped
         dueDate = prepaidDueDate(user.expiredAt);
         invoiceType = 'RENEWAL';
       } else {
+        // POSTPAID bills are raised on the 1st; other days only an admin's manual run does it.
+        if (!opts.manual && !isPostpaidGenerateDay(now)) { skipped++; continue; }
         dueDate = postpaidDueDate(year, month, (user as any).billingDay);
         invoiceType = 'MONTHLY';
       }
