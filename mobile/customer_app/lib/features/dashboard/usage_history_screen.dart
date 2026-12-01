@@ -7,14 +7,16 @@ import '../../core/widgets/state_views.dart';
 import '../../models/dashboard_data.dart';
 
 class UsageHistoryScreen extends StatefulWidget {
-  const UsageHistoryScreen({super.key});
+  const UsageHistoryScreen({super.key, this.overview});
+
+  final DashboardData? overview;
 
   @override
   State<UsageHistoryScreen> createState() => _UsageHistoryScreenState();
 }
 
 class _UsageHistoryScreenState extends State<UsageHistoryScreen> {
-  late Future<({List<_UsageSession> sessions, bool hasMore})> _history;
+  late Future<_UsageHistory> _history;
 
   @override
   void initState() {
@@ -22,25 +24,46 @@ class _UsageHistoryScreenState extends State<UsageHistoryScreen> {
     _history = _load();
   }
 
-  Future<({List<_UsageSession> sessions, bool hasMore})> _load() async {
-    final response = await ApiClient.instance.get(
-      '/api/customer/usage',
-      query: const {'history': 'sessions'},
-    );
-    final data = response['data'];
-    if (response['success'] != true ||
-        data is! Map<String, dynamic> ||
-        data['sessions'] is! List) {
-      throw const FormatException('Riwayat belum tersedia');
+  Future<_UsageHistory> _load() async {
+    try {
+      final response = await ApiClient.instance.get(
+        '/api/customer/usage',
+        query: const {'history': 'sessions'},
+      );
+      final data = response['data'];
+      if (response['success'] == true && data is Map<String, dynamic>) {
+        final sessions = data['sessions'];
+        if (sessions is List) {
+          return _UsageHistory(
+            sessions: [
+              for (final row in sessions.whereType<Map<String, dynamic>>())
+                _UsageSession.fromJson(row),
+            ],
+            hasMore: data['hasMore'] == true,
+          );
+        }
+        // Older servers ignore the history parameter and return monthly usage.
+        if (data['download'] is num && data['upload'] is num) {
+          return _UsageHistory(
+            monthly: (
+              download: (data['download'] as num).toInt(),
+              upload: (data['upload'] as num).toInt(),
+            ),
+          );
+        }
+      }
+      throw const FormatException('Format riwayat tidak dikenal');
+    } on ApiException catch (e) {
+      final overview = widget.overview;
+      if (e.statusCode == 401 || e.statusCode == 403 || overview == null)
+        rethrow;
+      return _UsageHistory(
+        monthly: (
+          download: overview.downloadBytes,
+          upload: overview.uploadBytes,
+        ),
+      );
     }
-    return (
-      sessions: [
-        for (final row
-            in (data['sessions'] as List).whereType<Map<String, dynamic>>())
-          _UsageSession.fromJson(row),
-      ],
-      hasMore: data['hasMore'] == true,
-    );
   }
 
   void _reload() => setState(() => _history = _load());
@@ -68,6 +91,41 @@ class _UsageHistoryScreenState extends State<UsageHistoryScreen> {
                 message: 'Riwayat pemakaian belum bisa dimuat.',
                 onRetry: _reload,
               ),
+            );
+          }
+          if (history.monthly case final monthly?) {
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Pemakaian bulan ini',
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 10),
+                        _UsageTotals(
+                          download: monthly.download,
+                          upload: monthly.upload,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Riwayat per sesi belum tersedia dari server. Ringkasan bulan ini tetap bisa dilihat.',
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: _reload,
+                  child: const Text('Muat ulang'),
+                ),
+              ],
             );
           }
           if (history.sessions.isEmpty) {
@@ -124,22 +182,9 @@ class _UsageHistoryScreenState extends State<UsageHistoryScreen> {
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                         const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: StatBlock(
-                                label: 'Unduh',
-                                value: formatBytes(session.download),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: StatBlock(
-                                label: 'Unggah',
-                                value: formatBytes(session.upload),
-                              ),
-                            ),
-                          ],
+                        _UsageTotals(
+                          download: session.download,
+                          upload: session.upload,
                         ),
                       ],
                     ),
@@ -150,6 +195,38 @@ class _UsageHistoryScreenState extends State<UsageHistoryScreen> {
           );
         },
       ),
+    );
+  }
+}
+
+class _UsageHistory {
+  const _UsageHistory({
+    this.sessions = const [],
+    this.hasMore = false,
+    this.monthly,
+  });
+  final List<_UsageSession> sessions;
+  final bool hasMore;
+  final ({int download, int upload})? monthly;
+}
+
+class _UsageTotals extends StatelessWidget {
+  const _UsageTotals({required this.download, required this.upload});
+  final int download;
+  final int upload;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: StatBlock(label: 'Unduh', value: formatBytes(download)),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: StatBlock(label: 'Unggah', value: formatBytes(upload)),
+        ),
+      ],
     );
   }
 }

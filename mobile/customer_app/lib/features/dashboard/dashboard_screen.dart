@@ -195,10 +195,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const _SectionLabel('Pemakaian Internet'),
                     const SizedBox(height: 10),
                     _UsageCard(data: dashboardProvider.data),
-                    const SizedBox(height: 18),
-                    _SectionLabel('Detail Akun'),
-                    const SizedBox(height: 10),
-                    _AccountDetailCard(customer: customer),
                   ],
                 ),
               ),
@@ -269,6 +265,36 @@ class _StatusHeroCard extends StatelessWidget {
               _StatusChip(status: customer.status),
             ],
           ),
+          if (profile?.price case final price?) ...[
+            const SizedBox(height: 4),
+            Text(
+              '${formatCurrency(price)} / bulan',
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ],
+          if (customer.address?.trim() case final String address
+              when address.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.location_on_outlined,
+                  size: 16,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    address,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 12),
           if (daysLeft != null && daysLeft > 0)
             Column(
@@ -351,6 +377,14 @@ class _StatusHeroCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
+          Text(
+            customer.autoRenewal == true
+                ? 'Perpanjangan otomatis aktif'
+                : 'Perpanjangan otomatis nonaktif',
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 8),
           LayoutBuilder(
             builder: (context, constraints) {
               const padding = 10.0;
@@ -499,87 +533,6 @@ class _StatusChip extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// The rest of the account: identity fields and balance that the hero card
-/// deliberately leaves out so the days-left figure stays the one thing that
-/// competes for attention up there. Everything here is a fact already in
-/// CustomerProfile — nothing invented to look more complete than it is.
-class _AccountDetailCard extends StatelessWidget {
-  const _AccountDetailCard({required this.customer});
-  final CustomerProfile customer;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final profile = customer.profile;
-    final autoRenewal = customer.autoRenewal ?? false;
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (customer.customerId?.trim().isNotEmpty == true)
-              StatBlock(label: 'ID Pelanggan', value: customer.customerId!),
-            if (profile?.price != null) ...[
-              const SizedBox(height: 14),
-              StatBlock(
-                label: 'Harga Paket',
-                value: '${formatCurrency(profile!.price!)} / bulan',
-              ),
-            ],
-            const Divider(height: 26),
-            Row(
-              children: [
-                Icon(
-                  autoRenewal
-                      ? Icons.check_circle_rounded
-                      : Icons.radio_button_unchecked_rounded,
-                  size: 16,
-                  color: autoRenewal
-                      ? StatusColors.success(Theme.of(context).brightness)
-                      : scheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    autoRenewal
-                        ? 'Perpanjangan otomatis aktif'
-                        : 'Perpanjangan otomatis nonaktif',
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
-                ),
-              ],
-            ),
-            if (customer.address?.isNotEmpty == true) ...[
-              const SizedBox(height: 10),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.location_on_outlined,
-                    size: 16,
-                    color: scheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      customer.address!,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }
@@ -863,7 +816,7 @@ class _UsageCard extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => const UsageHistoryScreen(),
+                builder: (_) => UsageHistoryScreen(overview: usage),
               ),
             ),
           ),
