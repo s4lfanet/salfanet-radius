@@ -224,7 +224,7 @@ void main() {
     'network-map': () => const NetworkMapScreen(),
     'guide-hub': () => const GuideHubScreen(),
   };
-  final tabs = {'pelanggan': 'Pelanggan', 'tagihan': 'Tagihan', 'lainnya': 'Lainnya'};
+  final tabs = {'pelanggan': 'Pelanggan', 'jaringan': 'Jaringan', 'tiket': 'Tiket', 'lainnya': 'Lainnya'};
 
   // Role templates as seeded (backend/prisma/seeds/permissions.ts).
   const finance = {
@@ -285,7 +285,7 @@ void main() {
   testWidgets('unknown permissions hide nothing', (tester) async {
     await pump(tester, const MainShell(), false, 360, user: AdminUser(id: '3', username: 'lama', name: 'Akun Lama', role: 'FINANCE'));
     expect(find.text('Kasir QRIS'), findsOneWidget);
-    expect(find.widgetWithText(NavigationDestination, 'Tagihan'), findsOneWidget);
+    expect(find.widgetWithText(NavigationDestination, 'Jaringan'), findsOneWidget);
   });
 
   for (final (width, dark) in [(360.0, false), (360.0, true), (320.0, false)]) {

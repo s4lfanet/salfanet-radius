@@ -6,8 +6,9 @@ import '../../core/update/app_updater.dart';
 
 import '../auth/auth_provider.dart';
 import '../dashboard/dashboard_screen.dart';
-import '../invoices/invoice_list_screen.dart';
 import '../more/more_menu_screen.dart';
+import '../network_hub/network_hub_screen.dart';
+import '../tickets/ticket_list_screen.dart';
 import '../pppoe/pppoe_list_screen.dart';
 
 class MainShell extends StatefulWidget {
@@ -34,9 +35,14 @@ class _MainShellState extends State<MainShell> {
       'customers.view',
     ),
     (
-      GuideScope(path: '/admin/invoices', child: InvoiceListScreen()),
-      NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long_rounded), label: 'Tagihan'),
-      'invoices.view',
+      GuideScope(path: '/admin/network/unified-map', child: NetworkHubScreen()),
+      NavigationDestination(icon: Icon(Icons.hub_outlined), selectedIcon: Icon(Icons.hub_rounded), label: 'Jaringan'),
+      'network.view',
+    ),
+    (
+      GuideScope(path: '/admin/tickets', child: TicketListScreen()),
+      NavigationDestination(icon: Icon(Icons.support_agent_outlined), selectedIcon: Icon(Icons.support_agent_rounded), label: 'Tiket'),
+      'customers.view',
     ),
     (
       MoreMenuScreen(),

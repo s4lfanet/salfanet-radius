@@ -23,6 +23,7 @@ import '../agents/agent_deposit_list_screen.dart';
 import '../auth/auth_provider.dart';
 import '../approvals/approval_list_screen.dart';
 import '../collector_settlements/collector_settlement_screen.dart';
+import '../invoices/invoice_list_screen.dart';
 import '../keuangan/biaya_screen.dart';
 import '../keuangan/keuangan_screen.dart';
 import '../manual_payments/manual_payment_list_screen.dart';
@@ -88,6 +89,8 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
       (_) => CrudListScreen(config: c());
   static WidgetBuilder _settings(SettingsFormScreen Function() s) =>
       (_) => s();
+
+  static final _invoices = _Entry(Icons.receipt_long_rounded, 'Tagihan', 'Daftar tagihan, bayar, kirim pengingat', Tone.success, (_) => const GuideScope(path: '/admin/invoices', child: InvoiceListScreen()));
 
   static final _guide = _Entry(Icons.menu_book_rounded, 'Pusat Panduan', 'Urutan setup dan cara pakai setiap menu', Tone.primary, (_) => const GuideHubScreen());
 
@@ -258,6 +261,10 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                 : ListView(
                     padding: EdgeInsets.fromLTRB(Gap.page, Gap.md, Gap.page, listBottomPadding(context)),
                     children: [
+                      if (user?.can('invoices.view') ?? true) ...[
+                        Card(clipBehavior: Clip.antiAlias, child: _Row(entry: _invoices)),
+                        const SizedBox(height: Gap.sm),
+                      ],
                       Card(clipBehavior: Clip.antiAlias, child: _Row(entry: _guide)),
                       const SizedBox(height: Gap.md),
                       for (final (c, entries) in categories) ...[
