@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/feature_colors.dart';
+import '../../core/theme/theme_controller.dart';
 import '../../core/update/app_updater.dart';
 import '../auth/auth_provider.dart';
 import '../referral/referral_screen.dart';
@@ -22,7 +23,7 @@ class MoreScreen extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Lainnya')),
+      appBar: AppBar(title: const Text('Akun')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
@@ -152,6 +153,21 @@ class MoreScreen extends StatelessWidget {
                 isLast: true,
               ),
             ],
+          ),
+          const SizedBox(height: 20),
+          _GroupLabel('Tampilan'),
+          const SizedBox(height: 8),
+          Consumer<ThemeController>(
+            builder: (context, theme, _) => SegmentedButton<ThemeMode>(
+              segments: const [
+                ButtonSegment(value: ThemeMode.system, label: Text('Ikuti HP'), icon: Icon(Icons.phone_android_rounded, size: 18)),
+                ButtonSegment(value: ThemeMode.light, label: Text('Terang'), icon: Icon(Icons.light_mode_outlined, size: 18)),
+                ButtonSegment(value: ThemeMode.dark, label: Text('Gelap'), icon: Icon(Icons.dark_mode_outlined, size: 18)),
+              ],
+              selected: {theme.mode},
+              showSelectedIcon: false,
+              onSelectionChanged: (s) => theme.set(s.first),
+            ),
           ),
           const SizedBox(height: 28),
           OutlinedButton.icon(

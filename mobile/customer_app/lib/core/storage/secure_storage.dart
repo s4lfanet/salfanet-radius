@@ -20,4 +20,8 @@ class SecureStorage {
   /// runtime rather than baked in at compile time.
   Future<void> saveServerUrl(String url) => _storage.write(key: _serverUrlKey, value: url);
   Future<String?> readServerUrl() => _storage.read(key: _serverUrlKey);
+
+  static const _themeModeKey = 'theme_mode';
+  Future<void> saveThemeMode(String mode) => _storage.write(key: _themeModeKey, value: mode);
+  Future<String?> readThemeMode() => _storage.read(key: _themeModeKey);
 }
