@@ -1,3 +1,4 @@
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -345,7 +346,8 @@ class _FormScreenState extends State<FormScreen> {
           for (final a in widget.secondary) ActionSpec(a.label, a.icon, _saving || _running != null ? null : () => _runSecondary(a), busy: _running == a.label),
         ],
       ),
-      body: Form(
+      body: ResponsiveContainer(
+       child: Form(
         key: _formKey,
         child: ListView(
           padding: EdgeInsets.fromLTRB(Gap.page, Gap.md, Gap.page, Gap.xl),
@@ -358,6 +360,7 @@ class _FormScreenState extends State<FormScreen> {
             for (final f in visible) KeyedSubtree(key: ValueKey('field:${f.key}'), child: _field(context, f)),
           ],
         ),
+       ),
       ),
     );
   }

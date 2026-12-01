@@ -195,6 +195,8 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         dragHandleColor: p.borderStrong,
+        // Tablet: sheet stays a readable column instead of spanning the screen.
+        constraints: const BoxConstraints(maxWidth: 640),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(radiusCard + 4))),
       ),
       dialogTheme: DialogThemeData(
