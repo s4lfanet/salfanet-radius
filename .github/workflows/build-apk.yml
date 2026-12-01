@@ -13,6 +13,10 @@ on:
         description: 'Publish APKs to the "apk-latest" GitHub Release'
         type: boolean
         default: true
+      update_goldens:
+        description: 'Hanya buat ulang baseline golden shared_ui (tanpa build APK)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,11 +39,29 @@ jobs:
         working-directory: mobile/shared_ui
         run: flutter analyze
       - name: Test
+        if: ${{ inputs.update_goldens != true }}
         working-directory: mobile/shared_ui
         run: flutter test
+      - name: Perbarui baseline golden
+        if: ${{ inputs.update_goldens == true }}
+        working-directory: mobile/shared_ui
+        run: flutter test --update-goldens
+      - name: Commit baseline golden ke branch
+        if: ${{ inputs.update_goldens == true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/shared_ui/test/goldens
+          if git diff --cached --quiet; then
+            echo "Baseline golden tidak berubah"
+          else
+            git commit -m "test(shared_ui): perbarui baseline golden"
+            git push
+          fi
 
   build:
     needs: shared_ui
+    if: ${{ inputs.update_goldens != true }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

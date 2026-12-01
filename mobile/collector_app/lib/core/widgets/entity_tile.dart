@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+export 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show SectionHeader;
 
 /// The standard list row used by every list screen: tone-tinted icon,
 /// title, up to two muted lines, a trailing slot, and an optional footer
@@ -290,31 +291,3 @@ double listBottomPadding(BuildContext context, {bool hasFab = false}) {
   return Gap.xl + MediaQuery.viewPaddingOf(context).bottom + (hasFab ? 72 : 0);
 }
 
-/// Section title with an optional trailing action, used above grouped
-/// content on dashboards and detail screens.
-class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.title, {super.key, this.action, this.onAction});
-  final String title;
-  final String? action;
-  final VoidCallback? onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Gap.sm, left: 2),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-          ),
-          if (action != null)
-            TextButton(
-              onPressed: onAction,
-              style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-              child: Text(action!),
-            ),
-        ],
-      ),
-    );
-  }
-}
