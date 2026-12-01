@@ -144,30 +144,34 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                 children: [
                   _StatusHeroCard(customer: customer),
-                  const SizedBox(height: 14),
-                  _AccountDetailCard(customer: customer),
-                  if (banners.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    PromoCarousel(banners: banners),
-                  ],
+                  // Urutan menurut prioritas aksi: tagihan yang belum dibayar
+                  // satu-satunya hal di layar ini yang merugikan bila terlewat.
                   if (invoiceProvider.nextUnpaid != null) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     _UnpaidInvoiceCard(invoice: invoiceProvider.nextUnpaid!),
                   ],
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 22),
                   _SectionLabel('Menu Cepat'),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   _QuickMenu(onNavigateToTab: widget.onNavigateToTab),
                   if (dashboardProvider.data != null) ...[
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 22),
                     _SectionLabel('Status Koneksi'),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     _ConnectionCard(
                       data: dashboardProvider.data!,
                       pppoeUsername: customer.username,
                       lastUpdated: dashboardProvider.lastUpdated,
                     ),
                   ],
+                  if (banners.isNotEmpty) ...[
+                    const SizedBox(height: 22),
+                    PromoCarousel(banners: banners),
+                  ],
+                  const SizedBox(height: 22),
+                  _SectionLabel('Detail Akun'),
+                  const SizedBox(height: 10),
+                  _AccountDetailCard(customer: customer),
                 ],
               ),
       ),
@@ -234,10 +238,18 @@ class _StatusHeroCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          Text(
-            _daysLabel(daysLeft),
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: scheme.onPrimaryContainer),
-          ),
+          if (daysLeft != null && daysLeft > 0)
+            Text.rich(
+              TextSpan(children: [
+                TextSpan(text: '$daysLeft', style: Theme.of(context).textTheme.displayMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -1.5, color: scheme.onPrimaryContainer)),
+                TextSpan(text: '  hari lagi', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onPrimaryContainer.withValues(alpha: 0.8))),
+              ]),
+            )
+          else
+            Text(
+              _daysLabel(daysLeft),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: scheme.onPrimaryContainer),
+            ),
           const SizedBox(height: 2),
           Row(
             children: [
@@ -260,33 +272,42 @@ class _StatusHeroCard extends StatelessWidget {
               ),
             ],
           ),
-          if (profile?.downloadSpeed != null) ...[
-            const SizedBox(height: 18),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              decoration: BoxDecoration(
-                color: scheme.onPrimaryContainer.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(AppRadius.control),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (profile?.downloadSpeed != null)
+                _HeroPill(icon: Icons.speed_rounded, text: '${profile!.downloadSpeed} Mbps unduh · ${profile.uploadSpeed} Mbps unggah'),
+              _HeroPill(icon: Icons.account_balance_wallet_outlined, text: 'Saldo ${formatCurrency(customer.balance ?? 0)}'),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RenewalScreen())),
+                  icon: const Icon(Icons.event_repeat_rounded, size: 18),
+                  label: const Text('Perpanjang'),
+                ),
               ),
-              child: Row(
-                children: [
-                  Icon(Icons.speed_rounded, size: 16, color: scheme.onPrimaryContainer),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      '${profile!.downloadSpeed} Mbps unduh · ${profile.uploadSpeed} Mbps unggah',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: scheme.onPrimaryContainer,
-                            fontWeight: FontWeight.w600,
-                          ),
-                    ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 48),
+                    foregroundColor: scheme.onPrimaryContainer,
+                    side: BorderSide(color: scheme.onPrimaryContainer.withValues(alpha: 0.35)),
                   ),
-                ],
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TopupScreen())),
+                  icon: const Icon(Icons.add_card_rounded, size: 18),
+                  label: const Text('Isi Saldo'),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ],
       ),
     );
@@ -297,6 +318,38 @@ class _StatusHeroCard extends StatelessWidget {
     if (daysLeft < 0) return 'Masa aktif habis';
     if (daysLeft == 0) return 'Berakhir hari ini';
     return '$daysLeft hari lagi';
+  }
+}
+
+class _HeroPill extends StatelessWidget {
+  const _HeroPill({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: scheme.onPrimaryContainer.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: scheme.onPrimaryContainer),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -364,25 +417,6 @@ class _AccountDetailCard extends StatelessWidget {
               const SizedBox(height: 14),
               StatBlock(label: 'Harga Paket', value: '${formatCurrency(profile!.price!)} / bulan'),
             ],
-            const SizedBox(height: 14),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: StatBlock(
-                    label: 'Saldo Akun',
-                    value: formatCurrency(customer.balance ?? 0),
-                    valueColor: FeatureColors.topup.of(Theme.of(context).brightness),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const TopupScreen()),
-                  ),
-                  child: const Text('Isi Saldo'),
-                ),
-              ],
-            ),
             const Divider(height: 26),
             Row(
               children: [
