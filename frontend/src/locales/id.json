@@ -749,6 +749,8 @@
     "renewalsThisMonth": "Perpanjangan Bulan Ini",
     "isolatedExpired": "Isolir/Expired",
     "blockedUsers": "Pengguna Diblokir",
+    "activeCustomers": "Pelanggan Aktif",
+    "totalCustomers": "Total pelanggan",
     "syncMikrotik": "Sync MikroTik",
     "templateExcel": "Template Excel",
     "balanceManagement": "Kelola Saldo",

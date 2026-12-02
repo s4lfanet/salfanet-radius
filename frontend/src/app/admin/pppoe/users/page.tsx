@@ -13,7 +13,7 @@ import type {
   PppoeOnlineStatusResponse,
   RouterListResponse,
 } from '@/types/api';
-import { Plus, Pencil, Trash2, Users, CheckCircle2, MapPin, Map, MoreVertical, Shield, ShieldOff, Ban, Download, Upload, Search, Filter, X, Eye, EyeOff, RefreshCcw, DollarSign, Loader2, Zap, UserPlus, RefreshCw, Clock, Bell, Send, ArrowUpDown, Printer, FileText, Calendar, CreditCard, Camera, ImageIcon, Info, AlertTriangle, XCircle, Hand, GitCompareArrows, AlertCircle, CheckCheck, ChevronDown, ChevronRight, BookOpen } from 'lucide-react';
+import { Plus, Pencil, Trash2, Users, CheckCircle2, MapPin, Map, MoreVertical, Shield, ShieldOff, Ban, Download, Upload, Search, Filter, X, Eye, EyeOff, RefreshCcw, DollarSign, Loader2, Zap, UserPlus, UserCheck, RefreshCw, Clock, Bell, Send, ArrowUpDown, Printer, FileText, Calendar, CreditCard, Camera, ImageIcon, Info, AlertTriangle, XCircle, Hand, GitCompareArrows, AlertCircle, CheckCheck, ChevronDown, ChevronRight, BookOpen } from 'lucide-react';
 import { Pagination } from '@/components/Pagination';
 import MapPicker from '@/components/MapPicker';
 import { CameraPhotoInput } from '@/components/CameraPhotoInput';
@@ -547,6 +547,7 @@ export default function PppoeUsersPage() {
   const users = (usersQuery.data?.users as unknown as PppoeUser[]) || [];
   const totalCount = usersQuery.data?.total || 0;
   const totalPages = usersQuery.data?.totalPages || 1;
+  const summary = usersQuery.data?.summary;
 
   // Realtime online/offline + status polling - refresh every 10 seconds
   // without reloading the entire page. Fetches online username set + status map
@@ -1493,8 +1494,8 @@ export default function PppoeUsersPage() {
     const created = new Date(u.createdAt);
     return updated >= startOfMonth && updated.getTime() !== created.getTime();
   }).length;
-  const isolatedExpired = usersWithOnline.filter((u) => u.status === 'isolated' || (u.expiredAt && isExpired(u.expiredAt))).length;
-  const blockedUsers = usersWithOnline.filter((u) => u.status === 'blocked').length;
+  const isolatedExpired = summary ? summary.isolated : usersWithOnline.filter((u) => u.status === 'isolated' || (u.expiredAt && isExpired(u.expiredAt))).length;
+  const blockedUsers = summary ? summary.blocked : usersWithOnline.filter((u) => u.status === 'blocked').length;
 
   const canView = hasPermission('customers.view');
   const canCreate = hasPermission(PERMISSIONS.CUSTOMERS_CREATE);
@@ -1541,7 +1542,10 @@ export default function PppoeUsersPage() {
           }
         />
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5 sm:gap-4">
+          <div className="col-span-2 lg:col-span-1">
+            <StatCard title={t('pppoe.activeCustomers')} value={summary?.active ?? 0} icon={<UserCheck />} tone="emerald" footer={`${t('pppoe.totalCustomers')}: ${summary?.total ?? totalCount}`} />
+          </div>
           <StatCard title={t('pppoe.registrationsThisMonth')} value={registrationsThisMonth} icon={<UserPlus />} tone="blue" />
           <StatCard title={t('pppoe.renewalsThisMonth')} value={renewalsThisMonth} icon={<RefreshCw />} tone="emerald" />
           <StatCard title={t('pppoe.isolatedExpired')} value={isolatedExpired} icon={<Clock />} tone="amber" />
