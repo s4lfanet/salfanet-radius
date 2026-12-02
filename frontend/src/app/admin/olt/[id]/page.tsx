@@ -1550,6 +1550,8 @@ interface ServicePort {
 
 interface OnuDetailResponse {
   success?: boolean;
+  /** Kenapa detail langsung dari OLT tidak dibaca: 'vendor' (perintah khusus ZTE) atau 'telnet_off'. */
+  liveDetail?: { skipped?: 'vendor' | 'telnet_off' | null; vendor?: string | null };
   telnet?: {
     interface?: string;
     detail?: { parsed?: Record<string, unknown>; summary?: Record<string, unknown>; raw?: string };
@@ -1598,6 +1600,31 @@ function present(v: unknown): string | null {
 function onuLocation(onu: { frame: number; slot: number; port: number; onuId: number }, vendor?: string | null): string {
   const zte = !vendor || vendor.toLowerCase() === 'zte';
   return `${onu.frame}/${onu.slot}/${zte ? onu.port + 1 : onu.port}:${onu.onuId}`;
+}
+
+/**
+ * SN dan MAC ONU dengan label. Di EPON (mis. Hioso) MAC adalah identitas ONU
+ * dan disimpan juga sebagai SN; bila keduanya sama ditulis satu baris "SN / MAC".
+ */
+function OnuIdentity({ onu }: { onu: Pick<ONU, 'serialNumber' | 'macAddress'> }) {
+  const sn = onu.serialNumber?.trim() || null;
+  const mac = onu.macAddress?.trim() || null;
+  const same = sn && mac && sn.toUpperCase() === mac.toUpperCase();
+  const row = (label: string, value: string | null) => (
+    <div className="flex min-w-0 items-baseline gap-1.5 text-xs">
+      <span className="shrink-0 text-[11px] text-muted-foreground">{label}</span>
+      {value
+        ? <span className="break-all font-mono font-semibold text-foreground">{value}</span>
+        : <span className="font-mono text-yellow-600 dark:text-yellow-400">N/A</span>}
+    </div>
+  );
+  if (same) return row('SN / MAC', sn);
+  return (
+    <div className="space-y-0.5">
+      {row('SN', sn)}
+      {mac && row('MAC', mac)}
+    </div>
+  );
 }
 
 function DetailRows({ rows }: { rows: Array<[string, unknown, { mono?: boolean }?]> }) {
@@ -1749,6 +1776,14 @@ function ONUDetailModal({ oltId, onu, vendor, onClose }: { oltId: string; onu: O
             </div>
           )}
 
+          {!loading && !error && detail?.liveDetail?.skipped && (
+            <p className="rounded-lg border border-border bg-muted/50 px-4 py-3 text-xs text-muted-foreground">
+              {detail.liveDetail.skipped === 'vendor'
+                ? `Detail langsung dari OLT (layanan, VLAN, profil, output CLI) saat ini baru tersedia untuk OLT ZTE. Data di bawah berasal dari polling terakhir OLT ${detail.liveDetail.vendor ?? 'ini'}.`
+                : 'Telnet OLT belum aktif di tab Settings, jadi detail langsung dari OLT tidak dibaca. Data di bawah berasal dari polling terakhir.'}
+            </p>
+          )}
+
           {!loading && !error && detail && (
             <>
               <DetailSection
@@ -1818,7 +1853,10 @@ function ONUDetailModal({ oltId, onu, vendor, onClose }: { oltId: string; onu: O
               <DetailSection title="Perangkat">
                 <DetailRows rows={[
                   ['Serial number', serial, { mono: true }],
+                  ['MAC', onu.macAddress && onu.macAddress !== serial ? onu.macAddress : null, { mono: true }],
                   ['Tipe', parsed.Type ?? onu.onuType],
+                  ['Tx power', onu.txPower !== null ? `${onu.txPower.toFixed(2)} dBm` : null, { mono: true }],
+                  ['Suhu', onu.temperature !== null ? `${onu.temperature} °C` : null],
                   ['Vendor', summary.vendor],
                   ['Nama di OLT', present(parsed.Name) ?? present(onu.description) ?? 'N/A'],
                   ['Deskripsi', present(parsed.Description) ?? present(summary.description) ?? present(onu.description) ?? 'N/A'],
@@ -2494,9 +2532,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-mono text-xs font-semibold text-foreground break-all">
-                            {onu.serialNumber ?? onu.macAddress ?? <span className="text-yellow-600 dark:text-yellow-400">N/A</span>}
-                          </div>
+                          <OnuIdentity onu={onu} />
                           <div className="font-mono text-[11px] text-muted-foreground">
                             {onuLocation(onu, olt.vendor)}{onu.onuType ? ` · ${onu.onuType}` : ''}
                           </div>
@@ -2618,7 +2654,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                     />
                   </th>
                   <th className="py-2.5 pr-4 font-medium">Location</th>
-                  <th className="py-2.5 pr-4 font-medium">Serial / MAC</th>
+                  <th className="py-2.5 pr-4 font-medium">SN / MAC</th>
                   <th className="py-2.5 pr-4 font-medium">Name</th>
                   <th className="py-2.5 pr-4 font-medium">Status</th>
                   <th className="py-2.5 pr-4 font-medium">Signal</th>
@@ -2646,9 +2682,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                         {onuLocation(onu, olt.vendor)}
                       </td>
                       <td className="py-2.5 pr-4">
-                        <div className="font-mono text-xs text-foreground">
-                          {onu.serialNumber ?? onu.macAddress ?? <span className="text-yellow-600 dark:text-yellow-400">N/A</span>}
-                        </div>
+                        <OnuIdentity onu={onu} />
                         {onu.onuType && <div className="text-[11px] text-muted-foreground">{onu.onuType}</div>}
                       </td>
                       <td className="py-2.5 pr-4">
