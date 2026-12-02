@@ -519,7 +519,7 @@ export default function StoppedSubscriptionsPage() {
 
             {/* Desktop */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-xs">
+              <table className="ao-table w-full text-xs">
                 <thead className="bg-muted/50 border-b border-border">
                   <tr className="text-left text-[11px] text-muted-foreground">
                     <th className="pl-4 pr-2 py-2.5 w-8">

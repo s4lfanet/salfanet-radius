@@ -302,7 +302,7 @@ export default function FiberJointClosuresPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="ao-table w-full">
               <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-border">
                 <tr>
                   <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground">

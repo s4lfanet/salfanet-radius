@@ -406,7 +406,7 @@ export default function PaymentHistoryPage() {
         </div>
       </div>
       <div class="section-title">Rincian Layanan</div>
-      <table>
+      <table className="ao-table">
         <thead><tr><th>Deskripsi</th><th style="width:60px;text-align:center">Qty</th><th style="width:130px;text-align:right">Harga</th><th style="width:130px;text-align:right">Total</th></tr></thead>
         <tbody>
           ${inv.items.map((item: { description: string; quantity: number; price: number; total: number }) => `

@@ -163,7 +163,7 @@ export default function AdminPaymentProofsPage() {
         <>
           <div className="card overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ao-table w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
                     <th className="text-left p-3 font-semibold text-muted-foreground">Pelanggan</th>

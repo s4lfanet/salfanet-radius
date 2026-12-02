@@ -178,7 +178,7 @@ export default function RadCheckPage() {
 
                 {/* Desktop Table */}
                 <div className="overflow-x-auto hidden md:block">
-                    <table className="w-full text-sm text-left">
+                    <table className="ao-table w-full text-sm text-left">
                         <thead className="text-xs text-muted-foreground uppercase bg-muted/50 border-b border-border">
                             <tr>
                                 <th className="px-6 py-3">ID</th>

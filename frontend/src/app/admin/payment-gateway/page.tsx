@@ -466,7 +466,7 @@ export default function PaymentGatewayPage() {
 
               {/* Logs Table */}
               <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-xs">
+                <table className="ao-table w-full text-xs">
                   <thead>
                     <tr className="border-b border-border">
                       <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.time')}</th>

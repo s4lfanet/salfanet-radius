@@ -45,3 +45,9 @@ Masih tersisa: kartu statistik dan header di dalam halaman admin lain masih pola
 - 75 latar gelap dialog buatan halaman memakai scrim yang sama; 31 kotak dialog memakai radius 20px, border, dan bayangan Azure Ocean.
 - 69 label form tidak lagi biru/kapital, memakai abu redup 12–14px.
 - Perbaikan: aturan lama di globals.css mengubah `bg-slate-950/…` menjadi abu terang di tema terang, sehingga latar dialog sejak tahap 1 tidak meredupkan halaman. Sekarang hanya slate-950 solid yang dipetakan ulang.
+
+## Tahap 6 (ukuran layar lain, tabel, pembersihan CSS)
+
+- Penelusuran 185 route di 320px (gelap), 768px (terang), 1024px (gelap), 1920px (terang): 740 pemeriksaan, tanpa halaman yang melebar.
+- 90 tabel `<table>` buatan halaman di 74 file memakai `ao-table`: header abu lembut, judul kolom seragam, hover baris.
+- `globals.css`: 111 aturan override lama yang class-nya sudah tidak dipakai di kode dihapus. Ukuran 87 KB → 70 KB, `!important` 396 → 273. Dicek dengan membandingkan 44 screenshot sebelum/sesudah per piksel: perbedaan hanya jam berjalan dan pengalihan login, bukan tampilan.

@@ -211,7 +211,7 @@ export default function AgentDepositsPage() {
 
         {/* Desktop Table */}
         <div className="overflow-x-auto hidden md:block">
-          <table className="w-full min-w-[760px]">
+          <table className="ao-table w-full min-w-[760px]">
             <thead className="bg-muted/70 border-b border-border">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold">Agen</th>

@@ -509,7 +509,7 @@ export default function SendMessagePage() {
 
                     {/* Desktop Table */}
                     <div className="overflow-x-auto max-h-64 hidden md:block">
-                      <table className="w-full">
+                      <table className="ao-table w-full">
                         <thead className="sticky top-0">
                           <tr className="bg-muted border-b border-border">
                             <th className="px-2 py-1.5 text-left">

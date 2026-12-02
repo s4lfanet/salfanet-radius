@@ -303,7 +303,7 @@ export default function IPPoolPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ao-table w-full text-sm">
               <thead className="bg-gray-900/80 text-gray-400">
                 <tr>
                   <th className="px-4 py-2 text-left">Pool Name</th>
@@ -350,7 +350,7 @@ export default function IPPoolPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ao-table w-full text-sm">
               <thead className="bg-gray-900/80 text-gray-400">
                 <tr>
                   <th className="px-4 py-2 text-left">Group Name</th>
@@ -402,7 +402,7 @@ export default function IPPoolPage() {
               <div>
                 <h4 className="text-sm font-semibold text-gray-300 mb-2">Recent Allocations</h4>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
+                  <table className="ao-table w-full text-xs">
                     <thead className="text-gray-400">
                       <tr>
                         <th className="px-2 py-1 text-left">IP</th>

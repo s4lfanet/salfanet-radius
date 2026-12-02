@@ -356,7 +356,7 @@ export default function CustomerWiFiPage() {
       {debugInfo && (
         <CyberCard className="p-4 overflow-x-auto">
           <p className="text-xs text-slate-400 mb-2">Diagnostik: {debugInfo.dataModel}, LANDevice {debugInfo.lanDevices.join(', ') || '-'}, {debugInfo.wlanSlots.length} slot</p>
-          <table className="w-full text-xs text-slate-300">
+          <table className="ao-table w-full text-xs text-slate-300">
             <thead>
               <tr className="text-left text-slate-500">
                 {['Slot', 'SSID', 'Enable', 'Status', 'Standard', 'Channel', 'Band'].map((h) => <th key={h} className="pr-3 py-1 font-medium">{h}</th>)}

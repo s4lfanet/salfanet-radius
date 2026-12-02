@@ -126,7 +126,7 @@ export default function IsolationDocsPage() {
           <section id="section-3">
             <SectionTitle number={3} title="Komponen Sistem" />
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                 <thead className="bg-gray-100 dark:bg-gray-800">
                   <tr>
                     {['Komponen', 'File', 'Peran'].map(h => (
@@ -262,7 +262,7 @@ add chain=dstnat src-address=192.168.200.0/24 \\
             <SectionTitle number={6} title="Konfigurasi FreeRADIUS" />
             <h3 className="font-semibold text-lg mt-4 mb-2">Tabel yang Digunakan</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                 <thead className="bg-gray-100 dark:bg-gray-800">
                   <tr>
                     {['Tabel', 'Attribute', 'Nilai saat Isolated'].map(h => (
@@ -299,7 +299,7 @@ add chain=dstnat src-address=192.168.200.0/24 \\
           <section id="section-7">
             <SectionTitle number={7} title="Database & Status PPPoE User" />
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                 <thead className="bg-gray-100 dark:bg-gray-800">
                   <tr>
                     {['Status', 'Bisa Login RADIUS', 'Akses Internet', 'Keterangan'].map(h => (
@@ -363,7 +363,7 @@ https://domain-anda.com/isolated?username=john123`}</CodeBlock>
             <SectionTitle number={9} title="Pengaturan Isolasi di Admin Panel" />
             <Prose><p>Lokasi: <strong>Admin Panel → Settings → Isolation</strong></p></Prose>
             <div className="overflow-x-auto mt-3">
-              <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                 <thead className="bg-gray-100 dark:bg-gray-800">
                   <tr>
                     {['Setting', 'Default', 'Keterangan'].map(h => (

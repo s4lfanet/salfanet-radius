@@ -350,7 +350,7 @@ export default function GenieACSTasksPage() {
 
         {/* Desktop Table */}
         <div className="overflow-x-auto hidden md:block">
-          <table className="w-full text-xs">
+          <table className="ao-table w-full text-xs">
             <thead>
               <tr className="border-b border-border bg-muted">
                 <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.taskId')}</th>

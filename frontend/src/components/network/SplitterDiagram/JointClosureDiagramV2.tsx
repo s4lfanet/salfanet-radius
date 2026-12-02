@@ -289,7 +289,7 @@ export function JointClosureDiagramV2({
             Splice Connections ({activeSplices} active)
           </h4>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
+            <table className="ao-table w-full text-xs">
               <thead>
                 <tr className="bg-muted">
                   <th className="px-2 py-1 text-left text-muted-foreground">From</th>

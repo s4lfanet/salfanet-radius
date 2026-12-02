@@ -292,7 +292,7 @@ export default function RekapVoucherPage() {
         <div className="ao-card overflow-hidden">
           <div className="px-3 py-2 bg-muted border-b border-border text-xs font-semibold">Rincian per Hari</div>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs min-w-[500px]">
+            <table className="ao-table w-full text-xs min-w-[500px]">
               <thead>
                 <tr className="border-b border-border text-muted-foreground">
                   <th className="px-3 py-1.5 text-left font-medium whitespace-nowrap truncate overflow-hidden">Tanggal</th>
@@ -332,7 +332,7 @@ export default function RekapVoucherPage() {
         <div className="ao-card overflow-hidden">
           <div className="px-3 py-2 bg-muted border-b border-border text-xs font-semibold">Pendapatan per Agent</div>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs min-w-[400px]">
+            <table className="ao-table w-full text-xs min-w-[400px]">
               <thead>
                 <tr className="border-b border-border text-muted-foreground">
                   <th className="px-3 py-1.5 text-left font-medium whitespace-nowrap truncate overflow-hidden">Agent</th>
@@ -419,7 +419,7 @@ export default function RekapVoucherPage() {
           {/* Desktop table */}
           <div className="hidden md:block bg-card rounded-lg border border-border overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-xs min-w-[1100px]">
+              <table className="ao-table w-full text-xs min-w-[1100px]">
                 <thead className="bg-muted border-b border-border text-muted-foreground">
                   <tr>
                     <th className="px-3 py-2 text-left font-medium whitespace-nowrap truncate overflow-hidden w-8">#</th>

@@ -595,7 +595,7 @@ export function ODPDiagramV2({
             Connected Customers ({customers.length})
           </h4>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
+            <table className="ao-table w-full text-xs">
               <thead>
                 <tr className="bg-muted">
                   <th className="px-2 py-1 text-left text-muted-foreground">Port</th>

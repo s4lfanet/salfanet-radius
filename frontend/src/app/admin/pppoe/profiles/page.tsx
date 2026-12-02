@@ -555,7 +555,7 @@ export default function PPPoEProfilesPage() {
             <span className="text-xs font-medium">{t('pppoe.profilesList')}</span>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px]">
+            <table className="ao-table w-full min-w-[900px]">
               <thead className="bg-muted/50">
                 <tr>
                   <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Nama Paket</th>

@@ -768,7 +768,7 @@ export default function PppoeUsersPage() {
         </div>
       </div>
       <div class="section-title">Rincian Layanan</div>
-      <table>
+      <table className="ao-table">
         <thead><tr><th>Deskripsi</th><th style="width:60px;text-align:center">Qty</th><th style="width:130px;text-align:right">Harga</th><th style="width:130px;text-align:right">Total</th></tr></thead>
         <tbody>
           ${inv.items.map((item: { description: string; quantity: number; price: number; total: number }) => `
@@ -1824,7 +1824,7 @@ export default function PppoeUsersPage() {
 
           {/* Desktop Table */}
           <div className="overflow-x-auto hidden md:block">
-            <table className="w-full">
+            <table className="ao-table w-full">
               <thead className="bg-gray-50 bg-muted/50">
                 <tr>
                   <th className="px-2 py-2 text-center w-8"><input type="checkbox" checked={selectedUsers.size === filteredUsers.length && filteredUsers.length > 0} onChange={toggleSelectAll} className="rounded border-gray-300 w-3 h-3" /></th>
@@ -2210,7 +2210,7 @@ export default function PppoeUsersPage() {
 
                       {/* Preview table */}
                       <div className="overflow-x-auto rounded border border-border/50">
-                        <table className="w-full border-collapse text-[11px]">
+                        <table className="ao-table w-full border-collapse text-[11px]">
                           <thead>
                             <tr className="bg-muted/50 dark:bg-card/60 text-left">
                               <th className="px-2 py-1 font-medium text-muted-foreground">#</th>
@@ -2635,7 +2635,7 @@ export default function PppoeUsersPage() {
                   </div>
                 </div>
                 <div className="max-h-60 overflow-y-auto">
-                  <table className="w-full text-xs">
+                  <table className="ao-table w-full text-xs">
                     <thead className="bg-muted dark:bg-card sticky top-0">
                       <tr><th className="px-2 py-1.5 w-8"></th><th className="px-2 py-1.5 text-left text-foreground">{t('pppoe.username')}</th><th className="px-2 py-1.5 text-left text-foreground">{t('pppoe.profileMikrotik')}</th><th className="px-2 py-1.5 text-left text-foreground">{t('pppoe.ipAddress')}</th><th className="px-2 py-1.5 text-left text-foreground">{t('pppoe.statusLabel')}</th></tr>
                     </thead>

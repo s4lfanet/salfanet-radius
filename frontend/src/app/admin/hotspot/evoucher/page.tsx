@@ -394,7 +394,7 @@ export default function EVoucherManagementPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="ao-table w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
                   <th className="px-3 py-2 w-10">

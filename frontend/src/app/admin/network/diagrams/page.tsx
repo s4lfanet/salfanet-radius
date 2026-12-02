@@ -633,7 +633,7 @@ export default function NetworkDiagramsPage() {
                         {/* Assignment table */}
                         {(otbDetail?.outputSegments?.length ?? 0) > 0 ? (
                           <div className="overflow-x-auto">
-                            <table className="w-full text-xs">
+                            <table className="ao-table w-full text-xs">
                               <thead>
                                 <tr className="border-b border-border">
                                   <th className="text-left pb-2 text-muted-foreground">Tabung</th>

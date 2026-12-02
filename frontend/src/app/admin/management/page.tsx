@@ -454,7 +454,7 @@ export default function ManagementPage() {
 
           {/* Desktop Table */}
           <div className="overflow-x-auto hidden sm:block">
-            <table className="w-full">
+            <table className="ao-table w-full">
               <thead>
                 <tr className="border-b border-border bg-muted">
                   <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('management.username')}</th>

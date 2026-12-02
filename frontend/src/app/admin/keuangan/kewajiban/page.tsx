@@ -278,7 +278,7 @@ export default function KewajibanPage() {
 
       <Panel title={`Rekap bulanan ${report.year}`} aside={<span className="text-xs text-muted-foreground">Dasar: {BASIS_LABELS[settings.revenueBasis]}</span>}>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="ao-table w-full min-w-[720px] text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs text-muted-foreground">
                 <th scope="col" className="px-4 py-2 font-medium">Bulan</th>

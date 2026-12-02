@@ -139,7 +139,7 @@ export default function GenieACSFaultsPage() {
       )}
 
       <div className="border rounded-md overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="ao-table w-full text-sm">
           <thead className="bg-muted">
             <tr>
               <th className="text-left px-3 py-2 w-8">

@@ -91,7 +91,7 @@ function Section({ id }: { id: SectionId }) {
           </p>
           <h4 className="font-semibold text-foreground">Menu yang Tersedia</h4>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="ao-table w-full text-left text-xs">
               <thead className="border-b text-gray-500">
                 <tr>
                   <th className="py-2 pr-4">Menu</th>

@@ -481,64 +481,19 @@
   @apply bg-gray-300 rounded-full dark:bg-gray-700;
  }
 }
-
-/* =====================================================
-  AGENT + TECHNICIAN THEME HARMONIZATION (ADMIN-LIKE)
-  Scoped by data-role to avoid affecting admin/customer.
-  ===================================================== */
-
-/* Light mode: replace legacy neon/dark surfaces with theme surfaces */
-:root:not(.dark) [data-role="agent"] [class*="bg-[#0a0520"],
-:root:not(.dark) [data-role="agent"] [class*="bg-[#1a0f35"],
-:root:not(.dark) [data-role="agent"] [class*="bg-[#0b1120"],
-:root:not(.dark) [data-role="agent"] [class*="bg-[#0d0a1e"],
-:root:not(.dark) [data-role="agent"] [class*="bg-[#0a0e1a"],
-:root:not(.dark) [data-role="technician"] [class*="bg-[#0a0520"],
-:root:not(.dark) [data-role="technician"] [class*="bg-[#1a0f35"],
-:root:not(.dark) [data-role="technician"] [class*="bg-[#0b1120"],
-:root:not(.dark) [data-role="technician"] [class*="bg-[#0d0a1e"],
-:root:not(.dark) [data-role="technician"] [class*="bg-[#0a0e1a"] {
- background-color: var(--card) !important;
-}
-
-:root:not(.dark) [data-role="agent"] [class*="text-[#00f7ff"],
 :root:not(.dark) [data-role="agent"] [class*="text-cyan-"],
-:root:not(.dark) [data-role="technician"] [class*="text-[#00f7ff"],
 :root:not(.dark) [data-role="technician"] [class*="text-cyan-"] {
  color: var(--primary) !important;
 }
-
-:root:not(.dark) [data-role="agent"] [class*="text-[#bc13fe"],
 :root:not(.dark) [data-role="agent"] [class*="text-purple-"],
-:root:not(.dark) [data-role="technician"] [class*="text-[#bc13fe"],
 :root:not(.dark) [data-role="technician"] [class*="text-purple-"] {
  color: var(--accent) !important;
 }
-
-:root:not(.dark) [data-role="agent"] [class*="text-[#e0d0ff"],
-:root:not(.dark) [data-role="technician"] [class*="text-[#e0d0ff"] {
- color: var(--muted-foreground) !important;
-}
-
-:root:not(.dark) [data-role="agent"] [class*="border-[#bc13fe"],
-:root:not(.dark) [data-role="agent"] [class*="border-[#00f7ff"],
 :root:not(.dark) [data-role="agent"] [class*="border-cyan-"],
 :root:not(.dark) [data-role="agent"] [class*="border-purple-"],
-:root:not(.dark) [data-role="technician"] [class*="border-[#bc13fe"],
-:root:not(.dark) [data-role="technician"] [class*="border-[#00f7ff"],
 :root:not(.dark) [data-role="technician"] [class*="border-cyan-"],
 :root:not(.dark) [data-role="technician"] [class*="border-purple-"] {
  border-color: var(--border) !important;
-}
-
-:root:not(.dark) [data-role="agent"] [class*="from-[#bc13fe"],
-:root:not(.dark) [data-role="technician"] [class*="from-[#bc13fe"] {
- --tw-gradient-from: var(--primary) var(--tw-gradient-from-position) !important;
-}
-
-:root:not(.dark) [data-role="agent"] [class*="to-[#00f7ff"],
-:root:not(.dark) [data-role="technician"] [class*="to-[#00f7ff"] {
- --tw-gradient-to: var(--accent) var(--tw-gradient-to-position) !important;
 }
 
 :root:not(.dark) [data-role="agent"] input,
@@ -584,31 +539,11 @@ html.theme-transitioning *::before,
 html.theme-transitioning *::after {
  transition: none !important;
 }
-
-/* =======================================================
-  LIGHT MODE - Comprehensive Override for Cyberpunk Colors
-  Targets all hardcoded dark hex classes across admin pages
-  ======================================================= */
-
-/* --- 1. PAGE BACKGROUNDS: ALL dark hex → white --- */
-:root:not(.dark) .bg-\[\#1a0f35\],
-:root:not(.dark) .bg-\[\#1e1b2e\],
-:root:not(.dark) .bg-\[\#0f0a1e\],
-:root:not(.dark) .bg-\[\#1a1525\],
 :root:not(.dark) .bg-\[\#1e1e1e\],
 :root:not(.dark) .bg-\[\#0B141A\],
-:root:not(.dark) .bg-\[\#0d0a1a\],
-:root:not(.dark) [class*="bg-[#0f0a1e]"],
-:root:not(.dark) [class*="bg-[#1a1525]"],
 :root:not(.dark) [class*="bg-[#1e1e1e]"],
-:root:not(.dark) [class*="bg-[#0B141A]"],
-:root:not(.dark) [class*="bg-[#0d0a1a]"] {
+:root:not(.dark) [class*="bg-[#0B141A]"] {
  background-color: var(--background) !important;
-}
-
-/* bg-[#0a0520] - used for inputs/buttons/table cells → light gray input bg */
-:root:not(.dark) .bg-\[\#0a0520\] {
- background-color: var(--input) !important;
 }
 
 /* --- 1b. SLATE BACKGROUNDS → white/light --- */
@@ -628,23 +563,13 @@ html.theme-transitioning *::after {
 :root:not(.dark) [class*="from-slate-800"] {
  --tw-gradient-from: #ffffff !important;
 }
-:root:not(.dark) [class*="via-slate-900"],
-:root:not(.dark) [class*="via-slate-800"] {
+:root:not(.dark) [class*="via-slate-900"] {
  --tw-gradient-via: #f8fafc !important;
 }
-:root:not(.dark) [class*="to-slate-900"],
-:root:not(.dark) [class*="to-slate-800"] {
+:root:not(.dark) [class*="to-slate-900"] {
  --tw-gradient-to: #f1f5f9 !important;
 }
-:root:not(.dark) [class*="from-[#1a0f35]"],
-:root:not(.dark) [class*="from-[#0a0520]"] {
- --tw-gradient-from: #ffffff !important;
-}
-:root:not(.dark) [class*="via-[#1a0f35]"] {
- --tw-gradient-via: #f8fafc !important;
-}
-:root:not(.dark) [class*="to-[#1a0f35]"],
-:root:not(.dark) [class*="to-[#0a0520]"] {
+:root:not(.dark) [class*="to-[#1a0f35]"] {
  --tw-gradient-to: #f1f5f9 !important;
 }
 
@@ -654,44 +579,11 @@ html.theme-transitioning *::after {
  background-color: #059669 !important;
 }
 
-/* --- 2. INPUT/FORM BACKGROUNDS --- */
-:root:not(.dark) .bg-\[\#1a1135\],
-:root:not(.dark) [class*="bg-[#1a1135]"] {
- background-color: var(--input) !important;
- border-color: var(--border) !important;
-}
-:root:not(.dark) [class*="bg-[#0a0520]/"] {
- background-color: var(--input) !important;
-}
-/* Any element with bg-[#1a0f35] used as input/card bg → input bg */
-:root:not(.dark) [class*="bg-[#1a0f35]"] {
- background-color: var(--input) !important;
- border-color: var(--border) !important;
-}
-/* bg-[#1e1b2e] modal/card backgrounds → card bg */
-:root:not(.dark) [class*="bg-[#1e1b2e]"] {
- background-color: var(--card) !important;
- border-color: var(--border) !important;
-}
-/* bg-[#0f0a1e] code/pre block backgrounds → muted bg */
-:root:not(.dark) [class*="bg-[#0f0a1e]"] {
- background-color: var(--muted) !important;
- border-color: var(--border) !important;
-}
-
 /* --- 3. CARD BACKGROUNDS: solid white on light --- */
 :root:not(.dark) [class*="bg-card/"] {
  background-color: #ffffff !important;
  border-color: var(--border) !important;
  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(203, 213, 225, 0.5);
-}
-
-/* Admin login 2FA input - always stays dark regardless of theme */
-:root:not(.dark) .login-input-2fa {
- background-color: rgba(15, 23, 42, 0.9) !important;
- color: #ffffff !important;
- caret-color: #ffffff !important;
- border-color: rgba(0, 247, 255, 0.4) !important;
 }
 
 /* --- 4. TEXT-WHITE → dark foreground, but keep white on colored bg --- */
@@ -713,14 +605,10 @@ html.theme-transitioning *::after {
 :root:not(.dark) .text-white[class*="bg-teal-"],
 :root:not(.dark) .text-white[class*="bg-yellow-"],
 :root:not(.dark) .text-white[class*="bg-rose-"],
-:root:not(.dark) .text-white[class*="bg-fuchsia-"],
 :root:not(.dark) .text-white[class*="bg-sky-"],
 :root:not(.dark) .text-white[class*="bg-violet-"],
-:root:not(.dark) .text-white[class*="bg-lime-"],
 :root:not(.dark) .text-white[class*="bg-gray-"],
 :root:not(.dark) .text-white[class*="bg-zinc-"],
-:root:not(.dark) .text-white[class*="bg-neutral-"],
-:root:not(.dark) .text-white[class*="bg-stone-"],
 :root:not(.dark) .text-white[class*="bg-primary"],
 :root:not(.dark) .text-white[class*="bg-destructive"],
 :root:not(.dark) .text-white[class*="bg-success"],
@@ -733,38 +621,6 @@ html.theme-transitioning *::after {
 /* text-white with opacity variants */
 :root:not(.dark) [class*="text-white\\/"] {
  color: var(--muted-foreground) !important;
-}
-
-/* --- 5. LIGHT PURPLE TEXT (#e0d0ff) → readable on white --- */
-:root:not(.dark) [class*="text-[#e0d0ff]"] {
- color: var(--muted-foreground) !important;
-}
-
-/* --- 6. PRIMARY TEXT (#00f7ff neon cyan) → blue primary --- */
-:root:not(.dark) [class*="text-[#00f7ff]"] {
- color: var(--primary) !important;
-}
-
-/* --- 7. OTHER NEON TEXT → readable alternatives --- */
-:root:not(.dark) [class*="text-[#00ff88]"] {
- color: #059669 !important;
-}
-:root:not(.dark) [class*="text-[#bc13fe]"] {
- color: #4f46e5 !important;
-}
-:root:not(.dark) [class*="text-[#ff6b8a]"],
-:root:not(.dark) [class*="text-[#ff4466]"],
-:root:not(.dark) [class*="text-[#ff3366]"] {
- color: #dc2626 !important;
-}
-:root:not(.dark) [class*="text-[#ff44cc]"] {
- color: #7c3aed !important;
-}
-:root:not(.dark) [class*="text-[#ff8c00]"] {
- color: #d97706 !important;
-}
-:root:not(.dark) .text-\[\#1a0f35\] {
- color: var(--foreground) !important;
 }
 
 /* --- 8. GRADIENT TEXT: via-white → visible on white bg --- */
@@ -784,49 +640,13 @@ html.theme-transitioning *::after {
  border-color: var(--border) !important;
 }
 
-/* --- 10. NEON HEX BORDERS → softer for light --- */
-:root:not(.dark) [class*="border-[#bc13fe]"] {
- border-color: rgba(124, 58, 237, 0.25) !important;
-}
-:root:not(.dark) [class*="border-[#00f7ff]"] {
- border-color: var(--border) !important;
-}
-:root:not(.dark) [class*="border-[#ff4466]"],
-:root:not(.dark) [class*="border-[#ff3366]"] {
- border-color: rgba(220, 38, 38, 0.15) !important;
-}
-:root:not(.dark) [class*="border-[#00ff88]"] {
- border-color: rgba(5, 150, 105, 0.15) !important;
-}
-:root:not(.dark) [class*="border-[#ff44cc]"] {
- border-color: rgba(219, 39, 119, 0.15) !important;
-}
-:root:not(.dark) [class*="border-[#ff8c00]"] {
- border-color: rgba(217, 119, 6, 0.15) !important;
-}
-
 /* Cyan Tailwind borders → solid gray */
 :root:not(.dark) [class*="border-cyan-500"],
 :root:not(.dark) [class*="border-cyan-400"] {
  border-color: var(--border) !important;
 }
-
-/* --- 11. NEON SHADOWS → visible card elevation shadows --- */
-:root:not(.dark) [class*="shadow-[0_0_"],
-:root:not(.dark) [class*="shadow-[5px_0_"],
-:root:not(.dark) [class*="shadow-[inset_"] {
+:root:not(.dark) [class*="shadow-[5px_0_"] {
  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06) !important;
-}
-:root:not(.dark) [class*="shadow-[0_4px_30px"] {
- box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
-}
-:root:not(.dark) [class*="drop-shadow-[0_0_"] {
- filter: none !important;
-}
-/* Agent/Technician portal: heavier card elevation for better visual hierarchy */
-:root:not(.dark) [data-role="agent"] main [class*="shadow-[0_0_"],
-:root:not(.dark) [data-role="technician"] main [class*="shadow-[0_0_"] {
- box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.10), 0 2px 6px -2px rgba(0, 0, 0, 0.07) !important;
 }
 
 /* --- 12. NEON GLOW BLOBS → fade out on white bg (use opacity, NOT display:none) --- */
@@ -836,68 +656,11 @@ html.theme-transitioning *::after {
  visibility: hidden !important;
  pointer-events: none !important;
 }
-
-/* --- 12b. CYBERPUNK BACKGROUND EFFECTS CONTAINER → hide entirely in light --- */
-:root:not(.dark) .cyberpunk-bg {
- opacity: 0 !important;
- visibility: hidden !important;
- pointer-events: none !important;
-}
-
-/* --- 13. SCAN LINES & GRID PATTERNS → fade out --- */
-:root:not(.dark) [class*="bg-[repeating-linear-gradient"] {
- opacity: 0 !important;
-}
 :root:not(.dark) [class*="bg-[linear-gradient(rgba(0,255,255"] {
  opacity: 0 !important;
 }
 :root:not(.dark) [class*="bg-[linear-gradient(rgba(188,19,254"] {
  opacity: 0 !important;
-}
-
-/* --- 14. NEON RING FOCUS → primary ring --- */
-:root:not(.dark) [class*="ring-[#00f7ff]"],
-:root:not(.dark) [class*="ring-[#bc13fe]"] {
- --tw-ring-color: var(--ring) !important;
-}
-
-/* --- 15. NEON BACKGROUND ACCENTS → soft tinted backgrounds on light --- */
-:root:not(.dark) [class*="bg-[#bc13fe]"] {
- background-color: rgba(124, 58, 237, 0.12) !important;
-}
-:root:not(.dark) [class*="bg-[#00f7ff]"] {
- background-color: rgba(8, 145, 178, 0.12) !important;
-}
-:root:not(.dark) [class*="bg-[#ff44cc]"] {
- background-color: rgba(219, 39, 119, 0.12) !important;
-}
-:root:not(.dark) [class*="bg-[#00ff88]"] {
- background-color: rgba(5, 150, 105, 0.12) !important;
-}
-:root:not(.dark) [class*="bg-[#ff4466]"] {
- background-color: rgba(220, 38, 38, 0.12) !important;
-}
-:root:not(.dark) [class*="bg-[#ff8c00]"] {
- background-color: rgba(217, 119, 6, 0.12) !important;
-}
-/* Opacity variants stay more transparent */
-:root:not(.dark) [class*="bg-[#bc13fe]\\/"] {
- background-color: rgba(124, 58, 237, 0.08) !important;
-}
-:root:not(.dark) [class*="bg-[#00f7ff]\\/"] {
- background-color: rgba(8, 145, 178, 0.08) !important;
-}
-:root:not(.dark) [class*="bg-[#ff44cc]\\/"] {
- background-color: rgba(219, 39, 119, 0.08) !important;
-}
-:root:not(.dark) [class*="bg-[#ff4466]\\/"] {
- background-color: rgba(220, 38, 38, 0.08) !important;
-}
-:root:not(.dark) [class*="bg-[#00ff88]\\/"] {
- background-color: rgba(5, 150, 105, 0.08) !important;
-}
-:root:not(.dark) [class*="bg-[#ff8c00]\\/"] {
- background-color: rgba(217, 119, 6, 0.08) !important;
 }
 
 /* --- 16. SIDEBAR NEON TOP LINE → slate for dark sidebar --- */
@@ -921,28 +684,11 @@ html.theme-transitioning *::after {
 :root:not(.dark) .bg-black\/60 {
  background-color: rgba(0, 0, 0, 0.35) !important;
 }
-:root:not(.dark) .bg-black\/70 {
- background-color: rgba(0, 0, 0, 0.35) !important;
-}
-
-/* --- 19. SIDEBAR CATEGORY TEXT → blue-300/400 on dark sidebar --- */
-:root:not(.dark) .text-cyan-400\/45 {
- color: rgba(96, 165, 250, 0.45) !important;
-}
 :root:not(.dark) .text-cyan-400\/60 {
  color: rgba(96, 165, 250, 0.60) !important;
 }
-:root:not(.dark) .text-cyan-400\/70 {
- color: rgba(96, 165, 250, 0.70) !important;
-}
 :root:not(.dark) .text-cyan-400\/80 {
  color: #60a5fa !important;
-}
-
-/* --- 20. SIDEBAR GRADIENT BACKGROUNDS → transparent on white --- */
-:root:not(.dark) [class*="from-cyan-500/5"][class*="to-pink-500/5"] {
- background-image: none !important;
- background-color: transparent !important;
 }
 
 /* --- 21. BACKDROP BLUR + BG - content = light, sidebar handled via bg-sidebar var --- */
@@ -986,24 +732,8 @@ html.theme-transitioning *::after {
 :root:not(.dark) [class*="border-primary\\/"] {
  border-color: var(--border) !important;
 }
-
-/* --- 25. FOCUS/HOVER NEON BORDERS → themed primary --- */
-:root:not(.dark) [class*="focus\\:border-\\[\\#00f7ff\\]"]:focus,
-:root:not(.dark) [class*="focus\\:border-\\[\\#bc13fe\\]"]:focus {
- border-color: var(--primary) !important;
-}
-:root:not(.dark) [class*="hover\\:border-\\[\\#00f7ff\\]"]:hover,
-:root:not(.dark) [class*="hover\\:border-\\[\\#bc13fe\\]"]:hover {
- border-color: var(--primary) !important;
-}
 :root:not(.dark) [class*="hover\\:border-white"]:hover {
  border-color: var(--border) !important;
-}
-
-/* --- 26. PLACEHOLDER COLORS → readable gray --- */
-:root:not(.dark) [class*="placeholder-\\[\\#e0d0ff\\]"]::placeholder,
-:root:not(.dark) [class*="placeholder\\:text-\\[\\#e0d0ff\\]"]::placeholder {
- color: #9ca3af !important;
 }
 :root:not(.dark) ::placeholder {
  color: #9ca3af !important;
@@ -1011,45 +741,9 @@ html.theme-transitioning *::after {
 :root:not(.dark) [class*="placeholder-gray-"]::placeholder {
  color: #9ca3af !important;
 }
-
-/* --- 27. DIVIDE NEON COLORS → visible gray --- */
-:root:not(.dark) [class*="divide-\\[\\#bc13fe\\]"] > * + * {
- border-color: var(--border) !important;
-}
 :root:not(.dark) [class*="divide-white"] > * + * {
  border-color: var(--border) !important;
 }
-:root:not(.dark) [class*="divide-cyan"] > * + * {
- border-color: var(--border) !important;
-}
-
-/* --- 28. HOVER BG NEON HIGH OPACITY → themed --- */
-:root:not(.dark) [class*="hover\\:bg-\\[\\#00f7ff\\]"]:hover {
- background-color: var(--primary) !important;
- color: #ffffff !important;
-}
-:root:not(.dark) [class*="hover\\:bg-\\[\\#bc13fe\\]"]:hover {
- background-color: #7c3aed !important;
- color: #ffffff !important;
-}
-
-/* --- 29. GROUP-HOVER NEON STATES → themed --- */
-:root:not(.dark) .group:hover [class*="group-hover\\:text-\\[\\#00f7ff\\]"],
-:root:not(.dark) .group:hover [class*="group-hover\\:text-cyan"] {
- color: var(--primary) !important;
-}
-:root:not(.dark) .group:hover [class*="group-hover\\:border-\\[\\#00f7ff\\]"] {
- border-color: var(--primary) !important;
-}
-
-/* --- 30. BG HEX WITH OPACITY SLASH → white --- */
-:root:not(.dark) [class*="bg-\\[\\#1a0f35\\]\\/"],
-:root:not(.dark) [class*="bg-\\[\\#0a0520\\]\\/"] {
- background-color: var(--input) !important;
-}
-
-/* --- 31. CYAN/PINK GRADIENT SUBTLE BG → transparent on light --- */
-:root:not(.dark) [class*="from-cyan-500\\/"],
 :root:not(.dark) [class*="to-pink-500\\/"],
 :root:not(.dark) [class*="from-pink-500\\/"] {
  --tw-gradient-from: transparent !important;
@@ -1080,19 +774,6 @@ html.theme-transitioning *::after {
 :root:not(.dark) .border-cyan-400\/30 {
  border-color: var(--border) !important;
 }
-:root:not(.dark) .border-cyan-400\/50 {
- border-color: rgba(8, 145, 178, 0.25) !important;
-}
-
-/* --- 35. CARD HOVER → subtle lift shadow --- */
-:root:not(.dark) [class*="hover\\:shadow-\\[0_0_"]:hover {
- box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
-}
-
-/* --- 36. NEON PULSE ANIMATION → subtle on light --- */
-:root:not(.dark) [class*="animate-\\[neonPulse"] {
- animation: none !important;
-}
 
 /* --- 37. BG-BLACK OVERLAYS → softer on light --- */
 :root:not(.dark) .bg-black\/50 {
@@ -1101,72 +782,13 @@ html.theme-transitioning *::after {
 :root:not(.dark) .bg-black\/60 {
  background-color: rgba(0, 0, 0, 0.3) !important;
 }
-:root:not(.dark) .bg-black\/70 {
- background-color: rgba(0, 0, 0, 0.35) !important;
-}
-:root:not(.dark) .bg-black\/85 {
- background-color: rgba(0, 0, 0, 0.45) !important;
-}
-
-/* --- 38. FOCUS RING SHADOW → clean primary --- */
-:root:not(.dark) [class*="focus\\:ring-\\[\\#00f7ff\\]"]:focus {
- --tw-ring-color: var(--ring) !important;
-}
-:root:not(.dark) [class*="focus\\:shadow-\\[0_0_"]:focus {
- box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.2) !important;
-}
 
 /* --- 39. GRADIENT TOP/BOTTOM LINES → subtle gray instead of neon --- */
 :root:not(.dark) .h-px.bg-gradient-to-r {
  background-image: linear-gradient(to right, transparent, #e5e7eb, transparent) !important;
 }
-:root:not(.dark) .h-\[2px\].bg-gradient-to-r {
- background-image: linear-gradient(to right, transparent, #d1d5db, transparent) !important;
-}
-
-/* --- 40. GRADIENT STAT CARD backgrounds → cleaner light tints --- */
-:root:not(.dark) [class*="from-[#ff4466]"][class*="to-[#ff44cc]"] {
- background-image: linear-gradient(to bottom right, rgba(220,38,38,0.06), rgba(219,39,119,0.06)) !important;
-}
-:root:not(.dark) [class*="from-[#00ff88]"][class*="to-[#00f7ff]"] {
- background-image: linear-gradient(to bottom right, rgba(5,150,105,0.06), rgba(8,145,178,0.06)) !important;
-}
-:root:not(.dark) [class*="from-[#ff44cc]"][class*="to-[#bc13fe]"] {
- background-image: linear-gradient(to bottom right, rgba(219,39,119,0.06), rgba(124,58,237,0.06)) !important;
-}
-:root:not(.dark) [class*="from-[#00f7ff]"][class*="to-[#bc13fe]"] {
- background-image: linear-gradient(to bottom right, rgba(8,145,178,0.06), rgba(124,58,237,0.06)) !important;
-}
-
-/* --- 41. STAT CARD BORDERS → slightly more visible --- */
-:root:not(.dark) [class*="border-[#ff4466]/"] {
- border-color: rgba(220, 38, 38, 0.2) !important;
-}
-:root:not(.dark) [class*="border-[#00ff88]/"] {
- border-color: rgba(5, 150, 105, 0.2) !important;
-}
-:root:not(.dark) [class*="border-[#ff44cc]/"] {
- border-color: rgba(219, 39, 119, 0.2) !important;
-}
-:root:not(.dark) [class*="border-[#00f7ff]/"] {
- border-color: rgba(8, 145, 178, 0.2) !important;
-}
 :root:not(.dark) [class*="border-gray-500/"] {
  border-color: rgba(107, 114, 128, 0.2) !important;
-}
-
-/* --- 42. TABLE HEADER / MUTED ROW bg → clean light gray --- */
-:root:not(.dark) [class*="bg-[#0a0520]"][class*="/50"],
-:root:not(.dark) tr[class*="bg-[#0a0520]"] {
- background-color: #f3f4f6 !important;
-}
-
-/* --- 43. ACTIVE FILTER / TAB BUTTONS → themed --- */
-:root:not(.dark) [class*="bg-[#bc13fe]/20"] {
- background-color: rgba(124, 58, 237, 0.1) !important;
-}
-:root:not(.dark) [class*="text-[#bc13fe]"] {
- color: #7c3aed !important;
 }
 
 /* --- 44. SLATE TEXT → foreground for light mode --- */
@@ -1190,11 +812,6 @@ html.theme-transitioning *::after {
  border-color: var(--border) !important;
 }
 
-/* --- 46. RING/OUTLINE SLATE → themed --- */
-:root:not(.dark) [class*="ring-slate-"] {
- --tw-ring-color: var(--ring) !important;
-}
-
 /* --- 47. DIVIDE-SLATE → border color --- */
 :root:not(.dark) [class*="divide-slate-"] > * + * {
  border-color: var(--border) !important;
@@ -1204,11 +821,6 @@ html.theme-transitioning *::after {
 :root:not(.dark) [class*="placeholder-slate-"]::placeholder,
 :root:not(.dark) [class*="placeholder\:text-slate-"]::placeholder {
  color: #9ca3af !important;
-}
-
-/* --- 49. SHADOW-SLATE → light shadow --- */
-:root:not(.dark) [class*="shadow-slate-"] {
- box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1) !important;
 }
 
 /* --- 50. HOVER/FOCUS BG-SLATE → light hover --- */
@@ -1251,7 +863,6 @@ html.theme-transitioning *::after {
 :root:not(.dark) .text-cyan-300 { color: #0891b2 !important; }
 :root:not(.dark) .text-blue-300 { color: #2563eb !important; }
 :root:not(.dark) .text-purple-300 { color: #7c3aed !important; }
-:root:not(.dark) .text-pink-300 { color: #db2777 !important; }
 
 /* --- 55. MODAL LIGHT SHADOW → clean elevation on white modals --- */
 :root:not(.dark) .fixed.inset-0 > [class*="rounded-2xl"],
@@ -1274,10 +885,6 @@ html.theme-transitioning *::after {
 :root:not(.dark) .text-indigo-400 { color: #4f46e5 !important; }
 :root:not(.dark) .text-emerald-400 { color: #059669 !important; }
 :root:not(.dark) .text-rose-400 { color: #e11d48 !important; }
-:root:not(.dark) .text-violet-400 { color: #7c3aed !important; }
-:root:not(.dark) .text-fuchsia-400 { color: #c026d3 !important; }
-:root:not(.dark) .text-sky-400 { color: #0284c7 !important; }
-:root:not(.dark) .text-lime-400 { color: #65a30d !important; }
 
 /* --- 57. GRADIENT PARENT → child text-white stays white (icons/text inside gradient containers) --- */
 :root:not(.dark) [class*="bg-gradient-to"] .text-white,
@@ -1342,7 +949,6 @@ html.theme-transitioning *::after {
 :root:not(.dark) .text-amber-200 { color: #d97706 !important; }
 :root:not(.dark) .text-orange-200 { color: #ea580c !important; }
 :root:not(.dark) .text-yellow-200 { color: #ca8a04 !important; }
-:root:not(.dark) .text-pink-200 { color: #db2777 !important; }
 :root:not(.dark) .text-teal-200 { color: #0d9488 !important; }
 :root:not(.dark) .text-indigo-200 { color: #4f46e5 !important; }
 
@@ -1378,32 +984,15 @@ html.theme-transitioning *::after {
 
 /* Neon text colors → blue/indigo tones */
 .dark [class*="text-[#00f7ff]"] { color: #60a5fa !important; }
-.dark [class*="text-[#bc13fe]"] { color: #a5b4fc !important; }
-.dark [class*="text-[#ff44cc]"] { color: #a78bfa !important; }
-.dark [class*="text-[#e0d0ff]"] { color: #94a3b8 !important; }
-.dark [class*="text-[#00ff88]"] { color: #34d399 !important; }
-.dark [class*="text-[#ff4466]"],
-.dark [class*="text-[#ff3366]"] { color: #f87171 !important; }
 
 /* Neon border colors → slate borders */
 .dark [class*="border-[#bc13fe]"] { border-color: #334155 !important; }
-.dark [class*="border-[#00f7ff]"] { border-color: #334155 !important; }
-.dark [class*="border-[#ff44cc]"] { border-color: #334155 !important; }
 
 /* Neon background colors → slate/blue tints */
 .dark [class*="bg-[#1a0f35]"] { background-color: #0f172a !important; }
-.dark [class*="bg-[#1e1b2e]"] { background-color: #1e293b !important; }
-.dark [class*="bg-[#0f0a1e]"] { background-color: #0f172a !important; }
-.dark [class*="bg-[#0a0520]"] { background-color: #1e293b !important; }
-.dark [class*="bg-[#281441]"] { background-color: #1e293b !important; }
-.dark [class*="bg-[#1f1040]"] { background-color: #1e293b !important; }
 
 /* Neon BG opacity variants → blue/indigo tints */
 .dark [class*="bg-[#bc13fe]\/"] { background-color: rgba(99, 102, 241, 0.12) !important; }
-.dark [class*="bg-[#00f7ff]\/"] { background-color: rgba(59, 130, 246, 0.12) !important; }
-.dark [class*="bg-[#ff44cc]\/"] { background-color: rgba(99, 102, 241, 0.10) !important; }
-.dark [class*="bg-[#ff4466]\/"] { background-color: rgba(239, 68, 68, 0.10) !important; }
-.dark [class*="bg-[#00ff88]\/"] { background-color: rgba(16, 185, 129, 0.10) !important; }
 
 /* Neon ring/focus → blue */
 .dark [class*="ring-[#00f7ff]"],
@@ -1411,7 +1000,6 @@ html.theme-transitioning *::after {
 
 /* Neon glow shadows → subtle blue shadows */
 .dark [class*="shadow-[0_0_"] { box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important; }
-.dark [class*="drop-shadow-[0_0_"] { filter: none !important; }
 
 /* Hide neon glow blobs in dark mode */
 .dark .rounded-full.blur-3xl,
@@ -1429,18 +1017,14 @@ html.theme-transitioning *::after {
 /* Gradient backgrounds: from neon purple/dark → slate */
 .dark [class*="from-[#1a0f35]"],
 .dark [class*="from-[#0a0520]"] { --tw-gradient-from: #0f172a !important; }
-.dark [class*="via-[#1a0f35]"] { --tw-gradient-via: #1e293b !important; }
-.dark [class*="to-[#1a0f35]"],
-.dark [class*="to-[#0a0520]"] { --tw-gradient-to: #1e293b !important; }
+.dark [class*="to-[#1a0f35]"] { --tw-gradient-to: #1e293b !important; }
 
 /* Sidebar neon top line → subtle */
 .dark .via-cyan-400 { --tw-gradient-via: #334155 !important; }
 .dark [class*="border-cyan-400"] { border-color: #334155 !important; }
 .dark [class*="border-cyan-500"] { border-color: #334155 !important; }
 .dark .text-cyan-400 { color: #60a5fa !important; }
-.dark .text-cyan-400\/45 { color: rgba(96, 165, 250, 0.45) !important; }
 .dark .text-cyan-400\/60 { color: rgba(96, 165, 250, 0.60) !important; }
-.dark .text-cyan-400\/70 { color: rgba(96, 165, 250, 0.70) !important; }
 .dark .text-cyan-400\/80 { color: rgba(96, 165, 250, 0.80) !important; }
 
 /* Sidebar active bg */
@@ -1472,10 +1056,6 @@ html.theme-transitioning *::after {
 :root:not(.dark) [class*="bg-blue-500/10"],
 :root:not(.dark) [class*="bg-blue-500/20"] {
  background-color: rgba(37, 99, 235, 0.1) !important;
-}
-:root:not(.dark) [class*="bg-purple-500/10"],
-:root:not(.dark) [class*="bg-purple-500/20"] {
- background-color: rgba(124, 58, 237, 0.1) !important;
 }
 
 /* --- 61. SMOOTH MODAL ENTRANCE ANIMATION (consistent for ALL modals) --- */
@@ -1525,13 +1105,6 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  color: var(--foreground) !important;
  border-color: var(--border) !important;
 }
-:root:not(.dark) input[class*="bg-\\[\\#0a0520\\]"],
-:root:not(.dark) select[class*="bg-\\[\\#0a0520\\]"],
-:root:not(.dark) textarea[class*="bg-\\[\\#0a0520\\]"] {
- background-color: var(--input) !important;
- color: var(--foreground) !important;
- border-color: var(--border) !important;
-}
 
 /* --- 63. CHECKBOX INPUTS → proper light styling --- */
 :root:not(.dark) input[type="checkbox"][class*="bg-slate"],
@@ -1555,12 +1128,6 @@ div[style*="z-index: 9999"].fixed.inset-0 {
 /* --- 66. TEXT IN MODALS: ensure dark text on light backgrounds --- */
 :root:not(.dark) .fixed.inset-0 .text-white:not([class*="bg-gradient-to"]):not([class*="bg-cyan-"]):not([class*="bg-red-"]):not([class*="bg-green-"]):not([class*="bg-blue-"]):not([class*="bg-purple-"]):not([class*="bg-gray-"]):not([class*="bg-pink-"]):not([class*="bg-amber-"]):not([class*="bg-orange-"]) {
  color: var(--foreground) !important;
-}
-
-/* --- 67. MODAL SECTION BACKGROUNDS → slightly more visible in light --- */
-:root:not(.dark) [class*="bg-\\[\\#bc13fe\\]\\/10"],
-:root:not(.dark) [class*="bg-\\[\\#00f7ff\\]\\/10"] {
- background-color: rgba(124, 58, 237, 0.06) !important;
 }
 
 /* --- 68. BORDER-SLATE in modals → proper visible border --- */
@@ -2588,7 +2155,6 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  box-shadow: 0 2px 10px rgb(15 23 42 / 0.05);
 }
 
-
 /* Solid, readable headings across existing portal and public-page layouts. */
 :is(h1, h2, h3):is(.bg-clip-text, .dark\:bg-clip-text) {
  background-image: none;
@@ -2633,7 +2199,6 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  border-color: var(--sidebar-border);
 }
 
-
 .salfanet-workspace {
  width: 100%;
  max-width: 96rem;
@@ -2642,11 +2207,6 @@ div[style*="z-index: 9999"].fixed.inset-0 {
 
 .salfanet-featured {
  background-image: linear-gradient(125deg, var(--card) 40%, color-mix(in srgb, var(--primary) 10%, var(--card)));
-}
-
-.dark .salfanet-monitoring-card {
- background-color: #162238;
- border-color: #314560;
 }
 
 /* =====================================================================
@@ -2668,10 +2228,6 @@ body {
 }
 .salfanet-portal-sidebar {
  box-shadow: none;
-}
-.dark .salfanet-monitoring-card {
- background-color: var(--card);
- border-color: var(--border);
 }
 
 @utility ao-gradient-primary {

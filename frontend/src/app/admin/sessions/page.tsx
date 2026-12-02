@@ -592,7 +592,7 @@ export default function SessionsPage() {
 
         {/* Desktop Table View */}
         <div className="overflow-x-auto hidden md:block">
-          <table className="w-full">
+          <table className="ao-table w-full">
             <thead className="bg-muted/50 border-b border-border">
               <tr>
                 <th className="px-2 py-2 text-left">

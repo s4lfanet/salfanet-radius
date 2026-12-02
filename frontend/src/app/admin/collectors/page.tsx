@@ -192,7 +192,7 @@ export default function AdminCollectorsPage() {
         </div>
       ) : (
         <div className="overflow-auto bg-card border border-border rounded-2xl">
-          <table className="w-full text-sm">
+          <table className="ao-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left">
                 <th className="px-4 py-3 font-semibold text-muted-foreground">Nama</th>

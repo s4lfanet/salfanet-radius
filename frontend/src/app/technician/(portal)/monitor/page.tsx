@@ -282,7 +282,7 @@ export default function TechnicianMonitorPage() {
 
             {/* Desktop Table */}
             <div className="overflow-x-auto hidden md:block">
-                <table className="w-full">
+                <table className="ao-table w-full">
                   <thead>
                     <tr className="bg-input/50 border-b border-border/50">
                       <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
