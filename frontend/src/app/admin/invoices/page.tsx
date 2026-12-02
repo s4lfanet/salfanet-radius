@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/table';
 import { Loader2, DollarSign, FileText, CheckCircle, CheckCircle2, Clock, Eye, AlertCircle, Copy, Check, ExternalLink, MessageCircle, Trash2, Search, Download, Printer, Upload, ChevronLeft, ChevronRight, PlusSquare, Users, User as UserIcon } from 'lucide-react';
 import { Pagination } from '@/components/Pagination';
+import { PageHeader, StatCard, ActionButton, SearchField, Skeleton, SkeletonRows, EmptyState } from '@/components/ao';
 import { InstallerFilter, InstallerSummaryBar, groupHeading, type InstallerGroup } from '@/components/InstallerFilter';
 import { INSTALLER_UNSET_LABEL } from '@/lib/api/installers';
 import Link from 'next/link';
@@ -860,189 +861,113 @@ export default function InvoicesPage() {
 
   if (loading && invoices.length === 0) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="space-y-6" aria-busy="true">
+        <div className="space-y-2"><Skeleton className="h-7 w-40" /><Skeleton className="h-4 w-32" /></div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
         </div>
-        <Loader2 className="w-12 h-12 animate-spin text-brand-500 dark:text-brand-500 dark:drop- relative z-10" />
+        <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
     );
   }
 
+  const dateInputClass = 'h-9 rounded-xl border border-border bg-card px-2 text-xs text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15';
+
   return (
-    <div className="bg-background relative">
-      {/* Neon Cyberpunk Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
+    <div>
+      <div className="space-y-5 sm:space-y-6">
+        <PageHeader
+          icon={<FileText />}
+          title={t('invoices.title')}
+          description={t('invoices.monthlyBilling')}
+          actions={
+            <>
+              <Link href="/admin/invoices/import" className="contents">
+                <ActionButton icon={<Upload />}>Import CSV</ActionButton>
+              </Link>
+              <ActionButton variant="primary" icon={<PlusSquare />} onClick={() => { setShowGenerateDialog(true); setGenResult(null); }}>Generate Tagihan</ActionButton>
+            </>
+          }
+        />
 
-      <div className="relative z-10 space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="min-w-0 flex items-center gap-2">
-            <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />
-            <h1 className="salfanet-page-title text-foreground tracking-tight">{t('invoices.title')}</h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('invoices.monthlyBilling')}</p>
-          </div>
-          <div className="flex gap-1.5 flex-wrap">
-            {selectedInvoices.size > 0 && (
-              <button
-                onClick={handleBroadcastInvoices}
-                disabled={broadcastMutation.isPending}
-                className="inline-flex items-center px-2 py-1.5 text-xs bg-accent text-accent-foreground rounded hover:bg-accent/90 disabled:opacity-50"
-              >
-                {broadcastMutation.isPending ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <MessageCircle className="h-3 w-3 mr-1" />}
-                {t('invoices.broadcast')} ({selectedInvoices.size})
-              </button>
-            )}
-            <div className="flex items-center gap-1 flex-wrap">
-              <span className="text-[11px] text-muted-foreground whitespace-nowrap truncate overflow-hidden">Periode:</span>
-              <input type="date" value={exportDateFrom} onChange={e => setExportDateFrom(e.target.value)}
-                className="text-[11px] px-1.5 py-1 bg-muted/80 border border-border rounded text-foreground focus:outline-none focus:border-border" />
-              <span className="text-[11px] text-muted-foreground/40">-</span>
-              <input type="date" value={exportDateTo} onChange={e => setExportDateTo(e.target.value)}
-                className="text-[11px] px-1.5 py-1 bg-muted/80 border border-border rounded text-foreground focus:outline-none focus:border-border" />
-            </div>
-            <button onClick={handleExportExcel} className="inline-flex items-center px-2 py-1.5 text-xs border border-success text-success rounded hover:bg-success/10"><Download className="h-3 w-3 mr-1" />Excel</button>
-            <button onClick={handleExportPDF} className="inline-flex items-center px-2 py-1.5 text-xs border border-destructive text-destructive rounded hover:bg-destructive/10"><Download className="h-3 w-3 mr-1" />PDF</button>
-            <Link href="/admin/invoices/import">
-              <button className="inline-flex items-center px-2 py-1.5 text-xs border border-border text-foreground rounded hover:bg-primary/10">
-                <Upload className="h-3 w-3 mr-1" />Import CSV
-              </button>
-            </Link>
-            <button
-              onClick={() => { setShowGenerateDialog(true); setGenResult(null); }}
-              className="inline-flex items-center px-2 py-1.5 text-xs border border-primary/50 text-primary rounded hover:bg-primary/10"
-            >
-              <PlusSquare className="h-3 w-3 mr-1" />Generate Tagihan
-            </button>
-
-          </div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+          <StatCard title={t('common.total')} value={stats.total} icon={<FileText />} tone="blue" />
+          <StatCard title={t('invoices.pending')} value={stats.unpaid} icon={<Clock />} tone="red" hint={formatCurrency(Number(stats.totalUnpaidAmount))} />
+          <StatCard title={t('invoices.paid')} value={stats.paid} icon={<CheckCircle2 />} tone="emerald" hint={formatCurrency(Number(stats.totalPaidAmount))} />
+          <StatCard title={t('invoices.overdue')} value={stats.overdue} icon={<DollarSign />} tone="amber" />
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-          <div className="ao-card p-3 sm:p-4">
-            <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="min-w-0">
-                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('common.total')}</p>
-                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.total}</p>
-              </div>
-              <div className="p-1.5 sm:p-2 rounded-xl bg-primary/10 flex-shrink-0 flex items-center justify-center">
-                <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </div>
-            </div>
-          </div>
-          <div className="ao-card p-3 sm:p-4">
-            <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="min-w-0">
-                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('invoices.pending')}</p>
-                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.unpaid}</p>
-                <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 truncate">{formatCurrency(Number(stats.totalUnpaidAmount))}</p>
-              </div>
-              <div className="p-1.5 sm:p-2 rounded-xl bg-red-400/20 flex-shrink-0 flex items-center justify-center">
-                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600 dark:text-red-400" />
-              </div>
-            </div>
-          </div>
-          <div className="ao-card p-3 sm:p-4">
-            <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="min-w-0">
-                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('invoices.paid')}</p>
-                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.paid}</p>
-                <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 truncate">{formatCurrency(Number(stats.totalPaidAmount))}</p>
-              </div>
-              <div className="p-1.5 sm:p-2 rounded-xl bg-green-400/20 flex-shrink-0 flex items-center justify-center">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-600 dark:text-green-400" />
-              </div>
-            </div>
-          </div>
-          <div className="ao-card p-3 sm:p-4">
-            <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="min-w-0">
-                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('invoices.overdue')}</p>
-                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.overdue}</p>
-              </div>
-              <div className="p-1.5 sm:p-2 rounded-xl bg-amber-400/20 flex-shrink-0 flex items-center justify-center">
-                <DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Invoice List */}
-        <div className="ao-card">
-          {/* Tabs & Search */}
-          <div className="p-3 border-b border-border flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
-            <div className="flex gap-1">
+        {/* Daftar tagihan */}
+        <div className="ao-card min-w-0 overflow-hidden">
+          <div className="flex flex-col gap-3 px-4 pt-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="ao-chip-row flex gap-1 rounded-xl bg-muted p-1" role="tablist">
               {[
-                { key: 'unpaid', label: `${t('invoices.pending')} (${stats.unpaid})` },
-                { key: 'paid', label: `${t('invoices.paid')} (${stats.paid})` },
-                { key: 'all', label: `${t('common.all')} (${stats.total})` },
+                { key: 'unpaid', label: t('invoices.pending'), count: stats.unpaid },
+                { key: 'paid', label: t('invoices.paid'), count: stats.paid },
+                { key: 'all', label: t('common.all'), count: stats.total },
               ].map((tab) => (
                 <button
                   key={tab.key}
+                  role="tab"
+                  aria-selected={activeTab === tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${activeTab === tab.key
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-muted'
+                  className={`ao-focus inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${activeTab === tab.key
+                    ? 'bg-card text-primary shadow-[var(--ao-shadow-sm)]'
+                    : 'text-muted-foreground hover:text-foreground'
                     }`}
                 >
                   {tab.label}
+                  <span className={`rounded-full px-1.5 text-[11px] tabular-nums ${activeTab === tab.key ? 'bg-primary/10 text-primary' : 'bg-card text-muted-foreground'}`}>{tab.count}</span>
                 </button>
               ))}
             </div>
-            {/* Month Filter */}
-            <div className="flex items-center gap-1 border border-border rounded-lg bg-muted/30 px-1 py-1">
-              <button
-                onClick={() => shiftInvoiceMonth(-1)}
-                className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => setInvoiceMonth('')}
-                className="text-xs font-medium text-foreground min-w-[90px] text-center hover:text-primary transition-colors"
-                title="Klik untuk reset ke semua"
-              >
-                {getMonthLabel(invoiceMonth)}
-              </button>
-              <button
-                onClick={() => shiftInvoiceMonth(1)}
-                className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder={t('common.search')}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-48 pl-8 pr-3 py-1.5 text-xs bg-card border border-border rounded-[10px] focus:outline-none focus:ring-4 focus:ring-ring hover:border-primary/40"
-              />
+            <div className="flex min-w-0 flex-1 items-center gap-2 lg:max-w-md">
+              <div className="flex h-9 shrink-0 items-center rounded-xl border border-border bg-card">
+                <button onClick={() => shiftInvoiceMonth(-1)} aria-label="Bulan sebelumnya" className="flex h-full w-8 items-center justify-center rounded-l-xl text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button onClick={() => setInvoiceMonth('')} title="Klik untuk reset ke semua" className="min-w-[96px] px-1 text-center text-xs font-semibold text-foreground hover:text-primary">
+                  {getMonthLabel(invoiceMonth)}
+                </button>
+                <button onClick={() => shiftInvoiceMonth(1)} aria-label="Bulan berikutnya" className="flex h-full w-8 items-center justify-center rounded-r-xl text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+              <SearchField value={searchQuery} onChange={setSearchQuery} placeholder={t('common.search')} />
             </div>
           </div>
 
-          {/* Installer filter + grouping */}
-          <div className="px-3 py-2 border-b border-border flex flex-col sm:flex-row gap-2 sm:items-center">
-            <InstallerFilter value={filterInstaller} onChange={setFilterInstaller} className="sm:w-56" />
-            <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+          <div className="flex flex-col gap-2.5 px-4 pt-3 sm:px-5 md:flex-row md:flex-wrap md:items-center">
+            <InstallerFilter value={filterInstaller} onChange={setFilterInstaller} className="md:w-56" />
+            <label className="flex cursor-pointer select-none items-center gap-2 text-xs text-muted-foreground">
               <input
                 type="checkbox"
                 checked={groupByInstaller}
                 onChange={(e) => toggleGrouping(e.target.checked)}
-                className="w-3.5 h-3.5 rounded border-border accent-primary"
+                className="h-3.5 w-3.5 rounded border-border accent-primary"
               />
               Kelompokkan per instalatur
             </label>
+            <div className="flex flex-wrap items-center gap-1.5 md:ml-auto">
+              <span className="text-xs text-muted-foreground">Ekspor periode</span>
+              <input type="date" aria-label="Periode dari" value={exportDateFrom} onChange={e => setExportDateFrom(e.target.value)} className={dateInputClass} />
+              <span className="text-xs text-muted-foreground">–</span>
+              <input type="date" aria-label="Periode sampai" value={exportDateTo} onChange={e => setExportDateTo(e.target.value)} className={dateInputClass} />
+              <ActionButton size="sm" variant="success" icon={<Download />} onClick={handleExportExcel}>Excel</ActionButton>
+              <ActionButton size="sm" variant="danger" icon={<Download />} onClick={handleExportPDF}>PDF</ActionButton>
+            </div>
           </div>
+
+          {selectedInvoices.size > 0 && (
+            <div className="mx-4 mt-3 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/25 bg-primary/5 p-2 sm:mx-5">
+              <span className="px-1.5 text-xs font-semibold text-primary">{selectedInvoices.size} dipilih</span>
+              <ActionButton size="sm" variant="primary" icon={broadcastMutation.isPending ? <Loader2 className="animate-spin" /> : <MessageCircle />} onClick={handleBroadcastInvoices} disabled={broadcastMutation.isPending}>
+                {t('invoices.broadcast')} ({selectedInvoices.size})
+              </ActionButton>
+            </div>
+          )}
+
+          <div className="mt-3 border-t border-border" />
           {groupByInstaller && installerSummary && (
             <InstallerSummaryBar groups={installerSummary} selected={filterInstaller} onSelect={setFilterInstaller} unit="tagihan" />
           )}
@@ -1076,9 +1001,8 @@ export default function InvoicesPage() {
               <TableBody>
                 {filteredInvoices.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={11} className="text-center text-muted-foreground py-8">
-                      <AlertCircle className="h-5 w-5 mx-auto mb-1 opacity-50" />
-                      <p className="text-xs">{t('common.noData')}</p>
+                    <TableCell colSpan={11}>
+                      <EmptyState compact title={t('common.noData')} />
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -1100,7 +1024,7 @@ export default function InvoicesPage() {
                           className="w-3.5 h-3.5 rounded border-gray-300 text-primary focus:ring-primary"
                         />
                       </TableCell>
-                      <TableCell className="py-2 font-mono font-medium text-[11px]">{invoice.invoiceNumber}</TableCell>
+                      <TableCell className="py-2 whitespace-nowrap font-mono font-medium text-[11px]">{invoice.invoiceNumber}</TableCell>
                       <TableCell className="py-2 hidden xl:table-cell text-[11px] text-muted-foreground">
                         {invoice.user?.customerId || '-'}
                       </TableCell>
@@ -1162,10 +1086,7 @@ export default function InvoicesPage() {
           {/* Mobile Card View */}
           <div className="block md:hidden divide-y divide-border">
             {filteredInvoices.length === 0 ? (
-              <div className="px-3 py-8 text-center text-muted-foreground">
-                <AlertCircle className="h-5 w-5 mx-auto mb-1 opacity-50" />
-                <p className="text-xs">{t('common.noData')}</p>
-              </div>
+              <EmptyState compact title={t('common.noData')} />
             ) : (
               filteredInvoices.map((invoice, idx) => (
                 <Fragment key={invoice.id}>
@@ -1263,7 +1184,7 @@ export default function InvoicesPage() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="px-3 py-2 border-t border-border">
+          <div className="border-t border-border px-4 py-3 sm:px-5">
             <Pagination
               page={currentPage}
               totalPages={totalPages}

@@ -1,6 +1,6 @@
 # Progres Redesign Web — Azure Ocean
 
-Branch `feature/web-azure-ocean-redesign`. Status per fase, ditulis apa adanya.
+Status per fase, ditulis apa adanya (diperbarui 2 Desember 2026).
 
 | Fase | Status | Catatan |
 |---|---|---|
@@ -9,13 +9,13 @@ Branch `feature/web-azure-ocean-redesign`. Status per fase, ditulis apa adanya.
 | 2 Layout admin | Selesai | Sidebar berkelompok + ciut + cari menu, header breadcrumb + tema + notifikasi + menu pengguna |
 | 3 Dashboard admin | Selesai | Sesuai referensi dengan data API yang ada |
 | 4 Komponen bersama | Selesai untuk `ui/*`, `cyberpunk/*`, `components/ao/*`, grafik | 81 halaman pengimpor `cyberpunk` dan semua pemakai `ui/*` ikut berubah tanpa disentuh |
-| 5 Tabel & filter | Sebagian | `ui/table` dan `CyberTable` seragam; 72 file dengan `<table>` mentah tetap memakai gaya per halaman (warna mengikuti token) |
-| 6 Semua halaman | Sebagian | Semua halaman memakai token, font, latar, kartu, tombol, input, modal baru. Tata letak per halaman (selain dashboard admin dan login) belum ditata ulang satu per satu |
-| 7 Semua role | Sebagian | Chrome agen, kolektor, pelanggan, teknisi diperbarui (menu aktif, tema 3 mode, latar). Beranda tiap role memakai desain #79 + token baru, belum disusun ulang |
-| 8 Responsif | Sebagian | Dashboard admin dicek di 390px dan 1440px tanpa overflow horizontal; viewport lain belum difoto |
+| 5 Tabel & filter | Selesai | 77 dari 78 file tabel memakai `ao-table`/`ui/table`; toolbar cari + filter + aksi massal di dalam satu kartu daftar (Pelanggan, Tagihan) |
+| 6 Semua halaman | Berjalan | Semua halaman memakai token, font, kartu, tombol, form, dialog baru. Tata letak ditata ulang: dashboard admin, login, beranda 4 role, Data Pelanggan, Tagihan. Kelompok berikutnya: Transaksi/Pembayaran, Tiket, Jaringan, Laporan, Pengaturan |
+| 7 Semua role | Selesai | Chrome dan beranda agen, kolektor, pelanggan, teknisi disusun ulang |
+| 8 Responsif | Selesai | 185 route × 6 lebar (1.110 pemeriksaan), 3 temuan diperbaiki |
 | 9 Sinkron tema | Selesai | Satu sumber (`useTheme` + skrip `<head>`), sidebar/header/konten/grafik/modal ikut token yang sama |
-| 10 Animasi & performa | Sebagian | Transisi 150–250ms, `prefers-reduced-motion`, glow/blur dekoratif dihapus; audit bundle belum |
-| 11 Uji regresi | Sebagian | Lihat `WEB_REDESIGN_TEST_REPORT.md` |
+| 10 Animasi & performa | Sebagian | Transisi 150–250ms, `prefers-reduced-motion`, glow/blur dekoratif dihapus; audit ukuran bundle belum |
+| 11 Uji regresi | Sebagian | Dibandingkan dengan build sebelum redesign memakai data uji; uji dengan data asli di server dan HP belum |
 
 ## Tahap 2 (beranda role + pembersihan lintas halaman)
 
@@ -51,3 +51,11 @@ Masih tersisa: kartu statistik dan header di dalam halaman admin lain masih pola
 - Penelusuran 185 route di 320px (gelap), 768px (terang), 1024px (gelap), 1920px (terang): 740 pemeriksaan, tanpa halaman yang melebar.
 - 90 tabel `<table>` buatan halaman di 74 file memakai `ao-table`: header abu lembut, judul kolom seragam, hover baris.
 - `globals.css`: 111 aturan override lama yang class-nya sudah tidak dipakai di kode dihapus. Ukuran 87 KB → 70 KB, `!important` 396 → 273. Dicek dengan membandingkan 44 screenshot sebelum/sesudah per piksel: perbedaan hanya jam berjalan dan pengalihan login, bukan tampilan.
+
+## Fase 6, kelompok 1: Data Pelanggan dan Tagihan
+
+- Komponen bersama baru di `components/ao`: `ActionButton` (primary/outline/success/danger/ghost) dan `SearchField`, untuk dipakai di halaman daftar berikutnya.
+- Data Pelanggan (`admin/pppoe/users`): header memakai `PageHeader` dengan tombol aksi seragam; 4 kartu statistik memakai `StatCard`; cari, filter, aksi massal, dan tombol kirim notifikasi dipindah ke dalam satu kartu "Daftar Pengguna" bersama tabel; status pengguna tampil sebagai pil berwarna dengan label Indonesia (Aktif/Isolir/Blokir/Stop); latar neon dihapus; loading memakai skeleton; tabel kosong memakai `EmptyState`.
+- Tagihan (`admin/invoices`): header hanya berisi Import CSV dan Generate Tagihan; ekspor Excel/PDF beserta periodenya pindah ke toolbar daftar; tab Tertunda/Lunas/Semua menjadi segmented control dengan jumlah; navigasi bulan dan pencarian dalam satu baris; broadcast tagihan muncul di bar seleksi; `StatCard` untuk statistik; skeleton dan `EmptyState`.
+- Logika, query, handler, permission tidak diubah; hanya susunan dan class.
+- Dicek: build produksi, typecheck (tanpa error baru), lint, screenshot terang/gelap di 390, 768, 1440 px tanpa overflow dan tanpa error. Sebelum/sesudah: `docs/screenshots/web-azure-ocean/before-after/pages1-*.jpg`.

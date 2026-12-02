@@ -36,6 +36,7 @@ import {
   ModalLabel,
   ModalButton,
 } from '@/components/cyberpunk';
+import { PageHeader, StatCard, ActionButton, SearchField, Skeleton, SkeletonRows, EmptyState, StatusPill } from '@/components/ao';
 import { pppoeApi, invoiceApi, apiAdmin, buildUrl } from '@/lib/api';
 
 interface PppoeUser {
@@ -1503,214 +1504,169 @@ export default function PppoeUsersPage() {
       <p className="text-xs text-muted-foreground">{t('pppoe.noPermission')}</p></div>);
   }
 
-  if (loading) { return <div className="flex items-center justify-center min-h-[60vh]"><div className="absolute inset-0 overflow-hidden pointer-events-none"><div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div><div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div></div><Loader2 className="w-12 h-12 animate-spin text-brand-500 dark:text-brand-500 dark:drop- relative z-10" /></div>; }
+  if (loading) {
+    return (
+      <div className="space-y-6" aria-busy="true">
+        <div className="space-y-2"><Skeleton className="h-7 w-52" /><Skeleton className="h-4 w-40" /></div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
+        </div>
+        <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
+      </div>
+    );
+  }
+
+  const activeFilterCount = [filterProfile, filterRouter, filterStatus, filterSession, filterPaymentStatus, filterInstaller].filter(Boolean).length;
+  const hasAnyFilter = Boolean(searchQuery) || activeFilterCount > 0;
+  const statusTone = (st: string) => (st === 'active' ? 'emerald' : st === 'isolated' ? 'amber' : st === 'stop' ? 'slate' : 'red') as 'emerald' | 'amber' | 'slate' | 'red';
+  const statusLabel = (st: string) => (st === 'active' ? t('pppoe.active') : st === 'isolated' ? t('pppoe.isolir') : st === 'blocked' ? t('pppoe.block') : st === 'stop' ? 'Stop' : st);
+  const filterSelectClass = 'h-9 w-full rounded-xl border border-border bg-card px-2.5 text-xs text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15';
 
   return (
-    <div className="bg-background relative">
-      {/* Neon Cyberpunk Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
+    <div>
+      <div className="space-y-5 sm:space-y-6">
+        <PageHeader
+          icon={<Users />}
+          title={t('pppoe.title')}
+          description={t('pppoe.subtitle')}
+          actions={
+            <>
+              <ActionButton icon={<Download />} onClick={() => handleDownloadTemplate('xlsx')}>{t('pppoe.templateExcel')}</ActionButton>
+              <ActionButton variant="success" icon={<Download />} onClick={handleExportExcel}>Export</ActionButton>
+              <ActionButton icon={<Upload />} onClick={() => setIsImportDialogOpen(true)}>{t('common.import')}</ActionButton>
+              <ActionButton icon={<GitCompareArrows />} onClick={() => { setIsSyncAuditOpen(true); setAuditData(null); setAuditFixResult(null); setAuditSelectedFixes(new Set()); }}>Sync Audit</ActionButton>
+              {canCreate && <ActionButton variant="primary" icon={<Plus />} onClick={() => router.push('/admin/pppoe/users/new')}>{t('pppoe.addUser')}</ActionButton>}
+            </>
+          }
+        />
 
-      <div className="relative z-10 space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+          <StatCard title={t('pppoe.registrationsThisMonth')} value={registrationsThisMonth} icon={<UserPlus />} tone="blue" />
+          <StatCard title={t('pppoe.renewalsThisMonth')} value={renewalsThisMonth} icon={<RefreshCw />} tone="emerald" />
+          <StatCard title={t('pppoe.isolatedExpired')} value={isolatedExpired} icon={<Clock />} tone="amber" />
+          <StatCard title={t('pppoe.blockedUsers')} value={blockedUsers} icon={<Ban />} tone="red" />
+        </div>
+
+        {/* Daftar pengguna: cari, filter, aksi massal, tabel dalam satu kartu */}
+        <div className="ao-card min-w-0 overflow-hidden">
+          <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
             <div className="min-w-0">
-              <h1 className="salfanet-page-title text-foreground tracking-tight">{t('pppoe.title')}</h1>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.subtitle')}</p>
+              <h2 className="text-[15px] font-semibold text-foreground">{t('pppoe.usersList')}</h2>
+              <p className="mt-0.5 text-xs text-muted-foreground">{t('table.showing')} {filteredUsers.length} {t('table.of')} {totalCount}</p>
             </div>
-            {/* Tombol Kirim Notifikasi di Header */}
             {selectedUsers.size > 0 && (
               <div className="relative">
-                <button
-                  onClick={() => setShowNotificationMenu(!showNotificationMenu)}
-                  className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary text-white rounded hover:brightness-110 gap-1.5"
-                >
-                  <Bell className="h-3.5 w-3.5" />
+                <ActionButton variant="primary" size="sm" icon={<Bell />} onClick={() => setShowNotificationMenu(!showNotificationMenu)} aria-expanded={showNotificationMenu}>
                   {t('pppoe.sendNotification')}
-                  <span className="bg-primary/100 text-white text-[11px] px-1.5 py-0.5 rounded-full ml-1">
-                    {selectedUsers.size}
-                  </span>
-                </button>
+                  <span className="ml-0.5 rounded-full bg-white/25 px-1.5 text-[11px] tabular-nums">{selectedUsers.size}</span>
+                </ActionButton>
                 {showNotificationMenu && (
-                  <div className="absolute top-full left-0 mt-1 bg-card border border-border rounded shadow-lg z-50 min-w-[180px]">
-                    <button
-                      onClick={() => handleOpenNotificationMenu('outage')}
-                      className="w-full px-3 py-2 text-xs text-left hover:bg-muted flex items-center gap-2"
-                    >
-                      <Bell className="h-3.5 w-3.5 text-destructive" />
-                      <span>{t('pppoe.outageNotification')}</span>
+                  <div className="absolute right-0 top-full z-50 mt-1.5 min-w-[200px] overflow-hidden rounded-xl border border-border bg-popover shadow-[var(--ao-shadow-md)]">
+                    <button onClick={() => handleOpenNotificationMenu('outage')} className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs hover:bg-muted">
+                      <Bell className="h-3.5 w-3.5 text-destructive" /><span>{t('pppoe.outageNotification')}</span>
                     </button>
-                    <button
-                      onClick={() => handleOpenNotificationMenu('invoice')}
-                      className="w-full px-3 py-2 text-xs text-left hover:bg-muted flex items-center gap-2 border-t border-border"
-                    >
-                      <DollarSign className="h-3.5 w-3.5 text-warning" />
-                      <span>{t('pppoe.sendInvoice')}</span>
+                    <button onClick={() => handleOpenNotificationMenu('invoice')} className="flex w-full items-center gap-2 border-t border-border px-3 py-2.5 text-left text-xs hover:bg-muted">
+                      <DollarSign className="h-3.5 w-3.5 text-warning" /><span>{t('pppoe.sendInvoice')}</span>
                     </button>
-                    <button
-                      onClick={() => handleOpenNotificationMenu('payment')}
-                      className="w-full px-3 py-2 text-xs text-left hover:bg-muted flex items-center gap-2 border-t border-border"
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5 text-success" />
-                      <span>{t('pppoe.paymentReceipt')}</span>
+                    <button onClick={() => handleOpenNotificationMenu('payment')} className="flex w-full items-center gap-2 border-t border-border px-3 py-2.5 text-left text-xs hover:bg-muted">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-success" /><span>{t('pppoe.paymentReceipt')}</span>
                     </button>
                   </div>
                 )}
               </div>
             )}
-          </div>
-          <div className="flex gap-1.5 flex-wrap">
-            <button onClick={() => handleDownloadTemplate('xlsx')} className="inline-flex items-center px-2 py-1.5 text-xs border border-border rounded hover:bg-muted"><Download className="h-3 w-3 mr-1" />{t('pppoe.templateExcel')}</button>
-            <button onClick={handleExportExcel} className="inline-flex items-center px-2 py-1.5 text-xs border border-success text-success rounded hover:bg-success/10"><Download className="h-3 w-3 mr-1" />Export</button>
-            <button onClick={() => setIsImportDialogOpen(true)} className="inline-flex items-center px-2 py-1.5 text-xs border border-border rounded hover:bg-muted"><Upload className="h-3 w-3 mr-1" />{t('common.import')}</button>
-            <button onClick={() => { setIsSyncAuditOpen(true); setAuditData(null); setAuditFixResult(null); setAuditSelectedFixes(new Set()); }} className="inline-flex items-center px-2 py-1.5 text-xs border border-blue-400 text-blue-600 dark:text-blue-400 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20"><GitCompareArrows className="h-3 w-3 mr-1" />Sync Audit</button>
-            {canCreate && (<button onClick={() => router.push('/admin/pppoe/users/new')} className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded"><Plus className="h-3 w-3 mr-1" />{t('pppoe.addUser')}</button>)}
-          </div>
-        </div>
+          </header>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-          <div className="ao-card p-2.5 sm:p-4">
-            <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.registrationsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{registrationsThisMonth}</p></div>
-              <UserPlus className="h-5 w-5 sm:h-8 sm:w-8 text-brand-500 flex-shrink-0" />
-            </div>
-          </div>
-          <div className="ao-card p-2.5 sm:p-4">
-            <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.renewalsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{renewalsThisMonth}</p></div>
-              <RefreshCw className="h-5 w-5 sm:h-8 sm:w-8 text-green-600 dark:text-green-400 flex-shrink-0" />
-            </div>
-          </div>
-          <div className="ao-card p-2.5 sm:p-4">
-            <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.isolatedExpired')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{isolatedExpired}</p></div>
-              <Clock className="h-5 w-5 sm:h-8 sm:w-8 text-amber-400 flex-shrink-0" />
-            </div>
-          </div>
-          <div className="ao-card p-2.5 sm:p-4">
-            <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.blockedUsers')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{blockedUsers}</p></div>
-              <Ban className="h-5 w-5 sm:h-8 sm:w-8 text-red-600 dark:text-red-400 drop-shadow-md shadow-red-500/40 flex-shrink-0" />
-            </div>
-          </div>
-        </div>
-
-        {/* Search and Filters */}
-        <div className="ao-card overflow-hidden">
-          {/* Search bar - always visible */}
-          <div className="p-3 flex items-center gap-2">
-            <div className="flex-1 relative">
-              <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <input type="text" placeholder={t('common.search')} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-8 pr-7 py-2 text-sm border border-border rounded-[10px] bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition hover:border-primary/40" />
-              {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground transition"><X className="h-3.5 w-3.5" /></button>}
-            </div>
-            <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition ${showFilters ? 'bg-primary/10 border-primary/30 text-primary' : 'bg-muted border-border text-muted-foreground hover:text-foreground'}`}>
-              <Filter className="h-3.5 w-3.5" />
-              {t('common.filter') || 'Filter'}
-              {(filterProfile || filterRouter || filterStatus || filterSession || filterPaymentStatus || filterInstaller) && <span className="ml-0.5 inline-flex items-center justify-center w-4 h-4 text-[11px] font-bold rounded-full bg-primary text-primary-foreground">{[filterProfile, filterRouter, filterStatus, filterSession, filterPaymentStatus, filterInstaller].filter(Boolean).length}</span>}
-            </button>
-          </div>
-
-          {/* Collapsible filter panel */}
-          {showFilters && (
-            <div className="border-t border-border p-3 space-y-2">
-              {/* All filters as dropdowns in a single grid */}
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground mb-1 block">{t('pppoe.profile')}</label>
-                  <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-[10px] bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition hover:border-primary/40">
-                    <option value="">{t('pppoe.allProfiles')}</option>
-                    {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground mb-1 block">NAS / Router</label>
-                  <select value={filterRouter} onChange={(e) => setFilterRouter(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-[10px] bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition hover:border-primary/40">
-                    <option value="">{t('pppoe.allNas')}</option>
-                    <option value="global">{t('pppoe.global')}</option>
-                    {routers.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground mb-1 block">{t('common.status')}</label>
-                  <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-[10px] bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition hover:border-primary/40">
-                    <option value="">{t('common.all')}</option>
-                    <option value="active">{t('pppoe.active')}</option>
-                    <option value="isolated">{t('pppoe.isolir')}</option>
-                    <option value="blocked">{t('pppoe.block')}</option>
-                    <option value="stop">Stop</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block flex items-center gap-1">Sesi
-                    <span className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded text-[11px] font-medium bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400" title="Live">
-                      <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />Live
-                    </span>
-                  </label>
-                  <select value={filterSession} onChange={(e) => setFilterSession(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-[10px] bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition hover:border-primary/40">
-                    <option value="">Semua</option>
-                    <option value="online">Online</option>
-                    <option value="offline">Offline</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground mb-1 block">Pembayaran</label>
-                  <select value={filterPaymentStatus} onChange={(e) => setFilterPaymentStatus(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-[10px] bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary transition hover:border-primary/40">
-                    <option value="">Semua</option>
-                    <option value="paid">Sudah Bayar</option>
-                    <option value="unpaid">Belum Bayar</option>
-                    <option value="isolated">Isolir</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="filter-installer" className="text-xs font-medium text-muted-foreground mb-1 block">Instalatur</label>
-                  <InstallerFilter id="filter-installer" value={filterInstaller} onChange={setFilterInstaller} />
-                </div>
-              </div>
-
-              {/* Reset + count */}
-              <div className="flex items-center justify-between gap-2 min-w-0 pt-1 border-t border-border/50">
-                {(searchQuery || filterProfile || filterRouter || filterStatus || filterSession || filterPaymentStatus || filterInstaller) ? (
-                  <button onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); }} className="text-[11px] text-destructive hover:text-destructive/80 font-medium flex items-center gap-0.5"><X className="h-3 w-3" />{t('common.reset')}</button>
-                ) : (
-                  <span />
-                )}
-                <span className="text-[11px] text-muted-foreground">{t('table.showing')} {filteredUsers.length} {t('table.of')} {totalCount}</span>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Users Table */}
-        <div className="ao-card overflow-hidden">
-          <div className="px-3 py-2 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="text-xs font-medium">{t('pppoe.usersList')}</span>
-            {selectedUsers.size > 0 && (
-              <div className="flex items-center gap-1 flex-wrap">
-                <span className="text-[11px] text-muted-foreground">{selectedUsers.size} {t('pppoe.selected')}</span>
-                <button onClick={() => handleBulkStatusChange('active')} className="px-2.5 py-2 min-h-[36px] text-xs bg-success text-white rounded-md flex items-center gap-1"><Shield className="h-3.5 w-3.5" />{t('pppoe.active')}</button>
-                <button onClick={() => handleBulkStatusChange('isolated')} className="px-2.5 py-2 min-h-[36px] text-xs bg-warning text-white rounded-md flex items-center gap-1"><ShieldOff className="h-3.5 w-3.5" />{t('pppoe.isolir')}</button>
-                <button onClick={() => handleBulkStatusChange('blocked')} className="px-2.5 py-2 min-h-[36px] text-xs bg-destructive text-destructive-foreground rounded-md flex items-center gap-1"><Ban className="h-3.5 w-3.5" />{t('pppoe.block')}</button>
-                <button onClick={handleExportSelected} className="px-2.5 py-2 min-h-[36px] text-xs bg-card text-foreground border border-border hover:bg-muted rounded-md flex items-center gap-1"><Download className="h-3.5 w-3.5" />{t('common.export')}</button>
-                <button onClick={handleBulkEdit} className="px-2.5 py-2 min-h-[36px] text-xs ao-gradient-primary text-white hover:brightness-110 rounded-xl flex items-center gap-1"><Pencil className="h-3.5 w-3.5" />Edit</button>
-                <button onClick={handleBulkDelete} className="px-2.5 py-2 min-h-[36px] text-xs bg-destructive text-destructive-foreground rounded-md flex items-center gap-1"><Trash2 className="h-3.5 w-3.5" />{t('common.delete')}</button>
-              </div>
+          <div className="flex items-center gap-2 px-4 pt-3 sm:px-5">
+            <SearchField value={searchQuery} onChange={setSearchQuery} placeholder={t('common.search')} />
+            <ActionButton
+              variant={showFilters ? 'primary' : 'outline'}
+              icon={<Filter />}
+              onClick={() => setShowFilters(!showFilters)}
+              aria-expanded={showFilters}
+            >
+              <span className="hidden sm:inline">{t('common.filter') || 'Filter'}</span>
+              {activeFilterCount > 0 && <span className={`inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[11px] font-bold ${showFilters ? 'bg-white/25 text-white' : 'bg-primary text-primary-foreground'}`}>{activeFilterCount}</span>}
+            </ActionButton>
+            {hasAnyFilter && (
+              <ActionButton variant="ghost" icon={<X />} onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); }} aria-label={t('common.reset')}>
+                <span className="hidden sm:inline">{t('common.reset')}</span>
+              </ActionButton>
             )}
           </div>
 
+          {showFilters && (
+            <div className="mx-4 mt-3 grid grid-cols-2 gap-2.5 rounded-2xl border border-border bg-muted/40 p-3 sm:mx-5 md:grid-cols-3 lg:grid-cols-6">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">{t('pppoe.profile')}</label>
+                <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className={filterSelectClass}>
+                  <option value="">{t('pppoe.allProfiles')}</option>
+                  {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">NAS / Router</label>
+                <select value={filterRouter} onChange={(e) => setFilterRouter(e.target.value)} className={filterSelectClass}>
+                  <option value="">{t('pppoe.allNas')}</option>
+                  <option value="global">{t('pppoe.global')}</option>
+                  {routers.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">{t('common.status')}</label>
+                <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className={filterSelectClass}>
+                  <option value="">{t('common.all')}</option>
+                  <option value="active">{t('pppoe.active')}</option>
+                  <option value="isolated">{t('pppoe.isolir')}</option>
+                  <option value="blocked">{t('pppoe.block')}</option>
+                  <option value="stop">Stop</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">Sesi
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-1.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400" title="Live">
+                    <span className="h-1 w-1 rounded-full bg-emerald-500 motion-safe:animate-pulse" />Live
+                  </span>
+                </label>
+                <select value={filterSession} onChange={(e) => setFilterSession(e.target.value)} className={filterSelectClass}>
+                  <option value="">Semua</option>
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">Pembayaran</label>
+                <select value={filterPaymentStatus} onChange={(e) => setFilterPaymentStatus(e.target.value)} className={filterSelectClass}>
+                  <option value="">Semua</option>
+                  <option value="paid">Sudah Bayar</option>
+                  <option value="unpaid">Belum Bayar</option>
+                  <option value="isolated">Isolir</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-installer" className="mb-1 block text-xs font-medium text-muted-foreground">Instalatur</label>
+                <InstallerFilter id="filter-installer" value={filterInstaller} onChange={setFilterInstaller} />
+              </div>
+            </div>
+          )}
+
+          {selectedUsers.size > 0 && (
+            <div className="mx-4 mt-3 flex flex-wrap items-center gap-1.5 rounded-2xl border border-primary/25 bg-primary/5 p-2 sm:mx-5">
+              <span className="px-1.5 text-xs font-semibold text-primary">{selectedUsers.size} {t('pppoe.selected')}</span>
+              <ActionButton size="sm" variant="success" icon={<Shield />} onClick={() => handleBulkStatusChange('active')}>{t('pppoe.active')}</ActionButton>
+              <ActionButton size="sm" icon={<ShieldOff />} onClick={() => handleBulkStatusChange('isolated')} className="border-amber-500/40 text-amber-700 hover:bg-amber-500/10 dark:text-amber-400">{t('pppoe.isolir')}</ActionButton>
+              <ActionButton size="sm" variant="danger" icon={<Ban />} onClick={() => handleBulkStatusChange('blocked')}>{t('pppoe.block')}</ActionButton>
+              <ActionButton size="sm" icon={<Download />} onClick={handleExportSelected}>{t('common.export')}</ActionButton>
+              <ActionButton size="sm" variant="primary" icon={<Pencil />} onClick={handleBulkEdit}>Edit</ActionButton>
+              <ActionButton size="sm" variant="danger" icon={<Trash2 />} onClick={handleBulkDelete}>{t('common.delete')}</ActionButton>
+            </div>
+          )}
+
+          <div className="mt-3 border-t border-border" />
           {/* Mobile Card View */}
           <div className="block md:hidden divide-y divide-border">
             {filteredUsers.length === 0 ? (
-              <div className="px-3 py-8 text-center text-muted-foreground text-xs">
-                {users.length === 0 ? t('pppoe.noUsers') : t('pppoe.noMatch')}
-              </div>
+              <EmptyState compact icon={users.length === 0 ? <Users /> : <Search />} title={users.length === 0 ? t('pppoe.noUsers') : t('pppoe.noMatch')} />
             ) : (
               filteredUsers.map((user) => (
                 <div key={user.id} className="p-3 space-y-2 active:bg-muted/50 transition-colors">
@@ -1738,7 +1694,7 @@ export default function PppoeUsersPage() {
                           <DollarSign className="h-2 w-2 mr-0.5" />{invoiceCounts[user.id]}
                         </span>
                       )}
-                      <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${user.status === 'active' ? 'bg-success/20 text-success' : user.status === 'isolated' ? 'bg-warning/20 text-warning' : 'bg-destructive/20 text-destructive'}`}>{user.status}</span>
+                      <StatusPill tone={statusTone(user.status)}>{statusLabel(user.status)}</StatusPill>
                       {user.isOnline
                         ? <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success/20 text-success"><span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse flex-shrink-0" />Online</span>
                         : <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-muted text-muted-foreground">Offline</span>
@@ -1825,7 +1781,7 @@ export default function PppoeUsersPage() {
           {/* Desktop Table */}
           <div className="overflow-x-auto hidden md:block">
             <table className="ao-table w-full">
-              <thead className="bg-gray-50 bg-muted/50">
+              <thead>
                 <tr>
                   <th className="px-2 py-2 text-center w-8"><input type="checkbox" checked={selectedUsers.size === filteredUsers.length && filteredUsers.length > 0} onChange={toggleSelectAll} className="rounded border-gray-300 w-3 h-3" /></th>
                   <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">No Layanan</th>
@@ -1853,7 +1809,7 @@ export default function PppoeUsersPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {filteredUsers.length === 0 ? (
-                  <tr><td colSpan={12} className="px-3 py-8 text-center text-muted-foreground text-xs">{users.length === 0 ? t('pppoe.noUsers') : t('pppoe.noMatch')}</td></tr>
+                  <tr><td colSpan={12}><EmptyState compact icon={users.length === 0 ? <Users /> : <Search />} title={users.length === 0 ? t('pppoe.noUsers') : t('pppoe.noMatch')} /></td></tr>
                 ) : (
                   filteredUsers.map((user) => (
                     <tr key={user.id} className="hover:bg-muted/50">
@@ -1926,7 +1882,7 @@ export default function PppoeUsersPage() {
                       </td>
                       {/* Status */}
                       <td className="px-3 py-2">
-                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${user.status === 'active' ? 'bg-success/20 text-success dark:bg-green-900/30' : user.status === 'isolated' ? 'bg-warning/20 text-warning dark:bg-yellow-900/30' : 'bg-destructive/20 text-destructive dark:bg-red-900/30'}`}>{user.status}</span>
+                        <StatusPill tone={statusTone(user.status)}>{statusLabel(user.status)}</StatusPill>
                       </td>
                       {/* Sesi */}
                       <td className="px-3 py-2">
@@ -1970,7 +1926,7 @@ export default function PppoeUsersPage() {
           </div>
 
           {/* Server-side Pagination Controls */}
-          <div className="px-3 py-2 border-t border-border">
+          <div className="border-t border-border px-4 py-3 sm:px-5">
             <Pagination
               page={currentPage}
               totalPages={totalPages}

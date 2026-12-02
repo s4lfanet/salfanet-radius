@@ -1,6 +1,6 @@
 # Laporan Akhir Redesign Web — Azure Ocean
 
-**Status:** seluruh tahap di prompt redesign sudah dikerjakan, termasuk komponen bersama, dokumentasi untuk pengembang (`AGENTS.md`), dan screenshot sebelum/sesudah. Yang tersisa hanya uji dengan data asli di server dan HP oleh pemilik sistem.
+**Status (2 Desember 2026):** fase 0–5, 7, 8, 9 selesai. Fase 6 (tata letak per halaman) sedang dikerjakan per kelompok halaman; fase 10 (audit ukuran bundle) dan fase 11 (uji dengan data asli di server dan HP) belum. Rincian per fase: `WEB_REDESIGN_PROGRESS.md`.
 
 ## Tahapan
 
@@ -20,8 +20,6 @@ Backend, API, skema database, auth, permission, perhitungan tagihan, integrasi M
 ## Sengaja dibiarkan
 
 - Warna jenis kartu di detail OLT, warna halaman isolir, dan warna merek payment gateway: mewakili perangkat dan merek, bukan tema.
-- Pilihan periode 7/30/90 hari pada grafik pendapatan: API hanya menyediakan data bulanan.
-- Pencarian global data (pelanggan/invoice/tiket): belum ada API-nya; tersedia pencarian menu (Ctrl K).
 
 ## Sisa risiko
 
@@ -49,6 +47,8 @@ Perubahan tahap 2–4 dilakukan dengan penggantian class otomatis di banyak file
 | Kriteria | Status |
 |---|---|
 | Semua halaman hasil audit diperiksa dan memakai design system | Ya (185 route ditelusuri di 6 ukuran layar) |
+| Tata letak tiap halaman disusun ulang | Sebagian (dashboard, login, beranda role, Data Pelanggan, Tagihan) |
+| Audit ukuran bundle | Belum |
 | Light dan Dark konsisten, mode Sistem | Ya |
 | Semua role diperiksa | Ya (admin, agen, kolektor, pelanggan, teknisi, publik) |
 | Komponen bersama memakai design system | Ya |
