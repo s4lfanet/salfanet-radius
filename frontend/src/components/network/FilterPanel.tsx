@@ -80,7 +80,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
   return (
     <div className="bg-card rounded-lg shadow-lg p-4 space-y-4">
       {/* Statistics Panel */}
-      <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4">
+      <div className="bg-muted rounded-lg p-4">
         <h3 className="text-foreground font-bold mb-3 flex items-center">
           <Filter className="w-5 h-5 mr-2" />
           {t('network.unifiedMap.statisticsTitle')}
@@ -88,42 +88,42 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
           <div className="flex items-center space-x-2">
             <span className="text-amber-500">◈</span>
-            <span className="text-gray-500 dark:text-gray-300">Router:</span>
+            <span className="text-muted-foreground">Router:</span>
             <span className="text-foreground font-bold">{statistics.router}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-primary">⬟</span>
-            <span className="text-gray-500 dark:text-gray-300">OLT:</span>
+            <span className="text-muted-foreground">OLT:</span>
             <span className="text-foreground font-bold">{statistics.olt}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-blue-500">◇</span>
-            <span className="text-gray-500 dark:text-gray-300">OTB:</span>
+            <span className="text-muted-foreground">OTB:</span>
             <span className="text-foreground font-bold">{statistics.otb}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-primary">◆</span>
-            <span className="text-gray-500 dark:text-gray-300">JC:</span>
+            <span className="text-muted-foreground">JC:</span>
             <span className="text-foreground font-bold">{statistics.jc}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-cyan-500">■</span>
-            <span className="text-gray-500 dark:text-gray-300">ODC:</span>
+            <span className="text-muted-foreground">ODC:</span>
             <span className="text-foreground font-bold">{statistics.odc}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-green-500">▲</span>
-            <span className="text-gray-500 dark:text-gray-300">ODP:</span>
+            <span className="text-muted-foreground">ODP:</span>
             <span className="text-foreground font-bold">{statistics.odp}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-blue-500">👤</span>
-            <span className="text-gray-500 dark:text-gray-300">Customers:</span>
+            <span className="text-muted-foreground">Customers:</span>
             <span className="text-foreground font-bold">{statistics.customers}</span>
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-green-500">✓</span>
-            <span className="text-gray-500 dark:text-gray-300">Active:</span>
+            <span className="text-muted-foreground">Active:</span>
             <span className="text-foreground font-bold">{statistics.active}</span>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
           placeholder={t('network.unifiedMap.searchPlaceholder')}
           value={filters.search}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-900 text-foreground rounded-lg border border-border focus:border-blue-500 focus:outline-none"
+          className="w-full pl-10 pr-4 py-2 bg-muted text-foreground rounded-lg border border-border focus:border-primary focus:outline-none"
         />
       </div>
 
@@ -150,7 +150,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
           {entityTypes.map(type => (
             <label
               key={type.value}
-              className="flex items-center space-x-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 p-2 rounded"
+              className="flex items-center space-x-2 cursor-pointer hover:bg-muted p-2 rounded"
             >
               <input
                 type="checkbox"
@@ -161,7 +161,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
               <span className={`w-6 h-6 rounded flex items-center justify-center ${type.color}`}>
                 {type.icon}
               </span>
-              <span className="text-gray-700 dark:text-gray-200 text-sm">{type.label}</span>
+              <span className="text-foreground text-sm">{type.label}</span>
             </label>
           ))}
         </div>
@@ -176,7 +176,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
           {statusOptions.map(status => (
             <label
               key={status.value}
-              className="flex items-center space-x-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 p-2 rounded"
+              className="flex items-center space-x-2 cursor-pointer hover:bg-muted p-2 rounded"
             >
               <input
                 type="checkbox"
@@ -185,7 +185,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
                 className="form-checkbox h-4 w-4 text-blue-500 rounded"
               />
               <span className={`w-3 h-3 rounded-full ${status.color}`}></span>
-              <span className="text-gray-700 dark:text-gray-200 text-sm">{status.label}</span>
+              <span className="text-foreground text-sm">{status.label}</span>
             </label>
           ))}
         </div>

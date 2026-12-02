@@ -183,7 +183,7 @@ export default function UnifiedMapPage() {
 
         {/* Filter Sidebar - desktop always visible, mobile slide-in drawer */}
         <div className={cn(
-          'bg-gray-50 dark:bg-gray-900 border-r border-border overflow-y-auto p-4',
+          'bg-muted border-r border-border overflow-y-auto p-4',
           'lg:w-72 lg:shrink-0 lg:relative lg:z-auto lg:translate-x-0',
           'absolute inset-y-0 left-0 w-72 z-[550] transition-transform duration-300',
           showPanel ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0',
@@ -242,7 +242,7 @@ export default function UnifiedMapPage() {
               onChange={(e) => setMapLayer(e.target.value as BasemapKey)}
               title="Ganti tampilan peta"
               aria-label="Ganti tampilan peta"
-              className="px-2.5 py-2 rounded-lg text-sm font-medium shadow-lg border bg-card text-muted-foreground border-gray-200 dark:border-gray-600"
+              className="px-2.5 py-2 rounded-lg text-sm font-medium shadow-lg border bg-card text-muted-foreground border-border"
             >
               <option value="street">Street</option>
               <option value="satellite">Satellite</option>
@@ -254,7 +254,7 @@ export default function UnifiedMapPage() {
               onClick={detectUserLocation}
               disabled={locatingUser}
               title="My Location"
-              className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium shadow-lg transition border bg-card text-muted-foreground border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-60"
+              className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium shadow-lg transition border bg-card text-muted-foreground border-border hover:bg-muted disabled:opacity-60"
             >
               {locatingUser ? <Loader2 className="w-4 h-4 animate-spin" /> : <Navigation className="w-4 h-4" />}
             </button>
@@ -265,8 +265,8 @@ export default function UnifiedMapPage() {
               className={cn(
                 'flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium shadow-lg transition border',
                 showConnections
-                  ? 'bg-card text-muted-foreground border-gray-200 dark:border-gray-600'
-                  : 'bg-gray-200 dark:bg-gray-700 text-muted-foreground/70 border-gray-300 dark:border-gray-600',
+                  ? 'bg-card text-muted-foreground border-border'
+                  : 'bg-gray-200 dark:bg-gray-700 text-muted-foreground/70 border-border',
               )}
             >
               {showConnections ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -287,7 +287,7 @@ export default function UnifiedMapPage() {
                 'flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium shadow-lg transition border',
                 moveMode
                   ? 'bg-sky-600 hover:bg-sky-700 text-white border-sky-700 ring-2 ring-white ring-offset-1 ring-offset-sky-500'
-                  : 'bg-card text-muted-foreground border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700',
+                  : 'bg-card text-muted-foreground border-border hover:bg-muted',
               )}
             >
               <Move className="w-4 h-4" />
@@ -343,7 +343,7 @@ export default function UnifiedMapPage() {
                 ].map(([icon, cls, label]) => (
                   <div key={label} className="flex items-center gap-1.5">
                     <span className={cls}>{icon}</span>
-                    <span className="text-gray-500 dark:text-gray-300">{label}</span>
+                    <span className="text-muted-foreground">{label}</span>
                   </div>
                 ))}
                 {/* Connection line legend */}
@@ -360,7 +360,7 @@ export default function UnifiedMapPage() {
                   ].map(([color, label]) => (
                     <div key={label} className="flex items-center gap-1.5">
                       <div className="w-4 h-0.5 rounded" style={{ backgroundColor: color as string }} />
-                      <span className="text-gray-500 dark:text-gray-300">{label}</span>
+                      <span className="text-muted-foreground">{label}</span>
                     </div>
                   ))}
                   {connections.length > 0 && (

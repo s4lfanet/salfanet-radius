@@ -99,7 +99,7 @@ export function JointClosureDiagram({
                 JOINT CLOSURE
               </span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">{node.name}</p>
+            <p className="text-sm text-muted-foreground mt-1">{node.name}</p>
             {node.address && (
               <p className="text-xs text-muted-foreground mt-1">{node.address}</p>
             )}
@@ -108,7 +108,7 @@ export function JointClosureDiagram({
             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
-              'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300'
+              'bg-gray-100 dark:bg-gray-700 text-foreground'
             }`}>
               {node.status}
             </span>
@@ -125,7 +125,7 @@ export function JointClosureDiagram({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="border border-gray-200 dark:border-gray-600 rounded bg-gradient-to-b from-gray-50 to-white dark:from-gray-700 dark:to-gray-800"
+        className="border border-border rounded bg-gradient-to-b from-gray-50 to-white dark:from-gray-700 dark:to-gray-800"
       >
         <defs>
           {/* Gradient for JC box */}
@@ -356,7 +356,7 @@ export function JointClosureDiagram({
             {node.connections.slice(0, 5).map((conn, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between text-xs p-2 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600"
+                className="flex items-center justify-between text-xs p-2 bg-gray-50 dark:bg-gray-700 rounded border border-border"
               >
                 <span className="text-muted-foreground">
                   {t('network.common.port')} {conn.from} → {conn.to}

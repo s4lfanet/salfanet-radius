@@ -409,7 +409,7 @@ export default function NetworkDiagramsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-dvh bg-gray-50 dark:bg-gray-900 p-6">
+      <div className="min-h-dvh bg-muted p-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-center h-64">
             <div className="text-foreground">{t('common.loading')}</div>
@@ -426,7 +426,7 @@ export default function NetworkDiagramsPage() {
   const hasNoData = otbList.length === 0 && jcList.length === 0 && odcList.length === 0 && odpList.length === 0;
 
   return (
-    <div className="min-h-dvh bg-gray-50 dark:bg-gray-900 p-6">
+    <div className="min-h-dvh bg-muted p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -443,8 +443,8 @@ export default function NetworkDiagramsPage() {
               <svg className="mx-auto h-12 w-12 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <p className="text-lg font-medium text-gray-900 dark:text-gray-300 mb-2">{t('network.diagram.noData')}</p>
-              <p className="text-sm text-gray-600 dark:text-gray-500 mb-6">
+              <p className="text-lg font-medium text-foreground mb-2">{t('network.diagram.noData')}</p>
+              <p className="text-sm text-muted-foreground mb-6">
                 {t('network.diagram.noDataDescription')}
               </p>
               <div className="flex gap-4 justify-center">
@@ -540,11 +540,11 @@ export default function NetworkDiagramsPage() {
                       {/* Left: selector + diagram */}
                       <div className="xl:col-span-2 space-y-4">
                         <div className="flex items-center gap-4 bg-card p-4 rounded-lg border border-border">
-                          <label className="text-gray-900 dark:text-gray-300 font-medium whitespace-nowrap truncate overflow-hidden">Pilih OTB:</label>
+                          <label className="text-foreground font-medium whitespace-nowrap truncate overflow-hidden">Pilih OTB:</label>
                           <select
                             value={selectedOTB}
                             onChange={e => setSelectedOTB(e.target.value)}
-                            className="flex-1 px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-foreground focus:ring-2 focus:ring-blue-500"
+                            className="flex-1 px-3 py-2 bg-card border border-border rounded-lg text-foreground focus:ring-2 focus:ring-blue-500"
                           >
                             {otbList.map(o => (
                               <option key={o.id} value={o.id}>{o.name} ({o.code})</option>
@@ -684,12 +684,12 @@ export default function NetworkDiagramsPage() {
                               value={assignTube}
                               onChange={e => setAssignTube(e.target.value)}
                               placeholder="No. Tabung"
-                              className="w-24 px-2 py-1.5 text-xs border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-foreground"
+                              className="w-24 px-2 py-1.5 text-xs border border-border rounded bg-card text-foreground"
                             />
                             <select
                               value={assignJc}
                               onChange={e => setAssignJc(e.target.value)}
-                              className="flex-1 px-2 py-1.5 text-xs border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-foreground"
+                              className="flex-1 px-2 py-1.5 text-xs border border-border rounded bg-card text-foreground"
                             >
                               <option value="">- Pilih JC -</option>
                               {jcListAll.map(j => (
@@ -704,7 +704,7 @@ export default function NetworkDiagramsPage() {
                             value={assignLength}
                             onChange={e => setAssignLength(e.target.value)}
                             placeholder="Panjang kabel (meter, opsional)"
-                            className="w-full px-2 py-1.5 text-xs border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-foreground"
+                            className="w-full px-2 py-1.5 text-xs border border-border rounded bg-card text-foreground"
                           />
                           <button
                             onClick={handleAssignTube}
@@ -738,11 +738,11 @@ export default function NetworkDiagramsPage() {
                       {/* Left col: selector + diagram */}
                       <div className="xl:col-span-2 space-y-4">
                         <div className="flex items-center gap-4 bg-card p-4 rounded-lg border border-border">
-                          <label className="text-gray-900 dark:text-gray-300 font-medium whitespace-nowrap truncate overflow-hidden">{t('network.diagram.selectJointClosure')}:</label>
+                          <label className="text-foreground font-medium whitespace-nowrap truncate overflow-hidden">{t('network.diagram.selectJointClosure')}:</label>
                           <select
                             value={selectedJC}
                             onChange={e => setSelectedJC(e.target.value)}
-                            className="flex-1 bg-white dark:bg-gray-700 text-foreground border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+                            className="flex-1 bg-card text-foreground border border-border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           >
                             {jcList.map(jc => (
                               <option key={jc.id} value={jc.id}>{jc.code} - {jc.name}</option>
@@ -947,11 +947,11 @@ export default function NetworkDiagramsPage() {
                   ) : (
                     <>
                       <div className="flex items-center gap-4 bg-card p-4 rounded-lg border border-border">
-                        <label className="text-gray-900 dark:text-gray-300 font-medium">{t('network.diagram.selectODC')}:</label>
+                        <label className="text-foreground font-medium">{t('network.diagram.selectODC')}:</label>
                         <select
                           value={selectedODC}
                           onChange={(e) => setSelectedODC(e.target.value)}
-                          className="flex-1 bg-white dark:bg-gray-700 text-foreground border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                          className="flex-1 bg-card text-foreground border border-border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-cyan-500"
                         >
                           {odcList.map((odc) => (
                             <option key={odc.id} value={odc.id}>
@@ -993,11 +993,11 @@ export default function NetworkDiagramsPage() {
                   ) : (
                     <>
                       <div className="flex items-center gap-4 bg-card p-4 rounded-lg border border-border">
-                        <label className="text-gray-900 dark:text-gray-300 font-medium">{t('network.diagram.selectODP')}:</label>
+                        <label className="text-foreground font-medium">{t('network.diagram.selectODP')}:</label>
                         <select
                           value={selectedODP}
                           onChange={(e) => setSelectedODP(e.target.value)}
-                          className="flex-1 bg-white dark:bg-gray-700 text-foreground border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="flex-1 bg-card text-foreground border border-border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         >
                           {odpList.map((odp) => (
                             <option key={odp.id} value={odp.id}>

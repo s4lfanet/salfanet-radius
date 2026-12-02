@@ -197,7 +197,7 @@ export default function TechnicianRegisterPage() {
 
   const inputClass = 'w-full pl-9 pr-3 py-2.5 text-sm bg-input/80 border border-border rounded-xl text-foreground placeholder-slate-400 focus:outline-none focus:border-border focus:ring-1 focus:ring-primary/30';
   const selectClass = 'w-full pl-9 pr-9 py-2.5 text-sm bg-input/80 border border-border rounded-xl text-foreground focus:outline-none focus:border-brand-500/60 focus:ring-1 focus:ring-brand-500/30 appearance-none';
-  const labelClass = 'block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5';
+  const labelClass = 'block text-xs font-semibold text-muted-foreground mb-1.5';
 
   // Field wajib di tab "Informasi Dasar" — Next/tab tidak bisa diklik
   // sampai semuanya terisi, agar teknisi tidak lanjut dengan data setengah.

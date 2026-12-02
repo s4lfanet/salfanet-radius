@@ -73,9 +73,9 @@ const TYPE_COLORS: Record<string, string> = {
 function DetailRow({ label, value, mono = false }: { label: string; value?: string | number | null; mono?: boolean }) {
   if (value == null || value === '') return null;
   return (
-    <div className="flex justify-between items-start py-1.5 border-b border-gray-100 dark:border-gray-700 last:border-0">
+    <div className="flex justify-between items-start py-1.5 border-b border-border last:border-0">
       <span className="text-xs text-muted-foreground shrink-0 w-32">{label}</span>
-      <span className={`text-xs font-medium text-gray-800 dark:text-white text-right ml-2 ${mono ? 'font-mono' : ''}`}>{String(value)}</span>
+      <span className={`text-xs font-medium text-foreground text-right ml-2 ${mono ? 'font-mono' : ''}`}>{String(value)}</span>
     </div>
   );
 }
@@ -91,7 +91,7 @@ function FieldInput({ label, name, value, onChange, type = 'text', required = fa
       <label className="block text-xs font-medium text-muted-foreground mb-1">{label}{required && <span className="text-red-500 ml-0.5">*</span>}</label>
       {children || (
         <Field type={type} value={value} onChange={e => onChange(name, e.target.value)} required={required}
-          className="w-full px-2.5 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+          className="w-full px-2.5 py-1.5 text-sm border border-border rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
       )}
     </div>
   );
@@ -105,7 +105,7 @@ function FieldSelect({ label, name, value, onChange, options }: {
     <div>
       <label className="block text-xs font-medium text-muted-foreground mb-1">{label}</label>
       <select value={value} onChange={e => onChange(name, e.target.value)}
-        className="w-full px-2.5 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500">
+        className="w-full px-2.5 py-1.5 text-sm border border-border rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500">
         {options.map(o => <option key={o} value={o}>{o.replace(/_/g, ' ')}</option>)}
       </select>
     </div>
@@ -209,7 +209,7 @@ function ODCEditForm({ data, onChange, olts }: { data: EntityFormData; onChange:
       <div>
         <label className="block text-xs font-medium text-muted-foreground mb-1">OLT</label>
         <select value={data.oltId || ''} onChange={e => onChange('oltId', e.target.value)}
-          className="w-full px-2.5 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500">
+          className="w-full px-2.5 py-1.5 text-sm border border-border rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500">
           <option value="">- Select OLT -</option>
           {olts.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
         </select>
@@ -232,7 +232,7 @@ function ODPEditForm({ data, onChange, odcs }: { data: EntityFormData; onChange:
       <div>
         <label className="block text-xs font-medium text-muted-foreground mb-1">ODC</label>
         <select value={data.odcId || ''} onChange={e => onChange('odcId', e.target.value)}
-          className="w-full px-2.5 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500">
+          className="w-full px-2.5 py-1.5 text-sm border border-border rounded-md bg-card text-foreground focus:ring-2 focus:ring-blue-500">
           <option value="">- Select ODC -</option>
           {odcs.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
         </select>
@@ -485,7 +485,7 @@ export default function NetworkNodePanel({ entity, onClose, onDeleted, onUpdated
       </div>
 
       {/* Entity name + code */}
-      <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 shrink-0">
+      <div className="px-4 py-3 border-b border-border shrink-0">
         <h2 className="font-bold text-foreground text-base leading-tight">{entity.name}</h2>
         {entity.code && <p className="text-xs text-gray-400 font-mono mt-0.5">{entity.code}</p>}
         <div className="mt-1.5"><StatusBadge status={entity.status} /></div>
@@ -513,13 +513,13 @@ export default function NetworkNodePanel({ entity, onClose, onDeleted, onUpdated
                 {/* Quick navigation links */}
                 {(entity.type === 'ODP' || entity.type === 'ODC') && (
                   <a href={`/admin/network/diagrams`} target="_blank" rel="noreferrer"
-                    className="flex items-center justify-between text-sm px-3 py-2 bg-gray-50 hover:bg-muted dark:hover:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
+                    className="flex items-center justify-between text-sm px-3 py-2 bg-gray-50 hover:bg-muted dark:hover:bg-gray-700 rounded-lg border border-border">
                     <span className="text-muted-foreground">View Splitter Diagram</span>
                     <ChevronRight className="w-4 h-4 text-muted-foreground/70" />
                   </a>
                 )}
                 <a href={`/admin/network/trace`} target="_blank" rel="noreferrer"
-                  className="flex items-center justify-between text-sm px-3 py-2 bg-gray-50 hover:bg-muted dark:hover:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
+                  className="flex items-center justify-between text-sm px-3 py-2 bg-gray-50 hover:bg-muted dark:hover:bg-gray-700 rounded-lg border border-border">
                   <span className="text-muted-foreground">Trace Fiber Path</span>
                   <ChevronRight className="w-4 h-4 text-muted-foreground/70" />
                 </a>
@@ -548,7 +548,7 @@ export default function NetworkNodePanel({ entity, onClose, onDeleted, onUpdated
             Save Changes
           </button>
           <button onClick={() => { setMode('view'); setFormData(detail ?? {}); }}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 text-muted-foreground rounded-lg text-sm font-medium transition-colors">
+            className="px-4 py-2 border border-border hover:bg-muted text-muted-foreground rounded-lg text-sm font-medium transition-colors">
             <XCircle className="w-4 h-4" />
           </button>
         </div>

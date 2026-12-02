@@ -106,7 +106,7 @@ export default function NotificationDropdown() {
       case 'payment_received':
         return <div className={`${iconClass} bg-green-100 text-green-600`}><Wallet className={glyph} /></div>;
       case 'manual_payment_submitted':
-        return <div className={`${iconClass} bg-cyan-100 text-cyan-600`}><CreditCard className={glyph} /></div>;
+        return <div className={`${iconClass} bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300`}><CreditCard className={glyph} /></div>;
       case 'manual_payment_approved':
         return <div className={`${iconClass} bg-green-100 text-green-600`}><Check className={glyph} /></div>;
       case 'manual_payment_rejected':
@@ -170,7 +170,7 @@ export default function NotificationDropdown() {
           {/* Notifications List */}
           <div className="max-h-96 overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="py-12 text-center text-gray-400">
+              <div className="py-12 text-center text-muted-foreground">
                 <Bell className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p className="text-sm">No notifications</p>
               </div>

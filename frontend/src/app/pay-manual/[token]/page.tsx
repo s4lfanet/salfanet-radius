@@ -192,7 +192,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
       <div className="min-h-dvh bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400">Memuat invoice...</p>
+          <p className="mt-4 text-muted-foreground">Memuat invoice...</p>
         </div>
       </div>
     );
@@ -210,45 +210,45 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
         {/* Header */}
         <button
           onClick={() => router.back()}
-          className="mb-4 flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+          className="mb-4 flex items-center gap-2 text-muted-foreground hover:text-gray-900 dark:hover:text-white"
         >
           <ArrowLeft className="w-4 h-4" />
           Kembali
         </button>
 
         {/* Invoice Info Card */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+        <div className="bg-card rounded-lg shadow-lg p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-12 h-12 bg-teal-100 dark:bg-teal-900 rounded-full flex items-center justify-center">
               <FileText className="w-6 h-6 text-teal-600 dark:text-teal-400" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Pembayaran Manual</h1>
+              <h1 className="text-2xl font-bold text-foreground">Pembayaran Manual</h1>
               <p className="text-sm text-gray-500">Transfer Bank</p>
             </div>
           </div>
 
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-4 space-y-3">
+          <div className="border-t border-border pt-4 space-y-3">
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">No. Invoice:</span>
+              <span className="text-muted-foreground">No. Invoice:</span>
               <span className="font-mono font-semibold">{invoice.invoiceNumber}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Nama:</span>
+              <span className="text-muted-foreground">Nama:</span>
               <span className="font-semibold">{invoice.customerName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Username:</span>
+              <span className="text-muted-foreground">Username:</span>
               <span className="font-mono">{invoice.customerUsername}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600 dark:text-gray-400">Jatuh Tempo:</span>
-              <span className={`font-semibold ${isDueSoon ? 'text-red-600' : 'text-gray-900 dark:text-white'}`}>
+              <span className="text-muted-foreground">Jatuh Tempo:</span>
+              <span className={`font-semibold ${isDueSoon ? 'text-red-600' : 'text-foreground'}`}>
                 {formatWIB(invoice.dueDate, 'dd MMM yyyy')}
               </span>
             </div>
-            <div className="flex justify-between items-center pt-2 border-t border-gray-200 dark:border-gray-700">
-              <span className="text-lg font-semibold text-gray-900 dark:text-white">Total:</span>
+            <div className="flex justify-between items-center pt-2 border-t border-border">
+              <span className="text-lg font-semibold text-foreground">Total:</span>
               <span className="text-2xl font-bold text-teal-600 dark:text-teal-400">
                 Rp {invoice.amount.toLocaleString('id-ID')}
               </span>
@@ -258,7 +258,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
 
         {/* Bank Accounts */}
         {bankAccounts.length > 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+          <div className="bg-card rounded-lg shadow-lg p-6 mb-6">
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <Building2 className="w-5 h-5 text-teal-600" />
               Rekening Tujuan Transfer
@@ -268,12 +268,12 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                 <div key={index} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border-l-4 border-teal-600">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">Rekening {index + 1}</p>
-                      <p className="font-bold text-lg text-gray-900 dark:text-white">{account.bankName}</p>
+                      <p className="text-sm text-muted-foreground">Rekening {index + 1}</p>
+                      <p className="font-bold text-lg text-foreground">{account.bankName}</p>
                       <p className="font-mono text-xl font-semibold text-teal-600 dark:text-teal-400 my-1">
                         {account.accountNumber}
                       </p>
-                      <p className="text-sm text-gray-600 dark:text-gray-300">a/n {account.accountName}</p>
+                      <p className="text-sm text-muted-foreground">a/n {account.accountName}</p>
                     </div>
                   </div>
                 </div>
@@ -283,7 +283,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
         )}
 
         {/* Payment Form */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+        <div className="bg-card rounded-lg shadow-lg p-6">
           <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-teal-600" />
             Konfirmasi Pembayaran
@@ -297,7 +297,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
               <select
                 value={formData.bankName}
                 onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2 border border-border rounded-lg bg-card focus:ring-2 focus:ring-teal-500"
                 required
               >
                 <option value="">Pilih Bank</option>
@@ -317,7 +317,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                 type="text"
                 value={formData.accountName}
                 onChange={(e) => setFormData({ ...formData, accountName: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2 border border-border rounded-lg bg-card focus:ring-2 focus:ring-teal-500"
                 placeholder="Nama sesuai rekening pengirim"
                 required
               />
@@ -332,7 +332,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                 type="date"
                 value={formData.transferDate}
                 onChange={(e) => setFormData({ ...formData, transferDate: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2 border border-border rounded-lg bg-card focus:ring-2 focus:ring-teal-500"
                 max={todayWIBStr()}
                 required
               />
@@ -356,7 +356,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                     htmlFor="proof-upload"
                     className={`flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-dashed rounded-lg cursor-pointer transition-colors
                       ${uploadingImage ? 'opacity-50 cursor-not-allowed' : 'hover:border-teal-500 hover:bg-teal-50 dark:hover:bg-teal-900/20'}
-                      ${proofImageUrl ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : 'border-gray-300 dark:border-gray-600'}
+                      ${proofImageUrl ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : 'border-border'}
                     `}
                   >
                     {uploadingImage ? (
@@ -372,7 +372,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                     ) : (
                       <>
                         <Upload className="w-5 h-5 text-gray-400" />
-                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                        <span className="text-sm text-muted-foreground">
                           Klik untuk upload foto bukti transfer
                         </span>
                       </>
@@ -381,12 +381,12 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                 </div>
                 
                 {proofImageUrl && (
-                  <div className="relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+                  <div className="relative rounded-lg overflow-hidden border border-border">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={proofImageUrl}
                       alt="Bukti Transfer"
-                      className="w-full h-auto max-h-64 object-contain bg-gray-100 dark:bg-gray-800"
+                      className="w-full h-auto max-h-64 object-contain bg-muted"
                       loading="lazy"
                     />
                     <button
@@ -412,7 +412,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
               <textarea
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-teal-500"
+                className="w-full px-4 py-2 border border-border rounded-lg bg-card focus:ring-2 focus:ring-teal-500"
                 rows={3}
                 placeholder="Catatan tambahan (jika ada)"
               />

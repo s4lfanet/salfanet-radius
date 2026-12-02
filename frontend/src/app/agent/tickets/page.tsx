@@ -282,7 +282,7 @@ export default function AgentTicketsPage() {
       {/* Create Ticket Form */}
       {showForm && (
         <div className="rounded-2xl bg-card border border-border shadow-sm p-5 space-y-4">
-          <h2 className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2">
+          <h2 className="text-sm font-bold text-foreground flex items-center gap-2">
             <TicketPlus className="w-4 h-4 text-violet-600 dark:text-primary" />
             Buat Tiket Baru
           </h2>
@@ -294,7 +294,7 @@ export default function AgentTicketsPage() {
               value={form.subject}
               onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
               placeholder="Contoh: Internet mati sejak pagi"
-              className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition hover:border-primary/40"
+              className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-foreground placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition hover:border-primary/40"
             />
           </div>
 
@@ -306,7 +306,7 @@ export default function AgentTicketsPage() {
               onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
               placeholder="Jelaskan masalah secara detail..."
               rows={4}
-              className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition resize-none hover:border-primary/40"
+              className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-foreground placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition resize-none hover:border-primary/40"
             />
           </div>
 
@@ -317,7 +317,7 @@ export default function AgentTicketsPage() {
               <select
                 value={form.priority}
                 onChange={e => setForm(f => ({ ...f, priority: e.target.value }))}
-                className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-slate-800 dark:text-white focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition appearance-none cursor-pointer hover:border-primary/40"
+                className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-foreground focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition appearance-none cursor-pointer hover:border-primary/40"
               >
                 {Object.entries(priorityLabel).map(([val, label]) => (
                   <option key={val} value={val}>{label}</option>
@@ -331,7 +331,7 @@ export default function AgentTicketsPage() {
               <select
                 value={form.categoryId}
                 onChange={e => setForm(f => ({ ...f, categoryId: e.target.value }))}
-                className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-slate-800 dark:text-white focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition appearance-none cursor-pointer hover:border-primary/40"
+                className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-foreground focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition appearance-none cursor-pointer hover:border-primary/40"
               >
                 <option value="">-- Pilih Kategori --</option>
                 {categories.map(c => (
@@ -351,7 +351,7 @@ export default function AgentTicketsPage() {
               value={locationTag}
               onChange={e => setLocationTag(e.target.value)}
               placeholder="Contoh: RT 05/RW 02, Desa Sukamaju"
-              className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition hover:border-primary/40"
+              className="w-full px-3 py-2 text-sm rounded-[10px] bg-card border border-border text-foreground placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition hover:border-primary/40"
             />
           </div>
 
@@ -465,7 +465,7 @@ export default function AgentTicketsPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm font-bold text-slate-800 dark:text-white truncate">{ticket.subject}</p>
+                  <p className="text-sm font-bold text-foreground truncate">{ticket.subject}</p>
                   <div className="flex items-center gap-3 text-[11px] text-muted-foreground/70">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
@@ -501,7 +501,7 @@ export default function AgentTicketsPage() {
                           <div className={`flex-1 max-w-[80%] space-y-0.5 ${isAgent ? 'items-end' : 'items-start'} flex flex-col`}>
                             <div className={`px-3 py-2 rounded-xl text-xs leading-relaxed ${
                               isAgent
-                                ? 'bg-violet-50 dark:bg-violet-900/30 text-slate-800 dark:text-white border border-violet-200 dark:border-violet-700/30'
+                                ? 'bg-violet-50 dark:bg-violet-900/30 text-foreground border border-violet-200 dark:border-violet-700/30'
                                 : 'bg-muted/50 text-foreground border border-border'
                             }`}>
                               {msg.message}
@@ -523,7 +523,7 @@ export default function AgentTicketsPage() {
                         onChange={e => setReplyText(prev => ({ ...prev, [ticket.id]: e.target.value }))}
                         onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleReply(ticket.id); } }}
                         placeholder="Tulis balasan..."
-                        className="flex-1 px-3 py-2 text-xs rounded-[10px] bg-card border border-border text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition hover:border-primary/40"
+                        className="flex-1 px-3 py-2 text-xs rounded-[10px] bg-card border border-border text-foreground placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-violet-500 dark:focus:border-violet-400 transition hover:border-primary/40"
                       />
                       <button
                         onClick={() => handleReply(ticket.id)}

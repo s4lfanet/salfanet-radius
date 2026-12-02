@@ -389,7 +389,7 @@ export default function SendMessagePage() {
                       ) : (
                         <div className="space-y-0.5">
                           {filters.odps.map((odp) => (
-                            <label key={odp.id} className="flex items-center gap-1.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 rounded p-0.5">
+                            <label key={odp.id} className="flex items-center gap-1.5 cursor-pointer hover:bg-muted rounded p-0.5">
                               <input
                                 type="checkbox"
                                 checked={odpFilters.includes(odp.id)}

@@ -158,7 +158,7 @@ export default function OLTMonitoringPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Activity className="h-5 w-5 text-brand-500" />
             OLT Monitoring
           </h1>
@@ -203,12 +203,12 @@ export default function OLTMonitoringPage() {
       {/* Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {/* OLT Status */}
-        <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+        <div className="bg-card rounded-lg border border-border p-3">
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs font-medium text-muted-foreground">OLT</p>
             <Server className="h-4 w-4 text-brand-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{olts.length}</p>
+          <p className="text-2xl font-bold text-foreground">{olts.length}</p>
           <div className="flex items-center gap-1.5 mt-1">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span className="text-[11px] text-slate-500">{onlineCount} online</span>
@@ -225,25 +225,25 @@ export default function OLTMonitoringPage() {
         <div className={`rounded-lg border p-3 ${
           totalAlerts > 0
             ? 'bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800'
-            : 'bg-card border-slate-200 dark:border-slate-800'
+            : 'bg-card border-border'
         }`}>
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs font-medium text-muted-foreground">Alert Aktif</p>
             <AlertCircle className={`h-4 w-4 ${totalAlerts > 0 ? 'text-red-500' : 'text-slate-400'}`} />
           </div>
-          <p className={`text-2xl font-bold ${totalAlerts > 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-100'}`}>
+          <p className={`text-2xl font-bold ${totalAlerts > 0 ? 'text-red-600 dark:text-red-400' : 'text-foreground'}`}>
             {totalAlerts}
           </p>
           <p className="text-[11px] text-slate-500 mt-1">{totalAlerts > 0 ? 'Perlu ditangani' : 'Semua normal'}</p>
         </div>
 
         {/* ONU Total */}
-        <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+        <div className="bg-card rounded-lg border border-border p-3">
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs font-medium text-muted-foreground">Total ONU</p>
             <Users className="h-4 w-4 text-blue-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{totalOnu}</p>
+          <p className="text-2xl font-bold text-foreground">{totalOnu}</p>
           <div className="mt-1.5 h-1.5 w-full rounded-full bg-muted overflow-hidden">
             <div
               className="h-full rounded-full bg-emerald-500"
@@ -259,13 +259,13 @@ export default function OLTMonitoringPage() {
         <div className={`rounded-lg border p-3 ${
           totalOnuOffline > 0
             ? 'bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800'
-            : 'bg-card border-slate-200 dark:border-slate-800'
+            : 'bg-card border-border'
         }`}>
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs font-medium text-muted-foreground">ONU Offline</p>
             <WifiOff className={`h-4 w-4 ${totalOnuOffline > 0 ? 'text-amber-500' : 'text-slate-400'}`} />
           </div>
-          <p className={`text-2xl font-bold ${totalOnuOffline > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-800 dark:text-slate-100'}`}>
+          <p className={`text-2xl font-bold ${totalOnuOffline > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}`}>
             {totalOnuOffline}
           </p>
           <p className="text-[11px] text-slate-500 mt-1">{totalOnuOffline > 0 ? 'Perlu perhatian' : 'Semua up'}</p>
@@ -273,7 +273,7 @@ export default function OLTMonitoringPage() {
       </div>
 
       {/* Filters + Sort */}
-      <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+      <div className="bg-card rounded-lg border border-border p-3">
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="flex-1 relative">
             <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
@@ -282,14 +282,14 @@ export default function OLTMonitoringPage() {
               placeholder="Cari nama atau IP..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full min-h-9 pl-8 pr-3 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+              className="w-full min-h-9 pl-8 pr-3 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-foreground focus:outline-none focus:ring-1 focus:ring-brand-500"
             />
           </div>
           <div className="grid grid-cols-2 sm:flex gap-2">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full min-h-9 px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+              className="w-full min-h-9 px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-foreground focus:outline-none focus:ring-1 focus:ring-brand-500"
             >
               <option value="all">Semua Status</option>
               <option value="online">Online Only</option>
@@ -299,7 +299,7 @@ export default function OLTMonitoringPage() {
               <select
                 value={sortKey}
                 onChange={(e) => setSortKey(e.target.value as SortKey)}
-                className="w-full min-h-9 pl-7 pr-6 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 appearance-none"
+                className="w-full min-h-9 pl-7 pr-6 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-foreground focus:outline-none focus:ring-1 focus:ring-brand-500 appearance-none"
               >
                 <option value="status">Urutkan: Status</option>
                 <option value="name">Urutkan: Nama</option>
@@ -315,7 +315,7 @@ export default function OLTMonitoringPage() {
 
       {/* OLT Grid */}
       {sortedOlts.length === 0 ? (
-        <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-12 text-center">
+        <div className="bg-card rounded-lg border border-border p-6 sm:p-12 text-center">
           <Server className="h-12 w-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
           <p className="text-sm text-muted-foreground font-medium">Belum ada OLT</p>
           <p className="text-xs text-muted-foreground/70 mt-1">
@@ -343,7 +343,7 @@ export default function OLTMonitoringPage() {
                     ? 'border-red-300 dark:border-red-800'
                     : olt.unresolvedAlerts > 0
                       ? 'border-amber-300 dark:border-amber-700'
-                      : 'border-slate-200 dark:border-slate-800'
+                      : 'border-border'
                 }`}
               >
                 {/* Card Header */}
@@ -362,7 +362,7 @@ export default function OLTMonitoringPage() {
                         : <WifiOff className="h-4 w-4 text-red-500" />}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">{olt.name}</h3>
+                      <h3 className="text-xs font-semibold text-foreground truncate">{olt.name}</h3>
                       <p className="text-[11px] font-mono text-slate-400">{olt.ipAddress}</p>
                     </div>
                   </div>

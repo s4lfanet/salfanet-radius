@@ -913,7 +913,7 @@ export default function SplicePointsPage() {
                   </div>
                   
                   <div className="flex-1 px-4">
-                    <div className="border-t-2 border-dashed border-gray-300 dark:border-gray-600 relative">
+                    <div className="border-t-2 border-dashed border-border relative">
                       <Link2 className="h-5 w-5 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-muted text-gray-400" />
                     </div>
                   </div>

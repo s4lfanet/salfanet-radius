@@ -47,13 +47,13 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
   if (unsupported) {
     return (
       <div className="px-2 mb-2">
-        <p className="flex items-center gap-3 px-3 py-2.5 text-xs font-bold text-gray-400 dark:text-gray-500">
-          <span className="p-1.5 rounded-lg flex-shrink-0 flex items-center justify-center text-gray-400 dark:text-gray-500">
+        <p className="flex items-center gap-3 px-3 py-2.5 text-[13px] font-medium text-muted-foreground">
+          <span className="h-8 w-8 rounded-lg flex-shrink-0 flex items-center justify-center ao-tone-slate ao-tone-icon">
             <BellOff className="w-4 h-4" />
           </span>
-          <span className="flex-1 text-left tracking-wide">Notif Push</span>
+          <span className="flex-1 text-left">Notif Push</span>
         </p>
-        <p className="mt-1 px-3 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">{reason}</p>
+        <p className="mt-1 px-3 text-xs text-muted-foreground leading-relaxed">{reason}</p>
       </div>
     );
   }
@@ -73,18 +73,18 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
             : 'Klik untuk aktifkan notifikasi push'
         }
         className={cn(
-          'w-full flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 border',
+          'ao-focus w-full flex items-center gap-3 px-2 py-1.5 min-h-11 text-[13px] font-medium rounded-xl transition-colors duration-150 border',
           on
-            ? 'text-brand-500 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/[0.12] border-brand-200 dark:border-brand-500/30 shadow-sm'
+            ? 'text-foreground bg-primary/[0.07] border-primary/20'
             : denied
-            ? 'text-gray-400 dark:text-gray-500 border-transparent opacity-60 cursor-not-allowed'
-            : 'text-gray-700 dark:text-gray-300 border-transparent hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/5 hover:border-gray-200 dark:hover:border-white/10',
+            ? 'text-muted-foreground border-transparent opacity-60 cursor-not-allowed'
+            : 'text-foreground border-transparent hover:bg-muted',
         )}
       >
         <span
           className={cn(
-            'p-1.5 rounded-lg flex-shrink-0 flex items-center justify-center transition duration-300',
-            on ? 'text-brand-500 dark:text-brand-400 bg-brand-100 dark:bg-brand-500/20' : 'text-gray-400 dark:text-gray-500',
+            'h-8 w-8 rounded-lg flex-shrink-0 flex items-center justify-center transition-colors ao-tone-icon',
+            on ? 'ao-tone-blue' : 'ao-tone-slate',
           )}
         >
           {loading ? (
@@ -95,14 +95,14 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
             <BellOff className="w-4 h-4" />
           )}
         </span>
-        <span className="flex-1 text-left tracking-wide">
+        <span className="flex-1 text-left">
           {on ? 'Notif Push: Aktif' : denied ? 'Notif Push: Diblokir' : 'Notif Push: Nonaktif'}
         </span>
         <span
           className={cn(
             'relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 transition duration-300',
             on
-              ? 'border-sidebar-primary bg-sidebar-primary'
+              ? 'border-transparent bg-primary'
               : 'border-sidebar-foreground/20 bg-sidebar-foreground/10',
           )}
         >
@@ -115,7 +115,7 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
         </span>
       </button>
       {denied && (
-        <p className="mt-1 px-3 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">
+        <p className="mt-1 px-3 text-xs text-muted-foreground leading-relaxed">
           Diblokir di pengaturan browser. Izinkan notifikasi untuk situs ini.
         </p>
       )}

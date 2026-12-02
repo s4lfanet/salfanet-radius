@@ -282,7 +282,7 @@ export default function AgentSessionsPage() {
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground/70">IP:</span>
-                    <span className="font-mono text-slate-700 dark:text-white">{session.framedIpAddress || '-'}</span>
+                    <span className="font-mono text-foreground">{session.framedIpAddress || '-'}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground/70">MAC:</span>

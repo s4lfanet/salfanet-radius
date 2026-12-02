@@ -1,5 +1,7 @@
 # Salfanet Radius — Design System Guide
 
+> **Catatan (Desember 2026):** acuan tampilan sekarang `docs/AZURE_OCEAN_DESIGN_SYSTEM.md`. Dokumen ini hanya catatan migrasi dari tema cyberpunk lama.
+
 > **Goal**: One unified theme across all roles (admin, agent, technician, collector, customer).
 > All colors use **semantic CSS variables** that respond to dark/light mode automatically.
 

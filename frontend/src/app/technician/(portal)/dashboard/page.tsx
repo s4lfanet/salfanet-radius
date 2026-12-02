@@ -85,7 +85,7 @@ export default function TechnicianDashboardPage() {
       case 'URGENT': return 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-200 dark:border-red-500/30';
       case 'HIGH': return 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-500/30';
       case 'MEDIUM': return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30';
-      default: return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-500/30';
+      default: return 'bg-slate-500/10 text-muted-foreground border-slate-200 dark:border-slate-500/30';
     }
   };
 
@@ -96,7 +96,7 @@ export default function TechnicianDashboardPage() {
       case 'IN_PROGRESS': return 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-500/30';
       case 'WAITING_CUSTOMER': return 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-500/30';
       case 'OPEN': return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30';
-      default: return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-500/30';
+      default: return 'bg-slate-500/10 text-muted-foreground border-slate-200 dark:border-slate-500/30';
     }
   };
 
