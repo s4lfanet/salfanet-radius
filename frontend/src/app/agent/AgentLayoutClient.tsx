@@ -28,6 +28,9 @@ import { getCurrentTimezone } from '@/lib/timezone';
 import { id as localeId } from 'date-fns/locale';
 import { useQueryClient } from '@tanstack/react-query';
 
+/** Icon colours for menu items, cycled so each entry is easy to tell apart. */
+const NAV_TONES = ['ao-tone-blue', 'ao-tone-emerald', 'ao-tone-violet', 'ao-tone-amber', 'ao-tone-sky', 'ao-tone-red'];
+
 interface MenuItem {
   titleKey: string;
   icon: React.ReactNode;
@@ -144,23 +147,23 @@ function AgentSidebar({
 
         {/* Navigation */}
         <nav aria-label="Main navigation" className="p-3 space-y-1 flex-1 min-h-0 overflow-y-auto">
-          {menuItems.map((item) => (
+          {menuItems.map((item, navIdx) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setSidebarOpen(false)}
               className={cn(
-                'ao-focus flex items-center gap-3 min-h-10 px-3 py-2 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
+                'ao-focus flex items-center gap-3 min-h-11 px-2 py-1.5 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
                 pathname === item.href
                   ? 'ao-nav-active border border-transparent'
                   : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent',
               )}
             >
               <span className={cn(
-                'p-1.5 rounded-lg transition duration-300 flex items-center justify-center',
+                'h-8 w-8 rounded-lg transition-colors flex items-center justify-center',
                 pathname === item.href 
-                  ? 'text-white' 
-                  : 'text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300'
+                  ? 'bg-white/20 text-white' 
+                  : cn('ao-tone-icon', NAV_TONES[navIdx % NAV_TONES.length])
               )}>
                 {item.icon}
               </span>
