@@ -314,29 +314,29 @@ export default function RegistrationsPage() {
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.total')}</div>
+              <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
               <div className="text-lg font-bold text-foreground">{stats.total}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-warning uppercase flex items-center gap-1">
+              <div className="text-[11px] font-medium text-warning flex items-center gap-1">
                 <Clock className="w-2.5 h-2.5" /> {t('pppoe.pending')}
               </div>
               <div className="text-lg font-bold text-warning">{stats.pending}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-primary uppercase">{t('pppoe.approved')}</div>
+              <div className="text-[11px] font-medium text-primary">{t('pppoe.approved')}</div>
               <div className="text-lg font-bold text-primary">{stats.approved}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-accent uppercase">{t('pppoe.installed')}</div>
+              <div className="text-[11px] font-medium text-accent">{t('pppoe.installed')}</div>
               <div className="text-lg font-bold text-accent">{stats.installed}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-success uppercase">{t('pppoe.active')}</div>
+              <div className="text-[11px] font-medium text-success">{t('pppoe.active')}</div>
               <div className="text-lg font-bold text-success">{stats.active}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-destructive uppercase">{t('pppoe.rejected')}</div>
+              <div className="text-[11px] font-medium text-destructive">{t('pppoe.rejected')}</div>
               <div className="text-lg font-bold text-destructive">{stats.rejected}</div>
             </div>
           </div>

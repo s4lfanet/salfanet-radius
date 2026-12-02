@@ -271,19 +271,19 @@ export default function IPPoolPage() {
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-gray-900/50 border border-cyan-900/50 rounded-lg p-4">
-            <div className="text-xs text-gray-500 uppercase">Total Pools</div>
+            <div className="text-xs text-gray-500">Total Pools</div>
             <div className="text-2xl font-bold text-cyan-600 dark:text-cyan-400">{stats.total_pools}</div>
           </div>
           <div className="bg-gray-900/50 border border-cyan-900/50 rounded-lg p-4">
-            <div className="text-xs text-gray-500 uppercase">Total IPs</div>
+            <div className="text-xs text-gray-500">Total IPs</div>
             <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.total_ips}</div>
           </div>
           <div className="bg-gray-900/50 border border-cyan-900/50 rounded-lg p-4">
-            <div className="text-xs text-gray-500 uppercase">Allocated</div>
+            <div className="text-xs text-gray-500">Allocated</div>
             <div className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.allocated_ips}</div>
           </div>
           <div className="bg-gray-900/50 border border-cyan-900/50 rounded-lg p-4">
-            <div className="text-xs text-gray-500 uppercase">Utilization</div>
+            <div className="text-xs text-gray-500">Utilization</div>
             <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">{stats.utilization}</div>
           </div>
         </div>

@@ -232,7 +232,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.total')}</div>
+              <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
               <div className="text-lg font-bold text-foreground">{stats.total}</div>
             </div>
             <Package className="w-4 h-4 text-muted-foreground" />
@@ -241,7 +241,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-warning uppercase">{t('evoucher.pending')}</div>
+              <div className="text-[11px] font-medium text-warning">{t('evoucher.pending')}</div>
               <div className="text-lg font-bold text-warning">{stats.pending}</div>
             </div>
             <Clock className="w-4 h-4 text-warning" />
@@ -250,7 +250,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-success uppercase">{t('evoucher.paid')}</div>
+              <div className="text-[11px] font-medium text-success">{t('evoucher.paid')}</div>
               <div className="text-lg font-bold text-success">{stats.paid}</div>
             </div>
             <CheckCircle className="w-4 h-4 text-success" />
@@ -259,7 +259,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-destructive uppercase">{t('evoucher.cancelled')}</div>
+              <div className="text-[11px] font-medium text-destructive">{t('evoucher.cancelled')}</div>
               <div className="text-lg font-bold text-destructive">{stats.cancelled}</div>
             </div>
             <Ban className="w-4 h-4 text-destructive" />
@@ -268,7 +268,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('evoucher.expired')}</div>
+              <div className="text-[11px] font-medium text-muted-foreground">{t('evoucher.expired')}</div>
               <div className="text-lg font-bold text-muted-foreground">{stats.expired}</div>
             </div>
             <XCircle className="w-4 h-4 text-muted-foreground" />
@@ -277,7 +277,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-primary uppercase">{t('evoucher.revenue')}</div>
+              <div className="text-[11px] font-medium text-primary">{t('evoucher.revenue')}</div>
               <div className="text-sm font-bold text-primary">{formatCurrency(stats.revenue)}</div>
             </div>
             <TrendingUp className="w-4 h-4 text-primary" />

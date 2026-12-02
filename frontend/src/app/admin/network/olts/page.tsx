@@ -532,7 +532,7 @@ export default function OLTsPage() {
         <div className="bg-card rounded-lg border border-border p-3 sm:p-4 min-w-0">
           <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1">
             <div>
-              <p className="text-[11px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.total')} {t('nav.olt')}</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">{t('common.total')} {t('nav.olt')}</p>
               <p className="text-xl font-bold text-brand-500">{olts.length}</p>
             </div>
             <Server className="h-5 w-5 text-brand-500" />
@@ -541,7 +541,7 @@ export default function OLTsPage() {
         <div className="bg-card rounded-lg border border-border p-3 sm:p-4 min-w-0">
           <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1">
             <div>
-              <p className="text-[11px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.active')}</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">{t('common.active')}</p>
               <p className="text-xl font-bold text-green-600">
                 {olts.filter(o => o.status === 'active').length}
               </p>
@@ -552,7 +552,7 @@ export default function OLTsPage() {
         <div className="bg-card rounded-lg border border-border p-3 sm:p-4 min-w-0">
           <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1">
             <div>
-              <p className="text-[11px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.total')} {t('nav.odp')}</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">{t('common.total')} {t('nav.odp')}</p>
               <p className="text-xl font-bold text-blue-600">
                 {olts.reduce((sum, o) => sum + (o._count?.odps || 0), 0)}
               </p>
@@ -874,15 +874,15 @@ export default function OLTsPage() {
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded bg-blue-50 dark:bg-blue-900/20 py-1.5">
                     <div className="text-sm font-semibold text-blue-700 dark:text-blue-400">{olt._count?.olt_onu_status || 0}</div>
-                    <div className="text-[11px] uppercase text-gray-500">ONU</div>
+                    <div className="text-[11px] text-gray-500">ONU</div>
                   </div>
                   <div className="rounded bg-orange-50 dark:bg-orange-900/20 py-1.5">
                     <div className="text-sm font-semibold text-orange-700 dark:text-orange-400">{olt._count?.odcs || 0}</div>
-                    <div className="text-[11px] uppercase text-gray-500">ODC</div>
+                    <div className="text-[11px] text-gray-500">ODC</div>
                   </div>
                   <div className="rounded bg-purple-50 dark:bg-purple-900/20 py-1.5">
                     <div className="text-sm font-semibold text-purple-700 dark:text-purple-400">{olt._count?.odps || 0}</div>
-                    <div className="text-[11px] uppercase text-gray-500">{t('nav.odp')}</div>
+                    <div className="text-[11px] text-gray-500">{t('nav.odp')}</div>
                   </div>
                 </div>
               </div>
@@ -890,7 +890,7 @@ export default function OLTsPage() {
               {/* Credentials */}
               {(olt.username || olt.password || olt.snmpCommunity || olt.snmp_community) && (
                 <div className="mb-3 pb-3 border-b border-border">
-                  <div className="text-[11px] text-gray-400 uppercase mb-1">Credentials</div>
+                  <div className="text-[11px] text-gray-400 mb-1">Credentials</div>
                   <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                     {olt.username && (
                       <div>
@@ -917,7 +917,7 @@ export default function OLTsPage() {
               {/* Model / Vendor */}
               {(olt.vendor || olt.model) && (
               <div className="mb-3 pb-3 border-b border-border">
-                <div className="text-[11px] text-gray-400 uppercase mb-1">Vendor / Model</div>
+                <div className="text-[11px] text-gray-400 mb-1">Vendor / Model</div>
                   <div className="text-xs text-muted-foreground">
                     <span className="font-medium">{olt.vendor?.toUpperCase()}</span>
                     {olt.model && <span> · {olt.model}</span>}
@@ -928,7 +928,7 @@ export default function OLTsPage() {
               {/* ONU Status - Clickable badges */}
               {olt.onu_stats && (olt.onu_stats.online > 0 || olt.onu_stats.dying_gasp > 0 || olt.onu_stats.los > 0 || olt.onu_stats.unconfig > 0 || olt.onu_stats.offline > 0) && (
                 <div className="mb-3 pb-3 border-b border-border">
-                  <div className="text-[11px] text-gray-400 uppercase mb-1">ONU Status</div>
+                  <div className="text-[11px] text-gray-400 mb-1">ONU Status</div>
                   <div className="flex flex-wrap gap-1.5">
                     {olt.onu_stats.online > 0 && (
                       <Link
@@ -982,7 +982,7 @@ export default function OLTsPage() {
               {/* Routers */}
               {olt.routers && olt.routers.length > 0 && (
                 <div className="mb-3 pb-3 border-b border-border">
-                  <div className="text-[11px] text-gray-400 uppercase mb-1">{t('nav.routers')}</div>
+                  <div className="text-[11px] text-gray-400 mb-1">{t('nav.routers')}</div>
                   <div className="flex flex-wrap gap-1">
                     {olt.routers.map((r, idx) => (
                       <span

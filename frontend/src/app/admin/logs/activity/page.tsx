@@ -197,11 +197,11 @@ export default function ActivityLogsPage() {
                         {log.username}
                       </div>
                       {log.userRole && (
-                        <div className="text-[11px] text-gray-400 uppercase">{log.userRole}</div>
+                        <div className="text-[11px] text-gray-400">{log.userRole}</div>
                       )}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
-                      <span className="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400 uppercase">
+                      <span className="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400">
                         {log.module}
                       </span>
                     </td>

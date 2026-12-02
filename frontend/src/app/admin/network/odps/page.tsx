@@ -293,7 +293,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">{t('network.totalOdps')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('network.totalOdps')}</p>
                 <p className="text-base font-bold text-primary">{odps.length}</p>
               </div>
               <Box className="h-5 w-5 text-primary" />
@@ -302,7 +302,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">{t('network.active')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('network.active')}</p>
                 <p className="text-base font-bold text-success">
                   {odps.filter(o => o.status === 'active').length}
                 </p>
@@ -313,7 +313,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">{t('network.totalPorts')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('network.totalPorts')}</p>
                 <p className="text-base font-bold text-accent">
                   {odps.reduce((sum, o) => sum + o.portCount, 0)}
                 </p>
@@ -324,7 +324,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">{t('network.withChildren')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('network.withChildren')}</p>
                 <p className="text-base font-bold text-orange-600">
                   {odps.filter(o => (o._count?.childOdps || 0) > 0).length}
                 </p>

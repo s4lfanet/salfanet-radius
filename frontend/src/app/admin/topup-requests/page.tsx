@@ -124,7 +124,7 @@ export default function TopUpRequestsPage() {
           }`}
         >
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('topup.pending')}</p>
+            <p className="text-xs text-muted-foreground">{t('topup.pending')}</p>
             <Clock className="w-5 h-5 text-warning" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-warning">{pendingCount}</p>
@@ -137,7 +137,7 @@ export default function TopUpRequestsPage() {
           }`}
         >
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('topup.approved')}</p>
+            <p className="text-xs text-muted-foreground">{t('topup.approved')}</p>
             <CheckCircle2 className="w-5 h-5 text-success" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-success">{approvedCount}</p>
@@ -150,7 +150,7 @@ export default function TopUpRequestsPage() {
           }`}
         >
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('topup.rejected')}</p>
+            <p className="text-xs text-muted-foreground">{t('topup.rejected')}</p>
             <XCircle className="w-5 h-5 text-destructive" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-destructive">{rejectedCount}</p>
@@ -163,7 +163,7 @@ export default function TopUpRequestsPage() {
           }`}
         >
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('common.total')}</p>
+            <p className="text-xs text-muted-foreground">{t('common.total')}</p>
             <AlertCircle className="w-5 h-5 text-primary" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-primary">{requests.length}</p>

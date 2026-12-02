@@ -9,7 +9,7 @@ Status per fase, ditulis apa adanya (diperbarui 2 Desember 2026).
 | 2 Layout admin | Selesai | Sidebar berkelompok + ciut + cari menu, header breadcrumb + tema + notifikasi + menu pengguna |
 | 3 Dashboard admin | Selesai | Sesuai referensi dengan data API yang ada |
 | 4 Komponen bersama | Selesai untuk `ui/*`, `cyberpunk/*`, `components/ao/*`, grafik | 81 halaman pengimpor `cyberpunk` dan semua pemakai `ui/*` ikut berubah tanpa disentuh |
-| 5 Tabel & filter | Selesai | 77 dari 78 file tabel memakai `ao-table`/`ui/table`; toolbar cari + filter + aksi massal di dalam satu kartu daftar (Pelanggan, Tagihan) |
+| 5 Tabel & filter | Selesai | Semua tabel halaman aplikasi memakai `ao-table`/`ui/table` (sisa satu di file Storybook); toolbar cari + filter + aksi massal di dalam satu kartu daftar (Pelanggan, Tagihan) |
 | 6 Semua halaman | Selesai | Semua halaman: judul dengan ikon bertile, latar neon lama dihapus (±100 blok), label huruf kapital semua diganti huruf biasa (147 label). Tata letak daftar (PageHeader + StatCard + satu kartu daftar) diterapkan di halaman utama: Dashboard, Data Pelanggan, Tagihan, Transaksi, Pembayaran Manual, Sesi PPPoE, Tiket, Router, VPN Server, VPN Client, Notifikasi, Payment Gateway, beranda 4 role. Halaman formulir dan detail memakai komponen bersama dengan susunan aslinya |
 | 7 Semua role | Selesai | Chrome dan beranda agen, kolektor, pelanggan, teknisi disusun ulang |
 | 8 Responsif | Selesai | 185 route × 6 lebar (1.110 pemeriksaan), 3 temuan diperbaiki |
@@ -86,3 +86,11 @@ Terjemahan `locales/id.json` (163 KB) dimuat di semua halaman karena dipakai sin
 
 - Dicek: build produksi, typecheck (tanpa error baru), lint, penelusuran 185 route × 2 (terang 390 px, gelap 1280 px): 0 overflow, 52 layar error yang semuanya juga ada sebelum redesign (bentuk data uji tidak cocok).
 - Screenshot: `docs/screenshots/web-azure-ocean/pages2-admin-light.jpg`, `pages2-mobile-dark.jpg`.
+
+## Penutupan sisa (setelah #94)
+
+- 85 label kecil yang masih huruf kapital semua (mis. "TERSINKRON", "WAKTU AKTIF", kolom OLT/ODP/ODC) jadi huruf biasa. Judul grup sidebar tetap kapital sesuai referensi.
+- Satu-satunya file `<table>` tanpa `ao-table` adalah `stories/RoleUIComparison.stories.tsx` (Storybook, bukan halaman aplikasi), jadi dibiarkan.
+- Halaman formulir/detail dicek ulang di 1440 px terang dan 390 px gelap: Registrasi Pelanggan Baru, Detail Pelanggan, Detail OLT, Pengaturan WhatsApp, Import Invoice, Daftar Agen, OLT. Semua memakai komponen dan token bersama, tanpa overflow.
+- Penelusuran 185 route × 2: 0 overflow, 52 layar error yang sama dengan sebelum redesign (bentuk data uji), tidak ada yang baru.
+- Fase 11 (uji dengan login dan data asli di server dan HP) tetap menunggu pemilik sistem.

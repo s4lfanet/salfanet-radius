@@ -508,7 +508,7 @@ export default function PPPoEProfilesPage() {
           </div>
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
-              <div><p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.synced')}</p><p className="text-base font-bold text-primary">{profiles.filter(p => p.syncedToRadius).length}</p></div>
+              <div><p className="text-[11px] text-muted-foreground">{t('pppoe.synced')}</p><p className="text-base font-bold text-primary">{profiles.filter(p => p.syncedToRadius).length}</p></div>
               <CheckCircle2 className="h-5 w-5 text-primary" />
             </div>
           </div>

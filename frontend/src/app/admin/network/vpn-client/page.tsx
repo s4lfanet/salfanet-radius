@@ -1797,7 +1797,7 @@ ${vpnCmd}
 
               {applyRoutingOutput && (
                 <div className="mb-4 p-3 bg-gray-100 dark:bg-slate-950 rounded-xl border border-brand-500/20 max-h-52 overflow-y-auto">
-                  <p className="text-brand-500 text-xs uppercase mb-1 font-bold">Output:</p>
+                  <p className="text-brand-500 text-xs mb-1 font-bold">Output:</p>
                   <pre className="text-xs text-green-700 dark:text-green-300 font-mono whitespace-pre-wrap">{applyRoutingOutput}</pre>
                 </div>
               )}

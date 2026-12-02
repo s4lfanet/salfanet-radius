@@ -357,7 +357,7 @@ export default function AgentPage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.total')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
                 <div className="text-lg font-bold text-foreground">{agents.length}</div>
               </div>
               <Users className="w-4 h-4 text-primary" />
@@ -366,7 +366,7 @@ export default function AgentPage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.active')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground">{t('common.active')}</div>
                 <div className="text-lg font-bold text-success">{agents.filter((a) => a.isActive).length}</div>
               </div>
               <TrendingUp className="w-4 h-4 text-success" />
@@ -375,7 +375,7 @@ export default function AgentPage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('agent.allTime')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground">{t('agent.allTime')}</div>
                 <div className="text-sm font-bold text-accent">
                   {formatCurrency(agents.reduce((sum, a) => sum + a.stats.allTime.total, 0))}
                 </div>

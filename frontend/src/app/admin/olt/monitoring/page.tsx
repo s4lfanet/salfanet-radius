@@ -409,11 +409,11 @@ export default function OLTMonitoringPage() {
                 {/* Device Info */}
                 <div className="px-3 py-2.5 grid grid-cols-2 sm:grid-cols-5 gap-x-3 gap-y-2 border-b border-slate-100 dark:border-slate-800 text-center">
                   <div className="col-span-2 sm:col-span-1">
-                    <div className="text-[11px] text-slate-400 uppercase">Model</div>
+                    <div className="text-[11px] text-slate-400">Model</div>
                     <div className="text-xs font-medium text-muted-foreground truncate">{olt.model ?? '-'}</div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400">
                       <Thermometer className="h-2.5 w-2.5" />Suhu
                     </div>
                     <div className={`text-xs font-semibold ${tempColor(olt.temperature)}`}>
@@ -421,7 +421,7 @@ export default function OLTMonitoringPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400">
                       <Cpu className="h-2.5 w-2.5" />CPU
                     </div>
                     <div className={`text-xs font-semibold ${usageColor(olt.cpuUsage)}`}>
@@ -429,7 +429,7 @@ export default function OLTMonitoringPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400">
                       <MemoryStick className="h-2.5 w-2.5" />Mem
                     </div>
                     <div className={`text-xs font-semibold ${usageColor(olt.memoryUsage)}`}>
@@ -437,7 +437,7 @@ export default function OLTMonitoringPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400">
                       <Clock className="h-2.5 w-2.5" />Uptime
                     </div>
                     <div className="text-xs font-medium text-muted-foreground">{uptimeStr(olt.uptime)}</div>

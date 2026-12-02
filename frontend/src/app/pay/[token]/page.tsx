@@ -356,7 +356,7 @@ export default function PaymentPage() {
                                 </div>
                                 <div className="text-left">
                                   <p className="text-xs font-bold text-white">{method.name}</p>
-                                  <p className="text-[11px] text-muted-foreground/60 uppercase">{method.code}</p>
+                                  <p className="text-[11px] text-muted-foreground/60">{method.code}</p>
                                 </div>
                               </div>
                               {processing ? (

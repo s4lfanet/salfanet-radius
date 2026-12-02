@@ -387,7 +387,7 @@ export default function ManagementPage() {
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="flex items-center gap-2 min-w-0">
                       <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <span className="text-[11px] font-semibold text-primary uppercase">
+                        <span className="text-[11px] font-semibold text-primary">
                           {user.username.charAt(0)}
                         </span>
                       </div>
@@ -469,7 +469,7 @@ export default function ManagementPage() {
                       <td className="px-3 py-1.5">
                         <div className="flex items-center gap-2">
                           <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
-                            <span className="text-[11px] font-semibold text-primary uppercase">
+                            <span className="text-[11px] font-semibold text-primary">
                               {user.username.charAt(0)}
                             </span>
                           </div>
