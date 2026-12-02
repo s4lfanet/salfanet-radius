@@ -24,6 +24,9 @@ import { ThemeSwitcher } from '@/components/ao';
 import CollectorNotificationBell from '@/components/collector/CollectorNotificationBell';
 import { CollectorPushProvider, CollectorPushPrompt, CollectorPushRow } from '@/components/collector/CollectorPush';
 
+/** Icon colours for menu items, cycled so each entry is easy to tell apart. */
+const NAV_TONES = ['ao-tone-blue', 'ao-tone-emerald', 'ao-tone-violet', 'ao-tone-amber', 'ao-tone-sky', 'ao-tone-red'];
+
 interface CollectorData {
   id: string;
   name: string;
@@ -128,7 +131,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
     </div>
   );
 
-  const navLink = (item: Item) => {
+  const navLink = (item: Item, navIdx: number) => {
     const active = isActive(pathname, item.href);
     const Icon = item.icon;
     return (
@@ -137,11 +140,13 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
         href={item.href}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'ao-focus flex items-center gap-3 h-[40px] pointer-coarse:h-[44px] px-3 rounded-xl text-[13.5px] font-medium transition-colors duration-150',
+          'ao-focus flex items-center gap-3 h-11 px-2 rounded-xl text-[13.5px] font-medium transition-colors duration-150',
           active ? 'ao-nav-active' : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
         )}
       >
-        <Icon className="w-[18px] h-[18px] shrink-0" />
+        <span className={cn('h-8 w-8 shrink-0 rounded-lg flex items-center justify-center', active ? 'bg-white/20 text-white' : cn('ao-tone-icon', NAV_TONES[navIdx % NAV_TONES.length]))}>
+          <Icon className="w-[17px] h-[17px]" />
+        </span>
         {item.title}
       </Link>
     );
@@ -183,7 +188,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
         <nav aria-label="Menu portal kolektor" className="flex-1 overflow-y-auto p-3 space-y-1">
           {PRIMARY.map(navLink)}
           <div className="my-2 border-t border-border" />
-          {SECONDARY.map(navLink)}
+          {SECONDARY.map((it, i) => navLink(it, i + PRIMARY.length))}
         </nav>
         {account}
       </aside>
@@ -202,7 +207,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
             <nav aria-label="Menu portal kolektor" className="flex-1 overflow-y-auto p-3 space-y-1">
               {PRIMARY.map(navLink)}
               <div className="my-2 border-t border-border" />
-              {SECONDARY.map(navLink)}
+              {SECONDARY.map((it, i) => navLink(it, i + PRIMARY.length))}
             </nav>
             {account}
           </div>

@@ -17,6 +17,9 @@ import SidebarPushToggle from '@/components/push/SidebarPushToggle';
 import { useQueryClient } from '@tanstack/react-query';
 import { useApkRelease } from '@/hooks/useApkRelease';
 
+/** Icon colours for menu items, cycled so each entry is easy to tell apart. */
+const NAV_TONES = ['ao-tone-blue', 'ao-tone-emerald', 'ao-tone-violet', 'ao-tone-amber', 'ao-tone-sky', 'ao-tone-red'];
+
 interface MenuItem {
   name: string;
   href: string;
@@ -333,7 +336,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
 
         {/* Navigation */}
         <nav aria-label="Main navigation" className="p-3 space-y-1 flex-1 min-h-0 overflow-y-auto">
-          {menuItems.map((item) => {
+          {menuItems.map((item, navIdx) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (
@@ -344,18 +347,18 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   if (typeof window !== 'undefined' && window.innerWidth < 1024) setSidebarOpen(false);
                 }}
                 className={cn(
-                  'w-full flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 group',
+                  'ao-focus w-full flex items-center gap-3 min-h-11 px-2 py-1.5 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
                   active
                       ? 'ao-nav-active border border-transparent'
-                      : 'text-gray-700 hover:bg-gray-100 hover:text-brand-500 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-brand-400 border border-transparent hover:border-gray-200 dark:hover:border-white/10'
+                      : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent'
                 )}
               >
                 <span
                   className={cn(
-                    'p-1.5 rounded-lg transition duration-300',
+                    'h-8 w-8 rounded-lg transition-colors flex items-center justify-center',
                     active
-                    ? 'text-white'
-                    : 'text-gray-500 group-hover:text-brand-500 dark:text-gray-400 dark:group-hover:text-brand-400'
+                    ? 'bg-white/20 text-white'
+                    : cn('ao-tone-icon', NAV_TONES[navIdx % NAV_TONES.length])
                   )}
                 >
                   <Icon className="w-4 h-4" />

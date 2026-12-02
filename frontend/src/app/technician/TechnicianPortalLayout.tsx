@@ -18,6 +18,9 @@ import { id as localeId } from 'date-fns/locale';
 import { useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
 
+/** Icon colours for menu items, cycled so each entry is easy to tell apart. */
+const NAV_TONES = ['ao-tone-blue', 'ao-tone-emerald', 'ao-tone-violet', 'ao-tone-amber', 'ao-tone-sky', 'ao-tone-red'];
+
 interface TechnicianData {
   id: string;
   name: string;
@@ -308,7 +311,7 @@ function TechSidebar({
 
         {/* Navigation */}
         <nav aria-label="Main navigation" className="flex-1 px-3 py-1 space-y-0.5 overflow-y-auto">
-          {MENU_ITEMS.map((item) => {
+          {MENU_ITEMS.map((item, navIdx) => {
             const isActive = pathname === item.href;
             return (
               <Link
@@ -316,7 +319,7 @@ function TechSidebar({
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  'ao-focus flex items-center gap-3 min-h-10 px-3 py-2 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
+                  'ao-focus flex items-center gap-3 min-h-11 px-2 py-1.5 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
                   isActive
                     ? 'ao-nav-active border border-transparent'
                     : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent',
@@ -324,10 +327,10 @@ function TechSidebar({
               >
                 <span
                   className={cn(
-                    'p-1.5 rounded-lg transition duration-300 flex-shrink-0 flex items-center justify-center',
+                    'h-8 w-8 rounded-lg transition-colors flex-shrink-0 flex items-center justify-center',
                     isActive
-                      ? 'text-white'
-                      : 'text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300',
+                      ? 'bg-white/20 text-white'
+                      : cn('ao-tone-icon', NAV_TONES[navIdx % NAV_TONES.length]),
                   )}
                 >
                   {item.icon}
