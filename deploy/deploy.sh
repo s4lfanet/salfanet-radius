@@ -131,10 +131,21 @@ fi
 echo "[>] Fixing permissions..."
 chown -R ${APP_USER}:${APP_USER} ${APP_DIR}
 
-# Refresh ecosystem.config.js from production/ (rsync --delete erases root copy)
+# Refresh the root ecosystem.config.js (the file PM2 is started from below).
+# Older installs kept it in production/; the maintained copy is
+# deploy/ecosystem.config.js. Without this, fixes to the PM2 config (e.g. the
+# removed 6-hourly cron_restart that looped the frontend into "errored") never
+# reached the server. The previous file is kept as ecosystem.config.js.bak.
+ECOSYSTEM_SRC=""
 if [ -f "${APP_DIR}/production/ecosystem.config.js" ]; then
-    cp "${APP_DIR}/production/ecosystem.config.js" "${APP_DIR}/ecosystem.config.js"
-    echo "[>] ecosystem.config.js refreshed from production/"
+    ECOSYSTEM_SRC="${APP_DIR}/production/ecosystem.config.js"
+elif [ -f "${APP_DIR}/deploy/ecosystem.config.js" ]; then
+    ECOSYSTEM_SRC="${APP_DIR}/deploy/ecosystem.config.js"
+fi
+if [ -n "$ECOSYSTEM_SRC" ]; then
+    [ -f "${APP_DIR}/ecosystem.config.js" ] && cp "${APP_DIR}/ecosystem.config.js" "${APP_DIR}/ecosystem.config.js.bak"
+    cp "$ECOSYSTEM_SRC" "${APP_DIR}/ecosystem.config.js"
+    echo "[>] ecosystem.config.js refreshed from ${ECOSYSTEM_SRC#${APP_DIR}/}"
 fi
 
 # Backend memory limit in the installed ecosystem.config.js (applied by the

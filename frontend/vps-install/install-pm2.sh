@@ -299,7 +299,6 @@ module.exports = {
       autorestart: true,
       max_restarts: 10,
       min_uptime: '10s',
-      cron_restart: '0 */6 * * *'
     },
     {
       name: 'salfanet-backend',
@@ -320,7 +319,6 @@ module.exports = {
       autorestart: true,
       max_restarts: 10,
       min_uptime: '10s',
-      cron_restart: '0 */6 * * *'
     },
     {
       name: 'salfanet-cron',

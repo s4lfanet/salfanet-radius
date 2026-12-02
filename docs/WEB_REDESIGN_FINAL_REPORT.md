@@ -26,3 +26,12 @@ Backend, API, skema database, auth, permission, perhitungan tagihan, integrasi M
 ## Sisa risiko
 
 Perubahan tahap 2–4 dilakukan dengan penggantian class otomatis di banyak file. Sudah dicek dengan build, typecheck, lint, dan penelusuran route, tetapi tampilan halaman dengan data asli yang panjang belum terlihat. Laporkan halaman yang janggal untuk diperbaiki satu per satu.
+
+## Pembaruan setelah tahap 6
+
+- #90: teks tema terang lebih kontras, grafik pendapatan 7/30/90 hari, pencarian global (endpoint baca-saja `/api/dashboard/revenue-trend`, `/api/admin/search`).
+- Rekomendasi tertunda diselesaikan:
+  - #82: log WhatsApp tidak lagi mencetak kunci sesi enkripsi.
+  - `deploy.sh` kini memperbarui `ecosystem.config.js` di root dari `deploy/ecosystem.config.js` bila `production/` tidak ada (cadangan lama disimpan sebagai `ecosystem.config.js.bak`), sehingga perbaikan PM2 sampai ke server.
+  - `install-pm2.sh` dan `install-wizard.html` tidak lagi memasang `cron_restart` 6 jam yang membuat frontend berulang restart sampai `errored`.
+  - Pencarian global juga tersedia di HP lewat ikon cari di header.
