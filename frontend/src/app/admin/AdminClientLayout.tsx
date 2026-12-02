@@ -24,6 +24,7 @@ import SidebarPushToggle from '@/components/push/SidebarPushToggle';
 import { registerGlobalToast, registerGlobalConfirm } from '@/lib/sweetalert';
 import { formatInTimeZone } from 'date-fns-tz';
 import { getCurrentTimezone } from '@/lib/timezone';
+import { UpdateAvailableDialog } from '@/components/admin/UpdateAvailableDialog';
 import { id as localeId } from 'date-fns/locale';
 
 interface MenuItem {
@@ -1288,6 +1289,8 @@ function AdminLayoutContent({
 
         {/* Content */}
         <main className="flex-1 p-3 sm:p-5 lg:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</main>
+        {/* Pop-up update dari GitHub, khusus Super Admin; tidak di halaman Sistem yang punya kontrolnya sendiri */}
+        <UpdateAvailableDialog enabled={status === 'authenticated' && session?.user?.role === 'SUPER_ADMIN' && !pathname?.startsWith('/admin/system')} />
       </div>
 
       {/* Idle Timeout Warning Modal — uses the shared Dialog instead of a
