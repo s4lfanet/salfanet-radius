@@ -298,7 +298,20 @@ export default function AdminDashboard() {
     return { name: STATUS_DISPLAY[key]?.label ?? String(d.name), value: d.value };
   });
   const statusColors = Object.fromEntries(Object.values(STATUS_DISPLAY).map((v) => [v.label, v.color]));
-  const firstName = (session?.user?.name || 'Admin').split(' ')[0];
+  // Sapaan: nama lengkap akun (bukan kata pertama saja, yang membuat
+  // "Super Administrator" tampil sebagai "Super"), cadangan username.
+  const sessionUser = session?.user as { name?: string | null; username?: string; role?: string } | undefined;
+  const displayName = sessionUser?.name?.trim() || sessionUser?.username || 'Admin';
+  const ROLE_LABEL: Record<string, string> = {
+    SUPER_ADMIN: 'Super Admin', FINANCE: 'Keuangan', CUSTOMER_SERVICE: 'Customer Service', TECHNICIAN: 'Teknisi', MARKETING: 'Marketing',
+  };
+  const roleLabel = sessionUser?.role ? ROLE_LABEL[sessionUser.role] ?? sessionUser.role : '';
+  const hour = currentTime ? Number(currentTime.slice(0, 2)) : null;
+  const greeting = hour === null ? 'Selamat datang,'
+    : hour >= 4 && hour < 11 ? 'Selamat pagi,'
+    : hour >= 11 && hour < 15 ? 'Selamat siang,'
+    : hour >= 15 && hour < 18 ? 'Selamat sore,'
+    : 'Selamat malam,';
 
   const quickActions: { label: string; href: string; icon: React.ReactElement<{ className?: string }>; tone: Tone; perm: string }[] = [
     { label: 'Tambah Pelanggan', href: '/admin/pppoe/users/new', icon: <UserPlus />, tone: 'blue', perm: 'customers.create' },
@@ -328,13 +341,18 @@ export default function AdminDashboard() {
       <section className="ao-hero ao-card px-5 py-5 sm:px-6 sm:py-6">
         <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <p className="text-sm text-muted-foreground">Selamat datang kembali,</p>
-            <h1 className="mt-0.5 truncate text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">{firstName}</h1>
+            <p className="text-sm text-muted-foreground">{greeting}</p>
+            <h1 className="mt-0.5 truncate text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl" title={displayName}>{displayName}</h1>
+            {(roleLabel || sessionUser?.username) && (
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                {roleLabel && <StatusPill tone="blue" dot={false}>{roleLabel}</StatusPill>}
+                {sessionUser?.username && <span className="font-mono">@{sessionUser.username}</span>}
+              </p>
+            )}
             <p className="mt-1.5 text-sm text-muted-foreground">Kelola pelanggan, jaringan, tagihan, dan operasional ISP di satu tempat.</p>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />{tzInfo.name}</span>
-              <span aria-hidden>·</span><span>{currentDate}</span>
-              <span aria-hidden>·</span><span className="tabular-nums">{currentTime}</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />{currentDate}</span>
+              <span aria-hidden>·</span><span className="tabular-nums" title={tzInfo.name}>{currentTime} {tzInfo.abbreviation}</span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
