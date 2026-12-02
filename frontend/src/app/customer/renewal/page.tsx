@@ -286,26 +286,26 @@ export default function RenewalPage() {
             <div className="p-1.5 bg-primary/20 rounded-lg border border-primary/30 flex items-center justify-center">
               <Package className="w-3.5 h-3.5 text-primary" />
             </div>
-            <span className="text-xs font-bold text-primary uppercase tracking-wide">Info Langganan</span>
+            <span className="text-xs font-bold text-primary">Info Langganan</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Username</span>
+              <span className="text-muted-foreground block text-[11px] font-bold">Username</span>
               <span className="font-mono text-foreground">{user.username}</span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Paket Saat Ini</span>
+              <span className="text-muted-foreground block text-[11px] font-bold">Paket Saat Ini</span>
               <span className="font-medium text-foreground">{user.profile?.name}</span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Status</span>
+              <span className="text-muted-foreground block text-[11px] font-bold">Status</span>
               {isExpired
                 ? <span className="px-2 py-0.5 bg-destructive/20 text-destructive text-[11px] font-bold rounded border border-destructive/40">Expired</span>
                 : <span className="px-2 py-0.5 bg-success/20 text-success text-[11px] font-bold rounded border border-success/40">Aktif</span>
               }
             </div>
             <div>
-              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Berlaku Sampai</span>
+              <span className="text-muted-foreground block text-[11px] font-bold">Berlaku Sampai</span>
               <span className={`font-medium ${isExpired ? 'text-destructive' : 'text-foreground'}`}>
                 {user.expiredAt ? formatWIB(user.expiredAt, 'd MMM yyyy') : '-'}
                 {daysLeft !== null && !isExpired && (
@@ -338,7 +338,7 @@ export default function RenewalPage() {
               <div className="p-1.5 bg-cyan-500/20 rounded-lg border border-cyan-500/30 flex items-center justify-center">
                 <Zap className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
               </div>
-              <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">Pilih Paket</span>
+              <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400">Pilih Paket</span>
             </div>
             <div className="space-y-2">
               {pkgError ? (
@@ -542,7 +542,7 @@ export default function RenewalPage() {
                 <div className="p-1.5 bg-cyan-500/20 rounded-lg border border-cyan-500/30">
                   <Building2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                 </div>
-                <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">Tujuan Transfer</span>
+                <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400">Tujuan Transfer</span>
               </div>
               <p className="text-[11px] text-muted-foreground mb-3">Silakan transfer ke salah satu rekening berikut:</p>
               <div className="space-y-2">
@@ -572,7 +572,7 @@ export default function RenewalPage() {
           <CyberCard className="p-4 bg-card border border-border space-y-3">
             {/* Bank Sender Name */}
             <div>
-              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Metode / Bank Pengirim *</label>
+              <label className="text-[11px] font-bold text-muted-foreground block mb-1.5">Metode / Bank Pengirim *</label>
               <input type="text" placeholder="Nama bank / metode transfer (cth: BCA, GoPay)"
                 value={customBank || bankName} onChange={e => { setCustomBank(e.target.value); setBankName(''); }}
                 className="w-full px-3 py-2 text-xs border border-border rounded-lg bg-muted/20 focus:outline-none focus:border-cyan-500/60" />
@@ -580,7 +580,7 @@ export default function RenewalPage() {
 
             {/* Account Name */}
             <div>
-              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Nama Pengirim *</label>
+              <label className="text-[11px] font-bold text-muted-foreground block mb-1.5">Nama Pengirim *</label>
               <input type="text" placeholder="Nama lengkap sesuai rekening"
                 value={accountName} onChange={e => setAccountName(e.target.value)}
                 className="w-full px-3 py-2 text-xs border border-border rounded-lg bg-muted/20 focus:outline-none focus:border-cyan-500/60" />
@@ -588,7 +588,7 @@ export default function RenewalPage() {
 
             {/* Notes */}
             <div>
-              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Catatan (opsional)</label>
+              <label className="text-[11px] font-bold text-muted-foreground block mb-1.5">Catatan (opsional)</label>
               <input type="text" placeholder="Misalnya: Transfer via mobile banking BCA"
                 value={paymentNotes} onChange={e => setPaymentNotes(e.target.value)}
                 className="w-full px-3 py-2 text-xs border border-border rounded-lg bg-muted/20 focus:outline-none focus:border-cyan-500/60" />
@@ -596,7 +596,7 @@ export default function RenewalPage() {
 
             {/* Proof Upload */}
             <div>
-              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Bukti Transfer *</label>
+              <label className="text-[11px] font-bold text-muted-foreground block mb-1.5">Bukti Transfer *</label>
               <input type="file" ref={fileInputRef} onChange={handleFileSelect} accept="image/*" className="hidden" />
               {proofPreviewUrl ? (
                 <div className="relative">

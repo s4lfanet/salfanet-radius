@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Shield, Server, Plus, Trash2, Eye, Loader2, Users, Copy, CheckCircle, XCircle, Wifi, Radio, Terminal, ChevronDown, ChevronUp, Route, Zap, Info, Key, Settings } from 'lucide-react';
+import { PageHeader, ActionButton, StatCard } from '@/components/ao';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { NumberInput } from '@/components/ui/number-input';
@@ -883,10 +884,6 @@ ${vpnCmd}
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        </div>
         <div className="relative z-10 flex flex-col items-center gap-4">
           <Loader2 className="w-12 h-12 animate-spin text-brand-500 dark:text-brand-500 dark:drop-" />
           <p className="text-brand-500 font-medium animate-pulse">{t('network.loadingVpnClients')}</p>
@@ -898,86 +895,37 @@ ${vpnCmd}
   return (
     <>
       <main className="bg-background relative">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none dark:block hidden">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
-          <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-brand-500/15 rounded-full blur-[100px] animate-pulse delay-700"></div>
-          <div className="absolute bottom-0 left-1/2 w-[600px] h-[400px] bg-pink-500/10 rounded-full blur-[150px] animate-pulse delay-1000"></div>
-          <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10 p-6 lg:p-8">
-          {/* Header Section */}
-          <div className="mb-8">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2.5 bg-gradient-to-br from-brand-500 to-primary rounded-xl  flex items-center justify-center">
-                    <Users className="w-6 h-6 text-white" />
-                  </div>
-                  <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
-                    {t('network.vpnClientManagement')}
-                  </h1>
-                </div>
-                <p className="text-muted-foreground ml-14">
-                  {t('network.vpnClientManagementDesc')}
-                </p>
-              </div>
-              <button
+        <div className="relative space-y-6">
+          <PageHeader
+            icon={<Users />}
+            title={t('network.vpnClientManagement')}
+            description={t('network.vpnClientManagementDesc')}
+            actions={
+              <ActionButton
+                variant="primary"
+                icon={<Plus />}
                 onClick={() => {
                   setFormData({ name: '', description: '', vpnServerId: '', vpnType: 'l2tp', customVpnIp: '', localNetworks: '' })
                   setShowModal(true)
                 }}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
-                <Plus className="w-5 h-5" />
                 {t('network.addVpnClient')}
-              </button>
-            </div>
-          </div>
+              </ActionButton>
+            }
+          />
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border p-5 hover:border-border transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">{t('common.totalClients')}</p>
-                  <p className="text-3xl font-bold text-foreground">{totalClients}</p>
-                </div>
-                <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/10 transition-colors flex items-center justify-center">
-                  <Users className="w-6 h-6 text-primary" />
-                </div>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+            <StatCard title={t('common.totalClients')} value={totalClients} icon={<Users />} tone="blue" />
 
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-brand-500/30 p-5 hover:border-brand-500/50 transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">{t('network.radiusServer')}</p>
-                  <p className="text-3xl font-bold text-brand-500">{radiusServers}</p>
-                </div>
-                <div className="p-3 bg-brand-500/20 rounded-xl group-hover:bg-brand-500/30 transition-colors flex items-center justify-center">
-                  <Radio className="w-6 h-6 text-brand-500" />
-                </div>
-              </div>
-            </div>
+            <StatCard title={t('network.radiusServer')} value={radiusServers} icon={<Radio />} tone="violet" />
 
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-green-500/30 p-5 hover:border-green-500/50 transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">{t('common.activeClients')}</p>
-                  <p className="text-3xl font-bold text-green-600 dark:text-green-400">{activeClients}</p>
-                </div>
-                <div className="p-3 bg-green-500/20 rounded-xl group-hover:bg-green-500/30 transition-colors flex items-center justify-center">
-                  <Wifi className="w-6 h-6 text-green-600 dark:text-green-400" />
-                </div>
-              </div>
-            </div>
+            <StatCard title={t('common.activeClients')} value={activeClients} icon={<Wifi />} tone="emerald" />
           </div>
 
           {/* ── Tutorial / Flow Banner ───────────────────────────────── */}
-          <div className="mb-8">
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-brand-500/20 rounded-2xl overflow-hidden">
+          <div>
+            <div className="ao-card border border-brand-500/20 rounded-2xl overflow-hidden">
               <button
                 onClick={() => setShowTutorial(!showTutorial)}
                 className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-brand-500/5 transition-colors"
@@ -986,7 +934,7 @@ ${vpnCmd}
                   <div className="p-1.5 bg-brand-500/20 rounded-lg flex items-center justify-center">
                     <Info className="w-4 h-4 text-brand-500" />
                   </div>
-                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Cara Penggunaan - Alur VPN Client</span>
+                  <span className="text-sm font-bold text-brand-500">Cara Penggunaan - Alur VPN Client</span>
                 </div>
                 {showTutorial ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
               </button>
@@ -1023,8 +971,8 @@ ${vpnCmd}
 
 
           {/* ── VPS Built-in VPN Settings ─────────────────────────────── */}
-          <div className="mb-8">
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-brand-500/30 rounded-2xl overflow-hidden">
+          <div>
+            <div className="ao-card border border-brand-500/30 rounded-2xl overflow-hidden">
               <button
                 onClick={() => {
                   setShowVpsSettings(!showVpsSettings);
@@ -1040,7 +988,7 @@ ${vpnCmd}
                     <Settings className="w-4 h-4 text-brand-500" />
                   </div>
                   <div>
-                    <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Konfigurasi VPS Built-in VPN</span>
+                    <span className="text-sm font-bold text-brand-500">Konfigurasi VPS Built-in VPN</span>
                     <span className="ml-2 text-xs text-muted-foreground">- Pool IP &amp; Gateway untuk WireGuard dan L2TP yang terinstall di VPS</span>
                   </div>
                 </div>
@@ -1222,7 +1170,7 @@ ${vpnCmd}
 
           {/* Clients List */}
           {clients.length === 0 ? (
-            <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 rounded-3xl border-2 border-dashed border-border p-16 text-center">
+            <div className="ao-card rounded-3xl border-2 border-dashed border-border p-16 text-center">
               <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-brand-500/20 rounded-2xl flex items-center justify-center">
                 <Shield className="w-10 h-10 text-primary" />
               </div>
@@ -1246,7 +1194,7 @@ ${vpnCmd}
               {clients.map((client) => (
                 <div
                   key={client.id}
-                  className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-300 group"
+                  className="ao-card border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-300 group"
                 >
                   <div className="p-6">
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
@@ -1370,7 +1318,7 @@ ${vpnCmd}
                                 {/* Panel header */}
                                 <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-brand-500/10 to-primary/10 border-b border-brand-500/20">
                                   <div>
-                                    <p className="text-xs font-bold text-brand-500 uppercase tracking-wide">{t('network.vpsRoutingSetup')}</p>
+                                    <p className="text-xs font-bold text-brand-500">{t('network.vpsRoutingSetup')}</p>
                                     <p className="text-xs text-muted-foreground mt-0.5">{t('network.vpsRoutingSetupDesc')}</p>
                                   </div>
                                   <button
@@ -1434,7 +1382,7 @@ ${vpnCmd}
         {/* Add Modal */}
         {showModal && (
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6 ">
+            <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6 ">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
                   <Plus className="w-5 h-5 text-white" />
@@ -1631,7 +1579,7 @@ ${vpnCmd}
         {/* Credentials Modal */}
         {showCredentials && credentials && (
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-4xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
+            <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-4xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
                   <Shield className="w-5 h-5 text-white" />
@@ -1678,14 +1626,14 @@ ${vpnCmd}
                   )}
                   {credentials.radiusServerIp && (
                     <div className="col-span-2 mt-1 p-3 bg-primary/10 border border-border rounded-lg">
-                      <p className="text-primary text-xs uppercase tracking-wide mb-2 font-bold">RADIUS Configuration</p>
+                      <p className="text-primary text-xs mb-2 font-bold">RADIUS Configuration</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <p className="text-primary text-xs uppercase tracking-wide mb-1">RADIUS Server IP</p>
+                          <p className="text-primary text-xs mb-1">RADIUS Server IP</p>
                           <p className="font-mono text-sm text-amber-300">{credentials.radiusServerIp}</p>
                         </div>
                         <div>
-                          <p className="text-primary text-xs uppercase tracking-wide mb-1">NAS Secret</p>
+                          <p className="text-primary text-xs mb-1">NAS Secret</p>
                           <p className="font-mono text-sm text-amber-300">{credentials.nasSecret}</p>
                         </div>
                       </div>
@@ -1695,7 +1643,7 @@ ${vpnCmd}
 
                 {/* VPN Type Selector */}
                 <div className="p-5 bg-brand-500/10 border border-brand-500/30 rounded-xl">
-                  <p className="text-sm font-medium text-brand-500 mb-3 uppercase tracking-wide">
+                  <p className="text-sm font-medium text-brand-500 mb-3">
                     {t('network.selectVpnType')}
                   </p>
                   <div className="flex gap-2 flex-wrap">
@@ -1744,7 +1692,7 @@ ${vpnCmd}
                 {/* MikroTik Script */}
                 <div>
                   <div className="flex items-center justify-between mb-3 min-w-0">
-                    <p className="text-sm font-medium text-brand-500 uppercase tracking-wide">
+                    <p className="text-sm font-medium text-brand-500">
                       {t('network.mikrotikConfigScript')}
                     </p>
                     <button
@@ -1762,7 +1710,7 @@ ${vpnCmd}
 
                 {/* Important Notes */}
                 <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-                  <h4 className="text-sm font-bold text-amber-400 mb-3 uppercase tracking-wide flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-amber-400 mb-3 flex items-center gap-2">
                     <span></span> {t('network.importantNotes')}
                   </h4>
                   <ul className="text-xs sm:text-sm text-foreground space-y-2">
@@ -1799,7 +1747,7 @@ ${vpnCmd}
         {/* Apply Routing via Frontend Modal */}
         {showApplyRoutingModal && applyRoutingClient && (
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-brand-500/50 rounded-2xl max-w-xl w-full p-6  max-h-[90vh] overflow-y-auto">
+            <div className="ao-card border border-brand-500/50 rounded-2xl max-w-xl w-full p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">

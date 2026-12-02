@@ -317,20 +317,14 @@ export default function PaymentGatewayPage() {
 
   return (
     <div className="bg-background relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
       <div className="relative z-10 space-y-6">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-pink-500 rounded-xl p-4 text-white ">
+      <div>
         <div className="flex items-center gap-2">
-          <CreditCard className="w-5 h-5" />
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><CreditCard className="h-5 w-5" /></span>
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('paymentGateway.title')}</h1>
-            <p className="text-sm text-white/80 mt-1">{t('paymentGateway.subtitle')}</p>
+            <p className="text-sm text-muted-foreground mt-1">{t('paymentGateway.subtitle')}</p>
           </div>
         </div>
       </div>

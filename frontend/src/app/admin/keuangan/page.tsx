@@ -11,6 +11,7 @@ import { formatWIB, nowWIB } from "@/lib/timezone";
 import { useTranslation } from "@/hooks/useTranslation";
 import { apiAdmin, buildUrl } from "@/lib/api";
 import { InstallerFilter, InstallerSummaryBar, groupHeading, type InstallerGroup } from "@/components/InstallerFilter";
+import { PageHeader, StatCard, ActionButton, SearchField, Chip, fieldClass, Skeleton, SkeletonRows } from '@/components/ao';
 import { INSTALLER_UNSET_LABEL } from "@/lib/api/installers";
 import { useApiQuery, useApiMutation, useQueryClient, buildQueryKey } from "@/lib/api/hooks";
 import {
@@ -48,7 +49,6 @@ import {
   Download,
   Calendar,
   Tag,
-  Search,
   Inbox,
 } from "lucide-react";
 
@@ -534,206 +534,104 @@ export default function KeuanganPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="space-y-6" aria-busy="true">
+        <div className="space-y-2"><Skeleton className="h-7 w-52" /><Skeleton className="h-4 w-40" /></div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
         </div>
-        <Loader2 className="w-12 h-12 animate-spin text-brand-500 dark:text-brand-500 dark:drop- relative z-10" />
+        <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
     );
   }
 
   return (
-    <div className="bg-background relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
-      <div className="relative z-10 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="salfanet-page-title text-foreground tracking-tight">{t('keuangan.title')}</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('keuangan.transactions')}</p>
-        </div>
-        <div className="flex gap-2">
-          <Button onClick={handleAddCategory} variant="outline" size="sm" className="h-8 text-xs">
-            <Tag className="w-3.5 h-3.5 mr-1.5" />
-            {t('keuangan.category')}
-          </Button>
-          <Button onClick={handleAddTransaction} size="sm" className="h-8 text-xs">
-            <Plus className="w-3.5 h-3.5 mr-1.5" />
-            {t('keuangan.addTransaction')}
-          </Button>
-        </div>
-      </div>
+    <div>
+      <div className="space-y-5 sm:space-y-6">
+      <PageHeader
+        icon={<Wallet />}
+        title={t('keuangan.title')}
+        description={t('keuangan.transactions')}
+        actions={
+          <>
+            <ActionButton icon={<Tag />} onClick={handleAddCategory}>{t('keuangan.category')}</ActionButton>
+            <ActionButton variant="primary" icon={<Plus />} onClick={handleAddTransaction}>{t('keuangan.addTransaction')}</ActionButton>
+          </>
+        }
+      />
 
-      {/* Stats - Cyberpunk Style */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
-        <div className="ao-card p-3 sm:p-4">
-          <div className="flex items-center justify-between">
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.income')}</p>
-              <p className="text-lg sm:text-xl font-bold text-foreground drop-shadow-none mt-1 truncate">{formatCurrency(stats.totalIncome)}</p>
-              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{stats.incomeCount} trans</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <StatCard
+          title={t('keuangan.income')}
+          value={formatCurrency(stats.totalIncome)}
+          icon={<TrendingUp />}
+          tone="emerald"
+          hint={`${stats.incomeCount} trans`}
+          footer={
+            <div className="space-y-1">
+              <div className="flex justify-between gap-2"><span className="text-muted-foreground">{t('keuangan.pppoeLabel')}</span><span className="truncate font-medium tabular-nums text-foreground">{formatCurrency(stats.pppoeIncome || 0)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-muted-foreground">{t('keuangan.hotspotLabel')}</span><span className="truncate font-medium tabular-nums text-foreground">{formatCurrency(stats.hotspotIncome || 0)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-muted-foreground">{t('keuangan.installLabel')}</span><span className="truncate font-medium tabular-nums text-foreground">{formatCurrency(stats.installIncome || 0)}</span></div>
             </div>
-            <div className="p-1.5 sm:p-2 rounded-lg bg-success/10 shadow-lg flex-shrink-0 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-success" />
-            </div>
-          </div>
-          <div className="mt-3 pt-3 border-t border-border space-y-1 text-[11px] sm:text-xs">
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('keuangan.pppoeLabel')}</span>
-              <span className="font-medium text-foreground truncate ml-2">{formatCurrency(stats.pppoeIncome || 0)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('keuangan.hotspotLabel')}</span>
-              <span className="font-medium text-foreground truncate ml-2">{formatCurrency(stats.hotspotIncome || 0)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t('keuangan.installLabel')}</span>
-              <span className="font-medium text-foreground truncate ml-2">{formatCurrency(stats.installIncome || 0)}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="ao-card p-3 sm:p-4">
-          <div className="flex items-center justify-between">
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.expense')}</p>
-              <p className="text-lg sm:text-xl font-bold text-foreground drop-shadow-none mt-1 truncate">{formatCurrency(stats.totalExpense)}</p>
-              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{stats.expenseCount} trans</p>
-            </div>
-            <div className="p-1.5 sm:p-2 rounded-lg bg-destructive/10 shadow-lg flex-shrink-0 flex items-center justify-center">
-              <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5 text-destructive" />
-            </div>
-          </div>
-        </div>
-
-        <div className="ao-card p-3 sm:p-4">
-          <div className="flex items-center justify-between">
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.balance')}</p>
-              <p className={`text-lg sm:text-xl font-bold text-foreground mt-1 truncate`}>{formatCurrency(stats.balance)}</p>
-              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{t('keuangan.income')} - {t('keuangan.expense')}</p>
-            </div>
-            <div className={`p-1.5 sm:p-2 rounded-lg shadow-lg flex-shrink-0 flex items-center justify-center ${stats.balance >= 0 ? "bg-info/10" : "bg-warning/10"}`}>
-              <Wallet className={`w-4 h-4 sm:w-5 sm:h-5 ${stats.balance >= 0 ? "text-info" : "text-warning"}`} />
-            </div>
-          </div>
-        </div>
+          }
+        />
+        <StatCard title={t('keuangan.expense')} value={formatCurrency(stats.totalExpense)} icon={<TrendingDown />} tone="red" hint={`${stats.expenseCount} trans`} />
+        <StatCard title={t('keuangan.balance')} value={formatCurrency(stats.balance)} icon={<Wallet />} tone={stats.balance >= 0 ? 'blue' : 'amber'} hint={`${t('keuangan.income')} - ${t('keuangan.expense')}`} />
       </div>
 
-      {/* Filters */}
-      <div className="ao-card p-3">
-        <div className="flex items-center justify-between mb-2 min-w-0">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-            <Filter className="w-3.5 h-3.5" />
-            {t('common.filter')}
+      {/* Daftar transaksi: filter, ekspor, aksi massal, tabel */}
+      <div className="ao-card min-w-0 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
+          <div className="min-w-0">
+            <h2 className="text-[15px] font-semibold text-foreground">{t('keuangan.transactions')}</h2>
           </div>
-          <button onClick={resetFilters} className="text-[11px] text-muted-foreground hover:text-foreground">
-            {t('common.reset')}
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <ActionButton size="sm" variant="success" icon={<Download />} onClick={() => handleExport("excel")} disabled={!startDate || !endDate} title={!startDate || !endDate ? 'Isi tanggal mulai dan akhir untuk ekspor' : undefined}>Excel</ActionButton>
+            <ActionButton size="sm" variant="danger" icon={<Download />} onClick={() => handleExport("pdf")} disabled={!startDate || !endDate} title={!startDate || !endDate ? 'Isi tanggal mulai dan akhir untuk ekspor' : undefined}>PDF</ActionButton>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mb-3">
-          {["thisMonth", "lastMonth", "thisYear"].map((tp) => (
-            <button
-              key={tp}
-              onClick={() => setQuickDate(tp as "thisMonth" | "lastMonth" | "thisYear")}
-              className="px-2 py-1 text-[11px] bg-muted hover:bg-muted/80 rounded"
-            >
-              {tp === "thisMonth" ? t('time.thisMonth') : tp === "lastMonth" ? t('time.lastMonth') : t('time.thisYear')}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
-          <div className="relative col-span-2 sm:col-span-1">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder={t('keuangan.searchPlaceholder')}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-7 pr-3 py-1.5 text-xs bg-muted border border-border rounded-md"
-            />
-          </div>
-          <select
-            value={filterType}
-            onChange={(e) => setFilterType(e.target.value)}
-            className="px-2 py-1.5 text-xs bg-muted border border-border rounded-md"
-          >
-            <option value="all">{t('common.all')}</option>
-            <option value="INCOME">{t('keuangan.income')}</option>
-            <option value="EXPENSE">{t('keuangan.expense')}</option>
-          </select>
-          <select
-            value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
-            className="px-2 py-1.5 text-xs bg-muted border border-border rounded-md"
-          >
-            <option value="all">{t('common.all')} {t('common.category')}</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>{cat.name}</option>
+        <div className="space-y-2.5 px-4 pt-3 sm:px-5">
+          <div className="ao-chip-row flex items-center gap-1.5">
+            {["thisMonth", "lastMonth", "thisYear"].map((tp) => (
+              <Chip key={tp} onClick={() => setQuickDate(tp as "thisMonth" | "lastMonth" | "thisYear")}>
+                {tp === "thisMonth" ? t('time.thisMonth') : tp === "lastMonth" ? t('time.lastMonth') : t('time.thisYear')}
+              </Chip>
             ))}
-          </select>
-          <input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            className="px-2 py-1.5 text-xs bg-muted border border-border rounded-md"
-          />
-          <input
-            type="date"
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            className="px-2 py-1.5 text-xs bg-muted border border-border rounded-md"
-          />
-          <InstallerFilter value={filterInstaller} onChange={setFilterInstaller} className="col-span-2 sm:col-span-1" />
-        </div>
-        <label className="mt-2 flex items-center gap-2 text-[11px] text-muted-foreground cursor-pointer select-none w-fit">
-          <input
-            type="checkbox"
-            checked={groupByInstaller}
-            onChange={(e) => toggleGrouping(e.target.checked)}
-            className="w-3.5 h-3.5 accent-primary"
-          />
-          Kelompokkan per instalatur
-        </label>
-        {filterInstaller && (
-          <p className="mt-1.5 text-[11px] text-muted-foreground">
-            Hanya transaksi pelanggan dari instalatur ini. Pengeluaran dan transaksi tanpa pelanggan tidak ikut.
-          </p>
-        )}
-      </div>
-
-      {/* Transactions */}
-      <div className="ao-card">
-        <div className="p-3 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span className="text-xs font-medium text-foreground">{t('keuangan.transactions')}</span>
-          <div className="flex gap-1">
-            <button
-              onClick={() => handleExport("excel")}
-              disabled={!startDate || !endDate}
-              className="px-2 py-1 text-[11px] bg-muted hover:bg-muted/80 rounded disabled:opacity-50 flex items-center gap-1"
-            >
-              <Download className="w-3 h-3" />
-              Excel
-            </button>
-            <button
-              onClick={() => handleExport("pdf")}
-              disabled={!startDate || !endDate}
-              className="px-2 py-1 text-[11px] bg-muted hover:bg-muted/80 rounded disabled:opacity-50 flex items-center gap-1"
-            >
-              <Download className="w-3 h-3" />
-              PDF
-            </button>
+            <ActionButton size="sm" variant="ghost" icon={<Filter />} onClick={resetFilters} className="ml-auto">{t('common.reset')}</ActionButton>
           </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <SearchField value={searchQuery} onChange={setSearchQuery} placeholder={t('keuangan.searchPlaceholder')} className="col-span-2 sm:col-span-3 lg:col-span-1" />
+            <select aria-label="Jenis" value={filterType} onChange={(e) => setFilterType(e.target.value)} className={fieldClass}>
+              <option value="all">{t('common.all')}</option>
+              <option value="INCOME">{t('keuangan.income')}</option>
+              <option value="EXPENSE">{t('keuangan.expense')}</option>
+            </select>
+            <select aria-label={t('common.category')} value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)} className={fieldClass}>
+              <option value="all">{t('common.all')} {t('common.category')}</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>{cat.name}</option>
+              ))}
+            </select>
+            <input type="date" aria-label="Tanggal mulai" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={fieldClass} />
+            <input type="date" aria-label="Tanggal akhir" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={fieldClass} />
+            <InstallerFilter value={filterInstaller} onChange={setFilterInstaller} className="col-span-2 sm:col-span-1" />
+          </div>
+          <label className="flex w-fit cursor-pointer select-none items-center gap-2 text-xs text-muted-foreground">
+            <input
+              type="checkbox"
+              checked={groupByInstaller}
+              onChange={(e) => toggleGrouping(e.target.checked)}
+              className="h-3.5 w-3.5 accent-primary"
+            />
+            Kelompokkan per instalatur
+          </label>
+          {filterInstaller && (
+            <p className="text-xs text-muted-foreground">
+              Hanya transaksi pelanggan dari instalatur ini. Pengeluaran dan transaksi tanpa pelanggan tidak ikut.
+            </p>
+          )}
         </div>
+        <div className="mt-3 border-t border-border" />
 
         {groupByInstaller && installerSummary && (
           <InstallerSummaryBar groups={installerSummary} selected={filterInstaller} onSelect={setFilterInstaller} unit="transaksi" />

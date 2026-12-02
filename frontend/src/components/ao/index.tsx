@@ -107,6 +107,7 @@ export function StatCard({
   icon,
   tone = 'blue',
   hint,
+  footer,
   href,
   loading,
   className,
@@ -117,6 +118,8 @@ export function StatCard({
   tone?: Tone;
   /** Secondary line; only real data, never a made-up trend. */
   hint?: React.ReactNode;
+  /** Optional breakdown under a divider (real figures only). */
+  footer?: React.ReactNode;
   href?: string;
   loading?: boolean;
   className?: string;
@@ -138,6 +141,7 @@ export function StatCard({
         <p className="relative mt-3 truncate text-lg font-bold leading-tight tabular-nums text-foreground sm:text-xl 2xl:text-2xl" title={typeof value === 'string' ? value : undefined}>{value}</p>
       )}
       {hint && <p className="relative mt-1 truncate text-xs text-muted-foreground">{hint}</p>}
+      {footer && <div className="relative mt-3 border-t border-border/70 pt-3 text-xs">{footer}</div>}
     </>
   );
   const cls = cn(
@@ -221,11 +225,33 @@ export const ActionButton = React.forwardRef<
       )}
       {...rest}
     >
-      {icon && React.cloneElement(icon, { className: size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4' })}
+      {icon && React.cloneElement(icon, { className: cn(size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4', icon.props.className) })}
       {children}
     </button>
   );
 });
+
+/** Class for selects/date inputs in list toolbars, matching SearchField. */
+export const fieldClass =
+  'h-9 w-full min-w-0 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15';
+
+/** Chip (quick filter / segmented option). */
+export function Chip({ active, onClick, children, className }: { active?: boolean; onClick?: () => void; children: React.ReactNode; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'ao-focus inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors',
+        active ? 'border-primary/30 bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 // ── SearchField ──────────────────────────────────────────────────────────────
 export function SearchField({

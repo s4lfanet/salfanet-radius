@@ -232,7 +232,7 @@ export default function UpgradePackagePage() {
                     <Package className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-muted-foreground/50 uppercase tracking-wide font-bold">{t('customer.currentPackage')}</p>
+                    <p className="text-[11px] text-muted-foreground/50 font-bold">{t('customer.currentPackage')}</p>
                     <h3 className="font-bold text-lg text-white leading-tight">{currentPackage.name}</h3>
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export default function UpgradePackagePage() {
               <div className="p-2 bg-amber-500/20 rounded-lg border border-amber-500/30 flex items-center justify-center">
                 <Zap className="w-4 h-4 text-amber-400" />
               </div>
-              <h2 className="text-sm font-bold text-amber-400 uppercase tracking-wide">{t('customer.selectNewPackage')}</h2>
+              <h2 className="text-sm font-bold text-amber-400">{t('customer.selectNewPackage')}</h2>
             </div>
 
             <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -358,7 +358,7 @@ export default function UpgradePackagePage() {
                 <div className="p-2 bg-pink-500/20 rounded-lg border border-pink-500/30 flex items-center justify-center">
                   <CreditCard className="w-4 h-4 text-pink-500" />
                 </div>
-                <h2 className="text-sm font-bold text-pink-500 uppercase tracking-wide">{t('customer.paymentMethod')}</h2>
+                <h2 className="text-sm font-bold text-pink-500">{t('customer.paymentMethod')}</h2>
               </div>
 
               <div className="p-4 space-y-2">

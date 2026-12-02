@@ -246,7 +246,7 @@ export default function TopUpDirectPage() {
               <div className="p-2 bg-brand-500/20 rounded-lg border border-brand-500/30  flex items-center justify-center">
                 <Wallet className="w-5 h-5 text-brand-500" />
               </div>
-              <span className="text-sm text-muted-foreground/70 uppercase tracking-wide">{t('customer.currentBalance')}</span>
+              <span className="text-sm text-muted-foreground/70">{t('customer.currentBalance')}</span>
             </div>
             <h3 className="text-3xl font-bold text-brand-500">
               {formatCurrency(user.balance || 0)}
@@ -268,7 +268,7 @@ export default function TopUpDirectPage() {
             <div className="p-2 bg-primary/10 rounded-lg border border-border flex items-center justify-center">
               <Zap className="w-5 h-5 text-primary" />
             </div>
-            <h2 className="text-sm font-bold text-primary uppercase tracking-wide">{t('customer.selectTopupAmount')}</h2>
+            <h2 className="text-sm font-bold text-primary">{t('customer.selectTopupAmount')}</h2>
           </div>
 
           {/* Preset Amounts */}
@@ -282,7 +282,7 @@ export default function TopUpDirectPage() {
                     : 'border-border bg-slate-900/50 hover:border-brand-500/50 hover:'
                   }`}
               >
-                <p className="text-xs text-muted-foreground/60 mb-1 uppercase tracking-wide">Top-Up</p>
+                <p className="text-xs text-muted-foreground/60 mb-1">Top-Up</p>
                 <p className="font-bold text-brand-500">{formatCurrency(preset)}</p>
               </button>
             ))}
@@ -290,7 +290,7 @@ export default function TopUpDirectPage() {
 
           {/* Custom Amount */}
           <div>
-            <label className="block text-xs font-medium text-brand-500 mb-2 uppercase tracking-wide">{t('customer.orEnterOtherAmount')}</label>
+            <label className="block text-xs font-medium text-brand-500 mb-2">{t('customer.orEnterOtherAmount')}</label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground/60">Rp</span>
               <NumberInput
@@ -315,7 +315,7 @@ export default function TopUpDirectPage() {
               <div className="p-2 bg-pink-500/20 rounded-lg border border-pink-500/30 flex items-center justify-center">
                 <CreditCard className="w-5 h-5 text-pink-500" />
               </div>
-              <h2 className="text-sm font-bold text-pink-500 uppercase tracking-wide">{t('customer.paymentMethod')}</h2>
+              <h2 className="text-sm font-bold text-pink-500">{t('customer.paymentMethod')}</h2>
             </div>
 
             {paymentGateways.length === 0 ? (
@@ -368,7 +368,7 @@ export default function TopUpDirectPage() {
                 {/* Step 1: Gateway selection (only if multiple gateways) */}
                 {paymentGateways.length > 1 && (
                   <div className="space-y-2">
-                    <p className="text-xs text-muted-foreground/60 uppercase tracking-wide font-bold">Provider</p>
+                    <p className="text-xs text-muted-foreground/60 font-bold">Provider</p>
                     {paymentGateways.map((gw) => (
                       <button
                         key={gw.id}
@@ -405,7 +405,7 @@ export default function TopUpDirectPage() {
                         <p className="text-xs text-amber-400">?? {t('customer.enterAmountAbove')}</p>
                       </div>
                     )}
-                    <p className="text-xs text-muted-foreground/60 uppercase tracking-wide font-bold">Pilih Metode Pembayaran</p>
+                    <p className="text-xs text-muted-foreground/60 font-bold">Pilih Metode Pembayaran</p>
                     {paymentChannels.map((ch) => (
                       <button
                         key={ch.code}

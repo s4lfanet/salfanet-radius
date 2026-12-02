@@ -216,7 +216,7 @@ export default function LaporanPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <BarChart3 className="w-7 h-7 text-brand-500" />
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><BarChart3 className="h-5 w-5" /></span>
             {t('laporan.title')}
           </h1>
           <p className="text-sm text-slate-400 mt-1">{t('laporan.subtitle')}</p>
@@ -227,13 +227,13 @@ export default function LaporanPage() {
       <div className="bg-card dark:bg-slate-800/60 backdrop-blur border border-border rounded-2xl p-6 ">
         <div className="flex items-center gap-2 mb-5">
           <Filter className="w-4 h-4 text-primary" />
-          <span className="text-sm font-semibold text-foreground dark:text-slate-300 uppercase tracking-wide">{t('laporan.filterTitle')}</span>
+          <span className="text-sm font-semibold text-foreground dark:text-slate-300">{t('laporan.filterTitle')}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Report Type */}
           <div>
-            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">{t('laporan.reportType')}</label>
+            <label className="block text-xs font-bold text-brand-500 mb-2">{t('laporan.reportType')}</label>
             <div className="flex gap-2 flex-wrap">
               {(['invoice', 'payment', 'customer', 'profile', 'installer'] as ReportType[]).map((t) => (
                 <button
@@ -258,7 +258,7 @@ export default function LaporanPage() {
 
           {/* Date From */}
           <div>
-            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">
+            <label className="block text-xs font-bold text-brand-500 mb-2">
               <Calendar className="w-3.5 h-3.5 inline mr-1" />{t('laporan.dateFrom')}
             </label>
             <input
@@ -271,7 +271,7 @@ export default function LaporanPage() {
 
           {/* Date To */}
           <div>
-            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">
+            <label className="block text-xs font-bold text-brand-500 mb-2">
               <Calendar className="w-3.5 h-3.5 inline mr-1" />{t('laporan.dateTo')}
             </label>
             <input
@@ -285,13 +285,13 @@ export default function LaporanPage() {
           {/* Status filter (invoice & customer only) */}
           {/* Installer filter (every report) */}
           <div>
-            <label htmlFor="laporan-installer" className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">Instalatur</label>
+            <label htmlFor="laporan-installer" className="block text-xs font-bold text-brand-500 mb-2">Instalatur</label>
             <InstallerFilter id="laporan-installer" value={installerId} onChange={(v) => { setInstallerId(v); setLoaded(false); }} />
           </div>
 
           {reportType !== 'payment' && reportType !== 'profile' && reportType !== 'installer' && (
             <div>
-              <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">{t('laporan.statusLabel')}</label>
+              <label className="block text-xs font-bold text-brand-500 mb-2">{t('laporan.statusLabel')}</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
@@ -470,7 +470,7 @@ function SummaryCard({ label, value, icon, color }: { label: string; value: Reac
     <div className={`bg-card dark:bg-slate-800/60 backdrop-blur border rounded-xl p-4 ${colorMap[color] || colorMap.cyan}`}>
       <div className={`flex items-center gap-2 mb-2 ${colorMap[color]?.split(' ')[0]}`}>
         {icon}
-        <span className="text-xs font-bold uppercase tracking-wide opacity-80">{label}</span>
+        <span className="text-xs font-bold opacity-80">{label}</span>
       </div>
       <p className="text-xl font-bold text-foreground">{value}</p>
     </div>

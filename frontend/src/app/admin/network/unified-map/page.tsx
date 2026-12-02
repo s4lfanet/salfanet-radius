@@ -348,7 +348,7 @@ export default function UnifiedMapPage() {
                 ))}
                 {/* Connection line legend */}
                 <div className="border-t border-gray-200/60 dark:border-gray-700/60 mt-1.5 pt-1.5">
-                  <span className="text-muted-foreground/70 font-semibold text-[11px] uppercase tracking-wide">Koneksi</span>
+                  <span className="text-muted-foreground/70 font-semibold text-[11px]">Koneksi</span>
                   {[
                     ['#6366f1', 'OLT → OTB/ODC/ODP'],
                     ['#3b82f6', 'OTB → ODC'],

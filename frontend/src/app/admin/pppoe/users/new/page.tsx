@@ -270,7 +270,7 @@ export default function NewPppoeUserPage() {
           {wizardStep === 1 && (
             <div className="space-y-3 animate-fade-in">
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Identitas Pelanggan</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Identitas Pelanggan</p>
                 <div>
                   <ModalLabel required>Nama Lengkap</ModalLabel>
                   <ModalInput type="text" value={formData.name} onChange={(e) => field('name', e.target.value)} placeholder="Sesuai KTP" />
@@ -302,7 +302,7 @@ export default function NewPppoeUserPage() {
 
               {/* Foto KTP - dengan kamera HP */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">🪪 Foto KTP <span className="text-destructive">*</span></p>
+                <p className="text-[11px] font-semibold text-muted-foreground">🪪 Foto KTP <span className="text-destructive">*</span></p>
                 {formData.idCardPhoto ? (
                   <div className="relative">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -328,7 +328,7 @@ export default function NewPppoeUserPage() {
 
               {/* GPS Lokasi */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Lokasi Pelanggan <span className="text-destructive">*</span></p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Lokasi Pelanggan <span className="text-destructive">*</span></p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <ModalLabel>Latitude</ModalLabel>
@@ -359,7 +359,7 @@ export default function NewPppoeUserPage() {
 
               {/* Foto Instalasi (opsional) */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">📸 Foto Instalasi (opsional)</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">📸 Foto Instalasi (opsional)</p>
                 <input type="file" accept="image/*" capture="environment" onChange={handleUploadInstallation} disabled={uploadingInstallation || formData.installationPhotos.length >= 5} className="hidden" id="installUpload" />
                 <label htmlFor="installUpload" className={`w-full block px-3 py-3 text-xs text-center border-2 border-dashed border-border rounded-lg cursor-pointer hover:bg-muted text-muted-foreground ${uploadingInstallation ? 'opacity-50 cursor-not-allowed' : ''}`}>
                   {uploadingInstallation ? <span className="flex items-center justify-center gap-1"><Loader2 className="h-3 w-3 animate-spin" />Mengupload...</span> : '📸 Tambah Foto Instalasi'}
@@ -387,7 +387,7 @@ export default function NewPppoeUserPage() {
           {wizardStep === 2 && (
             <div className="space-y-3 animate-fade-in">
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Paket & Langganan</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Paket & Langganan</p>
                 <div>
                   <ModalLabel required>Paket Internet</ModalLabel>
                   <ModalSelect value={formData.profileId} onChange={(e) => field('profileId', e.target.value)}>
@@ -453,7 +453,7 @@ export default function NewPppoeUserPage() {
 
               {/* Diskon */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">💰 Diskon (opsional)</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">💰 Diskon (opsional)</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <ModalLabel>Nominal Diskon</ModalLabel>
@@ -472,7 +472,7 @@ export default function NewPppoeUserPage() {
               {/* Tagihan Pertama */}
               <div className="space-y-3">
                 <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Tagihan Pertama</p>
+                  <p className="text-[11px] font-semibold text-muted-foreground">Tagihan Pertama</p>
                   <div role="radiogroup" aria-label="Kapan tagihan pertama dibuat" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button type="button" role="radio" aria-checked={firstInvoice !== 'none'}
                       onClick={() => { if (firstInvoice === 'none') setFirstInvoice(formData.subscriptionType === 'PREPAID' ? 'full' : 'prorate'); }}
@@ -509,7 +509,7 @@ export default function NewPppoeUserPage() {
             <div className="space-y-3 animate-fade-in">
               {/* Tipe Koneksi */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Tipe Koneksi</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Tipe Koneksi</p>
                 <div className={`rounded-xl border p-3 flex items-start gap-3 cursor-pointer transition select-none ${hasPppoeAccount ? 'border-primary/50 bg-primary/5' : 'border-amber-400/50 bg-amber-50 dark:bg-amber-950/20'}`}
                   onClick={() => setHasPppoeAccount(!hasPppoeAccount)}>
                   <Toggle checked={hasPppoeAccount} onChange={setHasPppoeAccount} className="mt-0.5" />
@@ -540,7 +540,7 @@ export default function NewPppoeUserPage() {
               {/* Kredensial */}
               {hasPppoeAccount && (
                 <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Kredensial PPPoE</p>
+                  <p className="text-[11px] font-semibold text-muted-foreground">Kredensial PPPoE</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <ModalLabel required>Username</ModalLabel>
@@ -562,7 +562,7 @@ export default function NewPppoeUserPage() {
               {/* IP Statis untuk non-PPPoE */}
               {(formData.connectionType === 'STATIC_IP' || formData.connectionType === 'HOTSPOT') && (
                 <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">IP Address</p>
+                  <p className="text-[11px] font-semibold text-muted-foreground">IP Address</p>
                   <div>
                     <ModalLabel required>IP Address Static</ModalLabel>
                     <ModalInput type="text" value={formData.ipAddress} onChange={(e) => field('ipAddress', e.target.value)} placeholder="192.168.60.100" />
@@ -576,7 +576,7 @@ export default function NewPppoeUserPage() {
 
               {/* Jaringan */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Jaringan</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Jaringan</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <ModalLabel required>NAS / Router</ModalLabel>
@@ -628,7 +628,7 @@ export default function NewPppoeUserPage() {
 
               {/* Pengaturan Tambahan */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Pengaturan Tambahan</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Pengaturan Tambahan</p>
                 <div>
                   <ModalLabel>Aksi Jatuh Tempo</ModalLabel>
                   <select value={formData.autoIsolationEnabled ? 'isolate' : 'keep'} onChange={(e) => field('autoIsolationEnabled', e.target.value === 'isolate')}

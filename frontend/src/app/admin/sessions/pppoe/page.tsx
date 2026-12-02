@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Power, RefreshCw, Wifi, Trash2, RotateCcw } from 'lucide-react';
+import { Power, RefreshCw, Wifi, Trash2, RotateCcw, Server } from 'lucide-react';
+import { PageHeader, StatCard, ActionButton, SearchField, fieldClass } from '@/components/ao';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatWIB } from '@/lib/timezone';
@@ -203,72 +204,40 @@ export default function PPPoESessionsPage() {
   };
 
   return (
-    <div className="bg-background relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
-      <div className="relative z-10 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
-            <Wifi className="w-4 h-4 sm:w-5 sm:h-5 text-brand-500 flex-shrink-0" />
-            {t('sessions.pppoeSessions')}
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('sessions.monitorPppoe')}</p>
-        </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={() => handleDisconnect(Array.from(selectedSessions))}
-            disabled={selectedSessions.size === 0 || disconnecting}
-            className="px-3 py-1.5 text-xs font-medium bg-muted hover:bg-muted/80 text-foreground rounded-lg disabled:opacity-50 flex items-center gap-1.5 border border-border"
-          >
-            <Power className="w-3.5 h-3.5" />
-            {t('sessions.kickUserButton')}
-          </button>
-          <button
-            disabled={selectedSessions.size === 0}
-            className="px-3 py-1.5 text-xs font-medium bg-success hover:bg-success/90 text-success-foreground rounded-lg disabled:opacity-50 flex items-center gap-1.5"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            {t('sessions.deleteButton')}
-          </button>
-          <button
-            onClick={handleSync}
-            disabled={syncing}
-            className="px-3 py-1.5 text-xs font-medium bg-warning hover:bg-warning/90 text-warning-foreground rounded-lg flex items-center gap-1.5 disabled:opacity-50"
-          >
-            <RotateCcw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
-            {syncing ? t('common.loading') : t('sessions.resyncButton')}
-          </button>
-        </div>
+    <div>
+      <div className="space-y-5 sm:space-y-6">
+      <PageHeader
+        icon={<Wifi />}
+        title={t('sessions.pppoeSessions')}
+        description={t('sessions.monitorPppoe')}
+        actions={
+          <>
+            <ActionButton icon={<Power />} onClick={() => handleDisconnect(Array.from(selectedSessions))} disabled={selectedSessions.size === 0 || disconnecting}>
+              {t('sessions.kickUserButton')}
+            </ActionButton>
+            <ActionButton variant="danger" icon={<Trash2 />} disabled={selectedSessions.size === 0}>
+              {t('sessions.deleteButton')}
+            </ActionButton>
+            <ActionButton variant="primary" icon={<RotateCcw className={syncing ? 'animate-spin' : ''} />} onClick={handleSync} disabled={syncing}>
+              {syncing ? t('common.loading') : t('sessions.resyncButton')}
+            </ActionButton>
+          </>
+        }
+      />
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <StatCard title={t('sessions.activeSessions')} value={stats?.pppoe || 0} icon={<Wifi />} tone="emerald" />
+        <StatCard title={t('sessions.router')} value={routers.length || '-'} icon={<Server />} tone="blue" />
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-        <div className="ao-card p-2.5 sm:p-4">
-          <p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('sessions.activeSessions')}</p>
-          <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats?.pppoe || 0}</p>
-        </div>
-        <div className="ao-card p-2.5 sm:p-4">
-          <p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('sessions.router')}</p>
-          <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{routers.length || '-'}</p>
-        </div>
-      </div>
-
-      {/* Table */}
-      <div className="ao-card overflow-hidden">
-        {/* Filters */}
-        <div className="px-3 py-2 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-muted">
+      <div className="ao-card min-w-0 overflow-hidden">
+        <div className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{t('sessions.show')}</span>
-            <select 
-              value={pageSize} 
+            <select
+              value={pageSize}
               onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }}
-              className="px-2 py-1 border border-border rounded text-xs bg-card"
+              className={`${fieldClass} w-20`}
             >
               <option value={10}>10</option>
               <option value={25}>25</option>
@@ -277,17 +246,14 @@ export default function PPPoESessionsPage() {
             </select>
             <span>{t('sessions.entries')}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">{t('sessions.search')}:</span>
-            <input
-              type="text"
-              placeholder={t('sessions.searchPlaceholder')}
-              value={searchFilter}
-              onChange={(e) => { setSearchFilter(e.target.value); setCurrentPage(1); }}
-              className="px-2 py-1 text-xs border border-border rounded bg-card w-full sm:w-40"
-            />
-          </div>
+          <SearchField
+            value={searchFilter}
+            onChange={(v) => { setSearchFilter(v); setCurrentPage(1); }}
+            placeholder={t('sessions.searchPlaceholder')}
+            className="sm:max-w-xs"
+          />
         </div>
+        <div className="border-t border-border" />
 
         {/* Mobile Card View */}
         <div className="block lg:hidden divide-y divide-border">

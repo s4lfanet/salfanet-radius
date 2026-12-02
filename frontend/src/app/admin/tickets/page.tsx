@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
 import { Ticket, MessageSquare, Search, Send, X, ChevronDown, Loader2, MapPin, Navigation, Upload, FileText } from 'lucide-react';
+import { PageHeader, ActionButton } from '@/components/ao';
 import { CategoryBadge, PriorityBadge, StatusBadge } from '@/components/tickets/ticket-ui';
 import { formatWIB } from '@/lib/timezone';
 import { showSuccess, showError } from '@/lib/sweetalert';
@@ -284,25 +285,15 @@ export default function AdminTicketsPage() {
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('ticket.tickets')}</h1>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {t('ticket.manageAllTickets')}
-            {stats && <> · {stats.total} tiket</>}
-          </p>
-        </div>
-        <button
-          onClick={openDispatch}
-          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl ao-gradient-primary px-4 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-        >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          Kirim ke Teknisi
-        </button>
-      </header>
+      <PageHeader
+        icon={<Ticket />}
+        title={t('ticket.tickets')}
+        description={<>{t('ticket.manageAllTickets')}{stats && <> · {stats.total} tiket</>}</>}
+        actions={<ActionButton variant="primary" icon={<Send />} onClick={openDispatch}>Kirim ke Teknisi</ActionButton>}
+      />
 
       {summary.length > 0 && (
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-border bg-border shadow-[var(--ao-shadow-sm)] sm:grid-cols-3 lg:grid-cols-6">
           {summary.map((s) => {
             const body = (
               <>
@@ -365,7 +356,7 @@ export default function AdminTicketsPage() {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="ao-card overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> {t('ticket.loading')}
@@ -482,7 +473,7 @@ export default function AdminTicketsPage() {
 
                 {/* Customer Section */}
                 <div className="bg-muted/40 rounded-xl p-4 space-y-3">
-                  <p className="text-xs font-semibold text-foreground uppercase tracking-wide">Data Pelanggan</p>
+                  <p className="text-xs font-semibold text-foreground">Data Pelanggan</p>
 
                   {/* Customer search */}
                   <div>
@@ -589,7 +580,7 @@ export default function AdminTicketsPage() {
 
                 {/* File Upload Section */}
                 <div className="bg-muted/40 rounded-xl p-4 space-y-3">
-                  <p className="text-xs font-semibold text-foreground uppercase tracking-wide flex items-center gap-1">
+                  <p className="text-xs font-semibold text-foreground flex items-center gap-1">
                     <Upload className="w-3 h-3" /> Lampiran (Foto / Dokumen)
                   </p>
                   <label
@@ -641,7 +632,7 @@ export default function AdminTicketsPage() {
 
                 {/* Infrastructure Section */}
                 <div className="bg-muted/40 rounded-xl p-4 space-y-3">
-                  <p className="text-xs font-semibold text-foreground uppercase tracking-wide">Infrastruktur Jaringan</p>
+                  <p className="text-xs font-semibold text-foreground">Infrastruktur Jaringan</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs text-muted-foreground mb-1 block">Router/NAS</label>
@@ -688,7 +679,7 @@ export default function AdminTicketsPage() {
 
                 {/* Ticket Info Section */}
                 <div className="bg-muted/40 rounded-xl p-4 space-y-3">
-                  <p className="text-xs font-semibold text-foreground uppercase tracking-wide">Detail Tiket</p>
+                  <p className="text-xs font-semibold text-foreground">Detail Tiket</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs text-muted-foreground mb-1 block">Kategori</label>

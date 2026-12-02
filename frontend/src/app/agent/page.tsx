@@ -131,7 +131,7 @@ export default function AgentLoginPage() {
         <div className="absolute top-[-50px] right-[-50px] w-40 h-40 bg-white/10 rounded-full pointer-events-none" />
         <div className="absolute bottom-[-30px] left-[-30px] w-28 h-28 bg-white/5 rounded-full pointer-events-none" />
         <div className="relative z-10">
-          <span className="text-xs font-semibold uppercase tracking-wide text-indigo-200">Portal Agen</span>
+          <span className="text-xs font-semibold text-indigo-200">Portal Agen</span>
           <h1 className="text-3xl font-extrabold text-white mt-1 leading-tight">
             {companyName}
           </h1>
@@ -273,7 +273,7 @@ export default function AgentLoginPage() {
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-indigo-500 dark:text-indigo-400">Portal Agen</span>
+            <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400">Portal Agen</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
             {companyName}

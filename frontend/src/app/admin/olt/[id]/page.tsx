@@ -201,7 +201,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {(['Speed','Duplex','Flow Control','Physical Type','MTU','MAC'] as const).map(k => parsed[k] ? (
             <div key={k} className="p-2 rounded-lg bg-input border border-border">
-              <div className="text-[11px] text-muted-foreground uppercase tracking-wide">{k}</div>
+              <div className="text-[11px] text-muted-foreground">{k}</div>
               <div className="text-xs font-mono text-foreground mt-0.5 break-all">{parsed[k]}</div>
             </div>
           ) : null)}
@@ -245,7 +245,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
         </div>
         {/* Tagged VLANs */}
         <div>
-          <div className="text-xs text-muted-foreground mb-2 uppercase tracking-wide">Tagged VLANs</div>
+          <div className="text-xs text-muted-foreground mb-2">Tagged VLANs</div>
           <div className="flex flex-wrap gap-1.5 min-h-8">
             {taggedVlans.length > 0 ? taggedVlans.map(v => (
               <div key={v} className="flex items-center gap-1 px-2 py-0.5 rounded bg-blue-950 border border-blue-700 text-xs font-mono text-blue-300">
@@ -308,13 +308,13 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {metrics.map(([label, val, accent]) => (
             <div key={label} className="p-2.5 rounded-lg bg-input border border-border" style={{ borderLeft: `3px solid ${accent}` }}>
-              <div className="text-[11px] text-muted-foreground uppercase tracking-wide">{label}</div>
+              <div className="text-[11px] text-muted-foreground">{label}</div>
               <div className="text-base font-bold font-mono text-foreground mt-0.5 break-all">{val}</div>
             </div>
           ))}
         </div>
         <div className="border-t border-border pt-3">
-          <div className="text-xs text-muted-foreground mb-2 uppercase tracking-wide">Module Specifications</div>
+          <div className="text-xs text-muted-foreground mb-2">Module Specifications</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {specs.map(([label, val]) => (
               <div key={label} className="p-1.5 rounded bg-slate-100 dark:bg-slate-950 border border-border">
@@ -1249,7 +1249,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
             {serviceTemplate === 'zte_full' && (
               <div className="rounded-lg border border-border p-4 space-y-4">
-                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">ZTE Full Template</div>
+                <div className="text-xs font-semibold text-muted-foreground">ZTE Full Template</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-gray-500">Primary VLAN</Label>
@@ -1375,7 +1375,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
             {serviceTemplate === 'huawei_full' && (
               <div className="rounded-lg border border-border p-4 space-y-4">
-                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Huawei Full Template</div>
+                <div className="text-xs font-semibold text-muted-foreground">Huawei Full Template</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-gray-500">Mgmt VLAN</Label>
@@ -1399,7 +1399,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
             {serviceTemplate === 'fiberhome_veip' && (
               <div className="rounded-lg border border-border p-4 space-y-4">
-                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Fiberhome VEIP Template</div>
+                <div className="text-xs font-semibold text-muted-foreground">Fiberhome VEIP Template</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-gray-500">TR-069 VLAN</Label>
@@ -1503,7 +1503,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
           {/* Command preview */}
           <div className="bg-gray-950 dark:bg-black rounded-md border border-gray-800 p-3 text-xs font-mono text-green-400 space-y-0.5 select-text">
-            <div className="text-gray-500 mb-1.5 text-[11px] uppercase tracking-wide">Telnet preview · {v}</div>
+            <div className="text-gray-500 mb-1.5 text-[11px]">Telnet preview · {v}</div>
             {cmdPreview.map((line, i) => (
               <div key={i} className="leading-5">{line}</div>
             ))}

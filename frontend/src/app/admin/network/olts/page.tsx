@@ -501,8 +501,8 @@ export default function OLTsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 text-foreground tracking-tight">
-            <Server className="h-5 w-5 text-brand-500" />
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Server className="h-5 w-5" /></span>
             {t('olt.title')}
           </h1>
           <p className="text-xs text-muted-foreground">

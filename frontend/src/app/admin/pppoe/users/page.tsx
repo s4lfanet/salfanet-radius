@@ -1,6 +1,5 @@
 'use client';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
-import * as XLSX from 'xlsx';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -1405,8 +1404,10 @@ export default function PppoeUsersPage() {
     const isXlsx = /\.(xlsx|xls)$/i.test(file.name);
     if (isXlsx) {
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = async (event) => {
         try {
+          // xlsx (~400 KB) dimuat hanya saat file Excel dipilih
+          const XLSX = await import('xlsx');
           const wb = XLSX.read(new Uint8Array(event.target!.result as ArrayBuffer), { type: 'array' });
           const ws = wb.Sheets[wb.SheetNames[0]];
           const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws, { defval: '', raw: false });
@@ -2021,7 +2022,7 @@ export default function PppoeUsersPage() {
                 <div className="p-3 space-y-3 bg-card/50 dark:bg-card/30">
                   {/* Required columns */}
                   <div>
-                    <h5 className="text-[11px] font-bold text-red-500 dark:text-red-400 uppercase tracking-wide mb-1.5 flex items-center gap-1"><span className="inline-block w-1.5 h-1.5 bg-red-500 rounded-full" />Wajib</h5>
+                    <h5 className="text-[11px] font-bold text-red-500 dark:text-red-400 mb-1.5 flex items-center gap-1"><span className="inline-block w-1.5 h-1.5 bg-red-500 rounded-full" />Wajib</h5>
                     <div className="space-y-1">
                       {[
                         { col: 'Username', desc: 'Username unik PPPoE untuk login, tanpa spasi', ex: 'user001' },
@@ -2042,7 +2043,7 @@ export default function PppoeUsersPage() {
 
                   {/* Recommended columns */}
                   <div>
-                    <h5 className="text-[11px] font-bold text-amber-500 dark:text-amber-400 uppercase tracking-wide mb-1.5 flex items-center gap-1"><span className="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full" />Disarankan</h5>
+                    <h5 className="text-[11px] font-bold text-amber-500 dark:text-amber-400 mb-1.5 flex items-center gap-1"><span className="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full" />Disarankan</h5>
                     <div className="space-y-1">
                       {[
                         { col: 'Profile', desc: 'Nama paket/profile PPPoE. Harus sama persis dengan nama di sistem. Jika tidak ditemukan, user tetap diimpor tanpa profile', ex: 'Paket 10Mbps' },
@@ -2063,7 +2064,7 @@ export default function PppoeUsersPage() {
 
                   {/* Optional columns */}
                   <div>
-                    <h5 className="text-[11px] font-bold text-blue-500 dark:text-blue-400 uppercase tracking-wide mb-1.5 flex items-center gap-1"><span className="inline-block w-1.5 h-1.5 bg-blue-500 rounded-full" />Opsional</h5>
+                    <h5 className="text-[11px] font-bold text-blue-500 dark:text-blue-400 mb-1.5 flex items-center gap-1"><span className="inline-block w-1.5 h-1.5 bg-blue-500 rounded-full" />Opsional</h5>
                     <div className="space-y-1">
                       {[
                         { col: 'ID Pelanggan', desc: 'Kosongkan untuk auto-generate. Isi jika ingin ID custom', ex: '(kosong)' },

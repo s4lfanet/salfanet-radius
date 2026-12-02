@@ -71,14 +71,6 @@ function TwoFactorForm() {
 
   return (
     <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-muted to-slate-900 relative overflow-hidden flex items-center justify-center p-4">
-      {/* Animated Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-brand-500/20 rounded-full blur-[100px] animate-pulse delay-700"></div>
-        <div className="absolute bottom-0 left-1/2 w-[600px] h-[400px] bg-pink-500/15 rounded-full blur-[150px] animate-pulse delay-1000"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
-      </div>
-
       <div className="w-full max-w-sm relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
@@ -88,7 +80,7 @@ function TwoFactorForm() {
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             {companyName}
           </h1>
-          <p className="text-sm text-primary dark:text-brand-500 mt-2 font-mono uppercase tracking-wide">
+          <p className="text-sm text-primary dark:text-brand-500 mt-2 font-mono">
             Two-Factor Authentication
           </p>
         </div>
@@ -113,7 +105,7 @@ function TwoFactorForm() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-primary dark:text-brand-500 mb-2 uppercase tracking-wide">
+              <label className="block text-xs font-semibold text-primary dark:text-brand-500 mb-2">
                 Authenticator Code
               </label>
               <div className="relative">

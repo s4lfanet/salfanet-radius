@@ -232,12 +232,12 @@ export default function BalanceManagementPage() {
           {t('pppoe.backToUserList')}
         </button>
 
-        <div className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-lg p-6">
+        <div className="ao-gradient-ocean text-white rounded-[18px] p-6">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-[1.375rem] sm:text-2xl font-bold mb-1 text-foreground tracking-tight">{user.name || user.username}</h1>
-              <p className="text-cyan-100 text-sm">@{user.username}</p>
-              <p className="text-cyan-100 text-sm">{user.phone || '-'}</p>
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold mb-1 text-white tracking-tight">{user.name || user.username}</h1>
+              <p className="text-white/85 text-sm">@{user.username}</p>
+              <p className="text-white/85 text-sm">{user.phone || '-'}</p>
             </div>
             <Wallet className="w-12 h-12 opacity-80" />
           </div>

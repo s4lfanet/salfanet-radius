@@ -85,12 +85,6 @@ export default function EVoucherPage() {
   if (loading) {
     return (
       <div className="min-h-dvh bg-muted flex items-center justify-center relative overflow-hidden">
-        {/* Background Effects */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[100px]" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-pink-500/25 rounded-full blur-[100px]" />
-          <div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[60%] h-[60%] bg-brand-500/15 rounded-full blur-[150px]" />
-        </div>
         <Loader2 className="w-6 h-6 animate-spin text-brand-500 relative z-10" />
       </div>
     );
@@ -98,14 +92,6 @@ export default function EVoucherPage() {
 
   return (
     <div className="min-h-dvh bg-muted flex flex-col p-4 relative overflow-hidden">
-      {/* Cyberpunk Background Effects - Neon Purple Theme */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-pink-500/25 rounded-full blur-[100px]" />
-        <div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[60%] h-[60%] bg-brand-500/15 rounded-full blur-[150px]" />
-        {/* Grid pattern - Purple tint */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.1)_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
       
       {/* Header */}
       <div className="max-w-5xl mx-auto px-4 mb-5 relative z-10">
@@ -164,7 +150,7 @@ export default function EVoucherPage() {
                     </div>
                     <div className="pt-3 border-t border-border flex justify-between items-center">
                       <div>
-                        <p className="text-[11px] text-muted-foreground/60 font-medium uppercase tracking-wide">Harga</p>
+                        <p className="text-[11px] text-muted-foreground/60 font-medium">Harga</p>
                         <p className="text-base font-bold text-brand-500">{formatCurrency(profile.sellingPrice)}</p>
                       </div>
                       <button className={`px-3 py-1.5 text-xs font-bold rounded-md transition ${
@@ -193,13 +179,13 @@ export default function EVoucherPage() {
               <div className="p-4 space-y-4">
                 {selectedProfile ? (
                   <div className="bg-primary/10 border border-border rounded-lg p-3 ">
-                    <p className="text-xs font-bold text-brand-500 uppercase mb-2 tracking-wider">Paket Dipilih</p>
+                    <p className="text-xs font-bold text-brand-500 mb-2">Paket Dipilih</p>
                     <p className="text-base font-bold text-white mb-1 ">{selectedProfile.name}</p>
                     <p className="text-xs text-muted-foreground/80">
                       {formatValidity(selectedProfile.validityValue, selectedProfile.validityUnit)}
                     </p>
                     <div className="pt-3 mt-3 border-t-2 border-border flex justify-between items-baseline">
-                      <span className="text-xs text-brand-500 font-semibold uppercase tracking-wide">Total Bayar</span>
+                      <span className="text-xs text-brand-500 font-semibold">Total Bayar</span>
                       <span className="text-xl font-bold text-brand-500">{formatCurrency(selectedProfile.sellingPrice)}</span>
                     </div>
                   </div>
@@ -212,7 +198,7 @@ export default function EVoucherPage() {
 
                 <form onSubmit={handlePurchase} className="space-y-4">
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2">
                       <User className="w-3.5 h-3.5 text-brand-500" /> Nama Lengkap *
                     </label>
                     <input
@@ -226,7 +212,7 @@ export default function EVoucherPage() {
                   </div>
 
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2">
                       <Bell className="w-3.5 h-3.5 text-brand-500" /> Kirim Notifikasi Melalui
                     </label>
                     <div className="space-y-1.5">
@@ -265,7 +251,7 @@ export default function EVoucherPage() {
 
                   {(formData.notificationMethod === 'whatsapp' || formData.notificationMethod === 'both') && (
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
+                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2">
                         <Phone className="w-3.5 h-3.5 text-brand-500" /> Nomor WhatsApp *
                       </label>
                       <input
@@ -281,7 +267,7 @@ export default function EVoucherPage() {
 
                   {(formData.notificationMethod === 'email' || formData.notificationMethod === 'both') && (
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
+                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2">
                         <Mail className="w-3.5 h-3.5 text-brand-500" /> Email *
                       </label>
                       <input

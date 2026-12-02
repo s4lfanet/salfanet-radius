@@ -6,6 +6,7 @@ import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Shield, Server, Plus, Pencil, Trash2, Zap, Activity, CheckCircle, XCircle, Settings, Terminal, RefreshCw, FileText, X, Wifi, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { PageHeader, ActionButton, StatCard } from '@/components/ao';
 import { apiAdmin, buildUrl } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { formatWIB } from '@/lib/timezone';
@@ -765,10 +766,6 @@ export default function VpnServerPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        </div>
         <div className="relative z-10 flex flex-col items-center gap-4">
           <div className="w-16 h-16 border-4 border-brand-500 border-t-transparent rounded-full animate-spin "></div>
           <p className="text-brand-500 font-medium animate-pulse">{t('network.loadingVpnServers')}</p>
@@ -874,44 +871,17 @@ export default function VpnServerPage() {
         document.body
       )}
       <main className="bg-background relative">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none dark:block hidden">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
-          <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-brand-500/15 rounded-full blur-[100px] animate-pulse delay-700"></div>
-          <div className="absolute bottom-0 left-1/2 w-[600px] h-[400px] bg-pink-500/10 rounded-full blur-[150px] animate-pulse delay-1000"></div>
-          <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10 p-6 lg:p-8">
-          {/* Header Section */}
-          <div className="mb-8">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2.5 bg-gradient-to-br from-primary to-brand-500 rounded-xl  flex items-center justify-center">
-                    <Shield className="w-6 h-6 text-white" />
-                  </div>
-                  <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
-                    {t('network.vpnServerManagement')}
-                  </h1>
-                </div>
-                <p className="text-muted-foreground ml-14">
-                  {t('network.vpnServerManagementDesc')}
-                </p>
-              </div>
-              <button
-                onClick={handleAdd}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
-              >
-                <Plus className="w-5 h-5" />
-                {t('network.addVpnServer')}
-              </button>
-            </div>
-          </div>
+        <div className="relative space-y-6">
+          <PageHeader
+            icon={<Shield />}
+            title={t('network.vpnServerManagement')}
+            description={t('network.vpnServerManagementDesc')}
+            actions={<ActionButton variant="primary" icon={<Plus />} onClick={handleAdd}>{t('network.addVpnServer')}</ActionButton>}
+          />
 
           {/* ── Tutorial / Flow Banner ───────────────────────────────── */}
-          <div className="mb-8">
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-brand-500/20 rounded-2xl overflow-hidden">
+          <div>
+            <div className="ao-card border border-brand-500/20 rounded-2xl overflow-hidden">
               <button
                 onClick={() => setShowTutorial(!showTutorial)}
                 className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-brand-500/5 transition-colors"
@@ -920,7 +890,7 @@ export default function VpnServerPage() {
                   <div className="p-1.5 bg-brand-500/20 rounded-lg flex items-center justify-center">
                     <Info className="w-4 h-4 text-brand-500" />
                   </div>
-                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Cara Penggunaan - Alur VPN Server</span>
+                  <span className="text-sm font-bold text-brand-500">Cara Penggunaan - Alur VPN Server</span>
                 </div>
                 {showTutorial ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
               </button>
@@ -964,52 +934,16 @@ export default function VpnServerPage() {
 
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {/* Total Servers */}
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border p-5 hover:border-border transition group">
-              <div className="flex items-center justify-between mb-3 min-w-0">
-                <div className="p-2 bg-primary/10 rounded-lg group-hover:bg-primary/10 transition-colors flex items-center justify-center">
-                  <Server className="w-5 h-5 text-primary" />
-                </div>
-              </div>
-              <p className="text-lg sm:text-2xl font-bold text-foreground">{totalServers}</p>
-              <p className="text-xs text-muted-foreground mt-1">Total Server</p>
-            </div>
-            {/* Active Servers */}
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-green-500/30 p-5 hover:border-green-500/50 transition group">
-              <div className="flex items-center justify-between mb-3 min-w-0">
-                <div className="p-2 bg-green-500/20 rounded-lg group-hover:bg-green-500/30 transition-colors flex items-center justify-center">
-                  <Activity className="w-5 h-5 text-green-600 dark:text-green-400" />
-                </div>
-              </div>
-              <p className="text-lg sm:text-2xl font-bold text-foreground">{activeServers}</p>
-              <p className="text-xs text-muted-foreground mt-1">Server Aktif</p>
-            </div>
-            {/* L2TP Servers */}
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-green-500/30 p-5 hover:border-green-500/50 transition group">
-              <div className="flex items-center justify-between mb-3 min-w-0">
-                <div className="p-2 bg-green-500/20 rounded-lg group-hover:bg-green-500/30 transition-colors flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-green-600 dark:text-green-400" />
-                </div>
-              </div>
-              <p className="text-lg sm:text-2xl font-bold text-foreground">{l2tpServers}</p>
-              <p className="text-xs text-muted-foreground mt-1">L2TP Aktif</p>
-            </div>
-            {/* SSTP Servers */}
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-cyan-500/30 p-5 hover:border-cyan-500/50 transition group">
-              <div className="flex items-center justify-between mb-3 min-w-0">
-                <div className="p-2 bg-cyan-500/20 rounded-lg group-hover:bg-cyan-500/30 transition-colors flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
-                </div>
-              </div>
-              <p className="text-lg sm:text-2xl font-bold text-foreground">{sstpServers}</p>
-              <p className="text-xs text-muted-foreground mt-1">SSTP Aktif</p>
-            </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <StatCard title="Total Server" value={totalServers} icon={<Server />} tone="blue" />
+            <StatCard title="Server Aktif" value={activeServers} icon={<Activity />} tone="emerald" />
+            <StatCard title="L2TP Aktif" value={l2tpServers} icon={<Shield />} tone="violet" />
+            <StatCard title="SSTP Aktif" value={sstpServers} icon={<Shield />} tone="sky" />
           </div>
 
           {/* Server List */}
           {servers.length === 0 ? (
-            <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 rounded-3xl border-2 border-dashed border-border p-16 text-center">
+            <div className="ao-card rounded-3xl border-2 border-dashed border-border p-16 text-center">
               <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-brand-500/20 rounded-2xl flex items-center justify-center">
                 <Shield className="w-10 h-10 text-primary" />
               </div>
@@ -1030,7 +964,7 @@ export default function VpnServerPage() {
               {servers.map((server) => (
                 <div
                   key={server.id}
-                  className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border overflow-hidden hover:border-brand-500/50 transition duration-300 group"
+                  className="ao-card rounded-2xl border border-border overflow-hidden hover:border-brand-500/50 transition duration-300 group"
                 >
                   {/* Server Header */}
                   <div className="p-6 border-b border-border">
@@ -1204,7 +1138,7 @@ export default function VpnServerPage() {
         {
           showModal && (
             <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
-              <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
+              <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="p-2 bg-gradient-to-br from-primary to-brand-500 rounded-lg flex items-center justify-center">
                     <Shield className="w-5 h-5 text-white" />
@@ -1404,7 +1338,7 @@ export default function VpnServerPage() {
         {/* ── WireGuard Panel Modal ── */}
         {showWgPanel && wgPanelServer && (
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4" onClick={() => setShowWgPanel(false)}>
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-teal-500/50 rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-3xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="ao-card border border-teal-500/50 rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-3xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-gradient-to-br from-teal-500 to-brand-500 rounded-lg flex items-center justify-center">
@@ -1439,7 +1373,7 @@ export default function VpnServerPage() {
                       { label: 'Peers Aktif', value: wgPeers.length.toString() },
                     ].map(({ label, value }) => (
                       <div key={label} className="bg-teal-500/10 border border-teal-500/20 rounded-xl p-3">
-                        <p className="text-teal-400 text-xs uppercase tracking-wide mb-1">{label}</p>
+                        <p className="text-teal-400 text-xs mb-1">{label}</p>
                         <p className="font-mono text-sm text-foreground">{value}</p>
                       </div>
                     ))}
@@ -1520,7 +1454,7 @@ export default function VpnServerPage() {
         {/* L2TP Control Modal */}
         {showL2tpControl && editingServer && (
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-2xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
+            <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-2xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-gradient-to-br from-primary to-brand-500 rounded-lg flex items-center justify-center">
