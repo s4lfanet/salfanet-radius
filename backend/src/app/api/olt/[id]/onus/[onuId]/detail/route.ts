@@ -210,10 +210,15 @@ export async function GET(
 
     const iface = `gpon-onu_${onu.frame}/${onu.slot}/${onu.port + 1}:${onu.onuId}`;
     const ponIface = `gpon-olt_${onu.frame}/${onu.slot}/${onu.port + 1}`;
+    // Perintah Telnet di bawah khusus ZTE (gpon-onu_..., detail-info). OLT lain
+    // (Hioso, C-Data, ...) tidak mengenalnya; kirim data polling saja dengan alasannya.
+    const vendor = (olt.vendor ?? '').toLowerCase();
+    const isZte = vendor === '' || vendor === 'zte';
     const telnetConfigured = olt.telnetEnabled && olt.username && olt.password;
+    const skipped: 'vendor' | 'telnet_off' | null = !isZte ? 'vendor' : !telnetConfigured ? 'telnet_off' : null;
     const status = String(onu.status ?? '').toLowerCase();
     const isRegisteredOnu = status !== 'unregistered' && status !== 'auth_failed';
-    const telnetConfig: TelnetConfig | null = telnetConfigured ? {
+    const telnetConfig: TelnetConfig | null = telnetConfigured && isZte ? {
       host: olt.ipAddress,
       port: olt.telnetPort ?? 23,
       username: olt.username!,
@@ -222,8 +227,8 @@ export async function GET(
     } : null;
 
     const telnet = {
-      interface: iface,
-      ponInterface: ponIface,
+      interface: isZte ? iface : (null as string | null),
+      ponInterface: isZte ? ponIface : (null as string | null),
       detail: {
         raw: '',
         parsed: {} as Record<string, string>,
@@ -309,6 +314,8 @@ export async function GET(
         bandwidthDown: Number(onu.bandwidthDown),
       },
       telnet,
+      // Tambahan: kenapa detail langsung dari OLT tidak dibaca (null = dibaca).
+      liveDetail: { skipped, vendor: olt.vendor ?? null },
     });
   } catch (error: any) {
     console.error('[ONU Detail GET]', error);
