@@ -2370,3 +2370,24 @@ body {
  color: #64748b;
  opacity: 1;
 }
+
+/* Azure Ocean: di dalam panel berwarna brand (header biru, hero, tile gradasi),
+   teks dan lapisan putih tetap putih di tema terang. Aturan lama di atas
+   mengubah semua .text-white menjadi warna teks biasa, sehingga chip seperti
+   "Tagihan Online" di header login pelanggan jadi gelap di atas biru. */
+:root:not(.dark) :is(.ao-gradient-primary, .ao-gradient-ocean, .ao-hero, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-primary) .text-white {
+  color: #ffffff !important;
+}
+:root:not(.dark) :is(.ao-gradient-primary, .ao-gradient-ocean, .ao-hero, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-primary) [class*="text-white/"] {
+  color: rgb(255 255 255 / 0.85) !important;
+}
+:root:not(.dark) :is(.ao-gradient-primary, .ao-gradient-ocean, .ao-hero, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-primary) :is(.bg-white\/10, .bg-white\/15, .bg-white\/20, .bg-white\/25) {
+  background-color: rgb(255 255 255 / 0.2) !important;
+}
+:root:not(.dark) :is(.ao-gradient-primary, .ao-gradient-ocean, .ao-hero, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-primary) :is(.bg-white\/5) {
+  background-color: rgb(255 255 255 / 0.08) !important;
+}
+/* Tombol/tile bergradasi dan panel brand dengan text-white pada elemen yang sama. */
+:root:not(.dark) :is(.ao-gradient-primary, .ao-gradient-ocean, .ao-hero, .bg-brand-500, .bg-brand-600, .bg-brand-700).text-white {
+  color: #ffffff !important;
+}

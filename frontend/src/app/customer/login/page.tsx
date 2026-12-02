@@ -168,8 +168,11 @@ export default function CustomerLoginPage() {
       {/* ── Left Panel: Login Form ── */}
       <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-xl px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0 relative">
 
-        {/* Theme Toggle */}
-        <ThemeSwitcher />
+        {/* Theme Toggle: di pojok kanan atas agar tidak menggeser formulir,
+            dan menunya terbuka ke kiri di dalam layar */}
+        <div className="absolute right-3 top-3 z-20 sm:right-4 sm:top-4">
+          <ThemeSwitcher />
+        </div>
 
         <div className="w-full max-w-[320px]">
 
