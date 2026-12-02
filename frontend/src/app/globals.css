@@ -171,7 +171,7 @@
 @theme inline {
  --color-background: var(--background);
  --color-foreground: var(--foreground);
- --font-sans: var(--font-geist-sans);
+ --font-sans: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
  --font-mono: var(--font-geist-mono);
  --color-success: var(--success);
  --color-success-foreground: var(--success-foreground);
@@ -239,106 +239,120 @@
   =========================================== */
 
 :root {
- --radius: 0.625rem;
+ --radius: 0.75rem;
 
  /* Deep navy with subtle blue tint - richer than plain slate-950 */
- --background: #0a1428;
- --foreground: #e8eef9;
+ --background: #0b1220;
+ --foreground: #f8fafc;
 
  /* Elevated card - visible hierarchy from background */
- --card: #162033;
- --card-foreground: #e8eef9;
- --popover: #162033;
- --popover-foreground: #e8eef9;
+ --card: #141e30;
+ --card-foreground: #f8fafc;
+ --popover: #141e30;
+ --popover-foreground: #f8fafc;
 
  /* Brand primary: TailAdmin brand-500 (#465fff) */
- --primary: #465fff;
+ --primary: #5b72ff;
  --primary-foreground: #ffffff;
 
- --secondary: #1e2a44;
- --secondary-foreground: #e8eef9;
+ --secondary: #1b2940;
+ --secondary-foreground: #cbd5e1;
 
- --muted: #1e2a44;
- --muted-foreground: #9ba8c4;
+ --muted: #1b2940;
+ --muted-foreground: #94a3b8;
 
  /* Violet accent - dynamic complement to brand */
- --accent: #3641f5;
- --accent-foreground: #ffffff;
+ --accent: #818cf8;
+ --accent-foreground: #0b1220;
 
- --destructive: #f04438;
+ --destructive: #ef4444;
  --destructive-foreground: #ffffff;
- --success: #12b76a;
+ --success: #10b981;
  --success-foreground: #ffffff;
- --warning: #f79009;
- --warning-foreground: #ffffff;
- --info: #0ba5ec;
+ --warning: #f59e0b;
+ --warning-foreground: #0b1220;
+ --info: #0ea5e9;
  --info-foreground: #ffffff;
 
  /* More visible borders for card/layout separation */
- --border: #27374f;
- --input: #1e2a44;
- --ring: #465fff;
+ --border: #29364d;
+ --input: #1b2940;
+ --ring: #818cf8;
 
  /* Brand-aligned chart palette */
- --chart-1: #465fff;
- --chart-2: #7a5af8;
- --chart-3: #f79009;
- --chart-4: #12b76a;
- --chart-5: #ee46bc;
+ --chart-1: #5b72ff;
+ --chart-2: #0ea5e9;
+ --chart-3: #10b981;
+ --chart-4: #f59e0b;
+ --chart-5: #8b5cf6;
 
  /* Sidebar deeper than bg for visual hierarchy */
- --sidebar: #091020;
- --sidebar-foreground: #e8eef9;
- --sidebar-primary: #465fff;
+ --sidebar: #0f1829;
+ --sidebar-foreground: #cbd5e1;
+ --sidebar-primary: #5b72ff;
  --sidebar-primary-foreground: #ffffff;
- --sidebar-accent: #162033;
- --sidebar-accent-foreground: #e8eef9;
- --sidebar-border: #27374f;
- --sidebar-ring: #465fff;
+ --sidebar-accent: #1b2940;
+ --sidebar-accent-foreground: #f8fafc;
+ --sidebar-border: #29364d;
+ --sidebar-ring: #818cf8;
 
  color-scheme: dark;
+
+ /* Azure Ocean extras */
+ --ao-text-secondary: #cbd5e1;
+ --ao-elevated: #1b2940;
+ --ao-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
+ --ao-shadow-md: 0 4px 6px -2px rgb(0 0 0 / 0.25), 0 12px 28px -10px rgb(0 0 0 / 0.45);
+ --ao-page-bg: radial-gradient(1200px 600px at 100% -10%, rgb(91 114 255 / 0.14), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgb(14 165 233 / 0.08), transparent 55%), linear-gradient(180deg, #0d1526 0%, #0b1220 100%);
 }
 
 .dark {
- --background: #0a1428;
- --foreground: #e8eef9;
- --card: #162033;
- --card-foreground: #e8eef9;
- --popover: #162033;
- --popover-foreground: #e8eef9;
- --primary: #465fff;
+ --background: #0b1220;
+ --foreground: #f8fafc;
+ --card: #141e30;
+ --card-foreground: #f8fafc;
+ --popover: #141e30;
+ --popover-foreground: #f8fafc;
+ --primary: #5b72ff;
  --primary-foreground: #ffffff;
- --secondary: #1e2a44;
- --secondary-foreground: #e8eef9;
- --muted: #1e2a44;
- --muted-foreground: #9ba8c4;
- --accent: #3641f5;
- --accent-foreground: #ffffff;
- --destructive: #f04438;
+ --secondary: #1b2940;
+ --secondary-foreground: #cbd5e1;
+ --muted: #1b2940;
+ --muted-foreground: #94a3b8;
+ --accent: #818cf8;
+ --accent-foreground: #0b1220;
+ --destructive: #ef4444;
  --destructive-foreground: #ffffff;
- --success: #12b76a;
+ --success: #10b981;
  --success-foreground: #ffffff;
- --warning: #f79009;
- --warning-foreground: #ffffff;
- --info: #0ba5ec;
+ --warning: #f59e0b;
+ --warning-foreground: #0b1220;
+ --info: #0ea5e9;
  --info-foreground: #ffffff;
- --border: #27374f;
- --input: #1e2a44;
- --ring: #465fff;
- --chart-1: #465fff;
- --chart-2: #7a5af8;
- --chart-3: #f79009;
- --chart-4: #12b76a;
- --chart-5: #ee46bc;
- --sidebar: #091020;
- --sidebar-foreground: #e8eef9;
- --sidebar-primary: #465fff;
+ --border: #29364d;
+ --input: #1b2940;
+ --ring: #818cf8;
+ --chart-1: #5b72ff;
+ --chart-2: #0ea5e9;
+ --chart-3: #10b981;
+ --chart-4: #f59e0b;
+ --chart-5: #8b5cf6;
+ --sidebar: #0f1829;
+ --sidebar-foreground: #cbd5e1;
+ --sidebar-primary: #5b72ff;
  --sidebar-primary-foreground: #ffffff;
- --sidebar-accent: #162033;
- --sidebar-accent-foreground: #e8eef9;
- --sidebar-border: #27374f;
- --sidebar-ring: #465fff;
+ --sidebar-accent: #1b2940;
+ --sidebar-accent-foreground: #f8fafc;
+ --sidebar-border: #29364d;
+ --sidebar-ring: #818cf8;
  color-scheme: dark;
+
+ /* Azure Ocean extras */
+ --ao-text-secondary: #cbd5e1;
+ --ao-elevated: #1b2940;
+ --ao-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
+ --ao-shadow-md: 0 4px 6px -2px rgb(0 0 0 / 0.25), 0 12px 28px -10px rgb(0 0 0 / 0.45);
+ --ao-page-bg: radial-gradient(1200px 600px at 100% -10%, rgb(91 114 255 / 0.14), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgb(14 165 233 / 0.08), transparent 55%), linear-gradient(180deg, #0d1526 0%, #0b1220 100%);
 }
 
 /* ===========================================
@@ -346,7 +360,7 @@
   Slate-50 base + Cyan-600/Violet-600 accents
   =========================================== */
 :root:not(.dark) {
- --background: #f4f6fb;
+ --background: #f1f4fc;
  --foreground: #0f172a;
 
  --card: #ffffff;
@@ -358,46 +372,53 @@
  --primary: #465fff;
  --primary-foreground: #ffffff;
 
- --secondary: #ecf3ff;      /* brand-50 - brand-tinted secondary */
- --secondary-foreground: #2a31d8; /* brand-700 */
+ --secondary: #f8fafc;      /* brand-50 - brand-tinted secondary */
+ --secondary-foreground: #475569; /* brand-700 */
 
- --muted: #f2f4f7;        /* gray-100 */
- --muted-foreground: #475467;  /* gray-600 - readable */
+ --muted: #f8fafc;        /* gray-100 */
+ --muted-foreground: #64748b;  /* gray-600 - readable */
 
- --accent: #3641f5;       /* theme-purple-500 - dynamic complement */
+ --accent: #6366f1;       /* theme-purple-500 - dynamic complement */
  --accent-foreground: #ffffff;
 
- --destructive: #f04438;     /* error-500 */
+ --destructive: #ef4444;     /* error-500 */
  --destructive-foreground: #ffffff;
- --success: #039855;       /* success-600 */
+ --success: #059669;       /* success-600 */
  --success-foreground: #ffffff;
- --warning: #dc6803;       /* warning-600 */
+ --warning: #d97706;       /* warning-600 */
  --warning-foreground: #ffffff;
- --info: #0086c9;        /* blue-light-600 */
+ --info: #0284c7;        /* blue-light-600 */
  --info-foreground: #ffffff;
 
- --border: #e4e7ec;       /* gray-200 - TailAdmin border */
+ --border: #e2e8f0;       /* gray-200 - TailAdmin border */
  --input: #ffffff;        /* white inputs on gray-50 bg */
  --ring: #465fff;        /* brand focus ring */
 
  /* Brand-aligned chart palette */
  --chart-1: #465fff;
- --chart-2: #7a5af8;
- --chart-3: #dc6803;
- --chart-4: #039855;
- --chart-5: #ee46bc;
+ --chart-2: #0ea5e9;
+ --chart-3: #10b981;
+ --chart-4: #f59e0b;
+ --chart-5: #8b5cf6;
 
  /* Light sidebar - TailAdmin style: white sidebar, dark text */
  --sidebar: #ffffff;
- --sidebar-foreground: #344054;    /* gray-700 */
+ --sidebar-foreground: #475569;    /* gray-700 */
  --sidebar-primary: #465fff;     /* brand-500 */
  --sidebar-primary-foreground: #ffffff;
- --sidebar-accent: #f2f4f7;      /* gray-100 hover */
- --sidebar-accent-foreground: #101828; /* gray-900 */
- --sidebar-border: #e4e7ec;      /* gray-200 */
+ --sidebar-accent: #f1f4fc;      /* gray-100 hover */
+ --sidebar-accent-foreground: #0f172a; /* gray-900 */
+ --sidebar-border: #e2e8f0;      /* gray-200 */
  --sidebar-ring: #465fff;
 
  color-scheme: light;
+
+ /* Azure Ocean extras */
+ --ao-text-secondary: #475569;
+ --ao-elevated: #ffffff;
+ --ao-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(70 95 255 / 0.05);
+ --ao-shadow-md: 0 4px 6px -2px rgb(15 23 42 / 0.04), 0 12px 24px -8px rgb(70 95 255 / 0.10);
+ --ao-page-bg: radial-gradient(1200px 600px at 100% -10%, rgb(129 140 248 / 0.16), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgb(14 165 233 / 0.10), transparent 55%), linear-gradient(180deg, #f5f7fe 0%, #f1f4fc 100%);
 }
 
 /* ============================================================
@@ -2284,11 +2305,11 @@ div[style*="z-index: 9999"].fixed.inset-0 {
   --popover-foreground: #0f172a;
   --primary: #465fff;
   --primary-foreground: #ffffff;
-  --secondary: #ecf3ff;
-  --secondary-foreground: #2a31d8;
-  --muted: #f2f4f7;
-  --muted-foreground: #475467;
-  --accent: #3641f5;
+  --secondary: #f8fafc;
+  --secondary-foreground: #475569;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #6366f1;
   --accent-foreground: #ffffff;
   --destructive: #f04438;
   --destructive-foreground: #ffffff;
@@ -2624,4 +2645,152 @@ div[style*="z-index: 9999"].fixed.inset-0 {
 .dark .salfanet-monitoring-card {
  background-color: #162238;
  border-color: #314560;
+}
+
+/* =====================================================================
+  AZURE OCEAN — utility layer (see docs/AZURE_OCEAN_DESIGN_SYSTEM.md)
+  Every value here reads the theme tokens, so light and dark stay in step.
+  ===================================================================== */
+
+body {
+ background: var(--ao-page-bg);
+ background-attachment: fixed;
+ font-family: var(--font-sans);
+ font-feature-settings: "cv11", "ss01";
+}
+
+.salfanet-portal-header {
+ background-color: color-mix(in srgb, var(--background) 82%, transparent);
+ backdrop-filter: saturate(1.4) blur(12px);
+ -webkit-backdrop-filter: saturate(1.4) blur(12px);
+}
+.salfanet-portal-sidebar {
+ box-shadow: none;
+}
+.dark .salfanet-monitoring-card {
+ background-color: var(--card);
+ border-color: var(--border);
+}
+
+@utility ao-gradient-primary {
+ background-image: linear-gradient(135deg, #465fff 0%, #6366f1 100%);
+}
+@utility ao-gradient-ocean {
+ background-image: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+}
+@utility ao-text-secondary {
+ color: var(--ao-text-secondary);
+}
+@utility ao-shadow-sm {
+ box-shadow: var(--ao-shadow-sm);
+}
+@utility ao-shadow-md {
+ box-shadow: var(--ao-shadow-md);
+}
+
+/* Surface card: white on the soft page background, navy in dark mode. */
+@utility ao-card {
+ background-color: var(--card);
+ color: var(--card-foreground);
+ border: 1px solid var(--border);
+ border-radius: 1.125rem;
+ box-shadow: var(--ao-shadow-sm);
+}
+
+/* Active navigation pill. */
+@utility ao-nav-active {
+ background-image: linear-gradient(135deg, #465fff 0%, #6366f1 100%);
+ color: #ffffff;
+ box-shadow: 0 6px 16px -6px rgb(70 95 255 / 0.55);
+}
+
+/* Welcome banner with a quiet wave on the right. */
+.ao-hero {
+ position: relative;
+ overflow: hidden;
+ background-color: var(--card);
+ background-image:
+  radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, #6366f1 16%, transparent), transparent 70%),
+  radial-gradient(380px 200px at 85% 120%, color-mix(in srgb, #0ea5e9 14%, transparent), transparent 70%);
+}
+.ao-hero::after {
+ content: "";
+ position: absolute;
+ inset: auto -10% -55% 40%;
+ height: 160%;
+ border-radius: 9999px;
+ border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+ box-shadow: 0 0 0 28px color-mix(in srgb, var(--primary) 5%, transparent), 0 0 0 64px color-mix(in srgb, var(--primary) 3%, transparent);
+ pointer-events: none;
+}
+
+/* StatCard tones: pastel in light mode, tinted navy in dark mode. */
+.ao-tone-blue    { --ao-tone: #465fff; }
+.ao-tone-emerald { --ao-tone: #10b981; }
+.ao-tone-red     { --ao-tone: #ef4444; }
+.ao-tone-violet  { --ao-tone: #8b5cf6; }
+.ao-tone-amber   { --ao-tone: #f59e0b; }
+.ao-tone-sky     { --ao-tone: #0ea5e9; }
+.ao-tone-slate   { --ao-tone: #64748b; }
+
+.ao-stat {
+ background-color: var(--card);
+ background-image: linear-gradient(140deg, color-mix(in srgb, var(--ao-tone) 9%, var(--card)) 0%, var(--card) 70%);
+ border: 1px solid color-mix(in srgb, var(--ao-tone) 16%, var(--border));
+}
+.dark .ao-stat {
+ background-image: linear-gradient(140deg, color-mix(in srgb, var(--ao-tone) 16%, var(--card)) 0%, var(--card) 75%);
+ border-color: color-mix(in srgb, var(--ao-tone) 26%, var(--border));
+}
+.ao-tone-icon {
+ background-color: color-mix(in srgb, var(--ao-tone) 14%, transparent);
+ color: var(--ao-tone);
+}
+.dark .ao-tone-icon {
+ background-color: color-mix(in srgb, var(--ao-tone) 22%, transparent);
+ color: color-mix(in srgb, var(--ao-tone) 70%, #ffffff);
+}
+.ao-tone-text { color: var(--ao-tone); }
+.dark .ao-tone-text { color: color-mix(in srgb, var(--ao-tone) 70%, #ffffff); }
+.ao-tone-watermark {
+ color: var(--ao-tone);
+ opacity: 0.09;
+}
+.dark .ao-tone-watermark { opacity: 0.14; }
+
+/* Tables: soft header, consistent padding, hover. Opt-in via .ao-table
+   and applied to the shared table components. */
+.ao-table thead th {
+ background-color: color-mix(in srgb, var(--muted) 85%, transparent);
+ color: var(--muted-foreground);
+ font-weight: 600;
+ font-size: 0.75rem;
+}
+.ao-table tbody tr {
+ transition: background-color 150ms ease-out;
+}
+.ao-table tbody tr:hover {
+ background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+
+/* Focus ring shared by custom controls. */
+.ao-focus:focus-visible {
+ outline: 2px solid var(--ring);
+ outline-offset: 2px;
+}
+
+/* Status filter chips wrap on narrow screens instead of scrolling sideways. */
+.ao-chip-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+ }
 }

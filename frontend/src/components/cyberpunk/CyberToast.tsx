@@ -125,59 +125,32 @@ interface CyberToastItemProps {
 
 function CyberToastItem({ toast, onClose }: CyberToastItemProps) {
   const config = {
-    success: {
-      icon: CheckCircle,
-      color: 'text-green-400',
-      border: 'border-green-500/50',
-      bg: 'from-green-500/10 to-transparent',
-      glow: 'shadow-md shadow-green-500/20',
-    },
-    error: {
-      icon: AlertCircle,
-      color: 'text-red-400',
-      border: 'border-red-500/50',
-      bg: 'from-red-500/10 to-transparent',
-      glow: 'shadow-md shadow-red-500/20',
-    },
-    warning: {
-      icon: AlertTriangle,
-      color: 'text-orange-400',
-      border: 'border-orange-500/50',
-      bg: 'from-orange-500/10 to-transparent',
-      glow: 'shadow-md shadow-orange-500/20',
-    },
-    info: {
-      icon: Info,
-      color: 'text-brand-600 dark:text-brand-400',
-      border: 'border-brand-500/50',
-      bg: 'from-brand-500/10 to-transparent',
-      glow: 'shadow-md shadow-brand-500/20',
-    },
+    success: { icon: CheckCircle, color: 'ao-tone-emerald', bar: 'bg-emerald-500' },
+    error: { icon: AlertCircle, color: 'ao-tone-red', bar: 'bg-red-500' },
+    warning: { icon: AlertTriangle, color: 'ao-tone-amber', bar: 'bg-amber-500' },
+    info: { icon: Info, color: 'ao-tone-blue', bar: 'bg-primary' },
   };
 
-  const { icon: Icon, color, border, bg, glow } = config[toast.type];
+  const { icon: Icon, color, bar } = config[toast.type];
+
 
   return (
     <div
       className={cn(
         'pointer-events-auto relative overflow-hidden',
-        'bg-background/95 rounded-xl',
-        'border-2',
-        border,
-        glow,
-        'animate-in slide-in-from-right-full fade-in duration-300'
+        'bg-card text-card-foreground rounded-2xl',
+        'border border-border',
+        'shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)]',
+        'animate-in slide-in-from-right-full fade-in duration-200'
       )}
     >
-      {/* Gradient background */}
-      <div className={cn('absolute inset-0 bg-gradient-to-r opacity-50', bg)} />
-      
       {/* Content */}
       <div className="relative flex items-start gap-3 p-4">
-        <div className={cn('flex-shrink-0 mt-0.5', color)}>
-          <Icon className="w-5 h-5" />
+        <div className={cn('flex-shrink-0 p-1.5 rounded-lg ao-tone-icon', color)}>
+          <Icon className="w-4 h-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-foreground">{toast.title}</p>
+          <p className="text-sm font-semibold text-foreground">{toast.title}</p>
           {toast.description && (
             <p className="text-xs text-muted-foreground mt-1">{toast.description}</p>
           )}
@@ -198,11 +171,7 @@ function CyberToastItem({ toast, onClose }: CyberToastItemProps) {
       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-muted/50">
         <div
           className={cn(
-            'h-full bg-gradient-to-r',
-            toast.type === 'success' && 'from-green-400 to-green-500',
-            toast.type === 'error' && 'from-red-400 to-red-500',
-            toast.type === 'warning' && 'from-orange-400 to-orange-500',
-            toast.type === 'info' && 'from-brand-400 to-brand-500',
+            'h-full', bar,
             'animate-shrink-width'
           )}
           style={{
@@ -225,33 +194,13 @@ function CyberConfirmModal({ options, onClose }: CyberConfirmModalProps) {
   const { title, message, confirmText = 'Konfirmasi', cancelText = 'Batal', variant = 'warning' } = options;
 
   const variantConfig = {
-    danger: {
-      icon: AlertCircle,
-      iconColor: 'text-red-400',
-      border: 'border-red-500/40',
-      glow: 'shadow-md shadow-red-500/20',
-      confirmBg: 'bg-red-600 hover:bg-red-700 shadow-md shadow-red-500/40',
-      titleColor: 'text-red-400',
-    },
-    warning: {
-      icon: AlertTriangle,
-      iconColor: 'text-orange-400',
-      border: 'border-orange-500/40',
-      glow: 'shadow-md shadow-orange-500/40',
-      confirmBg: 'bg-orange-600 hover:bg-orange-700 shadow-md shadow-orange-500/40',
-      titleColor: 'text-orange-400',
-    },
-    info: {
-      icon: ShieldAlert,
-      iconColor: 'text-brand-600 dark:text-brand-400',
-      border: 'border-brand-500/40',
-      glow: 'shadow-lg shadow-brand-500/15',
-      confirmBg: 'bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-500/40',
-      titleColor: 'text-brand-600 dark:text-brand-400',
-    },
+    danger: { icon: AlertCircle, tone: 'ao-tone-red', confirmBg: 'bg-red-600 hover:bg-red-700' },
+    warning: { icon: AlertTriangle, tone: 'ao-tone-amber', confirmBg: 'bg-amber-600 hover:bg-amber-700' },
+    info: { icon: ShieldAlert, tone: 'ao-tone-blue', confirmBg: 'ao-gradient-primary hover:brightness-110' },
   };
 
-  const { icon: Icon, iconColor, border, glow, confirmBg, titleColor } = variantConfig[variant];
+  const { icon: Icon, tone, confirmBg } = variantConfig[variant];
+
 
   // Trap focus and allow Esc key
   React.useEffect(() => {
@@ -268,23 +217,22 @@ function CyberConfirmModal({ options, onClose }: CyberConfirmModalProps) {
       onClick={(e) => { if (e.target === e.currentTarget) onClose(false); }}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" />
 
       {/* Modal */}
       <div
         className={cn(
-          'relative z-10 w-full max-w-sm rounded-2xl border-2 p-6',
-          'bg-card dark:bg-card/95',
-          border, glow,
+          'relative z-10 w-full max-w-sm rounded-[20px] border border-border p-6',
+          'bg-card text-card-foreground shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]',
           'animate-in fade-in zoom-in-95 duration-200'
         )}
       >
         {/* Icon + Title */}
         <div className="flex items-center gap-3 mb-3">
-          <div className={cn('p-2.5 rounded-xl bg-card/40', iconColor)}>
+          <div className={cn('p-2.5 rounded-xl ao-tone-icon', tone)}>
             <Icon className="w-5 h-5" />
           </div>
-          <h3 className={cn('text-base font-bold', titleColor)}>{title}</h3>
+          <h3 className="text-base font-semibold text-foreground">{title}</h3>
         </div>
 
         {/* Message */}
@@ -294,14 +242,14 @@ function CyberConfirmModal({ options, onClose }: CyberConfirmModalProps) {
         <div className="flex gap-3 justify-end">
           <button
             onClick={() => onClose(false)}
-            className="px-4 py-2 text-sm font-semibold rounded-xl border border-border dark:border-white/20 text-muted-foreground dark:text-muted-foreground/80 hover:border-foreground/40 dark:hover:border-border hover:text-foreground dark:hover:text-white hover:bg-muted dark:hover:bg-card/40 transition"
+            className="min-h-10 px-4 py-2 text-sm font-semibold rounded-xl border border-border bg-card text-foreground hover:border-primary/40 hover:text-primary transition-colors"
           >
             {cancelText}
           </button>
           <button
             onClick={() => onClose(true)}
             className={cn(
-              'px-4 py-2 text-sm font-semibold rounded-xl text-white transition',
+              'min-h-10 px-4 py-2 text-sm font-semibold rounded-xl text-white transition',
               confirmBg
             )}
           >
@@ -327,49 +275,29 @@ interface CyberAlertProps {
 
 function CyberAlert({ type, title, description, onClose, className }: CyberAlertProps) {
   const config = {
-    success: {
-      icon: CheckCircle,
-      color: 'text-green-400',
-      border: 'border-green-500/30',
-      bg: 'bg-green-500/5',
-    },
-    error: {
-      icon: AlertCircle,
-      color: 'text-red-400',
-      border: 'border-red-500/30',
-      bg: 'bg-red-500/5',
-    },
-    warning: {
-      icon: AlertTriangle,
-      color: 'text-orange-400',
-      border: 'border-orange-500/30',
-      bg: 'bg-orange-500/5',
-    },
-    info: {
-      icon: Info,
-      color: 'text-brand-600 dark:text-brand-400',
-      border: 'border-brand-500/30',
-      bg: 'bg-brand-500/5',
-    },
+    success: { icon: CheckCircle, tone: 'ao-tone-emerald' },
+    error: { icon: AlertCircle, tone: 'ao-tone-red' },
+    warning: { icon: AlertTriangle, tone: 'ao-tone-amber' },
+    info: { icon: Info, tone: 'ao-tone-blue' },
   };
 
-  const { icon: Icon, color, border, bg } = config[type];
+  const { icon: Icon, tone } = config[type];
+
 
   return (
     <div
       className={cn(
-        'relative rounded-xl border-2 p-4',
-        border,
-        bg,
+        'relative rounded-2xl p-4 ao-stat',
+        tone,
         className
       )}
     >
       <div className="flex items-start gap-3">
-        <div className={cn('flex-shrink-0 mt-0.5', color)}>
+        <div className="flex-shrink-0 mt-0.5 ao-tone-text">
           <Icon className="w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className={cn('text-sm font-bold', color)}>{title}</p>
+          <p className="text-sm font-semibold text-foreground">{title}</p>
           {description && (
             <p className="text-sm text-muted-foreground mt-1">{description}</p>
           )}

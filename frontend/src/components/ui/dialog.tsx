@@ -38,7 +38,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md",
+        "fixed inset-0 z-[9999] bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm",
         "data-[state=open]:animate-in data-[state=closed]:animate-out",
         "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         className
@@ -65,12 +65,12 @@ function DialogContent({
         className={cn(
           "relative pointer-events-auto",
             "w-full max-w-[calc(100%-2rem)] sm:max-w-lg max-h-[90vh] overflow-y-auto",
-            "grid gap-0 p-0 rounded-xl flex-col flex",
-            "bg-card",
-            "border-2 border-cyan-500/20",
-            "shadow-xl",
+            "grid gap-0 p-0 rounded-[20px] flex-col flex",
+            "bg-card text-card-foreground",
+            "border border-border",
+            "shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]",
             // Animation
-            "duration-300",
+            "duration-200",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -81,8 +81,6 @@ function DialogContent({
         )}
         {...props}
       >
-        {/* Top accent line */}
-        <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-primary dark:via-cyan-400 to-transparent" />
         
         {children}
         
@@ -92,10 +90,10 @@ function DialogContent({
             className={cn(
               "absolute top-4 right-4 rounded-lg p-2",
               "text-muted-foreground hover:text-primary",
-              "bg-muted/50 hover:bg-muted dark:hover:bg-cyan-500/20",
-              "border border-border hover:border-primary/50 dark:hover:border-cyan-400/50",
-              "ring-offset-background transition duration-200",
-              "focus:ring-2 focus:ring-primary/50 dark:focus:ring-cyan-400/50 focus:outline-hidden",
+              "bg-transparent hover:bg-muted",
+              "border border-transparent",
+              "ring-offset-background transition-colors duration-150",
+              "focus-visible:ring-2 focus-visible:ring-ring/50 focus:outline-hidden",
               "disabled:pointer-events-none",
               "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
             )}

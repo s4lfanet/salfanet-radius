@@ -26,18 +26,23 @@ function useResponsiveHeight(defaultHeight: number): number {
 }
 
 // Color palettes
+// Azure Ocean palette (docs/AZURE_OCEAN_DESIGN_SYSTEM.md).
 const COLORS = {
-  primary: '#0d9488',
+  primary: '#465fff',
   secondary: '#6366f1',
-  success: '#22c55e',
+  success: '#10b981',
   warning: '#f59e0b',
   danger: '#ef4444',
-  info: '#3b82f6',
+  info: '#0ea5e9',
   purple: '#8b5cf6',
   pink: '#ec4899',
 };
 
-const PIE_COLORS = ['#0d9488', '#6366f1', '#f59e0b', '#ef4444', '#22c55e', '#8b5cf6'];
+const PIE_COLORS = ['#465fff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#0ea5e9'];
+
+// Grid and axis read the theme so they stay visible in both modes.
+const GRID_STROKE = 'var(--border)';
+const AXIS_TICK = { fontSize: 11, fill: 'var(--muted-foreground)' };
 
 // Types
 export interface ChartData {
@@ -70,7 +75,7 @@ interface CustomTooltipProps {
 const CustomTooltip = ({ active, payload, label, valuePrefix = '', valueSuffix = '' }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-card border border-border rounded-lg shadow-lg p-2">
+      <div className="bg-popover text-popover-foreground border border-border rounded-xl shadow-[0_12px_32px_-12px_rgb(15_23_42/0.35)] px-3 py-2">
         <p className="text-xs font-medium text-foreground mb-1">{label}</p>
         {payload.map((entry: TooltipPayloadEntry, index: number) => (
           <p key={index} className="text-xs" style={{ color: entry.color }}>
@@ -102,9 +107,9 @@ export function RevenueLineChart({ data, loading, height = 250, dataKey = 'reven
             <stop offset="95%" stopColor={COLORS.primary} stopOpacity={0}/>
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} vertical={false} />
-        <XAxis dataKey="month" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-        <YAxis tickFormatter={formatCurrency} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
+        <XAxis dataKey="month" tick={AXIS_TICK} tickLine={false} axisLine={false} />
+        <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip valuePrefix="Rp " />} />
         <Area
           type="monotone"
@@ -133,10 +138,10 @@ export function CategoryBarChart({ data, loading, height = 250, dataKey = 'amoun
   return (
     <ResponsiveContainer width="100%" height={h}>
       <BarChart data={data} margin={{ top: 5, right: 5, left: -15, bottom: 30 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
         <XAxis
           dataKey={nameKey}
-          tick={{ fontSize: 10 }}
+          tick={AXIS_TICK}
           tickLine={false}
           axisLine={false}
           angle={-25}
@@ -144,7 +149,7 @@ export function CategoryBarChart({ data, loading, height = 250, dataKey = 'amoun
           height={60}
           interval={0}
         />
-        <YAxis tickFormatter={formatCurrency} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip valuePrefix="Rp " />} />
         <Bar dataKey={dataKey} fill={COLORS.primary} radius={[4, 4, 0, 0]} name="Jumlah" />
       </BarChart>
@@ -176,6 +181,8 @@ export function UserStatusPieChart({ data, loading, height = 200 }: UserStatusPi
           nameKey="name"
           label={({ name, percent }: PieLabelRenderProps) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}
           labelLine={false}
+          stroke="var(--card)"
+          strokeWidth={2}
         >
           {data.map((entry, index) => (
             <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
@@ -198,9 +205,9 @@ export function UserGrowthChart({ data, loading, height = 200 }: UserGrowthChart
   return (
     <ResponsiveContainer width="100%" height={h}>
       <LineChart data={data} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} vertical={false} />
-        <XAxis dataKey="month" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-        <YAxis tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
+        <XAxis dataKey="month" tick={AXIS_TICK} tickLine={false} axisLine={false} />
+        <YAxis tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip />} />
         <Line
           type="monotone"
@@ -234,8 +241,8 @@ export function VoucherSalesChart({ data, loading, height = 200 }: VoucherSalesC
   return (
     <ResponsiveContainer width="100%" height={h}>
       <BarChart data={data} layout="vertical" margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} horizontal={false} />
-        <XAxis type="number" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} horizontal={false} />
+        <XAxis type="number" tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <YAxis dataKey="profile" type="category" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} width={60} />
         <Tooltip content={<CustomTooltip />} />
         <Bar dataKey="sold" fill={COLORS.info} radius={[0, 4, 4, 0]} name="Terjual" />
@@ -309,9 +316,9 @@ export function SessionsChart({ data, loading, height = 200 }: SessionsChartProp
             <stop offset="95%" stopColor={COLORS.warning} stopOpacity={0}/>
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} vertical={false} />
-        <XAxis dataKey="time" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-        <YAxis tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
+        <XAxis dataKey="time" tick={AXIS_TICK} tickLine={false} axisLine={false} />
+        <YAxis tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip />} />
         <Area type="monotone" dataKey="pppoe" stroke={COLORS.primary} fill="url(#pppoeGradient)" strokeWidth={3} name="PPPoE" />
         <Area type="monotone" dataKey="hotspot" stroke={COLORS.warning} fill="url(#hotspotGradient)" strokeWidth={3} name="Hotspot" />
@@ -347,9 +354,9 @@ export function BandwidthChart({ data, loading, height = 200 }: BandwidthChartPr
             <stop offset="95%" stopColor={COLORS.info} stopOpacity={0}/>
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} vertical={false} />
-        <XAxis dataKey="time" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-        <YAxis tickFormatter={formatBandwidth} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
+        <XAxis dataKey="time" tick={AXIS_TICK} tickLine={false} axisLine={false} />
+        <YAxis tickFormatter={formatBandwidth} tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip formatter={(value) => [formatBandwidth(Number(value) ?? 0), '']} />
         <Area type="monotone" dataKey="upload" stroke={COLORS.success} fill="url(#uploadGradient)" strokeWidth={3} name="Upload" />
         <Area type="monotone" dataKey="download" stroke={COLORS.info} fill="url(#downloadGradient)" strokeWidth={3} name="Download" />
@@ -370,14 +377,114 @@ export function IncomeExpenseChart({ data, loading, height = 250 }: IncomeExpens
   return (
     <ResponsiveContainer width="100%" height={h}>
       <BarChart data={data} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#9ca3af" opacity={0.3} vertical={false} />
-        <XAxis dataKey="month" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-        <YAxis tickFormatter={formatCurrency} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} vertical={false} />
+        <XAxis dataKey="month" tick={AXIS_TICK} tickLine={false} axisLine={false} />
+        <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip valuePrefix="Rp " />} />
         <Legend wrapperStyle={{ fontSize: '10px' }} />
         <Bar dataKey="income" fill={COLORS.success} radius={[4, 4, 0, 0]} name="Pemasukan" />
         <Bar dataKey="expense" fill={COLORS.danger} radius={[4, 4, 0, 0]} name="Pengeluaran" />
       </BarChart>
     </ResponsiveContainer>
+  );
+}
+
+// ==================== REVENUE TREND (Azure Ocean area) ====================
+interface RevenueTrendChartProps extends BaseChartProps {
+  xKey?: string;
+  series?: { key: string; name: string; color: string }[];
+}
+
+/** Smooth area chart with a soft gradient fill; used on dashboards. */
+export function RevenueTrendChart({
+  data,
+  loading,
+  height = 240,
+  xKey = 'month',
+  series = [
+    { key: 'income', name: 'Pemasukan', color: COLORS.primary },
+    { key: 'expense', name: 'Pengeluaran', color: COLORS.danger },
+  ],
+}: RevenueTrendChartProps) {
+  const h = useResponsiveHeight(height);
+  if (loading) return <div className="flex items-center justify-center" style={{ height: h }}><span className="text-xs text-muted-foreground">Memuat...</span></div>;
+  if (!data || data.length === 0) return <div className="flex items-center justify-center" style={{ height: h }}><span className="text-xs text-muted-foreground">Belum ada data</span></div>;
+
+  return (
+    <ResponsiveContainer width="100%" height={h}>
+      <AreaChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+        <defs>
+          {series.map((s) => (
+            <linearGradient key={s.key} id={`ao-fill-${s.key}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={s.color} stopOpacity={0.28} />
+              <stop offset="100%" stopColor={s.color} stopOpacity={0.02} />
+            </linearGradient>
+          ))}
+        </defs>
+        <CartesianGrid strokeDasharray="4 4" stroke={GRID_STROKE} vertical={false} />
+        <XAxis dataKey={xKey} tick={AXIS_TICK} tickLine={false} axisLine={false} />
+        <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} width={48} />
+        <Tooltip content={<CustomTooltip valuePrefix="Rp " />} cursor={{ stroke: 'var(--primary)', strokeOpacity: 0.25 }} />
+        {series.length > 1 && <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '12px', color: 'var(--muted-foreground)' }} />}
+        {series.map((s) => (
+          <Area
+            key={s.key}
+            type="monotone"
+            dataKey={s.key}
+            name={s.name}
+            stroke={s.color}
+            strokeWidth={2.5}
+            fill={`url(#ao-fill-${s.key})`}
+            dot={{ r: 3, strokeWidth: 2, fill: 'var(--card)' }}
+            activeDot={{ r: 5, strokeWidth: 2, fill: 'var(--card)' }}
+          />
+        ))}
+      </AreaChart>
+    </ResponsiveContainer>
+  );
+}
+
+// ==================== STATUS DONUT (center total + legend) ====================
+interface StatusDonutProps extends BaseChartProps {
+  centerLabel?: string;
+  colors?: Record<string, string>;
+}
+
+export function StatusDonut({ data, loading, height = 200, centerLabel = 'Total', colors = {} }: StatusDonutProps) {
+  if (loading) return <div className="flex items-center justify-center" style={{ height }}><span className="text-xs text-muted-foreground">Memuat...</span></div>;
+  if (!data || data.length === 0) return <div className="flex items-center justify-center" style={{ height }}><span className="text-xs text-muted-foreground">Belum ada data</span></div>;
+  const total = data.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
+  const colorOf = (name: string, i: number) => colors[name] || PIE_COLORS[i % PIE_COLORS.length];
+
+  return (
+    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+      <div className="relative shrink-0" style={{ width: height, height }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="68%" outerRadius="100%" paddingAngle={2} stroke="var(--card)" strokeWidth={2} startAngle={90} endAngle={-270}>
+              {data.map((d, i) => <Cell key={String(d.name)} fill={colorOf(String(d.name), i)} />)}
+            </Pie>
+            <Tooltip formatter={(value) => [(Number(value) ?? 0).toLocaleString('id-ID'), 'Pelanggan']} />
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-2xl font-bold tabular-nums text-foreground">{total.toLocaleString('id-ID')}</span>
+          <span className="text-xs text-muted-foreground">{centerLabel}</span>
+        </div>
+      </div>
+      <ul className="w-full min-w-0 flex-1 divide-y divide-border">
+        {data.map((d, i) => {
+          const v = Number(d.value) || 0;
+          return (
+            <li key={String(d.name)} className="flex items-center gap-2.5 py-2 text-sm">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: colorOf(String(d.name), i) }} />
+              <span className="min-w-0 flex-1 truncate text-foreground">{String(d.name)}</span>
+              <span className="font-semibold tabular-nums text-foreground">{v.toLocaleString('id-ID')}</span>
+              <span className="w-12 text-right text-xs tabular-nums text-muted-foreground">{total ? ((v / total) * 100).toFixed(1) : '0'}%</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

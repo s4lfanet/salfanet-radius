@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Outfit } from "next/font/google";
+import { Geist, Geist_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ClientProviders } from "@/components/client-providers";
 import { QueryProvider } from "@/components/providers/QueryProvider";
@@ -17,6 +17,13 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   preload: false,
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const outfit = Outfit({
@@ -80,10 +87,14 @@ if ('serviceWorker' in navigator) {
 const themeScript = `(() => {
   try {
     const stored = localStorage.getItem('theme');
+    const mode = stored === 'light' || stored === 'dark' ? stored : 'system';
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = stored || (prefersDark ? 'dark' : 'light');
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.documentElement.dataset.theme = theme;
+    const theme = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.dataset.theme = theme;
+    root.dataset.themeMode = mode;
+    root.style.colorScheme = theme;
   } catch (_) {
     // no-op
   }
@@ -102,7 +113,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/api/pwa/icon?size=180&maskable=1" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased`}
+        className={`${jakarta.variable} ${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased`}
       >
         <QueryProvider>
           {children}
