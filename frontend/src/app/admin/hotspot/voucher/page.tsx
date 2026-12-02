@@ -552,7 +552,7 @@ export default function HotspotVoucherPage() {
     <div className="bg-background relative">
       {/* ─── Delete Progress Overlay ─── */}
       {deleteOverlay.open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
           <div className="bg-card border border-red-500/60 rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 shadow-md shadow-red-500/40">
             <div className="flex justify-center mb-5">
               {deleteOverlay.phase === 'done' ? (
@@ -599,7 +599,7 @@ export default function HotspotVoucherPage() {
       )}
       {/* ─── Generate Progress Overlay ─── */}
       {genOverlay.open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
           <div className="bg-card border border-border rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 ">
             {/* Icon */}
             <div className="flex justify-center mb-5">
@@ -919,7 +919,7 @@ export default function HotspotVoucherPage() {
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
           <div className="relative col-span-2 sm:col-span-1">
             <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
-            <input type="text" placeholder={t('common.search')} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-7 pr-6 py-1.5 text-xs bg-muted border border-border rounded focus:outline-none focus:ring-1 focus:ring-primary/40" />
+            <input type="text" placeholder={t('common.search')} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-7 pr-6 py-1.5 text-xs bg-card border border-border rounded focus:outline-none focus:ring-4 focus:ring-primary/15 hover:border-primary/40" />
             {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"><X className="h-3 w-3" /></button>}
           </div>
           <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.profiles')}</option><option value="all">{t('common.all')} {t('nav.profiles')}</option>{profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
@@ -938,9 +938,9 @@ export default function HotspotVoucherPage() {
             {selectedVouchers.length > 0 && (
               <>
                 <button onClick={handleDeleteSelected} disabled={deletingVouchers} className="px-2 py-1 text-[11px] bg-destructive text-destructive-foreground rounded flex items-center gap-0.5">{deletingVouchers ? <Loader2 className="h-2.5 w-2.5 animate-spin" /> : <Trash2 className="h-2.5 w-2.5" />}{t('common.delete')} ({selectedVouchers.length})</button>
-                <button onClick={openEditBatch} className="px-2 py-1 text-[11px] bg-primary text-primary-foreground rounded flex items-center gap-0.5"><Pencil className="h-2.5 w-2.5" />Edit ({selectedVouchers.length})</button>
+                <button onClick={openEditBatch} className="px-2 py-1 text-[11px] ao-gradient-primary text-white rounded flex items-center gap-0.5"><Pencil className="h-2.5 w-2.5" />Edit ({selectedVouchers.length})</button>
                 <button onClick={handleSendWhatsApp} className="px-2 py-1 text-[11px] bg-success text-success-foreground rounded flex items-center gap-0.5"><MessageCircle className="h-2.5 w-2.5" />WA ({selectedVouchers.length})</button>
-                <button onClick={handlePrintSelected} className="px-2 py-1 text-[11px] bg-primary text-white rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />{t('common.print')} ({selectedVouchers.length})</button>
+                <button onClick={handlePrintSelected} className="px-2 py-1 text-[11px] ao-gradient-primary text-white rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />{t('common.print')} ({selectedVouchers.length})</button>
               </>
             )}
             {filterBatch && filterBatch !== 'all' && <button onClick={handlePrintBatch} className="px-2 py-1 text-[11px] bg-muted-foreground text-background rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />Batch</button>}

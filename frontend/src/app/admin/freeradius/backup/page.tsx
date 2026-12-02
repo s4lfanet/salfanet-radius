@@ -215,7 +215,7 @@ export default function FreeRADIUSBackupPage() {
                 <button
                     onClick={handleBackup}
                     disabled={running}
-                    className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium whitespace-nowrap truncate overflow-hidden"
+                    className="flex items-center gap-2 px-4 py-2 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium whitespace-nowrap truncate overflow-hidden"
                 >
                     {running ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
                     {running ? 'Membuat backup...' : 'Buat Backup'}

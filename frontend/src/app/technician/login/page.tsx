@@ -140,7 +140,7 @@ export default function TechnicianLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground text-sm font-semibold rounded-lg transition shadow-sm flex items-center justify-center gap-2"
+              className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" />Memproses...</>

@@ -274,7 +274,7 @@ export default function GenieACSTasksPage() {
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg disabled:opacity-50 transition-colors"
+              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 transition-colors"
             >
               <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
               {t('common.refresh')}

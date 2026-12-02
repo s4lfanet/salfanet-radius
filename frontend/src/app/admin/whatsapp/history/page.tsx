@@ -87,7 +87,7 @@ export default function WhatsAppHistoryPage() {
     let responseData;
     try { responseData = JSON.parse(viewingItem.response); } catch { responseData = viewingItem.response; }
     return createPortal(
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setViewingItem(null)}>
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setViewingItem(null)}>
         <div className="bg-card border border-border dark:border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
             <h2 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">{t('whatsapp.messageDetail')}</h2>
@@ -217,7 +217,7 @@ export default function WhatsAppHistoryPage() {
                 />
                 <button
                   onClick={handleSearch}
-                  className="h-7 px-2.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs rounded transition-colors"
+                  className="h-7 px-2.5 ao-gradient-primary hover:brightness-110 text-white text-xs rounded transition-colors"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />

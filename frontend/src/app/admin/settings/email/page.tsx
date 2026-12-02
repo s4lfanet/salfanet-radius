@@ -739,7 +739,7 @@ export default function EmailSettingsPage() {
                     <button
                       onClick={handleTest}
                       disabled={testing || !settings.enabled}
-                      className="px-4 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground text-white rounded disabled:opacity-50 flex items-center gap-2"
+                      className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50 flex items-center gap-2"
                     >
                       {testing ? (
                         <>
@@ -764,7 +764,7 @@ export default function EmailSettingsPage() {
                   <button
                     onClick={handleSave}
                     disabled={saving}
-                    className="px-4 py-2 text-sm bg-primary hover:bg-primary/90 text-white rounded disabled:opacity-50 flex items-center gap-2"
+                    className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50 flex items-center gap-2"
                   >
                     {saving ? (
                       <>
@@ -978,7 +978,7 @@ function TemplatesTab({
       {/* Preview Modal */}
       {showPreview && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" onClick={() => setShowPreview(false)}>
-          <div className="bg-card rounded-lg shadow-2xl max-w-[calc(100%-2rem)] sm:max-w-4xl w-full max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-4xl w-full max-h-[90vh] flex flex-col border border-border" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
               <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 <Eye className="w-5 h-5" />
@@ -1148,7 +1148,7 @@ function TemplateEditor({ type, template, config, savingTemplate, handleUpdateTe
             <button
               onClick={() => onPreview(htmlBody)}
               disabled={!htmlBody}
-              className="px-4 py-2 text-sm font-medium rounded transition-colors flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white disabled:opacity-50 disabled:text-muted-foreground disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium rounded transition-colors flex items-center gap-2 ao-gradient-primary hover:brightness-110 text-white disabled:opacity-50 disabled:text-muted-foreground disabled:cursor-not-allowed"
             >
               <Eye className="w-4 h-4" />
               Preview HTML
@@ -1276,7 +1276,7 @@ function HistoryTab() {
           <button
             onClick={fetchHistory}
             disabled={loading}
-            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors disabled:opacity-50 flex items-center gap-2 text-sm"
+            className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:bg-primary-dark transition-colors disabled:opacity-50 flex items-center gap-2 text-sm"
           >
             <Loader2 className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -1423,7 +1423,7 @@ function HistoryTab() {
 
     {/* Email Detail Modal */}
     {viewingEmail && createPortal(
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setViewingEmail(null)}>
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setViewingEmail(null)}>
         <div className="bg-card border border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-3xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
             <h2 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 truncate pr-4">{viewingEmail.subject}</h2>

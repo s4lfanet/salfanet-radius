@@ -466,8 +466,8 @@ export default function ODCsPage() {
 
         {/* Fiber detail: splices + splitter per ODC */}
         {fiberDetailOdc && (
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-card rounded-xl shadow-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-3xl max-h-[85vh] overflow-y-auto border border-border">
               <div className="flex items-center justify-between p-4 border-b border-border sticky top-0 bg-card z-10">
                 <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                   <Activity className="h-4 w-4 text-cyan-600" />

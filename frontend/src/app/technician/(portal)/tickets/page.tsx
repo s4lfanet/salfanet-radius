@@ -371,7 +371,7 @@ export default function TechnicianTicketsPage() {
       )}
 
       {detailTicket && (
-        <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/60 sm:items-center sm:p-4" onClick={closeDetail}>
+        <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-950/45 dark:bg-black/60 sm:items-center sm:p-4" onClick={closeDetail}>
           <div
             role="dialog"
             aria-modal="true"

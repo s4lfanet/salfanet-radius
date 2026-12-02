@@ -157,7 +157,7 @@ export default function AreasPage() {
                   setEditingArea(null);
                   setIsDialogOpen(true);
                 }}
-                className="inline-flex items-center px-3 py-1.5 text-xs bg-primary hover:bg-primary/90 text-white rounded"
+                className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded"
               >
                 <Plus className="h-3 w-3 mr-1" />
                 {t('pppoe.addArea')}

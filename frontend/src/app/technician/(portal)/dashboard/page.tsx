@@ -210,7 +210,7 @@ export default function TechnicianDashboardPage() {
                   <button
                     onClick={() => handleAction(ticket.id, 'claim')}
                     disabled={actionLoading === ticket.id}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:brightness-110 transition disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-2 ao-gradient-primary text-white text-sm font-semibold rounded-xl hover:brightness-110 transition disabled:opacity-50"
                   >
                     {actionLoading === ticket.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                     {t('technician.takeTask')}

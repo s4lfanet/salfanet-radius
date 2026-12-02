@@ -265,7 +265,7 @@ export default function VpScriptsPage() {
           </button>
           <button
             onClick={() => setEditing({ _id: '', script: SAMPLE_SCRIPT, description: '' })}
-            className="px-3 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md flex items-center gap-2"
+            className="px-3 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             New VP Script
@@ -406,8 +406,8 @@ export default function VpScriptsPage() {
 
       {/* Edit Modal */}
       {editing && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-xl shadow-2xl w-full max-w-3xl flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-3xl flex flex-col max-h-[90vh] border border-border">
             <div className="p-4 border-b dark:border-slate-700 flex items-center justify-between">
               <div>
                 <h2 className="font-semibold text-foreground">
@@ -500,7 +500,7 @@ export default function VpScriptsPage() {
                 <button
                   onClick={save}
                   disabled={saving}
-                  className="px-4 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-md flex items-center gap-2 disabled:opacity-60"
+                  className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl flex items-center gap-2 disabled:opacity-60"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Simpan & Sync ke GenieACS

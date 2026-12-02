@@ -1236,8 +1236,10 @@ html.theme-transitioning *::after {
 }
 
 /* --- 53. BG-SLATE-950 → light gray --- */
+/* Translucent slate-950 (bg-slate-950/45) is the Azure Ocean dialog backdrop:
+   it must stay a dark scrim in light mode, so only solid slate-950 is remapped. */
 :root:not(.dark) .bg-slate-950,
-:root:not(.dark) [class*="bg-slate-950"] {
+:root:not(.dark) [class*="bg-slate-950"]:not([class*="bg-slate-950/"]) {
  background-color: #f3f4f6 !important;
 }
 

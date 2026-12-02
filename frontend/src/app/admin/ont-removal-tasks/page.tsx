@@ -180,7 +180,7 @@ export default function AdminOntRemovalTasksPage() {
               setCustomerSearch('');
               setShowCreate(true);
             }}
-            className="flex items-center gap-1 px-3 py-2 bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-bold rounded-xl transition"
+            className="flex items-center gap-1 px-3 py-2 ao-gradient-primary text-white hover:brightness-110 text-sm font-bold rounded-xl transition"
           >
             <Plus className="w-4 h-4" /> Buat Tugas
           </button>
@@ -271,7 +271,7 @@ export default function AdminOntRemovalTasksPage() {
       )}
 
       {showCreate && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setShowCreate(false)}>
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4" onClick={() => setShowCreate(false)}>
           <div className="bg-card rounded-2xl p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-foreground">Buat Tugas Cabut ONT</h2>
@@ -359,7 +359,7 @@ export default function AdminOntRemovalTasksPage() {
               <button onClick={() => setShowCreate(false)} className="flex-1 px-3 py-2 bg-muted text-muted-foreground text-sm font-bold rounded-lg transition">
                 Batal
               </button>
-              <button disabled={creating} onClick={createTask} className="flex-1 px-3 py-2 bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 text-sm font-bold rounded-lg transition">
+              <button disabled={creating} onClick={createTask} className="flex-1 px-3 py-2 ao-gradient-primary text-white hover:brightness-110 disabled:opacity-50 text-sm font-bold rounded-xl transition">
                 {creating ? 'Menyimpan...' : 'Buat Tugas'}
               </button>
             </div>

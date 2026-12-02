@@ -90,7 +90,7 @@ export function PageGuideButton() {
         </button>
       </DialogPrimitive.Trigger>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-[9998] bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[9998] bg-slate-950/45 dark:bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
           className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col border-l border-border bg-background shadow-xl outline-none sm:max-w-md data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
           aria-describedby={undefined}
@@ -124,7 +124,7 @@ export function PageGuideButton() {
             <Link
               href="/admin/panduan"
               onClick={close}
-              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Urutan setup &amp; semua panduan
             </Link>

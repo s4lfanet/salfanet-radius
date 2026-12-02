@@ -35,7 +35,7 @@ export default function TechnicianError({
       <div className="flex gap-3 mt-2">
         <button
           onClick={reset}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
           Coba Lagi

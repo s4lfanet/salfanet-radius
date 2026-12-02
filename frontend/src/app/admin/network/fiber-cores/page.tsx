@@ -406,7 +406,7 @@ export default function FiberCoresPage() {
             <button
               onClick={() => openActionDialog('assign')}
               disabled={selectedCores.size !== 1}
-              className="px-2 py-1 text-[11px] bg-primary hover:bg-primary/90 text-primary-foreground rounded disabled:opacity-50"
+              className="px-2 py-1 text-[11px] ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50"
             >
               Assign
             </button>
@@ -560,8 +560,8 @@ export default function FiberCoresPage() {
 
       {/* Action Dialog */}
       {isActionDialogOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-md w-full">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-md w-full border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 {actionType === 'assign' && <Tag className="h-4 w-4 text-blue-500" />}
@@ -589,7 +589,7 @@ export default function FiberCoresPage() {
               {actionType === 'assign' && (
                 <>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCore.targetType')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCore.targetType')}</label>
                     <select
                       value={assignToType}
                       onChange={(e) => { setAssignToType(e.target.value); setAssignToId(''); }}
@@ -603,7 +603,7 @@ export default function FiberCoresPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCore.targetId')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCore.targetId')}</label>
                     {assignToType === 'Customer' ? (
                       <input
                         type="text"
@@ -627,7 +627,7 @@ export default function FiberCoresPage() {
               )}
 
               <div>
-                <label className="block text-[11px] font-medium mb-1">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {actionType === 'assign' ? t('common.notes') + ' (opsional)' : t('common.notes')}
                 </label>
                 <textarea

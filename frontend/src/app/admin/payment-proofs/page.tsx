@@ -255,7 +255,7 @@ export default function AdminPaymentProofsPage() {
 
       {/* Image Modal */}
       {viewImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setViewImage(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setViewImage(null)}>
           <div className="relative max-w-[calc(100%-2rem)] sm:max-w-2xl w-full">
             <button onClick={() => setViewImage(null)}
               className="absolute -top-10 right-0 text-white hover:text-gray-300">
@@ -268,7 +268,7 @@ export default function AdminPaymentProofsPage() {
 
       {/* Reject Modal */}
       {rejectModal && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={() => setRejectModal(null)}>
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-50 flex items-center justify-center p-4" onClick={() => setRejectModal(null)}>
           <div className="bg-card border border-border rounded-xl p-6 max-w-sm w-full" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-foreground mb-1 flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-red-500" /> Tolak Bukti Transfer

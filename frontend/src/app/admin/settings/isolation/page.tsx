@@ -457,7 +457,7 @@ export default function IsolationSettingsPage() {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-2 ao-gradient-primary hover:brightness-110 text-white font-medium py-2 px-4 rounded-xl transition-colors disabled:opacity-50"
           >
             {saving ? (
               <>

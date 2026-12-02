@@ -126,7 +126,7 @@ export default function InstallersPage() {
         {canEdit && (
           <button
             onClick={openCreate}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-xl ao-gradient-primary text-white hover:brightness-110 transition shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">Tambah instalatur</span>
@@ -158,7 +158,7 @@ export default function InstallersPage() {
             placeholder="Cari nama instalatur"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-input border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50"
+            className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
           />
         </div>
         {inactiveCount > 0 && (

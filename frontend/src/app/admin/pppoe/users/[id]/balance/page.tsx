@@ -204,7 +204,7 @@ export default function BalanceManagementPage() {
         <div className="text-center">
           <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
           <p className="text-muted-foreground">{t('pppoe.userNotFound')}</p>
-          <button onClick={() => router.back()} className="mt-4 px-4 py-2 bg-primary text-white rounded">
+          <button onClick={() => router.back()} className="mt-4 px-4 py-2 ao-gradient-primary text-white rounded">
             {t('common.back')}
           </button>
         </div>
@@ -319,7 +319,7 @@ export default function BalanceManagementPage() {
       <div className="flex gap-3 mb-6">
         <button
           onClick={() => setIsTopUpModalOpen(true)}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors"
         >
           <Plus className="w-5 h-5" />
           {t('pppoe.topUpBalance')}

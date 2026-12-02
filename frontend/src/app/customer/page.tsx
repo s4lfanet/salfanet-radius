@@ -608,7 +608,7 @@ export default function CustomerDashboard() {
                               <p className="text-[11px] text-muted-foreground mt-0.5">{t('customer.securityModeNote')}</p>
                             </div>
                             <div className="flex gap-1">
-                              <button onClick={handleUpdateWifi} disabled={updatingWifi} className="flex-1 px-2 py-1 bg-primary text-primary-foreground text-[11px] rounded disabled:opacity-50 flex items-center justify-center gap-1">
+                              <button onClick={handleUpdateWifi} disabled={updatingWifi} className="flex-1 px-2 py-1 ao-gradient-primary text-white text-[11px] rounded disabled:opacity-50 flex items-center justify-center gap-1">
                                 {updatingWifi ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}{t('common.save')}
                               </button>
                               <button onClick={() => { setEditingWifi(null); setWifiForm({ ssid: '', password: '' }); }} className="px-2 py-1 border text-[11px] rounded" aria-label="Cancel"><X className="w-3 h-3" /></button>
@@ -686,7 +686,7 @@ export default function CustomerDashboard() {
                               {generatingPayment === invoice.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Zap className="w-3 h-3" />}
                             </button>
                           )}
-                          <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })} className="px-2.5 py-2 min-h-[36px] bg-primary text-primary-foreground text-[11px] font-bold rounded-lg">
+                          <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })} className="px-2.5 py-2 min-h-[36px] ao-gradient-primary text-white text-[11px] font-bold rounded-xl">
                             <Banknote className="w-3 h-3" />
                           </button>
                         </div>
@@ -705,7 +705,7 @@ export default function CustomerDashboard() {
 
       {/* Manual Payment Proof Modal */}
       {manualPayModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
           <div className="bg-card border border-primary/30 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto ">
             <div className="p-5">
               <div className="flex items-center justify-between mb-4">

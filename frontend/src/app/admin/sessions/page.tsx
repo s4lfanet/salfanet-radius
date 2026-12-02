@@ -309,7 +309,7 @@ export default function SessionsPage() {
   return (
     <>
     {showDateRangeModal && createPortal(
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setShowDateRangeModal(false)}>
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowDateRangeModal(false)}>
         <div className="bg-card border border-border rounded-lg w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-4 border-b border-border">
             <h2 className="text-base font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">{t('sessions.exportHistory')}</h2>
@@ -369,7 +369,7 @@ export default function SessionsPage() {
           </button>
           <button
             onClick={handleExportHistoryExcel}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
           >
             <Download className="w-3.5 h-3.5" />
             {t('sessions.history')}

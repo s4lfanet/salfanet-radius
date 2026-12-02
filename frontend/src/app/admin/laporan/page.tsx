@@ -265,7 +265,7 @@ export default function LaporanPage() {
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="w-full px-3 py-2.5 bg-input border border-border text-foreground rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary/30 transition"
+              className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-[10px] text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
             />
           </div>
 
@@ -278,7 +278,7 @@ export default function LaporanPage() {
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="w-full px-3 py-2.5 bg-input border border-border text-foreground rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary/30 transition"
+              className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-[10px] text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
             />
           </div>
 
@@ -295,7 +295,7 @@ export default function LaporanPage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2.5 bg-input border border-border text-foreground rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary/30 transition"
+                className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-[10px] text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
               >
                 {statusOptions.map(s => (
                   <option key={s.value} value={s.value}>{s.label}</option>

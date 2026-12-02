@@ -85,7 +85,7 @@ export default function CustomerTicketsPage() {
         </div>
         <Link
           href="/customer/tickets/create"
-          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl ao-gradient-primary px-3 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           <Plus className="h-4 w-4" aria-hidden="true" /> Buat tiket
         </Link>
@@ -126,7 +126,7 @@ export default function CustomerTicketsPage() {
           {statusFilter === 'all' && (
             <>
               <p className="mt-1 text-sm text-muted-foreground">Ada gangguan internet atau pertanyaan tagihan? Laporkan lewat tiket.</p>
-              <Link href="/customer/tickets/create" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+              <Link href="/customer/tickets/create" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl ao-gradient-primary px-4 text-sm font-semibold text-white hover:brightness-110">
                 <Plus className="h-4 w-4" aria-hidden="true" /> {t('ticket.createFirstTicket')}
               </Link>
             </>

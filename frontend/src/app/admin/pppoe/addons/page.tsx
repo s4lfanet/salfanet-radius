@@ -103,7 +103,7 @@ export default function AddonTypesPage() {
           <button onClick={() => refetch()} className="p-2 border border-border rounded hover:bg-muted transition" title="Refresh">
             <RefreshCw className="h-4 w-4" />
           </button>
-          <button onClick={openCreate} className="inline-flex items-center px-3 py-2 text-sm bg-primary text-white dark:bg-brand-500 dark:text-card rounded hover:opacity-90 transition">
+          <button onClick={openCreate} className="inline-flex items-center px-3 py-2 text-sm ao-gradient-primary text-white dark:bg-brand-500 dark:text-card rounded hover:opacity-90 transition">
             <Plus className="h-4 w-4 mr-1" /> Tambah Addon
           </button>
         </div>
@@ -117,7 +117,7 @@ export default function AddonTypesPage() {
           <div className="p-6 sm:p-12 text-center text-muted-foreground">
             <Package className="h-8 w-8 sm:h-10 sm:w-10 mx-auto mb-3 opacity-40" />
             <p>Belum ada layanan tambahan.</p>
-            <button onClick={openCreate} className="mt-3 inline-flex items-center px-3 py-2 text-sm bg-primary text-white dark:bg-brand-500 dark:text-card rounded hover:opacity-90 transition">
+            <button onClick={openCreate} className="mt-3 inline-flex items-center px-3 py-2 text-sm ao-gradient-primary text-white dark:bg-brand-500 dark:text-card rounded hover:opacity-90 transition">
               <Plus className="h-4 w-4 mr-1" /> Buat Addon Pertama
             </button>
           </div>
@@ -171,7 +171,7 @@ export default function AddonTypesPage() {
 
       {/* Modal Create/Edit */}
       {showModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4" onClick={() => setShowModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowModal(false)}>
           <div className="bg-background dark:bg-card border border-border dark:border-border rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-foreground dark:text-muted-foreground flex items-center gap-2">
@@ -229,7 +229,7 @@ export default function AddonTypesPage() {
 
             <div className="flex gap-2 mt-5">
               <button onClick={() => setShowModal(false)} className="flex-1 px-4 py-2 text-sm border border-border rounded hover:bg-muted transition">Batal</button>
-              <button onClick={handleSave} disabled={saving} className="flex-1 px-4 py-2 text-sm bg-primary text-white dark:bg-brand-500 dark:text-card rounded hover:opacity-90 transition disabled:opacity-50">
+              <button onClick={handleSave} disabled={saving} className="flex-1 px-4 py-2 text-sm ao-gradient-primary text-white dark:bg-brand-500 dark:text-card rounded hover:opacity-90 transition disabled:opacity-50">
                 {saving ? 'Menyimpan...' : editing ? 'Simpan Perubahan' : 'Tambahkan'}
               </button>
             </div>

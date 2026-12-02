@@ -443,7 +443,7 @@ export default function RouterPage() {
   return (
     <>
       {showScriptModal && scriptModalData && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setShowScriptModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowScriptModal(false)}>
           <div className="bg-card border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">{t('network.radiusScriptGenerated')}</h2>
@@ -826,7 +826,7 @@ export default function RouterPage() {
 
         {/* Add/Edit Modal */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
@@ -840,12 +840,12 @@ export default function RouterPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Router Name */}
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.routerName')} *</label>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.routerName')} *</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                     placeholder={t('network.mainRouterPlaceholder')}
                     required
                   />
@@ -853,11 +853,11 @@ export default function RouterPage() {
 
                 {/* Router Type */}
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.routerType')} *</label>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.routerType')} *</label>
                   <select
                     value={formData.type}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                     required
                   >
                     <option value="mikrotik" className="bg-background dark:bg-slate-800">{t('network.mikrotikRouter')}</option>
@@ -869,11 +869,11 @@ export default function RouterPage() {
                 {/* Authentication Mode - only for MikroTik */}
                 {formData.type === 'mikrotik' && (
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">Authentication Mode *</label>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">Authentication Mode *</label>
                   <select
                     value={formData.authMode}
                     onChange={(e) => setFormData({ ...formData, authMode: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                     required
                   >
                     <option value="radius" className="bg-background dark:bg-slate-800">RADIUS Only - Semua auth via FreeRADIUS</option>
@@ -908,11 +908,11 @@ export default function RouterPage() {
                 {/* VPN Client Selector */}
                 {useVpnClient && (
                   <div>
-                    <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.vpnClient')} *</label>
+                    <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.vpnClient')} *</label>
                     <select
                       value={formData.vpnClientId}
                       onChange={(e) => handleVpnClientChange(e.target.value)}
-                      className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                       required={useVpnClient}
                     >
                       <option value="" className="bg-background dark:bg-slate-800">{t('network.selectVpnClient')}</option>
@@ -927,12 +927,12 @@ export default function RouterPage() {
 
                 {/* IP Address */}
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.ipAddress')} *</label>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.ipAddress')} *</label>
                   <input
                     type="text"
                     value={formData.ipAddress}
                     onChange={(e) => setFormData({ ...formData, ipAddress: e.target.value, nasname: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition disabled:opacity-50"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition disabled:opacity-50 hover:border-primary/40"
                     placeholder="192.168.88.1"
                     required
                     disabled={useVpnClient && !!formData.vpnClientId}
@@ -978,7 +978,7 @@ export default function RouterPage() {
                       max={90}
                       value={formData.latitude}
                       onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
-                      className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                       placeholder="Latitude, contoh -7.071285"
                     />
                     <input
@@ -988,7 +988,7 @@ export default function RouterPage() {
                       max={180}
                       value={formData.longitude}
                       onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
-                      className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                       placeholder="Longitude, contoh 108.044771"
                     />
                   </div>
@@ -998,12 +998,12 @@ export default function RouterPage() {
                 {/* API Port - only show for MikroTik routers, not gateway/VPS */}
                 {formData.type === 'mikrotik' && (
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.apiPort')}</label>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.apiPort')}</label>
                   <NumberInput
                     type="number"
                     value={formData.port}
                     onChange={(e) => setFormData({ ...formData, port: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                     placeholder="8728"
                   />
                 </div>
@@ -1013,23 +1013,23 @@ export default function RouterPage() {
                 {formData.type === 'mikrotik' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.username')} *</label>
+                      <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.username')} *</label>
                       <input
                         type="text"
                         value={formData.username}
                         onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                        className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                        className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder="admin"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.password')} *</label>
+                      <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.password')} *</label>
                       <input
                         type="password"
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                        className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder="********"
                         required={!editingRouter}
                       />
@@ -1039,13 +1039,13 @@ export default function RouterPage() {
 
                 {/* RADIUS Secret - auto-generated */}
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">{t('network.radiusSecret')} (Auto-generated)</label>
+                  <label className="block text-sm font-medium text-foreground mb-1.5">{t('network.radiusSecret')} (Auto-generated)</label>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={formData.secret}
                       readOnly
-                      className="flex-1 px-4 py-3 bg-input border border-border rounded-xl text-foreground font-mono text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition cursor-not-allowed opacity-80"
+                      className="flex-1 px-4 py-3 bg-card border border-border rounded-[10px] text-foreground font-mono text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition cursor-not-allowed opacity-80 hover:border-primary/40"
                       placeholder="Auto-generated"
                     />
                     <button

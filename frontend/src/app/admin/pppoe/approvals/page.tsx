@@ -260,7 +260,7 @@ export default function ApprovalsPage() {
 
       {/* Reject Modal */}
       {showRejectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setShowRejectModal(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowRejectModal(false)}>
           <div className="bg-card border border-border rounded-2xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-sm font-bold text-foreground mb-4 flex items-center gap-2">
               <XCircle className="w-4 h-4 text-red-500" />

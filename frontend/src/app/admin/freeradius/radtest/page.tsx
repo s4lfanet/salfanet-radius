@@ -95,7 +95,7 @@ export default function RadTestPage() {
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 placeholder="Enter PPPoE username"
-                                className="w-full px-4 py-2.5 bg-muted border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                                className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                             />
                         </div>
 
@@ -110,7 +110,7 @@ export default function RadTestPage() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter password"
-                                className="w-full px-4 py-2.5 bg-muted border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                                className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                             />
                         </div>
 
@@ -126,7 +126,7 @@ export default function RadTestPage() {
                                     value={nasIP}
                                     onChange={(e) => setNasIP(e.target.value)}
                                     placeholder="127.0.0.1"
-                                    className="w-full px-4 py-2.5 bg-muted border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                                    className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                                 />
                             </div>
                             <div>
@@ -138,7 +138,7 @@ export default function RadTestPage() {
                                     value={nasPort}
                                     onChange={(e) => setNasPort(e.target.value)}
                                     placeholder="1812"
-                                    className="w-full px-4 py-2.5 bg-muted border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                                    className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                                 />
                             </div>
                         </div>
@@ -154,7 +154,7 @@ export default function RadTestPage() {
                                 value={secret}
                                 onChange={(e) => setSecret(e.target.value)}
                                 placeholder="NAS shared secret"
-                                className="w-full px-4 py-2.5 bg-muted border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                                className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                             />
                             <p className="text-xs text-muted-foreground mt-1">
                                 {t('radius.secretHint')}
@@ -165,7 +165,7 @@ export default function RadTestPage() {
                         <button
                             onClick={handleTest}
                             disabled={testing}
-                            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-lg transition-colors disabled:opacity-50"
+                            className="w-full flex items-center justify-center gap-2 px-4 py-3 ao-gradient-primary hover:brightness-110 text-white font-medium rounded-xl transition-colors disabled:opacity-50"
                         >
                             {testing ? (
                                 <>

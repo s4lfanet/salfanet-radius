@@ -248,7 +248,7 @@ export default function FiberCablesPage() {
           </button>
           <button
             onClick={() => { resetForm(); setIsDialogOpen(true); }}
-            className="px-3 py-1.5 text-xs bg-primary hover:bg-primary/90 text-primary-foreground rounded flex items-center gap-1"
+            className="px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded flex items-center gap-1"
           >
             <Plus className="h-3 w-3" />
             {t('fiberCable.add')}
@@ -420,8 +420,8 @@ export default function FiberCablesPage() {
 
       {/* Add/Edit Dialog */}
       {isDialogOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
@@ -448,7 +448,7 @@ export default function FiberCablesPage() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.cableCode')} *</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.cableCode')} *</label>
                     <input
                       type="text"
                       value={formData.code}
@@ -459,7 +459,7 @@ export default function FiberCablesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.cableType')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.cableType')}</label>
                     <select
                       value={formData.cableType}
                       onChange={(e) => setFormData({ ...formData, cableType: e.target.value })}
@@ -471,7 +471,7 @@ export default function FiberCablesPage() {
                     </select>
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.cableName')} *</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.cableName')} *</label>
                     <input
                       type="text"
                       value={formData.name}
@@ -522,7 +522,7 @@ export default function FiberCablesPage() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.tubeCount')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.tubeCount')}</label>
                     <NumberInput
                       type="number"
                       value={formData.tubeCount}
@@ -533,7 +533,7 @@ export default function FiberCablesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.coresPerTube')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.coresPerTube')}</label>
                     <NumberInput
                       type="number"
                       value={formData.coresPerTube}
@@ -544,7 +544,7 @@ export default function FiberCablesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.totalCores')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.totalCores')}</label>
                     <div className="px-3 py-2 text-sm bg-gray-100 dark:bg-gray-700 rounded-lg font-bold text-purple-600">
                       {parseInt(formData.tubeCount || '0') * parseInt(formData.coresPerTube || '0')}
                     </div>
@@ -554,7 +554,7 @@ export default function FiberCablesPage() {
 
               {/* Diameter */}
               <div>
-                <label className="block text-[11px] font-medium mb-1">{t('fiberCable.outerDiameter')}</label>
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('fiberCable.outerDiameter')}</label>
                 <NumberInput
                   type="number"
                   step="0.1"
@@ -576,7 +576,7 @@ export default function FiberCablesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg"
+                  className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl"
                 >
                   {editingCable ? t('common.update') : t('common.create')}
                 </button>
@@ -588,8 +588,8 @@ export default function FiberCablesPage() {
 
       {/* Detail Dialog */}
       {isDetailDialogOpen && selectedCable && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">

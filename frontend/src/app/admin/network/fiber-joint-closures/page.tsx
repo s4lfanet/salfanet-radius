@@ -217,7 +217,7 @@ export default function FiberJointClosuresPage() {
         </div>
         <button
           onClick={openCreateDialog}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
         >
           <Plus className="h-4 w-4" />
           {t('network.jointClosure.add') || 'Add Joint Closure'}
@@ -294,7 +294,7 @@ export default function FiberJointClosuresPage() {
             {jointClosures.length === 0 && (
               <button
                 onClick={openCreateDialog}
-                className="mt-4 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg transition-colors"
+                className="mt-4 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
               >
                 {t('network.jointClosure.add') || 'Add Joint Closure'}
               </button>
@@ -396,8 +396,8 @@ export default function FiberJointClosuresPage() {
 
       {/* Splice points detail */}
       {spliceDetailJC && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-xl shadow-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-3xl max-h-[85vh] overflow-y-auto border border-border">
             <div className="flex items-center justify-between p-4 border-b border-border sticky top-0 bg-card z-10">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <Link2 className="h-4 w-4 text-blue-600" />

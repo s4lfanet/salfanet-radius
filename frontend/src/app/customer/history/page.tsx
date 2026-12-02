@@ -770,7 +770,7 @@ export default function PaymentHistoryPage() {
       {/* -- PAYMENT METHOD CHOICE MODAL ---------------------------------- */}
       {paymentChoiceVisible && selectedPaymentInvoice && (
         <>
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onClick={() => setPaymentChoiceVisible(false)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setPaymentChoiceVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
@@ -819,7 +819,7 @@ export default function PaymentHistoryPage() {
       {/* -- GATEWAY SELECTION DIALOG ------------------------------------ */}
       {gatewayDialogVisible && selectedPaymentInvoice && (
         <>
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onClick={() => setGatewayDialogVisible(false)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setGatewayDialogVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
@@ -867,7 +867,7 @@ export default function PaymentHistoryPage() {
       {/* -- OFFLINE PAYMENT FORM ---------------------------------------- */}
       {offlineDialogVisible && selectedPaymentInvoice && (
         <>
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onClick={() => !submittingOffline && setOfflineDialogVisible(false)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => !submittingOffline && setOfflineDialogVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-md max-h-[90vh] flex flex-col">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-border overflow-hidden flex flex-col max-h-[90vh]">
@@ -999,7 +999,7 @@ export default function PaymentHistoryPage() {
       {/* -- DETAIL MODAL ------------------------------------------------- */}
       {selectedDetail && (
         <>
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onClick={() => setSelectedDetail(null)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setSelectedDetail(null)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className={`bg-card/95 dark:bg-card/95 border-2 overflow-hidden ${

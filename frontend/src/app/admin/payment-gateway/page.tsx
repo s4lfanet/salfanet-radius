@@ -557,7 +557,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('midtrans', { midtransClientKey: midtransForm.clientKey, midtransServerKey: midtransForm.serverKey, midtransEnvironment: midtransForm.environment, isActive: midtransForm.isActive })} disabled={saving || !midtransForm.clientKey || !midtransForm.serverKey} className="flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-lg disabled:opacity-50">
+              <button onClick={() => saveGateway('midtrans', { midtransClientKey: midtransForm.clientKey, midtransServerKey: midtransForm.serverKey, midtransEnvironment: midtransForm.environment, isActive: midtransForm.isActive })} disabled={saving || !midtransForm.clientKey || !midtransForm.serverKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 {t('paymentGateway.saveMidtrans')}
               </button>
@@ -599,7 +599,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('xendit', { xenditApiKey: xenditForm.apiKey, xenditWebhookToken: xenditForm.webhookToken, xenditEnvironment: xenditForm.environment, isActive: xenditForm.isActive })} disabled={saving || !xenditForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-lg disabled:opacity-50">
+              <button onClick={() => saveGateway('xendit', { xenditApiKey: xenditForm.apiKey, xenditWebhookToken: xenditForm.webhookToken, xenditEnvironment: xenditForm.environment, isActive: xenditForm.isActive })} disabled={saving || !xenditForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 {t('paymentGateway.saveXendit')}
               </button>
@@ -636,7 +636,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('duitku', { duitkuMerchantCode: duitkuForm.merchantCode, duitkuApiKey: duitkuForm.apiKey, duitkuEnvironment: duitkuForm.environment, isActive: duitkuForm.isActive })} disabled={saving || !duitkuForm.merchantCode || !duitkuForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-lg disabled:opacity-50">
+              <button onClick={() => saveGateway('duitku', { duitkuMerchantCode: duitkuForm.merchantCode, duitkuApiKey: duitkuForm.apiKey, duitkuEnvironment: duitkuForm.environment, isActive: duitkuForm.isActive })} disabled={saving || !duitkuForm.merchantCode || !duitkuForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 {t('paymentGateway.saveDuitku')}
               </button>
@@ -682,7 +682,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('tripay', { tripayMerchantCode: tripayForm.merchantCode, tripayApiKey: tripayForm.apiKey, tripayPrivateKey: tripayForm.privateKey, tripayEnvironment: tripayForm.environment, isActive: tripayForm.isActive })} disabled={saving || !tripayForm.merchantCode || !tripayForm.apiKey || !tripayForm.privateKey} className="flex items-center gap-1.5 px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-lg disabled:opacity-50">
+              <button onClick={() => saveGateway('tripay', { tripayMerchantCode: tripayForm.merchantCode, tripayApiKey: tripayForm.apiKey, tripayPrivateKey: tripayForm.privateKey, tripayEnvironment: tripayForm.environment, isActive: tripayForm.isActive })} disabled={saving || !tripayForm.merchantCode || !tripayForm.apiKey || !tripayForm.privateKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 Save Tripay Configuration
               </button>
@@ -864,7 +864,7 @@ export default function PaymentGatewayPage() {
                     type="button"
                     onClick={buildQrisApk}
                     disabled={qrisApk?.status === 'building' || apkEnv?.ready === false}
-                    className="px-3 py-1.5 text-xs font-medium bg-primary hover:bg-primary/90 text-white rounded-lg disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 text-xs font-medium ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {qrisApk?.status === 'building' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
                     {qrisApk?.status === 'building' ? 'Membangun APK…' : qrisApk?.status === 'done' && qrisApk.apkAvailable ? 'Build Ulang APK' : 'Build APK QRIS Listener'}
@@ -932,7 +932,7 @@ export default function PaymentGatewayPage() {
               <button
                 onClick={saveQris}
                 disabled={saving || (qrisForm.enabled && !qrisForm.staticCode)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-medium rounded-lg disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white hover:brightness-110 text-xs font-medium rounded-xl disabled:opacity-50"
               >
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 Save QRIS Mandiri Configuration
@@ -944,7 +944,7 @@ export default function PaymentGatewayPage() {
 
       {/* Log Detail Modal */}
       {selectedLog && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedLog(null)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setSelectedLog(null)}>
           <div className="bg-card rounded-lg border border-border max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[85vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-3 border-b border-border">
               <h3 className="text-sm font-semibold">{t('paymentGateway.logDetail')}</h3>

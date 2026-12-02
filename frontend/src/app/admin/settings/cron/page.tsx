@@ -120,8 +120,8 @@ function ScheduleEditor({ config, onSave, onClose }: {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card border border-border rounded-xl shadow-2xl w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div className="bg-card border border-border rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-foreground flex items-center gap-2">
@@ -189,7 +189,7 @@ function ScheduleEditor({ config, onSave, onClose }: {
           <button
             onClick={handleSave}
             disabled={saving || (selectedPreset === 'custom' && !customValue.trim())}
-            className="flex-1 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 disabled:opacity-50 transition-colors"
+            className="flex-1 px-4 py-2 text-sm font-medium ao-gradient-primary text-white rounded-xl hover:brightness-110 disabled:opacity-50 transition-colors"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Save Schedule'}
           </button>
@@ -421,7 +421,7 @@ export default function CronSettingsPage() {
                   <button
                     onClick={() => triggerManual(job.type)}
                     disabled={triggering !== null}
-                    className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 rounded-lg transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium ao-gradient-primary text-white hover:brightness-110 disabled:opacity-50 rounded-xl transition-colors"
                   >
                     {triggering === job.type ? <><Loader2 className="w-3 h-3 animate-spin" />{t('settings.running')}...</> : <><Play className="w-3 h-3" />{t('settings.triggerNow')}</>}
                   </button>

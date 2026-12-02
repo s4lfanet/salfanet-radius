@@ -226,7 +226,7 @@ export default function RekapVoucherPage() {
           <button onClick={() => refetchRekap()} className="p-2 rounded-lg border border-border hover:bg-muted transition-colors" title="Refresh">
             <RefreshCw className="w-4 h-4 text-muted-foreground" />
           </button>
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors">
             <Download className="w-3.5 h-3.5" />
             Export
           </button>

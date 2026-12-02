@@ -32,7 +32,7 @@ export function InstallerFilter({
         aria-label="Filter instalatur"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full pl-8 pr-3 py-2 bg-input border border-border rounded-lg text-xs text-foreground focus:outline-none focus:border-primary/50"
+        className="w-full pl-8 pr-3 py-2 bg-card border border-border rounded-[10px] text-xs text-foreground focus:outline-none focus:border-primary hover:border-primary/40"
       >
         <option value="">Semua instalatur</option>
         {installers.map((i) => (

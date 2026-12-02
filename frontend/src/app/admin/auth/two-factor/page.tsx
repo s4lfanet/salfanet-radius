@@ -137,7 +137,7 @@ function TwoFactorForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold py-3.5 rounded-xl transition duration-300 shadow-md dark:bg-gradient-to-r dark:from-primary dark:to-brand-500 dark:hover:from-[#d020ff] dark:hover:to-[#00d4dc] dark:text-white dark: dark:hover: disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full ao-gradient-primary text-white hover:brightness-110 font-bold py-3.5 rounded-xl transition duration-300 shadow-md dark:text-white dark: dark:hover: disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><Loader2 className="w-5 h-5 animate-spin" /> Verifying…</>

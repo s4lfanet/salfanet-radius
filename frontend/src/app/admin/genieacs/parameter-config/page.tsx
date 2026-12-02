@@ -268,7 +268,7 @@ export default function ParameterConfigPage() {
               onClick={() => {
                 saveOrder();
               }}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 shadow"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 shadow"
             >
               <Save className="w-4 h-4" />
               {t('genieacs.saveOrder')}
@@ -376,7 +376,7 @@ export default function ParameterConfigPage() {
                     setEditingConfig(newConfig);
                     setIsModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-medium hover:bg-primary/90"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl ao-gradient-primary text-white text-xs font-medium hover:brightness-110"
                 >
                   <Plus className="w-3 h-3" />
                   {t('genieacs.addParameter')}
