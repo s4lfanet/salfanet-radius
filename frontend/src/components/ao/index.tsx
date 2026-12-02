@@ -7,7 +7,7 @@
  */
 import * as React from 'react';
 import Link from 'next/link';
-import { AlertTriangle, Inbox, Monitor, Moon, RefreshCw, Sun } from 'lucide-react';
+import { AlertTriangle, Inbox, Monitor, Moon, RefreshCw, Search, Sun, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTheme, type ThemeMode } from '@/hooks/useTheme';
 
@@ -192,6 +192,72 @@ export function StatusPill({ tone = 'emerald', children, dot = true }: { tone?: 
       {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
       {children}
     </span>
+  );
+}
+
+// ── ActionButton (page/toolbar actions) ──────────────────────────────────────
+type ActionVariant = 'primary' | 'outline' | 'success' | 'danger' | 'ghost';
+const actionVariant: Record<ActionVariant, string> = {
+  primary: 'ao-gradient-primary border-transparent text-white shadow-[0_6px_16px_-8px_rgb(70_95_255/0.6)] hover:brightness-110',
+  outline: 'border-border bg-card text-foreground hover:border-primary/40 hover:text-primary',
+  success: 'border-emerald-500/40 bg-card text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400',
+  danger: 'border-red-500/40 bg-card text-red-700 hover:bg-red-500/10 dark:text-red-400',
+  ghost: 'border-transparent bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground',
+};
+
+export const ActionButton = React.forwardRef<
+  HTMLButtonElement,
+  React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ActionVariant; icon?: IconEl; size?: 'sm' | 'md' }
+>(function ActionButton({ variant = 'outline', icon, size = 'md', className, children, type = 'button', ...rest }, ref) {
+  return (
+    <button
+      ref={ref}
+      type={type}
+      className={cn(
+        'ao-focus inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50',
+        size === 'sm' ? 'min-h-8 px-2.5 text-xs' : 'min-h-9 px-3 text-xs sm:text-[13px]',
+        actionVariant[variant],
+        className,
+      )}
+      {...rest}
+    >
+      {icon && React.cloneElement(icon, { className: size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4' })}
+      {children}
+    </button>
+  );
+});
+
+// ── SearchField ──────────────────────────────────────────────────────────────
+export function SearchField({
+  value,
+  onChange,
+  placeholder,
+  className,
+  ariaLabel,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  className?: string;
+  ariaLabel?: string;
+}) {
+  return (
+    <div className={cn('relative min-w-0 flex-1', className)}>
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <input
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-label={ariaLabel || placeholder}
+        className="h-9 w-full rounded-xl border border-border bg-card pl-9 pr-8 text-sm text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
+      />
+      {value && (
+        <button type="button" onClick={() => onChange('')} aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
+    </div>
   );
 }
 
