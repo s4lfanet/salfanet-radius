@@ -375,9 +375,7 @@ export default function PushNotificationsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg shadow-blue-500/20 flex items-center justify-center">
-            <Bell className="w-6 h-6 text-white" />
-          </div>
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Bell className="h-5 w-5" /></span>
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold tracking-tight text-foreground">
               {t('pushNotif.title')}
@@ -776,7 +774,7 @@ export default function PushNotificationsPage() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between mb-0.5">
-                                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">{companyName.toUpperCase().slice(0, 12)}</span>
+                                <span className="text-[11px] font-bold text-gray-400">{companyName.toUpperCase().slice(0, 12)}</span>
                                 <span className="text-[11px] text-gray-500">{t('pushNotif.now')}</span>
                               </div>
                               <p className="text-[13px] font-bold text-white leading-snug line-clamp-2 mb-0.5">

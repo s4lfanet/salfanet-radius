@@ -212,17 +212,11 @@ export default function SendMessagePage() {
 
   return (
     <div className="bg-background relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
       <div className="relative z-10 space-y-6">
         <div className="max-w-7xl mx-auto space-y-3">
         {/* Header */}
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight"><Send className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />{t('whatsapp.sendTitle')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Send className="h-5 w-5" /></span>{t('whatsapp.sendTitle')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.sendSubtitle')}</p>
         </div>
 
@@ -262,7 +256,7 @@ export default function SendMessagePage() {
               </div>
               <form onSubmit={handleSingleSend} className="p-3 space-y-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wide mb-1">{t('whatsapp.phoneNumber')}</label>
+                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">{t('whatsapp.phoneNumber')}</label>
                   <input
                     type="text"
                     value={phoneNumber}
@@ -273,7 +267,7 @@ export default function SendMessagePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wide mb-1">{t('whatsapp.message')}</label>
+                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">{t('whatsapp.message')}</label>
                   <textarea
                     value={singleMessage}
                     onChange={(e) => setSingleMessage(e.target.value)}
@@ -602,7 +596,7 @@ export default function SendMessagePage() {
               </div>
               <div className="p-3 space-y-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wide mb-1">{t('whatsapp.loadFromTemplate')}</label>
+                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">{t('whatsapp.loadFromTemplate')}</label>
                   <select
                     onChange={(e) => e.target.value && loadTemplate(e.target.value)}
                     className="w-full h-7 px-2 text-[11px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"

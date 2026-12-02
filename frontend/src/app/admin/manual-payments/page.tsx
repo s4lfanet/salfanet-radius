@@ -7,7 +7,6 @@ import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -33,7 +32,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { CheckCircle, XCircle, Eye, Trash2, Search, RefreshCw, ChevronLeft, ChevronRight, ReceiptText } from 'lucide-react';
+import { CheckCircle, XCircle, Eye, Trash2, Clock, RefreshCw, ChevronLeft, ChevronRight, ReceiptText } from 'lucide-react';
+import { PageHeader, StatCard, ActionButton, SearchField, SkeletonRows, EmptyState } from '@/components/ao';
 import { apiAdmin } from '@/lib/api';
 import { formatWIB, nowWIB } from '@/lib/timezone';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
@@ -231,66 +231,28 @@ export default function ManualPaymentsPage() {
   };
 
   return (
-    <div className="bg-background relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
-      <div className="relative z-10 space-y-6">
-      <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('manualPayment.title')}</h1>
-        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-          {t('manualPayment.description')}
-        </p>
+    <div>
+      <div className="space-y-5 sm:space-y-6">
+      <PageHeader icon={<ReceiptText />} title={t('manualPayment.title')} description={t('manualPayment.description')} />
+
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+        <StatCard title={t('manualPayment.pendingVerification')} value={stats.pending} icon={<Clock />} tone="amber" />
+        <StatCard title={t('manualPayment.approved')} value={stats.approved} icon={<CheckCircle />} tone="emerald" />
+        <StatCard title={t('manualPayment.rejected')} value={stats.rejected} icon={<XCircle />} tone="red" />
+        <StatCard title={t('manualPayments.totalLabel')} value={stats.total} icon={<ReceiptText />} tone="blue" />
       </div>
 
-      {/* Statistics Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="border border-warning/30 bg-card backdrop-blur-sm ">
-          <CardHeader className="p-4 pb-3">
-            <CardDescription className="text-xs font-bold text-warning uppercase tracking-wide">{t('manualPayment.pendingVerification')}</CardDescription>
-            <CardTitle className="text-2xl sm:text-3xl md:text-4xl font-bold text-warning">{stats.pending}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border border-success/30 bg-card backdrop-blur-sm ">
-          <CardHeader className="p-4 pb-3">
-            <CardDescription className="text-xs font-bold text-success uppercase tracking-wide">{t('manualPayment.approved')}</CardDescription>
-            <CardTitle className="text-4xl font-bold text-success">{stats.approved}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border border-destructive/30 bg-card backdrop-blur-sm ">
-          <CardHeader className="p-4 pb-3">
-            <CardDescription className="text-xs font-bold text-destructive uppercase tracking-wide">{t('manualPayment.rejected')}</CardDescription>
-            <CardTitle className="text-4xl font-bold text-destructive">{stats.rejected}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card className="border border-primary/30 bg-card backdrop-blur-sm ">
-          <CardHeader className="p-4 pb-3">
-            <CardDescription className="text-xs font-bold text-primary uppercase tracking-wide">{t('manualPayments.totalLabel')}</CardDescription>
-            <CardTitle className="text-4xl font-bold text-primary">{stats.total}</CardTitle>
-          </CardHeader>
-        </Card>
-      </div>
-
-      {/* Filters */}
+      {/* Daftar pembayaran */}
       <Card>
-        <CardContent className="px-5 pt-5 pb-5">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder={t('manualPayment.searchPlaceholder')}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
+        <CardHeader className="px-5 pt-5 pb-3">
+          <CardTitle className="leading-snug">{t('manualPayment.paymentList')}</CardTitle>
+          <CardDescription>
+            {filteredPayments.length} {t('manualPayment.paymentsFound')}
+          </CardDescription>
+          <div className="flex flex-col gap-2 pt-2 md:flex-row md:items-center">
+            <SearchField value={searchQuery} onChange={setSearchQuery} placeholder={t('manualPayment.searchPlaceholder')} />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-full md:w-[200px]">
+              <SelectTrigger className="h-9 w-full rounded-xl md:w-[200px]">
                 <SelectValue placeholder={t('manualPayment.filterStatus')} />
               </SelectTrigger>
               <SelectContent>
@@ -300,51 +262,27 @@ export default function ManualPaymentsPage() {
                 <SelectItem value="REJECTED">{t('manualPayment.rejected')}</SelectItem>
               </SelectContent>
             </Select>
-            {/* Month Filter */}
-            <div className="flex items-center gap-1 border border-border rounded-lg bg-muted/30 px-1 py-1">
-              <button
-                onClick={() => shiftPaymentMonth(-1)}
-                className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => setPaymentMonth('')}
-                className="text-xs font-medium text-foreground min-w-[90px] text-center hover:text-primary transition-colors"
-                title="Klik untuk reset ke semua"
-              >
-                {getMonthLabel(paymentMonth)}
-              </button>
-              <button
-                onClick={() => shiftPaymentMonth(1)}
-                className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
+            <div className="flex items-center gap-2">
+              <div className="flex h-9 shrink-0 items-center rounded-xl border border-border bg-card">
+                <button onClick={() => shiftPaymentMonth(-1)} aria-label="Bulan sebelumnya" className="flex h-full w-8 items-center justify-center rounded-l-xl text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button onClick={() => setPaymentMonth('')} title="Klik untuk reset ke semua" className="min-w-[96px] px-1 text-center text-xs font-semibold text-foreground hover:text-primary">
+                  {getMonthLabel(paymentMonth)}
+                </button>
+                <button onClick={() => shiftPaymentMonth(1)} aria-label="Bulan berikutnya" className="flex h-full w-8 items-center justify-center rounded-r-xl text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+              <ActionButton icon={<RefreshCw />} onClick={() => refetchPayments()} aria-label="Muat ulang" />
             </div>
-            <Button onClick={() => refetchPayments()} variant="outline" size="icon">
-              <RefreshCw className="h-4 w-4" />
-            </Button>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Payments Table */}
-      <Card>
-        <CardHeader className="px-5 pt-5 pb-3">
-          <CardTitle className="leading-snug">{t('manualPayment.paymentList')}</CardTitle>
-          <CardDescription>
-            {filteredPayments.length} {t('manualPayment.paymentsFound')}
-          </CardDescription>
         </CardHeader>
         <CardContent className="px-5 pt-0 pb-5">
           {loading ? (
-            <div className="text-center py-8">{t('common.loading')}</div>
+            <SkeletonRows rows={5} />
           ) : filteredPayments.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <ReceiptText className="w-8 h-8 mx-auto mb-2 opacity-40" />
-              <p className="text-sm">{t('manualPayment.noData')}</p>
-            </div>
+            <EmptyState compact icon={<ReceiptText />} title={t('manualPayment.noData')} />
           ) : (
             <>
             {/* Mobile Card View */}
@@ -575,7 +513,7 @@ export default function ManualPaymentsPage() {
               </div>
 
               <div className="border-t-2 border-primary/20 pt-4">
-                <h4 className="font-bold text-primary mb-3 uppercase tracking-wide text-sm">{t('manualPayment.customerInfo')}</h4>
+                <h4 className="font-bold text-primary mb-3 text-sm">{t('manualPayment.customerInfo')}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <Label className="text-[13px] font-semibold text-foreground">{t('common.name')}</Label>
@@ -672,14 +610,14 @@ export default function ManualPaymentsPage() {
 
               {selectedPayment.status === 'APPROVED' && selectedPayment.approvedAt && (
                 <div className="border-t-2 border-success/30 pt-4 bg-success/10 p-4 rounded-lg border border-success/30">
-                  <h4 className="font-bold text-success mb-3 uppercase tracking-wide text-sm">{t('manualPayment.approvalInfo')}</h4>
+                  <h4 className="font-bold text-success mb-3 text-sm">{t('manualPayment.approvalInfo')}</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <span className="text-xs text-success/80 font-bold uppercase tracking-wide">{t('manualPayment.approvedBy')}:</span>
+                      <span className="text-xs text-success/80 font-bold">{t('manualPayment.approvedBy')}:</span>
                       <div className="text-sm font-medium text-foreground">{selectedPayment.approvedBy}</div>
                     </div>
                     <div className="space-y-1">
-                      <span className="text-xs text-success/80 font-bold uppercase tracking-wide">{t('common.date')}:</span>
+                      <span className="text-xs text-success/80 font-bold">{t('common.date')}:</span>
                       <div className="text-sm font-medium text-foreground">
                         {formatWIB(selectedPayment.approvedAt, 'dd MMM yyyy HH:mm')}
                       </div>

@@ -63,8 +63,8 @@ export default function RadiusLogsPage() {
             {/* Header */}
             <div className="flex-shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
-                        <Activity className="w-6 h-6 text-primary" />
+                    <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+                        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Activity className="h-5 w-5" /></span>
                         {t('radius.logsTitle')}
                     </h1>
                     <p className="text-sm text-muted-foreground mt-1">

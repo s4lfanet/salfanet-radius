@@ -251,25 +251,19 @@ export default function NotificationsPage() {
 
   return (
     <div className="bg-background relative">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
       <div className="relative z-10 space-y-6">
       {/* Header */}
-      <div className="bg-brand-500 dark:bg-gradient-to-r dark:from-primary dark:to-pink-500 rounded-xl p-4 text-white dark:">
+      <div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className="w-5 h-5" />
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Bell className="h-5 w-5" /></span>
             <div>
               <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('notifications.title')}</h1>
-              <p className="text-sm text-white/80 mt-1">{t('notifications.manageAll')}</p>
+              <p className="text-sm text-muted-foreground mt-1">{t('notifications.manageAll')}</p>
             </div>
           </div>
           {unreadCount > 0 && (
-            <span className="px-1.5 py-0.5 text-[11px] font-medium bg-white/20 rounded">
+            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
               {unreadCount} {t('notifications.unread')}
             </span>
           )}

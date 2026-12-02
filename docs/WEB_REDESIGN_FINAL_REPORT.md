@@ -1,6 +1,6 @@
 # Laporan Akhir Redesign Web — Azure Ocean
 
-**Status (2 Desember 2026):** fase 0–5, 7, 8, 9 selesai. Fase 6 (tata letak per halaman) sedang dikerjakan per kelompok halaman; fase 10 (audit ukuran bundle) dan fase 11 (uji dengan data asli di server dan HP) belum. Rincian per fase: `WEB_REDESIGN_PROGRESS.md`.
+**Status (2 Desember 2026):** fase 0–10 selesai. Fase 11 (uji dengan login dan data asli di server serta HP) hanya bisa dilakukan pemilik sistem. Rincian per fase: `WEB_REDESIGN_PROGRESS.md`.
 
 ## Tahapan
 
@@ -47,8 +47,8 @@ Perubahan tahap 2–4 dilakukan dengan penggantian class otomatis di banyak file
 | Kriteria | Status |
 |---|---|
 | Semua halaman hasil audit diperiksa dan memakai design system | Ya (185 route ditelusuri di 6 ukuran layar) |
-| Tata letak tiap halaman disusun ulang | Sebagian (dashboard, login, beranda role, Data Pelanggan, Tagihan) |
-| Audit ukuran bundle | Belum |
+| Tata letak tiap halaman disusun ulang | Ya untuk halaman daftar utama; formulir/detail memakai komponen bersama dengan susunan asli |
+| Audit ukuran bundle | Ya (xlsx dipindah ke dynamic import) |
 | Light dan Dark konsisten, mode Sistem | Ya |
 | Semua role diperiksa | Ya (admin, agen, kolektor, pelanggan, teknisi, publik) |
 | Komponen bersama memakai design system | Ya |

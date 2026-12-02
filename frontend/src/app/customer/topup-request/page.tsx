@@ -125,7 +125,7 @@ export default function TopUpRequestPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Amount */}
             <div>
-              <label className="block text-sm font-bold text-brand-500 mb-2 uppercase tracking-wide">
+              <label className="block text-sm font-bold text-brand-500 mb-2">
                 {t('customer.topupAmount')} <span className="text-red-600 dark:text-red-400">*</span>
               </label>
               <div className="relative">
@@ -150,7 +150,7 @@ export default function TopUpRequestPage() {
 
             {/* Payment Method */}
             <div>
-              <label className="block text-sm font-bold text-brand-500 mb-3 uppercase tracking-wide">
+              <label className="block text-sm font-bold text-brand-500 mb-3">
                 {t('customer.paymentMethod')} <span className="text-red-600 dark:text-red-400">*</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -207,7 +207,7 @@ export default function TopUpRequestPage() {
             {/* Proof Upload */}
             {formData.paymentMethod !== 'CASH' && (
               <div>
-                <label className="block text-sm font-bold text-brand-500 mb-3 uppercase tracking-wide">
+                <label className="block text-sm font-bold text-brand-500 mb-3">
                   {t('customer.paymentProof')} <span className="text-red-600 dark:text-red-400">*</span>
                 </label>
                 <div className="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-brand-500/50 transition-colors bg-slate-900/50">
@@ -233,7 +233,7 @@ export default function TopUpRequestPage() {
 
             {/* Note */}
             <div>
-              <label className="block text-sm font-bold text-brand-500 mb-2 uppercase tracking-wide">
+              <label className="block text-sm font-bold text-brand-500 mb-2">
                 {t('customer.note')} ({t('common.optional')})
               </label>
               <textarea

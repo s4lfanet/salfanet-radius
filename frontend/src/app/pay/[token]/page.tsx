@@ -106,10 +106,6 @@ export default function PaymentPage() {
 
   if (loading) return (
     <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
       <div className="text-center relative z-10">
         <Loader2 className="w-10 h-10 animate-spin mx-auto text-brand-500 mb-3" />
         <p className="text-xs text-muted-foreground/70">Loading...</p>
@@ -119,9 +115,6 @@ export default function PaymentPage() {
 
   if (error || !invoice) return (
     <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-red-500/20 rounded-full blur-3xl"></div>
-      </div>
       <div className="relative z-10 bg-muted/80 rounded-2xl border border-red-500/50 p-6 max-w-sm w-full text-center ">
         <AlertCircle className="w-12 h-12 text-cyber-pink mx-auto mb-3" />
         <h2 className="text-base font-bold text-white mb-1">Tagihan Tidak Ditemukan</h2>
@@ -132,10 +125,6 @@ export default function PaymentPage() {
 
   if (invoice.status === 'PAID') return (
     <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-green-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-      </div>
       <div className="relative z-10 bg-muted/80 rounded-2xl border border-green-500/50 p-6 max-w-sm w-full text-center ">
         <div className="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/50 ">
           <CheckCircle className="w-7 h-7 text-green-500" />
@@ -153,14 +142,6 @@ export default function PaymentPage() {
 
   return (
     <div className="min-h-dvh bg-muted relative py-6 px-4">
-      {/* Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/15 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/15 rounded-full blur-3xl"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.02)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
-
       <div className="max-w-lg mx-auto space-y-4 relative z-10">
         {/* Header */}
         <div className="text-center">
@@ -188,7 +169,7 @@ export default function PaymentPage() {
 
             {/* Customer Info */}
             <div>
-              <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide mb-2 flex items-center gap-2">
+              <p className="text-[11px] font-bold text-brand-500 mb-2 flex items-center gap-2">
                 <span className="w-6 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Informasi Pelanggan
               </p>
@@ -361,7 +342,7 @@ export default function PaymentPage() {
                     if (duitkuMethods.length > 0) {
                       return (
                         <div key={gateway.id} className="space-y-2">
-                          <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide px-1">{gateway.name}</p>
+                          <p className="text-[11px] font-bold text-brand-500 px-1">{gateway.name}</p>
                           {duitkuMethods.map((method) => (
                             <button
                               key={method.code}

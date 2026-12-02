@@ -10,11 +10,11 @@ Status per fase, ditulis apa adanya (diperbarui 2 Desember 2026).
 | 3 Dashboard admin | Selesai | Sesuai referensi dengan data API yang ada |
 | 4 Komponen bersama | Selesai untuk `ui/*`, `cyberpunk/*`, `components/ao/*`, grafik | 81 halaman pengimpor `cyberpunk` dan semua pemakai `ui/*` ikut berubah tanpa disentuh |
 | 5 Tabel & filter | Selesai | 77 dari 78 file tabel memakai `ao-table`/`ui/table`; toolbar cari + filter + aksi massal di dalam satu kartu daftar (Pelanggan, Tagihan) |
-| 6 Semua halaman | Berjalan | Semua halaman memakai token, font, kartu, tombol, form, dialog baru. Tata letak ditata ulang: dashboard admin, login, beranda 4 role, Data Pelanggan, Tagihan. Kelompok berikutnya: Transaksi/Pembayaran, Tiket, Jaringan, Laporan, Pengaturan |
+| 6 Semua halaman | Selesai | Semua halaman: judul dengan ikon bertile, latar neon lama dihapus (±100 blok), label huruf kapital semua diganti huruf biasa (147 label). Tata letak daftar (PageHeader + StatCard + satu kartu daftar) diterapkan di halaman utama: Dashboard, Data Pelanggan, Tagihan, Transaksi, Pembayaran Manual, Sesi PPPoE, Tiket, Router, VPN Server, VPN Client, Notifikasi, Payment Gateway, beranda 4 role. Halaman formulir dan detail memakai komponen bersama dengan susunan aslinya |
 | 7 Semua role | Selesai | Chrome dan beranda agen, kolektor, pelanggan, teknisi disusun ulang |
 | 8 Responsif | Selesai | 185 route × 6 lebar (1.110 pemeriksaan), 3 temuan diperbaiki |
 | 9 Sinkron tema | Selesai | Satu sumber (`useTheme` + skrip `<head>`), sidebar/header/konten/grafik/modal ikut token yang sama |
-| 10 Animasi & performa | Sebagian | Transisi 150–250ms, `prefers-reduced-motion`, glow/blur dekoratif dihapus; audit ukuran bundle belum |
+| 10 Animasi & performa | Selesai | Transisi 150–250ms, `prefers-reduced-motion`, glow/blur dihapus. Audit bundle: recharts, jsPDF, html2canvas, leaflet sudah dimuat saat dibutuhkan; xlsx yang masih dimuat langsung di Data Pelanggan dipindah ke dynamic import (halaman turun dari 1830 KB ke 1428 KB JS, gzip 560 → 424 KB) |
 | 11 Uji regresi | Sebagian | Dibandingkan dengan build sebelum redesign memakai data uji; uji dengan data asli di server dan HP belum |
 
 ## Tahap 2 (beranda role + pembersihan lintas halaman)
@@ -59,3 +59,30 @@ Masih tersisa: kartu statistik dan header di dalam halaman admin lain masih pola
 - Tagihan (`admin/invoices`): header hanya berisi Import CSV dan Generate Tagihan; ekspor Excel/PDF beserta periodenya pindah ke toolbar daftar; tab Tertunda/Lunas/Semua menjadi segmented control dengan jumlah; navigasi bulan dan pencarian dalam satu baris; broadcast tagihan muncul di bar seleksi; `StatCard` untuk statistik; skeleton dan `EmptyState`.
 - Logika, query, handler, permission tidak diubah; hanya susunan dan class.
 - Dicek: build produksi, typecheck (tanpa error baru), lint, screenshot terang/gelap di 390, 768, 1440 px tanpa overflow dan tanpa error. Sebelum/sesudah: `docs/screenshots/web-azure-ocean/before-after/pages1-*.jpg`.
+
+## Fase 6 kelompok 2 dan fase 10
+
+- Komponen bersama: `StatCard` kini punya `footer` untuk rincian angka; `Chip`, `fieldClass` untuk filter; ikon di `ActionButton` mempertahankan class-nya (spinner tetap berputar).
+- Transaksi (`admin/keuangan`), Pembayaran Manual, Sesi PPPoE, Tiket: PageHeader, StatCard, filter dan ekspor di dalam kartu daftar, skeleton dan EmptyState.
+- Router, VPN Server, VPN Client: wrapper lama (`max-w-7xl p-6`, latar blur besar, gradasi slate) diganti kartu dan header standar, kartu statistik jadi StatCard.
+- Notifikasi dan Payment Gateway: banner gradasi dengan teks gelap di atas biru diganti header biasa (teks sebelumnya sulit dibaca).
+- Semua halaman: ikon judul jadi tile gradasi (73 judul), latar neon dihapus (±100 blok di ±50 file), label kecil huruf kapital semua jadi huruf biasa (147 label, kecuali judul grup sidebar).
+- Ukuran JS per halaman (data uji, termasuk chunk yang dimuat setelah render):
+
+| Halaman | Sebelum | Sesudah |
+|---|---|---|
+| `/admin` | 1531 KB (gzip 466) | 1531 KB (gzip 466) |
+| `/admin/pppoe/users` | 1830 KB (gzip 560) | 1428 KB (gzip 424) |
+| `/admin/invoices` | 1113 KB (gzip 341) | 1113 KB (gzip 341) |
+| `/admin/keuangan` | 1126 KB (gzip 351) | 1126 KB (gzip 351) |
+| `/admin/network/routers` | 1227 KB (gzip 377) | 1227 KB (gzip 377) |
+| `/customer` | 754 KB (gzip 235) | 754 KB (gzip 235) |
+| `/agent/dashboard` | 874 KB (gzip 271) | 875 KB (gzip 271) |
+| `/collector/dashboard` | 693 KB (gzip 216) | 693 KB (gzip 216) |
+| `/technician/dashboard` | 867 KB (gzip 272) | 867 KB (gzip 272) |
+| `/admin/login` | 2560 KB (gzip 786) | 1030 KB (gzip 320) |
+
+Terjemahan `locales/id.json` (163 KB) dimuat di semua halaman karena dipakai sinkron; hanya ada satu bahasa, jadi tidak dipecah.
+
+- Dicek: build produksi, typecheck (tanpa error baru), lint, penelusuran 185 route × 2 (terang 390 px, gelap 1280 px): 0 overflow, 52 layar error yang semuanya juga ada sebelum redesign (bentuk data uji tidak cocok).
+- Screenshot: `docs/screenshots/web-azure-ocean/pages2-admin-light.jpg`, `pages2-mobile-dark.jpg`.

@@ -1069,11 +1069,11 @@ export default function PaymentHistoryPage() {
                     {/* Dates */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div className="p-2.5 bg-muted/10 rounded-xl border border-border/40">
-                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1">Dibuat</p>
+                        <p className="text-[11px] text-muted-foreground mb-1">Dibuat</p>
                         <p className="text-[11px] font-semibold text-foreground">{formatDate(selectedDetail.createdAt)}</p>
                       </div>
                       <div className="p-2.5 bg-muted/10 rounded-xl border border-border/40">
-                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1">Jatuh Tempo</p>
+                        <p className="text-[11px] text-muted-foreground mb-1">Jatuh Tempo</p>
                         <p className="text-[11px] font-semibold text-foreground">{formatDate(selectedDetail.dueDate)}</p>
                       </div>
                     </div>
@@ -1105,7 +1105,7 @@ export default function PaymentHistoryPage() {
                     {/* Payment link (for pending only) */}
                     {(selectedDetail.status === 'PENDING' || selectedDetail.status === 'OVERDUE') && (
                       <div className="p-3 bg-muted/10 rounded-xl border border-border/40">
-                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1.5">Link Pembayaran</p>
+                        <p className="text-[11px] text-muted-foreground mb-1.5">Link Pembayaran</p>
                         {selectedDetail.paymentLink && selectedDetail.paymentLink.trim() !== '' && !selectedDetail.paymentLink.includes('localhost') ? (
                           <a href={selectedDetail.paymentLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-300">
                             <ExternalLink className="w-3 h-3 flex-shrink-0" />

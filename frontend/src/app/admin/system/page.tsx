@@ -100,7 +100,7 @@ function InfoCard({ icon, label, value, className }: { icon: React.ReactNode; la
     <div className={cn('flex items-center gap-3 p-3 rounded-xl bg-card/50 border border-border/50', className)}>
       <div className="p-2 rounded-lg bg-primary/10 text-primary dark:text-cyan-400 flex-shrink-0">{icon}</div>
       <div className="min-w-0">
-        <p className="text-[11px] text-muted-foreground uppercase tracking-wide">{label}</p>
+        <p className="text-[11px] text-muted-foreground">{label}</p>
         <p className="text-sm font-bold text-foreground truncate font-mono">{value}</p>
       </div>
     </div>
@@ -460,11 +460,11 @@ export default function SystemPage() {
         <div className="p-4 space-y-4">
           <p className="text-xs text-muted-foreground">Update juga bisa dilakukan manual via SSH ke VPS. Jalankan perintah berikut:</p>
           <div className="space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">VPS Lokal</p>
+            <p className="text-[11px] font-bold text-muted-foreground">VPS Lokal</p>
             <CmdBlock>{`plink -ssh -batch -pw seven7890 root@192.168.54.129 "cd /var/www/salfanet-radius && bash vps-install/updater.sh --branch master --skip-backup" 2>&1`}</CmdBlock>
           </div>
           <div className="space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Pantau log build (live)</p>
+            <p className="text-[11px] font-bold text-muted-foreground">Pantau log build (live)</p>
             <CmdBlock>{`plink -ssh -batch -pw seven7890 root@192.168.54.129 "tail -f /tmp/update-manual.log" 2>&1`}</CmdBlock>
           </div>
         </div>

@@ -162,9 +162,7 @@ export default function TelegramBotSettingsPage() {
     <div className="space-y-6 max-w-3xl">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="p-2.5 rounded-xl bg-teal-500/10">
-          <Bot className="w-6 h-6 text-teal-600" />
-        </div>
+        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Bot className="h-5 w-5" /></span>
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Telegram Bot 2-Arah</h1>
           <p className="text-sm text-muted-foreground">

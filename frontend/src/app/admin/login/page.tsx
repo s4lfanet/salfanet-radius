@@ -192,7 +192,7 @@ function LoginForm() {
         <div className="absolute top-[-50px] right-[-50px] w-40 h-40 bg-white/10 rounded-full pointer-events-none" />
         <div className="absolute bottom-[-30px] left-[-30px] w-28 h-28 bg-white/5 rounded-full pointer-events-none" />
         <div className="relative z-10">
-          <span className="text-xs font-semibold uppercase tracking-wide text-blue-200">Panel Admin</span>
+          <span className="text-xs font-semibold text-blue-200">Panel Admin</span>
           <h1 className="text-[1.375rem] sm:text-2xl font-extrabold text-white mt-1 leading-tight tracking-tight">
             {companyName}
           </h1>
@@ -374,7 +374,7 @@ function LoginForm() {
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           {/* Portal label */}
           <div className="mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-primary dark:text-[#a5b4fc]">Panel Admin</span>
+            <span className="text-xs font-semibold text-primary dark:text-[#a5b4fc]">Panel Admin</span>
           </div>
           {/* Company name */}
           <h1 className="text-[1.375rem] sm:text-2xl font-extrabold leading-tight mb-2 text-foreground tracking-tight">

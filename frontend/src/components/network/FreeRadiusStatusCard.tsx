@@ -47,7 +47,7 @@ export default function FreeRadiusStatusCard({ className = '' }: Props) {
           <span className="text-teal-600 dark:text-teal-400">
             <Radio size={14} />
           </span>
-          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+          <span className="text-xs font-semibold text-muted-foreground">
             FreeRADIUS
           </span>
         </div>

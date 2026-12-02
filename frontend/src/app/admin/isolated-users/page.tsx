@@ -122,8 +122,8 @@ export default function IsolatedUsersMonitorPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
-            <Shield className="w-5 h-5 text-destructive" />
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Shield className="h-5 w-5" /></span>
             {t('isolatedUsers.title')}
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -405,7 +405,7 @@ export default function IsolatedUsersMonitorPage() {
                 {/* Expandable invoice detail */}
                 {isExpanded && hasUnpaid && (
                   <div className="border-t border-border bg-muted/30">
-                    <div className="px-4 py-2 text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">
+                    <div className="px-4 py-2 text-[11px] font-semibold text-muted-foreground">
                       {t('isolatedUsers.unpaidInvoicesSection')}
                     </div>
                     <div className="divide-y divide-border">

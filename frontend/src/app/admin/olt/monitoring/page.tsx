@@ -158,8 +158,8 @@ export default function OLTMonitoringPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
-            <Activity className="h-5 w-5 text-brand-500" />
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Activity className="h-5 w-5" /></span>
             OLT Monitoring
           </h1>
           <p className="text-xs text-muted-foreground">
@@ -385,7 +385,7 @@ export default function OLTMonitoringPage() {
                 {/* ONU Progress */}
                 <div className="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[11px] text-slate-400 uppercase tracking-wide">ONU</span>
+                    <span className="text-[11px] text-slate-400">ONU</span>
                     <span className="text-[11px] font-medium text-muted-foreground">
                       {olt.onlineOnu}/{olt.totalOnu}
                       <span className={`ml-1 ${onlinePct < 80 && olt.totalOnu > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>

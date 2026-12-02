@@ -6,6 +6,7 @@ import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Server, Plus, Trash2, Edit, MapPin, Map as MapIcon, CheckCircle, XCircle, Copy, Loader2, Shield, Radio, Wifi, Activity, RefreshCw, X, ChevronDown, ChevronUp, Info, ArrowRightCircle, RefreshCcw } from 'lucide-react';
+import { PageHeader, ActionButton, StatCard } from '@/components/ao';
 import { apiAdmin } from '@/lib/api';
 import { pppoeApi } from '@/lib/api/pppoe';
 import { useApiQuery, useApiMutation, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
@@ -428,10 +429,6 @@ export default function RouterPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        </div>
         <div className="relative z-10 flex flex-col items-center gap-4">
           <Loader2 className="w-12 h-12 animate-spin text-brand-500 dark:text-brand-500 dark:drop-" />
           <p className="text-brand-500 font-medium animate-pulse">{t('network.loadingRouters')}</p>
@@ -497,44 +494,17 @@ export default function RouterPage() {
         document.body
       )}
       <main className="bg-background relative">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none dark:block hidden">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
-          <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-brand-500/15 rounded-full blur-[100px] animate-pulse delay-700"></div>
-          <div className="absolute bottom-0 left-1/2 w-[600px] h-[400px] bg-pink-500/10 rounded-full blur-[150px] animate-pulse delay-1000"></div>
-          <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10 p-6 lg:p-8">
-          {/* Header Section */}
-          <div className="mb-8">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2.5 bg-gradient-to-br from-brand-500 to-primary rounded-xl  flex items-center justify-center">
-                    <Server className="w-6 h-6 text-white" />
-                  </div>
-                  <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
-                    {t('network.routerManagement')}
-                  </h1>
-                </div>
-                <p className="text-muted-foreground ml-14">
-                  {t('network.routerManagementDesc')}
-                </p>
-              </div>
-              <button
-                onClick={() => { setEditingRouter(null); resetForm(); setShowModal(true) }}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
-              >
-                <Plus className="w-5 h-5" />
-                {t('network.addRouter')}
-              </button>
-            </div>
-          </div>
+        <div className="relative space-y-6">
+          <PageHeader
+            icon={<Server />}
+            title={t('network.routerManagement')}
+            description={t('network.routerManagementDesc')}
+            actions={<ActionButton variant="primary" icon={<Plus />} onClick={() => { setEditingRouter(null); resetForm(); setShowModal(true) }}>{t('network.addRouter')}</ActionButton>}
+          />
 
           {/* ── Tutorial / Flow Banner ───────────────────────────────── */}
-          <div className="mb-8">
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-brand-500/20 rounded-2xl overflow-hidden">
+          <div>
+            <div className="ao-card border border-brand-500/20 rounded-2xl overflow-hidden">
               <button
                 onClick={() => setShowTutorial(!showTutorial)}
                 className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-brand-500/5 transition-colors"
@@ -543,7 +513,7 @@ export default function RouterPage() {
                   <div className="p-1.5 bg-brand-500/20 rounded-lg flex items-center justify-center">
                     <Info className="w-4 h-4 text-brand-500" />
                   </div>
-                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Cara Penggunaan - Alur NAS / Router</span>
+                  <span className="text-sm font-bold text-brand-500">Cara Penggunaan - Alur NAS / Router</span>
                 </div>
                 {showTutorial ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
               </button>
@@ -594,59 +564,19 @@ export default function RouterPage() {
           </div>
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border p-5 hover:border-border transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">{t('common.totalRouters')}</p>
-                  <p className="text-3xl font-bold text-foreground">{totalRouters}</p>
-                </div>
-                <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/10 transition-colors flex items-center justify-center">
-                  <Server className="w-6 h-6 text-primary" />
-                </div>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <StatCard title={t('common.totalRouters')} value={totalRouters} icon={<Server />} tone="blue" />
 
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-green-500/30 p-5 hover:border-green-500/50 transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">{t('network.online')}</p>
-                  <p className="text-3xl font-bold text-green-600 dark:text-green-400">{onlineRouters}</p>
-                </div>
-                <div className="p-3 bg-green-500/20 rounded-xl group-hover:bg-green-500/30 transition-colors flex items-center justify-center">
-                  <Wifi className="w-6 h-6 text-green-600 dark:text-green-400" />
-                </div>
-              </div>
-            </div>
+            <StatCard title={t('network.online')} value={onlineRouters} icon={<Wifi />} tone="emerald" />
 
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-brand-500/30 p-5 hover:border-brand-500/50 transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">MikroTik</p>
-                  <p className="text-3xl font-bold text-brand-500">{mikrotikRouters}</p>
-                </div>
-                <div className="p-3 bg-brand-500/20 rounded-xl group-hover:bg-brand-500/30 transition-colors flex items-center justify-center">
-                  <Activity className="w-6 h-6 text-brand-500" />
-                </div>
-              </div>
-            </div>
+            <StatCard title="MikroTik" value={mikrotikRouters} icon={<Activity />} tone="violet" />
 
-            <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border p-5 hover:border-border transition group">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-muted-foreground text-sm mb-1">{t('common.viaVpn')}</p>
-                  <p className="text-3xl font-bold text-primary">{vpnRouters}</p>
-                </div>
-                <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/10 transition-colors flex items-center justify-center">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-              </div>
-            </div>
+            <StatCard title={t('common.viaVpn')} value={vpnRouters} icon={<Shield />} tone="sky" />
           </div>
 
           {/* Router List */}
           {routers.length === 0 ? (
-            <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 rounded-3xl border-2 border-dashed border-border p-16 text-center">
+            <div className="ao-card rounded-3xl border-2 border-dashed border-border p-16 text-center">
               <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-brand-500/20 rounded-2xl flex items-center justify-center">
                 <Server className="w-10 h-10 text-primary" />
               </div>
@@ -669,7 +599,7 @@ export default function RouterPage() {
                 return (
                   <div
                     key={routerData.id}
-                    className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-300 group"
+                    className="ao-card border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-300 group"
                   >
                     {/* Router Header */}
                     <div className="p-6 border-b border-border">
@@ -827,7 +757,7 @@ export default function RouterPage() {
         {/* Add/Edit Modal */}
         {showModal && (
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
+            <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
                   <Server className="w-5 h-5 text-white" />

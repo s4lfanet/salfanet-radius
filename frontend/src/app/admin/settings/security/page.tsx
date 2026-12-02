@@ -142,7 +142,7 @@ export default function SecuritySettingsPage() {
     <div className="max-w-2xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight"><Shield className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />Security Settings
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Shield className="h-5 w-5" /></span>Security Settings
         </h1>
         <p className="text-sm text-muted-foreground mt-1">Manage your account security - Two-Factor Authentication</p>
       </div>
@@ -272,7 +272,7 @@ export default function SecuritySettingsPage() {
           )}
 
           <div>
-            <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wide block mb-2">
+            <label className="text-xs font-semibold text-primary dark:text-brand-500 block mb-2">
               Authenticator Code
             </label>
             <input
@@ -332,7 +332,7 @@ export default function SecuritySettingsPage() {
 
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wide block mb-2">
+              <label className="text-xs font-semibold text-primary dark:text-brand-500 block mb-2">
                 Current Password
               </label>
               <div className="relative">
@@ -351,7 +351,7 @@ export default function SecuritySettingsPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wide block mb-2">
+              <label className="text-xs font-semibold text-primary dark:text-brand-500 block mb-2">
                 Authenticator Code
               </label>
               <input

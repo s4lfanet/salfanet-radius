@@ -148,7 +148,7 @@ export default function CustomerProfilePage() {
       {/* Contact Information */}
       <CyberCard className="p-4 bg-card border border-accent/30 dark: shadow-sm">
         <div className="flex items-center justify-between mb-3 min-w-0">
-          <h2 className="text-sm font-bold text-accent flex items-center gap-2 uppercase tracking-wide">
+          <h2 className="text-sm font-bold text-accent flex items-center gap-2">
             <Mail size={16} className="drop-" />
             {t('profile.contactInfo')}
           </h2>
@@ -159,7 +159,7 @@ export default function CustomerProfilePage() {
           <div className="flex items-start gap-3">
             <User size={16} className="text-accent mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <p className="text-xs text-accent font-bold uppercase tracking-wide mb-1">Nama Lengkap</p>
+              <p className="text-xs text-accent font-bold mb-1">Nama Lengkap</p>
               <p className="text-sm text-foreground">{customer.name || '-'}</p>
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function CustomerProfilePage() {
           <div className="flex items-start gap-3">
             <Mail size={16} className="text-accent mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <p className="text-xs text-accent font-bold uppercase tracking-wide mb-1">{t('profile.email')}</p>
+              <p className="text-xs text-accent font-bold mb-1">{t('profile.email')}</p>
               <p className="text-sm text-foreground">{customer.email || <span className="text-slate-500 italic text-xs">Belum diisi</span>}</p>
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function CustomerProfilePage() {
           <div className="flex items-start gap-3">
             <Phone size={16} className="text-accent mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <p className="text-xs text-accent font-bold uppercase tracking-wide mb-1">{t('profile.phone')}</p>
+              <p className="text-xs text-accent font-bold mb-1">{t('profile.phone')}</p>
               <p className="text-sm text-foreground">{customer.phone || <span className="text-slate-500 italic text-xs">Belum diisi</span>}</p>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function CustomerProfilePage() {
       {/* Package Information */}
       {customer.profile && (
         <CyberCard className="p-4 bg-card border border-primary/30 dark: shadow-sm">
-          <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2 uppercase tracking-wide">
+          <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2">
             <Package size={16} className="drop-" />
             {t('profile.packageInfo')}
           </h2>
@@ -227,7 +227,7 @@ export default function CustomerProfilePage() {
 
       {/* Account Information */}
       <CyberCard className="p-4 bg-card border border-primary/30 dark: shadow-sm">
-        <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2 uppercase tracking-wide">
+        <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2">
           <Shield size={16} className="drop-" />
           {t('profile.accountInfo')}
         </h2>

@@ -143,11 +143,6 @@ function DaftarPageInner() {
   if (loading) {
     return (
       <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        </div>
         <Loader2 className="w-12 h-12 animate-spin text-brand-500 relative z-10" />
       </div>
     );
@@ -156,14 +151,6 @@ function DaftarPageInner() {
   if (success) {
     return (
       <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-        </div>
-
         <div className="relative z-10 bg-muted/80 rounded-2xl border border-green-500/50 p-8 max-w-sm w-full text-center ">
           <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/50 ">
             <CheckCircle className="w-8 h-8 text-green-500" />
@@ -191,14 +178,6 @@ function DaftarPageInner() {
 
   return (
     <div className="min-h-dvh bg-muted relative py-6 px-4">
-      {/* Animated Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
-
       <div className="max-w-lg mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-6">
@@ -223,7 +202,7 @@ function DaftarPageInner() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Personal Info Section */}
             <div className="space-y-4">
-              <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide flex items-center gap-2">
+              <p className="text-[11px] font-bold text-brand-500 flex items-center gap-2">
                 <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Informasi Pribadi
               </p>
@@ -397,7 +376,7 @@ function DaftarPageInner() {
 
             {/* Package Selection Section */}
             <div className="space-y-4">
-              <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide flex items-center gap-2">
+              <p className="text-[11px] font-bold text-brand-500 flex items-center gap-2">
                 <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Pilih Paket
               </p>
@@ -424,7 +403,7 @@ function DaftarPageInner() {
 
               {selectedProfile && (
                 <div className="bg-gradient-to-br from-primary/20 to-brand-500/20 p-4 rounded-xl border border-border">
-                  <h4 className="text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">Detail Paket</h4>
+                  <h4 className="text-xs font-bold text-brand-500 mb-2">Detail Paket</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground/70">Paket:</span>
@@ -444,7 +423,7 @@ function DaftarPageInner() {
 
             {/* ID Card Section */}
             <div className="space-y-4">
-              <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide flex items-center gap-2">
+              <p className="text-[11px] font-bold text-brand-500 flex items-center gap-2">
                 <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Dokumen Identitas (Wajib)
               </p>
@@ -531,7 +510,7 @@ function DaftarPageInner() {
                 value={formData.referralCode}
                 onChange={(e) => setFormData({ ...formData, referralCode: e.target.value.toUpperCase() })}
                 maxLength={10}
-                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono tracking-widest uppercase"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono"
               />
               {formData.referralCode && (
                 <p className="text-[11px] text-green-500 mt-1 flex items-center gap-1">
