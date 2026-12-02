@@ -518,10 +518,10 @@ export default function GenieACSGuidePage() {
 
   return (
     <GenieACSLayout title="Panduan GenieACS">
-      <div className="flex gap-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
         {/* Section nav */}
         <aside className="hidden lg:block w-56 flex-shrink-0">
-          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="mb-2 px-3 text-xs font-semibold text-muted-foreground">
             Panduan
           </p>
           <nav className="space-y-0.5">
@@ -533,8 +533,8 @@ export default function GenieACSGuidePage() {
                   onClick={() => setActive(id)}
                   className={`flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors ${
                     isActive
-                      ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
-                      : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
+                      ? 'ao-nav-active font-medium'
+                      : 'text-foreground hover:bg-muted'
                   }`}
                 >
                   <Icon className="h-4 w-4 flex-shrink-0" />
@@ -546,11 +546,11 @@ export default function GenieACSGuidePage() {
         </aside>
 
         {/* Mobile section selector */}
-        <div className="lg:hidden w-full mb-4">
+        <div className="lg:hidden w-full">
           <select
             value={active}
             onChange={(e) => setActive(e.target.value as SectionId)}
-            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+            className="w-full min-h-11 rounded-[10px] border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
           >
             {SECTIONS.map(({ id, label }) => (
               <option key={id} value={id}>
@@ -562,8 +562,8 @@ export default function GenieACSGuidePage() {
 
         {/* Content */}
         <div className="min-w-0 flex-1">
-          <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
-            <div className="mb-4 flex items-center gap-2 border-b border-gray-200 pb-3 dark:border-gray-700">
+          <div className="ao-card p-4 sm:p-6 break-words [&_code]:break-all">
+            <div className="mb-4 flex items-center gap-2 border-b border-border pb-3">
               {(() => {
                 const section = SECTIONS.find((s) => s.id === active);
                 if (!section) return null;

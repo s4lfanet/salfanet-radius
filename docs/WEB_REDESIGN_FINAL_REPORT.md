@@ -1,28 +1,28 @@
 # Laporan Akhir Redesign Web — Azure Ocean
 
-**Status: belum 100%.** Fondasi (token, tema, komponen bersama, layout admin, dashboard admin, chrome portal, login) selesai dan sudah dibuild. Penataan ulang halaman satu per satu belum selesai.
+**Status:** semua tahap yang bisa dikerjakan tanpa server dan data asli sudah selesai. Uji dengan data asli di server dan HP tetap perlu dilakukan pemilik sistem.
 
-## Ringkasan
+## Tahapan
 
-- 185 halaman diaudit. Semuanya kini memakai palet, font, latar, kartu, tombol, input, badge, modal, toast, dan tabel bersama Azure Ocean karena perubahan dilakukan di token dan komponen bersama.
-- Halaman yang ditata ulang secara khusus: dashboard admin, layout admin (sidebar + header), chrome 4 portal role, 4 halaman login.
-- Role yang diperiksa: admin (dengan permission), agen, kolektor, pelanggan, teknisi (chrome). Tidak ada superadmin/multi-tenant di kode.
-- Tidak ada perubahan backend, API, skema, auth, permission, atau perhitungan billing.
+| Tahap | PR | Isi |
+|---|---|---|
+| 0–1 | #83 | Audit 185 halaman, design system, token terang/gelap, mode Sistem, komponen bersama, layout dan dashboard admin, chrome portal, login |
+| 1b | #84 | Ikon menu berwarna per area, tombol Dukung/Telegram |
+| 2 | #85 | Beranda agen, kolektor, pelanggan, teknisi; pembersihan 145 file; filter status turun baris di HP |
+| 3 | #86 | Judul halaman admin, 162 kartu, kartu statistik, 249 judul kolom tabel |
+| 4 | #87 | 77 kolom isian, 153 tombol utama, 75 latar dialog, 31 kotak dialog, 69 label; perbaikan latar dialog di tema terang |
+| 5 | PR ini | Penelusuran 185 route, perbaikan 3 halaman yang melebar di HP, laporan uji dan akhir |
 
-## Komponen bersama
+## Yang tidak diubah
 
-`components/ao`: PageHeader, SectionCard, StatCard, MiniStat, QuickActionCard, StatusPill, EmptyState, ErrorState, Skeleton, SkeletonRows, ThemeSwitcher.
-`components/ui` dan `components/cyberpunk` diperbarui. Grafik: RevenueTrendChart, StatusDonut, palet brand.
+Backend, API, skema database, auth, permission, perhitungan tagihan, integrasi MikroTik/FreeRADIUS/GenieACS/OLT/payment gateway.
 
-## Yang belum
+## Sengaja dibiarkan
 
-1. Tata letak per halaman untuk 180+ halaman lain (header halaman, filter, tabel mentah di 72 file, ±650 warna hex tertulis langsung).
-2. Beranda agen, kolektor, pelanggan, teknisi belum disusun ulang (masih desain #79 dengan token baru).
-3. Filter status yang masih scroll horizontal di mobile belum diaudit per halaman.
-4. Pencarian global data (pelanggan/invoice/tiket) belum ada API-nya; yang tersedia pencarian menu.
-5. Periode 7/30/90 hari pada grafik pendapatan tidak dibuat karena API hanya memberi data bulanan.
-6. Uji Playwright semua route/role dan uji di perangkat.
+- Warna jenis kartu di detail OLT, warna halaman isolir, dan warna merek payment gateway: mewakili perangkat dan merek, bukan tema.
+- Pilihan periode 7/30/90 hari pada grafik pendapatan: API hanya menyediakan data bulanan.
+- Pencarian global data (pelanggan/invoice/tiket): belum ada API-nya; tersedia pencarian menu (Ctrl K).
 
-## Status merge
+## Sisa risiko
 
-Siap direview sebagai tahap pertama. Tidak di-merge tanpa persetujuan.
+Perubahan tahap 2–4 dilakukan dengan penggantian class otomatis di banyak file. Sudah dicek dengan build, typecheck, lint, dan penelusuran route, tetapi tampilan halaman dengan data asli yang panjang belum terlihat. Laporkan halaman yang janggal untuk diperbaiki satu per satu.

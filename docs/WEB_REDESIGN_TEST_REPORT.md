@@ -2,27 +2,26 @@
 
 ## Lingkungan
 
-- Sandbox tanpa backend dan database. Paket `xlsx` dari CDN SheetJS dan Google Fonts diblokir, jadi build lokal memakai `xlsx@0.18.5` dari npm dan berkas font lokal (hanya di sandbox, tidak di-commit).
-- Halaman admin dibuka dengan sesi NextAuth uji (JWT ditandatangani secret uji) dan semua panggilan `/api/*` dijawab data uji oleh Playwright. Nama seperti "Pelanggan Uji A" adalah data uji, bukan data aplikasi.
+- Sandbox tanpa backend dan database. Build lokal memakai `xlsx@0.18.5` dari npm dan font lokal karena CDN SheetJS dan Google Fonts diblokir (hanya di sandbox, tidak di-commit). CI `Check Web Frontend` (Turbopack) membangun kode asli di setiap PR.
+- Halaman dibuka dengan sesi uji (JWT secret uji, token portal di localStorage) dan semua `/api/*` dijawab data uji oleh Playwright. Nama seperti "Pelanggan Uji A" adalah data uji.
 
 ## Hasil
 
 | Pemeriksaan | Hasil |
 |---|---|
-| `tsc --noEmit` | 0 error baru. Error lama turun dari 12 ke 5 (semuanya sudah ada sebelum redesign) |
-| ESLint pada file yang diubah | 0 error, 17 peringatan (sebagian besar lama) |
-| `next build --webpack` lokal | Berhasil |
-| CI `Check Web Frontend` (Turbopack) | Dijalankan di PR |
-| Dashboard admin 1440px terang/gelap | Tanpa overflow horizontal, 0 error console |
-| Dashboard admin 390px terang/gelap | Tanpa overflow horizontal, 0 error console |
-| Data Pelanggan (1280px) dan Tagihan (gelap) | Tampil dengan token baru, 0 error console |
-| Login admin terang/gelap | Tampil, 0 error console |
+| `tsc --noEmit` | 0 error baru; error lama turun dari 12 ke 5 |
+| ESLint `src/app`, `src/components` | 0 error |
+| `next build` lokal (webpack) | Berhasil |
+| CI `Check Web Frontend` di PR #83–#87 | Semua hijau |
+| Penelusuran 185 route × 2 (390px terang, 1280px gelap) | 370 pemeriksaan; 3 halaman melebar di 390px, sudah diperbaiki (Panduan GenieACS, Sesi, Setup Isolir MikroTik) dan dicek ulang di 320px dan 390px |
+| Layar error di penelusuran | 54 layar; 50 juga muncul di versi sebelum redesign (bentuk data uji tidak cocok dengan halaman), 4 sisanya hanya karena halaman belum selesai dimuat dan normal saat dicek ulang. Tidak ada error baru akibat redesign |
+| Dialog Tambah Paket/Area/Kolektor | Terbuka benar di terang dan gelap; latar dialog meredup |
+| 4 beranda role, dashboard admin, 8 halaman admin | Tanpa overflow di 390px dan 1280px+, 0 error console |
 
 Screenshot: `docs/screenshots/web-azure-ocean/`.
 
-## Belum diuji
+## Belum diuji (perlu di server dan HP sungguhan)
 
-- Seluruh 185 route di semua viewport (320–1920px).
-- Login sungguhan per role, permission, dan alur form (butuh backend + database).
-- Transaksi, MikroTik, FreeRADIUS, GenieACS, OLT: tidak diuji dan tidak disentuh; logika tidak berubah.
-- Uji visual di HP sungguhan.
+- Login asli tiap role, permission per akun, dan isi data nyata (angka panjang, nama panjang, daftar ratusan baris).
+- Alur form sampai simpan, pembayaran, MikroTik, FreeRADIUS, GenieACS, OLT. Logikanya tidak diubah oleh redesign.
+- Peramban dan HP sungguhan (Android/iOS), termasuk zoom dan ukuran teks besar.
