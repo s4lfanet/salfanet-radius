@@ -1135,7 +1135,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-md mx-4 overflow-hidden max-h-[90vh] flex flex-col border border-border">
+      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-md mx-4 overflow-hidden max-h-[90dvh] flex flex-col border border-border">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border bg-green-50 dark:bg-green-950 flex-shrink-0">
           <div>
@@ -1153,7 +1153,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
         </div>
 
         {/* Body - scrollable */}
-        <div className="p-5 space-y-4 overflow-y-auto">
+        <div className="min-h-0 flex-1 p-5 space-y-4 overflow-y-auto overscroll-contain">
           {/* Serial number (read-only) */}
           <div>
             <Label className="text-xs text-gray-500">Serial Number (OLT detected)</Label>
@@ -1590,6 +1590,16 @@ function present(v: unknown): string | null {
   return s && !/^(n\/a|-|none|null|undefined)$/i.test(s) ? s : null;
 }
 
+/**
+ * Lokasi ONU seperti yang tertulis di CLI OLT. Untuk ZTE, database menyimpan
+ * port PON mulai dari 0 (lihat backend lib/olt/vendors/zte.ts), sedangkan
+ * CLI dan header detail ONU mulai dari 1.
+ */
+function onuLocation(onu: { frame: number; slot: number; port: number; onuId: number }, vendor?: string | null): string {
+  const zte = !vendor || vendor.toLowerCase() === 'zte';
+  return `${onu.frame}/${onu.slot}/${zte ? onu.port + 1 : onu.port}:${onu.onuId}`;
+}
+
 function DetailRows({ rows }: { rows: Array<[string, unknown, { mono?: boolean }?]> }) {
   const visible = rows.map(([label, value, opt]) => [label, present(value), opt] as const).filter(([, v]) => v !== null);
   if (visible.length === 0) return null;
@@ -1617,7 +1627,7 @@ function DetailSection({ title, children, aside }: { title: string; children: Re
   );
 }
 
-function ONUDetailModal({ oltId, onu, onClose }: { oltId: string; onu: ONU; onClose: () => void }) {
+function ONUDetailModal({ oltId, onu, vendor, onClose }: { oltId: string; onu: ONU; vendor?: string | null; onClose: () => void }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [detail, setDetail] = useState<OnuDetailResponse | null>(null);
@@ -1649,7 +1659,7 @@ function ONUDetailModal({ oltId, onu, onClose }: { oltId: string; onu: ONU; onCl
   const summary = detail?.telnet?.detail?.summary ?? {};
   const config = detail?.telnet?.config?.summary ?? {};
   const customer = detail?.onu?.customer ?? null;
-  const iface = detail?.telnet?.interface ?? `${onu.frame}/${onu.slot}/${onu.port}:${onu.onuId}`;
+  const iface = detail?.telnet?.interface ?? onuLocation(onu, vendor);
   const serial = present(parsed['Serial number']) ?? onu.serialNumber;
   const unregistered = onu.status === 'auth_failed' || onu.status === 'unregistered';
 
@@ -1672,9 +1682,9 @@ function ONUDetailModal({ oltId, onu, onClose }: { oltId: string; onu: ONU; onCl
         aria-modal="true"
         aria-labelledby="onu-detail-title"
         onClick={(e) => e.stopPropagation()}
-        className="bg-card text-foreground w-full sm:max-w-3xl max-h-[92vh] sm:rounded-xl rounded-t-xl border border-border shadow-xl flex flex-col overflow-hidden"
+        className="bg-card text-foreground w-full sm:max-w-3xl max-h-[92dvh] sm:max-h-[90vh] sm:rounded-xl rounded-t-xl border border-border shadow-xl flex flex-col overflow-hidden"
       >
-        <header className="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-border">
+        <header className="flex shrink-0 items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-border">
           <div className="min-w-0">
             <h2 id="onu-detail-title" className="text-base font-semibold truncate">{title}</h2>
             <p className="text-xs text-muted-foreground mt-0.5 font-mono break-all">
@@ -1692,7 +1702,8 @@ function ONUDetailModal({ oltId, onu, onClose }: { oltId: string; onu: ONU; onCl
           </button>
         </header>
 
-        <div className="overflow-y-auto px-5 py-4 space-y-6">
+        {/* min-h-0: tanpa ini isi flex tidak menyusut, terpotong oleh overflow-hidden, dan tidak bisa di-scroll */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-6">
           {/* Condition first: it's what the technician opens this for. Shown from
               stored poll data immediately; the OLT query below fills the rest. */}
           <section aria-label="Kondisi ONU" className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 rounded-lg bg-muted/50 px-4 py-3">
@@ -2150,7 +2161,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
   };
 
   const handleDeleteOnu = async (onu: ONU) => {
-    const label = onu.serialNumber ?? `${onu.frame}/${onu.slot}/${onu.port}:${onu.onuId}`;
+    const label = onu.serialNumber ?? onuLocation(onu, olt?.vendor);
     const confirmed = await showConfirm(
       onu.status === 'auth_failed'
         ? `Hapus entri ${label} dari daftar?\n\nTidak ada perintah ke OLT. Jika OLT masih melihatnya sebagai unconfigured, ONU ini muncul lagi di sinkron berikutnya.`
@@ -2202,7 +2213,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
     const rows = [
       ['Location', 'Serial Number', 'MAC', 'Status', 'RX Power (dBm)', 'Distance (m)', 'Customer', 'Username', 'Last Seen'],
       ...olt.onuStatuses.map((o) => [
-        `${o.frame}/${o.slot}/${o.port}:${o.onuId}`,
+        onuLocation(o, olt.vendor),
         o.serialNumber ?? '',
         o.macAddress ?? '',
         o.status,
@@ -2487,7 +2498,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                             {onu.serialNumber ?? onu.macAddress ?? <span className="text-yellow-600 dark:text-yellow-400">N/A</span>}
                           </div>
                           <div className="font-mono text-[11px] text-muted-foreground">
-                            {onu.frame}/{onu.slot}/{onu.port}:{onu.onuId}{onu.onuType ? ` · ${onu.onuType}` : ''}
+                            {onuLocation(onu, olt.vendor)}{onu.onuType ? ` · ${onu.onuType}` : ''}
                           </div>
                         </div>
                         <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
@@ -2632,7 +2643,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                         />
                       </td>
                       <td className="py-2.5 pr-4 font-mono text-xs text-muted-foreground">
-                        {onu.frame}/{onu.slot}/{onu.port}:{onu.onuId}
+                        {onuLocation(onu, olt.vendor)}
                       </td>
                       <td className="py-2.5 pr-4">
                         <div className="font-mono text-xs text-foreground">
@@ -3139,6 +3150,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
         <ONUDetailModal
           oltId={id}
           onu={detailOnu}
+          vendor={olt.vendor}
           onClose={() => setDetailOnu(null)}
         />
       )}

@@ -880,7 +880,7 @@ export default function PaymentHistoryPage() {
                   {!submittingOffline && <button onClick={() => setOfflineDialogVisible(false)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50" aria-label="Close"><X className="w-4 h-4 text-muted-foreground" /></button>}
                 </div>
 
-                <div className="overflow-y-auto flex-1 p-5 space-y-4">
+                <div className="min-h-0 overflow-y-auto overscroll-contain flex-1 p-5 space-y-4">
                   {/* Bank/Method chips */}
                   <div>
                     <p className="text-xs font-bold text-foreground mb-2">Metode Pembayaran *</p>
