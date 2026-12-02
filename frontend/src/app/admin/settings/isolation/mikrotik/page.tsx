@@ -683,8 +683,8 @@ function TutorialStep({ number, title, description, code }: TutorialStepProps) {
           {number}
         </div>
       </div>
-      <div className="flex-1">
-        <h4 className="font-semibold text-foreground mb-1">{title}</h4>
+      <div className="min-w-0 flex-1">
+        <h4 className="font-semibold text-foreground mb-1 break-words">{title}</h4>
         <p className="text-sm text-muted-foreground dark:text-muted-foreground mb-2">{description}</p>
         {code && (
           <pre className="text-xs font-mono bg-muted p-3 rounded-lg overflow-x-auto">
