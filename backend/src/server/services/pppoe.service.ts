@@ -222,8 +222,25 @@ export async function listPppoeUsers(params: ListPppoeUsersParams) {
 
   const mappedUsers = users.map(user => ({ ...user, isOnline: onlineSet.has(user.username) }));
 
+  // Ringkasan jumlah per status untuk seluruh pelanggan (tidak terpengaruh
+  // pencarian/filter/halaman), dipakai kartu statistik di halaman daftar.
+  const statusGroups = await prisma.pppoeUser.groupBy({
+    by: ['status'],
+    where: { status: { notIn: ['pending_approval', 'rejected'] } },
+    _count: { _all: true },
+  });
+  const countOf = (st: string) => statusGroups.find(g => g.status === st)?._count._all ?? 0;
+  const summary = {
+    active: countOf('active'),
+    isolated: countOf('isolated'),
+    blocked: countOf('blocked'),
+    stop: countOf('stop'),
+    total: statusGroups.reduce((sum, g) => sum + g._count._all, 0),
+  };
+
   return {
     users: mappedUsers,
+    summary,
     count: mappedUsers.length,
     total,
     page,
