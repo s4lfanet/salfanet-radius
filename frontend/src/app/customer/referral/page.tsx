@@ -181,14 +181,14 @@ export default function CustomerReferralPage() {
   if (!config?.enabled) {
     return (
       <div className="p-4 space-y-4 w-full">
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white">Ajak Teman</h1>
+        <h1 className="text-xl font-bold text-foreground">Ajak Teman</h1>
         <CyberCard>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="w-12 h-12 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400">
+            <h3 className="text-lg font-semibold text-muted-foreground">
               Program Ajak Teman Belum Aktif
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-500 mt-2 max-w-sm">
+            <p className="text-sm text-muted-foreground mt-2 max-w-sm">
               Program Ajak Teman saat ini belum diaktifkan oleh admin. Silakan cek kembali nanti.
             </p>
           </div>
@@ -199,7 +199,7 @@ export default function CustomerReferralPage() {
 
   return (
     <div className="p-4 space-y-4 w-full">
-      <h1 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+      <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
         <Gift className="w-5 h-5 text-cyan-500" />
         Program Ajak Teman
       </h1>
@@ -208,7 +208,7 @@ export default function CustomerReferralPage() {
       <CyberCard>
         <div className="space-y-4">
           <div className="text-center">
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Kode Ajak Teman Anda</p>
+            <p className="text-sm text-muted-foreground mb-2">Kode Ajak Teman Anda</p>
             {referral?.code ? (
               <>
                 <div className="flex items-center justify-center gap-3">
@@ -227,9 +227,9 @@ export default function CustomerReferralPage() {
                 {/* Share URL */}
                 {referral.shareUrl && (
                   <div className="mt-3 space-y-2">
-                    <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-800 rounded-lg p-2 text-xs">
+                    <div className="flex items-center gap-2 bg-muted rounded-lg p-2 text-xs">
                       <ExternalLink className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
-                      <span className="text-gray-500 dark:text-gray-400 truncate flex-1">
+                      <span className="text-muted-foreground truncate flex-1">
                         {referral.shareUrl}
                       </span>
                       <button
@@ -252,7 +252,7 @@ export default function CustomerReferralPage() {
               </>
             ) : (
               <div className="space-y-3">
-                <p className="text-gray-500 dark:text-gray-400 text-sm">
+                <p className="text-muted-foreground text-sm">
                   Anda belum memiliki kode referral. Buat sekarang untuk mulai mengajak teman!
                 </p>
                 <CyberButton onClick={generateCode} disabled={generating}>
@@ -277,8 +277,8 @@ export default function CustomerReferralPage() {
               <Gift className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white text-sm">Bonus Ajak Teman</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              <h3 className="font-semibold text-foreground text-sm">Bonus Ajak Teman</h3>
+              <p className="text-sm text-muted-foreground mt-1">
                 Ajak teman untuk berlangganan dan dapatkan bonus{' '}
                 <span className="font-bold text-emerald-600 dark:text-emerald-400">
                   {formatCurrency(config.rewardAmount)}
@@ -291,28 +291,28 @@ export default function CustomerReferralPage() {
 
           {/* Flow steps */}
           <div className="border-t border-gray-100 dark:border-border pt-3 space-y-3">
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Cara Kerja</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Cara Kerja</p>
             <div className="flex gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-xs font-bold text-cyan-600 dark:text-cyan-400">1</div>
               <div>
-                <p className="text-sm font-medium text-gray-900 dark:text-white">Bagikan kode Ajak Teman</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Kirim kode atau link pendaftaran ke teman Anda</p>
+                <p className="text-sm font-medium text-foreground">Bagikan kode Ajak Teman</p>
+                <p className="text-xs text-muted-foreground">Kirim kode atau link pendaftaran ke teman Anda</p>
               </div>
             </div>
             <div className="flex gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-xs font-bold text-cyan-600 dark:text-cyan-400">2</div>
               <div>
-                <p className="text-sm font-medium text-gray-900 dark:text-white">Teman mendaftar dengan kode Anda</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Teman membuka link atau memasukkan kode Ajak Teman saat daftar</p>
+                <p className="text-sm font-medium text-foreground">Teman mendaftar dengan kode Anda</p>
+                <p className="text-xs text-muted-foreground">Teman membuka link atau memasukkan kode Ajak Teman saat daftar</p>
               </div>
             </div>
             <div className="flex gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-xs font-bold text-cyan-600 dark:text-cyan-400">3</div>
               <div>
-                <p className="text-sm font-medium text-gray-900 dark:text-white">
+                <p className="text-sm font-medium text-foreground">
                   {config.rewardType === 'FIRST_PAYMENT' ? 'Teman melakukan pembayaran pertama' : 'Pendaftaran disetujui admin'}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+                <p className="text-xs text-muted-foreground">
                   {config.rewardType === 'FIRST_PAYMENT'
                     ? 'Bonus dicatat sebagai pending, lalu dikreditkan saat teman melunasi tagihan pertama'
                     : 'Bonus langsung dikreditkan saat admin menyetujui pendaftaran teman'}
@@ -325,7 +325,7 @@ export default function CustomerReferralPage() {
               </div>
               <div>
                 <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Bonus diterima!</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+                <p className="text-xs text-muted-foreground">
                   Anda mendapat reward{' '}
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                     {formatCurrency(config.rewardAmount)}
@@ -344,28 +344,28 @@ export default function CustomerReferralPage() {
           <CyberCard>
             <div className="text-center py-1">
               <Users className="w-5 h-5 mx-auto text-blue-500 mb-1" />
-              <p className="text-xl font-bold text-gray-900 dark:text-white">
+              <p className="text-xl font-bold text-foreground">
                 {referral.stats.totalReferred}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Teman</p>
+              <p className="text-xs text-muted-foreground">Teman</p>
             </div>
           </CyberCard>
           <CyberCard>
             <div className="text-center py-1">
               <Wallet className="w-5 h-5 mx-auto text-emerald-500 mb-1" />
-              <p className="text-xl font-bold text-gray-900 dark:text-white">
+              <p className="text-xl font-bold text-foreground">
                 {formatCurrency(referral.stats.totalRewardsCredited)}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Diperoleh</p>
+              <p className="text-xs text-muted-foreground">Diperoleh</p>
             </div>
           </CyberCard>
           <CyberCard>
             <div className="text-center py-1">
               <Clock className="w-5 h-5 mx-auto text-amber-500 mb-1" />
-              <p className="text-xl font-bold text-gray-900 dark:text-white">
+              <p className="text-xl font-bold text-foreground">
                 {formatCurrency(referral.stats.pendingRewardsAmount)}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Pending</p>
+              <p className="text-xs text-muted-foreground">Pending</p>
             </div>
           </CyberCard>
         </div>
@@ -378,13 +378,13 @@ export default function CustomerReferralPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Wallet className="w-5 h-5 text-emerald-500" />
-                <span className="font-semibold text-gray-900 dark:text-white text-sm">Cairkan Reward</span>
+                <span className="font-semibold text-foreground text-sm">Cairkan Reward</span>
               </div>
               <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
                 {formatCurrency(referral.stats.totalRewardsCredited)}
               </span>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-muted-foreground">
               Hubungi admin untuk mencairkan bonus Ajak Teman Anda. Admin akan memproses pembayaran secara manual.
             </p>
             {config.adminPhone ? (
@@ -400,7 +400,7 @@ export default function CustomerReferralPage() {
                 Hubungi Admin via WhatsApp
               </a>
             ) : (
-              <p className="text-xs text-center text-gray-400 dark:text-gray-500 py-1">
+              <p className="text-xs text-center text-muted-foreground py-1">
                 Hubungi admin langsung untuk proses pencairan reward.
               </p>
             )}
@@ -411,13 +411,13 @@ export default function CustomerReferralPage() {
       {/* Tabs */}
       {referral?.code && (
         <>
-          <div className="flex border-b border-gray-200 dark:border-gray-700">
+          <div className="flex border-b border-border">
             <button
               onClick={() => setActiveTab('overview')}
               className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === 'overview'
                   ? 'border-cyan-500 text-cyan-600 dark:text-cyan-400'
-                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                  : 'border-transparent text-muted-foreground hover:text-gray-700 dark:hover:text-gray-300'
               }`}
             >
               Teman Terdaftar
@@ -427,7 +427,7 @@ export default function CustomerReferralPage() {
               className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === 'rewards'
                   ? 'border-cyan-500 text-cyan-600 dark:text-cyan-400'
-                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                  : 'border-transparent text-muted-foreground hover:text-gray-700 dark:hover:text-gray-300'
               }`}
             >
               Riwayat Reward
@@ -441,7 +441,7 @@ export default function CustomerReferralPage() {
                 <CyberCard>
                   <div className="text-center py-8">
                     <Users className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       Belum ada teman yang mendaftar dari kode Ajak Teman Anda
                     </p>
                   </div>
@@ -455,8 +455,8 @@ export default function CustomerReferralPage() {
                           <Users className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white text-sm">{ref.name}</p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="font-medium text-foreground text-sm">{ref.name}</p>
+                          <p className="text-xs text-muted-foreground">
                             Bergabung {formatDate(ref.createdAt)}
                           </p>
                         </div>
@@ -475,7 +475,7 @@ export default function CustomerReferralPage() {
                 <CyberCard>
                   <div className="text-center py-8">
                     <Wallet className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       Belum ada riwayat reward
                     </p>
                   </div>
@@ -490,7 +490,7 @@ export default function CustomerReferralPage() {
                             ? 'bg-emerald-100 dark:bg-emerald-900/30'
                             : reward.status === 'PENDING'
                             ? 'bg-amber-100 dark:bg-amber-900/30'
-                            : 'bg-gray-100 dark:bg-gray-800'
+                            : 'bg-muted'
                         }`}>
                           {reward.status === 'CREDITED' ? (
                             <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -501,10 +501,10 @@ export default function CustomerReferralPage() {
                           )}
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900 dark:text-white text-sm">
+                          <p className="font-medium text-foreground text-sm">
                             {reward.referred.name}
                           </p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="text-xs text-muted-foreground">
                             {formatDate(reward.createdAt)}
                           </p>
                         </div>
@@ -546,8 +546,8 @@ export default function CustomerReferralPage() {
               <Gift className="w-4 h-4 text-purple-600 dark:text-primary" />
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Direferensikan oleh</p>
-              <p className="font-medium text-gray-900 dark:text-white text-sm">{referral.referredBy.name}</p>
+              <p className="text-xs text-muted-foreground">Direferensikan oleh</p>
+              <p className="font-medium text-foreground text-sm">{referral.referredBy.name}</p>
             </div>
           </div>
         </CyberCard>

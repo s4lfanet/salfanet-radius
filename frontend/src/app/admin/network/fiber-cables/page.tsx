@@ -635,7 +635,7 @@ export default function FiberCablesPage() {
                     <button
                       type="button"
                       onClick={() => toggleTube(tube.id)}
-                      className="w-full px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800"
+                      className="w-full px-3 py-2 flex items-center justify-between hover:bg-muted"
                     >
                       <div className="flex items-center gap-2">
                         {expandedTubes.has(tube.id) ? (

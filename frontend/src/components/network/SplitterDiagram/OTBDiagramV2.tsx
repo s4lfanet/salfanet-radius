@@ -136,7 +136,7 @@ export function OTBDiagramV2({
             </div>
             <p className="text-sm text-muted-foreground">{node.name}</p>
             {node.address && (
-              <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{node.address}</p>
+              <p className="text-xs text-muted-foreground mt-1">{node.address}</p>
             )}
           </div>
           <div className="text-right">
@@ -144,7 +144,7 @@ export function OTBDiagramV2({
               'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium',
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
-              'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300'
+              'bg-gray-100 dark:bg-gray-700 text-foreground'
             )}>
               {node.status}
             </span>

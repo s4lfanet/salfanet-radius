@@ -299,7 +299,7 @@ function TechSidebar({
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-sidebar-foreground truncate">{tech.name}</p>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1 truncate">
+                  <p className="text-[11px] text-muted-foreground flex items-center gap-1 truncate">
                     <Phone className="w-2.5 h-2.5 flex-shrink-0" />
                     {tech.phoneNumber}
                   </p>
@@ -346,9 +346,9 @@ function TechSidebar({
         <div className="p-3 border-t border-sidebar-border flex-shrink-0 space-y-2">
           <Link
             href="/technician/profile"
-            className="flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300 border border-transparent hover:border-gray-200 dark:hover:border-white/10"
+            className="flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 text-gray-700 hover:bg-gray-100 hover:text-foreground dark:hover:bg-white/5 dark:hover:text-gray-300 border border-transparent hover:border-gray-200 dark:hover:border-white/10"
           >
-            <span className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400">
+            <span className="p-1.5 rounded-lg text-muted-foreground">
               <User className="w-4 h-4" />
             </span>
             <span>{t('techPortal.profile')}</span>

@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function IsolationDocsPage() {
   return (
-    <div className="min-h-dvh bg-gray-50 dark:bg-gray-950 py-8 px-4">
+    <div className="min-h-dvh bg-muted py-8 px-4">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
@@ -21,10 +21,10 @@ export default function IsolationDocsPage() {
           <Link href="/admin/settings/isolation" className="text-sm text-blue-600 hover:underline mb-4 inline-block">
             ← Kembali ke Isolation Settings
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+          <h1 className="text-3xl font-bold text-foreground mb-2">
             Isolation System
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 text-lg">
+          <p className="text-muted-foreground text-lg">
             Dokumentasi lengkap sistem isolasi otomatis untuk PPPoE users yang masa berlangganannya habis (expired).
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -36,8 +36,8 @@ export default function IsolationDocsPage() {
         </div>
 
         {/* TOC */}
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-5 mb-8">
-          <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">Daftar Isi</h2>
+        <div className="bg-card border border-border rounded-xl p-5 mb-8">
+          <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">Daftar Isi</h2>
           <ol className="space-y-1 text-sm text-blue-600 dark:text-blue-400">
             {[
               'Gambaran Umum',
@@ -61,7 +61,7 @@ export default function IsolationDocsPage() {
           </ol>
         </div>
 
-        <div className="space-y-10 text-gray-800 dark:text-gray-200">
+        <div className="space-y-10 text-foreground">
 
           {/* Section 1 */}
           <section id="section-1">
@@ -126,11 +126,11 @@ export default function IsolationDocsPage() {
           <section id="section-3">
             <SectionTitle number={3} title="Komponen Sistem" />
             <div className="overflow-x-auto">
-              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                <thead className="bg-gray-100 dark:bg-gray-800">
+              <table className="ao-table w-full text-sm border-collapse border border-border rounded-lg overflow-hidden">
+                <thead className="bg-muted">
                   <tr>
                     {['Komponen', 'File', 'Peran'].map(h => (
-                      <th key={h} className="text-left px-4 py-2 font-semibold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">{h}</th>
+                      <th key={h} className="text-left px-4 py-2 font-semibold text-foreground border border-border">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -147,10 +147,10 @@ export default function IsolationDocsPage() {
                     ['Admin Settings', 'src/app/admin/settings/isolation/page.tsx', 'Halaman konfigurasi admin'],
                     ['MikroTik Scripts', 'src/app/admin/settings/isolation/mikrotik/page.tsx', 'Generator script MikroTik'],
                   ].map(([comp, file, role]) => (
-                    <tr key={comp} className="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800">
-                      <td className="px-4 py-2 font-medium border border-gray-200 dark:border-gray-700">{comp}</td>
-                      <td className="px-4 py-2 font-mono text-xs text-blue-700 dark:text-blue-300 border border-gray-200 dark:border-gray-700">{file}</td>
-                      <td className="px-4 py-2 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700">{role}</td>
+                    <tr key={comp} className="bg-card hover:bg-muted">
+                      <td className="px-4 py-2 font-medium border border-border">{comp}</td>
+                      <td className="px-4 py-2 font-mono text-xs text-blue-700 dark:text-blue-300 border border-border">{file}</td>
+                      <td className="px-4 py-2 text-muted-foreground border border-border">{role}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -262,11 +262,11 @@ add chain=dstnat src-address=192.168.200.0/24 \\
             <SectionTitle number={6} title="Konfigurasi FreeRADIUS" />
             <h3 className="font-semibold text-lg mt-4 mb-2">Tabel yang Digunakan</h3>
             <div className="overflow-x-auto">
-              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                <thead className="bg-gray-100 dark:bg-gray-800">
+              <table className="ao-table w-full text-sm border-collapse border border-border rounded-lg overflow-hidden">
+                <thead className="bg-muted">
                   <tr>
                     {['Tabel', 'Attribute', 'Nilai saat Isolated'].map(h => (
-                      <th key={h} className="text-left px-4 py-2 font-semibold border border-gray-200 dark:border-gray-700">{h}</th>
+                      <th key={h} className="text-left px-4 py-2 font-semibold border border-border">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -279,10 +279,10 @@ add chain=dstnat src-address=192.168.200.0/24 \\
                     ['radgroupreply', 'Framed-Pool (group isolir)', 'pool-isolir'],
                     ['radreply', 'Framed-IP-Address', 'DIHAPUS (pakai pool)'],
                   ].map(([tabel, attr, val]) => (
-                    <tr key={attr} className="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800">
-                      <td className="px-4 py-2 font-mono text-xs border border-gray-200 dark:border-gray-700">{tabel}</td>
-                      <td className="px-4 py-2 font-mono text-xs text-blue-700 dark:text-blue-300 border border-gray-200 dark:border-gray-700">{attr}</td>
-                      <td className="px-4 py-2 border border-gray-200 dark:border-gray-700">{val}</td>
+                    <tr key={attr} className="bg-card hover:bg-muted">
+                      <td className="px-4 py-2 font-mono text-xs border border-border">{tabel}</td>
+                      <td className="px-4 py-2 font-mono text-xs text-blue-700 dark:text-blue-300 border border-border">{attr}</td>
+                      <td className="px-4 py-2 border border-border">{val}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -299,11 +299,11 @@ add chain=dstnat src-address=192.168.200.0/24 \\
           <section id="section-7">
             <SectionTitle number={7} title="Database & Status PPPoE User" />
             <div className="overflow-x-auto">
-              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                <thead className="bg-gray-100 dark:bg-gray-800">
+              <table className="ao-table w-full text-sm border-collapse border border-border rounded-lg overflow-hidden">
+                <thead className="bg-muted">
                   <tr>
                     {['Status', 'Bisa Login RADIUS', 'Akses Internet', 'Keterangan'].map(h => (
-                      <th key={h} className="text-left px-4 py-2 font-semibold border border-gray-200 dark:border-gray-700">{h}</th>
+                      <th key={h} className="text-left px-4 py-2 font-semibold border border-border">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -314,11 +314,11 @@ add chain=dstnat src-address=192.168.200.0/24 \\
                     ['blocked', 'Tidak', 'Tidak ada', 'Diblokir manual oleh admin (Auth-Type:Reject)'],
                     ['stop', 'Tidak', 'Tidak ada', 'Dihentikan (tagihan lama, Auth-Type:Reject)'],
                   ].map(([status, login, akses, ket]) => (
-                    <tr key={status} className="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800">
-                      <td className="px-4 py-2 font-mono font-bold border border-gray-200 dark:border-gray-700">{status}</td>
-                      <td className="px-4 py-2 border border-gray-200 dark:border-gray-700">{login}</td>
-                      <td className="px-4 py-2 border border-gray-200 dark:border-gray-700">{akses}</td>
-                      <td className="px-4 py-2 text-sm text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700">{ket}</td>
+                    <tr key={status} className="bg-card hover:bg-muted">
+                      <td className="px-4 py-2 font-mono font-bold border border-border">{status}</td>
+                      <td className="px-4 py-2 border border-border">{login}</td>
+                      <td className="px-4 py-2 border border-border">{akses}</td>
+                      <td className="px-4 py-2 text-sm text-muted-foreground border border-border">{ket}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -363,11 +363,11 @@ https://domain-anda.com/isolated?username=john123`}</CodeBlock>
             <SectionTitle number={9} title="Pengaturan Isolasi di Admin Panel" />
             <Prose><p>Lokasi: <strong>Admin Panel → Settings → Isolation</strong></p></Prose>
             <div className="overflow-x-auto mt-3">
-              <table className="ao-table w-full text-sm border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                <thead className="bg-gray-100 dark:bg-gray-800">
+              <table className="ao-table w-full text-sm border-collapse border border-border rounded-lg overflow-hidden">
+                <thead className="bg-muted">
                   <tr>
                     {['Setting', 'Default', 'Keterangan'].map(h => (
-                      <th key={h} className="text-left px-4 py-2 font-semibold border border-gray-200 dark:border-gray-700">{h}</th>
+                      <th key={h} className="text-left px-4 py-2 font-semibold border border-border">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -384,10 +384,10 @@ https://domain-anda.com/isolated?username=john123`}</CodeBlock>
                     ['isolationNotifyEmail', 'false', 'Kirim notif email saat isolasi'],
                     ['gracePeriodDays', '0', 'Hari toleransi setelah expired sebelum diisolir'],
                   ].map(([setting, def, ket]) => (
-                    <tr key={setting} className="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800">
-                      <td className="px-4 py-2 font-mono text-xs text-blue-700 dark:text-blue-300 border border-gray-200 dark:border-gray-700">{setting}</td>
-                      <td className="px-4 py-2 font-mono text-xs border border-gray-200 dark:border-gray-700">{def}</td>
-                      <td className="px-4 py-2 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700">{ket}</td>
+                    <tr key={setting} className="bg-card hover:bg-muted">
+                      <td className="px-4 py-2 font-mono text-xs text-blue-700 dark:text-blue-300 border border-border">{setting}</td>
+                      <td className="px-4 py-2 font-mono text-xs border border-border">{def}</td>
+                      <td className="px-4 py-2 text-muted-foreground border border-border">{ket}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -485,7 +485,7 @@ expiredAt < hari ini
         </div>
 
         {/* Footer */}
-        <div className="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-12 pt-6 border-t border-border text-center text-sm text-muted-foreground">
           <p>SALFANET RADIUS - Isolation System Documentation</p>
           <Link href="/admin/settings/isolation" className="text-blue-600 hover:underline mt-1 inline-block">
             ← Kembali ke Isolation Settings
@@ -505,14 +505,14 @@ function SectionTitle({ number, title }: { number: number; title: string }) {
       <span className="w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold flex items-center justify-center flex-shrink-0">
         {number}
       </span>
-      <h2 className="text-xl font-bold text-gray-900 dark:text-white">{title}</h2>
+      <h2 className="text-xl font-bold text-foreground">{title}</h2>
     </div>
   );
 }
 
 function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <div className="prose prose-sm prose-gray dark:prose-invert max-w-none space-y-2 text-gray-700 dark:text-gray-300 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
+    <div className="prose prose-sm prose-gray dark:prose-invert max-w-none space-y-2 text-foreground [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
       {children}
     </div>
   );
@@ -520,7 +520,7 @@ function Prose({ children }: { children: React.ReactNode }) {
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <code className="bg-gray-100 dark:bg-gray-800 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded text-xs font-mono">
+    <code className="bg-muted text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded text-xs font-mono">
       {children}
     </code>
   );
@@ -549,7 +549,7 @@ function InfoBox({ type, children }: { type: 'info' | 'warning'; children: React
 function TroubleshootBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-5">
-      <h3 className="font-semibold text-base text-gray-800 dark:text-gray-200 mb-2 flex items-center gap-2">
+      <h3 className="font-semibold text-base text-foreground mb-2 flex items-center gap-2">
         <span className="text-red-500">●</span> {title}
       </h3>
       {children}

@@ -64,28 +64,28 @@ export default function EVoucherPaymentPage() {
 
   if (loading) return (
     <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
-      <div className="text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-teal-600 mb-2" /><p className="text-xs text-gray-600 dark:text-gray-400">Loading...</p></div>
+      <div className="text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-teal-600 mb-2" /><p className="text-xs text-muted-foreground">Loading...</p></div>
     </div>
   );
 
   if (error || !order) return (
     <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 max-w-sm w-full text-center">
+      <div className="bg-card rounded-xl shadow-lg p-6 max-w-sm w-full text-center">
         <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-3" />
-        <h2 className="text-base font-bold text-gray-900 dark:text-white mb-1">Order Tidak Ditemukan</h2>
-        <p className="text-xs text-gray-600 dark:text-gray-400">{error || 'Link pembayaran tidak valid.'}</p>
+        <h2 className="text-base font-bold text-foreground mb-1">Order Tidak Ditemukan</h2>
+        <p className="text-xs text-muted-foreground">{error || 'Link pembayaran tidak valid.'}</p>
       </div>
     </div>
   );
 
   if (order.status === 'EXPIRED' || order.status === 'CANCELLED') return (
     <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 max-w-sm w-full text-center">
+      <div className="bg-card rounded-xl shadow-lg p-6 max-w-sm w-full text-center">
         <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-3" />
-        <h2 className="text-base font-bold text-gray-900 dark:text-white mb-1">
+        <h2 className="text-base font-bold text-foreground mb-1">
           {order.status === 'EXPIRED' ? 'Link Pembayaran Kedaluwarsa' : 'Pesanan Dibatalkan'}
         </h2>
-        <p className="text-xs text-gray-600 dark:text-gray-400 mb-4">
+        <p className="text-xs text-muted-foreground mb-4">
           {order.status === 'EXPIRED'
             ? `Pesanan ${order.orderNumber} tidak dibayar dalam 24 jam. Buat pesanan baru untuk membeli voucher.`
             : `Pesanan ${order.orderNumber} sudah dibatalkan. Buat pesanan baru untuk membeli voucher.`}
@@ -98,11 +98,11 @@ export default function EVoucherPaymentPage() {
   if (order.status === 'PAID' && order.vouchers.length > 0) return (
     <div className="min-h-dvh bg-gradient-to-br from-green-50 to-teal-50 dark:from-gray-900 dark:to-gray-800 p-4">
       <div className="max-w-md mx-auto py-6">
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-5">
+        <div className="bg-card rounded-xl shadow-lg p-5">
           <div className="text-center mb-5">
             <div className="w-14 h-14 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-3"><CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" /></div>
-            <h1 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Pembayaran Berhasil!</h1>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Voucher WiFi Anda sudah siap</p>
+            <h1 className="text-lg font-bold text-foreground mb-1">Pembayaran Berhasil!</h1>
+            <p className="text-xs text-muted-foreground">Voucher WiFi Anda sudah siap</p>
           </div>
           <div className="space-y-2 mb-4">
             {order.vouchers.map((voucher, idx) => (
@@ -112,9 +112,9 @@ export default function EVoucherPaymentPage() {
               </div>
             ))}
           </div>
-          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3 mb-4">
-            <p className="text-xs font-semibold text-gray-900 dark:text-white mb-2">Cara Menggunakan:</p>
-            <div className="space-y-1.5 text-[11px] text-gray-600 dark:text-gray-400">
+          <div className="bg-muted rounded-lg p-3 mb-4">
+            <p className="text-xs font-semibold text-foreground mb-2">Cara Menggunakan:</p>
+            <div className="space-y-1.5 text-[11px] text-muted-foreground">
               <div className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-green-500 flex-shrink-0" /><span>Hubungkan ke WiFi</span></div>
               <div className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-green-500 flex-shrink-0" /><span>Buka browser dan masukkan kode voucher</span></div>
               <div className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-green-500 flex-shrink-0" /><span>Klik login dan nikmati internet!</span></div>
@@ -132,22 +132,22 @@ export default function EVoucherPaymentPage() {
         <div className="text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-teal-600 to-cyan-600 rounded-full mb-2"><Wifi className="w-4 h-4 text-white" /><span className="text-xs font-medium text-white">Pembayaran Voucher</span></div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Detail Pesanan</h2>
+        <div className="bg-card rounded-xl shadow-lg p-4">
+          <h2 className="text-sm font-semibold text-foreground mb-3">Detail Pesanan</h2>
           <div className="space-y-2">
-            <div className="flex justify-between text-xs"><span className="text-gray-500">Nomor Pesanan</span><span className="font-mono font-medium text-gray-900 dark:text-white">{order.orderNumber}</span></div>
-            <div className="flex justify-between text-xs"><span className="text-gray-500">Paket</span><span className="font-medium text-gray-900 dark:text-white">{order.profile.name}</span></div>
-            <div className="flex justify-between text-xs"><span className="text-gray-500">Jumlah</span><span className="font-medium text-gray-900 dark:text-white">{order.quantity}x</span></div>
-            <div className="flex justify-between pt-2 border-t border-gray-100 dark:border-gray-700"><span className="text-xs font-semibold text-gray-900 dark:text-white">Total Bayar</span><span className="text-lg font-bold text-teal-600 dark:text-teal-400">{formatCurrency(order.totalAmount)}</span></div>
+            <div className="flex justify-between text-xs"><span className="text-gray-500">Nomor Pesanan</span><span className="font-mono font-medium text-foreground">{order.orderNumber}</span></div>
+            <div className="flex justify-between text-xs"><span className="text-gray-500">Paket</span><span className="font-medium text-foreground">{order.profile.name}</span></div>
+            <div className="flex justify-between text-xs"><span className="text-gray-500">Jumlah</span><span className="font-medium text-foreground">{order.quantity}x</span></div>
+            <div className="flex justify-between pt-2 border-t border-border"><span className="text-xs font-semibold text-foreground">Total Bayar</span><span className="text-lg font-bold text-teal-600 dark:text-teal-400">{formatCurrency(order.totalAmount)}</span></div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700"><h2 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2"><CreditCard className="w-4 h-4 text-teal-600" />Metode Pembayaran</h2></div>
+        <div className="bg-card rounded-xl shadow-lg overflow-hidden">
+          <div className="px-4 py-3 border-b border-border"><h2 className="text-sm font-semibold text-foreground flex items-center gap-2"><CreditCard className="w-4 h-4 text-teal-600" />Metode Pembayaran</h2></div>
           <div className="p-4">
             {paymentGateways.length === 0 ? <div className="text-center py-6"><Wifi className="w-10 h-10 text-gray-400 mx-auto mb-2" /><p className="text-xs text-gray-500">Tidak tersedia</p></div> : (
               <div className="space-y-2">{paymentGateways.map((gateway) => (
-                <button key={gateway.id} onClick={() => handlePayment(gateway.provider)} disabled={processing} className="w-full flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-teal-500 dark:hover:border-teal-500 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition disabled:opacity-50">
-                  <div className="flex items-center gap-2.5"><div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-lg flex items-center justify-center"><CreditCard className="w-4 h-4 text-white" /></div><span className="text-xs font-semibold text-gray-900 dark:text-white">{gateway.name}</span></div>
+                <button key={gateway.id} onClick={() => handlePayment(gateway.provider)} disabled={processing} className="w-full flex items-center justify-between p-3 border border-border rounded-lg hover:border-teal-500 dark:hover:border-teal-500 hover:bg-muted transition disabled:opacity-50">
+                  <div className="flex items-center gap-2.5"><div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-lg flex items-center justify-center"><CreditCard className="w-4 h-4 text-white" /></div><span className="text-xs font-semibold text-foreground">{gateway.name}</span></div>
                   {processing ? <Loader2 className="w-4 h-4 animate-spin text-gray-400" /> : <span className="text-[11px] text-gray-500">Bayar →</span>}
                 </button>
               ))}</div>

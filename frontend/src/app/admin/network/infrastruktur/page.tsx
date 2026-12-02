@@ -125,7 +125,7 @@ function OTBTable({ search }: { search: string }) {
       </thead>
       <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
         {items.length === 0 ? <EmptyRow cols={8} /> : items.map(r => (
-          <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+          <tr key={r.id} className="hover:bg-muted transition-colors">
             <td className="px-4 py-3">
               <p className="font-medium text-sm text-foreground">{r.name}</p>
               <p className="text-xs text-muted-foreground font-mono">{r.code}</p>
@@ -192,7 +192,7 @@ function JCTable({ search }: { search: string }) {
       </thead>
       <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
         {items.length === 0 ? <EmptyRow cols={8} /> : items.map(r => (
-          <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+          <tr key={r.id} className="hover:bg-muted transition-colors">
             <td className="px-4 py-3">
               <p className="font-medium text-sm text-foreground">{r.name}</p>
               <p className="text-xs text-muted-foreground font-mono">{r.code}</p>
@@ -252,7 +252,7 @@ function ODCTable({ search }: { search: string }) {
       </thead>
       <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
         {items.length === 0 ? <EmptyRow cols={9} /> : items.map(r => (
-          <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+          <tr key={r.id} className="hover:bg-muted transition-colors">
             <td className="px-4 py-3">
               <p className="font-medium text-sm text-foreground">{r.name}</p>
             </td>
@@ -316,7 +316,7 @@ function ODPTable({ search }: { search: string }) {
       </thead>
       <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
         {items.length === 0 ? <EmptyRow cols={9} /> : items.map(r => (
-          <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+          <tr key={r.id} className="hover:bg-muted transition-colors">
             <td className="px-4 py-3">
               <p className="font-medium text-sm text-foreground">{r.name}</p>
             </td>
@@ -398,7 +398,7 @@ function TableWrapper({
       <div className="overflow-x-auto">
         <table className="ao-table w-full text-sm">{children}</table>
       </div>
-      <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-700">
+      <div className="px-4 py-3 border-t border-border">
         <Pagination
           page={page}
           totalPages={totalPages}
@@ -418,7 +418,7 @@ function MapPinLink({ lat, lng }: { lat: number; lng: number }) {
     <a
       href={`/admin/network/unified-map?lat=${Number(lat).toFixed(6)}&lng=${Number(lng).toFixed(6)}&zoom=17`}
       title={t('infrastruktur.viewOnMap')}
-      className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 inline-flex transition-colors"
+      className="p-1.5 rounded hover:bg-muted text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 inline-flex transition-colors"
     >
       <MapPin className="w-3.5 h-3.5" />
     </a>
@@ -482,7 +482,7 @@ export default function InfrastrukturPage() {
           </button>
           <a
             href="/admin/network/unified-map"
-            className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-600 bg-card hover:bg-gray-50 dark:hover:bg-gray-700 text-muted-foreground rounded-lg text-sm transition-colors"
+            className="flex items-center gap-2 px-3 py-2 border border-border bg-card hover:bg-muted text-muted-foreground rounded-lg text-sm transition-colors"
           >
             <ExternalLink className="w-4 h-4" />
             {t('common.openMap')}
@@ -514,7 +514,7 @@ export default function InfrastrukturPage() {
               value={searchInput}
               onChange={e => setSearchInput(e.target.value)}
               placeholder={t('infrastruktur.searchPlaceholder', { type: activeTab === 'JC' ? 'Joint Closure' : activeTab })}
-              className="pl-8 pr-3 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-gray-600 bg-card text-foreground placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-56 transition-colors"
+              className="pl-8 pr-3 py-1.5 text-sm rounded-lg border border-border bg-card text-foreground placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none w-56 transition-colors"
             />
           </div>
         </div>

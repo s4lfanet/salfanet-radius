@@ -373,7 +373,7 @@ export default function AgentVouchersPage() {
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground/70">Paket:</span>
-                    <span className="text-slate-700 dark:text-white font-medium truncate ml-1">{voucher.profileName}</span>
+                    <span className="text-foreground font-medium truncate ml-1">{voucher.profileName}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground/70">Router:</span>
@@ -440,7 +440,7 @@ export default function AgentVouchersPage() {
                     </td>
                     <td className="px-4 py-3 font-mono font-bold text-sm text-foreground">{voucher.code}</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">{voucher.batchCode || '-'}</td>
-                    <td className="px-4 py-3 text-xs text-slate-700 dark:text-white">{voucher.profileName}</td>
+                    <td className="px-4 py-3 text-xs text-foreground">{voucher.profileName}</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">{voucher.routerName || '-'}</td>
                     <td className="px-4 py-3">
                       <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${

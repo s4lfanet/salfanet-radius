@@ -469,7 +469,7 @@ function GroupRows({
             {allSelected ? <CheckSquare className="h-4 w-4 text-blue-600" /> : someSelected ? <CheckSquare className="h-4 w-4 text-blue-600 dark:text-blue-400" /> : <Square className="h-4 w-4" />}
           </button>
         </td>
-        <td className="px-3 py-2 font-mono text-xs font-semibold text-gray-700 dark:text-gray-200" colSpan={3}>
+        <td className="px-3 py-2 font-mono text-xs font-semibold text-foreground" colSpan={3}>
           <span className="flex items-center gap-1">
             {isOpen && !hasSearch ? <ChevronDown className="h-3.5 w-3.5 text-gray-400" /> : <ChevronRight className="h-3.5 w-3.5 text-gray-400" />}
             {group}
@@ -516,7 +516,7 @@ function ParameterRow({ param, isSelected, onToggle, isCopied, onCopy }: Paramet
 
   return (
     <tr
-      className={`group transition-colors ${isSelected ? 'bg-blue-50 dark:bg-blue-900/20' : 'hover:bg-gray-50 dark:hover:bg-gray-800/40'} ${param.object ? 'opacity-70' : ''}`}
+      className={`group transition-colors ${isSelected ? 'bg-blue-50 dark:bg-blue-900/20' : 'hover:bg-muted'} ${param.object ? 'opacity-70' : ''}`}
       onClick={onToggle}
     >
       <td className="px-3 py-1.5">

@@ -56,7 +56,7 @@ export function ImpactAnalysisPanel({
       case 'good': return 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 border-blue-300 dark:border-blue-800';
       case 'fair': return 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 border-yellow-300 dark:border-yellow-800';
       case 'poor': return 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 border-red-300 dark:border-red-800';
-      default: return 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600';
+      default: return 'bg-gray-100 dark:bg-gray-700 text-foreground border-border';
     }
   };
 
@@ -115,25 +115,25 @@ export function ImpactAnalysisPanel({
 
       {/* Affected Nodes List */}
       <div className="mb-6">
-        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-300 mb-3">
+        <h4 className="text-sm font-semibold text-foreground mb-3">
           {t('network.tracing.affectedNodes')} ({affectedNodes.length})
         </h4>
         <div className="max-h-48 overflow-y-auto space-y-2">
           {affectedNodes.map((node) => (
             <div
               key={node.id}
-              className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+              className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border border-border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
             >
               <div className="flex items-center gap-3">
                 <div className={`w-2 h-2 rounded-full ${getNodeTypeColor(node.type)}`} />
                 <div>
-                  <div className="font-medium text-sm text-gray-900 dark:text-gray-200">{node.code}</div>
+                  <div className="font-medium text-sm text-foreground">{node.code}</div>
                   <div className="text-xs text-muted-foreground">{node.name}</div>
                 </div>
               </div>
               {node.customersCount !== undefined && node.customersCount > 0 && (
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-gray-900 dark:text-gray-200">{node.customersCount}</div>
+                  <div className="text-sm font-semibold text-foreground">{node.customersCount}</div>
                   <div className="text-xs text-muted-foreground">{t('network.odp.customer')}</div>
                 </div>
               )}
@@ -144,7 +144,7 @@ export function ImpactAnalysisPanel({
 
       {/* Alternative Routes */}
       <div>
-        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-300 mb-3">
+        <h4 className="text-sm font-semibold text-foreground mb-3">
           {t('network.tracing.alternativeRoutes')} ({alternatives.length})
         </h4>
         

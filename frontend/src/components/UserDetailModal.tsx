@@ -295,7 +295,7 @@ export default function UserDetailModal({
   const statusMeta: Record<string, { label: string; cls: string; dot: string }> = {
     active:   { label: 'Aktif',     cls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20', dot: 'bg-emerald-500' },
     isolated: { label: 'Isolir',    cls: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20',                 dot: 'bg-red-500' },
-    stopped:  { label: 'Berhenti',  cls: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20',         dot: 'bg-slate-400' },
+    stopped:  { label: 'Berhenti',  cls: 'bg-slate-500/10 text-muted-foreground border-slate-500/20',         dot: 'bg-slate-400' },
     expired:  { label: 'Kedaluwarsa', cls: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',       dot: 'bg-amber-500' },
     blocked:  { label: 'Diblokir',  cls: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20',                 dot: 'bg-red-500' },
   };
@@ -304,7 +304,7 @@ export default function UserDetailModal({
   const connLabel = user.connectionType === 'STATIC_IP' ? 'Static IP' : user.connectionType === 'HOTSPOT' ? 'Hotspot' : 'PPPoE';
 
   return createPortal(
-    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm-[2px] modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
+    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
       <div
         className="bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-4xl h-[94vh] sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col border border-border animate-in fade-in-0 slide-in-from-bottom-6 sm:zoom-in-95 duration-250"
         onClick={(e) => e.stopPropagation()}

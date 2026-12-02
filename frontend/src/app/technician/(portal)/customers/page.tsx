@@ -70,7 +70,7 @@ const STATUS_CONFIG: Record<string, { dot: string; badge: string; icon: React.Re
   },
   stopped: {
     dot: 'bg-slate-400',
-    badge: 'bg-muted/60 text-slate-600 dark:text-slate-400 border border-border/40',
+    badge: 'bg-muted/60 text-muted-foreground border border-border/40',
     icon: <AlertTriangle className="w-3 h-3" />,
   },
   blocked: {

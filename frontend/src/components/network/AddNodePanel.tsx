@@ -253,7 +253,7 @@ function OTBForm({ lat, lng, olts, cables, onSubmit, loading }: { lat: number; l
                     </button>
                   </div>
                   <select value={row.cableId} onChange={e => updateFeeder(idx, e.target.value)}
-                    className="w-full text-[11px] px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-foreground">
+                    className="w-full text-[11px] px-2 py-1.5 border border-border rounded bg-card text-foreground">
                     <option value="">- Pilih Kabel -</option>
                     {cables.map((c: CableOption) => (
                       <option key={c.id} value={c.id} disabled={usedCableIds.has(c.id) && c.id !== row.cableId}>
@@ -415,7 +415,7 @@ function ODPForm({ lat, lng, olts, odcs, onSubmit, loading }: { lat: number; lng
 
 // ─── Shared helpers ────────────────────────────────────────────────────────────
 const INPUT =
-  'w-full px-2.5 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md ' +
+  'w-full px-2.5 py-1.5 text-sm border border-border rounded-md ' +
   'bg-card text-foreground ' +
   'placeholder:text-gray-400 dark:placeholder:text-gray-500 ' +
   'focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors';
@@ -464,7 +464,7 @@ function OLTForm({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-lg border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-900/20 p-3 text-xs text-gray-700 dark:text-gray-200">
+      <div className="rounded-lg border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-900/20 p-3 text-xs text-foreground">
         <p>OLT baru tidak ditambahkan dari peta. Input data OLT di halaman OLT Management, lalu tempatkan di sini.</p>
         <a href="/admin/network/olts"
           className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-purple-600 px-3 py-1.5 font-medium text-white hover:bg-purple-700">
@@ -495,7 +495,7 @@ function OLTForm({
                   <Server className="w-3.5 h-3.5 text-purple-600 dark:text-primary" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-gray-800 dark:text-white truncate group-hover:text-purple-700 dark:group-hover:text-purple-300">
+                  <p className="text-sm font-medium text-foreground truncate group-hover:text-purple-700 dark:group-hover:text-purple-300">
                     {olt.name}
                   </p>
                   <p className="text-xs text-muted-foreground font-mono">{olt.ipAddress}</p>
@@ -616,7 +616,7 @@ function OTBSetupPanel({ otbId, jcs, onDone }: {
                     <div key={tube.id} className="border border-border rounded-lg px-2.5 py-2 bg-card">
                       <div className="flex items-center gap-2 mb-1.5">
                         <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: getTubeColor(tube.tubeNumber) }} />
-                        <span className="text-xs font-semibold text-gray-800 dark:text-white">T{tube.tubeNumber} · {tube.colorCode}</span>
+                        <span className="text-xs font-semibold text-foreground">T{tube.tubeNumber} · {tube.colorCode}</span>
                         <span className="text-[11px] text-gray-400 ml-auto">{tube.cores?.length ?? 0}C</span>
                       </div>
                       {alreadySet ? (
@@ -629,7 +629,7 @@ function OTBSetupPanel({ otbId, jcs, onDone }: {
                           <select
                             value={pendingJC[tubeKey] ?? ''}
                             onChange={e => setPendingJC(prev => ({ ...prev, [tubeKey]: e.target.value }))}
-                            className="flex-1 text-[11px] px-1.5 py-1 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-foreground"
+                            className="flex-1 text-[11px] px-1.5 py-1 border border-border rounded bg-card text-foreground"
                           >
                             <option value="">- Pilih JC -</option>
                             {jcs.map(j => <option key={j.id} value={j.id}>{j.name}</option>)}
@@ -797,8 +797,8 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
       <div className="px-4 py-2 bg-muted/60 border-b border-border shrink-0">
         <div className="flex items-center gap-2">
           <MapPin className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-          <span className="text-xs text-gray-600 dark:text-gray-300">
-            Koordinat: <span className="font-mono text-gray-800 dark:text-white">{lat.toFixed(6)}, {lng.toFixed(6)}</span>
+          <span className="text-xs text-muted-foreground">
+            Koordinat: <span className="font-mono text-foreground">{lat.toFixed(6)}, {lng.toFixed(6)}</span>
           </span>
         </div>
         <p className="text-[11px] text-muted-foreground/70 mt-0.5 ml-5">Seret pin di peta untuk menyesuaikan posisi</p>
@@ -818,7 +818,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
                       <NodeTypeIcon type={nt.type} className={`w-5 h-5 ${nt.iconColor}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-sm text-gray-800 dark:text-white">{nt.label}</p>
+                      <p className="font-semibold text-sm text-foreground">{nt.label}</p>
                       <p className="text-xs text-muted-foreground leading-snug">{nt.description}</p>
                     </div>
                     <ChevronLeft className="w-4 h-4 text-gray-400 rotate-180 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />

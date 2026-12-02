@@ -220,7 +220,7 @@ export default function ActivityLogsPage() {
                         {log.status}
                       </span>
                     </td>
-                    <td className="px-3 py-2 whitespace-nowrap text-gray-500 dark:text-gray-500 font-mono">
+                    <td className="px-3 py-2 whitespace-nowrap text-muted-foreground font-mono">
                       {log.ipAddress || '-'}
                     </td>
                   </tr>

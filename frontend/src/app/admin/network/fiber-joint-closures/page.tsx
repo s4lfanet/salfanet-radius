@@ -231,12 +231,12 @@ export default function FiberJointClosuresPage() {
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
           placeholder={t('common.search') || 'Search...'}
-          className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-foreground focus:ring-2 focus:ring-primary"
+          className="flex-1 px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:ring-2 focus:ring-primary"
         />
         <select
           value={filterType}
           onChange={e => setFilterType(e.target.value)}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-foreground"
+          className="px-3 py-2 border border-border rounded-lg bg-card text-foreground"
         >
           <option value="">{t('common.all') || 'All Types'}</option>
           {JC_TYPES.map(type => (
@@ -246,7 +246,7 @@ export default function FiberJointClosuresPage() {
         <select
           value={filterStatus}
           onChange={e => setFilterStatus(e.target.value)}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-foreground"
+          className="px-3 py-2 border border-border rounded-lg bg-card text-foreground"
         >
           <option value="">{t('common.allStatus') || 'All Status'}</option>
           {STATUS_OPTIONS.map(s => (
@@ -255,7 +255,7 @@ export default function FiberJointClosuresPage() {
         </select>
         <button
           onClick={() => jointClosuresQuery.refetch()}
-          className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+          className="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors"
         >
           <RefreshCcw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -303,7 +303,7 @@ export default function FiberJointClosuresPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="ao-table w-full">
-              <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-border">
+              <thead className="bg-muted border-b border-border">
                 <tr>
                   <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground">
                     {t('network.jointClosure.code') || 'Code'} / {t('network.jointClosure.name') || 'Name'}
@@ -325,7 +325,7 @@ export default function FiberJointClosuresPage() {
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {filteredJCs.map(jc => (
-                  <tr key={jc.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                  <tr key={jc.id} className="hover:bg-muted transition-colors">
                     <td className="py-3 px-4">
                       <div>
                         <p className="font-medium text-foreground">{jc.name}</p>

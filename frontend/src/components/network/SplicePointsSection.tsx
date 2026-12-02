@@ -396,7 +396,7 @@ export default function SplicePointsSection({
                       {traySplices.map(splice => {
                         const lossQuality = getLossQuality(splice.insertionLoss);
                         return (
-                          <div key={splice.id} className="px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                          <div key={splice.id} className="px-3 py-2 flex items-center justify-between hover:bg-muted">
                             <div className="flex items-center gap-3">
                               {/* Type Badge */}
                               <span className={`px-1.5 py-0.5 text-[11px] rounded border ${getSpliceTypeStyle(splice.spliceType)}`}>

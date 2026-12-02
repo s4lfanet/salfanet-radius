@@ -599,7 +599,7 @@ export default function OLTsPage() {
                 olts.map((olt) => {
                   const status = oltStatusMap[olt.id];
                   return (
-                    <tr key={olt.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                    <tr key={olt.id} className="hover:bg-muted">
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-2">
                         <Server className="h-4 w-4 text-brand-500" />
@@ -797,7 +797,7 @@ export default function OLTsPage() {
                         </Link>
                         <button
                           onClick={() => handleEdit(olt)}
-                          className="p-1 text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                          className="p-1 text-gray-600 hover:bg-muted rounded"
                           title="Edit OLT"
                         >
                           <Pencil className="h-3 w-3" />
@@ -1011,7 +1011,7 @@ export default function OLTsPage() {
                 </Link>
                 <button
                   onClick={() => handleEdit(olt)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-9 text-xs text-gray-600 dark:text-gray-300 border border-border hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-9 text-xs text-muted-foreground border border-border hover:bg-muted rounded"
                   title="Edit OLT"
                 >
                   <Pencil className="h-3.5 w-3.5" />Edit
@@ -1357,7 +1357,7 @@ export default function OLTsPage() {
                     routers.map((router) => (
                       <label
                         key={router.id}
-                        className="flex items-center gap-2 p-1 hover:bg-gray-50 dark:hover:bg-gray-800 rounded cursor-pointer"
+                        className="flex items-center gap-2 p-1 hover:bg-muted rounded cursor-pointer"
                       >
                         <input
                           type="checkbox"

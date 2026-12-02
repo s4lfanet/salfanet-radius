@@ -19,7 +19,7 @@ const TONE_TEXT: Record<Tone, string> = {
   green: 'text-emerald-700 dark:text-emerald-400',
   amber: 'text-amber-700 dark:text-amber-400',
   red: 'text-red-700 dark:text-red-400',
-  slate: 'text-slate-600 dark:text-slate-300',
+  slate: 'text-muted-foreground',
 };
 const TONE_BG: Record<Tone, string> = {
   blue: 'bg-blue-600/10',

@@ -120,7 +120,7 @@ export default function OLTAlertsPage() {
             </button>
           </Link>
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <AlertCircle className="h-5 w-5 text-red-500" />
               OLT Alerts
             </h1>
@@ -155,25 +155,25 @@ export default function OLTAlertsPage() {
       {/* Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className={`rounded-lg border p-3 ${
-          criticalCount > 0 ? 'bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-800' : 'bg-card border-slate-200 dark:border-slate-800'
+          criticalCount > 0 ? 'bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-800' : 'bg-card border-border'
         }`}>
           <p className="text-xs font-medium text-muted-foreground">Critical</p>
           <p className={`text-2xl font-bold ${criticalCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-foreground'}`}>{criticalCount}</p>
           <p className="text-[11px] text-slate-400">Aktif</p>
         </div>
         <div className={`rounded-lg border p-3 ${
-          warningCount > 0 ? 'bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800' : 'bg-card border-slate-200 dark:border-slate-800'
+          warningCount > 0 ? 'bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800' : 'bg-card border-border'
         }`}>
           <p className="text-xs font-medium text-muted-foreground">Warning</p>
           <p className={`text-2xl font-bold ${warningCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}`}>{warningCount}</p>
           <p className="text-[11px] text-slate-400">Aktif</p>
         </div>
-        <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+        <div className="bg-card rounded-lg border border-border p-3">
           <p className="text-xs font-medium text-muted-foreground">Total</p>
-          <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{alerts.length}</p>
+          <p className="text-2xl font-bold text-foreground">{alerts.length}</p>
           <p className="text-[11px] text-slate-400">Semua waktu</p>
         </div>
-        <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+        <div className="bg-card rounded-lg border border-border p-3">
           <p className="text-xs font-medium text-muted-foreground">Resolved</p>
           <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{resolvedCount}</p>
           <p className="text-[11px] text-slate-400">Selesai</p>
@@ -181,12 +181,12 @@ export default function OLTAlertsPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
+      <div className="bg-card rounded-lg border border-border p-3">
         <div className="flex flex-wrap gap-2">
           <select
             value={resolvedFilter}
             onChange={(e) => setResolvedFilter(e.target.value)}
-            className="px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-foreground focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
             <option value="all">Semua Alert</option>
             <option value="false">Belum Selesai</option>
@@ -195,7 +195,7 @@ export default function OLTAlertsPage() {
           <select
             value={severityFilter}
             onChange={(e) => setSeverityFilter(e.target.value)}
-            className="px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-foreground focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
             <option value="all">Semua Severity</option>
             <option value="critical">Critical</option>
@@ -205,7 +205,7 @@ export default function OLTAlertsPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="px-2 py-1.5 text-xs border border-border rounded bg-white dark:bg-slate-950 text-foreground focus:outline-none focus:ring-1 focus:ring-brand-500"
           >
             <option value="all">Semua Tipe</option>
             <option value="olt_offline">OLT Offline</option>
@@ -221,7 +221,7 @@ export default function OLTAlertsPage() {
       {/* Alert List */}
       <div className="space-y-2">
         {alerts.length === 0 ? (
-          <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-12 text-center">
+          <div className="bg-card rounded-lg border border-border p-6 sm:p-12 text-center">
             <CheckCircle className="h-10 w-10 sm:h-12 sm:w-12 text-emerald-400 mx-auto mb-3" />
             <p className="text-sm text-muted-foreground font-medium">Tidak ada alert</p>
             <p className="text-xs text-muted-foreground/70">Semua sistem berjalan normal</p>
@@ -239,7 +239,7 @@ export default function OLTAlertsPage() {
             return (
               <div
                 key={alert.id}
-                className={`bg-card rounded-lg border border-slate-200 dark:border-slate-800 border-l-4 ${borderAccent} p-3 ${alert.isResolved ? 'opacity-60' : ''}`}
+                className={`bg-card rounded-lg border border-border border-l-4 ${borderAccent} p-3 ${alert.isResolved ? 'opacity-60' : ''}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2 flex-1 min-w-0">
@@ -252,7 +252,7 @@ export default function OLTAlertsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="text-xs font-semibold text-foreground">
                           {ALERT_TYPE_LABEL[alert.alertType] ?? alert.alertType}
                         </span>
                         <span className={`px-1.5 py-0.5 text-[11px] rounded font-bold uppercase ${

@@ -235,7 +235,7 @@ export default function NotificationSettingsPage() {
                 />
                 <button
                   onClick={addReminderDay}
-                  className="h-8 px-3 text-xs font-medium text-foreground bg-card border border-border rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors flex items-center gap-1.5"
+                  className="h-8 px-3 text-xs font-medium text-foreground bg-card border border-border rounded-md hover:bg-muted transition-colors flex items-center gap-1.5"
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

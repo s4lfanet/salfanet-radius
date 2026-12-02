@@ -68,26 +68,26 @@ export function PwaInstallPrompt() {
       role="banner"
       className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[99998] w-[calc(100vw-32px)] max-w-sm
         flex items-center gap-3 px-4 py-3
-        bg-gray-950/95 border border-cyan-500/40 rounded-2xl
-         backdrop-blur-sm
+        bg-card text-card-foreground border border-border rounded-2xl
+        shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)]
         animate-in slide-in-from-bottom-4 duration-300"
     >
       {/* Icon */}
-      <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center flex-shrink-0">
-        <Download className="w-4 h-4 text-cyan-400" />
+      <div className="w-10 h-10 rounded-xl ao-gradient-primary text-white flex items-center justify-center flex-shrink-0">
+        <Download className="w-5 h-5" />
       </div>
 
       {/* Text */}
       <div className="flex-1 min-w-0">
-        <p className="text-white text-sm font-medium leading-tight">Install Aplikasi</p>
-        <p className="text-gray-400 text-xs leading-tight mt-0.5 truncate">Tambah ke layar utama HP Anda</p>
+        <p className="text-foreground text-sm font-semibold leading-tight">Install Aplikasi</p>
+        <p className="text-muted-foreground text-xs leading-tight mt-0.5 truncate">Tambah ke layar utama HP Anda</p>
       </div>
 
       {/* Install button */}
       <button
         onClick={handleInstall}
-        className="flex-shrink-0 px-3 py-1.5 bg-cyan-700 hover:bg-cyan-600 active:bg-cyan-800
-          text-white rounded-lg font-medium text-xs transition-colors"
+        className="flex-shrink-0 h-9 px-3.5 ao-gradient-primary hover:brightness-110
+          text-white rounded-xl font-semibold text-xs transition"
       >
         Install
       </button>
@@ -96,7 +96,7 @@ export function PwaInstallPrompt() {
       <button
         onClick={handleDismiss}
         aria-label="Tutup"
-        className="flex-shrink-0 w-6 h-6 flex items-center justify-center text-gray-500 hover:text-gray-300 transition-colors"
+        className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
       >
         <X className="w-4 h-4" />
       </button>

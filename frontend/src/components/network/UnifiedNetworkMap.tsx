@@ -670,10 +670,10 @@ export default function UnifiedNetworkMap({
 
   if (loading) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="w-full h-full flex items-center justify-center bg-muted">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-blue-500 mb-4"></div>
-          <p className="text-gray-500 dark:text-gray-300">Loading...</p>
+          <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
     );
@@ -681,7 +681,7 @@ export default function UnifiedNetworkMap({
 
   if (error) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="w-full h-full flex items-center justify-center bg-muted">
         <div className="text-center text-red-500 dark:text-red-400">
           <p className="text-lg font-bold mb-2">Error Loading Map</p>
           <p>{error}</p>

@@ -80,14 +80,14 @@ export function PathTracerTool({ nodes, onTrace, isLoading = false, onClear }: P
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         {/* Source Node Selector */}
         <div>
-          <label htmlFor="source" className="block text-sm font-medium text-gray-900 dark:text-gray-300 mb-2">
+          <label htmlFor="source" className="block text-sm font-medium text-foreground mb-2">
             {t('network.tracing.sourceNode')}
           </label>
           <select
             id="source"
             value={sourceId}
             onChange={(e) => setSourceId(e.target.value)}
-            className="w-full px-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-foreground rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2 bg-card border border-border text-foreground rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             disabled={isLoading}
           >
             <option value="">{t('network.tracing.selectSource')}</option>
@@ -118,14 +118,14 @@ export function PathTracerTool({ nodes, onTrace, isLoading = false, onClear }: P
 
         {/* Destination Node Selector */}
         <div>
-          <label htmlFor="destination" className="block text-sm font-medium text-gray-900 dark:text-gray-300 mb-2">
+          <label htmlFor="destination" className="block text-sm font-medium text-foreground mb-2">
             {t('network.tracing.destinationNode')}
           </label>
           <select
             id="destination"
             value={destinationId}
             onChange={(e) => setDestinationId(e.target.value)}
-            className="w-full px-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-foreground rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2 bg-card border border-border text-foreground rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             disabled={isLoading}
           >
             <option value="">{t('network.tracing.selectDestination')}</option>
@@ -187,7 +187,7 @@ export function PathTracerTool({ nodes, onTrace, isLoading = false, onClear }: P
         <button
           onClick={handleClear}
           disabled={isLoading || (!sourceId && !destinationId)}
-          className="px-6 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-300 bg-white dark:bg-gray-700 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-6 py-3 border-2 border-border text-foreground bg-card rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {t('network.tracing.clearButton')}
         </button>

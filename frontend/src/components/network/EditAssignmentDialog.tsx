@@ -147,7 +147,7 @@ export default function EditAssignmentDialog({
           </div>
           <button
             onClick={handleClose}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -207,7 +207,7 @@ export default function EditAssignmentDialog({
                           ? 'border-green-500 bg-green-50 dark:bg-green-900/20'
                           : availablePorts.length === 0
                           ? 'border-border opacity-50 cursor-not-allowed'
-                          : 'border-border hover:border-green-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                          : 'border-border hover:border-green-300 hover:bg-muted'
                       }`}
                     >
                       <div className="flex justify-between items-start mb-2">
@@ -268,7 +268,7 @@ export default function EditAssignmentDialog({
                         className={`p-2 rounded-lg border-2 font-medium transition ${
                           selectedPort === port
                             ? 'border-green-500 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
-                            : 'border-gray-300 dark:border-gray-600 hover:border-green-300'
+                            : 'border-border hover:border-green-300'
                         }`}
                       >
                         Port {port}
@@ -290,7 +290,7 @@ export default function EditAssignmentDialog({
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Add any notes about this assignment..."
                   rows={3}
-                  className="w-full px-4 py-2 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-2 bg-card border border-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                 />
               </div>
             )}
@@ -298,7 +298,7 @@ export default function EditAssignmentDialog({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-6 border-t border-border bg-gray-50 dark:bg-gray-900/50">
+        <div className="flex items-center justify-between p-6 border-t border-border bg-muted">
           <button
             onClick={handleClose}
             className="px-6 py-2 text-muted-foreground hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors"

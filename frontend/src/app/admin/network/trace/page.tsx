@@ -118,7 +118,7 @@ function LogicalTraceTab() {
           ) : (
             <div className="bg-card rounded-lg shadow p-6 sm:p-12 text-center border border-border">
               <GitBranch className="w-20 h-20 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-300 mb-2">{t('network.tracing.selectNodeToStart')}</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{t('network.tracing.selectNodeToStart')}</h3>
               <p className="text-sm text-gray-500">{t('network.tracing.selectNodeDescription')}</p>
             </div>
           )}
@@ -307,7 +307,7 @@ function PhysicalTraceTab() {
       )}
 
       {!traceResult && !loading && (
-        <Card className="bg-gray-50 dark:bg-gray-900 border-dashed">
+        <Card className="bg-muted border-dashed">
           <CardContent className="p-6 sm:p-4 sm:p-8 text-center">
             <Route className="h-16 w-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-muted-foreground mb-2">How to Trace Fiber Paths</h3>
@@ -338,7 +338,7 @@ export default function TracePage() {
   const [activeTab, setActiveTab] = useState<TabId>('logical');
 
   return (
-    <div className="min-h-dvh bg-gray-50 dark:bg-gray-900 p-6">
+    <div className="min-h-dvh bg-muted p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
@@ -350,14 +350,14 @@ export default function TracePage() {
         <div className="flex gap-1 bg-gray-200 dark:bg-gray-800 rounded-lg p-1 mb-6 w-fit">
           <button
             onClick={() => setActiveTab('logical')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-colors ${activeTab === 'logical' ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-muted-foreground hover:text-gray-900'}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-colors ${activeTab === 'logical' ? 'bg-card text-blue-600 dark:text-blue-400 shadow-sm' : 'text-muted-foreground hover:text-gray-900'}`}
           >
             <GitBranch className="h-4 w-4" />
             Logical Path
           </button>
           <button
             onClick={() => setActiveTab('physical')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-colors ${activeTab === 'physical' ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-muted-foreground hover:text-gray-900'}`}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-colors ${activeTab === 'physical' ? 'bg-card text-blue-600 dark:text-blue-400 shadow-sm' : 'text-muted-foreground hover:text-gray-900'}`}
           >
             <Zap className="h-4 w-4" />
             Physical Fiber

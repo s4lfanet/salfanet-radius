@@ -35,7 +35,7 @@ export function TraceResultDisplay({ path, summary, onNodeClick }: TraceResultDi
       case 'JOINT_CLOSURE': return 'bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800';
       case 'ODC': return 'bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-200 border-cyan-300 dark:border-cyan-800';
       case 'ODP': return 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-800';
-      default: return 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600';
+      default: return 'bg-gray-100 dark:bg-gray-700 text-foreground border-border';
     }
   };
 
@@ -133,7 +133,7 @@ export function TraceResultDisplay({ path, summary, onNodeClick }: TraceResultDi
 
       {/* Path Visualization */}
       <div className="mb-4">
-        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-300 mb-3">
+        <h4 className="text-sm font-semibold text-foreground mb-3">
           {t('network.tracing.pathDetails')}
         </h4>
         
@@ -188,7 +188,7 @@ export function TraceResultDisplay({ path, summary, onNodeClick }: TraceResultDi
       </div>
 
       {/* Additional Info */}
-      <div className="mt-6 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
+      <div className="mt-6 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg border border-border">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div>
             <span className="text-muted-foreground">{t('network.tracing.routeQuality')}:</span>
@@ -196,7 +196,7 @@ export function TraceResultDisplay({ path, summary, onNodeClick }: TraceResultDi
           </div>
           <div>
             <span className="text-muted-foreground">{t('network.tracing.redundancy')}:</span>
-            <span className="ml-2 font-semibold text-gray-900 dark:text-gray-200">
+            <span className="ml-2 font-semibold text-foreground">
               {getRedundancyLabel(summary.redundancy)}
             </span>
           </div>

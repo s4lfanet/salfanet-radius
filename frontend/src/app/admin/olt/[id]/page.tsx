@@ -206,7 +206,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
             </div>
           ) : null)}
         </div>
-        <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-border">
           <button onClick={() => doAction('enable')} disabled={actionLoading} className="px-3 py-1.5 text-xs rounded bg-green-800 hover:bg-green-700 text-white disabled:opacity-50">Enable</button>
           <button onClick={() => doAction('disable')} disabled={actionLoading} className="px-3 py-1.5 text-xs rounded bg-red-900 hover:bg-red-800 text-white disabled:opacity-50">Disable</button>
         </div>
@@ -258,7 +258,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
           </div>
         </div>
         {/* Add VLAN / Set PVID */}
-        <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center pt-3 border-t border-border">
           <input value={newVlanId} onChange={e => setNewVlanId(e.target.value.replace(/\D/g, ''))} placeholder="VLAN ID" maxLength={4}
             className="w-full sm:w-20 px-2 py-1 text-xs rounded bg-card border border-border text-foreground" />
           <select value={vlanMode} onChange={e => setVlanMode(e.target.value as 'tag' | 'access')}
@@ -282,7 +282,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
   };
 
   const renderConfig = () => (
-    <pre className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-slate-50 dark:bg-slate-950 rounded-lg p-3 overflow-auto max-h-64 whitespace-pre-wrap border border-slate-200 dark:border-slate-800">
+    <pre className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-slate-50 dark:bg-slate-950 rounded-lg p-3 overflow-auto max-h-64 whitespace-pre-wrap border border-border">
       {raw || '(No configuration data)'}
     </pre>
   );
@@ -313,13 +313,13 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
             </div>
           ))}
         </div>
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-3">
+        <div className="border-t border-border pt-3">
           <div className="text-xs text-muted-foreground mb-2 uppercase tracking-wide">Module Specifications</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {specs.map(([label, val]) => (
-              <div key={label} className="p-1.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div key={label} className="p-1.5 rounded bg-slate-100 dark:bg-slate-950 border border-border">
                 <div className="text-[11px] text-slate-500 uppercase">{label}</div>
-                <div className="text-xs font-mono text-slate-800 dark:text-slate-200 mt-0.5 break-all">{val}</div>
+                <div className="text-xs font-mono text-foreground mt-0.5 break-all">{val}</div>
               </div>
             ))}
           </div>
@@ -331,8 +331,8 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
   const TABS = ['status', 'vlan', 'config', 'optical'] as const;
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4" style={{ background: 'rgba(2,6,23,0.72)' }}>
-      <div className="w-full max-w-2xl rounded-xl shadow-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-hidden">
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+      <div className="w-full max-w-2xl rounded-xl shadow-2xl bg-white dark:bg-slate-950 border border-border max-h-[92vh] overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-border">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
             <span className="text-sm font-bold text-foreground font-mono break-all">{port}</span>
@@ -340,7 +340,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
           </div>
           <button onClick={onClose} className="text-slate-500 hover:text-slate-900 dark:hover:text-white text-xl leading-none">×</button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-border">
           {TABS.map(t => (
             <button key={t} onClick={() => setActiveTab(t)}
               className={`py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wide transition-colors ${activeTab === t ? 'text-blue-500 border-b-2 border-blue-500 bg-blue-50 dark:bg-blue-950/20' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>
@@ -690,10 +690,10 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
         )}
 
         {/* ── Main rack panel ── */}
-        <div className="rounded-xl overflow-hidden shadow-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+        <div className="rounded-xl overflow-hidden shadow-xl bg-white dark:bg-slate-950 border border-border">
 
           {/* Header */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 sm:px-5 py-3 border-b border-border">
             <div>
               <div className="flex items-center gap-2">
                 <Server className="h-4 w-4 text-green-400" />
@@ -776,7 +776,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
           </div>
 
           {/* Legend */}
-          <div className="flex items-center gap-5 px-4 py-2.5 flex-wrap bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-5 px-4 py-2.5 flex-wrap bg-slate-50 dark:bg-slate-950 border-t border-border">
             {[
               { bg: '#14532d', border: '#16a34a', dot: '#4ade80', label: 'Online' },
               { bg: '#111827', border: '#475569', dot: '#64748b', label: 'Disabled' },
@@ -798,7 +798,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
 
         {selectedPon && (
           <div className="ao-card p-4">
-            <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200">PON {selectedPon.slot}/{selectedPon.port + 1}</h3>
+            <h3 className="text-sm font-semibold text-foreground">PON {selectedPon.slot}/{selectedPon.port + 1}</h3>
             <PonOptical oltId={olt.id} slot={selectedPon.slot} port={selectedPon.port} />
           </div>
         )}
@@ -806,7 +806,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
         {/* ── Per-port detail table ── */}
         {Object.keys(portStats).length > 0 && (
           <div className="ao-card p-4">
-            <h3 className="text-sm font-semibold mb-3 text-gray-800 dark:text-gray-200">Detail Per Port PON</h3>
+            <h3 className="text-sm font-semibold mb-3 text-foreground">Detail Per Port PON</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
               {Object.entries(portStats)
                 .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
@@ -1249,7 +1249,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
             {serviceTemplate === 'zte_full' && (
               <div className="rounded-lg border border-border p-4 space-y-4">
-                <div className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide">ZTE Full Template</div>
+                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">ZTE Full Template</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-gray-500">Primary VLAN</Label>
@@ -1270,9 +1270,9 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
                     <Input value={pppoePassword} onChange={e => setPppoePassword(e.target.value)} className="mt-1 font-mono" placeholder="optional" />
                   </div>
                 </div>
-                <div className="flex items-center justify-between rounded-md bg-gray-50 dark:bg-gray-950 px-3 py-2">
+                <div className="flex items-center justify-between rounded-md bg-muted px-3 py-2">
                   <div>
-                    <div className="text-sm text-gray-900 dark:text-gray-100">Dual SSID</div>
+                    <div className="text-sm text-foreground">Dual SSID</div>
                     <div className="text-xs text-gray-500">Aktifkan SSID kedua di VLAN sekunder.</div>
                   </div>
                   <Switch checked={enableDualSsid} onCheckedChange={setEnableDualSsid} />
@@ -1320,9 +1320,9 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
                     </div>
                   </div>
                 )}
-                <div className="flex items-center justify-between rounded-md bg-gray-50 dark:bg-gray-950 px-3 py-2">
+                <div className="flex items-center justify-between rounded-md bg-muted px-3 py-2">
                   <div>
-                    <div className="text-sm text-gray-900 dark:text-gray-100">TR-069</div>
+                    <div className="text-sm text-foreground">TR-069</div>
                     <div className="text-xs text-gray-500">Tambahkan ACS provisioning seperti wizard reference.</div>
                   </div>
                   <Switch checked={enableTr069} onCheckedChange={setEnableTr069} />
@@ -1343,9 +1343,9 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
                     </div>
                   </div>
                 )}
-                <div className="flex items-center justify-between rounded-md bg-gray-50 dark:bg-gray-950 px-3 py-2">
+                <div className="flex items-center justify-between rounded-md bg-muted px-3 py-2">
                   <div>
-                    <div className="text-sm text-gray-900 dark:text-gray-100">Firewall</div>
+                    <div className="text-sm text-foreground">Firewall</div>
                     <div className="text-xs text-gray-500">Tambahkan firewall enable level ... anti-hack disable.</div>
                   </div>
                   <Switch checked={enableFirewall} onCheckedChange={setEnableFirewall} />
@@ -1363,9 +1363,9 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
                     </Select>
                   </div>
                 )}
-                <div className="flex items-center justify-between rounded-md bg-gray-50 dark:bg-gray-950 px-3 py-2">
+                <div className="flex items-center justify-between rounded-md bg-muted px-3 py-2">
                   <div>
-                    <div className="text-sm text-gray-900 dark:text-gray-100">Security Management</div>
+                    <div className="text-sm text-foreground">Security Management</div>
                     <div className="text-xs text-gray-500">Tambahkan security-mgmt forward mode.</div>
                   </div>
                   <Switch checked={enableSecurityMgmt} onCheckedChange={setEnableSecurityMgmt} />
@@ -1375,7 +1375,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
             {serviceTemplate === 'huawei_full' && (
               <div className="rounded-lg border border-border p-4 space-y-4">
-                <div className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide">Huawei Full Template</div>
+                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Huawei Full Template</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-gray-500">Mgmt VLAN</Label>
@@ -1399,7 +1399,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
             {serviceTemplate === 'fiberhome_veip' && (
               <div className="rounded-lg border border-border p-4 space-y-4">
-                <div className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide">Fiberhome VEIP Template</div>
+                <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Fiberhome VEIP Template</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <Label className="text-xs text-gray-500">TR-069 VLAN</Label>
@@ -1495,10 +1495,10 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
               className="mt-1" />
           </div>
 
-          <div className="rounded-md border border-border bg-gray-50 dark:bg-gray-950 p-3 text-xs text-gray-500 space-y-1">
-            <div>Detected ONU type: <span className="font-mono text-gray-900 dark:text-gray-200">{metadata.detectedOnuType ?? onu.onuType ?? '-'}</span></div>
-            {isZTE && <div>Template: <span className="font-mono text-gray-900 dark:text-gray-200">{serviceTemplate}</span></div>}
-            <div>Metadata source: <span className="font-mono text-gray-900 dark:text-gray-200">{metadataLoading ? 'Loading from OLT...' : 'Live OLT query'}</span></div>
+          <div className="rounded-md border border-border bg-muted p-3 text-xs text-gray-500 space-y-1">
+            <div>Detected ONU type: <span className="font-mono text-foreground">{metadata.detectedOnuType ?? onu.onuType ?? '-'}</span></div>
+            {isZTE && <div>Template: <span className="font-mono text-foreground">{serviceTemplate}</span></div>}
+            <div>Metadata source: <span className="font-mono text-foreground">{metadataLoading ? 'Loading from OLT...' : 'Live OLT query'}</span></div>
           </div>
 
           {/* Command preview */}
@@ -2597,7 +2597,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
           <div className="hidden md:block overflow-x-auto rounded-lg border border-border">
             <table className="ao-table w-full text-sm">
               <thead>
-                <tr className="border-b dark:border-gray-700 text-left text-muted-foreground bg-gray-50 dark:bg-gray-900/60">
+                <tr className="border-b dark:border-gray-700 text-left text-muted-foreground bg-muted">
                   <th className="py-2.5 pl-3 pr-2">
                     <input
                       type="checkbox"
@@ -2622,7 +2622,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                 {filteredOnus.map((onu) => {
                   const signalQuality = getSignalQuality(onu.rxPower);
                   return (
-                    <tr key={onu.id} className="border-b dark:border-border hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    <tr key={onu.id} className="border-b dark:border-border hover:bg-muted transition-colors">
                       <td className="py-2.5 pl-3 pr-2">
                         <input
                           type="checkbox"
@@ -2635,7 +2635,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                         {onu.frame}/{onu.slot}/{onu.port}:{onu.onuId}
                       </td>
                       <td className="py-2.5 pr-4">
-                        <div className="font-mono text-xs text-gray-900 dark:text-gray-100">
+                        <div className="font-mono text-xs text-foreground">
                           {onu.serialNumber ?? onu.macAddress ?? <span className="text-yellow-600 dark:text-yellow-400">N/A</span>}
                         </div>
                         {onu.onuType && <div className="text-[11px] text-muted-foreground">{onu.onuType}</div>}
@@ -2890,7 +2890,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {routerList.map((r) => (
-                      <label key={r.id} className="flex items-center gap-2 p-2 border rounded cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800">
+                      <label key={r.id} className="flex items-center gap-2 p-2 border rounded cursor-pointer hover:bg-muted">
                         <input
                           type="checkbox"
                           checked={settings.routerIds.includes(r.id)}
@@ -3273,8 +3273,8 @@ function ONUConfigEditModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(2,6,23,0.72)' }}>
-      <div className="w-full max-w-md rounded-xl shadow-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+      <div className="w-full max-w-md rounded-xl shadow-2xl bg-white dark:bg-slate-950 border border-border max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
           <div className="flex items-center gap-2">
             <Settings className="h-4 w-4 text-cyan-500" />
             <span className="text-sm font-bold text-foreground">Edit Nama & Deskripsi ONU</span>
@@ -3289,7 +3289,7 @@ function ONUConfigEditModal({
           )}
           <div className="space-y-1.5">
             <Label className="text-xs">Interface (dari DB, port+1)</Label>
-            <code className="block text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-slate-50 dark:bg-slate-900 rounded p-2 border border-slate-200 dark:border-slate-800">
+            <code className="block text-xs font-mono text-cyan-600 dark:text-cyan-400 bg-slate-50 dark:bg-slate-900 rounded p-2 border border-border">
               {interfaceName}
             </code>
           </div>
@@ -3318,7 +3318,7 @@ function ONUConfigEditModal({
               disabled={loadingLive}
             />
           </div>
-          <div className="text-[11px] text-muted-foreground p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="text-[11px] text-muted-foreground p-2 rounded bg-slate-50 dark:bg-slate-900 border border-border">
             Hanya mengubah nama dan deskripsi ONU di OLT. T-CONT/GEM/service-port/VLAN tidak disentuh —
             gunakan register ulang atau GenieACS untuk perubahan layer-2/3.
           </div>

@@ -188,7 +188,7 @@ export function ODPDiagramV2({
             </div>
             <p className="text-sm text-muted-foreground">{node.name}</p>
             {node.address && (
-              <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{node.address}</p>
+              <p className="text-xs text-muted-foreground mt-1">{node.address}</p>
             )}
           </div>
           <div className="text-right">
@@ -196,7 +196,7 @@ export function ODPDiagramV2({
               'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium',
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
-              'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300'
+              'bg-gray-100 dark:bg-gray-700 text-foreground'
             )}>
               {node.status}
             </span>
@@ -287,7 +287,7 @@ export function ODPDiagramV2({
                 <p className="text-xs text-muted-foreground truncate">
                   {child.name}
                 </p>
-                <p className="text-xs text-gray-600 dark:text-gray-300 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   {child.customerCount} customers
                 </p>
               </div>
@@ -610,7 +610,7 @@ export function ODPDiagramV2({
                   <tr
                     key={customer.id}
                     className={cn(
-                      'border-b border-border cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800',
+                      'border-b border-border cursor-pointer hover:bg-muted',
                       selectedCustomer === customer.id && 'bg-purple-50 dark:bg-purple-900/20'
                     )}
                     onClick={() => onCustomerClick?.(customer.id)}
