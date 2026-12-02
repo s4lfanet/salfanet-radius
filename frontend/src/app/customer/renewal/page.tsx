@@ -281,35 +281,35 @@ export default function RenewalPage() {
 
       {/* Current Account Info */}
       {user && (
-        <CyberCard className="p-4 bg-card border-2 border-primary/30 ">
+        <CyberCard className="p-4 bg-card border border-primary/30 ">
           <div className="flex items-center gap-2 mb-3">
             <div className="p-1.5 bg-primary/20 rounded-lg border border-primary/30 flex items-center justify-center">
               <Package className="w-3.5 h-3.5 text-primary" />
             </div>
-            <span className="text-xs font-bold text-primary uppercase tracking-wider">Info Langganan</span>
+            <span className="text-xs font-bold text-primary uppercase tracking-wide">Info Langganan</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <span className="text-muted-foreground block text-[10px] uppercase font-bold tracking-wide">Username</span>
+              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Username</span>
               <span className="font-mono text-foreground">{user.username}</span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[10px] uppercase font-bold tracking-wide">Paket Saat Ini</span>
+              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Paket Saat Ini</span>
               <span className="font-medium text-foreground">{user.profile?.name}</span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[10px] uppercase font-bold tracking-wide">Status</span>
+              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Status</span>
               {isExpired
-                ? <span className="px-2 py-0.5 bg-destructive/20 text-destructive text-[9px] font-bold rounded border border-destructive/40">Expired</span>
-                : <span className="px-2 py-0.5 bg-success/20 text-success text-[9px] font-bold rounded border border-success/40">Aktif</span>
+                ? <span className="px-2 py-0.5 bg-destructive/20 text-destructive text-[11px] font-bold rounded border border-destructive/40">Expired</span>
+                : <span className="px-2 py-0.5 bg-success/20 text-success text-[11px] font-bold rounded border border-success/40">Aktif</span>
               }
             </div>
             <div>
-              <span className="text-muted-foreground block text-[10px] uppercase font-bold tracking-wide">Berlaku Sampai</span>
+              <span className="text-muted-foreground block text-[11px] uppercase font-bold tracking-wide">Berlaku Sampai</span>
               <span className={`font-medium ${isExpired ? 'text-destructive' : 'text-foreground'}`}>
                 {user.expiredAt ? formatWIB(user.expiredAt, 'd MMM yyyy') : '-'}
                 {daysLeft !== null && !isExpired && (
-                  <span className="text-muted-foreground ml-1 text-[10px]">({daysLeft} hari lagi)</span>
+                  <span className="text-muted-foreground ml-1 text-[11px]">({daysLeft} hari lagi)</span>
                 )}
               </span>
             </div>
@@ -319,7 +319,7 @@ export default function RenewalPage() {
 
       {/* Cannot renew warning */}
       {canRenew === false && (
-        <CyberCard className="p-4 bg-card border-2 border-warning/30">
+        <CyberCard className="p-4 bg-card border border-warning/30">
           <div className="flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
             <div>
@@ -333,12 +333,12 @@ export default function RenewalPage() {
       {/* STEP: Select Package */}
       {step === 'select' && canRenew !== false && (
         <div className="space-y-4">
-          <CyberCard className="p-4 bg-card border-2 border-cyan-500/30">
+          <CyberCard className="p-4 bg-card border border-cyan-500/30">
             <div className="flex items-center gap-2 mb-3">
               <div className="p-1.5 bg-cyan-500/20 rounded-lg border border-cyan-500/30 flex items-center justify-center">
                 <Zap className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
               </div>
-              <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Pilih Paket</span>
+              <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">Pilih Paket</span>
             </div>
             <div className="space-y-2">
               {pkgError ? (
@@ -367,15 +367,15 @@ export default function RenewalPage() {
                         <div className="flex items-center gap-2">
                           <p className="text-sm font-bold text-foreground">{pkg.name}</p>
                           {pkg.id === user?.profile?.id && (
-                            <span className="px-1.5 py-0.5 bg-primary/20 text-primary text-[9px] font-bold rounded border border-primary/30">Paket Saat Ini</span>
+                            <span className="px-1.5 py-0.5 bg-primary/20 text-primary text-[11px] font-bold rounded border border-primary/30">Paket Saat Ini</span>
                           )}
                         </div>
-                        <p className="text-[10px] text-muted-foreground">{pkg.downloadSpeed}/{pkg.uploadSpeed} Mbps</p>
+                        <p className="text-[11px] text-muted-foreground">{pkg.downloadSpeed}/{pkg.uploadSpeed} Mbps</p>
                       </div>
                     </div>
                     <div className="text-right">
                       <p className="text-sm font-bold text-foreground">{formatCurrency(pkg.displayPrice ?? pkg.price)}</p>
-                      <p className="text-[9px] text-muted-foreground">/bulan</p>
+                      <p className="text-[11px] text-muted-foreground">/bulan</p>
                     </div>
                     {selectedPackageId === pkg.id && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400 ml-2" />}
                   </button>
@@ -386,7 +386,7 @@ export default function RenewalPage() {
 
           {/* Summary */}
           {selectedPkg && (
-            <CyberCard className="p-4 bg-card border-2 border-success/20">
+            <CyberCard className="p-4 bg-card border border-success/20">
               <div className="flex items-center gap-2 mb-3">
                 <Info className="w-3.5 h-3.5 text-success" />
                 <span className="text-xs font-bold text-success">Ringkasan Perpanjangan</span>
@@ -398,7 +398,7 @@ export default function RenewalPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Harga</span>
-                  <span className="font-bold text-foreground">{formatCurrency(selectedPkg.displayPrice ?? selectedPkg.price)}{selectedPkg.ppnRate ? <span className="ml-1 text-[10px] font-normal text-muted-foreground">(termasuk PPN {selectedPkg.ppnRate}%)</span> : null}</span>
+                  <span className="font-bold text-foreground">{formatCurrency(selectedPkg.displayPrice ?? selectedPkg.price)}{selectedPkg.ppnRate ? <span className="ml-1 text-[11px] font-normal text-muted-foreground">(termasuk PPN {selectedPkg.ppnRate}%)</span> : null}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Perpanjangan</span>
@@ -431,7 +431,7 @@ export default function RenewalPage() {
             )}
           </CyberButton>
 
-          <p className="text-[10px] text-muted-foreground text-center">
+          <p className="text-[11px] text-muted-foreground text-center">
             Invoice akan dibuat dan Anda dapat memilih metode pembayaran selanjutnya
           </p>
         </div>
@@ -440,7 +440,7 @@ export default function RenewalPage() {
       {/* STEP: Payment Choice */}
       {step === 'payment-choice' && createdInvoice && (
         <div className="space-y-4">
-          <CyberCard className="p-4 bg-card border-2 border-success/30">
+          <CyberCard className="p-4 bg-card border border-success/30">
             <div className="flex items-center gap-2 mb-2">
               <CheckCircle className="w-4 h-4 text-success" />
               <span className="text-xs font-bold text-success">Invoice Berhasil Dibuat</span>
@@ -465,12 +465,12 @@ export default function RenewalPage() {
             <p className="text-xs font-bold text-foreground">Pilih Metode Pembayaran</p>
             <button
               onClick={() => paymentGateways.length > 0 ? setStep('online-pay') : (createdInvoice.paymentLink ? window.open(createdInvoice.paymentLink, '_blank') : toast('warning', 'Tidak tersedia', 'Payment gateway tidak dikonfigurasi'))}
-              className="w-full flex items-center gap-3 p-4 bg-cyan-500/10 hover:bg-cyan-500/20 border-2 border-cyan-500/40 rounded-xl transition text-left"
+              className="w-full flex items-center gap-3 p-4 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/40 rounded-xl transition text-left"
             >
               <div className="p-2 bg-cyan-500/20 rounded-lg border border-cyan-500/30 flex items-center justify-center"><CreditCard className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /></div>
               <div className="flex-1">
                 <p className="text-sm font-bold text-foreground">Bayar Online</p>
-                <p className="text-[10px] text-muted-foreground">Payment Gateway (Midtrans, Xendit, dll)</p>
+                <p className="text-[11px] text-muted-foreground">Payment Gateway (Midtrans, Xendit, dll)</p>
               </div>
               <ChevronRight className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             </button>
@@ -481,7 +481,7 @@ export default function RenewalPage() {
               <div className="p-2 bg-primary/10 rounded-lg border border-border flex items-center justify-center"><Building2 className="w-5 h-5 text-primary" /></div>
               <div className="flex-1">
                 <p className="text-sm font-bold text-foreground">Transfer Manual</p>
-                <p className="text-[10px] text-muted-foreground">Upload bukti transfer, tunggu konfirmasi admin</p>
+                <p className="text-[11px] text-muted-foreground">Upload bukti transfer, tunggu konfirmasi admin</p>
               </div>
               <ChevronRight className="w-4 h-4 text-primary" />
             </button>
@@ -511,7 +511,7 @@ export default function RenewalPage() {
                   <div className="p-1.5 bg-muted dark:bg-slate-800 rounded-lg border border-border/30 flex items-center justify-center"><CreditCard className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /></div>
                   <div className="text-left">
                     <p className="text-sm font-bold text-foreground">{gw.name}</p>
-                    <p className="text-[10px] text-muted-foreground capitalize">{gw.provider}</p>
+                    <p className="text-[11px] text-muted-foreground capitalize">{gw.provider}</p>
                   </div>
                 </div>
                 {selectedGateway === gw.provider && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />}
@@ -521,7 +521,7 @@ export default function RenewalPage() {
           <CyberButton onClick={handleConfirmGateway} disabled={!selectedGateway || processingGateway} className="w-full" variant="cyan">
             {processingGateway ? <><Loader2 className="w-4 h-4 animate-spin" /> Memproses...</> : <><CreditCard className="w-4 h-4" /> Bayar Sekarang</>}
           </CyberButton>
-          <p className="text-[10px] text-muted-foreground text-center">Anda akan diarahkan ke halaman pembayaran gateway</p>
+          <p className="text-[11px] text-muted-foreground text-center">Anda akan diarahkan ke halaman pembayaran gateway</p>
         </div>
       )}
 
@@ -537,14 +537,14 @@ export default function RenewalPage() {
 
           {/* Admin Bank Accounts - transfer destination */}
           {adminBankAccounts.length > 0 && (
-            <CyberCard className="p-4 bg-card border-2 border-cyan-500/30">
+            <CyberCard className="p-4 bg-card border border-cyan-500/30">
               <div className="flex items-center gap-2 mb-3">
                 <div className="p-1.5 bg-cyan-500/20 rounded-lg border border-cyan-500/30">
                   <Building2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                 </div>
-                <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Tujuan Transfer</span>
+                <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">Tujuan Transfer</span>
               </div>
-              <p className="text-[10px] text-muted-foreground mb-3">Silakan transfer ke salah satu rekening berikut:</p>
+              <p className="text-[11px] text-muted-foreground mb-3">Silakan transfer ke salah satu rekening berikut:</p>
               <div className="space-y-2">
                 {adminBankAccounts.map((acc, i) => (
                   <button
@@ -560,7 +560,7 @@ export default function RenewalPage() {
                     <div>
                       <p className="text-xs font-bold text-foreground">{acc.bankName}</p>
                       <p className="text-sm font-mono font-bold text-cyan-700 dark:text-cyan-300 mt-0.5">{acc.accountNumber}</p>
-                      <p className="text-[10px] text-muted-foreground">{acc.accountName}</p>
+                      <p className="text-[11px] text-muted-foreground">{acc.accountName}</p>
                     </div>
                     {selectedAdminBank === acc && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />}
                   </button>
@@ -572,7 +572,7 @@ export default function RenewalPage() {
           <CyberCard className="p-4 bg-card border border-border space-y-3">
             {/* Bank Sender Name */}
             <div>
-              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Metode / Bank Pengirim *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Metode / Bank Pengirim *</label>
               <input type="text" placeholder="Nama bank / metode transfer (cth: BCA, GoPay)"
                 value={customBank || bankName} onChange={e => { setCustomBank(e.target.value); setBankName(''); }}
                 className="w-full px-3 py-2 text-xs border border-border rounded-lg bg-muted/20 focus:outline-none focus:border-cyan-500/60" />
@@ -580,7 +580,7 @@ export default function RenewalPage() {
 
             {/* Account Name */}
             <div>
-              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Nama Pengirim *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Nama Pengirim *</label>
               <input type="text" placeholder="Nama lengkap sesuai rekening"
                 value={accountName} onChange={e => setAccountName(e.target.value)}
                 className="w-full px-3 py-2 text-xs border border-border rounded-lg bg-muted/20 focus:outline-none focus:border-cyan-500/60" />
@@ -588,7 +588,7 @@ export default function RenewalPage() {
 
             {/* Notes */}
             <div>
-              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Catatan (opsional)</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Catatan (opsional)</label>
               <input type="text" placeholder="Misalnya: Transfer via mobile banking BCA"
                 value={paymentNotes} onChange={e => setPaymentNotes(e.target.value)}
                 className="w-full px-3 py-2 text-xs border border-border rounded-lg bg-muted/20 focus:outline-none focus:border-cyan-500/60" />
@@ -596,7 +596,7 @@ export default function RenewalPage() {
 
             {/* Proof Upload */}
             <div>
-              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Bukti Transfer *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide block mb-1.5">Bukti Transfer *</label>
               <input type="file" ref={fileInputRef} onChange={handleFileSelect} accept="image/*" className="hidden" />
               {proofPreviewUrl ? (
                 <div className="relative">
@@ -612,7 +612,7 @@ export default function RenewalPage() {
                   className="w-full flex flex-col items-center gap-2 p-6 border-2 border-dashed border-border rounded-xl hover:border-purple-400 hover:bg-primary/10 transition">
                   <Upload className="w-6 h-6 text-primary" />
                   <span className="text-xs text-muted-foreground">Tap untuk upload foto bukti transfer</span>
-                  <span className="text-[10px] text-muted-foreground/60">JPG, PNG, WebP (maks. 5 MB)</span>
+                  <span className="text-[11px] text-muted-foreground/60">JPG, PNG, WebP (maks. 5 MB)</span>
                 </button>
               )}
             </div>
@@ -620,15 +620,15 @@ export default function RenewalPage() {
             <CyberButton onClick={handleSubmitManual} disabled={submittingManual} className="w-full" variant="purple">
               {submittingManual ? <><Loader2 className="w-4 h-4 animate-spin" /> Mengirim...</> : <><Banknote className="w-4 h-4" /> Kirim Bukti Transfer</>}
             </CyberButton>
-            <p className="text-[10px] text-muted-foreground text-center">Pembayaran akan dikonfirmasi admin dalam 1×24 jam</p>
+            <p className="text-[11px] text-muted-foreground text-center">Pembayaran akan dikonfirmasi admin dalam 1×24 jam</p>
           </CyberCard>
         </div>
       )}
 
       {/* STEP: Success */}
       {step === 'success' && (
-        <CyberCard className="p-6 bg-card border-2 border-success/40 text-center ">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-success/20 border-2 border-success/40 flex items-center justify-center ">
+        <CyberCard className="p-6 bg-card border border-success/40 text-center ">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-success/20 border border-success/40 flex items-center justify-center ">
             <CheckCircle className="w-8 h-8 text-success" />
           </div>
           <h3 className="text-base font-bold text-foreground mb-2">Pembayaran Dikirim!</h3>

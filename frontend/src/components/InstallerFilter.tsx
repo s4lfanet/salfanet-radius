@@ -114,7 +114,7 @@ export function InstallerSummaryBar({
         <span className="text-[11px] font-medium text-foreground">Per instalatur</span>
         <span className="text-[11px] text-muted-foreground">{rupiah(total)}</span>
       </div>
-      <ul className="px-1.5 pb-2 flex gap-1.5 overflow-x-auto">
+      <ul className="px-1.5 pb-2 flex flex-wrap gap-1.5">
         {groups.map((g) => {
           const value = groupFilterValue(g);
           const active = value !== null && value === selected;
@@ -136,7 +136,7 @@ export function InstallerSummaryBar({
                   {g.name}
                 </span>
                 <span className="block text-[11px] text-foreground tabular-nums">{rupiah(g.amount)}</span>
-                <span className="block text-[10px] text-muted-foreground tabular-nums">
+                <span className="block text-[11px] text-muted-foreground tabular-nums">
                   {g.count} {unit}{share > 0 && !g.notCustomer ? `, ${share}%` : ''}
                 </span>
               </button>

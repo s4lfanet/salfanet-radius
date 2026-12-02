@@ -159,7 +159,7 @@ const QUICK_TEMPLATES_BY_ROLE: Record<RecipientRole, Array<{ key: string; icon: 
   technician: [
     { key: 'tech_broadcast', icon: Megaphone, label: 'Pengumuman Teknisi', color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/30 hover:bg-blue-100 dark:hover:bg-blue-500/20 hover:border-blue-300 dark:hover:border-blue-500/50' },
     { key: 'tech_tugas', icon: Wrench, label: 'Ada Tugas Baru', color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/20 hover:border-amber-300 dark:hover:border-amber-500/50' },
-    { key: 'tech_jadwal', icon: Zap, label: 'Perubahan Jadwal', color: 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/30 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 hover:border-cyan-300 dark:hover:border-cyan-500/50' },
+    { key: 'tech_jadwal', icon: Zap, label: 'Perubahan Jadwal', color: 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/30 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 hover:border-cyan-300 dark:hover:border-primary/40' },
     { key: 'tech_darurat', icon: AlertTriangle, label: 'Kondisi Darurat', color: 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 hover:bg-red-100 dark:hover:bg-red-500/20 hover:border-red-300 dark:hover:border-red-500/50' },
     { key: 'tech_maintenance', icon: Wrench, label: 'Jadwal Maintenance', color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/20 hover:border-amber-300 dark:hover:border-amber-500/50' },
     { key: 'tech_info', icon: Info, label: 'Info Teknis', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 hover:border-emerald-300 dark:hover:border-emerald-500/50' },
@@ -170,7 +170,7 @@ const QUICK_TEMPLATES_BY_ROLE: Record<RecipientRole, Array<{ key: string; icon: 
     { key: 'agent_registrasi', icon: Users, label: 'Registrasi Baru', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 hover:border-emerald-300 dark:hover:border-emerald-500/50' },
     { key: 'agent_target', icon: Zap, label: 'Update Target', color: 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-500/10 border-yellow-200 dark:border-yellow-500/30 hover:bg-yellow-100 dark:hover:bg-yellow-500/20 hover:border-yellow-300 dark:hover:border-yellow-500/50' },
     { key: 'agent_promo', icon: Gift, label: 'Promo Agen', color: 'text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-500/10 border-pink-200 dark:border-pink-500/30 hover:bg-pink-100 dark:hover:bg-pink-500/20 hover:border-pink-300 dark:hover:border-pink-500/50' },
-    { key: 'agent_info', icon: Info, label: 'Info Agen', color: 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/30 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 hover:border-cyan-300 dark:hover:border-cyan-500/50' },
+    { key: 'agent_info', icon: Info, label: 'Info Agen', color: 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-500/10 border-cyan-200 dark:border-cyan-500/30 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 hover:border-cyan-300 dark:hover:border-primary/40' },
   ],
   admin: [
     { key: 'admin_broadcast', icon: Megaphone, label: 'Pengumuman Admin', color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/30 hover:bg-blue-100 dark:hover:bg-blue-500/20 hover:border-blue-300 dark:hover:border-blue-500/50' },
@@ -498,7 +498,7 @@ export default function PushNotificationsPage() {
                     >
                       <RoleIcon className="w-5 h-5" />
                       <span className="text-xs font-bold">{role.label}</span>
-                      <span className={`text-[10px] font-medium ${active ? 'text-white/80' : 'text-muted-foreground'}`}>{role.count} {role.unit}</span>
+                      <span className={`text-[11px] font-medium ${active ? 'text-white/80' : 'text-muted-foreground'}`}>{role.count} {role.unit}</span>
                     </button>
                   );
                 })}
@@ -712,11 +712,11 @@ export default function PushNotificationsPage() {
                           <span className="font-bold text-amber-600 dark:text-amber-400">{(stats?.technicianSubscribers ?? 0) + (stats?.adminSubscribers ?? 0)} teknisi</span>
                         </div>
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-muted-foreground text-[10px]">↳ Teknisi OTP</span>
+                          <span className="text-muted-foreground text-[11px]">↳ Teknisi OTP</span>
                           <span className="font-medium text-amber-500 dark:text-amber-400">{stats?.technicianSubscribers ?? 0}</span>
                         </div>
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-muted-foreground text-[10px]">↳ Admin via portal teknisi</span>
+                          <span className="text-muted-foreground text-[11px]">↳ Admin via portal teknisi</span>
                           <span className="font-medium text-orange-500 dark:text-orange-400">{stats?.adminSubscribers ?? 0}</span>
                         </div>
                       </>
@@ -776,8 +776,8 @@ export default function PushNotificationsPage() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between mb-0.5">
-                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{companyName.toUpperCase().slice(0, 12)}</span>
-                                <span className="text-[9px] text-gray-500">{t('pushNotif.now')}</span>
+                                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">{companyName.toUpperCase().slice(0, 12)}</span>
+                                <span className="text-[11px] text-gray-500">{t('pushNotif.now')}</span>
                               </div>
                               <p className="text-[13px] font-bold text-white leading-snug line-clamp-2 mb-0.5">
                                 {title || t('pushNotif.titlePreview')}
@@ -875,31 +875,31 @@ export default function PushNotificationsPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-1.5 text-xs mt-2">
                         <div>
-                          <span className="text-muted-foreground text-[10px]">{t('pushNotif.headerTarget')}</span>
-                          <p><Badge variant="outline" className="text-[10px]">{getTargetLabel(bc.targetType)}</Badge></p>
+                          <span className="text-muted-foreground text-[11px]">{t('pushNotif.headerTarget')}</span>
+                          <p><Badge variant="outline" className="text-[11px]">{getTargetLabel(bc.targetType)}</Badge></p>
                         </div>
                         <div>
-                          <span className="text-muted-foreground text-[10px]">{t('pushNotif.headerSentBy')}</span>
+                          <span className="text-muted-foreground text-[11px]">{t('pushNotif.headerSentBy')}</span>
                           <p className="text-xs font-medium">{bc.sentBy || 'admin'}</p>
                         </div>
                         <div className="flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                           <span className="text-emerald-600 dark:text-emerald-400 font-bold text-sm">{bc.sentCount}</span>
-                          <span className="text-muted-foreground text-[10px]">{t('pushNotif.headerSent')}</span>
+                          <span className="text-muted-foreground text-[11px]">{t('pushNotif.headerSent')}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           {bc.failedCount > 0 ? (
                             <>
                               <XCircle className="w-3 h-3 text-red-500 dark:text-red-400" />
                               <span className="text-red-500 dark:text-red-400 font-bold text-sm">{bc.failedCount}</span>
-                              <span className="text-muted-foreground text-[10px]">{t('pushNotif.headerFailed')}</span>
+                              <span className="text-muted-foreground text-[11px]">{t('pushNotif.headerFailed')}</span>
                             </>
                           ) : (
                             <span className="text-muted-foreground text-sm">\u2014</span>
                           )}
                         </div>
                       </div>
-                      <div className="text-[10px] text-muted-foreground mt-2">
+                      <div className="text-[11px] text-muted-foreground mt-2">
                         {formatWIB(bc.createdAt, 'dd MMM yyyy HH:mm')}
                       </div>
                     </div>

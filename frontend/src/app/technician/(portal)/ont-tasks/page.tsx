@@ -191,7 +191,7 @@ export default function TechnicianOntTasksPage() {
                   ) : (
                     <button
                       onClick={() => { setActiveId(task.id); setNote(''); }}
-                      className="w-full px-3 py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-lg transition"
+                      className="w-full px-3 py-2 bg-brand-500 hover:brightness-110 text-white text-xs font-bold rounded-lg transition"
                     >
                       Proses Tugas
                     </button>

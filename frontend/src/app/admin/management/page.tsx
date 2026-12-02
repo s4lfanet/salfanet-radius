@@ -277,7 +277,7 @@ export default function ManagementPage() {
           <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
         </div>
         <div className="flex flex-col items-center gap-2 relative z-10">
-          <div className="w-12 h-12 border-2 border-brand-500 dark:border-brand-500 border-t-transparent rounded-full animate-spin dark:drop-" />
+          <div className="w-12 h-12 border border-brand-500 dark:border-brand-500 border-t-transparent rounded-full animate-spin dark:drop-" />
           <span className="text-xs text-muted-foreground">{t('common.loading')}</span>
         </div>
       </div>
@@ -331,7 +331,7 @@ export default function ManagementPage() {
               </div>
               <div className="min-w-0">
                 <p className="text-lg font-bold text-foreground">{users.length}</p>
-                <p className="text-[9px] sm:text-[10px] text-muted-foreground truncate">{t('management.totalUsers')}</p>
+                <p className="text-[11px] sm:text-[11px] text-muted-foreground truncate">{t('management.totalUsers')}</p>
               </div>
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function ManagementPage() {
                 <p className="text-lg font-bold text-foreground">
                   {users.filter(u => u.role === 'SUPER_ADMIN').length}
                 </p>
-                <p className="text-[9px] sm:text-[10px] text-muted-foreground truncate">{t('management.superAdmin')}</p>
+                <p className="text-[11px] sm:text-[11px] text-muted-foreground truncate">{t('management.superAdmin')}</p>
               </div>
             </div>
           </div>
@@ -361,7 +361,7 @@ export default function ManagementPage() {
                 <p className="text-lg font-bold text-foreground">
                   {users.filter(u => u.role === 'CUSTOMER_SERVICE').length}
                 </p>
-                <p className="text-[9px] sm:text-[10px] text-muted-foreground truncate">{t('management.customerService')}</p>
+                <p className="text-[11px] sm:text-[11px] text-muted-foreground truncate">{t('management.customerService')}</p>
               </div>
             </div>
           </div>
@@ -377,7 +377,7 @@ export default function ManagementPage() {
                 <p className="text-lg font-bold text-foreground">
                   {users.filter(u => u.role === 'FINANCE').length}
                 </p>
-                <p className="text-[9px] sm:text-[10px] text-muted-foreground truncate">{t('management.finance')}</p>
+                <p className="text-[11px] sm:text-[11px] text-muted-foreground truncate">{t('management.finance')}</p>
               </div>
             </div>
           </div>
@@ -403,7 +403,7 @@ export default function ManagementPage() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-medium text-foreground truncate">{user.username}</p>
-                        <p className="text-[10px] text-muted-foreground truncate">{user.email}</p>
+                        <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
@@ -432,18 +432,18 @@ export default function ManagementPage() {
                     </div>
                   </div>
                   {user.phone && (
-                    <p className="text-[10px] text-muted-foreground font-mono">{user.phone}</p>
+                    <p className="text-[11px] text-muted-foreground font-mono">{user.phone}</p>
                   )}
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`inline-flex px-1.5 py-0.5 text-[10px] font-medium rounded ${getRoleBadgeColor(user.role)}`}>
+                    <span className={`inline-flex px-1.5 py-0.5 text-[11px] font-medium rounded ${getRoleBadgeColor(user.role)}`}>
                       {user.role.replace('_', ' ')}
                     </span>
                     {user.permissions && user.permissions.length > 0 && (
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-[11px] text-muted-foreground">
                         {user.permissions.length} {t('management.permissions').toLowerCase()}
                       </span>
                     )}
-                    <span className="text-[10px] text-muted-foreground ml-auto">
+                    <span className="text-[11px] text-muted-foreground ml-auto">
                       {formatWIB(user.createdAt, 'dd MMM yyyy')}
                     </span>
                   </div>
@@ -457,13 +457,13 @@ export default function ManagementPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border bg-muted">
-                  <th className="px-3 py-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">{t('management.username')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">{t('management.email')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider hidden md:table-cell">{t('management.phoneNumber')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">{t('management.role')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider hidden md:table-cell">{t('management.permissions')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-semibold text-muted-foreground uppercase tracking-wider hidden lg:table-cell">{t('management.createdAt')}</th>
-                  <th className="px-3 py-2 text-center text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('management.username')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('management.email')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide hidden md:table-cell">{t('management.phoneNumber')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('management.role')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide hidden md:table-cell">{t('management.permissions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide hidden lg:table-cell">{t('management.createdAt')}</th>
+                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -479,7 +479,7 @@ export default function ManagementPage() {
                       <td className="px-3 py-1.5">
                         <div className="flex items-center gap-2">
                           <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center">
-                            <span className="text-[10px] font-semibold text-primary uppercase">
+                            <span className="text-[11px] font-semibold text-primary uppercase">
                               {user.username.charAt(0)}
                             </span>
                           </div>
@@ -493,7 +493,7 @@ export default function ManagementPage() {
                         <span className="text-xs text-muted-foreground font-mono">{user.phone || '-'}</span>
                       </td>
                       <td className="px-3 py-1.5">
-                        <span className={`inline-flex px-1.5 py-0.5 text-[10px] font-medium rounded ${getRoleBadgeColor(user.role)}`}>
+                        <span className={`inline-flex px-1.5 py-0.5 text-[11px] font-medium rounded ${getRoleBadgeColor(user.role)}`}>
                           {getRoleLabel(user.role)}
                         </span>
                       </td>
@@ -504,25 +504,25 @@ export default function ManagementPage() {
                               {user.permissions.slice(0, 3).map((perm) => (
                                 <span
                                   key={perm}
-                                  className="inline-flex px-1 py-0.5 text-[9px] font-medium bg-muted text-muted-foreground rounded"
+                                  className="inline-flex px-1 py-0.5 text-[11px] font-medium bg-muted text-muted-foreground rounded"
                                   title={perm}
                                 >
                                   {getPermissionLabel(perm)}
                                 </span>
                               ))}
                               {user.permissions.length > 3 && (
-                                <span className="inline-flex px-1 py-0.5 text-[9px] font-medium bg-primary/10 text-primary rounded">
+                                <span className="inline-flex px-1 py-0.5 text-[11px] font-medium bg-primary/10 text-primary rounded">
                                   +{user.permissions.length - 3}
                                 </span>
                               )}
                             </>
                           ) : (
-                            <span className="text-[10px] text-muted-foreground">-</span>
+                            <span className="text-[11px] text-muted-foreground">-</span>
                           )}
                         </div>
                       </td>
                       <td className="px-3 py-1.5 hidden lg:table-cell">
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {formatWIB(user.createdAt, 'dd MMM yyyy')}
                         </span>
                       </td>
@@ -576,7 +576,7 @@ export default function ManagementPage() {
                 <ModalInput type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
               </div>
               <div>
-                <ModalLabel>{t('management.phoneWhatsapp')} <span className="text-muted-foreground text-[10px]">({t('management.phoneWhatsappHint')})</span></ModalLabel>
+                <ModalLabel>{t('management.phoneWhatsapp')} <span className="text-muted-foreground text-[11px]">({t('management.phoneWhatsappHint')})</span></ModalLabel>
                 <ModalInput type="tel" placeholder={t('management.phoneWhatsappPlaceholder')} value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
               </div>
               <div>
@@ -593,7 +593,7 @@ export default function ManagementPage() {
                     (role.value !== 'TECHNICIAN' || editingUser?.role === 'TECHNICIAN')
                   ).map((role) => (<option key={role.value} value={role.value} className="dark:bg-card">{t(`management.${role.translationKey}`)}</option>))}
                 </ModalSelect>
-                <p className="text-[10px] text-muted-foreground mt-1">{t('management.roleAutoLoad')}</p>
+                <p className="text-[11px] text-muted-foreground mt-1">{t('management.roleAutoLoad')}</p>
               </div>
               {formData.role === 'COLLECTOR' && (
                 <div>
@@ -602,7 +602,7 @@ export default function ManagementPage() {
                     <option value="" className="dark:bg-card">{t('management.selectArea')}</option>
                     {areas.map((area) => (<option key={area.id} value={area.id} className="dark:bg-card">{area.name}</option>))}
                   </ModalSelect>
-                  <p className="text-[10px] text-muted-foreground mt-1">{t('management.assignedAreaHint')}</p>
+                  <p className="text-[11px] text-muted-foreground mt-1">{t('management.assignedAreaHint')}</p>
                 </div>
               )}
               <div>
@@ -610,18 +610,18 @@ export default function ManagementPage() {
                 <div className="border border-border rounded-lg p-2 max-h-48 overflow-y-auto space-y-2 bg-muted/50 dark:bg-card/50">
                   {Object.entries(permissionsByCategory).map(([category, perms]) => (
                     <div key={category}>
-                      <p className="text-[10px] font-semibold text-brand-500 mb-1 uppercase tracking-wider">{category}</p>
+                      <p className="text-[11px] font-semibold text-brand-500 mb-1 uppercase tracking-wide">{category}</p>
                       <div className="grid grid-cols-2 gap-1">
                         {perms.map((perm) => (
                           <label key={perm.id} className="flex items-center gap-1.5 cursor-pointer p-1 hover:bg-primary/10 rounded transition-colors">
                             <input type="checkbox" checked={formData.permissions.includes(perm.key)} onChange={() => togglePermission(perm.key)} className="w-3 h-3 rounded border-border bg-background dark:bg-background dark:bg-card accent-brand-500 dark:accent-brand-500" />
-                            <span className="text-[10px] text-foreground">{perm.name}</span>
+                            <span className="text-[11px] text-foreground">{perm.name}</span>
                           </label>
                         ))}
                       </div>
                     </div>
                   ))}
-                  {permissions.length === 0 && (<p className="text-[10px] text-muted-foreground text-center py-2">{t('management.noPermissions')}</p>)}
+                  {permissions.length === 0 && (<p className="text-[11px] text-muted-foreground text-center py-2">{t('management.noPermissions')}</p>)}
                 </div>
               </div>
             </ModalBody>

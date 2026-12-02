@@ -111,7 +111,7 @@ export default function EVoucherPage() {
       <div className="max-w-5xl mx-auto px-4 mb-5 relative z-10">
         {/* Title Section */}
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-[#281441]/80 border border-border rounded-xl  mb-3 backdrop-blur-md">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-card border border-border rounded-xl  mb-3 backdrop-blur-md">
             <Wifi className="w-7 h-7 text-primary drop-" />
           </div>
           <h1 className="salfanet-page-title">Beli Voucher WiFi</h1>
@@ -130,7 +130,7 @@ export default function EVoucherPage() {
             </h2>
             
             {profiles.length === 0 ? (
-              <div className="bg-[#281441]/50 backdrop-blur-md border-2 border-dashed border-border rounded-lg p-6 text-center">
+              <div className="bg-card backdrop-blur-md border-2 border-dashed border-border rounded-lg p-6 text-center">
                 <Wifi className="w-8 h-8 text-primary/60 mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground/60">Belum ada paket tersedia</p>
               </div>
@@ -142,7 +142,7 @@ export default function EVoucherPage() {
                     onClick={() => setSelectedProfile(profile)}
                     className={`bg-card rounded-lg p-4 cursor-pointer transition ${
                       selectedProfile?.id === profile.id 
-                        ? 'border-2 border-brand-500 ' 
+                        ? 'border border-brand-500 ' 
                         : 'border border-border hover:border-brand-500/50 hover:'
                     }`}
                   >
@@ -164,13 +164,13 @@ export default function EVoucherPage() {
                     </div>
                     <div className="pt-3 border-t border-border flex justify-between items-center">
                       <div>
-                        <p className="text-[11px] text-muted-foreground/60 font-medium uppercase tracking-wider">Harga</p>
+                        <p className="text-[11px] text-muted-foreground/60 font-medium uppercase tracking-wide">Harga</p>
                         <p className="text-base font-bold text-brand-500 drop-">{formatCurrency(profile.sellingPrice)}</p>
                       </div>
                       <button className={`px-3 py-1.5 text-xs font-bold rounded-md transition ${
                         selectedProfile?.id === profile.id 
                           ? 'bg-brand-500 text-black ' 
-                          : 'border-2 border-brand-500/50 text-brand-500 hover:border-brand-500 hover:bg-brand-500/10 hover:'
+                          : 'border border-brand-500/50 text-brand-500 hover:border-brand-500 hover:bg-brand-500/10 hover:'
                       }`}>
                         {selectedProfile?.id === profile.id ? 'Dipilih' : 'Pilih'}
                       </button>
@@ -319,7 +319,7 @@ export default function EVoucherPage() {
 
       {/* Footer */}
       <div className="mt-8 py-4 border-t border-primary/30">
-        <p className="text-center text-[10px] text-gray-500">Powered by {poweredBy}</p>
+        <p className="text-center text-[11px] text-gray-500">Powered by {poweredBy}</p>
       </div>
     </div>
   );

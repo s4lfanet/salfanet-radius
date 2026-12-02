@@ -214,7 +214,7 @@ export default function ODCsPage() {
           <div className="bg-card rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase">Total ODCs</p>
+                <p className="text-[11px] text-muted-foreground uppercase">Total ODCs</p>
                 <p className="text-base font-bold text-orange-600">{odcs.length}</p>
               </div>
               <HardDrive className="h-5 w-5 text-orange-600" />
@@ -223,7 +223,7 @@ export default function ODCsPage() {
           <div className="bg-card rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase">Active</p>
+                <p className="text-[11px] text-muted-foreground uppercase">Active</p>
                 <p className="text-base font-bold text-success">
                   {odcs.filter(o => o.status === 'active').length}
                 </p>
@@ -234,7 +234,7 @@ export default function ODCsPage() {
           <div className="bg-card rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase">Total ODPs</p>
+                <p className="text-[11px] text-muted-foreground uppercase">Total ODPs</p>
                 <p className="text-base font-bold text-primary">
                   {odcs.reduce((sum, o) => sum + (o._count?.odps || 0), 0)}
                 </p>
@@ -247,7 +247,7 @@ export default function ODCsPage() {
         {/* Filter */}
         <div className="bg-card rounded-lg border border-border p-3">
           <div className="flex items-center gap-3">
-            <label className="text-[10px] font-medium text-muted-foreground">Filter by OLT:</label>
+            <label className="text-[11px] font-medium text-muted-foreground">Filter by OLT:</label>
             <select
               value={filterOlt}
               onChange={(e) => setFilterOlt(e.target.value)}
@@ -258,7 +258,7 @@ export default function ODCsPage() {
                 <option key={olt.id} value={olt.id}>{olt.name}</option>
               ))}
             </select>
-            <span className="text-[10px] text-muted-foreground">
+            <span className="text-[11px] text-muted-foreground">
               Showing {filteredOdcs.length} of {odcs.length} ODCs
             </span>
           </div>
@@ -279,7 +279,7 @@ export default function ODCsPage() {
                     <span className="text-sm font-medium">{odc.name}</span>
                   </div>
                   <span
-                    className={`px-1.5 py-0.5 text-[10px] rounded font-medium ${odc.status === 'active'
+                    className={`px-1.5 py-0.5 text-[11px] rounded font-medium ${odc.status === 'active'
                       ? 'bg-success/20 text-success dark:bg-green-900/30'
                       : 'bg-destructive/20 text-destructive dark:bg-red-900/30'
                     }`}
@@ -289,38 +289,38 @@ export default function ODCsPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2">
                   <div>
-                    <span className="text-muted-foreground text-[10px]">OLT</span>
+                    <span className="text-muted-foreground text-[11px]">OLT</span>
                     <div className="flex items-center gap-1 mt-0.5">
                       <Server className="h-3 w-3 text-primary" />
                       <span className="text-xs">{odc.olt?.name}</span>
                     </div>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[10px]">PON Port</span>
+                    <span className="text-muted-foreground text-[11px]">PON Port</span>
                     <p className="mt-0.5">
-                      <span className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">
+                      <span className="px-1.5 py-0.5 bg-muted rounded text-[11px] font-mono">
                         PON {odc.ponPort}
                       </span>
                     </p>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[10px]">Ports / ODPs</span>
+                    <span className="text-muted-foreground text-[11px]">Ports / ODPs</span>
                     <div className="flex items-center gap-1 mt-0.5">
-                      <span className="px-1.5 py-0.5 text-[10px] bg-orange-100 text-orange-700 dark:bg-orange-900/30 rounded">
+                      <span className="px-1.5 py-0.5 text-[11px] bg-orange-100 text-orange-700 dark:bg-orange-900/30 rounded">
                         {odc.portCount} ports
                       </span>
-                      <span className="px-1.5 py-0.5 text-[10px] bg-primary/20 text-primary rounded">
+                      <span className="px-1.5 py-0.5 text-[11px] bg-primary/20 text-primary rounded">
                         {odc._count?.odps || 0} ODPs
                       </span>
                     </div>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[10px]">Location</span>
+                    <span className="text-muted-foreground text-[11px]">Location</span>
                     <a
                       href={`https://www.google.com/maps?q=${odc.latitude},${odc.longitude}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-primary hover:underline text-[10px] mt-0.5"
+                      className="flex items-center gap-1 text-primary hover:underline text-[11px] mt-0.5"
                     >
                       <MapPin className="h-3 w-3" />
                       {odc.latitude.toFixed(6)}, {odc.longitude.toFixed(6)}
@@ -364,13 +364,13 @@ export default function ODCsPage() {
             <table className="w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">Name</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">OLT</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden sm:table-cell">PON Port</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden md:table-cell">Location</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">Ports/ODPs</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">Status</th>
-                  <th className="px-3 py-2 text-right text-[10px] font-medium text-muted-foreground uppercase"></th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Name</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">OLT</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">PON Port</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">Location</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Ports/ODPs</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Status</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -396,7 +396,7 @@ export default function ODCsPage() {
                         </div>
                       </td>
                       <td className="px-3 py-2 text-xs hidden sm:table-cell">
-                        <span className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">
+                        <span className="px-1.5 py-0.5 bg-muted rounded text-[11px] font-mono">
                           PON {odc.ponPort}
                         </span>
                       </td>
@@ -413,17 +413,17 @@ export default function ODCsPage() {
                       </td>
                       <td className="px-3 py-2">
                         <div className="flex items-center gap-1">
-                          <span className="px-1.5 py-0.5 text-[10px] bg-orange-100 text-orange-700 dark:bg-orange-900/30 rounded">
+                          <span className="px-1.5 py-0.5 text-[11px] bg-orange-100 text-orange-700 dark:bg-orange-900/30 rounded">
                             {odc.portCount} ports
                           </span>
-                          <span className="px-1.5 py-0.5 text-[10px] bg-primary/20 text-primary rounded">
+                          <span className="px-1.5 py-0.5 text-[11px] bg-primary/20 text-primary rounded">
                             {odc._count?.odps || 0} ODPs
                           </span>
                         </div>
                       </td>
                       <td className="px-3 py-2">
                         <span
-                          className={`px-1.5 py-0.5 text-[10px] rounded font-medium ${odc.status === 'active'
+                          className={`px-1.5 py-0.5 text-[11px] rounded font-medium ${odc.status === 'active'
                               ? 'bg-success/20 text-success dark:bg-green-900/30'
                               : 'bg-destructive/20 text-destructive dark:bg-red-900/30'
                             }`}
@@ -540,10 +540,10 @@ export default function ODCsPage() {
                 <div className="flex items-center justify-between mb-1">
                   <ModalLabel required>GPS Location</ModalLabel>
                   <div className="flex gap-1">
-                    <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center px-2 py-0.5 text-[10px] bg-brand-500 text-black font-bold rounded ">
+                    <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center px-2 py-0.5 text-[11px] bg-brand-500 text-black font-bold rounded ">
                       <Map className="h-2.5 w-2.5 mr-1" /> Open Map
                     </button>
-                    <button type="button" onClick={() => { if (!navigator.geolocation) { showError(t('common.gpsNotAvailableInBrowser')); return; } navigator.geolocation.getCurrentPosition((p) => { setFormData({ ...formData, latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) }); showSuccess(t('common.gpsSuccess')); }, (err) => { console.error('GPS Error:', err); if (err.code === 1) { showError(t('common.gpsPermissionDenied')); } else if (err.code === 2) { showError(t('common.gpsNotAvailable')); } else if (err.code === 3) { showError(t('common.gpsTimeout')); } else { showError(t('common.gpsFailedGet')); } }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }); }} className="inline-flex items-center px-2 py-0.5 text-[10px] bg-green-500 text-black font-bold rounded ">
+                    <button type="button" onClick={() => { if (!navigator.geolocation) { showError(t('common.gpsNotAvailableInBrowser')); return; } navigator.geolocation.getCurrentPosition((p) => { setFormData({ ...formData, latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) }); showSuccess(t('common.gpsSuccess')); }, (err) => { console.error('GPS Error:', err); if (err.code === 1) { showError(t('common.gpsPermissionDenied')); } else if (err.code === 2) { showError(t('common.gpsNotAvailable')); } else if (err.code === 3) { showError(t('common.gpsTimeout')); } else { showError(t('common.gpsFailedGet')); } }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }); }} className="inline-flex items-center px-2 py-0.5 text-[11px] bg-green-500 text-black font-bold rounded ">
                       <MapPin className="h-2.5 w-2.5 mr-1" /> Auto GPS
                     </button>
                   </div>

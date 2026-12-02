@@ -180,7 +180,7 @@ export default function OLTMonitoringPage() {
             <button
               onClick={handlePollAll}
               disabled={pollingAll}
-              className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:bg-brand-600 text-white rounded disabled:opacity-60"
+              className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded disabled:opacity-60"
             >
               <Zap className={`h-3 w-3 mr-1 ${pollingAll ? 'animate-pulse' : ''}`} />
               Poll Semua
@@ -211,11 +211,11 @@ export default function OLTMonitoringPage() {
           <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{olts.length}</p>
           <div className="flex items-center gap-1.5 mt-1">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span className="text-[10px] text-slate-500">{onlineCount} online</span>
+            <span className="text-[11px] text-slate-500">{onlineCount} online</span>
             {olts.length - onlineCount > 0 && (
               <>
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-red-500" />
-                <span className="text-[10px] text-red-600 dark:text-red-400 font-medium">{olts.length - onlineCount} offline</span>
+                <span className="text-[11px] text-red-600 dark:text-red-400 font-medium">{olts.length - onlineCount} offline</span>
               </>
             )}
           </div>
@@ -234,7 +234,7 @@ export default function OLTMonitoringPage() {
           <p className={`text-2xl font-bold ${totalAlerts > 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-100'}`}>
             {totalAlerts}
           </p>
-          <p className="text-[10px] text-slate-500 mt-1">{totalAlerts > 0 ? 'Perlu ditangani' : 'Semua normal'}</p>
+          <p className="text-[11px] text-slate-500 mt-1">{totalAlerts > 0 ? 'Perlu ditangani' : 'Semua normal'}</p>
         </div>
 
         {/* ONU Total */}
@@ -250,7 +250,7 @@ export default function OLTMonitoringPage() {
               style={{ width: totalOnu ? `${Math.round((totalOnuOnline / totalOnu) * 100)}%` : '0%' }}
             />
           </div>
-          <p className="text-[10px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-slate-500 mt-0.5">
             {totalOnuOnline} online ({totalOnu ? Math.round((totalOnuOnline / totalOnu) * 100) : 0}%)
           </p>
         </div>
@@ -268,7 +268,7 @@ export default function OLTMonitoringPage() {
           <p className={`text-2xl font-bold ${totalOnuOffline > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-800 dark:text-slate-100'}`}>
             {totalOnuOffline}
           </p>
-          <p className="text-[10px] text-slate-500 mt-1">{totalOnuOffline > 0 ? 'Perlu perhatian' : 'Semua up'}</p>
+          <p className="text-[11px] text-slate-500 mt-1">{totalOnuOffline > 0 ? 'Perlu perhatian' : 'Semua up'}</p>
         </div>
       </div>
 
@@ -323,7 +323,7 @@ export default function OLTMonitoringPage() {
               ? 'Coba ubah filter pencarian'
               : 'Tambah OLT dari menu Network → OLT, lalu aktifkan monitoring'}
           </p>
-          <Link href="/admin/network/olts" className="mt-4 inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:bg-brand-600 text-white rounded">
+          <Link href="/admin/network/olts" className="mt-4 inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded">
             <Server className="h-3 w-3 mr-1" />
             Kelola OLT
           </Link>
@@ -363,19 +363,19 @@ export default function OLTMonitoringPage() {
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">{olt.name}</h3>
-                      <p className="text-[10px] font-mono text-slate-400">{olt.ipAddress}</p>
+                      <p className="text-[11px] font-mono text-slate-400">{olt.ipAddress}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-1 flex-shrink-0 ml-2">
                     {olt.unresolvedAlerts > 0 && (
                       <Link href="/admin/olt/alerts">
-                        <span className="px-1.5 py-0.5 text-[9px] bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 rounded font-bold cursor-pointer hover:bg-red-200">
+                        <span className="px-1.5 py-0.5 text-[11px] bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 rounded font-bold cursor-pointer hover:bg-red-200">
                           {olt.unresolvedAlerts}⚠
                         </span>
                       </Link>
                     )}
                     {!olt.monitoringEnabled && (
-                      <span className="px-1.5 py-0.5 text-[9px] bg-muted text-slate-500 rounded">
+                      <span className="px-1.5 py-0.5 text-[11px] bg-muted text-slate-500 rounded">
                         Mon off
                       </span>
                     )}
@@ -385,8 +385,8 @@ export default function OLTMonitoringPage() {
                 {/* ONU Progress */}
                 <div className="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[9px] text-slate-400 uppercase tracking-wide">ONU</span>
-                    <span className="text-[10px] font-medium text-muted-foreground">
+                    <span className="text-[11px] text-slate-400 uppercase tracking-wide">ONU</span>
+                    <span className="text-[11px] font-medium text-muted-foreground">
                       {olt.onlineOnu}/{olt.totalOnu}
                       <span className={`ml-1 ${onlinePct < 80 && olt.totalOnu > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                         ({onlinePct}%)
@@ -402,18 +402,18 @@ export default function OLTMonitoringPage() {
                     />
                   </div>
                   {olt.offlineOnu > 0 && (
-                    <p className="text-[9px] text-red-600 dark:text-red-400 mt-0.5">{olt.offlineOnu} offline</p>
+                    <p className="text-[11px] text-red-600 dark:text-red-400 mt-0.5">{olt.offlineOnu} offline</p>
                   )}
                 </div>
 
                 {/* Device Info */}
                 <div className="px-3 py-2.5 grid grid-cols-2 sm:grid-cols-5 gap-x-3 gap-y-2 border-b border-slate-100 dark:border-slate-800 text-center">
                   <div className="col-span-2 sm:col-span-1">
-                    <div className="text-[10px] text-slate-400 uppercase">Model</div>
+                    <div className="text-[11px] text-slate-400 uppercase">Model</div>
                     <div className="text-xs font-medium text-muted-foreground truncate">{olt.model ?? '-'}</div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[10px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
                       <Thermometer className="h-2.5 w-2.5" />Suhu
                     </div>
                     <div className={`text-xs font-semibold ${tempColor(olt.temperature)}`}>
@@ -421,7 +421,7 @@ export default function OLTMonitoringPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[10px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
                       <Cpu className="h-2.5 w-2.5" />CPU
                     </div>
                     <div className={`text-xs font-semibold ${usageColor(olt.cpuUsage)}`}>
@@ -429,7 +429,7 @@ export default function OLTMonitoringPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[10px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
                       <MemoryStick className="h-2.5 w-2.5" />Mem
                     </div>
                     <div className={`text-xs font-semibold ${usageColor(olt.memoryUsage)}`}>
@@ -437,7 +437,7 @@ export default function OLTMonitoringPage() {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center justify-center gap-0.5 text-[10px] text-slate-400 uppercase">
+                    <div className="flex items-center justify-center gap-0.5 text-[11px] text-slate-400 uppercase">
                       <Clock className="h-2.5 w-2.5" />Uptime
                     </div>
                     <div className="text-xs font-medium text-muted-foreground">{uptimeStr(olt.uptime)}</div>
@@ -471,7 +471,7 @@ export default function OLTMonitoringPage() {
                       <RefreshCw className={`h-4 w-4 ${isPollActive ? 'animate-spin' : ''}`} />
                     </button>
                   )}
-                  <span className="ml-auto text-[10px] text-slate-400 shrink-0">
+                  <span className="ml-auto text-[11px] text-slate-400 shrink-0">
                     {relativeTime(olt.lastPollAt)}
                   </span>
                 </div>

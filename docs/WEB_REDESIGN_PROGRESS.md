@@ -16,3 +16,15 @@ Branch `feature/web-azure-ocean-redesign`. Status per fase, ditulis apa adanya.
 | 9 Sinkron tema | Selesai | Satu sumber (`useTheme` + skrip `<head>`), sidebar/header/konten/grafik/modal ikut token yang sama |
 | 10 Animasi & performa | Sebagian | Transisi 150–250ms, `prefers-reduced-motion`, glow/blur dekoratif dihapus; audit bundle belum |
 | 11 Uji regresi | Sebagian | Lihat `WEB_REDESIGN_TEST_REPORT.md` |
+
+## Tahap 2 (beranda role + pembersihan lintas halaman)
+
+- Beranda kolektor: 4 StatCard (belum dibayar, sudah lunas, setoran, isolir) + kartu tagihan bergaya hero; komponen bersama kolektor (`components/collector/ui.tsx`) memakai kartu, tombol, chip, dan ikon Azure Ocean sehingga 10 halaman kolektor ikut berubah.
+- Beranda agen: kartu saldo hero dengan tombol Deposit bergradasi, 5 StatCard komisi/voucher/penjualan.
+- Beranda teknisi: 4 StatCard tugas, bar filter dan kartu tiket baru, warna status tanpa hex.
+- Beranda pelanggan: hero sambutan + status, kartu paket dan masa aktif dengan ikon berwarna, tombol Perpanjang bergradasi, tagihan belum dibayar sebagai kartu bertint; judul tanpa huruf kapital semua.
+- Lintas 145 file: teks 9–10px dinaikkan ke 11px (1.726 tempat), label kapital berjarak lebar dirapatkan (196), border 2px berwarna menjadi 1px (100), `font-black` menjadi `font-bold`, warna latar ungu-hitam hardcoded diganti token kartu.
+- Filter status yang tadinya digeser ke samping di HP kini turun baris: tiket pelanggan, tiket teknisi, bukti transfer kolektor, setoran kolektor admin, filter instalatur.
+- Dicek tanpa overflow horizontal di 390px dan 1280px: Data Pelanggan, Tagihan, Sesi PPPoE, Router, Profil Perusahaan, dan 4 beranda role.
+
+Masih tersisa: kartu statistik dan header di dalam halaman admin lain masih pola lama per halaman (label kapital, warna per halaman), tabel `<table>` mentah, dan warna hex di halaman OLT/isolir.

@@ -986,7 +986,7 @@ ${vpnCmd}
                   <div className="p-1.5 bg-brand-500/20 rounded-lg flex items-center justify-center">
                     <Info className="w-4 h-4 text-brand-500" />
                   </div>
-                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wider">Cara Penggunaan - Alur VPN Client</span>
+                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Cara Penggunaan - Alur VPN Client</span>
                 </div>
                 {showTutorial ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
               </button>
@@ -1040,7 +1040,7 @@ ${vpnCmd}
                     <Settings className="w-4 h-4 text-brand-500" />
                   </div>
                   <div>
-                    <span className="text-sm font-bold text-brand-500 uppercase tracking-wider">Konfigurasi VPS Built-in VPN</span>
+                    <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Konfigurasi VPS Built-in VPN</span>
                     <span className="ml-2 text-xs text-muted-foreground">- Pool IP &amp; Gateway untuk WireGuard dan L2TP yang terinstall di VPS</span>
                   </div>
                 </div>
@@ -1163,7 +1163,7 @@ ${vpnCmd}
                                 gateway: l2tpServerInfo.gateway || (base ? `${base}.1` : ''),
                               });
                             }}
-                            className="text-xs text-primary hover:text-[#d060ff] border border-border px-2 py-1 rounded-lg"
+                            className="text-xs text-primary hover:text-violet-600 dark:text-violet-300 border border-border px-2 py-1 rounded-lg"
                           >
                             Edit
                           </button>
@@ -1265,13 +1265,13 @@ ${vpnCmd}
 
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
                           <div>
-                            <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.vpnServer')}</p>
+                            <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnServer')}</p>
                             <p className="font-medium text-foreground text-sm">
                               {resolveServer(client.vpnServerId)?.name || 'N/A'}
                             </p>
                           </div>
                           <div>
-                            <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.vpnIp')}</p>
+                            <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnIp')}</p>
                             {editingIpClientId === client.id ? (
                               <div className="flex items-center gap-1.5">
                                 <input
@@ -1313,12 +1313,12 @@ ${vpnCmd}
                             )}
                           </div>
                           <div>
-                            <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.username')}</p>
+                            <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.username')}</p>
                             <p className="font-mono text-foreground text-sm">{client.username}</p>
                           </div>
                           {client.winboxPort && (
                             <div>
-                              <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.winboxRemote')}</p>
+                              <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.winboxRemote')}</p>
                               <p className="font-mono text-brand-500 text-sm drop-">
                                 {resolveServer(client.vpnServerId)?.host}:{client.winboxPort}
                               </p>
@@ -1370,7 +1370,7 @@ ${vpnCmd}
                                 {/* Panel header */}
                                 <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-brand-500/10 to-primary/10 border-b border-brand-500/20">
                                   <div>
-                                    <p className="text-xs font-bold text-brand-500 uppercase tracking-wider">{t('network.vpsRoutingSetup')}</p>
+                                    <p className="text-xs font-bold text-brand-500 uppercase tracking-wide">{t('network.vpsRoutingSetup')}</p>
                                     <p className="text-xs text-muted-foreground mt-0.5">{t('network.vpsRoutingSetupDesc')}</p>
                                   </div>
                                   <button
@@ -1643,49 +1643,49 @@ ${vpnCmd}
                 {/* Credentials Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-5 bg-gradient-to-br from-primary/10 to-brand-500/10 border border-border rounded-xl">
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.vpnServer')}</p>
+                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnServer')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.server}</p>
                   </div>
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.vpnIp')}</p>
+                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnIp')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.vpnIp}</p>
                   </div>
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.username')}</p>
+                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.username')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.username}</p>
                   </div>
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.password')}</p>
+                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.password')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.password}</p>
                   </div>
                   {credentials.winboxRemote && (
                     <div>
-                      <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.winboxRemote')}</p>
+                      <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.winboxRemote')}</p>
                       <p className="font-mono text-sm text-brand-500 drop-">{credentials.winboxRemote}</p>
                     </div>
                   )}
                   {credentials.apiUsername && (
                     <div>
-                      <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.apiUsername')}</p>
+                      <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiUsername')}</p>
                       <p className="font-mono text-sm text-green-600 dark:text-green-400">{credentials.apiUsername}</p>
                     </div>
                   )}
                   {credentials.apiPassword && (
                     <div>
-                      <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.apiPassword')}</p>
+                      <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiPassword')}</p>
                       <p className="font-mono text-sm text-green-600 dark:text-green-400">{credentials.apiPassword}</p>
                     </div>
                   )}
                   {credentials.radiusServerIp && (
                     <div className="col-span-2 mt-1 p-3 bg-primary/10 border border-border rounded-lg">
-                      <p className="text-primary text-xs uppercase tracking-wider mb-2 font-bold">RADIUS Configuration</p>
+                      <p className="text-primary text-xs uppercase tracking-wide mb-2 font-bold">RADIUS Configuration</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <p className="text-primary text-xs uppercase tracking-wider mb-1">RADIUS Server IP</p>
+                          <p className="text-primary text-xs uppercase tracking-wide mb-1">RADIUS Server IP</p>
                           <p className="font-mono text-sm text-amber-300">{credentials.radiusServerIp}</p>
                         </div>
                         <div>
-                          <p className="text-primary text-xs uppercase tracking-wider mb-1">NAS Secret</p>
+                          <p className="text-primary text-xs uppercase tracking-wide mb-1">NAS Secret</p>
                           <p className="font-mono text-sm text-amber-300">{credentials.nasSecret}</p>
                         </div>
                       </div>
@@ -1695,7 +1695,7 @@ ${vpnCmd}
 
                 {/* VPN Type Selector */}
                 <div className="p-5 bg-brand-500/10 border border-brand-500/30 rounded-xl">
-                  <p className="text-sm font-medium text-brand-500 mb-3 uppercase tracking-wider">
+                  <p className="text-sm font-medium text-brand-500 mb-3 uppercase tracking-wide">
                     {t('network.selectVpnType')}
                   </p>
                   <div className="flex gap-2 flex-wrap">
@@ -1744,7 +1744,7 @@ ${vpnCmd}
                 {/* MikroTik Script */}
                 <div>
                   <div className="flex items-center justify-between mb-3 min-w-0">
-                    <p className="text-sm font-medium text-brand-500 uppercase tracking-wider">
+                    <p className="text-sm font-medium text-brand-500 uppercase tracking-wide">
                       {t('network.mikrotikConfigScript')}
                     </p>
                     <button
@@ -1762,7 +1762,7 @@ ${vpnCmd}
 
                 {/* Important Notes */}
                 <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-                  <h4 className="text-sm font-bold text-amber-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-amber-400 mb-3 uppercase tracking-wide flex items-center gap-2">
                     <span></span> {t('network.importantNotes')}
                   </h4>
                   <ul className="text-xs sm:text-sm text-foreground space-y-2">

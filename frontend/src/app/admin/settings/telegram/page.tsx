@@ -185,7 +185,7 @@ export default function TelegramSettingsPage() {
           <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
         </div>
         <div className="relative z-10 text-center">
-          <Shield className="w-16 h-16 text-[#ff3366] drop- mx-auto mb-4" />
+          <Shield className="w-16 h-16 text-red-600 dark:text-red-400 drop- mx-auto mb-4" />
           <h2 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 mb-2">
             Access Denied
           </h2>

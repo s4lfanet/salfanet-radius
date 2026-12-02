@@ -254,7 +254,7 @@ export default function AgentTicketsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black tracking-wide text-foreground">
+          <h1 className="text-xl font-bold tracking-wide text-foreground">
             Tiket Keluhan / Gangguan
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -377,7 +377,7 @@ export default function AgentTicketsPage() {
                 href={`https://maps.google.com/?q=${latitude},${longitude}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[10px] text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 mt-1"
+                className="text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 mt-1"
               >
                 <MapPin className="w-3 h-3" />
                 Lihat di Google Maps
@@ -448,25 +448,25 @@ export default function AgentTicketsPage() {
               >
                 <div className="flex-1 min-w-0 space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] font-bold text-violet-700 dark:text-primary bg-violet-100 dark:bg-primary/10 px-2 py-0.5 rounded-md">
+                    <span className="text-[11px] font-bold text-violet-700 dark:text-primary bg-violet-100 dark:bg-primary/10 px-2 py-0.5 rounded-md">
                       #{ticket.ticketNumber}
                     </span>
-                    <span className={`flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border ${STATUS_COLORS[ticket.status] || STATUS_COLORS.OPEN}`}>
+                    <span className={`flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md border ${STATUS_COLORS[ticket.status] || STATUS_COLORS.OPEN}`}>
                       {STATUS_ICON[ticket.status]}
                       {ticket.status.replace('_', ' ')}
                     </span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${PRIORITY_COLORS[ticket.priority] || PRIORITY_COLORS.MEDIUM}`}>
+                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${PRIORITY_COLORS[ticket.priority] || PRIORITY_COLORS.MEDIUM}`}>
                       {priorityLabel[ticket.priority] || ticket.priority}
                     </span>
                     {ticket.category && (
-                      <span className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md">
+                      <span className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md">
                         <Tag className="w-3 h-3" />
                         {ticket.category.name}
                       </span>
                     )}
                   </div>
                   <p className="text-sm font-bold text-slate-800 dark:text-white truncate">{ticket.subject}</p>
-                  <div className="flex items-center gap-3 text-[10px] text-muted-foreground/70">
+                  <div className="flex items-center gap-3 text-[11px] text-muted-foreground/70">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {fmtDate(ticket.createdAt)}
@@ -491,7 +491,7 @@ export default function AgentTicketsPage() {
                       const isAgent = msg.senderType === 'CUSTOMER';
                       return (
                         <div key={msg.id} className={`flex gap-2.5 ${isAgent ? 'flex-row-reverse' : 'flex-row'}`}>
-                          <div className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black ${
+                          <div className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold ${
                             isAgent
                               ? 'bg-gradient-to-br from-primary to-cyan-600 text-white'
                               : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-white'
@@ -506,7 +506,7 @@ export default function AgentTicketsPage() {
                             }`}>
                               {msg.message}
                             </div>
-                            <div className={`text-[9px] text-muted-foreground/70 px-1 ${isAgent ? 'text-right' : 'text-left'}`}>
+                            <div className={`text-[11px] text-muted-foreground/70 px-1 ${isAgent ? 'text-right' : 'text-left'}`}>
                               {msg.senderType === 'ADMIN' ? '\uD83D\uDC64 Admin' : msg.senderType === 'TECHNICIAN' ? '\uD83D\uDD27 Teknisi' : msg.senderName} · {fmtDate(msg.createdAt)}
                             </div>
                           </div>

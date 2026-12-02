@@ -359,11 +359,11 @@ export default function StoppedSubscriptionsPage() {
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                           <span className="text-sm font-medium text-foreground">{c.name}</span>
                           <span className="text-[11px] font-mono text-muted-foreground">{c.username}</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                          <span className="text-[11px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                             {c.subscriptionType === 'PREPAID' ? 'Prabayar' : 'Pascabayar'}
                           </span>
                           {c.manualStop && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/20">
+                            <span className="text-[11px] px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/20">
                               Pernah di-stop manual
                             </span>
                           )}
@@ -499,7 +499,7 @@ export default function StoppedSubscriptionsPage() {
                         </div>
                         <div className="text-right shrink-0">
                           <p className="text-xs font-semibold text-foreground">{stoppedFor(u.updatedAt)}</p>
-                          <p className="text-[10px] text-muted-foreground">{formatWIB(u.updatedAt, 'dd/MM/yy')}</p>
+                          <p className="text-[11px] text-muted-foreground">{formatWIB(u.updatedAt, 'dd/MM/yy')}</p>
                         </div>
                       </div>
                       <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">

@@ -194,7 +194,7 @@ export default function PromoBannerPage() {
             <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-brand-500"></div>
           </div>
         ) : banners.length === 0 ? (
-          <div className="bg-card dark:bg-[#1a1525]/80 backdrop-blur-sm border border-border rounded-lg p-10 text-center text-muted-foreground">
+          <div className="bg-card backdrop-blur-sm border border-border rounded-lg p-10 text-center text-muted-foreground">
             <ImageOff className="mx-auto mb-3 opacity-50" size={40} />
             Belum ada banner. Klik &quot;Tambah Banner&quot; untuk mengunggah banner pertama.
           </div>
@@ -203,11 +203,11 @@ export default function PromoBannerPage() {
             {banners.map((banner) => (
               <div
                 key={banner.id}
-                className="bg-card dark:bg-[#1a1525]/80 backdrop-blur-sm border border-border rounded-lg overflow-hidden hover:border-primary/30 dark:hover:border-brand-500/50 transition"
+                className="bg-card backdrop-blur-sm border border-border rounded-lg overflow-hidden hover:border-primary/30 dark:hover:border-brand-500/50 transition"
               >
                 <div className="relative aspect-[21/9] bg-black/30">
                   <BannerPreviewImage src={banner.imageUrl} alt={banner.title || 'Banner'} />
-                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded">
+                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-[11px] px-1.5 py-0.5 rounded">
                     <GripVertical size={12} />
                     Urutan {banner.order}
                   </div>

@@ -377,11 +377,11 @@ export default function RekapVoucherPage() {
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <div className="font-mono text-xs text-foreground">{item.batchCode}</div>
-                    <div className="text-[10px] text-muted-foreground">
+                    <div className="text-[11px] text-muted-foreground">
                       {isPeriodMode && item.firstLoginAt ? `Terjual: ${formatDate(item.firstLoginAt)}` : formatDate(item.createdAt)}
                     </div>
                   </div>
-                  <span className="text-[10px] text-muted-foreground">#{i+1}</span>
+                  <span className="text-[11px] text-muted-foreground">#{i+1}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-1 text-xs mb-2">
                   <div>
@@ -505,12 +505,12 @@ export default function RekapVoucherPage() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-border">
               <div>
                 <div className="font-semibold text-sm text-foreground">Kode Voucher</div>
-                <div className="text-[10px] text-muted-foreground font-mono">{voucherModal.batchCode}</div>
+                <div className="text-[11px] text-muted-foreground font-mono">{voucherModal.batchCode}</div>
               </div>
               <div className="flex items-center gap-1">
                 {(['', 'WAITING', 'SOLD', 'ACTIVE', 'EXPIRED'] as const).map(f => (
                   <button key={f} onClick={() => openVoucherModal(voucherModal.batchCode, f)}
-                    className={`px-2 py-0.5 text-[10px] rounded-full transition-colors ${voucherModal.filter === f ? 'bg-primary text-white' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>
+                    className={`px-2 py-0.5 text-[11px] rounded-full transition-colors ${voucherModal.filter === f ? 'bg-primary text-white' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>
                     {f === '' ? 'Semua' : f === 'WAITING' ? 'Stok' : f === 'SOLD' ? 'Terjual' : f === 'ACTIVE' ? 'Aktif' : 'Expired'}
                   </button>
                 ))}
@@ -531,15 +531,15 @@ export default function RekapVoucherPage() {
                           <span className={v.status === 'WAITING' ? 'text-green-500' : v.status === 'ACTIVE' ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground'}>{v.code}</span>
                           {voucherModal.copiedCode === v.code ? <CheckCheck className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3 text-muted-foreground/40" />}
                         </button>
-                        {v.profile && <div className="text-[10px] text-muted-foreground mt-0.5">{v.profile.name}{v.profile.validityValue ? ` · ${v.profile.validityValue} ${v.profile.validityUnit}` : ''}</div>}
+                        {v.profile && <div className="text-[11px] text-muted-foreground mt-0.5">{v.profile.name}{v.profile.validityValue ? ` · ${v.profile.validityValue} ${v.profile.validityUnit}` : ''}</div>}
                         {(v.firstLoginAt || v.expiresAt) && (
                           <div className="flex flex-wrap gap-x-3 mt-0.5">
-                            {v.firstLoginAt && <span className="text-[10px] text-muted-foreground">Login: {formatDate(v.firstLoginAt)}</span>}
-                            {v.expiresAt && <span className="text-[10px] text-muted-foreground">Exp: {formatDate(v.expiresAt)}</span>}
+                            {v.firstLoginAt && <span className="text-[11px] text-muted-foreground">Login: {formatDate(v.firstLoginAt)}</span>}
+                            {v.expiresAt && <span className="text-[11px] text-muted-foreground">Exp: {formatDate(v.expiresAt)}</span>}
                           </div>
                         )}
                       </div>
-                      <span className={`text-[9px] px-1.5 py-0.5 rounded-full shrink-0 font-medium ${v.status === 'WAITING' ? 'bg-green-500/10 text-green-500' : v.status === 'ACTIVE' ? 'bg-green-400/10 text-green-600 dark:text-green-400' : 'bg-muted text-muted-foreground'}`}>
+                      <span className={`text-[11px] px-1.5 py-0.5 rounded-full shrink-0 font-medium ${v.status === 'WAITING' ? 'bg-green-500/10 text-green-500' : v.status === 'ACTIVE' ? 'bg-green-400/10 text-green-600 dark:text-green-400' : 'bg-muted text-muted-foreground'}`}>
                         {v.status === 'WAITING' ? 'STOK' : v.status === 'ACTIVE' ? 'AKTIF' : 'EXP'}
                       </span>
                     </div>
@@ -548,7 +548,7 @@ export default function RekapVoucherPage() {
               )}
             </div>
             {!voucherModal.loading && voucherModal.vouchers.length > 0 && (
-              <div className="px-4 py-2 border-t border-border text-[10px] text-muted-foreground flex justify-between">
+              <div className="px-4 py-2 border-t border-border text-[11px] text-muted-foreground flex justify-between">
                 <span>{voucherModal.filter === '' ? 'Semua' : voucherModal.filter === 'WAITING' ? 'Stok' : voucherModal.filter === 'SOLD' ? 'Terjual' : voucherModal.filter === 'ACTIVE' ? 'Aktif' : 'Expired'}: <strong>{voucherModal.vouchers.length}</strong> voucher</span>
                 <span>Klik kode untuk copy</span>
               </div>

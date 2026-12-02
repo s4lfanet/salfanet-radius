@@ -118,7 +118,7 @@ export default function CustomerProfilePage() {
   if (!customer) {
     return (
       <div className="p-3">
-        <CyberCard className="p-4 text-center bg-destructive/10 border-2 border-destructive/30">
+        <CyberCard className="p-4 text-center bg-destructive/10 border border-destructive/30">
           <p className="text-destructive text-sm font-bold">
             {t('profile.loadError')}
           </p>
@@ -130,9 +130,9 @@ export default function CustomerProfilePage() {
   return (
     <div className="p-3 lg:p-6 space-y-3 w-full">
       {/* Profile Header */}
-      <CyberCard className="p-6 bg-gradient-to-r from-primary/20 to-accent/20 border-2 border-primary/40 dark: shadow-sm">
+      <CyberCard className="p-6 bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/40 dark: shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-primary/30 border-2 border-primary flex items-center justify-center ">
+          <div className="w-16 h-16 rounded-full bg-primary/30 border border-primary flex items-center justify-center ">
             <User size={32} className="text-primary drop-" />
           </div>
           <div className="flex-1">
@@ -146,13 +146,13 @@ export default function CustomerProfilePage() {
       </CyberCard>
 
       {/* Contact Information */}
-      <CyberCard className="p-4 bg-card border-2 border-accent/30 dark: shadow-sm">
+      <CyberCard className="p-4 bg-card border border-accent/30 dark: shadow-sm">
         <div className="flex items-center justify-between mb-3 min-w-0">
-          <h2 className="text-sm font-bold text-accent flex items-center gap-2 uppercase tracking-wider drop-">
+          <h2 className="text-sm font-bold text-accent flex items-center gap-2 uppercase tracking-wide drop-">
             <Mail size={16} className="drop-" />
             {t('profile.contactInfo')}
           </h2>
-          <p className="text-[10px] text-muted-foreground italic">Hubungi admin untuk mengubah data</p>
+          <p className="text-[11px] text-muted-foreground italic">Hubungi admin untuk mengubah data</p>
         </div>
         <div className="space-y-3">
           {/* Name */}
@@ -186,8 +186,8 @@ export default function CustomerProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
       {/* Package Information */}
       {customer.profile && (
-        <CyberCard className="p-4 bg-card border-2 border-primary/30 dark: shadow-sm">
-          <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2 uppercase tracking-wider drop-">
+        <CyberCard className="p-4 bg-card border border-primary/30 dark: shadow-sm">
+          <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2 uppercase tracking-wide drop-">
             <Package size={16} className="drop-" />
             {t('profile.packageInfo')}
           </h2>
@@ -226,8 +226,8 @@ export default function CustomerProfilePage() {
       )}
 
       {/* Account Information */}
-      <CyberCard className="p-4 bg-card border-2 border-primary/30 dark: shadow-sm">
-        <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2 uppercase tracking-wider drop-">
+      <CyberCard className="p-4 bg-card border border-primary/30 dark: shadow-sm">
+        <h2 className="text-sm font-bold text-primary mb-3 flex items-center gap-2 uppercase tracking-wide drop-">
           <Shield size={16} className="drop-" />
           {t('profile.accountInfo')}
         </h2>

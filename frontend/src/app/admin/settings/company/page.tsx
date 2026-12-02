@@ -334,7 +334,7 @@ export default function CompanySettingsPage() {
                         )}
                       </div>
                     </label>
-                    <p className="text-[10px] text-muted-foreground mt-1">PNG, JPG, SVG, WebP, AVIF, GIF · Maks 2MB</p>
+                    <p className="text-[11px] text-muted-foreground mt-1">PNG, JPG, SVG, WebP, AVIF, GIF · Maks 2MB</p>
                   </div>
                 </div>
               </div>
@@ -417,7 +417,7 @@ export default function CompanySettingsPage() {
                   placeholder="https://billing.domain.com"
                   required
                 />
-                <p className="mt-1 text-[10px] text-muted-foreground">{t('settings.baseUrlHelp')}</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">{t('settings.baseUrlHelp')}</p>
               </div>
 
               {/* Speedtest server */}
@@ -432,7 +432,7 @@ export default function CompanySettingsPage() {
                   className="w-full px-2.5 py-1.5 text-sm border border-border rounded-lg bg-card focus:ring-1 focus:ring-ring focus:border-primary"
                   placeholder="https://speedtest.domain.com"
                 />
-                <p className="mt-1 text-[10px] text-muted-foreground">Halaman Speed Test pelanggan membuka alamat ini, mis. OpenSpeedTest yang dipasang di server/jaringan Anda sendiri agar hasilnya mengukur kecepatan ke server terdekat. Kosongkan untuk memakai openspeedtest.com.</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">Halaman Speed Test pelanggan membuka alamat ini, mis. OpenSpeedTest yang dipasang di server/jaringan Anda sendiri agar hasilnya mengukur kecepatan ke server terdekat. Kosongkan untuk memakai openspeedtest.com.</p>
               </div>
 
               {/* Invoice Generate Days */}
@@ -450,7 +450,7 @@ export default function CompanySettingsPage() {
                   placeholder="7"
                   required
                 />
-                <p className="mt-1 text-[10px] text-muted-foreground">{t('settings.invoiceGenerateDaysHelp')}</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">{t('settings.invoiceGenerateDaysHelp')}</p>
               </div>
 
               {/* Prefix ID Pelanggan */}
@@ -466,7 +466,7 @@ export default function CompanySettingsPage() {
                   placeholder="Contoh: SF- atau ISP"
                   maxLength={8}
                 />
-                <p className="mt-1 text-[10px] text-muted-foreground">Awalan yang ditambahkan di depan ID pelanggan baru. Kosongkan untuk tanpa prefix. Contoh prefix "SF-" → ID menjadi SF-12345678</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">Awalan yang ditambahkan di depan ID pelanggan baru. Kosongkan untuk tanpa prefix. Contoh prefix "SF-" → ID menjadi SF-12345678</p>
               </div>
 
               {/* Powered By / Support by Invoice */}
@@ -482,7 +482,7 @@ export default function CompanySettingsPage() {
                   placeholder="Contoh: Salfa Net atau nama vendor"
                   maxLength={100}
                 />
-                <p className="mt-1 text-[10px] text-muted-foreground">Teks ini akan ditampilkan di footer invoice sebagai "Support by ..." . Kosongkan jika tidak ingin ditampilkan.</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">Teks ini akan ditampilkan di footer invoice sebagai "Support by ..." . Kosongkan jika tidak ingin ditampilkan.</p>
               </div>
 
               {/* Timezone */}
@@ -522,10 +522,10 @@ export default function CompanySettingsPage() {
                   </optgroup>
                 </select>
                 <div className="mt-1.5 p-2 bg-warning/10 border border-warning/30 rounded-lg">
-                  <p className="text-[10px] text-warning">
+                  <p className="text-[11px] text-warning">
                     <strong>{t('settings.timezoneWarningTitle')}</strong> {t('settings.timezoneWarning1')}
                   </p>
-                  <ul className="mt-1 ml-4 text-[10px] text-warning/80 list-disc space-y-0.5">
+                  <ul className="mt-1 ml-4 text-[11px] text-warning/80 list-disc space-y-0.5">
                     <li>{t('settings.timezoneWarning1')}</li>
                     <li>{t('settings.timezoneWarning2')}</li>
                     <li>{t('settings.timezoneWarning3')}</li>
@@ -581,7 +581,7 @@ export default function CompanySettingsPage() {
               {/* Timezone change indicator */}
               {timezoneChanged && (
                 <div className="mt-2 p-2 bg-warning/10 border border-warning/30 rounded-lg">
-                  <p className="text-[10px] text-warning">
+                  <p className="text-[11px] text-warning">
                     {t('settings.timezoneChangedNote')}
                   </p>
                 </div>

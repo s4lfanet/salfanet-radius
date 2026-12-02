@@ -17,6 +17,7 @@ import {
   RefreshCcw,
   Copy,
 } from 'lucide-react';
+import { StatCard } from '@/components/ao';
 import { NumberInput } from '@/components/ui/number-input';
 
 interface AgentData {
@@ -619,99 +620,54 @@ export default function AgentDashboardPage() {
 
   return (
     <div className="salfanet-workspace p-4 lg:p-6 space-y-5">
-      {/* Balance Card - Desktop: smaller, Mobile: full */}
-      <div className="salfanet-featured bg-card border border-primary/25 rounded-xl p-4 lg:p-5 text-foreground">
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <div>
-            <p className="text-sm font-medium text-muted-foreground flex items-center gap-1.5"><Wallet className="w-4 h-4" />{t('agent.portal.yourBalance')}</p>
-            <p className="text-2xl lg:text-3xl font-semibold tabular-nums mt-1">{formatCurrency(agent.balance || 0)}</p>
-            {agent.minBalance > 0 && (
-              <p className="text-[10px] lg:text-xs opacity-75 mt-1">{t('agent.portal.minBalance')}: {formatCurrency(agent.minBalance)}</p>
-            )}
+      {/* Balance */}
+      <section className="ao-hero ao-card p-5 lg:p-6 [&>*]:relative">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-4">
+            <span className="ao-gradient-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)]">
+              <Wallet className="h-6 w-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm text-muted-foreground">{t('agent.portal.yourBalance')}</p>
+              <p className="text-2xl font-bold tabular-nums text-foreground lg:text-3xl">{formatCurrency(agent.balance || 0)}</p>
+              {agent.minBalance > 0 && (
+                <p className="mt-0.5 text-xs text-muted-foreground">{t('agent.portal.minBalance')}: {formatCurrency(agent.minBalance)}</p>
+              )}
+            </div>
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => setShowDepositModal(true)}
-              className="flex items-center px-3 lg:px-4 py-2 bg-primary hover:bg-brand-600 text-primary-foreground rounded-lg text-sm font-semibold transition-colors"
+              className="ao-focus ao-gradient-primary flex h-11 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] transition hover:brightness-110"
             >
-              <Plus className="h-4 w-4 mr-1.5" />
+              <Plus className="h-4 w-4" />
               {t('agent.portal.deposit')}
             </button>
             <button
               onClick={() => loadDashboard()}
-              className="flex items-center justify-center px-3 py-2 bg-card border border-border hover:bg-muted text-foreground rounded-lg transition-colors min-w-[40px]"
+              aria-label="Muat ulang"
+              className="ao-focus flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-primary/40 hover:text-primary"
             >
               <RefreshCcw className="h-4 w-4" />
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Statistics */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <div className="bg-card rounded-xl border border-emerald-200 dark:border-emerald-500/20 p-3 lg:p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[10px] lg:text-xs text-muted-foreground">{t('agent.portal.commissionThisMonth')}</p>
-              <p className="text-base lg:text-lg font-bold mt-0.5 text-emerald-600 dark:text-emerald-400">
-                {formatCurrency(stats.currentMonth?.total || 0)}
-              </p>
-            </div>
-            <TrendingUp className="h-5 lg:h-6 w-5 lg:w-6 text-emerald-500 dark:text-emerald-400" />
-          </div>
-        </div>
-
-        <div className="bg-card rounded-xl border border-violet-200 dark:border-border p-3 lg:p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[10px] lg:text-xs text-muted-foreground">{t('agent.portal.totalCommission')}</p>
-              <p className="text-base lg:text-lg font-bold mt-0.5 text-violet-600 dark:text-primary">
-                {formatCurrency(stats.allTime?.total || 0)}
-              </p>
-            </div>
-            <Calendar className="h-5 lg:h-6 w-5 lg:w-6 text-primary dark:text-primary" />
-          </div>
-        </div>
-
-        <div className="bg-card rounded-xl border border-cyan-200 dark:border-cyan-500/20 p-3 lg:p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[10px] lg:text-xs text-muted-foreground">{t('agent.portal.availableVouchers')}</p>
-              <p className="text-base lg:text-lg font-bold mt-0.5 text-cyan-600 dark:text-cyan-400">{stats.waiting || 0}</p>
-            </div>
-            <Ticket className="h-5 lg:h-6 w-5 lg:w-6 text-cyan-500 dark:text-cyan-400" />
-          </div>
-        </div>
-
-        <div className="bg-card rounded-xl border border-pink-200 dark:border-pink-500/20 p-3 lg:p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[10px] lg:text-xs text-muted-foreground">{t('agent.portal.usedVouchers')}</p>
-              <p className="text-base lg:text-lg font-bold mt-0.5 text-pink-600 dark:text-pink-400">{stats.used || 0}</p>
-            </div>
-            <Check className="h-5 lg:h-6 w-5 lg:w-6 text-pink-500 dark:text-pink-400" />
-          </div>
-        </div>
-
-        <div className="bg-card rounded-xl border border-blue-200 dark:border-blue-500/20 p-3 lg:p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[10px] lg:text-xs text-muted-foreground">{t('agent.portal.todaySales')}</p>
-              <p className="text-base lg:text-lg font-bold mt-0.5 text-blue-600 dark:text-blue-400">
-                {formatCurrency(stats.today?.total || 0)}
-              </p>
-              <p className="text-[9px] lg:text-[10px] text-muted-foreground/70 mt-0.5">{stats.today?.count || 0} {t('agent.portal.voucher').toLowerCase()}</p>
-            </div>
-            <Zap className="h-5 lg:h-6 w-5 lg:w-6 text-blue-500 dark:text-blue-400" />
-          </div>
-        </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
+        <StatCard title={t('agent.portal.commissionThisMonth')} value={formatCurrency(stats.currentMonth?.total || 0)} icon={<TrendingUp />} tone="emerald" />
+        <StatCard title={t('agent.portal.totalCommission')} value={formatCurrency(stats.allTime?.total || 0)} icon={<Calendar />} tone="violet" />
+        <StatCard title={t('agent.portal.availableVouchers')} value={(stats.waiting || 0).toLocaleString('id-ID')} icon={<Ticket />} tone="sky" />
+        <StatCard title={t('agent.portal.usedVouchers')} value={(stats.used || 0).toLocaleString('id-ID')} icon={<Check />} tone="amber" />
+        <StatCard title={t('agent.portal.todaySales')} value={formatCurrency(stats.today?.total || 0)} hint={`${stats.today?.count || 0} ${t('agent.portal.voucher').toLowerCase()}`} icon={<Zap />} tone="blue" className="col-span-2 lg:col-span-1" />
       </div>
 
       {/* Quick Generate */}
-      <div className="bg-card rounded-2xl border border-border p-4 lg:p-5 shadow-sm">
+      <div className="ao-card p-4 lg:p-5">
           <div className="flex items-center gap-2 mb-4">
-            <div className="p-2 bg-violet-100 dark:bg-primary/10 rounded-lg border border-violet-200 dark:border-border flex items-center justify-center">
-              <Zap className="h-5 w-5 text-violet-600 dark:text-primary" />
+            <div className="ao-tone-violet ao-tone-icon h-9 w-9 rounded-xl flex items-center justify-center">
+              <Zap className="h-5 w-5" />
             </div>
             <h2 className="text-base font-bold text-foreground">{t('agent.portal.generateVoucher')}</h2>
           </div>
@@ -722,7 +678,7 @@ export default function AgentDashboardPage() {
               <select
                 value={selectedProfile}
                 onChange={(e) => setSelectedProfile(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
               >
                 {profiles.map((profile) => (
                   <option key={profile.id} value={profile.id} className="bg-card">
@@ -740,7 +696,7 @@ export default function AgentDashboardPage() {
                 max="50"
                 value={quantity}
                 onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
               />
             </div>
           </div>
@@ -752,7 +708,7 @@ export default function AgentDashboardPage() {
               <select
                 value={codeType}
                 onChange={(e) => setCodeType(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
               >
                 <option value="alpha-upper" className="bg-card">{t('agent.portal.uppercase')}</option>
                 <option value="alpha-lower" className="bg-card">{t('agent.portal.lowercase')}</option>
@@ -771,7 +727,7 @@ export default function AgentDashboardPage() {
                 max="12"
                 value={codeLength}
                 onChange={(e) => setCodeLength(Math.min(12, Math.max(4, parseInt(e.target.value) || 6)))}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
               />
             </div>
             <div>
@@ -782,7 +738,7 @@ export default function AgentDashboardPage() {
                 value={voucherPrefix}
                 onChange={(e) => setVoucherPrefix(e.target.value)}
                 placeholder="mis. HS-"
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none placeholder:text-muted-foreground/60"
+                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none placeholder:text-muted-foreground/60"
               />
             </div>
           </div>
@@ -813,7 +769,7 @@ export default function AgentDashboardPage() {
           <button
             onClick={handleGenerate}
             disabled={generating || !selectedProfile}
-            className="mt-4 w-full flex items-center justify-center px-4 py-3 bg-primary hover:bg-brand-600 text-primary-foreground text-sm font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+            className="mt-4 w-full flex items-center justify-center px-4 py-3 ao-gradient-primary hover:brightness-110 text-white text-sm font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
           >
             {generating ? (
               <>
@@ -852,7 +808,7 @@ export default function AgentDashboardPage() {
                   <div key={v.id} className="flex items-center justify-between px-4 py-2.5 bg-muted rounded-xl border border-border">
                     <div>
                       <p className="font-mono font-bold text-sm text-foreground">{v.code}</p>
-                      <p className="text-[10px] text-muted-foreground/70">{v.profileName}</p>
+                      <p className="text-[11px] text-muted-foreground/70">{v.profileName}</p>
                     </div>
                     <button
                       onClick={() => {
@@ -941,7 +897,7 @@ export default function AgentDashboardPage() {
                       loadPaymentMethods(depositGateway, parsed);
                     }
                   }}
-                  className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                  className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
                   min="10000"
                   step="10000"
                 />
@@ -964,7 +920,7 @@ export default function AgentDashboardPage() {
                             setDepositPaymentMethod('');
                           }
                         }}
-                        className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                        className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
                       >
                         {paymentGateways.map((gw) => (
                           <option key={gw.provider} value={gw.provider} className="bg-card">{gw.name}</option>
@@ -985,7 +941,7 @@ export default function AgentDashboardPage() {
                       </label>
                       {loadingMethods ? (
                         <div className="flex items-center gap-2 p-3 text-sm text-muted-foreground">
-                          <div className="w-4 h-4 border-2 border-border border-t-cyan-500 dark:border-t-cyan-400 rounded-full animate-spin"></div>
+                          <div className="w-4 h-4 border border-border border-t-cyan-500 dark:border-t-cyan-400 rounded-full animate-spin"></div>
                           Memuat metode pembayaran...
                         </div>
                       ) : paymentMethods.length === 0 ? (
@@ -1052,7 +1008,7 @@ export default function AgentDashboardPage() {
                       <select
                         value={selectedAdminBankKey}
                         onChange={(e) => setSelectedAdminBankKey(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                        className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
                       >
                         {adminBankAccounts.map((account) => {
                           const key = `${account.bankName}|${account.accountNumber}|${account.accountName}`;
@@ -1077,7 +1033,7 @@ export default function AgentDashboardPage() {
                       value={senderAccountName}
                       onChange={(e) => setSenderAccountName(e.target.value)}
                       placeholder="Nama pemilik rekening pengirim"
-                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
                     />
                   </div>
 
@@ -1088,7 +1044,7 @@ export default function AgentDashboardPage() {
                       value={senderAccountNumber}
                       onChange={(e) => setSenderAccountNumber(e.target.value)}
                       placeholder="Contoh: 1234567890"
-                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
                     />
                   </div>
 
@@ -1120,7 +1076,7 @@ export default function AgentDashboardPage() {
                       onChange={(e) => setManualDepositNote(e.target.value)}
                       placeholder="Contoh: Transfer BCA via m-banking"
                       rows={3}
-                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-violet-500 dark:focus:border-violet-400 outline-none"
+                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
                     />
                     <p className="text-[11px] text-muted-foreground mt-1">
                       Permintaan akan masuk ke admin untuk diverifikasi manual.
@@ -1176,7 +1132,7 @@ export default function AgentDashboardPage() {
                   (depositMode === 'gateway' && paymentGateways.length === 0) ||
                   (depositMode === 'manual' && adminBankAccounts.length === 0)
                 }
-                className="px-4 py-2 text-sm font-bold bg-primary hover:bg-brand-600 text-primary-foreground rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
+                className="px-4 py-2 text-sm font-bold ao-gradient-primary hover:brightness-110 text-white rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
               >
                 {creatingDeposit || creatingManualDeposit || uploadingProof ? (
                   <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin inline-block mr-2"></div>{t('agent.portal.processing')}...</>

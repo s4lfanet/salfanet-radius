@@ -784,7 +784,7 @@ export default function VpnServerPage() {
       {/* Test Password Modal */}
       {showTestPasswordModal && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setShowTestPasswordModal(false)}>
-          <div className="bg-[#1e1b2e] border border-border rounded-xl w-full max-w-sm max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-xl w-full max-w-sm max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">{t('network.enterPassword')}</h2>
               <button onClick={() => setShowTestPasswordModal(false)}><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
@@ -804,7 +804,7 @@ export default function VpnServerPage() {
       {/* Setup Password Modal */}
       {showSetupPasswordModal && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setShowSetupPasswordModal(false)}>
-          <div className="bg-[#1e1b2e] border border-border rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">Auto-Setup VPN Server?</h2>
               <button onClick={() => setShowSetupPasswordModal(false)}><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
@@ -825,7 +825,7 @@ export default function VpnServerPage() {
       {/* Setup Result Modal */}
       {setupResultModal && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setupResultModal?.success !== null && setSetupResultModal(null)}>
-          <div className="bg-[#1e1b2e] border border-border rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className={`font-bold ${setupResultModal.success === false ? 'text-red-600 dark:text-red-400' : 'text-brand-500'}`}>{setupResultModal.title}</h2>
               <button onClick={() => setupResultModal.success !== null && setSetupResultModal(null)} disabled={setupResultModal.success === null}>
@@ -846,7 +846,7 @@ export default function VpnServerPage() {
       {/* VPN Script Modal */}
       {showVpnScriptModal && vpnScriptData && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setShowVpnScriptModal(false)}>
-          <div className="bg-[#1e1b2e] border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">Manual Setup Script</h2>
               <button onClick={() => setShowVpnScriptModal(false)}><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
@@ -920,7 +920,7 @@ export default function VpnServerPage() {
                   <div className="p-1.5 bg-brand-500/20 rounded-lg flex items-center justify-center">
                     <Info className="w-4 h-4 text-brand-500" />
                   </div>
-                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wider">Cara Penggunaan - Alur VPN Server</span>
+                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Cara Penggunaan - Alur VPN Server</span>
                 </div>
                 {showTutorial ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
               </button>
@@ -1081,19 +1081,19 @@ export default function VpnServerPage() {
                   <div className="p-6">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.hostAddress')}</p>
+                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.hostAddress')}</p>
                         <p className="font-mono text-foreground">{server.host}</p>
                       </div>
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.username')}</p>
+                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.username')}</p>
                         <p className="font-mono text-foreground">{server.username}</p>
                       </div>
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.apiPort')}</p>
+                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiPort')}</p>
                         <p className="font-mono text-foreground">{server.apiPort}</p>
                       </div>
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.vpnSubnet')}</p>
+                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnSubnet')}</p>
                         <p className="font-mono text-foreground text-sm">{server.subnet}</p>
                       </div>
                     </div>
@@ -1439,7 +1439,7 @@ export default function VpnServerPage() {
                       { label: 'Peers Aktif', value: wgPeers.length.toString() },
                     ].map(({ label, value }) => (
                       <div key={label} className="bg-teal-500/10 border border-teal-500/20 rounded-xl p-3">
-                        <p className="text-teal-400 text-xs uppercase tracking-wider mb-1">{label}</p>
+                        <p className="text-teal-400 text-xs uppercase tracking-wide mb-1">{label}</p>
                         <p className="font-mono text-sm text-foreground">{value}</p>
                       </div>
                     ))}
@@ -1617,15 +1617,15 @@ export default function VpnServerPage() {
                     {l2tpStatus.connected && (
                       <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="bg-muted/50 dark:bg-slate-900/60 rounded-lg p-2">
-                          <p className="text-[10px] text-gray-500 uppercase mb-0.5">VPN IP (VPS)</p>
+                          <p className="text-[11px] text-gray-500 uppercase mb-0.5">VPN IP (VPS)</p>
                           <p className="text-sm font-mono text-foreground">{l2tpStatus.vpnIp ?? '-'}</p>
                         </div>
                         <div className="bg-muted/50 dark:bg-slate-900/60 rounded-lg p-2">
-                          <p className="text-[10px] text-gray-500 uppercase mb-0.5">Remote (CHR)</p>
+                          <p className="text-[11px] text-gray-500 uppercase mb-0.5">Remote (CHR)</p>
                           <p className="text-sm font-mono text-foreground">{l2tpStatus.vpnPeer ?? '-'}</p>
                         </div>
                         <div className="bg-muted/50 dark:bg-slate-900/60 rounded-lg p-2">
-                          <p className="text-[10px] text-gray-500 uppercase mb-0.5">Interface</p>
+                          <p className="text-[11px] text-gray-500 uppercase mb-0.5">Interface</p>
                           <p className="text-sm font-mono text-foreground">{l2tpStatus.pppIface ?? '-'}</p>
                         </div>
                       </div>

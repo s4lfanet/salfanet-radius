@@ -139,7 +139,7 @@ export default function AgentDepositsPage() {
                 <div className="flex items-start justify-between gap-2 min-w-0">
                   <div className="min-w-0">
                     <p className="text-sm font-medium">{deposit.agent.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{deposit.agent.phone}</p>
+                    <p className="text-[11px] text-muted-foreground">{deposit.agent.phone}</p>
                   </div>
                   <span className={`px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0 ${getStatusClass(deposit.status)}`}>
                     {deposit.status}

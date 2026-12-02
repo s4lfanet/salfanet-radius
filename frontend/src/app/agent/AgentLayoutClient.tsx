@@ -117,10 +117,10 @@ function AgentSidebar({
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-black tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
                   {company.name || t('agent.portal.title')}
                 </h1>
-                <p className="text-[10px] text-brand-600 dark:text-brand-400/60 tracking-[0.15em] uppercase font-medium">{t('agent.portal.subtitle')}</p>
+                <p className="text-xs text-muted-foreground">{t('agent.portal.subtitle')}</p>
               </div>
             </div>
             <button
@@ -137,7 +137,7 @@ function AgentSidebar({
         {agent && (
           <div className="flex-shrink-0 p-4">
             <div className="bg-sidebar-primary/15 rounded-xl p-3 border border-sidebar-primary/30">
-              <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('agent.portal.yourBalance')}</p>
+              <p className="text-xs text-muted-foreground">{t('agent.portal.yourBalance')}</p>
               <p className="text-lg font-bold text-sidebar-primary">
                 {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(agent.balance || 0)}
               </p>
@@ -187,7 +187,7 @@ function AgentSidebar({
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold text-sidebar-foreground truncate">{agent.name}</p>
-                  <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">{agent.phone}</p>
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate">{agent.phone}</p>
                 </div>
               </div>
             </div>
@@ -363,7 +363,7 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
               </button>
               <div>
                 <h1 className="text-base font-bold text-foreground">{t('agent.portal.title')}</h1>
-                <p className="text-[10px] text-muted-foreground">{agent?.name}</p>
+                <p className="text-[11px] text-muted-foreground">{agent?.name}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">

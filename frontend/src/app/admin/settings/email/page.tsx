@@ -541,7 +541,7 @@ export default function EmailSettingsPage() {
             <div className="bg-card rounded-lg border border-border p-4">
               <div className="space-y-4">
                 {/* Enable Toggle */}
-                <div className="flex items-center justify-between pb-4 border-b dark:border-gray-800">
+                <div className="flex items-center justify-between pb-4 border-b dark:border-border">
                   <div>
                     <label className="text-sm font-medium text-foreground">
                       {t('emailSettings.smtp.enableEmail')}
@@ -631,7 +631,7 @@ export default function EmailSettingsPage() {
                 </div>
 
                 {/* Sender Information */}
-                <div className="space-y-3 pt-4 border-t dark:border-gray-800">
+                <div className="space-y-3 pt-4 border-t dark:border-border">
                   <h3 className="text-sm font-medium text-foreground">
                     {t('emailSettings.sender.title')}
                   </h3>
@@ -663,7 +663,7 @@ export default function EmailSettingsPage() {
                 </div>
 
                 {/* Notification Types */}
-                <div className="space-y-3 pt-4 border-t dark:border-gray-800">
+                <div className="space-y-3 pt-4 border-t dark:border-border">
                   <h3 className="text-sm font-medium text-foreground">
                     {t('emailSettings.notifications.title')}
                   </h3>
@@ -724,7 +724,7 @@ export default function EmailSettingsPage() {
                 </div>
 
                 {/* Test Email Section */}
-                <div className="pt-4 border-t dark:border-gray-800">
+                <div className="pt-4 border-t dark:border-border">
                   <h3 className="text-sm font-medium text-foreground mb-3">
                     {t('emailSettings.test.title')}
                   </h3>
@@ -952,7 +952,7 @@ function TemplatesTab({
                 <button
                   key={type}
                   onClick={() => setActiveTemplateTab(type)}
-                  className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium rounded transition-colors ${activeTemplateTab === type
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium rounded transition-colors ${activeTemplateTab === type
                     ? 'bg-primary/10 dark:bg-primary/20 text-primary dark:text-violet-200'
                     : 'bg-muted text-muted-foreground dark:text-muted-foreground hover:bg-muted'
                     }`}
@@ -1101,7 +1101,7 @@ function TemplateEditor({ type, template, config, savingTemplate, handleUpdateTe
                     key={variable}
                     type="button"
                     onClick={() => insertVariable(variable, 'body')}
-                    className="px-2 py-1 text-[10px] bg-card dark:bg-input hover:bg-primary/10 dark:hover:bg-primary/20 border border-border rounded font-mono transition-colors"
+                    className="px-2 py-1 text-[11px] bg-card dark:bg-input hover:bg-primary/10 dark:hover:bg-primary/20 border border-border rounded font-mono transition-colors"
                   >
                     {variable}
                   </button>
@@ -1138,7 +1138,7 @@ function TemplateEditor({ type, template, config, savingTemplate, handleUpdateTe
               rows={16}
               placeholder="HTML email body dengan {{variables}}"
             />
-            <p className="text-[10px] text-muted-foreground mt-1">
+            <p className="text-[11px] text-muted-foreground mt-1">
               {htmlBody.length} characters | Gunakan HTML untuk styling
             </p>
           </div>
@@ -1347,19 +1347,19 @@ function HistoryTab() {
               <table className="w-full">
                 <thead className="bg-muted border-b border-border">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
                       Date & Time
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
                       Recipient
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
                       Subject
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
                       Status
                     </th>
-                    <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wide">
                       Action
                     </th>
                   </tr>
@@ -1424,7 +1424,7 @@ function HistoryTab() {
     {/* Email Detail Modal */}
     {viewingEmail && createPortal(
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setViewingEmail(null)}>
-        <div className="bg-[#1e1b2e] border border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-3xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
+        <div className="bg-card border border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-3xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
             <h2 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 truncate pr-4">{viewingEmail.subject}</h2>
             <button onClick={() => setViewingEmail(null)} className="text-muted-foreground hover:text-foreground transition-colors"><X className="w-5 h-5" /></button>

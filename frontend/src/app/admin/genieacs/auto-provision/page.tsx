@@ -139,7 +139,7 @@ export default function AutoProvisionPage() {
       {/* Current script preview */}
       {currentScript && (
         <div className="rounded-md border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Current provision script (read-only preview)
           </p>
           <pre className="overflow-auto text-xs text-muted-foreground max-h-48">

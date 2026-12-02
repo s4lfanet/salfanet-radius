@@ -278,7 +278,7 @@ export default function TechnicianTicketsPage() {
       </header>
 
       <div className="space-y-3">
-        <div role="tablist" aria-label="Saring status" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div role="tablist" aria-label="Saring status" className="flex flex-wrap gap-1.5">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab.value || 'all'}

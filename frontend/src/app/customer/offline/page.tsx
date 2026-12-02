@@ -14,7 +14,7 @@ export default function CustomerOfflinePage() {
         <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-cyan-400/25 bg-cyan-500/10">
           <CloudOff className="h-10 w-10 text-cyan-700 dark:text-cyan-300" />
         </div>
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-cyan-700 dark:text-cyan-300">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
           {t('customerPush.offlineLabel')}
         </p>
         <h1 className="max-w-xl text-3xl font-bold tracking-tight text-white sm:text-4xl">

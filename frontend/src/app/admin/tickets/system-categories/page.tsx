@@ -76,7 +76,7 @@ export default function SystemTicketCategoriesPage() {
           {TICKET_CATEGORIES.map((category) => (
             <div
               key={category.id}
-              className="bg-card dark:bg-[#1a1525] border border-border dark:border-gray-800 rounded-lg p-4 hover:border-primary/30 dark:hover:border-cyan-500/30 transition-colors"
+              className="bg-card border border-border dark:border-border rounded-lg p-4 hover:border-primary/30 dark:hover:border-primary/40 transition-colors"
             >
               <div className="flex items-start justify-between mb-3 min-w-0">
                 <div className="flex items-center gap-2">
@@ -108,20 +108,20 @@ export default function SystemTicketCategoriesPage() {
         </div>
 
         {/* Stats Footer */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-border dark:border-gray-800">
-          <div className="bg-muted dark:bg-[#1a1525] rounded-lg p-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-border dark:border-border">
+          <div className="bg-muted rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.totalCategories')}</p>
             <p className="text-lg sm:text-2xl font-bold text-foreground">{stats.total}</p>
           </div>
-          <div className="bg-muted dark:bg-[#1a1525] rounded-lg p-4">
+          <div className="bg-muted rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.networkConnection')}</p>
             <p className="text-lg sm:text-2xl font-bold text-red-500 dark:text-red-400">{stats.network}</p>
           </div>
-          <div className="bg-muted dark:bg-[#1a1525] rounded-lg p-4">
+          <div className="bg-muted rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.installationTechnical')}</p>
             <p className="text-lg sm:text-2xl font-bold text-green-600 dark:text-green-400">{stats.technical}</p>
           </div>
-          <div className="bg-muted dark:bg-[#1a1525] rounded-lg p-4">
+          <div className="bg-muted rounded-lg p-4">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.billingSupport')}</p>
             <p className="text-lg sm:text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.billing}</p>
           </div>

@@ -299,11 +299,11 @@ export default function VoucherTemplatesPage() {
                   <div className="font-medium text-sm text-foreground">{template.name}</div>
                   <div className="flex items-center gap-1">
                     {template.isDefault && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-primary/20 text-primary">
+                      <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-primary/20 text-primary">
                         {t('common.default')}
                       </span>
                     )}
-                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${template.isActive ? 'bg-success/10 text-success' : 'bg-muted text-muted-foreground'}`}>
+                    <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${template.isActive ? 'bg-success/10 text-success' : 'bg-muted text-muted-foreground'}`}>
                       {template.isActive ? t('common.active') : t('common.inactive')}
                     </span>
                   </div>
@@ -329,10 +329,10 @@ export default function VoucherTemplatesPage() {
             <table className="w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('common.name')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('common.default')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.name')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.default')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -342,7 +342,7 @@ export default function VoucherTemplatesPage() {
                       <span className="font-medium text-xs text-foreground">{template.name}</span>
                     </td>
                     <td className="px-3 py-2">
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${template.isActive
+                      <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${template.isActive
                           ? 'bg-success/10 text-success'
                           : 'bg-muted text-muted-foreground'
                         }`}>
@@ -351,7 +351,7 @@ export default function VoucherTemplatesPage() {
                     </td>
                     <td className="px-3 py-2">
                       {template.isDefault && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-primary/20 text-primary dark:text-primary">
+                        <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-primary/20 text-primary dark:text-primary">
                           {t('common.default')}
                         </span>
                       )}
@@ -410,7 +410,7 @@ export default function VoucherTemplatesPage() {
                     ))}
                   </select>
                   {presetKey && (
-                    <p className="text-[10px] text-muted-foreground mt-1">{presets.find((p) => p.key === presetKey)?.description}</p>
+                    <p className="text-[11px] text-muted-foreground mt-1">{presets.find((p) => p.key === presetKey)?.description}</p>
                   )}
                 </div>
               )}
@@ -433,7 +433,7 @@ export default function VoucherTemplatesPage() {
                       <input type="color" value={templateColor.length === 7 ? templateColor : '#000000'} onChange={(e) => changeColor(e.target.value)} className="w-8 h-7 p-0 border border-border rounded bg-transparent cursor-pointer" />
                       Lainnya
                     </label>
-                    <span className="text-[10px] font-mono text-muted-foreground">{templateColor}</span>
+                    <span className="text-[11px] font-mono text-muted-foreground">{templateColor}</span>
                     <button type="button" onClick={() => setShowPreview(true)} className="text-[11px] text-primary hover:underline">Lihat hasil</button>
                   </div>
                 ) : canEnableVoucherColor(formData.htmlTemplate) ? (
@@ -445,7 +445,7 @@ export default function VoucherTemplatesPage() {
                     Aktifkan pengaturan warna
                   </button>
                 ) : (
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     Template ini tidak memakai variabel warna, jadi warnanya diubah langsung di HTML. Model bawaan dan template baru sudah mendukung pemilih warna.
                   </p>
                 )}
@@ -456,8 +456,8 @@ export default function VoucherTemplatesPage() {
               </div>
               <div>
                 <ModalLabel>{t('hotspot.htmlTemplate')}</ModalLabel>
-                <ModalTextarea value={formData.htmlTemplate} onChange={(e) => setFormData({ ...formData, htmlTemplate: e.target.value })} required rows={12} className="font-mono text-[10px]" placeholder="Enter HTML template..." />
-                <p className="text-[9px] text-muted-foreground mt-1">
+                <ModalTextarea value={formData.htmlTemplate} onChange={(e) => setFormData({ ...formData, htmlTemplate: e.target.value })} required rows={12} className="font-mono text-[11px]" placeholder="Enter HTML template..." />
+                <p className="text-[11px] text-muted-foreground mt-1">
                   Use Smarty: {`{$vs['code']}, {$vs['secret']}, {$vs['total']}, {$_c['currency_code']}`}
                 </p>
               </div>

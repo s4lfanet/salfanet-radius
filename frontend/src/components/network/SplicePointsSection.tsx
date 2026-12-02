@@ -324,14 +324,14 @@ export default function SplicePointsSection({
   }
 
   return (
-    <div className={`bg-card rounded-lg border dark:border-gray-800 ${className}`}>
+    <div className={`bg-card rounded-lg border dark:border-border ${className}`}>
       {/* Header */}
-      <div className="px-4 py-3 border-b dark:border-gray-800 flex items-center justify-between">
+      <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link2 className="h-4 w-4 text-blue-500" />
           <div>
             <h3 className="text-sm font-semibold">Splice Points</h3>
-            <p className="text-[10px] text-gray-500">Cross connect di {deviceName}</p>
+            <p className="text-[11px] text-gray-500">Cross connect di {deviceName}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -353,7 +353,7 @@ export default function SplicePointsSection({
       </div>
 
       {/* Stats Row */}
-      <div className="px-4 py-2 bg-muted/50 border-b dark:border-gray-800 flex items-center gap-4 text-[10px]">
+      <div className="px-4 py-2 bg-muted/50 border-b dark:border-border flex items-center gap-4 text-[11px]">
         <span className="text-gray-500">Total: <b className="text-muted-foreground">{stats.total}</b></span>
         <span className="text-gray-500">Avg Loss: <b className={stats.avgLoss !== '-' ? 'text-blue-600' : 'text-gray-400'}>{stats.avgLoss} dB</b></span>
         {stats.damaged > 0 && (
@@ -374,7 +374,7 @@ export default function SplicePointsSection({
           <div className="text-center py-8 text-gray-500">
             <Link2 className="h-8 w-8 mx-auto mb-2 opacity-30" />
             <p className="text-xs">Belum ada splice point</p>
-            <p className="text-[10px]">Klik "Tambah Splice" untuk membuat cross connect</p>
+            <p className="text-[11px]">Klik "Tambah Splice" untuk membuat cross connect</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -385,10 +385,10 @@ export default function SplicePointsSection({
                 <div key={trayNum} className="border dark:border-gray-700 rounded-lg overflow-hidden">
                   <div className="px-3 py-2 bg-muted border-b dark:border-gray-700 flex items-center justify-between">
                     <span className="text-xs font-medium">Tray {trayNum}</span>
-                    <span className="text-[10px] text-gray-500">{traySplices.length} splice</span>
+                    <span className="text-[11px] text-gray-500">{traySplices.length} splice</span>
                   </div>
                   {traySplices.length === 0 ? (
-                    <div className="px-3 py-4 text-center text-[10px] text-gray-400">
+                    <div className="px-3 py-4 text-center text-[11px] text-gray-400">
                       Tidak ada splice di tray ini
                     </div>
                   ) : (
@@ -399,12 +399,12 @@ export default function SplicePointsSection({
                           <div key={splice.id} className="px-3 py-2 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800/50">
                             <div className="flex items-center gap-3">
                               {/* Type Badge */}
-                              <span className={`px-1.5 py-0.5 text-[9px] rounded border ${getSpliceTypeStyle(splice.spliceType)}`}>
+                              <span className={`px-1.5 py-0.5 text-[11px] rounded border ${getSpliceTypeStyle(splice.spliceType)}`}>
                                 {splice.spliceType}
                               </span>
                               
                               {/* Connection Info */}
-                              <div className="flex items-center gap-2 text-[10px]">
+                              <div className="flex items-center gap-2 text-[11px]">
                                 {/* Incoming */}
                                 <div className="flex items-center gap-1">
                                   <div 
@@ -434,16 +434,16 @@ export default function SplicePointsSection({
                             <div className="flex items-center gap-3">
                               {/* Loss */}
                               <div className="text-right">
-                                <span className={`text-[10px] font-medium ${lossQuality.color}`}>
+                                <span className={`text-[11px] font-medium ${lossQuality.color}`}>
                                   {splice.insertionLoss != null ? `${splice.insertionLoss.toFixed(3)} dB` : '-'}
                                 </span>
-                                <span className={`text-[9px] ml-1 ${lossQuality.color}`}>
+                                <span className={`text-[11px] ml-1 ${lossQuality.color}`}>
                                   ({lossQuality.label})
                                 </span>
                               </div>
 
                               {/* Status */}
-                              <span className={`px-1.5 py-0.5 text-[9px] rounded ${getStatusStyle(splice.status)}`}>
+                              <span className={`px-1.5 py-0.5 text-[11px] rounded ${getStatusStyle(splice.status)}`}>
                                 {splice.status}
                               </span>
 
@@ -471,13 +471,13 @@ export default function SplicePointsSection({
       {isCreateDialogOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-card rounded-lg shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="px-4 py-3 border-b dark:border-gray-800 flex items-center justify-between sticky top-0 bg-card">
+            <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
                   <Link2 className="h-4 w-4 text-blue-500" />
                   Tambah Splice Point
                 </h2>
-                <p className="text-[10px] text-gray-500">Cross connect di {deviceName}</p>
+                <p className="text-[11px] text-gray-500">Cross connect di {deviceName}</p>
               </div>
               <button
                 onClick={() => { setIsCreateDialogOpen(false); resetForm(); }}
@@ -491,7 +491,7 @@ export default function SplicePointsSection({
               {/* Tray & Type Selection */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">Splice Tray</label>
+                  <label className="block text-[11px] font-medium mb-1">Splice Tray</label>
                   <select
                     value={formData.trayNumber}
                     onChange={(e) => setFormData(prev => ({ ...prev, trayNumber: e.target.value }))}
@@ -503,7 +503,7 @@ export default function SplicePointsSection({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">Tipe Splice</label>
+                  <label className="block text-[11px] font-medium mb-1">Tipe Splice</label>
                   <div className="flex gap-2">
                     {SPLICE_TYPES.map(type => {
                       const isActive = formData.spliceType === type.value;
@@ -520,7 +520,7 @@ export default function SplicePointsSection({
                           }`}
                         >
                           <Icon className={`h-4 w-4 mx-auto mb-0.5 ${isActive ? SPLICE_TYPE_STYLES[type.value].icon : 'text-gray-400'}`} />
-                          <span className="text-[10px] font-medium">{type.label}</span>
+                          <span className="text-[11px] font-medium">{type.label}</span>
                         </button>
                       );
                     })}
@@ -532,9 +532,9 @@ export default function SplicePointsSection({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Incoming Core */}
                 <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg space-y-2">
-                  <h4 className="text-[10px] font-semibold text-blue-700 dark:text-blue-400">Incoming Core</h4>
+                  <h4 className="text-[11px] font-semibold text-blue-700 dark:text-blue-400">Incoming Core</h4>
                   <div>
-                    <label className="block text-[9px] font-medium mb-1">Kabel</label>
+                    <label className="block text-[11px] font-medium mb-1">Kabel</label>
                     <select
                       value={selectedCableA}
                       onChange={(e) => {
@@ -550,7 +550,7 @@ export default function SplicePointsSection({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[9px] font-medium mb-1">Core</label>
+                    <label className="block text-[11px] font-medium mb-1">Core</label>
                     <select
                       value={formData.coreAId}
                       onChange={(e) => setFormData(prev => ({ ...prev, coreAId: e.target.value }))}
@@ -569,9 +569,9 @@ export default function SplicePointsSection({
 
                 {/* Outgoing Core */}
                 <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg space-y-2">
-                  <h4 className="text-[10px] font-semibold text-purple-700 dark:text-primary">Outgoing Core</h4>
+                  <h4 className="text-[11px] font-semibold text-purple-700 dark:text-primary">Outgoing Core</h4>
                   <div>
-                    <label className="block text-[9px] font-medium mb-1">Kabel</label>
+                    <label className="block text-[11px] font-medium mb-1">Kabel</label>
                     <select
                       value={selectedCableB}
                       onChange={(e) => {
@@ -587,7 +587,7 @@ export default function SplicePointsSection({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[9px] font-medium mb-1">Core</label>
+                    <label className="block text-[11px] font-medium mb-1">Core</label>
                     <select
                       value={formData.coreBId}
                       onChange={(e) => setFormData(prev => ({ ...prev, coreBId: e.target.value }))}
@@ -607,10 +607,10 @@ export default function SplicePointsSection({
 
               {/* Attenuation */}
               <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                <h4 className="text-[10px] font-semibold text-green-700 dark:text-green-400 mb-2">Attenuation Measurement</h4>
+                <h4 className="text-[11px] font-semibold text-green-700 dark:text-green-400 mb-2">Attenuation Measurement</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[9px] font-medium mb-1">
+                    <label className="block text-[11px] font-medium mb-1">
                       Insertion Loss (dB) <span className="text-red-500">*</span>
                     </label>
                     <NumberInput
@@ -624,7 +624,7 @@ export default function SplicePointsSection({
                     <p className="text-[8px] text-gray-400 mt-1">Target: ≤0.1 dB (Fusion), ≤0.3 dB (Mech)</p>
                   </div>
                   <div>
-                    <label className="block text-[9px] font-medium mb-1">Reflectance (dB)</label>
+                    <label className="block text-[11px] font-medium mb-1">Reflectance (dB)</label>
                     <NumberInput
                       type="number"
                       step="0.001"
@@ -641,7 +641,7 @@ export default function SplicePointsSection({
               {/* Additional Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">Spliced By</label>
+                  <label className="block text-[11px] font-medium mb-1">Spliced By</label>
                   <input
                     type="text"
                     value={formData.splicedBy}
@@ -651,7 +651,7 @@ export default function SplicePointsSection({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">Catatan</label>
+                  <label className="block text-[11px] font-medium mb-1">Catatan</label>
                   <input
                     type="text"
                     value={formData.notes}
@@ -663,7 +663,7 @@ export default function SplicePointsSection({
               </div>
 
               {/* Actions */}
-              <div className="flex justify-end gap-2 pt-3 border-t dark:border-gray-800">
+              <div className="flex justify-end gap-2 pt-3 border-t dark:border-border">
                 <button
                   type="button"
                   onClick={() => { setIsCreateDialogOpen(false); resetForm(); }}

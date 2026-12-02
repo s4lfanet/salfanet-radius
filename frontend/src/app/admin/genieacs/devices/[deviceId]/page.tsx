@@ -295,7 +295,7 @@ export default function DeviceDetailPage({ params }: { params: Promise<{ deviceI
                 <thead className="bg-muted">
                   <tr>
                     {['Task', 'Status', 'Created'].map((h) => (
-                      <th key={h} className="px-4 py-2 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      <th key={h} className="px-4 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
                         {h}
                       </th>
                     ))}

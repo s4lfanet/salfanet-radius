@@ -258,11 +258,11 @@ export default function SendMessagePage() {
             <div className="bg-card rounded-lg border border-border">
               <div className="px-3 py-2.5 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.sendMessage')}</h3>
-                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.messageViaSent')}</p>
+                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.messageViaSent')}</p>
               </div>
               <form onSubmit={handleSingleSend} className="p-3 space-y-3">
                 <div>
-                  <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wider mb-1">{t('whatsapp.phoneNumber')}</label>
+                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wide mb-1">{t('whatsapp.phoneNumber')}</label>
                   <input
                     type="text"
                     value={phoneNumber}
@@ -273,7 +273,7 @@ export default function SendMessagePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wider mb-1">{t('whatsapp.message')}</label>
+                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wide mb-1">{t('whatsapp.message')}</label>
                   <textarea
                     value={singleMessage}
                     onChange={(e) => setSingleMessage(e.target.value)}
@@ -282,7 +282,7 @@ export default function SendMessagePage() {
                     className="w-full px-2.5 py-2 text-xs bg-card border border-border rounded-md focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground resize-none"
                     required
                   />
-                  <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-0.5">{singleMessage.length} {t('whatsapp.characters')}</p>
+                  <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">{singleMessage.length} {t('whatsapp.characters')}</p>
                 </div>
                 <button
                   type="submit"
@@ -312,7 +312,7 @@ export default function SendMessagePage() {
             <div className="bg-card rounded-lg border border-border">
               <div className="px-3 py-2.5 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.result')}</h3>
-                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.sendStatus')}</p>
+                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.sendStatus')}</p>
               </div>
               <div className="p-3 flex items-center justify-center min-h-[200px]">
                 {!result ? (
@@ -356,7 +356,7 @@ export default function SendMessagePage() {
               <div className="px-3 py-2.5 border-b border-border flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.filterUsers')}</h3>
-                  <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.selectForBroadcast')}</p>
+                  <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.selectForBroadcast')}</p>
                 </div>
                 <span className="px-2 py-1 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 text-xs font-medium rounded">
                   {selectedUsers.size} / {users.length} {t('whatsapp.selected')}
@@ -370,20 +370,20 @@ export default function SendMessagePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
-                    <span className="text-[10px] font-semibold text-blue-900 dark:text-blue-100">{t('whatsapp.filterByNetwork')}</span>
+                    <span className="text-[11px] font-semibold text-blue-900 dark:text-blue-100">{t('whatsapp.filterByNetwork')}</span>
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-0.5">
-                      <label className="text-[10px] font-medium text-muted-foreground dark:text-muted-foreground">{t('whatsapp.odpLocation')}</label>
+                      <label className="text-[11px] font-medium text-muted-foreground dark:text-muted-foreground">{t('whatsapp.odpLocation')}</label>
                       {odpFilters.length > 0 && (
-                        <button onClick={() => setOdpFilters([])} className="text-[9px] text-primary hover:underline">
+                        <button onClick={() => setOdpFilters([])} className="text-[11px] text-primary hover:underline">
                           {t('common.clear')} ({odpFilters.length})
                         </button>
                       )}
                     </div>
                     <div className="bg-card border border-border rounded p-1.5 max-h-24 overflow-y-auto">
                       {filters.odps.length === 0 ? (
-                        <p className="text-[10px] text-muted-foreground text-center py-1">
+                        <p className="text-[11px] text-muted-foreground text-center py-1">
                           {t('whatsapp.noOdps')}
                         </p>
                       ) : (
@@ -396,7 +396,7 @@ export default function SendMessagePage() {
                                 onChange={() => toggleOdpFilter(odp.id)}
                                 className="w-3 h-3 rounded border-gray-300 text-primary focus:ring-primary"
                               />
-                              <span className="text-[10px] text-foreground">{odp.name}</span>
+                              <span className="text-[11px] text-foreground">{odp.name}</span>
                             </label>
                           ))}
                         </div>
@@ -408,11 +408,11 @@ export default function SendMessagePage() {
                 {/* Other Filters */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div>
-                    <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('common.status')}</label>
+                    <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('common.status')}</label>
                     <select
                       value={statusFilter || 'all'}
                       onChange={(e) => setStatusFilter(e.target.value === 'all' ? '' : e.target.value)}
-                      className="w-full h-7 px-2 text-[10px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
+                      className="w-full h-7 px-2 text-[11px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
                     >
                       <option value="all">{t('whatsapp.allStatus')}</option>
                       {filters.statuses.map((status) => (
@@ -421,11 +421,11 @@ export default function SendMessagePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('whatsapp.profileFilter')}</label>
+                    <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('whatsapp.profileFilter')}</label>
                     <select
                       value={profileFilter || 'all'}
                       onChange={(e) => setProfileFilter(e.target.value === 'all' ? '' : e.target.value)}
-                      className="w-full h-7 px-2 text-[10px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
+                      className="w-full h-7 px-2 text-[11px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
                     >
                       <option value="all">{t('whatsapp.allProfiles')}</option>
                       {filters.profiles.map((profile) => (
@@ -434,11 +434,11 @@ export default function SendMessagePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('whatsapp.routerFilter')}</label>
+                    <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('whatsapp.routerFilter')}</label>
                     <select
                       value={routerFilter || 'all'}
                       onChange={(e) => setRouterFilter(e.target.value === 'all' ? '' : e.target.value)}
-                      className="w-full h-7 px-2 text-[10px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
+                      className="w-full h-7 px-2 text-[11px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
                     >
                       <option value="all">{t('whatsapp.allRouters')}</option>
                       {filters.routers.map((router) => (
@@ -447,13 +447,13 @@ export default function SendMessagePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('whatsapp.addressFilter')}</label>
+                    <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-0.5">{t('whatsapp.addressFilter')}</label>
                     <input
                       type="text"
                       placeholder={t('whatsapp.searchAddress')}
                       value={addressFilter}
                       onChange={(e) => setAddressFilter(e.target.value)}
-                      className="w-full h-7 px-2 text-[10px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
+                      className="w-full h-7 px-2 text-[11px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
                     />
                   </div>
                 </div>
@@ -468,7 +468,7 @@ export default function SendMessagePage() {
                     {/* Mobile Card View */}
                     <div className="block md:hidden space-y-2 p-3 max-h-64 overflow-y-auto">
                       {users.length === 0 ? (
-                        <div className="text-center py-6 text-[10px] text-muted-foreground">{t('whatsapp.noUsersFound')}</div>
+                        <div className="text-center py-6 text-[11px] text-muted-foreground">{t('whatsapp.noUsersFound')}</div>
                       ) : (
                         users.map((user) => (
                           <div key={user.id} className="bg-card rounded-xl border border-border p-3">
@@ -480,13 +480,13 @@ export default function SendMessagePage() {
                                 className="w-3.5 h-3.5 rounded border-gray-300 text-primary focus:ring-primary"
                               />
                               <span className="text-xs font-medium text-foreground flex-1">{user.name}</span>
-                              <span className={`inline-flex px-1.5 py-0.5 text-[9px] font-medium rounded ${
+                              <span className={`inline-flex px-1.5 py-0.5 text-[11px] font-medium rounded ${
                                 user.status === 'active' ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-muted-foreground'
                               }`}>
                                 {user.status}
                               </span>
                             </div>
-                            <div className="grid grid-cols-2 gap-1 text-[10px]">
+                            <div className="grid grid-cols-2 gap-1 text-[11px]">
                               <div>
                                 <span className="text-muted-foreground">{t('common.phone')}</span>
                                 <p className="font-mono text-muted-foreground">{user.phone || '-'}</p>
@@ -520,18 +520,18 @@ export default function SendMessagePage() {
                                 className="w-3 h-3 rounded border-gray-300 text-primary focus:ring-primary"
                               />
                             </th>
-                            <th className="px-2 py-1.5 text-left text-[9px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.name')}</th>
-                            <th className="px-2 py-1.5 text-left text-[9px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden sm:table-cell">{t('common.username')}</th>
-                            <th className="px-2 py-1.5 text-left text-[9px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.phone')}</th>
-                            <th className="px-2 py-1.5 text-left text-[9px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden md:table-cell">{t('common.profile')}</th>
-                            <th className="px-2 py-1.5 text-left text-[9px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden lg:table-cell">ODP</th>
-                            <th className="px-2 py-1.5 text-left text-[9px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.status')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.name')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden sm:table-cell">{t('common.username')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.phone')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden md:table-cell">{t('common.profile')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden lg:table-cell">ODP</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.status')}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
                           {users.length === 0 ? (
                             <tr>
-                              <td colSpan={7} className="px-2 py-6 text-center text-[10px] text-muted-foreground">{t('whatsapp.noUsersFound')}</td>
+                              <td colSpan={7} className="px-2 py-6 text-center text-[11px] text-muted-foreground">{t('whatsapp.noUsersFound')}</td>
                             </tr>
                           ) : (
                             users.map((user) => (
@@ -544,21 +544,21 @@ export default function SendMessagePage() {
                                     className="w-3 h-3 rounded border-gray-300 text-primary focus:ring-primary"
                                   />
                                 </td>
-                                <td className="px-2 py-1 text-[10px] font-medium text-foreground">{user.name}</td>
-                                <td className="px-2 py-1 text-[10px] text-muted-foreground dark:text-muted-foreground hidden sm:table-cell">{user.username}</td>
-                                <td className="px-2 py-1 text-[10px] text-muted-foreground dark:text-muted-foreground font-mono">{user.phone || '-'}</td>
-                                <td className="px-2 py-1 text-[10px] text-muted-foreground dark:text-muted-foreground hidden md:table-cell">{user.profile?.name || '-'}</td>
+                                <td className="px-2 py-1 text-[11px] font-medium text-foreground">{user.name}</td>
+                                <td className="px-2 py-1 text-[11px] text-muted-foreground dark:text-muted-foreground hidden sm:table-cell">{user.username}</td>
+                                <td className="px-2 py-1 text-[11px] text-muted-foreground dark:text-muted-foreground font-mono">{user.phone || '-'}</td>
+                                <td className="px-2 py-1 text-[11px] text-muted-foreground dark:text-muted-foreground hidden md:table-cell">{user.profile?.name || '-'}</td>
                                 <td className="px-2 py-1 hidden lg:table-cell">
                                   {user.odpAssignment ? (
-                                    <span className="text-[9px] text-muted-foreground dark:text-muted-foreground">
+                                    <span className="text-[11px] text-muted-foreground dark:text-muted-foreground">
                                       {user.odpAssignment.odp.name}
                                     </span>
                                   ) : (
-                                    <span className="text-[9px] text-muted-foreground">-</span>
+                                    <span className="text-[11px] text-muted-foreground">-</span>
                                   )}
                                 </td>
                                 <td className="px-2 py-1">
-                                  <span className={`inline-flex px-1 py-0.5 text-[9px] font-medium rounded ${
+                                  <span className={`inline-flex px-1 py-0.5 text-[11px] font-medium rounded ${
                                     user.status === 'active' ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-100 text-muted-foreground dark:bg-inputdark:text-muted-foreground'
                                   }`}>
                                     {user.status}
@@ -579,10 +579,10 @@ export default function SendMessagePage() {
             <div className="bg-card rounded-lg border border-border">
               <div className="px-3 py-2.5 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.broadcastMessage')}</h3>
-                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground mt-0.5">
+                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">
                   Variabel yang tersedia untuk broadcast:
                 </p>
-                <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[9px] text-muted-foreground dark:text-muted-foreground">
+                <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground dark:text-muted-foreground">
                   <div><code className="bg-muted px-1 rounded">{'{{customerName}}'}</code> atau <code className="bg-muted px-1 rounded">{'{{name}}'}</code></div>
                   <div><code className="bg-muted px-1 rounded">{'{{username}}'}</code></div>
                   <div><code className="bg-muted px-1 rounded">{'{{profileName}}'}</code> atau <code className="bg-muted px-1 rounded">{'{{paket}}'}</code></div>
@@ -594,7 +594,7 @@ export default function SendMessagePage() {
                   <div><code className="bg-muted px-1 rounded">{'{{companyPhone}}'}</code></div>
                   <div><code className="bg-muted px-1 rounded">{'{{companyAddress}}'}</code></div>
                 </div>
-                <div className="mt-2 p-2 bg-warning/10 border border-warning/30 rounded text-[9px] text-yellow-800 dark:text-yellow-200">
+                <div className="mt-2 p-2 bg-warning/10 border border-warning/30 rounded text-[11px] text-yellow-800 dark:text-yellow-200">
                   <p className="font-medium mb-1">Catatan Penting:</p>
                   <p>Variabel invoice seperti <code className="bg-warning/20 dark:bg-yellow-800 px-1 rounded">{'{{invoiceNumber}}'}</code>, <code className="bg-warning/20 dark:bg-yellow-800 px-1 rounded">{'{{amount}}'}</code>, <code className="bg-warning/20 dark:bg-yellow-800 px-1 rounded">{'{{dueDate}}'}</code>, <code className="bg-warning/20 dark:bg-yellow-800 px-1 rounded">{'{{paymentLink}}'}</code> TIDAK tersedia di broadcast manual.</p>
                   <p className="mt-1">Untuk mengirim pesan invoice, gunakan fitur <strong>WhatsApp Notifications</strong> yang otomatis mengirim saat invoice dibuat.</p>
@@ -602,10 +602,10 @@ export default function SendMessagePage() {
               </div>
               <div className="p-3 space-y-3">
                 <div>
-                  <label className="block text-[10px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wider mb-1">{t('whatsapp.loadFromTemplate')}</label>
+                  <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground uppercase tracking-wide mb-1">{t('whatsapp.loadFromTemplate')}</label>
                   <select
                     onChange={(e) => e.target.value && loadTemplate(e.target.value)}
-                    className="w-full h-7 px-2 text-[10px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
+                    className="w-full h-7 px-2 text-[11px] bg-card border border-border rounded focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
                   >
                     <option value="">{t('whatsapp.selectTemplate')}</option>
                     {templates.map((template) => (
@@ -621,7 +621,7 @@ export default function SendMessagePage() {
                   rows={6}
                   className="w-full px-2.5 py-2 text-xs bg-card border border-border rounded-md focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground resize-none"
                 />
-                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">{broadcastMessage.length} {t('whatsapp.characters')}</p>
+                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{broadcastMessage.length} {t('whatsapp.characters')}</p>
 
                 <button
                   onClick={handleBroadcast}
@@ -648,19 +648,19 @@ export default function SendMessagePage() {
 
                 {broadcastResult && (
                   <div className="p-2.5 bg-primary/10 rounded-lg border border-primary/30">
-                    <p className="text-[10px] font-medium text-blue-900 dark:text-blue-100 mb-1.5">{t('whatsapp.broadcastSummary')}:</p>
+                    <p className="text-[11px] font-medium text-blue-900 dark:text-blue-100 mb-1.5">{t('whatsapp.broadcastSummary')}:</p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                       <div>
                         <p className="text-lg font-bold text-foreground">{broadcastResult.total}</p>
-                        <p className="text-[9px] text-muted-foreground">{t('common.total')}</p>
+                        <p className="text-[11px] text-muted-foreground">{t('common.total')}</p>
                       </div>
                       <div>
                         <p className="text-lg font-bold text-success">{broadcastResult.successCount}</p>
-                        <p className="text-[9px] text-muted-foreground">{t('whatsapp.success')}</p>
+                        <p className="text-[11px] text-muted-foreground">{t('whatsapp.success')}</p>
                       </div>
                       <div>
                         <p className="text-lg font-bold text-destructive">{broadcastResult.failCount}</p>
-                        <p className="text-[9px] text-muted-foreground">{t('whatsapp.failed')}</p>
+                        <p className="text-[11px] text-muted-foreground">{t('whatsapp.failed')}</p>
                       </div>
                     </div>
                   </div>

@@ -519,7 +519,7 @@ export default function OLTsPage() {
           </button>
           <button
             onClick={() => { resetForm(); setEditingOlt(null); setIsDialogOpen(true); }}
-            className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:bg-brand-600 text-white rounded"
+            className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded"
           >
             <Plus className="h-3 w-3 mr-1" />
             {t('olt.add')}
@@ -532,7 +532,7 @@ export default function OLTsPage() {
         <div className="bg-card rounded-lg border border-border p-3 sm:p-4 min-w-0">
           <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1">
             <div>
-              <p className="text-[10px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.total')} {t('nav.olt')}</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.total')} {t('nav.olt')}</p>
               <p className="text-xl font-bold text-brand-500">{olts.length}</p>
             </div>
             <Server className="h-5 w-5 text-brand-500" />
@@ -541,7 +541,7 @@ export default function OLTsPage() {
         <div className="bg-card rounded-lg border border-border p-3 sm:p-4 min-w-0">
           <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1">
             <div>
-              <p className="text-[10px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.active')}</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.active')}</p>
               <p className="text-xl font-bold text-green-600">
                 {olts.filter(o => o.status === 'active').length}
               </p>
@@ -552,7 +552,7 @@ export default function OLTsPage() {
         <div className="bg-card rounded-lg border border-border p-3 sm:p-4 min-w-0">
           <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1">
             <div>
-              <p className="text-[10px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.total')} {t('nav.odp')}</p>
+              <p className="text-[11px] sm:text-xs text-gray-500 uppercase leading-tight">{t('common.total')} {t('nav.odp')}</p>
               <p className="text-xl font-bold text-blue-600">
                 {olts.reduce((sum, o) => sum + (o._count?.odps || 0), 0)}
               </p>
@@ -564,28 +564,28 @@ export default function OLTsPage() {
 
       {/* Table - Desktop View */}
       <div className="hidden md:block bg-card rounded-lg border border-border overflow-hidden">
-        <div className="px-3 py-2 border-b dark:border-gray-800">
+        <div className="px-3 py-2 border-b dark:border-border">
           <span className="text-xs font-medium">{t('nav.olt')} {t('common.list')}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-muted/50">
               <tr>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase">{t('common.name')}</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase">{t('network.ipAddress')}</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden lg:table-cell">Username</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden lg:table-cell">Password</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden md:table-cell">Community</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden xl:table-cell">{t('common.location')}</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden xl:table-cell">{t('olt.followRoad')}</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden lg:table-cell">{t('nav.routers')}</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden xl:table-cell">Vendor / Model</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase">ONUs</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase">ONU Status</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden sm:table-cell">ODC</th>
-                <th className="px-3 py-2 text-left text-[10px] font-medium text-gray-500 uppercase hidden sm:table-cell">{t('nav.odp')}</th>
-                <th className="px-3 py-2 text-right text-[10px] font-medium text-gray-500 uppercase"></th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">{t('common.name')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">{t('network.ipAddress')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden lg:table-cell">Username</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden lg:table-cell">Password</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden md:table-cell">Community</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">Status</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden xl:table-cell">{t('common.location')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden xl:table-cell">{t('olt.followRoad')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden lg:table-cell">{t('nav.routers')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden xl:table-cell">Vendor / Model</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">ONUs</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">ONU Status</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden sm:table-cell">ODC</th>
+                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden sm:table-cell">{t('nav.odp')}</th>
+                <th className="px-3 py-2 text-right text-[11px] font-medium text-gray-500 uppercase"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -628,33 +628,33 @@ export default function OLTsPage() {
                       {status ? (
                         <div className="flex flex-col gap-1">
                           {status.online ? (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 inline-flex items-center gap-1">
+                            <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 inline-flex items-center gap-1">
                               🟢 Online
                             </span>
                           ) : (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 inline-flex items-center gap-1">
+                            <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 inline-flex items-center gap-1">
                               🔴 Offline
                             </span>
                           )}
                           {status.details && (
                             <div className="flex gap-1 flex-wrap">
                               {status.details.telnet && (
-                                <span className="text-[9px] px-1 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded" title="Telnet accessible">
+                                <span className="text-[11px] px-1 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded" title="Telnet accessible">
                                   TEL
                                 </span>
                               )}
                               {status.details.ssh && (
-                                <span className="text-[9px] px-1 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded" title="SSH accessible">
+                                <span className="text-[11px] px-1 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded" title="SSH accessible">
                                   SSH
                                 </span>
                               )}
                               {status.details.http && (
-                                <span className="text-[9px] px-1 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-primary rounded" title="HTTP accessible">
+                                <span className="text-[11px] px-1 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-primary rounded" title="HTTP accessible">
                                   HTTP
                                 </span>
                               )}
                               {status.details.icmp && (
-                                <span className="text-[9px] px-1 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded" title="ICMP ping">
+                                <span className="text-[11px] px-1 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded" title="ICMP ping">
                                   PING
                                 </span>
                               )}
@@ -662,7 +662,7 @@ export default function OLTsPage() {
                           )}
                         </div>
                       ) : (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600">⚪ Checking</span>
+                        <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600">⚪ Checking</span>
                       )}
                     </td>
                     <td className="px-3 py-2 text-xs text-gray-500 hidden lg:table-cell">
@@ -678,9 +678,9 @@ export default function OLTsPage() {
                     </td>
                     <td className="px-3 py-2 hidden xl:table-cell">
                       {olt.followRoad ? (
-                        <span className="px-1.5 py-0.5 text-[10px] bg-green-100 text-green-700 dark:bg-green-900/30 rounded font-medium">✓ Yes</span>
+                        <span className="px-1.5 py-0.5 text-[11px] bg-green-100 text-green-700 dark:bg-green-900/30 rounded font-medium">✓ Yes</span>
                       ) : (
-                        <span className="px-1.5 py-0.5 text-[10px] bg-gray-100 text-gray-600 dark:bg-gray-800 rounded">No</span>
+                        <span className="px-1.5 py-0.5 text-[11px] bg-gray-100 text-gray-600 dark:bg-gray-800 rounded">No</span>
                       )}
                     </td>
                     <td className="px-3 py-2 hidden lg:table-cell">
@@ -688,7 +688,7 @@ export default function OLTsPage() {
                         {olt.routers?.map((r, idx) => (
                           <span
                             key={r.id}
-                            className={`px-1.5 py-0.5 text-[9px] rounded ${
+                            className={`px-1.5 py-0.5 text-[11px] rounded ${
                               idx === 0
                                 ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30'
                                 : 'bg-gray-100 text-gray-600 dark:bg-gray-800'
@@ -698,26 +698,26 @@ export default function OLTsPage() {
                           </span>
                         ))}
                         {(!olt.routers || olt.routers.length === 0) && (
-                          <span className="text-[10px] text-gray-400">No router</span>
+                          <span className="text-[11px] text-gray-400">No router</span>
                         )}
                       </div>
                     </td>
                     <td className="px-3 py-2">
                       {(olt.vendor || olt.model) ? (
                         <div className="flex flex-col gap-0.5">
-                          <span className="text-[10px] font-medium text-muted-foreground">
+                          <span className="text-[11px] font-medium text-muted-foreground">
                             {olt.vendor?.toUpperCase()}
                           </span>
-                          <span className="text-[9px] text-muted-foreground">
+                          <span className="text-[11px] text-muted-foreground">
                             {olt.model}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[10px] text-gray-400">-</span>
+                        <span className="text-[11px] text-gray-400">-</span>
                       )}
                     </td>
                     <td className="px-3 py-2">
-                      <span className="px-1.5 py-0.5 text-[10px] bg-blue-100 text-blue-700 dark:bg-blue-900/30 rounded font-medium">
+                      <span className="px-1.5 py-0.5 text-[11px] bg-blue-100 text-blue-700 dark:bg-blue-900/30 rounded font-medium">
                         {olt._count?.olt_onu_status || 0} ONUs
                       </span>
                     </td>
@@ -728,7 +728,7 @@ export default function OLTsPage() {
                             {olt.onu_stats.online > 0 && (
                               <Link
                                 href={`/admin/network/onus?olt_id=${olt.id}&filter=online`}
-                                className="text-[9px] px-1.5 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
+                                className="text-[11px] px-1.5 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View online ONUs"
                               >
                                 🟢 {olt.onu_stats.online} Online
@@ -737,7 +737,7 @@ export default function OLTsPage() {
                             {olt.onu_stats.dying_gasp > 0 && (
                               <Link
                                 href={`/admin/network/onus?olt_id=${olt.id}&filter=dying_gasp`}
-                                className="text-[9px] px-1.5 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded font-medium hover:bg-yellow-200 dark:hover:bg-yellow-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
+                                className="text-[11px] px-1.5 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded font-medium hover:bg-yellow-200 dark:hover:bg-yellow-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View dying gasp ONUs"
                               >
                                 {olt.onu_stats.dying_gasp} Dying Gasp
@@ -746,7 +746,7 @@ export default function OLTsPage() {
                             {olt.onu_stats.los > 0 && (
                               <Link
                                 href={`/admin/network/onus?olt_id=${olt.id}&filter=los`}
-                                className="text-[9px] px-1.5 py-0.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 rounded font-medium hover:bg-orange-200 dark:hover:bg-orange-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
+                                className="text-[11px] px-1.5 py-0.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 rounded font-medium hover:bg-orange-200 dark:hover:bg-orange-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View LOS ONUs"
                               >
                                 {olt.onu_stats.los} LOS
@@ -755,7 +755,7 @@ export default function OLTsPage() {
                             {olt.onu_stats.unconfig > 0 && (
                               <Link
                                 href={`/admin/network/onus?olt_id=${olt.id}&filter=unconfig`}
-                                className="text-[9px] px-1.5 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-primary rounded font-medium hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
+                                className="text-[11px] px-1.5 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-primary rounded font-medium hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View unconfigured ONUs"
                               >
                                 {olt.onu_stats.unconfig} Unconfig
@@ -764,7 +764,7 @@ export default function OLTsPage() {
                             {olt.onu_stats.offline > 0 && (
                               <Link
                                 href={`/admin/network/onus?olt_id=${olt.id}&filter=offline`}
-                                className="text-[9px] px-1.5 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded font-medium hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
+                                className="text-[11px] px-1.5 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded font-medium hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View offline ONUs"
                               >
                                 🔴 {olt.onu_stats.offline} Offline
@@ -773,16 +773,16 @@ export default function OLTsPage() {
                           </div>
                         </div>
                       ) : (
-                        <span className="text-[10px] text-gray-400">-</span>
+                        <span className="text-[11px] text-gray-400">-</span>
                       )}
                     </td>
                     <td className="px-3 py-2 hidden sm:table-cell">
-                      <span className="px-1.5 py-0.5 text-[10px] bg-orange-100 text-orange-700 dark:bg-orange-900/30 rounded">
+                      <span className="px-1.5 py-0.5 text-[11px] bg-orange-100 text-orange-700 dark:bg-orange-900/30 rounded">
                         {olt._count?.odcs || 0} ODC
                       </span>
                     </td>
                     <td className="px-3 py-2 hidden sm:table-cell">
-                      <span className="px-1.5 py-0.5 text-[10px] bg-purple-100 text-purple-700 dark:bg-purple-900/30 rounded">
+                      <span className="px-1.5 py-0.5 text-[11px] bg-purple-100 text-purple-700 dark:bg-purple-900/30 rounded">
                         {olt._count?.odps || 0} ODPs
                       </span>
                     </td>
@@ -841,15 +841,15 @@ export default function OLTsPage() {
                 <div className="flex flex-col items-end gap-1 flex-shrink-0">
                   {oltStatusMap[olt.id] ? (
                     oltStatusMap[olt.id].online ? (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Online</span>
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Online</span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Offline</span>
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Offline</span>
                     )
                   ) : (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600">Cek…</span>
+                    <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600">Cek…</span>
                   )}
                   <span
-                    className={`px-2 py-0.5 text-[10px] rounded font-medium ${
+                    className={`px-2 py-0.5 text-[11px] rounded font-medium ${
                       olt.status === 'active'
                         ? 'bg-green-100 text-green-700 dark:bg-green-900/30'
                         : 'bg-red-100 text-red-700 dark:bg-red-900/30'
@@ -874,15 +874,15 @@ export default function OLTsPage() {
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded bg-blue-50 dark:bg-blue-900/20 py-1.5">
                     <div className="text-sm font-semibold text-blue-700 dark:text-blue-400">{olt._count?.olt_onu_status || 0}</div>
-                    <div className="text-[10px] uppercase text-gray-500">ONU</div>
+                    <div className="text-[11px] uppercase text-gray-500">ONU</div>
                   </div>
                   <div className="rounded bg-orange-50 dark:bg-orange-900/20 py-1.5">
                     <div className="text-sm font-semibold text-orange-700 dark:text-orange-400">{olt._count?.odcs || 0}</div>
-                    <div className="text-[10px] uppercase text-gray-500">ODC</div>
+                    <div className="text-[11px] uppercase text-gray-500">ODC</div>
                   </div>
                   <div className="rounded bg-purple-50 dark:bg-purple-900/20 py-1.5">
                     <div className="text-sm font-semibold text-purple-700 dark:text-purple-400">{olt._count?.odps || 0}</div>
-                    <div className="text-[10px] uppercase text-gray-500">{t('nav.odp')}</div>
+                    <div className="text-[11px] uppercase text-gray-500">{t('nav.odp')}</div>
                   </div>
                 </div>
               </div>
@@ -890,7 +890,7 @@ export default function OLTsPage() {
               {/* Credentials */}
               {(olt.username || olt.password || olt.snmpCommunity || olt.snmp_community) && (
                 <div className="mb-3 pb-3 border-b border-border">
-                  <div className="text-[10px] text-gray-400 uppercase mb-1">Credentials</div>
+                  <div className="text-[11px] text-gray-400 uppercase mb-1">Credentials</div>
                   <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                     {olt.username && (
                       <div>
@@ -917,7 +917,7 @@ export default function OLTsPage() {
               {/* Model / Vendor */}
               {(olt.vendor || olt.model) && (
               <div className="mb-3 pb-3 border-b border-border">
-                <div className="text-[10px] text-gray-400 uppercase mb-1">Vendor / Model</div>
+                <div className="text-[11px] text-gray-400 uppercase mb-1">Vendor / Model</div>
                   <div className="text-xs text-muted-foreground">
                     <span className="font-medium">{olt.vendor?.toUpperCase()}</span>
                     {olt.model && <span> · {olt.model}</span>}
@@ -928,7 +928,7 @@ export default function OLTsPage() {
               {/* ONU Status - Clickable badges */}
               {olt.onu_stats && (olt.onu_stats.online > 0 || olt.onu_stats.dying_gasp > 0 || olt.onu_stats.los > 0 || olt.onu_stats.unconfig > 0 || olt.onu_stats.offline > 0) && (
                 <div className="mb-3 pb-3 border-b border-border">
-                  <div className="text-[10px] text-gray-400 uppercase mb-1">ONU Status</div>
+                  <div className="text-[11px] text-gray-400 uppercase mb-1">ONU Status</div>
                   <div className="flex flex-wrap gap-1.5">
                     {olt.onu_stats.online > 0 && (
                       <Link
@@ -982,7 +982,7 @@ export default function OLTsPage() {
               {/* Routers */}
               {olt.routers && olt.routers.length > 0 && (
                 <div className="mb-3 pb-3 border-b border-border">
-                  <div className="text-[10px] text-gray-400 uppercase mb-1">{t('nav.routers')}</div>
+                  <div className="text-[11px] text-gray-400 uppercase mb-1">{t('nav.routers')}</div>
                   <div className="flex flex-wrap gap-1">
                     {olt.routers.map((r, idx) => (
                       <span
@@ -1033,10 +1033,10 @@ export default function OLTsPage() {
       {isDialogOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto">
-            <div className="px-4 py-3 border-b dark:border-gray-800 flex items-center justify-between">
+            <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold">{editingOlt ? t('olt.edit') : t('olt.add')}</h2>
-                <p className="text-[10px] text-gray-500">{t('olt.subtitle')}</p>
+                <p className="text-[11px] text-gray-500">{t('olt.subtitle')}</p>
               </div>
               <button
                 onClick={() => { setIsDialogOpen(false); setEditingOlt(null); resetForm(); }}
@@ -1048,7 +1048,7 @@ export default function OLTsPage() {
             <form onSubmit={handleSubmit} className="p-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('olt.name')} *</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('olt.name')} *</label>
                   <input
                     type="text"
                     value={formData.name}
@@ -1059,7 +1059,7 @@ export default function OLTsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('network.ipAddress')} *</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('network.ipAddress')} *</label>
                   <input
                     type="text"
                     value={formData.ipAddress}
@@ -1073,7 +1073,7 @@ export default function OLTsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('olt.vendor')} *</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('olt.vendor')} *</label>
                   <select
                     value={formData.vendor}
                     onChange={(e) => setFormData({ ...formData, vendor: e.target.value, model: '' })}
@@ -1096,7 +1096,7 @@ export default function OLTsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('olt.model')} *</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('olt.model')} *</label>
                   {formData.vendor && VENDOR_MODELS[formData.vendor] ? (
                     <select
                       value={formData.model}
@@ -1122,13 +1122,13 @@ export default function OLTsPage() {
                     />
                   )}
                   {formData.vendor && formData.model && VENDOR_MODELS[formData.vendor] && (
-                    <p className="text-[9px] text-brand-500 mt-0.5">
+                    <p className="text-[11px] text-brand-500 mt-0.5">
                       PON: {VENDOR_MODELS[formData.vendor].find((m) => m.value === formData.model)?.ponType ?? ''}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">Firmware Version</label>
+                  <label className="block text-[11px] font-medium mb-1">Firmware Version</label>
                   <input
                     type="text"
                     value={formData.firmwareVersion}
@@ -1136,14 +1136,14 @@ export default function OLTsPage() {
                     placeholder="e.g. V2.1.0 atau V2.2.0"
                     className="w-full px-2 py-1.5 text-xs border dark:border-gray-700 rounded dark:bg-gray-800"
                   />
-                  <p className="text-[9px] text-gray-400 mt-0.5">Penting untuk ZTE C320: V2.1 vs V2.2 menentukan OID yang digunakan</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5">Penting untuk ZTE C320: V2.1 vs V2.2 menentukan OID yang digunakan</p>
                 </div>
               </div>
 
               {/* Model Profile Helper */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('network.username')}</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('network.username')}</label>
                   <input
                     type="text"
                     value={formData.username}
@@ -1153,7 +1153,7 @@ export default function OLTsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('network.password')}</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('network.password')}</label>
                   <input
                     type="password"
                     value={formData.password}
@@ -1166,7 +1166,7 @@ export default function OLTsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('olt.snmpCommunityRead')}</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('olt.snmpCommunityRead')}</label>
                   <input
                     type="text"
                     autoComplete="off"
@@ -1177,7 +1177,7 @@ export default function OLTsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">{t('olt.snmpCommunityWrite')}</label>
+                  <label className="block text-[11px] font-medium mb-1">{t('olt.snmpCommunityWrite')}</label>
                   <input
                     type="password"
                     autoComplete="new-password"
@@ -1187,7 +1187,7 @@ export default function OLTsPage() {
                     placeholder={editingOlt?.hasSnmpWriteCommunity ? t('olt.snmpWriteSaved') : '••••••••'}
                     className="w-full px-2 py-1.5 text-xs border dark:border-gray-700 rounded dark:bg-gray-800 disabled:opacity-50"
                   />
-                  <p className="text-[9px] text-muted-foreground mt-0.5">{t('olt.snmpWriteHint')}</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">{t('olt.snmpWriteHint')}</p>
                   {editingOlt?.hasSnmpWriteCommunity && (
                     <label className="mt-1 flex items-center gap-1.5 cursor-pointer">
                       <input
@@ -1196,7 +1196,7 @@ export default function OLTsPage() {
                         onChange={(e) => setFormData({ ...formData, clearSnmpWriteCommunity: e.target.checked, snmpWriteCommunity: '' })}
                         className="w-4 h-4 rounded accent-brand-500"
                       />
-                      <span className="text-[10px]">{t('olt.snmpWriteClear')}</span>
+                      <span className="text-[11px]">{t('olt.snmpWriteClear')}</span>
                     </label>
                   )}
                 </div>
@@ -1234,7 +1234,7 @@ export default function OLTsPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-medium mb-1">SNMP Port</label>
+                <label className="block text-[11px] font-medium mb-1">SNMP Port</label>
                 <NumberInput
                   type="number"
                   min="1"
@@ -1248,7 +1248,7 @@ export default function OLTsPage() {
 
               {formData.vendor === 'hioso' && (
                 <div>
-                  <label className="block text-[10px] font-medium mb-1">Port Web OLT</label>
+                  <label className="block text-[11px] font-medium mb-1">Port Web OLT</label>
                   <NumberInput
                     type="number"
                     min="1"
@@ -1263,12 +1263,12 @@ export default function OLTsPage() {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[10px] font-medium">{t('common.location')} (GPS) *</label>
+                  <label className="text-[11px] font-medium">{t('common.location')} (GPS) *</label>
                   <div className="flex gap-1">
                     <button
                       type="button"
                       onClick={() => setShowMapPicker(true)}
-                      className="inline-flex items-center px-2 py-0.5 text-[10px] bg-brand-500 text-white rounded"
+                      className="inline-flex items-center px-2 py-0.5 text-[11px] bg-brand-500 text-white rounded"
                     >
                       <Map className="h-2.5 w-2.5 mr-1" />
                       {t('common.openMap')}
@@ -1304,7 +1304,7 @@ export default function OLTsPage() {
                           { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
                         );
                       }}
-                      className="inline-flex items-center px-2 py-0.5 text-[10px] bg-success text-success-foreground rounded"
+                      className="inline-flex items-center px-2 py-0.5 text-[11px] bg-success text-success-foreground rounded"
                     >
                       <MapPin className="h-2.5 w-2.5 mr-1" />
                       {t('common.autoGPS')}
@@ -1334,7 +1334,7 @@ export default function OLTsPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-medium mb-1">{t('common.status')}</label>
+                <label className="block text-[11px] font-medium mb-1">{t('common.status')}</label>
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value })}
@@ -1347,12 +1347,12 @@ export default function OLTsPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-medium mb-1">
+                <label className="block text-[11px] font-medium mb-1">
                   {t('olt.uploadRouters')}
                 </label>
                 <div className="border dark:border-gray-700 rounded p-2 max-h-32 overflow-y-auto space-y-1">
                   {routers.length === 0 ? (
-                    <p className="text-[10px] text-gray-400">No routers available</p>
+                    <p className="text-[11px] text-gray-400">No routers available</p>
                   ) : (
                     routers.map((router) => (
                       <label
@@ -1367,24 +1367,24 @@ export default function OLTsPage() {
                         />
                         <RouterIcon className="h-3 w-3 text-gray-500" />
                         <span className="text-xs">{router.name}</span>
-                        <span className="text-[10px] text-gray-400">({router.ipAddress})</span>
+                        <span className="text-[11px] text-gray-400">({router.ipAddress})</span>
                       </label>
                     ))
                   )}
                 </div>
-                <p className="text-[9px] text-gray-500 mt-1">
+                <p className="text-[11px] text-gray-500 mt-1">
                   First selected = Primary uplink
                 </p>
               </div>
 
               <ToggleRow checked={formData.followRoad} onCheckedChange={(v) => setFormData({ ...formData, followRoad: v })} label="Follow road path on map" />
 
-              <div className="flex justify-end gap-2 pt-3 border-t dark:border-gray-800">
+              <div className="flex justify-end gap-2 pt-3 border-t dark:border-border">
                 <button
                   type="button"
                   onClick={handleTestConnection}
                   disabled={testingConnection || !formData.ipAddress}
-                  className="px-3 py-1.5 text-xs bg-brand-500 hover:bg-brand-600 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   {testingConnection ? (
                     <>
@@ -1412,7 +1412,7 @@ export default function OLTsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 text-xs bg-brand-500 hover:bg-brand-600 text-white rounded"
+                  className="px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded"
                 >
                   {editingOlt ? 'Update' : 'Create'}
                 </button>
@@ -1441,7 +1441,7 @@ export default function OLTsPage() {
       {isImportDialogOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-card rounded-lg w-full max-w-md border border-border">
-            <div className="p-4 border-b dark:border-gray-800 flex items-center justify-between">
+            <div className="p-4 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold">Import OLT from Excel</h2>
               <button
                 onClick={() => setIsImportDialogOpen(false)}
@@ -1457,14 +1457,14 @@ export default function OLTsPage() {
                 </p>
                 <button
                   onClick={handleDownloadTemplate}
-                  className="w-full inline-flex items-center justify-center px-3 py-2 text-xs bg-brand-500 hover:bg-brand-600 text-white rounded"
+                  className="w-full inline-flex items-center justify-center px-3 py-2 text-xs bg-brand-500 hover:brightness-110 text-white rounded"
                 >
                   <Download className="h-3 w-3 mr-2" />
                   Download Template Excel
                 </button>
               </div>
 
-              <div className="border-t dark:border-gray-800 pt-4">
+              <div className="border-t dark:border-border pt-4">
                 <label className="block text-xs font-medium mb-2">Upload Excel File</label>
                 <input
                   ref={fileInputRef}
@@ -1483,10 +1483,10 @@ export default function OLTsPage() {
               </div>
 
               <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3">
-                <p className="text-[10px] text-yellow-800 dark:text-yellow-200 font-medium mb-1">
+                <p className="text-[11px] text-yellow-800 dark:text-yellow-200 font-medium mb-1">
                   Important Notes:
                 </p>
-                <ul className="text-[10px] text-yellow-700 dark:text-yellow-300 space-y-1 list-disc list-inside">
+                <ul className="text-[11px] text-yellow-700 dark:text-yellow-300 space-y-1 list-disc list-inside">
                   <li>Type must be: huawei, zte, fiberhome, nokia, or other</li>
                   <li>IP address must be unique and valid format</li>
                   <li>Coordinates are optional (latitude: -90 to 90, longitude: -180 to 180)</li>

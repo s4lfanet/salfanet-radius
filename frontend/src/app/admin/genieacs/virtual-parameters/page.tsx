@@ -295,7 +295,7 @@ export default function VirtualParametersPage() {
                   <div className="flex items-start justify-between mb-2 min-w-0">
                     <div className="flex-1 min-w-0">
                       <span className="text-sm font-semibold text-foreground">{vp.name}</span>
-                      <span className={`ml-2 px-2 py-0.5 text-[10px] rounded-full font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-gray-300"}`}>
+                      <span className={`ml-2 px-2 py-0.5 text-[11px] rounded-full font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-gray-300"}`}>
                         {vp.isActive ? t('genieacs.activeCount').charAt(0).toUpperCase() + t('genieacs.activeCount').slice(1) : t('genieacs.inactiveCount').charAt(0).toUpperCase() + t('genieacs.inactiveCount').slice(1)}
                       </span>
                     </div>
@@ -453,17 +453,17 @@ export default function VirtualParametersPage() {
                     <div className="mt-2 p-2 bg-muted/50 dark:bg-card/50 rounded border border-border space-y-2">
                       <div>
                         <p className="font-semibold text-foreground">1. Uptime (detik):</p>
-                        <pre className="text-[10px] overflow-x-auto text-brand-500/80">{`let uptime = declare("Device.DeviceInfo.UpTime", {value: Date.now()}).value[0];
+                        <pre className="text-[11px] overflow-x-auto text-brand-500/80">{`let uptime = declare("Device.DeviceInfo.UpTime", {value: Date.now()}).value[0];
 return Math.floor((Date.now() - Date.parse(uptime)) / 1000);`}</pre>
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">2. Signal Strength:</p>
-                        <pre className="text-[10px] overflow-x-auto text-brand-500/80">{`let rx = declare("Device.X_HW_WebPonInfo.RxPower", {value: 0}).value[0];
+                        <pre className="text-[11px] overflow-x-auto text-brand-500/80">{`let rx = declare("Device.X_HW_WebPonInfo.RxPower", {value: 0}).value[0];
 return parseFloat(rx) || 0;`}</pre>
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">3. PPPoE Username:</p>
-                        <pre className="text-[10px] overflow-x-auto text-brand-500/80">{`let user = declare("Device.PPP.Interface.1.Username", {value: ""}).value[0];
+                        <pre className="text-[11px] overflow-x-auto text-brand-500/80">{`let user = declare("Device.PPP.Interface.1.Username", {value: ""}).value[0];
 return user || "N/A";`}</pre>
                       </div>
                     </div>
@@ -528,7 +528,7 @@ return user || "N/A";`}</pre>
                         onChange={(e) => setForm({ ...form, displayOrder: parseInt(e.target.value) || 0 })}
                         placeholder="0"
                       />
-                      <p className="text-[10px] text-muted-foreground mt-0.5">{t('genieacs.displayOrderHint')}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">{t('genieacs.displayOrderHint')}</p>
                     </div>
                   </div>
 
@@ -569,7 +569,7 @@ return user || "N/A";`}</pre>
                       onChange={(e) => setForm({ ...form, category: e.target.value })}
                       placeholder="Network, System, Performance, etc"
                     />
-                    <p className="text-[10px] text-muted-foreground mt-0.5">{t('genieacs.categoryHint')}</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{t('genieacs.categoryHint')}</p>
                   </div>
 
                   <div>
@@ -581,7 +581,7 @@ return user || "N/A";`}</pre>
                       className="font-mono"
                       placeholder="Signal, Wifi, Activity, etc"
                     />
-                    <p className="text-[10px] text-muted-foreground mt-0.5">{t('genieacs.iconHint')}</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{t('genieacs.iconHint')}</p>
                   </div>
 
                   <label className="inline-flex items-center gap-2 text-sm text-foreground cursor-pointer">
@@ -596,7 +596,7 @@ return user || "N/A";`}</pre>
 
                   <div className="bg-brand-500/10 border border-brand-500/30 rounded-lg p-3">
                     <p className="text-xs font-semibold text-brand-500 mb-1"><Palette className="w-3.5 h-3.5 inline mr-1" />{t('genieacs.displayOptions')}</p>
-                    <ul className="text-[10px] text-brand-500/80 space-y-0.5">
+                    <ul className="text-[11px] text-brand-500/80 space-y-0.5">
                       <li><strong>Card:</strong> {t('genieacs.cardDesc')}</li>
                       <li><strong>Badge:</strong> {t('genieacs.badgeDesc')}</li>
                       <li><strong>Meter:</strong> {t('genieacs.meterDesc')}</li>

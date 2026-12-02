@@ -88,13 +88,13 @@ function TwoFactorForm() {
           <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-white to-pink-500 drop-">
             {companyName}
           </h1>
-          <p className="text-sm text-primary dark:text-brand-500 mt-2 font-mono uppercase tracking-widest">
+          <p className="text-sm text-primary dark:text-brand-500 mt-2 font-mono uppercase tracking-wide">
             Two-Factor Authentication
           </p>
         </div>
 
         {/* 2FA Form */}
-        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/80 dark:to-slate-900/80 rounded-3xl border-2 border-border dark:border-border shadow-xl dark: p-8">
+        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/80 dark:to-slate-900/80 rounded-3xl border border-border dark:border-border shadow-xl dark: p-8">
           {/* Info box */}
           <div className="mb-6 p-4 bg-primary/10 dark:bg-brand-500/10 border border-primary/30 dark:border-brand-500/30 rounded-xl">
             <div className="flex items-start gap-3">
@@ -106,14 +106,14 @@ function TwoFactorForm() {
           </div>
 
           {error && (
-            <div className="mb-5 p-4 bg-red-500/10 border-2 border-red-500/40 rounded-xl">
+            <div className="mb-5 p-4 bg-red-500/10 border border-red-500/40 rounded-xl">
               <p className="text-sm text-red-600 dark:text-red-400 text-center font-medium">{error}</p>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-primary dark:text-brand-500 mb-2 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-primary dark:text-brand-500 mb-2 uppercase tracking-wide">
                 Authenticator Code
               </label>
               <div className="relative">
@@ -128,7 +128,7 @@ function TwoFactorForm() {
                   value={code}
                   onChange={e => handleCodeChange(e.target.value)}
                   placeholder="000 000"
-                  className="w-full bg-background dark:bg-slate-900/80 border-2 border-border dark:border-border rounded-xl px-4 py-3.5 pl-12 text-foreground dark:text-white placeholder-muted-foreground dark:placeholder-slate-500 focus:border-primary dark:focus:border-brand-500 focus:outline-none dark:focus: transition text-2xl font-mono tracking-[0.5em] text-center"
+                  className="w-full bg-background dark:bg-slate-900/80 border border-border dark:border-border rounded-xl px-4 py-3.5 pl-12 text-foreground dark:text-white placeholder-muted-foreground dark:placeholder-slate-500 focus:border-primary dark:focus:border-brand-500 focus:outline-none dark:focus: transition text-2xl font-mono tracking-[0.5em] text-center"
                 />
               </div>
               <p className="text-xs text-muted-foreground mt-2 text-center">Code is valid for 30 seconds</p>

@@ -195,7 +195,7 @@ export default function RadiusConfigPage() {
                                 {expandedGroups[group.id] && (
                                     <div className="ml-2 pl-2 border-l border-border space-y-0.5">
                                         {group.files.length === 0 ? (
-                                            <div className="px-2 py-1 text-[10px] text-muted-foreground italic">
+                                            <div className="px-2 py-1 text-[11px] text-muted-foreground italic">
                                                 Empty
                                             </div>
                                         ) : (
@@ -220,7 +220,7 @@ export default function RadiusConfigPage() {
                                                     <FileCode className="w-3 h-3 flex-shrink-0" />
                                                     <span className="truncate">{file.name}</span>
                                                     {file.type === 'link' && (
-                                                        <span className="ml-auto text-[9px] px-1 bg-muted rounded text-muted-foreground">link</span>
+                                                        <span className="ml-auto text-[11px] px-1 bg-muted rounded text-muted-foreground">link</span>
                                                     )}
                                                 </button>
                                             ))
@@ -256,7 +256,7 @@ export default function RadiusConfigPage() {
                             <button
                                 onClick={handleSave}
                                 disabled={!hasChanges || loadingFile || saving || !selectedFile}
-                                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-colors disabled:opacity-50 ${hasChanges
+                                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wide rounded-lg transition-colors disabled:opacity-50 ${hasChanges
                                         ? 'bg-primary text-primary-foreground hover:bg-primary/90 '
                                         : 'bg-muted text-muted-foreground'
                                     }`}
@@ -294,7 +294,7 @@ export default function RadiusConfigPage() {
                     </div>
 
                     {/* Footer Status */}
-                    <div className="px-3 py-1.5 border-t border-border bg-muted/20 flex items-center justify-between text-[10px] text-muted-foreground">
+                    <div className="px-3 py-1.5 border-t border-border bg-muted/20 flex items-center justify-between text-[11px] text-muted-foreground">
                         <div className="flex items-center gap-2">
                             {hasChanges ? (
                                 <span className="text-amber-500 flex items-center gap-1 font-bold">

@@ -87,7 +87,7 @@ export default function PaymentPage() {
       OVERDUE: 'bg-red-500/20 text-cyber-pink border border-red-500/40'
     };
     const icons: Record<string, React.ReactNode> = { PAID: <CheckCircle className="w-3 h-3" />, PENDING: <Clock className="w-3 h-3" />, OVERDUE: <AlertCircle className="w-3 h-3" /> };
-    return <span className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold rounded-lg ${styles[status] || 'bg-gray-100'}`}>{icons[status]} {status}</span>;
+    return <span className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-lg ${styles[status] || 'bg-gray-100'}`}>{icons[status]} {status}</span>;
   };
 
   const handlePayment = async (gateway: string, paymentMethod?: string) => {
@@ -122,7 +122,7 @@ export default function PaymentPage() {
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-red-500/20 rounded-full blur-3xl"></div>
       </div>
-      <div className="relative z-10 bg-muted/80 rounded-2xl border-2 border-red-500/50 p-6 max-w-sm w-full text-center ">
+      <div className="relative z-10 bg-muted/80 rounded-2xl border border-red-500/50 p-6 max-w-sm w-full text-center ">
         <AlertCircle className="w-12 h-12 text-cyber-pink mx-auto mb-3 drop-" />
         <h2 className="text-base font-bold text-white mb-1">Tagihan Tidak Ditemukan</h2>
         <p className="text-xs text-muted-foreground/70">{error || 'Link pembayaran tidak valid atau sudah kadaluarsa.'}</p>
@@ -136,8 +136,8 @@ export default function PaymentPage() {
         <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-green-500/20 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
       </div>
-      <div className="relative z-10 bg-muted/80 rounded-2xl border-2 border-green-500/50 p-6 max-w-sm w-full text-center ">
-        <div className="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-green-500/50 ">
+      <div className="relative z-10 bg-muted/80 rounded-2xl border border-green-500/50 p-6 max-w-sm w-full text-center ">
+        <div className="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/50 ">
           <CheckCircle className="w-7 h-7 text-green-500 drop-" />
         </div>
         <h2 className="text-base font-bold text-white mb-1">Pembayaran Diterima</h2>
@@ -188,7 +188,7 @@ export default function PaymentPage() {
 
             {/* Customer Info */}
             <div>
-              <p className="text-[10px] font-bold text-brand-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+              <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide mb-2 flex items-center gap-2">
                 <span className="w-6 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Informasi Pelanggan
               </p>
@@ -248,7 +248,7 @@ export default function PaymentPage() {
                       <div className="text-right">
                         <p className="font-semibold text-white">{invoice.user.profile.name}</p>
                         {(invoice.user.profile.downloadSpeed > 0) && (
-                          <p className="text-[10px] text-brand-500/70 flex items-center justify-end gap-1"><Zap className="w-2.5 h-2.5" />{invoice.user.profile.downloadSpeed}M / {invoice.user.profile.uploadSpeed}M</p>
+                          <p className="text-[11px] text-brand-500/70 flex items-center justify-end gap-1"><Zap className="w-2.5 h-2.5" />{invoice.user.profile.downloadSpeed}M / {invoice.user.profile.uploadSpeed}M</p>
                         )}
                       </div>
                     </div>
@@ -257,7 +257,7 @@ export default function PaymentPage() {
                   <div className="flex justify-between items-center text-xs gap-2">
                     <span className="text-muted-foreground/60 flex items-center gap-1.5 shrink-0"><CreditCard className="w-3 h-3 text-brand-500" />Tipe</span>
                     <div className="flex items-center gap-1.5">
-                      <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                      <span className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
                         invoice.user?.subscriptionType === 'PREPAID'
                           ? 'bg-pink-500/20 text-pink-500 border border-pink-500/30'
                           : 'bg-brand-500/15 text-brand-500 border border-brand-500/30'
@@ -277,18 +277,18 @@ export default function PaymentPage() {
 
             {/* Amount */}
             <div className="salfanet-featured bg-card rounded-xl p-5 text-center border border-border">
-              <p className="text-[10px] text-muted-foreground/60 mb-1">Total Tagihan</p>
+              <p className="text-[11px] text-muted-foreground/60 mb-1">Total Tagihan</p>
               <p className="text-3xl font-bold text-brand-500 drop-">{formatCurrency(invoice.amount)}</p>
             </div>
 
             {/* Dates */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="bg-card/50 rounded-xl p-3">
-                <p className="text-[10px] text-muted-foreground/60 mb-0.5 flex items-center gap-1"><Calendar className="w-3 h-3 text-primary" />Tanggal Terbit</p>
+                <p className="text-[11px] text-muted-foreground/60 mb-0.5 flex items-center gap-1"><Calendar className="w-3 h-3 text-primary" />Tanggal Terbit</p>
                 <p className="text-xs font-medium text-white">{formatDate(invoice.createdAt)}</p>
               </div>
               <div className="bg-card/50 rounded-xl p-3">
-                <p className="text-[10px] text-muted-foreground/60 mb-0.5 flex items-center gap-1"><Calendar className="w-3 h-3 text-brand-500" />Jatuh Tempo</p>
+                <p className="text-[11px] text-muted-foreground/60 mb-0.5 flex items-center gap-1"><Calendar className="w-3 h-3 text-brand-500" />Jatuh Tempo</p>
                 <p className="text-xs font-medium text-white">{formatDate(invoice.dueDate)}</p>
               </div>
             </div>
@@ -300,7 +300,7 @@ export default function PaymentPage() {
                   <AlertCircle className="w-4 h-4 text-cyber-pink mt-0.5 flex-shrink-0" />
                   <div>
                     <p className="text-xs font-bold text-cyber-pink">Pembayaran Terlambat</p>
-                    <p className="text-[10px] text-cyber-pink/80 mt-0.5">Segera lakukan pembayaran.</p>
+                    <p className="text-[11px] text-cyber-pink/80 mt-0.5">Segera lakukan pembayaran.</p>
                   </div>
                 </div>
               </div>
@@ -330,13 +330,13 @@ export default function PaymentPage() {
                   </div>
                   <div className="text-left">
                     <p className="text-xs font-bold text-white">QRIS Mandiri</p>
-                    <p className="text-[10px] text-muted-foreground/60">Scan QR - tanpa biaya gateway</p>
+                    <p className="text-[11px] text-muted-foreground/60">Scan QR - tanpa biaya gateway</p>
                   </div>
                 </div>
                 {processing ? (
                   <Loader2 className="w-4 h-4 animate-spin text-brand-500" />
                 ) : (
-                  <span className="text-[10px] text-brand-500 font-medium">Bayar QR →</span>
+                  <span className="text-[11px] text-brand-500 font-medium">Bayar QR →</span>
                 )}
               </button>
             )}
@@ -361,7 +361,7 @@ export default function PaymentPage() {
                     if (duitkuMethods.length > 0) {
                       return (
                         <div key={gateway.id} className="space-y-2">
-                          <p className="text-[10px] font-bold text-brand-500 uppercase tracking-widest px-1">{gateway.name}</p>
+                          <p className="text-[11px] font-bold text-brand-500 uppercase tracking-wide px-1">{gateway.name}</p>
                           {duitkuMethods.map((method) => (
                             <button
                               key={method.code}
@@ -375,13 +375,13 @@ export default function PaymentPage() {
                                 </div>
                                 <div className="text-left">
                                   <p className="text-xs font-bold text-white">{method.name}</p>
-                                  <p className="text-[10px] text-muted-foreground/60 uppercase">{method.code}</p>
+                                  <p className="text-[11px] text-muted-foreground/60 uppercase">{method.code}</p>
                                 </div>
                               </div>
                               {processing ? (
                                 <Loader2 className="w-4 h-4 animate-spin text-brand-500" />
                               ) : (
-                                <span className="text-[10px] text-brand-500 font-medium">Bayar →</span>
+                                <span className="text-[11px] text-brand-500 font-medium">Bayar →</span>
                               )}
                             </button>
                           ))}
@@ -404,13 +404,13 @@ export default function PaymentPage() {
                         </div>
                         <div className="text-left">
                           <p className="text-xs font-bold text-white">{gateway.name}</p>
-                          <p className="text-[10px] text-muted-foreground/60 capitalize">{gateway.provider}</p>
+                          <p className="text-[11px] text-muted-foreground/60 capitalize">{gateway.provider}</p>
                         </div>
                       </div>
                       {processing ? (
                         <Loader2 className="w-4 h-4 animate-spin text-brand-500" />
                       ) : (
-                        <span className="text-[10px] text-brand-500 font-medium">Bayar Sekarang →</span>
+                        <span className="text-[11px] text-brand-500 font-medium">Bayar Sekarang →</span>
                       )}
                     </button>
                   );
@@ -424,8 +424,8 @@ export default function PaymentPage() {
         {company && (
           <div className="bg-muted/80 rounded-2xl border border-border p-4 text-center">
             <h3 className="text-sm font-bold text-white">{company.name}</h3>
-            {company.address && <p className="text-[10px] text-muted-foreground/60 mt-1">{company.address}</p>}
-            <div className="flex flex-wrap justify-center gap-3 text-[10px] text-muted-foreground/60 mt-2">
+            {company.address && <p className="text-[11px] text-muted-foreground/60 mt-1">{company.address}</p>}
+            <div className="flex flex-wrap justify-center gap-3 text-[11px] text-muted-foreground/60 mt-2">
               {company.phone && <span>📞 {company.phone}</span>}
               {company.email && <span>✉️ {company.email}</span>}
             </div>
@@ -434,7 +434,7 @@ export default function PaymentPage() {
 
         {/* Footer */}
         <div className="text-center space-y-1">
-          <p className="text-[10px] text-muted-foreground/50">Pembayaran aman didukung oleh</p>
+          <p className="text-[11px] text-muted-foreground/50">Pembayaran aman didukung oleh</p>
           <p className="text-sm font-semibold text-foreground">{company?.name || 'ISP Billing'}</p>
         </div>
       </div>

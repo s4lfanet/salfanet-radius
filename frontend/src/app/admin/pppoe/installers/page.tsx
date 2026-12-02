@@ -199,10 +199,10 @@ export default function InstallersPage() {
                       {i.name}
                     </span>
                     {!i.isActive && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">Nonaktif</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">Nonaktif</span>
                     )}
                     {i.technicianId && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-primary/10 text-primary">Akun teknisi</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-primary/10 text-primary">Akun teknisi</span>
                     )}
                   </div>
                   <Link

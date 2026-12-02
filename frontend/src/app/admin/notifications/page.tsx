@@ -269,7 +269,7 @@ export default function NotificationsPage() {
             </div>
           </div>
           {unreadCount > 0 && (
-            <span className="px-1.5 py-0.5 text-[10px] font-medium bg-white/20 rounded">
+            <span className="px-1.5 py-0.5 text-[11px] font-medium bg-white/20 rounded">
               {unreadCount} {t('notifications.unread')}
             </span>
           )}
@@ -306,7 +306,7 @@ export default function NotificationsPage() {
                 <div className="flex items-center gap-2">
                   <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-brand-500 drop-' : 'text-muted-foreground'}`} />
                   <div className="flex-1 text-left min-w-0">
-                    <p className={`text-[10px] font-semibold line-clamp-1 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}>
+                    <p className={`text-[11px] font-semibold line-clamp-1 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}>
                       {t(category.key)}
                     </p>
                     <p className={`text-sm font-bold ${isActive ? 'text-brand-500' : 'text-foreground/60'}`}>
@@ -378,7 +378,7 @@ export default function NotificationsPage() {
           <div className="text-center py-8 text-muted-foreground">
             <Bell className="w-10 h-10 mx-auto mb-2 opacity-30" />
             <p className="text-sm font-medium">{t('notifications.noNotifications')}</p>
-            <p className="text-[10px] mt-0.5">
+            <p className="text-[11px] mt-0.5">
               {filter === 'unread' ? t('notifications.allRead') : t('notifications.noNotificationsYet')}
             </p>
           </div>
@@ -435,7 +435,7 @@ export default function NotificationsPage() {
                         <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
                           {notif.message}
                         </p>
-                        <p className="text-[10px] text-muted-foreground mt-1">
+                        <p className="text-[11px] text-muted-foreground mt-1">
                           {formatWIB(notif.createdAt, 'dd MMM yyyy HH:mm')}
                         </p>
                       </Link>
@@ -447,7 +447,7 @@ export default function NotificationsPage() {
                         <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
                           {notif.message}
                         </p>
-                        <p className="text-[10px] text-muted-foreground mt-1">
+                        <p className="text-[11px] text-muted-foreground mt-1">
                           {formatWIB(notif.createdAt, 'dd MMM yyyy HH:mm')}
                         </p>
                       </>

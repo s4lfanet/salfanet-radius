@@ -332,7 +332,7 @@ export default function AdminCollectorsPage() {
                     </label>
                   ))}
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-1 leading-relaxed">
+                <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
                   Kolektor hanya melihat pelanggan yang cocok dengan area dan router yang dipilih. Tanpa router dicentang: semua router di area itu. Tanpa area: semua area pada router yang dicentang.
                 </p>
               </div>

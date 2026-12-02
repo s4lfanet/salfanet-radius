@@ -234,7 +234,7 @@ export default function IsolationSettingsPage() {
                 />
                 <span className="text-xs text-muted-foreground dark:text-muted-foreground">{t('isolation.days')}</span>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {t('isolation.gracePeriodHint')}
               </p>
             </div>
@@ -252,7 +252,7 @@ export default function IsolationSettingsPage() {
                 <option value="DUE_DATE">Sama dengan tanggal tagihan</option>
                 <option value="PAYMENT_DATE">Otomatis mengikuti tanggal bayar</option>
               </select>
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 Dipakai pelanggan baru, termasuk dari pendaftaran dan import, setelah pengaturan disimpan. Jatuh tempo tagihan tidak berubah.
               </p>
               <button
@@ -289,7 +289,7 @@ export default function IsolationSettingsPage() {
                 placeholder="192.168.200.0/24"
                 className="w-full px-3 py-1.5 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary dark:bg-input dark:text-foreground"
               />
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {t('isolation.ipPoolHint')}
               </p>
             </div>
@@ -307,7 +307,7 @@ export default function IsolationSettingsPage() {
                 placeholder="103.151.140.110"
                 className="w-full px-3 py-1.5 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary dark:bg-input dark:text-foreground font-mono"
               />
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {t('isolation.serverIpHint')}
               </p>
             </div>
@@ -325,7 +325,7 @@ export default function IsolationSettingsPage() {
                 placeholder="64k/64k"
                 className="w-full px-3 py-1.5 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary dark:bg-input dark:text-foreground"
               />
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {t('isolation.rateLimitHint')}
               </p>
             </div>
@@ -346,7 +346,7 @@ export default function IsolationSettingsPage() {
                 <label className="text-xs font-medium text-foreground">
                   {t('isolation.allowDns')}
                 </label>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-[11px] text-muted-foreground mt-0.5">
                   {t('isolation.allowDnsDesc')}
                 </p>
               </div>
@@ -360,7 +360,7 @@ export default function IsolationSettingsPage() {
                   <CreditCard className="w-3.5 h-3.5" />
                   {t('isolation.allowPayment')}
                 </label>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-[11px] text-muted-foreground mt-0.5">
                   {t('isolation.allowPaymentDesc')}
                 </p>
               </div>
@@ -389,7 +389,7 @@ export default function IsolationSettingsPage() {
                 placeholder={settings.baseUrl ? `${settings.baseUrl.replace(/\/+$/, '')}/isolated` : 'https://radius.salfa.my.id/isolated'}
                 className="w-full px-3 py-1.5 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary dark:bg-input dark:text-foreground"
               />
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {t('isolation.redirectUrlHint')}
               </p>
             </div>
@@ -407,7 +407,7 @@ export default function IsolationSettingsPage() {
                 className="w-full px-3 py-1.5 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary dark:bg-input dark:text-foreground"
                 placeholder={t('isolation.customMessagePlaceholder')}
               />
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 {t('isolation.customMessageHint')}
               </p>
             </div>
@@ -429,7 +429,7 @@ export default function IsolationSettingsPage() {
                   <MessageSquare className="w-4 h-4" />
                   {t('isolation.whatsappNotification')}
                 </label>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-[11px] text-muted-foreground mt-0.5">
                   {t('isolation.whatsappNotificationDesc')}
                 </p>
               </div>
@@ -443,7 +443,7 @@ export default function IsolationSettingsPage() {
                   <Mail className="w-4 h-4" />
                   {t('isolation.emailNotification')}
                 </label>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-[11px] text-muted-foreground mt-0.5">
                   {t('isolation.emailNotificationDesc')}
                 </p>
               </div>

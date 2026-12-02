@@ -650,7 +650,7 @@ export default function NetworkDiagramsPage() {
                                       {seg.toDevice ? seg.toDevice.name : seg.toDeviceId}
                                     </td>
                                     <td className="py-1.5">
-                                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                                      <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
                                         seg.status === 'ACTIVE'
                                           ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
                                           : seg.status === 'DAMAGED'

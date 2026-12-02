@@ -155,7 +155,7 @@ export default function CustomerSuspendPage() {
       {/* Current Request Status */}
       {current && (
         <CyberCard className="p-4 space-y-3">
-          <p className="text-xs font-semibold text-muted-foreground/50 uppercase tracking-wider">Permintaan Aktif</p>
+          <p className="text-xs font-semibold text-muted-foreground/50 uppercase tracking-wide">Permintaan Aktif</p>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               {(() => {

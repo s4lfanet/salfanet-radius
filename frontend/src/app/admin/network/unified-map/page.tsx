@@ -348,7 +348,7 @@ export default function UnifiedMapPage() {
                 ))}
                 {/* Connection line legend */}
                 <div className="border-t border-gray-200/60 dark:border-gray-700/60 mt-1.5 pt-1.5">
-                  <span className="text-muted-foreground/70 font-semibold text-[10px] uppercase tracking-wider">Koneksi</span>
+                  <span className="text-muted-foreground/70 font-semibold text-[11px] uppercase tracking-wide">Koneksi</span>
                   {[
                     ['#6366f1', 'OLT → OTB/ODC/ODP'],
                     ['#3b82f6', 'OTB → ODC'],
@@ -364,7 +364,7 @@ export default function UnifiedMapPage() {
                     </div>
                   ))}
                   {connections.length > 0 && (
-                    <p className="text-[10px] text-gray-400 mt-1">{connections.length} koneksi (putus-putus = otomatis dari data)</p>
+                    <p className="text-[11px] text-gray-400 mt-1">{connections.length} koneksi (putus-putus = otomatis dari data)</p>
                   )}
                 </div>
               </div>

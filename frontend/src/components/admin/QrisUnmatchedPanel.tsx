@@ -84,7 +84,7 @@ export function QrisUnmatchedPanel() {
           <p className="text-xs font-bold text-foreground flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-500" /> Pembayaran QRIS belum cocok ({items.length})
           </p>
-          <p className="text-[10px] text-muted-foreground">Uang masuk yang tidak menemukan QR aktif, misalnya dibayar setelah QR kedaluwarsa.</p>
+          <p className="text-[11px] text-muted-foreground">Uang masuk yang tidak menemukan QR aktif, misalnya dibayar setelah QR kedaluwarsa.</p>
         </div>
         <button type="button" onClick={load} title="Muat ulang" className="p-1.5 rounded-lg border border-border hover:bg-muted">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -107,7 +107,7 @@ export function QrisUnmatchedPanel() {
                 type="button"
                 disabled={busy === item.id}
                 onClick={() => act(item, { action: 'dismiss' }, 'Tandai notifikasi ini sebagai bukan pembayaran pelanggan?')}
-                className="shrink-0 rounded-lg border border-border px-2 py-1 text-[10px] hover:bg-muted"
+                className="shrink-0 rounded-lg border border-border px-2 py-1 text-[11px] hover:bg-muted"
               >
                 Abaikan
               </button>
@@ -120,7 +120,7 @@ export function QrisUnmatchedPanel() {
                 type="button"
                 disabled={busy === item.id}
                 onClick={() => act(item, { action: 'retry' }, 'Proses ulang pembayaran ini?')}
-                className="rounded-lg bg-primary px-2.5 py-1 text-[10px] font-medium text-primary-foreground disabled:opacity-50"
+                className="rounded-lg bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground disabled:opacity-50"
               >
                 Proses ulang
               </button>
@@ -139,7 +139,7 @@ export function QrisUnmatchedPanel() {
                     type="button"
                     disabled={busy === item.id}
                     onClick={() => act(item, { action: 'settle', pendingId: c.pendingId }, `Tandai ${c.invoiceNumber ?? c.orderId} (${c.customerName ?? c.customerUsername ?? '-'}) sudah dibayar ${rp(item.amount)}?`)}
-                    className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[10px] font-medium text-primary-foreground disabled:opacity-50"
+                    className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground disabled:opacity-50"
                   >
                     Cocokkan
                   </button>

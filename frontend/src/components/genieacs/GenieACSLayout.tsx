@@ -47,7 +47,7 @@ export function GenieACSLayout({ children, title }: Props) {
     <div className="flex gap-6">
       {/* Side nav */}
       <aside className="hidden lg:block w-48 flex-shrink-0">
-        <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           GenieACS
         </p>
         <nav className="space-y-0.5">

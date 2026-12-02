@@ -494,7 +494,7 @@ export default function PaymentHistoryPage() {
       </div>
 
       {payments.length === 0 && (
-        <CyberCard className="p-6 sm:p-10 text-center bg-card border-2 border-primary/30">
+        <CyberCard className="p-6 sm:p-10 text-center bg-card border border-primary/30">
           <Receipt className="w-14 h-14 mx-auto mb-3 text-primary/40" />
           <h3 className="text-sm font-bold text-foreground mb-1">Tidak Ada Tagihan</h3>
           <p className="text-xs text-muted-foreground">Belum ada tagihan yang dicatat</p>
@@ -508,7 +508,7 @@ export default function PaymentHistoryPage() {
             <div className="p-1.5 bg-warning/20 rounded-lg border border-warning/30 flex items-center justify-center"><Clock className="w-4 h-4 text-warning" /></div>
             <h2 className="text-sm font-bold text-warning">
               Belum Bayar
-              <span className="ml-2 px-2 py-0.5 bg-warning/20 text-warning text-[10px] rounded-full border border-warning/30">{pendingPayments.length}</span>
+              <span className="ml-2 px-2 py-0.5 bg-warning/20 text-warning text-[11px] rounded-full border border-warning/30">{pendingPayments.length}</span>
             </h2>
           </div>
 
@@ -534,17 +534,17 @@ export default function PaymentHistoryPage() {
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <p className="font-mono text-xs font-bold text-foreground tracking-wide">{payment.invoiceNumber}</p>
                             {invoiceLabel && (
-                              <span className={`px-1.5 py-0.5 text-[9px] font-bold rounded-md border ${
+                              <span className={`px-1.5 py-0.5 text-[11px] font-bold rounded-md border ${
                                 payment.isPackageChange
                                   ? 'bg-primary/10 text-purple-300 border-border'
                                   : 'bg-primary/20 text-primary border-primary/30'
                               }`}>{invoiceLabel}</span>
                             )}
                           </div>
-                          <p className="text-[10px] text-muted-foreground mt-0.5">Dibuat: {formatDate(payment.createdAt)}</p>
+                          <p className="text-[11px] text-muted-foreground mt-0.5">Dibuat: {formatDate(payment.createdAt)}</p>
                         </div>
                       </div>
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-lg border ${config.bgColor} ${config.textColor} ${config.borderColor}`}>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-lg border ${config.bgColor} ${config.textColor} ${config.borderColor}`}>
                         <StatusIcon className="w-2.5 h-2.5" />
                         {config.text}
                       </span>
@@ -554,21 +554,21 @@ export default function PaymentHistoryPage() {
                     {payment.isPackageChange && payment.packageChangeDescription && (
                       <div className="mb-3 flex items-center gap-2 px-2.5 py-1.5 bg-primary/10 rounded-lg border border-border">
                         <Package className="w-3 h-3 text-primary flex-shrink-0" />
-                        <span className="text-[10px] text-purple-300">{payment.packageChangeDescription}</span>
+                        <span className="text-[11px] text-purple-300">{payment.packageChangeDescription}</span>
                       </div>
                     )}
 
                     {/* Info grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 p-3 bg-muted/20 rounded-lg border border-border/50">
                       <div>
-                        <p className="text-[10px] text-muted-foreground">Jatuh Tempo</p>
+                        <p className="text-[11px] text-muted-foreground">Jatuh Tempo</p>
                         <p className="text-xs font-semibold text-foreground flex items-center gap-1.5 mt-1">
                           <Calendar className="w-3 h-3 text-accent" />
                           {formatDate(payment.dueDate)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] text-muted-foreground">Jumlah Tagihan</p>
+                        <p className="text-[11px] text-muted-foreground">Jumlah Tagihan</p>
                         <p className="text-sm font-bold text-foreground mt-0.5">{formatCurrency(payment.amount)}</p>
                       </div>
                     </div>
@@ -589,7 +589,7 @@ export default function PaymentHistoryPage() {
                           <p className="text-[11px] text-red-700 dark:text-red-300 font-semibold">Pembayaran ditolak. Silakan kirim ulang bukti transfer.</p>
                         </div>
                         {payment.manualPaymentRejectionReason && (
-                          <p className="text-[10px] text-red-300/70 ml-5">Alasan: {payment.manualPaymentRejectionReason}</p>
+                          <p className="text-[11px] text-red-300/70 ml-5">Alasan: {payment.manualPaymentRejectionReason}</p>
                         )}
                       </div>
                     )}
@@ -634,7 +634,7 @@ export default function PaymentHistoryPage() {
           <div className="p-1.5 bg-success/20 rounded-lg border border-success/30 flex items-center justify-center"><CheckCircle className="w-4 h-4 text-success" /></div>
           <h2 className="text-sm font-bold text-success">
             Lunas
-            <span className="ml-2 px-2 py-0.5 bg-success/20 text-success text-[10px] rounded-full border border-success/30">{paidPayments.length}</span>
+            <span className="ml-2 px-2 py-0.5 bg-success/20 text-success text-[11px] rounded-full border border-success/30">{paidPayments.length}</span>
           </h2>
         </div>
 
@@ -650,7 +650,7 @@ export default function PaymentHistoryPage() {
               const sourceConfig = payment.paymentSource ? PAYMENT_SOURCE_CONFIG[payment.paymentSource] : null;
 
               return (
-                <CyberCard key={payment.id} className="bg-card border-2 border-success/20  overflow-hidden">
+                <CyberCard key={payment.id} className="bg-card border border-success/20  overflow-hidden">
                   <div className="h-1 w-full bg-gradient-to-r from-success/50 to-success/10" />
                   <div className="p-4 pt-4">
                     {/* Header */}
@@ -663,17 +663,17 @@ export default function PaymentHistoryPage() {
                           <div className="flex items-center gap-2 flex-wrap">
                             <p className="font-mono text-xs font-bold text-foreground tracking-wide">{payment.invoiceNumber}</p>
                             {invoiceLabel && (
-                              <span className={`px-2 py-0.5 text-[10px] font-bold rounded-md border ${
+                              <span className={`px-2 py-0.5 text-[11px] font-bold rounded-md border ${
                                 payment.isPackageChange
                                   ? 'bg-primary/10 text-purple-300 border-border'
                                   : 'bg-success/15 text-success border-success/30'
                               }`}>{invoiceLabel}</span>
                             )}
                           </div>
-                          <p className="text-[10px] text-muted-foreground mt-1">Dibuat: {formatDate(payment.createdAt)}</p>
+                          <p className="text-[11px] text-muted-foreground mt-1">Dibuat: {formatDate(payment.createdAt)}</p>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-bold rounded-lg border bg-success/15 text-success border-success/30">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-lg border bg-success/15 text-success border-success/30">
                         <CheckCircle className="w-3 h-3" />
                         Lunas
                       </span>
@@ -682,26 +682,26 @@ export default function PaymentHistoryPage() {
                     {/* Detail */}
                     <div className="space-y-2 p-3 bg-success/5 rounded-lg border border-success/10">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-muted-foreground">Jumlah</span>
+                        <span className="text-[11px] text-muted-foreground">Jumlah</span>
                         <span className="text-sm font-bold text-foreground">{formatCurrency(payment.amount)}</span>
                       </div>
                       {payment.paidAt && (
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-muted-foreground">Dibayar</span>
-                          <span className="text-[10px] text-success font-semibold flex items-center gap-1">
+                          <span className="text-[11px] text-muted-foreground">Dibayar</span>
+                          <span className="text-[11px] text-success font-semibold flex items-center gap-1">
                             <CheckCircle className="w-2.5 h-2.5" />
                             {formatDateTime(payment.paidAt)}
                           </span>
                         </div>
                       )}
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-muted-foreground">Jatuh Tempo</span>
-                        <span className="text-[10px] text-muted-foreground">{formatDate(payment.dueDate)}</span>
+                        <span className="text-[11px] text-muted-foreground">Jatuh Tempo</span>
+                        <span className="text-[11px] text-muted-foreground">{formatDate(payment.dueDate)}</span>
                       </div>
                       {sourceConfig && (
                         <div className="flex items-center justify-between pt-1 border-t border-success/10">
-                          <span className="text-[10px] text-muted-foreground">Via</span>
-                          <span className={`text-[10px] font-semibold ${sourceConfig.color}`}>
+                          <span className="text-[11px] text-muted-foreground">Via</span>
+                          <span className={`text-[11px] font-semibold ${sourceConfig.color}`}>
                             {sourceConfig.label}
                             {payment.manualPaymentBank ? ` (${payment.manualPaymentBank})` : ''}
                           </span>
@@ -720,7 +720,7 @@ export default function PaymentHistoryPage() {
                       </button>
                       <button
                         onClick={() => setPrintDialogPayment(payment)}
-                        className="flex items-center justify-center gap-1.5 px-3 py-2 bg-muted/20 hover:bg-muted/40 border border-border/50 rounded-lg text-[10px] font-bold text-muted-foreground hover:text-foreground transition-colors"
+                        className="flex items-center justify-center gap-1.5 px-3 py-2 bg-muted/20 hover:bg-muted/40 border border-border/50 rounded-lg text-[11px] font-bold text-muted-foreground hover:text-foreground transition-colors"
                         title="Cetak Nota"
                       >
                         <Printer className="w-3.5 h-3.5" />
@@ -773,13 +773,13 @@ export default function PaymentHistoryPage() {
           <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onClick={() => setPaymentChoiceVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
-              <CyberCard className="bg-card/95 dark:bg-card/95 border-2 border-cyan-500/40  overflow-hidden">
+              <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
                 <div className="h-1 w-full bg-gradient-to-r from-cyan-400 to-primary" />
                 <div className="p-5">
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h3 className="text-sm font-bold text-foreground">Pilih Metode Pembayaran</h3>
-                      <p className="text-[10px] text-muted-foreground">Invoice: {selectedPaymentInvoice.invoiceNumber}</p>
+                      <p className="text-[11px] text-muted-foreground">Invoice: {selectedPaymentInvoice.invoiceNumber}</p>
                     </div>
                     <button onClick={() => setPaymentChoiceVisible(false)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50" aria-label="Close"><X className="w-4 h-4 text-muted-foreground" /></button>
                   </div>
@@ -787,12 +787,12 @@ export default function PaymentHistoryPage() {
                   <div className="space-y-3">
                     <button
                       onClick={handleChooseOnline}
-                      className="w-full flex items-center gap-3 p-4 bg-cyan-500/10 hover:bg-cyan-500/20 border-2 border-cyan-500/40 rounded-xl transition text-left"
+                      className="w-full flex items-center gap-3 p-4 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/40 rounded-xl transition text-left"
                     >
                       <div className="p-2 bg-cyan-500/20 rounded-lg border border-cyan-500/30 flex items-center justify-center"><CreditCard className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /></div>
                       <div className="flex-1">
                         <p className="text-sm font-bold text-foreground">Bayar Online</p>
-                        <p className="text-[10px] text-muted-foreground">Payment Gateway (Midtrans, Xendit, dll)</p>
+                        <p className="text-[11px] text-muted-foreground">Payment Gateway (Midtrans, Xendit, dll)</p>
                       </div>
                       <ChevronRight className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                     </button>
@@ -803,12 +803,12 @@ export default function PaymentHistoryPage() {
                       <div className="p-2 bg-primary/10 rounded-lg border border-border flex items-center justify-center"><Building2 className="w-5 h-5 text-primary" /></div>
                       <div className="flex-1">
                         <p className="text-sm font-bold text-foreground">Transfer Manual</p>
-                        <p className="text-[10px] text-muted-foreground">Upload bukti transfer, tunggu konfirmasi admin</p>
+                        <p className="text-[11px] text-muted-foreground">Upload bukti transfer, tunggu konfirmasi admin</p>
                       </div>
                       <ChevronRight className="w-4 h-4 text-primary" />
                     </button>
                   </div>
-                  <p className="text-[10px] text-muted-foreground/60 text-center mt-3">Pembayaran offline memerlukan persetujuan admin</p>
+                  <p className="text-[11px] text-muted-foreground/60 text-center mt-3">Pembayaran offline memerlukan persetujuan admin</p>
                 </div>
               </CyberCard>
             </div>
@@ -822,7 +822,7 @@ export default function PaymentHistoryPage() {
           <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onClick={() => setGatewayDialogVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
-              <CyberCard className="bg-card/95 dark:bg-card/95 border-2 border-cyan-500/40  overflow-hidden">
+              <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
                 <div className="h-1 w-full bg-gradient-to-r from-cyan-400 to-primary" />
                 <div className="p-5">
                   <div className="flex items-center justify-between mb-4">
@@ -844,7 +844,7 @@ export default function PaymentHistoryPage() {
                           <div className="p-1.5 bg-muted dark:bg-slate-800 rounded-lg border border-border/30 flex items-center justify-center"><CreditCard className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /></div>
                           <div className="text-left">
                             <p className="text-sm font-bold text-foreground">{gw.name}</p>
-                            <p className="text-[10px] text-muted-foreground capitalize">{gw.provider}</p>
+                            <p className="text-[11px] text-muted-foreground capitalize">{gw.provider}</p>
                           </div>
                         </div>
                         {selectedGateway === gw.provider && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />}
@@ -875,7 +875,7 @@ export default function PaymentHistoryPage() {
                 <div className="p-5 border-b border-border flex items-center justify-between flex-shrink-0">
                   <div>
                     <h3 className="text-sm font-bold text-foreground">Pembayaran Offline</h3>
-                    <p className="text-[10px] text-muted-foreground">{selectedPaymentInvoice.invoiceNumber} · {formatCurrency(selectedPaymentInvoice.amount)}</p>
+                    <p className="text-[11px] text-muted-foreground">{selectedPaymentInvoice.invoiceNumber} · {formatCurrency(selectedPaymentInvoice.amount)}</p>
                   </div>
                   {!submittingOffline && <button onClick={() => setOfflineDialogVisible(false)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50" aria-label="Close"><X className="w-4 h-4 text-muted-foreground" /></button>}
                 </div>
@@ -972,7 +972,7 @@ export default function PaymentHistoryPage() {
 
                   <div className="flex items-center gap-2 p-2.5 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
                     <Info className="w-3.5 h-3.5 text-yellow-600 dark:text-yellow-400 flex-shrink-0" />
-                    <p className="text-[10px] text-yellow-300/80">Pembayaran akan diverifikasi admin dalam 1?24 jam</p>
+                    <p className="text-[11px] text-yellow-300/80">Pembayaran akan diverifikasi admin dalam 1?24 jam</p>
                   </div>
                 </div>
 
@@ -1025,7 +1025,7 @@ export default function PaymentHistoryPage() {
                       </div>
                       <div>
                         <h3 className="text-sm font-bold text-foreground">Detail Invoice</h3>
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full border mt-0.5 ${
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-full border mt-0.5 ${
                           selectedDetail.status === 'PAID' ? 'bg-success/15 text-success border-success/30' :
                           selectedDetail.status === 'OVERDUE' ? 'bg-destructive/15 text-destructive border-destructive/30' :
                           'bg-warning/15 text-warning border-warning/30'
@@ -1040,17 +1040,17 @@ export default function PaymentHistoryPage() {
                     <div className="flex items-center gap-3 p-3 bg-muted/10 rounded-xl border border-border/40">
                       <div className="p-1.5 bg-primary/20 rounded-lg border border-primary/30 flex-shrink-0 flex items-center justify-center"><Hash className="w-3.5 h-3.5 text-primary" /></div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] text-muted-foreground">No. Invoice</p>
+                        <p className="text-[11px] text-muted-foreground">No. Invoice</p>
                         <p className="text-xs font-mono font-bold text-foreground truncate">{selectedDetail.invoiceNumber}</p>
                       </div>
-                      {selectedDetail.isPackageChange && <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-primary/10 text-purple-300 border border-border flex-shrink-0">Ganti Paket</span>}
+                      {selectedDetail.isPackageChange && <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-md bg-primary/10 text-purple-300 border border-border flex-shrink-0">Ganti Paket</span>}
                     </div>
 
                     {/* Amount */}
                     <div className="flex items-center gap-3 p-3 bg-muted/10 rounded-xl border border-border/40">
                       <div className="p-1.5 bg-accent/20 rounded-lg border border-accent/30 flex-shrink-0 flex items-center justify-center"><Wallet className="w-3.5 h-3.5 text-accent" /></div>
                       <div>
-                        <p className="text-[10px] text-muted-foreground">Jumlah Tagihan</p>
+                        <p className="text-[11px] text-muted-foreground">Jumlah Tagihan</p>
                         <p className="text-base font-bold text-foreground">{formatCurrency(selectedDetail.amount)}</p>
                       </div>
                     </div>
@@ -1060,7 +1060,7 @@ export default function PaymentHistoryPage() {
                       <div className="flex items-center gap-3 p-3 bg-primary/10 rounded-xl border border-border">
                         <div className="p-1.5 bg-primary/10 rounded-lg border border-border flex-shrink-0 flex items-center justify-center"><Package className="w-3.5 h-3.5 text-primary" /></div>
                         <div>
-                          <p className="text-[10px] text-muted-foreground">Permintaan</p>
+                          <p className="text-[11px] text-muted-foreground">Permintaan</p>
                           <p className="text-xs font-semibold text-purple-300">{selectedDetail.packageChangeDescription}</p>
                         </div>
                       </div>
@@ -1069,11 +1069,11 @@ export default function PaymentHistoryPage() {
                     {/* Dates */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div className="p-2.5 bg-muted/10 rounded-xl border border-border/40">
-                        <p className="text-[9px] text-muted-foreground uppercase tracking-wide mb-1">Dibuat</p>
+                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1">Dibuat</p>
                         <p className="text-[11px] font-semibold text-foreground">{formatDate(selectedDetail.createdAt)}</p>
                       </div>
                       <div className="p-2.5 bg-muted/10 rounded-xl border border-border/40">
-                        <p className="text-[9px] text-muted-foreground uppercase tracking-wide mb-1">Jatuh Tempo</p>
+                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1">Jatuh Tempo</p>
                         <p className="text-[11px] font-semibold text-foreground">{formatDate(selectedDetail.dueDate)}</p>
                       </div>
                     </div>
@@ -1083,11 +1083,11 @@ export default function PaymentHistoryPage() {
                       <div className="flex items-center gap-3 p-3 bg-success/5 rounded-xl border border-success/20">
                         <div className="p-1.5 bg-success/20 rounded-lg border border-success/30 flex-shrink-0 flex items-center justify-center"><CheckCircle className="w-3.5 h-3.5 text-success" /></div>
                         <div>
-                          <p className="text-[10px] text-muted-foreground">Tanggal Bayar</p>
+                          <p className="text-[11px] text-muted-foreground">Tanggal Bayar</p>
                           <p className="text-[11px] font-bold text-success">{formatDateTime(selectedDetail.paidAt)}</p>
                         </div>
                         {selectedDetail.paymentSource && PAYMENT_SOURCE_CONFIG[selectedDetail.paymentSource] && (
-                          <span className={`ml-auto text-[10px] font-semibold ${PAYMENT_SOURCE_CONFIG[selectedDetail.paymentSource].color}`}>
+                          <span className={`ml-auto text-[11px] font-semibold ${PAYMENT_SOURCE_CONFIG[selectedDetail.paymentSource].color}`}>
                             {PAYMENT_SOURCE_CONFIG[selectedDetail.paymentSource].label}
                           </span>
                         )}
@@ -1097,7 +1097,7 @@ export default function PaymentHistoryPage() {
                     {/* Manual payment rejection */}
                     {selectedDetail.manualPaymentStatus === 'rejected' && selectedDetail.manualPaymentRejectionReason && (
                       <div className="p-3 bg-red-500/10 rounded-xl border border-red-500/20">
-                        <p className="text-[10px] text-red-600 dark:text-red-400 font-bold mb-1">Alasan Penolakan</p>
+                        <p className="text-[11px] text-red-600 dark:text-red-400 font-bold mb-1">Alasan Penolakan</p>
                         <p className="text-[11px] text-red-700 dark:text-red-300">{selectedDetail.manualPaymentRejectionReason}</p>
                       </div>
                     )}
@@ -1105,7 +1105,7 @@ export default function PaymentHistoryPage() {
                     {/* Payment link (for pending only) */}
                     {(selectedDetail.status === 'PENDING' || selectedDetail.status === 'OVERDUE') && (
                       <div className="p-3 bg-muted/10 rounded-xl border border-border/40">
-                        <p className="text-[9px] text-muted-foreground uppercase tracking-wide mb-1.5">Link Pembayaran</p>
+                        <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1.5">Link Pembayaran</p>
                         {selectedDetail.paymentLink && selectedDetail.paymentLink.trim() !== '' && !selectedDetail.paymentLink.includes('localhost') ? (
                           <a href={selectedDetail.paymentLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-300">
                             <ExternalLink className="w-3 h-3 flex-shrink-0" />

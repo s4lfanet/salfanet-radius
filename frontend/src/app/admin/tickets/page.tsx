@@ -508,7 +508,7 @@ export default function AdminTicketsPage() {
                               <span className="font-medium text-foreground truncate">{c.name || c.username}</span>
                               <span className="text-muted-foreground">{c.phone} {c.username && c._source === 'pppoe' ? `· @${c.username}` : ''}</span>
                             </div>
-                            <span className={`shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                            <span className={`shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded-full ${
                               c._source === 'billing' ? 'bg-amber-500/20 text-amber-400' : 'bg-brand-500/15 text-brand-500'
                             }`}>{c._source === 'billing' ? 'Pelanggan' : 'PPPoE'}</span>
                           </button>
@@ -519,7 +519,7 @@ export default function AdminTicketsPage() {
                       <p className="mt-1 text-xs text-muted-foreground px-1">Tidak ada pelanggan ditemukan untuk &quot;{customerSearch}&quot;</p>
                     )}
                     {customerLockedIn && (
-                      <button onClick={() => { setForm(f => ({ ...f, customerId: null })); setCustomerLockedIn(false); setCustomerSearch(''); }} className="mt-1 text-[10px] text-primary hover:underline">
+                      <button onClick={() => { setForm(f => ({ ...f, customerId: null })); setCustomerLockedIn(false); setCustomerSearch(''); }} className="mt-1 text-[11px] text-primary hover:underline">
                         Ganti pelanggan
                       </button>
                     )}
@@ -568,7 +568,7 @@ export default function AdminTicketsPage() {
                         type="button"
                         onClick={handleGetGPS}
                         disabled={gpsLoading}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] rounded-lg border border-brand-500/40 text-brand-500 bg-brand-500/10 hover:bg-brand-500/20 transition disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] rounded-lg border border-brand-500/40 text-brand-500 bg-brand-500/10 hover:bg-brand-500/20 transition disabled:opacity-50"
                       >
                         {gpsLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Navigation className="w-3 h-3" />}
                         Ambil GPS
@@ -578,7 +578,7 @@ export default function AdminTicketsPage() {
                           href={`https://maps.google.com/?q=${form.latitude},${form.longitude}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[10px] text-brand-500 hover:underline"
+                          className="text-[11px] text-brand-500 hover:underline"
                         >
                           Lihat di Maps
                         </a>
@@ -610,13 +610,13 @@ export default function AdminTicketsPage() {
                     {uploading ? (
                       <div className="flex flex-col items-center gap-1.5">
                         <Loader2 className="w-5 h-5 animate-spin text-primary" />
-                        <span className="text-[10px] text-primary">Mengupload...</span>
+                        <span className="text-[11px] text-primary">Mengupload...</span>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center gap-1">
                         <Upload className="w-5 h-5 text-muted-foreground" />
                         <span className="text-xs text-muted-foreground">Klik untuk pilih file</span>
-                        <span className="text-[10px] text-muted-foreground/70">JPG, PNG, WebP, PDF - maks 10MB</span>
+                        <span className="text-[11px] text-muted-foreground/70">JPG, PNG, WebP, PDF - maks 10MB</span>
                       </div>
                     )}
                   </label>
@@ -729,7 +729,7 @@ export default function AdminTicketsPage() {
                     <p className="text-xs font-medium text-muted-foreground mb-2">Akan dikirim ke {dispatchData.technicians.length} teknisi aktif:</p>
                     <div className="flex flex-wrap gap-1.5">
                       {dispatchData.technicians.map(t => (
-                        <span key={t.id} className="px-2 py-0.5 text-[10px] bg-primary/10 text-primary border border-border rounded-full">{t.name}</span>
+                        <span key={t.id} className="px-2 py-0.5 text-[11px] bg-primary/10 text-primary border border-border rounded-full">{t.name}</span>
                       ))}
                     </div>
                   </div>

@@ -352,7 +352,7 @@ function DeleteButton({ onClick, loading, label = 'Delete' }: { onClick: () => v
       className="p-1.5 rounded hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-400 hover:text-red-500 dark:hover:text-red-400 inline-flex transition-colors disabled:opacity-40"
     >
       {loading
-        ? <span className="w-3.5 h-3.5 border-2 border-red-400 border-t-transparent rounded-full animate-spin inline-block" />
+        ? <span className="w-3.5 h-3.5 border border-red-400 border-t-transparent rounded-full animate-spin inline-block" />
         : <Trash2 className="w-3.5 h-3.5" />}
     </button>
   );
@@ -360,7 +360,7 @@ function DeleteButton({ onClick, loading, label = 'Delete' }: { onClick: () => v
 
 function Th({ children }: { children?: React.ReactNode }) {
   return (
-    <th className="px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider whitespace-nowrap">
+    <th className="px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide whitespace-nowrap">
       {children}
     </th>
   );

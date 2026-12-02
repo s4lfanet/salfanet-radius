@@ -226,7 +226,7 @@ function RoleCard({
           </div>
           <div>
             <h3 className="text-sm font-bold text-white">{role.label}</h3>
-            <span className="text-[10px] font-mono text-slate-500">...{role.pathSuffix}</span>
+            <span className="text-[11px] font-mono text-slate-500">...{role.pathSuffix}</span>
           </div>
         </div>
 
@@ -242,8 +242,8 @@ function RoleCard({
           }`}>
             {isBuilding && (
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 border-2 border-blue-400/40 border-t-blue-400 rounded-full animate-spin" />
-                <span>Build berjalan… <span className="opacity-60 text-[10px]">{formatTime(status.startedAt)}</span></span>
+                <div className="w-3 h-3 border border-blue-400/40 border-t-blue-400 rounded-full animate-spin" />
+                <span>Build berjalan… <span className="opacity-60 text-[11px]">{formatTime(status.startedAt)}</span></span>
               </div>
             )}
             {isDone && (
@@ -493,7 +493,7 @@ function ReleasePanel() {
                   Wajib update
                 </label>
               </div>
-              <p className="text-[10px] text-slate-500 mt-1">
+              <p className="text-[11px] text-slate-500 mt-1">
                 Isi catatan dan centang Wajib update dulu bila perlu, lalu pilih file. Wajib update: aplikasi versi lama tidak
                 bisa dipakai sebelum diperbarui.
               </p>
@@ -622,7 +622,7 @@ function FirebasePanel() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-white">{label}</p>
                     <p className={`text-[11px] mt-0.5 break-words ${info ? 'text-slate-300' : 'text-slate-500'}`}>{info ?? 'Belum diunggah.'}</p>
-                    <p className="text-[10px] text-slate-500 mt-0.5">{hint}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{hint}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {info && !fromEnv && (
@@ -661,7 +661,7 @@ function FirebasePanel() {
             })}
           </div>
           {status.serviceAccount?.source === 'env' && (
-            <p className="text-[10px] text-slate-500 mt-2">
+            <p className="text-[11px] text-slate-500 mt-2">
               Kunci service account diambil dari FIREBASE_SERVICE_ACCOUNT_JSON di .env backend. Hapus variabel itu bila ingin
               mengaturnya dari sini.
             </p>

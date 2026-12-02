@@ -116,19 +116,19 @@ export default function TechnicianIsolatedPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div className="bg-card border border-border rounded-xl p-3 text-center">
             <p className="text-lg font-bold text-foreground">{stats.totalIsolated}</p>
-            <p className="text-[10px] text-muted-foreground">Total</p>
+            <p className="text-[11px] text-muted-foreground">Total</p>
           </div>
           <div className="bg-card border border-slate-200 dark:border-green-500/20 rounded-xl p-3 text-center">
             <p className="text-lg font-bold text-green-600 dark:text-green-400">{stats.totalOnline}</p>
-            <p className="text-[10px] text-muted-foreground">Online</p>
+            <p className="text-[11px] text-muted-foreground">Online</p>
           </div>
           <div className="bg-card border border-slate-200 dark:border-red-500/20 rounded-xl p-3 text-center">
             <p className="text-lg font-bold text-red-600 dark:text-red-400">{stats.totalOffline}</p>
-            <p className="text-[10px] text-muted-foreground">Offline</p>
+            <p className="text-[11px] text-muted-foreground">Offline</p>
           </div>
           <div className="bg-card border border-slate-200 dark:border-amber-500/20 rounded-xl p-3 text-center">
             <p className="text-lg font-bold text-amber-600 dark:text-amber-400">{stats.totalUnknown}</p>
-            <p className="text-[10px] text-muted-foreground">Tidak diketahui</p>
+            <p className="text-[11px] text-muted-foreground">Tidak diketahui</p>
           </div>
         </div>
       )}
