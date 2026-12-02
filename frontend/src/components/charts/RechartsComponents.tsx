@@ -59,7 +59,7 @@ interface BaseChartProps {
 const formatCurrency = (value: number) => {
   if (value >= 1000000000) return `${(value / 1000000000).toFixed(1)}M`;
   if (value >= 10000000) return `${Math.round(value / 1000000)}Jt`;
-  if (value >= 1000000) return `${(value / 1000000).toFixed(1)}Jt`;
+  if (value >= 1000000) return `${(value / 1000000).toFixed(1).replace(/\.0$/, '')}Jt`;
   if (value >= 1000) return `${(value / 1000).toFixed(0)}K`;
   return value.toString();
 };
@@ -436,7 +436,7 @@ export function RevenueTrendChart({
             stroke={s.color}
             strokeWidth={2.5}
             fill={`url(#ao-fill-${s.key})`}
-            dot={{ r: 3, strokeWidth: 2, fill: 'var(--card)' }}
+            dot={data.length > 14 ? false : { r: 3, strokeWidth: 2, fill: 'var(--card)' }}
             activeDot={{ r: 5, strokeWidth: 2, fill: 'var(--card)' }}
           />
         ))}
@@ -458,7 +458,7 @@ export function StatusDonut({ data, loading, height = 200, centerLabel = 'Total'
   const colorOf = (name: string, i: number) => colors[name] || PIE_COLORS[i % PIE_COLORS.length];
 
   return (
-    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center xl:flex-col xl:items-stretch [&>div:first-child]:self-center">
       <div className="relative shrink-0" style={{ width: height, height }}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -479,7 +479,7 @@ export function StatusDonut({ data, loading, height = 200, centerLabel = 'Total'
           return (
             <li key={String(d.name)} className="flex items-center gap-2.5 py-2 text-sm">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: colorOf(String(d.name), i) }} />
-              <span className="min-w-0 flex-1 truncate text-foreground">{String(d.name)}</span>
+              <span className="min-w-[4.5rem] flex-1 truncate text-foreground">{String(d.name)}</span>
               <span className="font-semibold tabular-nums text-foreground">{v.toLocaleString('id-ID')}</span>
               <span className="w-14 text-right text-xs tabular-nums text-muted-foreground">{total ? ((v / total) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) : '0'}%</span>
             </li>

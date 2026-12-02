@@ -80,8 +80,8 @@ export function SectionCard({
   return (
     <section className={cn('ao-card flex min-w-0 flex-col', className)}>
       {(title || action) && (
-        <header className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
-          <div className="flex min-w-0 items-start gap-3">
+        <header className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
+          <div className="flex min-w-[12rem] flex-1 items-start gap-3">
             {icon && (
               <span className={cn('ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', toneClass[tone])}>
                 {React.cloneElement(icon, { className: 'h-[18px] w-[18px]' })}

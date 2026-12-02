@@ -141,6 +141,11 @@ export default function InvoicesPage() {
   const [deleting, setDeleting] = useState<string | null>(null);
   const [printDialogInvoice, setPrintDialogInvoice] = useState<Invoice | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  // ?search=INV-… opens the list already filtered (used by the header search).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('search');
+    if (q) setSearchQuery(q);
+  }, []);
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);

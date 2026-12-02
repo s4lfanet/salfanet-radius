@@ -373,10 +373,10 @@
  --primary-foreground: #ffffff;
 
  --secondary: #f8fafc;      /* brand-50 - brand-tinted secondary */
- --secondary-foreground: #475569; /* brand-700 */
+ --secondary-foreground: #334155; /* brand-700 */
 
  --muted: #f8fafc;        /* gray-100 */
- --muted-foreground: #64748b;  /* gray-600 - readable */
+ --muted-foreground: #475569;  /* gray-600 - readable */
 
  --accent: #6366f1;       /* theme-purple-500 - dynamic complement */
  --accent-foreground: #ffffff;
@@ -403,7 +403,7 @@
 
  /* Light sidebar - TailAdmin style: white sidebar, dark text */
  --sidebar: #ffffff;
- --sidebar-foreground: #475569;    /* gray-700 */
+ --sidebar-foreground: #334155;    /* gray-700 */
  --sidebar-primary: #465fff;     /* brand-500 */
  --sidebar-primary-foreground: #ffffff;
  --sidebar-accent: #f1f4fc;      /* gray-100 hover */
@@ -414,7 +414,7 @@
  color-scheme: light;
 
  /* Azure Ocean extras */
- --ao-text-secondary: #475569;
+ --ao-text-secondary: #334155;
  --ao-elevated: #ffffff;
  --ao-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(70 95 255 / 0.05);
  --ao-shadow-md: 0 4px 6px -2px rgb(15 23 42 / 0.04), 0 12px 24px -8px rgb(70 95 255 / 0.10);
@@ -1877,7 +1877,7 @@ div[style*="z-index: 9999"].fixed.inset-0 {
   --secondary: #f8fafc;
   --secondary-foreground: #475569;
   --muted: #f8fafc;
-  --muted-foreground: #64748b;
+  --muted-foreground: #475569;
   --accent: #6366f1;
   --accent-foreground: #ffffff;
   --destructive: #f04438;
@@ -2131,10 +2131,10 @@ div[style*="z-index: 9999"].fixed.inset-0 {
   ===================================================== */
 :root:not(.dark) .customer-soft {
  --background: #f4f6fa;
- --foreground: #1f2937;
- --card-foreground: #1f2937;
+ --foreground: #0f172a;
+ --card-foreground: #0f172a;
  --muted: #eef1f6;
- --muted-foreground: #5b6472;   /* 5.8:1 on white */
+ --muted-foreground: #475569;   /* 7.5:1 on white */
  --secondary: #eef2ff;
  --border: #e3e8f0;
 }
@@ -2302,13 +2302,14 @@ body {
 }
 .ao-tone-icon {
  background-color: color-mix(in srgb, var(--ao-tone) 14%, transparent);
- color: var(--ao-tone);
+ /* Darkened in light mode so amber/sky labels in pills stay legible. */
+ color: color-mix(in srgb, var(--ao-tone) 72%, #0f172a);
 }
 .dark .ao-tone-icon {
  background-color: color-mix(in srgb, var(--ao-tone) 22%, transparent);
  color: color-mix(in srgb, var(--ao-tone) 70%, #ffffff);
 }
-.ao-tone-text { color: var(--ao-tone); }
+.ao-tone-text { color: color-mix(in srgb, var(--ao-tone) 72%, #0f172a); }
 .dark .ao-tone-text { color: color-mix(in srgb, var(--ao-tone) 70%, #ffffff); }
 .ao-tone-watermark {
  color: var(--ao-tone);
@@ -2351,4 +2352,21 @@ body {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
  }
+}
+
+/* Light theme legibility: secondary text written with an opacity modifier
+   (text-muted-foreground/70, text-foreground/60, …) washed out to pale grey on
+   white. Keep it at slate-600 (≈7.5:1 on white). Placeholders and the
+   prefixed variants (placeholder:, hover:) are not matched. */
+:root:not(.dark) [class^="text-muted-foreground/"],
+:root:not(.dark) [class*=" text-muted-foreground/"],
+:root:not(.dark) [class^="text-foreground/"],
+:root:not(.dark) [class*=" text-foreground/"],
+:root:not(.dark) [class^="text-sidebar-foreground/"],
+:root:not(.dark) [class*=" text-sidebar-foreground/"] {
+ color: #475569 !important;
+}
+:root:not(.dark) ::placeholder {
+ color: #64748b;
+ opacity: 1;
 }
