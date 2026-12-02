@@ -3,11 +3,11 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Ticket, Wifi, WifiOff, UserPlus, LogOut, Menu, X, Wrench, Phone, Sun, Moon, Loader2, ChevronRight, User, Bell, Cpu, Clock, Unplug, AlertCircle } from 'lucide-react';
+import { LayoutDashboard, Ticket, Wifi, WifiOff, UserPlus, LogOut, Menu, X, Wrench, Phone, Loader2, ChevronRight, User, Bell, Cpu, Clock, Unplug, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { onUnauthorized, apiAdmin } from '@/lib/api/client';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useTheme } from '@/hooks/useTheme';
+import { ThemeSwitcher } from '@/components/ao';
 import { useAppStore } from '@/lib/store';
 import { CyberToastProvider, useToast } from '@/components/cyberpunk/CyberToast';
 import SidebarPushToggle from '@/components/push/SidebarPushToggle';
@@ -316,17 +316,17 @@ function TechSidebar({
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 group',
+                  'ao-focus flex items-center gap-3 min-h-10 px-3 py-2 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
                   isActive
-                    ? 'text-brand-500 bg-brand-50 dark:text-brand-400 dark:bg-brand-500/[0.12] border border-brand-200 dark:border-brand-500/30 shadow-sm'
-                    : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300 border border-transparent hover:border-gray-200 dark:hover:border-white/10',
+                    ? 'ao-nav-active border border-transparent'
+                    : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent',
                 )}
               >
                 <span
                   className={cn(
                     'p-1.5 rounded-lg transition duration-300 flex-shrink-0 flex items-center justify-center',
                     isActive
-                      ? 'text-brand-500 dark:text-brand-400 bg-brand-100 dark:bg-brand-500/20'
+                      ? 'text-white'
                       : 'text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300',
                   )}
                 >
@@ -348,7 +348,7 @@ function TechSidebar({
             <span className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400">
               <User className="w-4 h-4" />
             </span>
-            <span className="tracking-wide">{t('techPortal.profile')}</span>
+            <span>{t('techPortal.profile')}</span>
           </Link>
           {tech && <SidebarPushToggle role="technician" extraBody={{ technicianId: tech.id }} />}
           <button
@@ -370,7 +370,6 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
-  const { isDark, toggleTheme } = useTheme();
   const { addToast, confirm } = useToast();
   const { company, initializeTimezone } = useAppStore();
 
@@ -457,14 +456,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
   const currentMenu = MENU_ITEMS.find((m) => m.href === pathname);
 
   return (
-    <div data-role="technician" className="min-h-dvh bg-background overflow-x-hidden">
-      {/* Background blobs - dark only */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none hidden dark:block">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-sky-500/10 rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(70,95,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(70,95,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
+    <div data-role="technician" className="min-h-dvh overflow-x-hidden">
 
       {/* Desktop Sidebar */}
       <div className="hidden lg:block">
@@ -497,13 +489,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
                   </span>
                 </div>
               )}
-              <button
-                onClick={toggleTheme}
-                className="flex items-center justify-center w-8 h-8 rounded-lg bg-card/50 hover:bg-card border border-border transition"
-                title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-              >
-                {isDark ? <Sun className="w-4 h-4 text-yellow-500" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
-              </button>
+              <ThemeSwitcher />
               <NotificationBell />
             </div>
           </div>
@@ -526,12 +512,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                onClick={toggleTheme}
-                className="p-2 bg-card/50 hover:bg-card rounded-xl transition border border-border flex items-center justify-center"
-              >
-                {isDark ? <Sun className="w-4 h-4 text-yellow-600 dark:text-yellow-400" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
-              </button>
+              <ThemeSwitcher />
               <NotificationBell />
               <button
                 onClick={handleLogout}

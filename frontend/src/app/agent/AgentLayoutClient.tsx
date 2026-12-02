@@ -12,8 +12,6 @@ import {
   X,
   User,
   Wifi,
-  Sun,
-  Moon,
   LifeBuoy,
   Clock,
 } from 'lucide-react';
@@ -22,7 +20,7 @@ import { onUnauthorized, apiAgent } from '@/lib/api/client';
 import AgentNotificationDropdown from '@/components/agent/NotificationDropdown';
 import SidebarPushToggle from '@/components/push/SidebarPushToggle';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useTheme } from '@/hooks/useTheme';
+import { ThemeSwitcher } from '@/components/ao';
 import { CyberToastProvider, useToast } from '@/components/cyberpunk/CyberToast';
 import { registerGlobalToast, registerGlobalConfirm } from '@/lib/sweetalert';
 import { formatInTimeZone } from 'date-fns-tz';
@@ -152,21 +150,21 @@ function AgentSidebar({
               href={item.href}
               onClick={() => setSidebarOpen(false)}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 group',
+                'ao-focus flex items-center gap-3 min-h-10 px-3 py-2 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
                 pathname === item.href
-                  ? 'text-brand-500 bg-brand-50 dark:text-brand-400 dark:bg-brand-500/[0.12] border border-brand-200 dark:border-brand-500/30 shadow-sm'
-                  : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300 border border-transparent hover:border-gray-200 dark:hover:border-white/10',
+                  ? 'ao-nav-active border border-transparent'
+                  : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent',
               )}
             >
               <span className={cn(
                 'p-1.5 rounded-lg transition duration-300 flex items-center justify-center',
                 pathname === item.href 
-                  ? 'text-brand-500 dark:text-brand-400 bg-brand-100 dark:bg-brand-500/20' 
+                  ? 'text-white' 
                   : 'text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300'
               )}>
                 {item.icon}
               </span>
-              <span className="tracking-wide">{t(item.titleKey)}</span>
+              <span>{t(item.titleKey)}</span>
             </Link>
           ))}
         </nav>
@@ -214,7 +212,6 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
   const [_mounted, setMounted] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
   const { t } = useTranslation();
-  const { isDark, toggleTheme } = useTheme();
 
   // Live clock
   useEffect(() => {
@@ -300,14 +297,7 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
 
   // Desktop layout with sidebar
   return (
-    <div data-role="agent" className="min-h-dvh bg-background overflow-x-hidden">
-      {/* Background Effects - dark only */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none hidden dark:block">
-        <div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(70,95,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(70,95,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      </div>
+    <div data-role="agent" className="min-h-dvh overflow-x-hidden">
 
       {/* Desktop Sidebar - Hidden on mobile */}
       <div className="hidden lg:block">
@@ -351,13 +341,7 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
                 </div>
               )}
               {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="flex items-center justify-center w-8 h-8 rounded-lg bg-card/50 hover:bg-card border border-border transition"
-                title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-              >
-                {isDark ? <Sun className="w-4 h-4 text-yellow-500" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
-              </button>
+              <ThemeSwitcher />
               {agent && <AgentNotificationDropdown agentId={agent.id} />}
             </div>
           </div>
@@ -381,13 +365,7 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex items-center gap-2">
               {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="p-2 bg-card/50 hover:bg-card rounded-xl transition border border-border flex items-center justify-center"
-                title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-              >
-                {isDark ? <Sun className="w-4 h-4 text-yellow-600 dark:text-yellow-400" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
-              </button>
+              <ThemeSwitcher />
               {agent && <AgentNotificationDropdown agentId={agent.id} enableToasts={false} />}
               <button
                 onClick={handleLogout}

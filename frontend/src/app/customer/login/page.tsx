@@ -3,13 +3,12 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { LoginLogo } from '@/components/auth/LoginLogo';
-import { Shield, Smartphone, Lock, ArrowRight, Loader2, ChevronLeft, Wifi, Sun, Moon, AlertCircle, Download } from 'lucide-react';
-import { useTheme } from '@/hooks/useTheme';
+import { Shield, Smartphone, Lock, ArrowRight, Loader2, ChevronLeft, Wifi, AlertCircle, Download } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/ao';
 import { useApkRelease } from '@/hooks/useApkRelease';
 
 export default function CustomerLoginPage() {
   const router = useRouter();
-  const { isDark, toggleTheme } = useTheme();
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
   const apk = useApkRelease('customer');
   const [identifier, setIdentifier] = useState('');
@@ -170,13 +169,7 @@ export default function CustomerLoginPage() {
       <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-xl px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0 relative">
 
         {/* Theme Toggle */}
-        <button
-          onClick={toggleTheme}
-          className="absolute top-4 right-4 p-2 rounded-xl border border-border bg-muted hover:bg-muted/80 text-muted-foreground transition shadow-sm"
-          title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-        >
-          {isDark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-500" />}
-        </button>
+        <ThemeSwitcher />
 
         <div className="w-full max-w-[320px]">
 
