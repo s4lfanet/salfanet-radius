@@ -41,7 +41,7 @@ Perubahan tahap 2–4 dilakukan dengan penggantian class otomatis di banyak file
 - Komponen bersama yang belum tersentuh kini ikut Azure Ocean: toast dan popover (`ui`), prompt instal aplikasi (PWA), toggle notifikasi push, dropdown notifikasi.
 - 391 pasangan warna abu terang/gelap yang ditulis manual di 44 file (komponen jaringan, GenieACS, dll.) diganti token tema setara (`bg-card`, `bg-muted`, `border-border`, `text-foreground`, `text-muted-foreground`).
 - Perbaikan sisa penggantian otomatis: kelas tidak valid `backdrop-blur-sm-[2px]` di modal detail pengguna.
-- `AGENTS.md` (baru) memuat aturan UI untuk pengembangan berikutnya; `frontend/DESIGN-SYSTEM-GUIDE.md` ditandai sebagai catatan migrasi lama.
+- `docs/FRONTEND_UI_RULES.md` (baru) memuat aturan UI untuk pengembangan berikutnya (AGENTS.md diabaikan oleh .gitignore repo, jadi tidak dibuat); `frontend/DESIGN-SYSTEM-GUIDE.md` ditandai sebagai catatan migrasi lama.
 - Screenshot sebelum (kiri) dan sesudah (kanan), terang dan gelap, untuk dashboard admin, Data Pelanggan, Tagihan, beranda kolektor, pelanggan, dan agen: `docs/screenshots/web-azure-ocean/before-after/`.
 
 ## Checklist Definition of Done
