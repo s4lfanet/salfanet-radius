@@ -17,6 +17,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useIdleTimeout } from '@/hooks/useIdleTimeout';
 import { ThemeSwitcher } from '@/components/ao';
+import { GlobalSearch, type MenuEntry } from '@/components/ao/GlobalSearch';
 import { AdminPermissionsContext } from './admin-context';
 import { CyberToastProvider, useToast } from '@/components/cyberpunk/CyberToast';
 import SidebarPushToggle from '@/components/push/SidebarPushToggle';
@@ -714,6 +715,7 @@ function AdminLayoutContent({
   const { company, setCompany } = useAppStore();
   const { t } = useTranslation();
   const breadcrumb = useAdminBreadcrumb(t);
+  const headerSearchRef = useRef<HTMLInputElement>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [menuQuery, setMenuQuery] = useState('');
   const menuSearchRef = useRef<HTMLInputElement>(null);
@@ -735,6 +737,10 @@ function AdminLayoutContent({
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        if (window.innerWidth >= 768 && headerSearchRef.current) {
+          headerSearchRef.current.focus();
+          return;
+        }
         setCollapsed(false);
         setSidebarOpen(true);
         setTimeout(() => menuSearchRef.current?.focus(), 50);
@@ -1034,6 +1040,16 @@ function AdminLayoutContent({
     );
   }
 
+  const can = (p?: string) => !p || userPermissions.includes(p);
+  const menuEntries: MenuEntry[] = [
+    { label: t(dashboardMenuItem.titleKey), trail: 'Admin', href: '/admin' },
+    { label: t(guideMenuItem.titleKey), trail: 'Admin', href: guideMenuItem.href! },
+    ...menuGroups.flatMap(g => g.items.filter(it => can(it.requiredPermission)).flatMap(it =>
+      it.children
+        ? it.children.filter(c => can(c.requiredPermission)).map(c => ({ label: t(c.titleKey), trail: `${t(g.titleKey)} › ${t(it.titleKey)}`, href: c.href }))
+        : it.href ? [{ label: t(it.titleKey), trail: t(g.titleKey), href: it.href }] : [],
+    )),
+  ];
   const isCollapsed = collapsed; // desktop only; the mobile drawer is always full width
   const closeDrawer = () => setSidebarOpen(false);
   const userName = session?.user?.name || 'Admin';
@@ -1186,15 +1202,8 @@ function AdminLayoutContent({
               </nav>
             </div>
 
-            {/* Menu search shortcut */}
-            <button
-              onClick={() => { setCollapsed(false); setSidebarOpen(true); setTimeout(() => menuSearchRef.current?.focus(), 50); }}
-              className="ao-focus hidden md:flex h-10 w-56 items-center gap-2 rounded-xl border border-border bg-card px-3 text-sm text-muted-foreground shadow-[var(--ao-shadow-sm)] transition-colors hover:border-primary/40 lg:w-64"
-            >
-              <Search className="h-4 w-4" />
-              <span className="flex-1 text-left">Cari menu…</span>
-              <kbd className="rounded-md border border-border px-1.5 py-0.5 text-[11px] font-medium">Ctrl K</kbd>
-            </button>
+            {/* Global search: pages + customers, invoices, tickets */}
+            <GlobalSearch ref={headerSearchRef} menu={menuEntries} className="hidden md:block w-64 lg:w-80 xl:w-96" />
 
             {now && (
               <div className="hidden 2xl:flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-muted-foreground">

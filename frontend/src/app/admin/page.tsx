@@ -53,6 +53,21 @@ const STATUS_DISPLAY: Record<string, { label: string; color: string }> = {
 
 const fmtIDR = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
 
+interface RevenueTrendResponse {
+  success: boolean;
+  days: number;
+  series: { date: string; label: string; income: number; expense: number }[];
+  totals: { income: number; expense: number; previousIncome: number };
+}
+
+type TrendPeriod = 'months' | 7 | 30 | 90;
+const TREND_OPTIONS: { value: TrendPeriod; label: string }[] = [
+  { value: 7, label: '7 Hari' },
+  { value: 30, label: '30 Hari' },
+  { value: 90, label: '90 Hari' },
+  { value: 'months', label: '6 Bulan' },
+];
+
 interface FreeradiusStatusResponse {
   success: boolean;
   status?: { running: boolean; activeConnections?: number; uptime?: string };
@@ -262,6 +277,19 @@ export default function AdminDashboard() {
   });
   const radius = radiusQuery.data?.status;
 
+  // Revenue trend: monthly (analytics) or daily from /api/dashboard/revenue-trend.
+  const [trendPeriod, setTrendPeriod] = useState<TrendPeriod>(30);
+  const dailyTrendQuery = useApiQuery<RevenueTrendResponse>('/api/dashboard/revenue-trend', {
+    params: { days: trendPeriod === 'months' ? 30 : trendPeriod },
+    enabled: trendPeriod !== 'months',
+    refetchInterval: 300000,
+    queryOptions: { retry: false },
+  });
+  const daily = dailyTrendQuery.data;
+  const incomeChange = daily && daily.totals.previousIncome > 0
+    ? ((daily.totals.income - daily.totals.previousIncome) / daily.totals.previousIncome) * 100
+    : null;
+
   const totalMonthRevenue = stats ? (stats.invoiceRevenue + stats.voucherRevenue) : 0;
   const period = periodLabel || t('dashboard.thisMonth');
   const trend = analyticsData?.financial?.incomeExpense ?? [];
@@ -360,27 +388,72 @@ export default function AdminDashboard() {
         <SectionCard
           className="xl:col-span-2"
           title="Tren Keuangan"
-          description="Pemasukan dan pengeluaran 6 bulan terakhir"
+          description={trendPeriod === 'months' ? 'Pemasukan dan pengeluaran 6 bulan terakhir' : `Pemasukan dan pengeluaran ${trendPeriod} hari terakhir`}
           icon={<LineChartIcon />}
           tone="blue"
-        >
-          {stats && (
-            <div className="mb-3 flex flex-wrap items-end gap-x-6 gap-y-2">
-              <div>
-                <p className="text-xs text-muted-foreground">{t('dashboard.invoiceRevenue')} · {period}</p>
-                <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">{stats.invoiceRevenueFormatted}</p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{t('dashboard.voucherRevenue')} · {period}</p>
-                <p className="text-base font-semibold tabular-nums text-foreground">{stats.voucherRevenueFormatted}</p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Omzet sepanjang waktu</p>
-                <p className="text-base font-semibold tabular-nums text-foreground">{stats.totalAllTimeRevenueFormatted}</p>
-              </div>
+          action={
+            <div className="flex rounded-xl border border-border bg-muted/60 p-0.5" role="tablist" aria-label="Periode tren">
+              {TREND_OPTIONS.map((o) => (
+                <button
+                  key={String(o.value)}
+                  role="tab"
+                  aria-selected={trendPeriod === o.value}
+                  onClick={() => setTrendPeriod(o.value)}
+                  className={`ao-focus rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${trendPeriod === o.value ? 'ao-gradient-primary text-white shadow-[0_4px_10px_-4px_rgb(70_95_255/0.6)]' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  {o.label}
+                </button>
+              ))}
             </div>
+          }
+        >
+          {trendPeriod === 'months' ? (
+            <>
+              {stats && (
+                <div className="mb-3 flex flex-wrap items-end gap-x-6 gap-y-2">
+                  <div>
+                    <p className="text-xs text-muted-foreground">{t('dashboard.invoiceRevenue')} · {period}</p>
+                    <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">{stats.invoiceRevenueFormatted}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">{t('dashboard.voucherRevenue')} · {period}</p>
+                    <p className="text-base font-semibold tabular-nums text-foreground">{stats.voucherRevenueFormatted}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Omzet sepanjang waktu</p>
+                    <p className="text-base font-semibold tabular-nums text-foreground">{stats.totalAllTimeRevenueFormatted}</p>
+                  </div>
+                </div>
+              )}
+              <RevenueTrendChart data={trend} loading={analyticsLoading && trend.length === 0} height={250} />
+            </>
+          ) : (
+            <>
+              <div className="mb-3 flex flex-wrap items-end gap-x-6 gap-y-2">
+                <div>
+                  <p className="text-xs text-muted-foreground">Pemasukan {trendPeriod} hari</p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">{daily ? fmtIDR(daily.totals.income) : '—'}</p>
+                    {incomeChange !== null && (
+                      <StatusPill tone={incomeChange >= 0 ? 'emerald' : 'red'} dot={false}>
+                        {incomeChange >= 0 ? '▲' : '▼'} {Math.abs(incomeChange).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%
+                      </StatusPill>
+                    )}
+                  </div>
+                  {incomeChange !== null && <p className="text-xs text-muted-foreground">dibanding {trendPeriod} hari sebelumnya</p>}
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Pengeluaran {trendPeriod} hari</p>
+                  <p className="text-base font-semibold tabular-nums text-foreground">{daily ? fmtIDR(daily.totals.expense) : '—'}</p>
+                </div>
+              </div>
+              {dailyTrendQuery.isError ? (
+                <EmptyState compact icon={<LineChartIcon />} title="Tren harian belum tersedia" description="Perbarui server agar data harian bisa dimuat." />
+              ) : (
+                <RevenueTrendChart data={daily?.series ?? []} xKey="label" loading={dailyTrendQuery.isPending} height={250} />
+              )}
+            </>
           )}
-          <RevenueTrendChart data={trend} loading={analyticsLoading && trend.length === 0} height={250} />
         </SectionCard>
 
         <SectionCard title={t('dashboard.customerStatus')} description="Distribusi status layanan pelanggan" icon={<PieChartIcon />} tone="violet">
