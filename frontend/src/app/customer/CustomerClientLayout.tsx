@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { Home, MessageSquare, User, Receipt, Shield, Menu, X, Package, Clock, LogOut, Bell, CheckCircle2, XCircle, Trash2, Wifi, FileText, PauseCircle, Gift, Sun, Moon, RefreshCcw, Gauge, Download } from 'lucide-react';
+import { Home, MessageSquare, User, Receipt, Shield, Menu, X, Package, Clock, LogOut, Bell, CheckCircle2, XCircle, Trash2, Wifi, FileText, PauseCircle, Gift, RefreshCcw, Gauge, Download } from 'lucide-react';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { onUnauthorized, apiCustomer } from '@/lib/api/client';
@@ -12,7 +12,7 @@ import { formatWIB } from '@/lib/timezone';
 import { formatInTimeZone } from 'date-fns-tz';
 import { getCurrentTimezone } from '@/lib/timezone';
 import { id as localeId } from 'date-fns/locale';
-import { useTheme } from '@/hooks/useTheme';
+import { ThemeSwitcher } from '@/components/ao';
 import SidebarPushToggle from '@/components/push/SidebarPushToggle';
 import { useQueryClient } from '@tanstack/react-query';
 import { useApkRelease } from '@/hooks/useApkRelease';
@@ -55,7 +55,6 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
   const [companyLogo, setCompanyLogo] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
-  const { isDark, toggleTheme } = useTheme();
   const [unreadCount, setUnreadCount] = useState(0);
   // null = not yet checked (SSR), true/false after client mounts
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
@@ -281,14 +280,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="customer-soft min-h-dvh bg-background relative overflow-x-hidden">
-      {/* Background Effects */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" style={{ willChange: 'transform' }}>
-        <div className="absolute top-[-20%] left-[-20%] w-[60%] h-[60%] bg-primary/[0.05] dark:bg-primary/10 rounded-full blur-[80px]" style={{ transform: 'translateZ(0)' }} />
-        <div className="absolute bottom-[-20%] right-[-20%] w-[60%] h-[60%] bg-blue-500/[0.04] dark:bg-blue-500/10 rounded-full blur-[80px]" style={{ transform: 'translateZ(0)' }} />
-        <div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[50%] h-[50%] bg-sky-400/[0.04] dark:bg-sky-400/10 rounded-full blur-[100px]" />
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(70,95,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(70,95,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
+    <div className="customer-soft min-h-dvh relative overflow-x-hidden">
 
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
@@ -354,7 +346,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 className={cn(
                   'w-full flex items-center gap-3 px-3 py-2.5 text-xs font-bold rounded-xl transition duration-300 group',
                   active
-                      ? 'text-brand-500 bg-brand-50 dark:text-brand-400 dark:bg-brand-500/[0.12] border border-brand-200 dark:border-brand-500/30'
+                      ? 'ao-nav-active border border-transparent'
                       : 'text-gray-700 hover:bg-gray-100 hover:text-brand-500 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-brand-400 border border-transparent hover:border-gray-200 dark:hover:border-white/10'
                 )}
               >
@@ -362,13 +354,13 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   className={cn(
                     'p-1.5 rounded-lg transition duration-300',
                     active
-                    ? 'text-brand-500 dark:text-brand-400 bg-brand-100 dark:bg-brand-500/20'
+                    ? 'text-white'
                     : 'text-gray-500 group-hover:text-brand-500 dark:text-gray-400 dark:group-hover:text-brand-400'
                   )}
                 >
                   <Icon className="w-4 h-4" />
                 </span>
-                <span className="tracking-wide">{item.name}</span>
+                <span>{item.name}</span>
               </button>
             );
           })}
@@ -480,16 +472,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
               )}
             </div>
             {/* Theme Toggle â€” Desktop */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 flex items-center justify-center rounded-xl hover:bg-primary/10 border border-transparent hover:border-border transition"
-              title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-            >
-              {isDark
-                ? <Sun className="w-4 h-4 text-yellow-600 dark:text-yellow-400 drop-" />
-                : <Moon className="w-4 h-4 text-slate-400" />
-              }
-            </button>
+            <ThemeSwitcher />
 
           </div>
         </header>
@@ -592,16 +575,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 )}
               </div>
               {/* Theme Toggle â€” Mobile */}
-              <button
-                onClick={toggleTheme}
-                className="p-2 flex items-center justify-center hover:bg-primary/10 rounded-xl transition border border-border"
-                title={isDark ? 'Mode Terang' : 'Mode Gelap'}
-              >
-                {isDark
-                  ? <Sun className="w-4 h-4 text-yellow-600 dark:text-yellow-400 drop-" />
-                  : <Moon className="w-4 h-4 text-slate-400" />
-                }
-              </button>
+              <ThemeSwitcher />
 
             </div>
           </div>

@@ -11,15 +11,14 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "file:text-foreground placeholder:text-muted-foreground/50 selection:bg-cyan-400/20 selection:text-foreground",
-        "h-10 sm:h-11 w-full min-w-0 rounded-xl border border-border bg-card px-3.5 sm:px-4 py-2 text-base sm:text-sm",
-        "backdrop-blur-sm",
-        "transition duration-300 outline-none",
-        "hover:border-cyan-500/50",
-        "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
-        "file:inline-flex file:h-8 file:border-0 file:bg-cyan-500/20 file:rounded-lg file:px-3 file:text-sm file:font-medium file:mr-3 file:text-cyan-400",
+        "file:text-foreground placeholder:text-muted-foreground/70 selection:bg-primary/20 selection:text-foreground",
+        "h-11 sm:h-10 w-full min-w-0 rounded-[10px] border border-border bg-card px-3.5 py-2 text-base sm:text-sm text-foreground",
+        "transition-[border-color,box-shadow] duration-150 outline-none",
+        "hover:border-primary/40",
+        "focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15",
+        "file:inline-flex file:h-8 file:border-0 file:bg-primary/10 file:rounded-lg file:px-3 file:text-sm file:font-medium file:mr-3 file:text-primary",
         "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted/40",
-        "aria-invalid:border-red-500/50 aria-invalid:ring-2 aria-invalid:ring-red-500/15",
+        "aria-invalid:border-destructive/60 aria-invalid:ring-4 aria-invalid:ring-destructive/10",
         className
       )}
       {...props}

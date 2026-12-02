@@ -10,7 +10,7 @@ import { User, Lock, Loader2, Wallet, AlertCircle, Eye, EyeOff, Receipt, MapPin,
 // form on the left, the company and what this portal is for on the right,
 // a brand header above the form on phones.
 const FEATURES = [
-  { icon: Receipt, title: 'Tagihan', text: 'Tandai lunas tunai atau transfer', tint: 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400' },
+  { icon: Receipt, title: 'Tagihan', text: 'Tandai lunas tunai atau transfer', tint: 'bg-primary/10 text-primary dark:text-[#a5b4fc]' },
   { icon: Wallet, title: 'Setoran', text: 'Rekap setoran per hari', tint: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400' },
   { icon: MapPin, title: 'Peta Pelanggan', text: 'Lokasi dan rute ke pelanggan', tint: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400' },
 ];
@@ -70,8 +70,8 @@ export default function CollectorLoginPage() {
     return <div className="min-h-dvh bg-background" />;
   }
 
-  const field = 'flex rounded-lg overflow-hidden border border-gray-300 dark:border-slate-600 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-800/50 transition';
-  const input = 'flex-1 min-w-0 px-4 py-3 text-sm bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors';
+  const field = 'flex rounded-xl overflow-hidden border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition';
+  const input = 'flex-1 min-w-0 px-4 py-3 text-sm bg-card text-foreground placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:bg-card focus:outline-none transition-colors';
 
   return (
     <div className="min-h-dvh flex flex-col lg:flex-row bg-background">
@@ -89,7 +89,7 @@ export default function CollectorLoginPage() {
         <div className="w-full max-w-[320px]">
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={Wallet} />
 
-          <p className="text-center text-sm text-blue-600 dark:text-blue-400 font-semibold mb-6">Portal Kolektor</p>
+          <p className="text-center text-sm text-primary dark:text-[#a5b4fc] font-semibold mb-6">Portal Kolektor</p>
 
           {error && (
             <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700/50 rounded-xl flex items-start gap-2" role="alert">
@@ -100,7 +100,7 @@ export default function CollectorLoginPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className={field}>
-              <div className="bg-blue-600 px-4 flex items-center justify-center flex-shrink-0">
+              <div className="bg-primary px-4 flex items-center justify-center flex-shrink-0">
                 <User className="w-5 h-5 text-white" aria-hidden />
               </div>
               <input
@@ -118,7 +118,7 @@ export default function CollectorLoginPage() {
             </div>
 
             <div className={field}>
-              <div className="bg-blue-600 px-4 flex items-center justify-center flex-shrink-0">
+              <div className="bg-primary px-4 flex items-center justify-center flex-shrink-0">
                 <Lock className="w-5 h-5 text-white" aria-hidden />
               </div>
               <input
@@ -135,7 +135,7 @@ export default function CollectorLoginPage() {
                 type="button"
                 onClick={() => setShowPassword(v => !v)}
                 aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
-                className="px-3 flex items-center bg-blue-50 dark:bg-slate-900 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100"
+                className="px-3 flex items-center bg-card text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -158,9 +158,9 @@ export default function CollectorLoginPage() {
       {/* Right panel: what this portal is for */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8">
         <div className="max-w-lg w-full">
-          <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Portal Kolektor</span>
+          <span className="text-xs font-semibold text-primary dark:text-[#a5b4fc]">Portal Kolektor</span>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mt-2 mb-1 text-foreground">{companyName}</h1>
-          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-blue-600 to-indigo-500" />
+          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-[#465fff] to-[#6366f1]" />
           <p className="text-base text-muted-foreground mb-8 leading-relaxed">
             Portal khusus kolektor untuk menagih pelanggan di wilayah tugas, mencatat pembayaran tunai dan transfer, serta merekap setoran harian.
           </p>

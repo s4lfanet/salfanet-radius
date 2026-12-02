@@ -16,13 +16,11 @@ import {
   LogOut,
   Menu,
   X,
-  Sun,
-  Moon,
   Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { apiAdmin } from '@/lib/api/client';
-import { useTheme } from '@/hooks/useTheme';
+import { ThemeSwitcher } from '@/components/ao';
 import CollectorNotificationBell from '@/components/collector/CollectorNotificationBell';
 import { CollectorPushProvider, CollectorPushPrompt, CollectorPushRow } from '@/components/collector/CollectorPush';
 
@@ -59,7 +57,6 @@ const isActive = (pathname: string, href: string) => pathname === href || pathna
 export default function CollectorPortalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { isDark, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [collector, setCollector] = useState<CollectorData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -120,7 +117,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
           <Image unoptimized src={companyLogo} alt={companyName} width={40} height={40} className="max-w-full max-h-full w-auto h-auto object-contain" />
         </div>
       ) : (
-        <div className="w-[40px] h-[40px] shrink-0 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+        <div className="w-[40px] h-[40px] shrink-0 rounded-xl ao-gradient-primary text-white flex items-center justify-center">
           <Wallet className="w-5 h-5" />
         </div>
       )}
@@ -140,8 +137,8 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
         href={item.href}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'flex items-center gap-3 h-[40px] pointer-coarse:h-[44px] px-3 rounded-xl text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
-          active ? 'bg-blue-600/10 text-blue-700 dark:text-blue-400' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+          'ao-focus flex items-center gap-3 h-[40px] pointer-coarse:h-[44px] px-3 rounded-xl text-[13.5px] font-medium transition-colors duration-150',
+          active ? 'ao-nav-active' : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
         )}
       >
         <Icon className="w-[18px] h-[18px] shrink-0" />
@@ -179,9 +176,9 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
 
   return (
     <CollectorPushProvider>
-    <div className="min-h-dvh bg-background lg:flex" data-role="collector">
+    <div className="min-h-dvh lg:flex" data-role="collector">
       {/* Desktop sidebar */}
-      <aside className="salfanet-portal-sidebar hidden lg:flex lg:flex-col w-64 shrink-0 h-dvh sticky top-0 border-r border-border bg-card">
+      <aside className="salfanet-portal-sidebar hidden lg:flex lg:flex-col w-64 shrink-0 h-dvh sticky top-0 border-r border-sidebar-border bg-sidebar">
         <div className="p-4 border-b border-border">{brand}</div>
         <nav aria-label="Menu portal kolektor" className="flex-1 overflow-y-auto p-3 space-y-1">
           {PRIMARY.map(navLink)}
@@ -213,18 +210,11 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="salfanet-portal-header h-14 lg:h-16 sticky top-0 z-30 border-b border-border bg-card flex items-center justify-between gap-2 px-4 lg:px-6">
+        <header className="salfanet-portal-header h-14 lg:h-16 sticky top-0 z-30 border-b border-border flex items-center justify-between gap-2 px-4 lg:px-6">
           <h1 className="text-sm font-bold text-foreground truncate">{current?.title || 'Portal Kolektor'}</h1>
           <div className="flex items-center gap-1">
             <CollectorNotificationBell />
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Pakai tema terang' : 'Pakai tema gelap'}
-              className="h-[40px] pointer-coarse:h-[44px] w-[40px] pointer-coarse:w-[44px] flex items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
+            <ThemeSwitcher />
           </div>
         </header>
 
@@ -251,10 +241,10 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-medium focus-visible:outline-none focus-visible:bg-muted',
-                  active ? 'text-blue-700 dark:text-blue-400' : 'text-muted-foreground',
+                  active ? 'text-primary dark:text-[#a5b4fc]' : 'text-muted-foreground',
                 )}
               >
-                <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', active && 'bg-blue-600/10')}>
+                <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', active && 'bg-primary/10')}>
                   <Icon className="w-5 h-5" />
                 </span>
                 {item.short || item.title}
@@ -267,10 +257,10 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
             aria-expanded={menuOpen}
             className={cn(
               'flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-medium focus-visible:outline-none focus-visible:bg-muted',
-              SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-blue-700 dark:text-blue-400' : 'text-muted-foreground',
+              SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-primary dark:text-[#a5b4fc]' : 'text-muted-foreground',
             )}
           >
-            <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', SECONDARY.some((i) => isActive(pathname, i.href)) && 'bg-blue-600/10')}>
+            <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', SECONDARY.some((i) => isActive(pathname, i.href)) && 'bg-primary/10')}>
               <Menu className="w-5 h-5" />
             </span>
             Menu

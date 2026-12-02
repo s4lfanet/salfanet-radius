@@ -50,51 +50,34 @@ const CyberCard = React.forwardRef<HTMLDivElement, CyberCardProps>(
       },
     };
 
+    // Every variant renders the Azure Ocean surface; the old neon colours
+    // only tint the hover border now. Props stay for compatibility.
+    const tint = {
+      cyan: 'hover:border-primary/35',
+      magenta: 'hover:border-violet-500/35',
+      purple: 'hover:border-violet-500/35',
+      blue: 'hover:border-sky-500/35',
+      green: 'hover:border-emerald-500/35',
+    }[neonColor];
+    void neonColorMap; void glowIntensity;
+    const base = 'bg-card text-card-foreground border border-border rounded-2xl shadow-[var(--ao-shadow-sm)]';
     const variantStyles = {
-      default: cn(
-        'bg-card backdrop-blur-sm border-2 rounded-xl',
-        neonColorMap[neonColor].border,
-        hoverEffect && neonColorMap[neonColor].hoverBorder,
-        glowIntensity !== 'none' && neonColorMap[neonColor].glow,
-        hoverEffect && neonColorMap[neonColor].hoverGlow
-      ),
-      glass: cn(
-        'bg-card/40 border border-border/50 rounded-xl',
-        'shadow-md',
-        hoverEffect && 'hover:bg-muted/50 hover:border-border'
-      ),
-      neon: cn(
-        'bg-background border-2 rounded-xl relative overflow-hidden',
-        neonColorMap[neonColor].border,
-        hoverEffect && neonColorMap[neonColor].hoverBorder,
-        'shadow-lg shadow-brand-500/20',
-        hoverEffect && 'hover:shadow-xl hover:shadow-brand-500/30'
-      ),
-      hologram: cn(
-        'bg-gradient-to-br from-brand-500/5 via-primary/5 to-pink-500/5',
-        'border border-border/50 rounded-xl',
-        'shadow-lg shadow-brand-500/10',
-        hoverEffect && 'hover:from-brand-500/10 hover:via-primary/10 hover:to-pink-500/10'
-      ),
+      default: cn(base, hoverEffect && tint),
+      glass: cn(base, hoverEffect && tint),
+      neon: cn(base, 'relative overflow-hidden', hoverEffect && tint),
+      hologram: cn(base, 'ao-stat ao-tone-blue', hoverEffect && tint),
     };
 
     return (
       <div
         ref={ref}
         className={cn(
-          'transition duration-300',
+          'transition-[border-color,box-shadow] duration-200',
           variantStyles[variant],
           className
         )}
         {...props}
       >
-        {/* Neon top line accent */}
-        {variant === 'neon' && (
-          <div className={cn(
-            'absolute top-0 left-4 right-4 h-px',
-            `bg-gradient-to-r ${neonColorMap[neonColor].gradient}`
-          )} />
-        )}
         {children}
       </div>
     );
@@ -190,42 +173,35 @@ function CyberStatsCard({
   neonColor = 'cyan',
   className,
 }: CyberStatsCardProps) {
-  const colorMap = {
-    cyan: 'from-brand-400 to-brand-500',
-    magenta: 'from-pink-400 to-pink-500',
-    purple: 'from-primary to-primary',
-    green: 'from-green-400 to-green-500',
+  const toneClass = {
+    cyan: 'ao-tone-blue',
+    magenta: 'ao-tone-violet',
+    purple: 'ao-tone-violet',
+    green: 'ao-tone-emerald',
   };
 
   return (
-    <CyberCard neonColor={neonColor} className={cn('p-4', className)}>
+    <CyberCard neonColor={neonColor} className={cn('p-4 ao-stat', toneClass[neonColor], className)}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
+          <p className="text-xs font-medium text-muted-foreground mb-1">
             {title}
           </p>
-          <p className={cn(
-            'text-2xl font-bold bg-gradient-to-r bg-clip-text text-transparent',
-            colorMap[neonColor]
-          )}>
+          <p className="text-2xl font-bold text-foreground tabular-nums">
             {value}
           </p>
           {change && (
             <p className={cn(
               'text-xs mt-1 font-medium',
-              change.type === 'increase' ? 'text-green-400' : 'text-red-400'
+              change.type === 'increase' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
             )}>
               {change.type === 'increase' ? '↑' : '↓'} {Math.abs(change.value)}%
             </p>
           )}
         </div>
         {icon && (
-          <div className={cn(
-            'p-2 rounded-lg bg-gradient-to-br',
-            colorMap[neonColor],
-            'shadow-md shadow-brand-500/30'
-          )}>
-            <div className="text-black">{icon}</div>
+          <div className={cn('p-2.5 rounded-xl ao-tone-icon', toneClass[neonColor])}>
+            <div>{icon}</div>
           </div>
         )}
       </div>

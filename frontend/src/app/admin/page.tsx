@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { AdminBackgroundGlow } from '@/components/AdminBackgroundGlow';
+import Link from 'next/link';
+import { useSession } from 'next-auth/react';
 import {
   Users,
   Wifi,
   Activity,
-  Loader2,
   CheckCircle2,
   RefreshCw,
   Ticket,
@@ -21,16 +21,42 @@ import {
   ShieldBan,
   UserX,
   UserPlus,
-  AlertTriangle,
   Wallet,
+  LineChart as LineChartIcon,
+  Network,
+  Zap,
+  FilePlus2,
+  CreditCard,
+  ClipboardCheck,
+  Server,
+  MessageSquare,
+  BarChart3,
+  Router as RouterIcon,
 } from 'lucide-react';
 import { formatWIB, getTimezoneInfo, nowWIB } from '@/lib/timezone';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useApiQuery } from '@/lib/api/hooks';
-import {
-  UserStatusPieChart,
-  ChartCard,
-} from '@/components/charts';
+import { RevenueTrendChart, StatusDonut } from '@/components/charts';
+import { StatCard, MiniStat, SectionCard, QuickActionCard, StatusPill, EmptyState, SkeletonRows, type Tone } from '@/components/ao';
+import { useAdminPermissions } from './admin-context';
+
+/** Display label + colour for the raw PPPoE status names the analytics API returns. */
+const STATUS_DISPLAY: Record<string, { label: string; color: string }> = {
+  active: { label: 'Aktif', color: '#10b981' },
+  isolated: { label: 'Isolir', color: '#f59e0b' },
+  suspended: { label: 'Ditangguhkan', color: '#8b5cf6' },
+  stop: { label: 'Berhenti', color: '#ef4444' },
+  blocked: { label: 'Diblokir', color: '#dc2626' },
+  expired: { label: 'Kedaluwarsa', color: '#64748b' },
+  disabled: { label: 'Nonaktif', color: '#94a3b8' },
+};
+
+const fmtIDR = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
+
+interface FreeradiusStatusResponse {
+  success: boolean;
+  status?: { running: boolean; activeConnections?: number; uptime?: string };
+}
 
 interface DashboardStats {
   totalPppoeUsers: number;
@@ -145,19 +171,6 @@ interface _ActivityLogResponse {
   total: number;
 }
 
-type IconElement = React.ReactElement<{ className?: string }>;
-
-interface StatCard {
-  title: string;
-  value: string;
-  subtitle?: string;
-  detail?: string;
-  icon: IconElement;
-  gradient: string;
-  bgGlow: string;
-  href?: string;
-}
-
 export default function AdminDashboard() {
   const tzInfo = getTimezoneInfo();
   const [currentTime, setCurrentTime] = useState('');
@@ -237,462 +250,342 @@ export default function AdminDashboard() {
     setDashboardMonth(next);
   };
 
-  // Define stat cards with data
-  const fmtIDR = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
+  const { data: session } = useSession();
+  const permissions = useAdminPermissions();
+  const can = (p: string) => permissions.includes(p);
+
+  // FreeRADIUS status only for accounts allowed to read it (settings.view).
+  const radiusQuery = useApiQuery<FreeradiusStatusResponse>('/api/freeradius/status', {
+    refetchInterval: 60000,
+    enabled: can('settings.view'),
+    queryOptions: { retry: false },
+  });
+  const radius = radiusQuery.data?.status;
+
   const totalMonthRevenue = stats ? (stats.invoiceRevenue + stats.voucherRevenue) : 0;
-  // Gradient reduced to 4 semantic families instead of a different hue per
-  // card: blue = counts/activity, emerald = revenue, amber = needs action,
-  // red = problem state. Was 12 unrelated hues competing on one screen.
-  const statCards: StatCard[] = stats ? [
-    {
-      title: t('dashboard.totalPppoeUsers'),
-      value: stats.totalPppoeUsers.toLocaleString(),
-      icon: <Users className="w-5 h-5" />,
-      gradient: 'from-blue-500 to-blue-400',
-      bgGlow: 'bg-blue-500/20',
-      href: '/admin/pppoe/users',
-    },
-    {
-      title: 'Pelanggan Aktif',
-      value: stats.activePppoeUsers.toLocaleString(),
-      subtitle: 'PPPoE status aktif',
-      icon: <CheckCircle2 className="w-5 h-5" />,
-      gradient: 'from-emerald-500 to-emerald-400',
-      bgGlow: 'bg-emerald-500/20',
-    },
-    {
-      title: t('dashboard.activePppoeSessions'),
-      value: stats.activeSessionsPPPoE.toLocaleString(),
-      icon: <Activity className="w-5 h-5" />,
-      gradient: 'from-blue-500 to-blue-400',
-      bgGlow: 'bg-blue-500/20',
-      href: '/admin/sessions/pppoe',
-    },
-    {
-      title: t('dashboard.activeHotspotSessions'),
-      value: stats.activeSessionsHotspot.toLocaleString(),
-      icon: <Wifi className="w-5 h-5" />,
-      gradient: 'from-blue-500 to-blue-400',
-      bgGlow: 'bg-blue-500/20',
-      href: '/admin/sessions/hotspot',
-    },
-    {
-      title: 'Registrasi Online Baru',
-      value: stats.newRegistrations.toLocaleString(),
-      subtitle: 'Menunggu proses',
-      icon: <UserPlus className="w-5 h-5" />,
-      gradient: 'from-amber-500 to-amber-400',
-      bgGlow: 'bg-amber-500/20',
-      href: '/admin/pppoe/registrations',
-    },
-    {
-      title: t('dashboard.unusedVouchers'),
-      value: stats.unusedVouchers.toLocaleString(),
-      icon: <Ticket className="w-5 h-5" />,
-      gradient: 'from-blue-500 to-blue-400',
-      bgGlow: 'bg-blue-500/20',
-    },
-    {
-      title: t('dashboard.isolatedCustomers'),
-      value: stats.isolatedCount.toLocaleString(),
-      subtitle: 'Isolir & diblokir',
-      icon: <ShieldBan className="w-5 h-5" />,
-      gradient: 'from-red-500 to-red-400',
-      bgGlow: 'bg-red-500/20',
-    },
-    {
-      title: t('dashboard.suspendedCustomers'),
-      value: stats.suspendedCount.toLocaleString(),
-      subtitle: 'Stop langganan',
-      icon: <UserX className="w-5 h-5" />,
-      gradient: 'from-red-500 to-red-400',
-      bgGlow: 'bg-red-500/20',
-    },
-    {
-      title: t('dashboard.voucherRevenue'),
-      value: stats.voucherRevenueFormatted,
-      subtitle: periodLabel || t('dashboard.thisMonth'),
-      detail: `Hari ini: ${stats.voucherRevenueTodayFormatted}`,
-      icon: <DollarSign className="w-5 h-5" />,
-      gradient: 'from-emerald-500 to-emerald-400',
-      bgGlow: 'bg-emerald-500/20',
-    },
-    {
-      title: t('dashboard.invoiceRevenue'),
-      value: stats.invoiceRevenueFormatted,
-      subtitle: `${stats.invoiceCountMonth} tagihan • ${periodLabel || t('dashboard.thisMonth')}`,
-      detail: `Hari ini: ${stats.invoiceRevenueTodayFormatted} (${stats.invoiceCountToday})`,
-      icon: <Receipt className="w-5 h-5" />,
-      gradient: 'from-emerald-500 to-emerald-400',
-      bgGlow: 'bg-emerald-500/20',
-    },
-    {
-      title: 'Belum Bayar',
-      value: stats.unpaidInvoicesCount.toLocaleString(),
-      subtitle: 'Tagihan pending & overdue',
-      icon: <AlertTriangle className="w-5 h-5" />,
-      gradient: 'from-amber-500 to-amber-400',
-      bgGlow: 'bg-amber-500/20',
-      href: '/admin/invoices',
-    },
-    {
-      title: 'Omzet Total',
-      value: fmtIDR(totalMonthRevenue),
-      subtitle: `Invoice + Voucher • ${periodLabel || t('dashboard.thisMonth')}`,
-      detail: `Invoice: ${stats.invoiceRevenueFormatted}`,
-      icon: <TrendingUp className="w-5 h-5" />,
-      gradient: 'from-emerald-500 to-emerald-400',
-      bgGlow: 'bg-emerald-500/20',
-    },
-  ] : [];
+  const period = periodLabel || t('dashboard.thisMonth');
+  const trend = analyticsData?.financial?.incomeExpense ?? [];
+  const statusData = (analyticsData?.users?.byStatus ?? []).map((d) => {
+    const key = String(d.name).toLowerCase();
+    return { name: STATUS_DISPLAY[key]?.label ?? String(d.name), value: d.value };
+  });
+  const statusColors = Object.fromEntries(Object.values(STATUS_DISPLAY).map((v) => [v.label, v.color]));
+  const firstName = (session?.user?.name || 'Admin').split(' ')[0];
+
+  const quickActions: { label: string; href: string; icon: React.ReactElement<{ className?: string }>; tone: Tone; perm: string }[] = [
+    { label: 'Tambah Pelanggan', href: '/admin/pppoe/users/new', icon: <UserPlus />, tone: 'blue', perm: 'customers.create' },
+    { label: 'Tagihan', href: '/admin/invoices', icon: <FilePlus2 />, tone: 'violet', perm: 'invoices.view' },
+    { label: 'Pembayaran Manual', href: '/admin/manual-payments', icon: <CreditCard />, tone: 'emerald', perm: 'invoices.edit' },
+    { label: 'Registrasi Baru', href: '/admin/pppoe/registrations', icon: <ClipboardCheck />, tone: 'amber', perm: 'registrations.view' },
+    { label: 'Sesi PPPoE', href: '/admin/sessions/pppoe', icon: <Activity />, tone: 'sky', perm: 'sessions.view' },
+    { label: 'Monitoring OLT', href: '/admin/olt/monitoring', icon: <Server />, tone: 'blue', perm: 'network.view' },
+    { label: 'Tiket', href: '/admin/tickets', icon: <MessageSquare />, tone: 'amber', perm: 'customers.view' },
+    { label: 'Laporan', href: '/admin/laporan', icon: <BarChart3 />, tone: 'violet', perm: 'reports.view' },
+  ];
+  const visibleActions = quickActions.filter((a) => can(a.perm));
+
+  const refreshAll = () => { dashboardQuery.refetch(); analyticsQuery.refetch(); newCustomersQuery.refetch(); paymentActivityQuery.refetch(); };
+  const isCurrentMonth = dashboardMonth >= formatWIB(nowWIB(), 'yyyy-MM');
+
+  const methodTone: Record<PaymentActivity['methodLabel'], Tone> = {
+    online: 'sky', collector: 'emerald', transfer: 'amber', admin: 'violet', other: 'slate',
+  };
+  const methodLabel: Record<PaymentActivity['methodLabel'], string> = {
+    online: 'Online', collector: 'Kolektor', transfer: 'Transfer', admin: 'Admin', other: 'Lainnya',
+  };
 
   return (
-    <div className="bg-background relative">
-      <AdminBackgroundGlow />
-
-      <div className="salfanet-overview relative z-10 space-y-6 pb-8">
-            {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <div className="relative mx-auto w-full max-w-[1600px] space-y-5 pb-8">
+      {/* Welcome */}
+      <section className="ao-hero ao-card px-5 py-5 sm:px-6 sm:py-6">
+        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <h1 className="salfanet-page-title">
-              {t('dashboard.title')}
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-2 mt-1">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              {tzInfo.name} &bull; {currentDate} &bull; {currentTime}
+            <p className="text-sm text-muted-foreground">Selamat datang kembali,</p>
+            <h1 className="mt-0.5 truncate text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl">{firstName}</h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">Kelola pelanggan, jaringan, tagihan, dan operasional ISP di satu tempat.</p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />{tzInfo.name}</span>
+              <span aria-hidden>·</span><span>{currentDate}</span>
+              <span aria-hidden>·</span><span className="tabular-nums">{currentTime}</span>
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            {/* Month navigator */}
-            <div className="flex items-center gap-1 bg-brand-500/5 border border-brand-500/20 rounded-lg px-1 py-1">
-              <button
-                onClick={() => shiftMonth(-1)}
-                className="p-1 rounded hover:bg-brand-500/15 text-brand-500/70 hover:text-brand-500 transition-colors"
-                title={t('dashboard.prevMonth')}
-              >
-                <ChevronLeft className="w-4 h-4" />
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex h-11 items-center gap-1 rounded-xl border border-border bg-card px-1 shadow-[var(--ao-shadow-sm)]" role="group" aria-label="Periode">
+              <button onClick={() => shiftMonth(-1)} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.prevMonth')}>
+                <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="text-xs font-medium text-brand-500 min-w-[90px] text-center">
-                {periodLabel || '...'}
+              <span className="min-w-[132px] px-1 text-center text-sm">
+                <span className="text-muted-foreground">Periode: </span>
+                <span className="font-semibold text-foreground">{periodLabel || '…'}</span>
               </span>
-              <button
-                onClick={() => shiftMonth(1)}
-                disabled={dashboardMonth >= formatWIB(nowWIB(), 'yyyy-MM')}
-                className="p-1 rounded hover:bg-brand-500/15 text-brand-500/70 hover:text-brand-500 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                title={t('dashboard.nextMonth')}
-              >
-                <ChevronRight className="w-4 h-4" />
+              <button onClick={() => shiftMonth(1)} disabled={isCurrentMonth} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30" aria-label={t('dashboard.nextMonth')}>
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
             <button
-              onClick={() => { dashboardQuery.refetch(); analyticsQuery.refetch(); newCustomersQuery.refetch(); paymentActivityQuery.refetch(); }}
+              onClick={refreshAll}
               disabled={loading || analyticsLoading}
-              className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium bg-brand-500/10 border-2 border-brand-500/30 text-brand-500 rounded-lg hover:bg-brand-500/20 disabled:opacity-50 transition "
+              className="ao-focus flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold text-foreground shadow-[var(--ao-shadow-sm)] transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-60"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${(loading || analyticsLoading) ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${(loading || analyticsLoading) ? 'animate-spin' : ''}`} />
               {t('common.refresh')}
             </button>
           </div>
         </div>
+      </section>
 
-        {/* Stats Grid - 4 columns */}
-        {loading ? (
-          <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 animate-spin text-brand-500 dark:text-brand-500" />
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-2 sm:gap-3">
-            {statCards.map((card) => {
-              const inner = (
-                <>
-                  <div className="relative flex items-center justify-between gap-2 min-w-0">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[11px] sm:text-xs font-medium text-muted-foreground line-clamp-2 leading-snug" title={card.title}>
-                        {card.title}
-                      </p>
-                      <p className="text-[15px] sm:text-base font-semibold text-foreground tabular-nums mt-1 truncate">
-                        {card.value}
-                      </p>
-                      {card.subtitle && (
-                        <p className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 leading-snug">{card.subtitle}</p>
-                      )}
-                      {card.detail && (
-                        <p className="text-[10px] sm:text-[11px] text-brand-500/60 mt-0.5 font-medium leading-snug">{card.detail}</p>
-                      )}
-                    </div>
-                    <div className={`p-1.5 sm:p-2 rounded-lg bg-gradient-to-br ${card.gradient} text-white shadow-lg flex-shrink-0 flex items-center justify-center self-start`}>
-                      {React.cloneElement(card.icon, { className: 'w-3.5 h-3.5 sm:w-4 sm:h-4' })}
-                    </div>
-                  </div>
-                </>
-              );
-              const cls = 'salfanet-overview-card relative rounded-xl p-3 hover:border-primary/40 transition-colors overflow-hidden';
-              return card.href ? (
-                <a key={card.title} href={card.href} className={cls}>{inner}</a>
-              ) : (
-                <div key={card.title} className={cls}>{inner}</div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Charts + Activities Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Upcoming / Overdue Invoices */}
-          <div className="bg-card/60 rounded-xl border border-border flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-3 border-b border-border">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-pink-500/10 border border-pink-500/20">
-                  <CalendarClock className="w-3.5 h-3.5 text-pink-500" />
-                </div>
-                <div>
-                  <h2 className="text-xs font-semibold text-foreground">Perlu Tindakan</h2>
-                  <p className="text-xs text-muted-foreground">
-                    {stats?.upcomingInvoices?.length
-                      ? `${stats.upcomingInvoices.length} pelanggan (H-7 s/d jatuh tempo)`
-                      : 'Pelanggan dengan tagihan mendekati jatuh tempo'}
-                  </p>
-                </div>
-              </div>
-              <a
-                href="/admin/invoices"
-                className="text-xs text-brand-700 hover:underline dark:text-brand-300"
-              >
-                Lihat semua
-              </a>
-            </div>
-            <div className="flex-1 overflow-y-auto max-h-[236px] divide-y divide-white/5">
-              {!stats || stats.upcomingInvoices.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-10 gap-1">
-                  <CheckCircle2 className="h-5 w-5 text-green-400/40" />
-                  <p className="text-[10px] text-muted-foreground">Tidak ada tagihan mendekati jatuh tempo</p>
-                </div>
-              ) : (
-                stats.upcomingInvoices.map((inv) => {
-                  const isOverdue = inv.status === 'OVERDUE';
-                  const isUrgent = !isOverdue && inv.daysUntilDue <= 3;
-                  const dotColor = isOverdue
-                    ? 'bg-red-400'
-                    : isUrgent
-                    ? 'bg-amber-400'
-                    : 'bg-yellow-400/70';
-                  const labelColor = isOverdue ? 'text-red-600 dark:text-red-400' : isUrgent ? 'text-amber-400' : 'text-yellow-600 dark:text-yellow-400';
-                  const labelText = isOverdue
-                    ? `Terlambat ${Math.abs(inv.daysUntilDue)}h`
-                    : inv.daysUntilDue === 0
-                    ? 'Hari ini'
-                    : `${inv.daysUntilDue}h lagi`;
-                  return (
-                    <div key={inv.invoiceNumber} className="flex items-center gap-2 px-3 py-2 hover:bg-white/[0.03] transition-colors">
-                      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotColor}`} />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs font-medium text-foreground truncate">{inv.customerName}</p>
-                        <p className="text-[11px] text-muted-foreground truncate">
-                          {inv.invoiceNumber} &bull; {inv.customerUsername}
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-end flex-shrink-0 ml-2">
-                        <span className="text-[11px] font-semibold text-foreground">
-                          {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(inv.amount)}
-                        </span>
-                        <span className={`text-[9px] font-medium ${labelColor}`}>{labelText}</span>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          {/* User Status Pie Chart */}
-          <ChartCard
-            title={t('dashboard.customerStatus')}
-            subtitle={t('dashboard.pppoeUsers')}
-            action={<PieChartIcon className="w-4 h-4 text-muted-foreground" />}
-          >
-            <UserStatusPieChart
-              data={analyticsData?.users?.byStatus || []}
-              loading={analyticsLoading}
-              height={220}
-            />
-          </ChartCard>
-
-          {/* Payment Activity Log */}
-          <div className="bg-card/60 rounded-xl border border-border flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-3 border-b border-border">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-success/10 border border-success/20">
-                  <Wallet className="w-3.5 h-3.5 text-success" />
-                </div>
-                <div>
-                  <h2 className="text-xs font-semibold text-foreground">{t('dashboard.paymentActivity')}</h2>
-                  <p className="text-xs text-muted-foreground">{t('dashboard.paymentActivitySubtitle')}</p>
-                </div>
-              </div>
-            </div>
-            <div className="flex-1 overflow-y-auto max-h-[236px] divide-y divide-white/5">
-              {paymentActivityLoading && paymentActivities.length === 0 ? (
-                <div className="flex items-center justify-center py-10">
-                  <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
-                </div>
-              ) : paymentActivities.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-10 gap-1">
-                  <Wallet className="h-5 w-5 text-muted-foreground/40" />
-                  <p className="text-xs text-muted-foreground">{t('dashboard.noPaymentActivity')}</p>
-                </div>
-              ) : (
-                paymentActivities.map((activity) => {
-                  const dotColor = activity.methodLabel === 'online'
-                    ? 'bg-blue-400'
-                    : activity.methodLabel === 'collector'
-                    ? 'bg-success'
-                    : activity.methodLabel === 'transfer'
-                    ? 'bg-amber-400'
-                    : 'bg-muted-foreground';
-                  return (
-                    <div key={activity.id} className="flex items-center gap-2 px-3 py-2 hover:bg-white/[0.03] transition-colors">
-                      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotColor}`} />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs font-medium text-foreground truncate">{activity.customerName}</p>
-                        <p className="text-[11px] text-muted-foreground truncate">{activity.actorLabel}</p>
-                      </div>
-                      <div className="flex flex-col items-end flex-shrink-0 ml-2">
-                        <span className="text-xs font-semibold text-foreground">
-                          {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(activity.amount)}
-                        </span>
-                        <span className="text-[10px] text-muted-foreground">{formatWIB(new Date(activity.paidAt), 'dd MMM, HH:mm')}</span>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-        </div>
-
-        {/* Agent Voucher Sales Row */}
-        <div className="grid grid-cols-1 gap-4">
-
-          {/* Agent Voucher Sales */}
-          <div className="bg-card/60 rounded-xl border border-border p-3 sm:p-4">
-            <div className="flex items-center justify-between mb-3 min-w-0">
-              <div>
-                <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <Store className="w-4 h-4 text-primary" />
-                  {t('dashboard.agentVoucherSales')}
-                </h2>
-                <p className="text-[10px] text-muted-foreground mt-0.5">{t('dashboard.agentVoucherSalesSubtitle')}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-1 text-[10px] font-medium bg-primary/10 text-primary rounded-lg border border-border">
-                  {agentSalesTotal.count} {t('dashboard.agentVouchersSold')}
-                </span>
-              </div>
-            </div>
-            {agentSales.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <Store className="h-5 w-5 mx-auto mb-1 opacity-50" />
-                <p className="text-xs">{t('dashboard.noAgentSales')}</p>
-              </div>
-            ) : (
-              <div className="space-y-1.5">
-                <div className="grid grid-cols-3 gap-2 px-2 mb-1">
-                  <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">{t('dashboard.agentName')}</span>
-                  <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider text-center">{t('dashboard.agentVouchersSold')}</span>
-                  <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider text-right">{t('dashboard.agentRevenue')}</span>
-                </div>
-                {agentSales.map((agent, i) => (
-                  <div key={agent.agentId} className="grid grid-cols-3 gap-2 items-center p-2 bg-white/5 rounded-lg">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="w-5 h-5 rounded-full bg-gradient-to-br from-primary to-pink-500 flex items-center justify-center text-[9px] font-bold text-white flex-shrink-0">
-                        {i + 1}
-                      </span>
-                      <span className="text-xs font-medium text-foreground truncate">{agent.agentName}</span>
-                    </div>
-                    <span className="text-xs font-bold text-brand-500 text-center">{agent.sold.toLocaleString()}</span>
-                    <span className="text-xs text-muted-foreground text-right">
-                      {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(agent.revenue)}
-                    </span>
-                  </div>
-                ))}
-                <div className="flex items-center justify-between p-2 border-t border-border mt-1">
-                  <span className="text-[10px] text-muted-foreground">{t('dashboard.agentTotalRevenue')}</span>
-                  <span className="text-xs font-bold text-primary">
-                    {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(agentSalesTotal.revenue)}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* New Customers This Month */}
-        <div className="grid grid-cols-1 gap-4">
-          <div className="bg-card/60 rounded-xl border border-border overflow-hidden">
-            <div className="flex items-center justify-between p-3 sm:p-4 border-b border-border min-w-0">
-              <div>
-                <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-primary" />
-                  {t('dashboard.newCustomers')}
-                </h2>
-                <p className="text-[10px] text-muted-foreground mt-0.5">{periodLabel}</p>
-              </div>
-              <span className="px-2 py-1 text-[10px] font-medium bg-primary/10 text-primary rounded-lg border border-border flex-shrink-0">
-                {newCustomers.length} {t('dashboard.customers')}
-              </span>
-            </div>
-
-            {newCustomersLoading ? (
-              <div className="flex items-center justify-center py-10">
-                <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
-              </div>
-            ) : newCustomers.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <UserPlus className="h-5 w-5 mx-auto mb-1 opacity-50" />
-                <p className="text-xs">{t('dashboard.noNewCustomers')}</p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('dashboard.customerName')}</th>
-                      <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">Username</th>
-                      <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('dashboard.package')}</th>
-                      <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">Area</th>
-                      <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('dashboard.registeredAt')}</th>
-                      <th className="py-2 px-3 text-[10px] font-semibold text-muted-foreground uppercase whitespace-nowrap">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5">
-                    {newCustomers.map((c) => {
-                      const statusStyle = c.status === 'active'
-                        ? 'text-success'
-                        : c.status === 'isolated' || c.status === 'suspended'
-                        ? 'text-warning'
-                        : c.status === 'blocked' || c.status === 'stop'
-                        ? 'text-destructive'
-                        : 'text-muted-foreground';
-                      return (
-                        <tr key={c.id} className="hover:bg-white/[0.03] transition-colors">
-                          <td className="py-2 px-3 text-xs font-medium text-foreground whitespace-nowrap">{c.name}</td>
-                          <td className="py-2 px-3 text-xs text-muted-foreground whitespace-nowrap">{c.username}</td>
-                          <td className="py-2 px-3 text-xs text-muted-foreground whitespace-nowrap">{c.profile?.name || '-'}</td>
-                          <td className="py-2 px-3 text-xs text-muted-foreground whitespace-nowrap">{c.area?.name || '-'}</td>
-                          <td className="py-2 px-3 text-xs text-muted-foreground whitespace-nowrap">{formatWIB(new Date(c.createdAt), 'dd MMM yyyy')}</td>
-                          <td className={`py-2 px-3 text-xs font-medium whitespace-nowrap ${statusStyle}`}>{c.status}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </div>
-
+      {/* Key metrics */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
+        <StatCard title="Total Pelanggan" value={stats?.totalPppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Users />} tone="blue" href="/admin/pppoe/users" loading={loading} hint="Semua pelanggan PPPoE" />
+        <StatCard title="Pelanggan Aktif" value={stats?.activePppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Wifi />} tone="emerald" loading={loading} hint="Status PPPoE aktif" />
+        <StatCard title="Tagihan Belum Dibayar" value={stats?.unpaidInvoicesCount.toLocaleString('id-ID') ?? '—'} icon={<Receipt />} tone="red" href="/admin/invoices" loading={loading} hint="Pending dan lewat jatuh tempo" />
+        <StatCard title="Pendapatan" value={stats ? fmtIDR(totalMonthRevenue) : '—'} icon={<TrendingUp />} tone="violet" loading={loading} hint={`Invoice + voucher · ${period}`} className="order-last col-span-2 lg:order-none lg:col-span-1" />
+        <StatCard title="Registrasi Menunggu" value={stats?.newRegistrations.toLocaleString('id-ID') ?? '—'} icon={<UserPlus />} tone="amber" href="/admin/pppoe/registrations" loading={loading} hint="Registrasi online baru" />
       </div>
+
+      {/* Secondary metrics */}
+      {stats && (
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+          <MiniStat label={t('dashboard.activePppoeSessions')} value={stats.activeSessionsPPPoE.toLocaleString('id-ID')} icon={<Activity />} tone="sky" href="/admin/sessions/pppoe" />
+          <MiniStat label={t('dashboard.activeHotspotSessions')} value={stats.activeSessionsHotspot.toLocaleString('id-ID')} icon={<Wifi />} tone="sky" href="/admin/sessions/hotspot" />
+          <MiniStat label={t('dashboard.unusedVouchers')} value={stats.unusedVouchers.toLocaleString('id-ID')} icon={<Ticket />} tone="blue" />
+          <MiniStat label={t('dashboard.isolatedCustomers')} value={stats.isolatedCount.toLocaleString('id-ID')} icon={<ShieldBan />} tone="amber" />
+          <MiniStat label={t('dashboard.suspendedCustomers')} value={stats.suspendedCount.toLocaleString('id-ID')} icon={<UserX />} tone="red" />
+          <MiniStat label={`${t('dashboard.invoiceRevenue')} hari ini`} value={`${stats.invoiceRevenueTodayFormatted} (${stats.invoiceCountToday})`} icon={<DollarSign />} tone="emerald" />
+        </div>
+      )}
+
+      {/* Revenue trend + customer status */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <SectionCard
+          className="xl:col-span-2"
+          title="Tren Keuangan"
+          description="Pemasukan dan pengeluaran 6 bulan terakhir"
+          icon={<LineChartIcon />}
+          tone="blue"
+        >
+          {stats && (
+            <div className="mb-3 flex flex-wrap items-end gap-x-6 gap-y-2">
+              <div>
+                <p className="text-xs text-muted-foreground">{t('dashboard.invoiceRevenue')} · {period}</p>
+                <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">{stats.invoiceRevenueFormatted}</p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">{t('dashboard.voucherRevenue')} · {period}</p>
+                <p className="text-base font-semibold tabular-nums text-foreground">{stats.voucherRevenueFormatted}</p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Omzet sepanjang waktu</p>
+                <p className="text-base font-semibold tabular-nums text-foreground">{stats.totalAllTimeRevenueFormatted}</p>
+              </div>
+            </div>
+          )}
+          <RevenueTrendChart data={trend} loading={analyticsLoading && trend.length === 0} height={250} />
+        </SectionCard>
+
+        <SectionCard title={t('dashboard.customerStatus')} description="Distribusi status layanan pelanggan" icon={<PieChartIcon />} tone="violet">
+          <StatusDonut data={statusData} loading={analyticsLoading && statusData.length === 0} height={168} centerLabel="Pelanggan" colors={statusColors} />
+        </SectionCard>
+      </div>
+
+      {/* Network + payments + due soon */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+        <SectionCard title="Ringkasan Jaringan" description="Kondisi layanan dari data sesi dan RADIUS" icon={<Network />} tone="sky">
+          <ul className="divide-y divide-border">
+            <li className="flex items-center gap-3 py-2.5 first:pt-0">
+              <span className="ao-tone-sky ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><Activity className="h-4 w-4" /></span>
+              <span className="flex-1 text-sm font-medium text-foreground">Sesi PPPoE</span>
+              <span className="text-sm tabular-nums text-muted-foreground">{stats?.activeSessionsPPPoE.toLocaleString('id-ID') ?? '—'} online</span>
+            </li>
+            <li className="flex items-center gap-3 py-2.5">
+              <span className="ao-tone-sky ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><Wifi className="h-4 w-4" /></span>
+              <span className="flex-1 text-sm font-medium text-foreground">Sesi Hotspot</span>
+              <span className="text-sm tabular-nums text-muted-foreground">{stats?.activeSessionsHotspot.toLocaleString('id-ID') ?? '—'} online</span>
+            </li>
+            <li className="flex items-center gap-3 py-2.5">
+              <span className="ao-tone-amber ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><ShieldBan className="h-4 w-4" /></span>
+              <span className="flex-1 text-sm font-medium text-foreground">Pelanggan terisolir</span>
+              <span className="text-sm tabular-nums text-muted-foreground">{stats?.isolatedCount.toLocaleString('id-ID') ?? '—'}</span>
+            </li>
+            {can('settings.view') && (
+              <li className="flex items-center gap-3 py-2.5 last:pb-0">
+                <span className="ao-tone-blue ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><Server className="h-4 w-4" /></span>
+                <span className="flex-1 text-sm font-medium text-foreground">FreeRADIUS</span>
+                {radiusQuery.isPending ? (
+                  <span className="h-5 w-16 animate-pulse rounded-full bg-muted" />
+                ) : radius ? (
+                  <StatusPill tone={radius.running ? 'emerald' : 'red'}>{radius.running ? 'Berjalan' : 'Berhenti'}</StatusPill>
+                ) : (
+                  <StatusPill tone="slate">Tidak diketahui</StatusPill>
+                )}
+              </li>
+            )}
+          </ul>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {can('routers.view') && <Link href="/admin/network/routers" className="ao-focus inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary"><RouterIcon className="h-3.5 w-3.5" />Router/NAS</Link>}
+            {can('network.view') && <Link href="/admin/olt/monitoring" className="ao-focus inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary"><Server className="h-3.5 w-3.5" />OLT/ONU</Link>}
+            {can('settings.view') && <Link href="/admin/freeradius/status" className="ao-focus inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-foreground hover:border-primary/40 hover:text-primary"><Server className="h-3.5 w-3.5" />FreeRADIUS</Link>}
+          </div>
+        </SectionCard>
+
+        <SectionCard
+          title={t('dashboard.paymentActivity')}
+          description={t('dashboard.paymentActivitySubtitle')}
+          icon={<Wallet />}
+          tone="emerald"
+          bodyClassName="pt-2 sm:pt-2"
+        >
+          {paymentActivityLoading && paymentActivities.length === 0 ? (
+            <SkeletonRows rows={4} />
+          ) : paymentActivities.length === 0 ? (
+            <EmptyState compact icon={<Wallet />} title={t('dashboard.noPaymentActivity')} />
+          ) : (
+            <ul className="-mx-1 max-h-[296px] divide-y divide-border overflow-y-auto px-1">
+              {paymentActivities.map((activity) => (
+                <li key={activity.id} className="flex items-center gap-3 py-2.5">
+                  <span className={`ao-tone-${methodTone[activity.methodLabel]} ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg`}>
+                    <Wallet className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-foreground">{activity.customerName}</p>
+                    <p className="truncate text-xs text-muted-foreground">{methodLabel[activity.methodLabel]} · {activity.actorLabel}</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="text-sm font-semibold tabular-nums text-foreground">{fmtIDR(activity.amount)}</p>
+                    <p className="text-xs tabular-nums text-muted-foreground">{formatWIB(new Date(activity.paidAt), 'dd MMM, HH:mm')}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </SectionCard>
+
+        <SectionCard
+          className="lg:col-span-2 xl:col-span-1"
+          title="Perlu Tindakan"
+          description={stats?.upcomingInvoices?.length ? `${stats.upcomingInvoices.length} pelanggan (H-7 s/d jatuh tempo)` : 'Pelanggan dengan tagihan mendekati jatuh tempo'}
+          icon={<CalendarClock />}
+          tone="red"
+          action={<Link href="/admin/invoices" className="ao-focus rounded text-xs font-semibold text-primary hover:underline dark:text-[#a5b4fc]">Lihat semua</Link>}
+          bodyClassName="pt-2 sm:pt-2"
+        >
+          {!stats ? (
+            <SkeletonRows rows={4} />
+          ) : stats.upcomingInvoices.length === 0 ? (
+            <EmptyState compact icon={<CheckCircle2 />} title="Tidak ada tagihan mendekati jatuh tempo" />
+          ) : (
+            <ul className="-mx-1 max-h-[296px] divide-y divide-border overflow-y-auto px-1">
+              {stats.upcomingInvoices.map((inv) => {
+                const isOverdue = inv.status === 'OVERDUE';
+                const isUrgent = !isOverdue && inv.daysUntilDue <= 3;
+                const tone: Tone = isOverdue ? 'red' : isUrgent ? 'amber' : 'slate';
+                const labelText = isOverdue ? `Terlambat ${Math.abs(inv.daysUntilDue)} hari` : inv.daysUntilDue === 0 ? 'Hari ini' : `${inv.daysUntilDue} hari lagi`;
+                return (
+                  <li key={inv.invoiceNumber} className="flex items-center gap-3 py-2.5">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-foreground">{inv.customerName}</p>
+                      <p className="truncate text-xs text-muted-foreground">{inv.invoiceNumber} · {inv.customerUsername}</p>
+                    </div>
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      <span className="text-sm font-semibold tabular-nums text-foreground">{fmtIDR(inv.amount)}</span>
+                      <StatusPill tone={tone} dot={false}>{labelText}</StatusPill>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </SectionCard>
+      </div>
+
+      {/* Quick actions */}
+        <SectionCard title="Aksi Cepat" description="Menu yang sering dipakai" icon={<Zap />} tone="amber">
+          {visibleActions.length === 0 ? (
+            <EmptyState compact icon={<Zap />} title="Belum ada aksi untuk akun ini" />
+          ) : (
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-8">
+              {visibleActions.map((a) => <QuickActionCard key={a.href} label={a.label} href={a.href} icon={a.icon} tone={a.tone} />)}
+            </div>
+          )}
+        </SectionCard>
+
+      {/* Agent sales + new customers */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+
+        <SectionCard
+          title={t('dashboard.agentVoucherSales')}
+          description={t('dashboard.agentVoucherSalesSubtitle')}
+          icon={<Store />}
+          tone="violet"
+          action={<StatusPill tone="violet" dot={false}>{agentSalesTotal.count} {t('dashboard.agentVouchersSold')}</StatusPill>}
+          bodyClassName="pt-2 sm:pt-2"
+        >
+          {agentSales.length === 0 ? (
+            <EmptyState compact icon={<Store />} title={t('dashboard.noAgentSales')} />
+          ) : (
+            <>
+              <ul className="divide-y divide-border">
+                {agentSales.map((agent, i) => (
+                  <li key={agent.agentId} className="flex items-center gap-3 py-2.5">
+                    <span className="ao-gradient-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white">{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{agent.agentName}</span>
+                    <span className="w-16 text-right text-sm tabular-nums text-muted-foreground">{agent.sold.toLocaleString('id-ID')}</span>
+                    <span className="w-28 text-right text-sm font-semibold tabular-nums text-foreground">{fmtIDR(agent.revenue)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 flex items-center justify-between border-t border-border pt-3">
+                <span className="text-xs text-muted-foreground">{t('dashboard.agentTotalRevenue')}</span>
+                <span className="text-sm font-bold tabular-nums text-foreground">{fmtIDR(agentSalesTotal.revenue)}</span>
+              </div>
+            </>
+          )}
+        </SectionCard>
+        <SectionCard
+          className="xl:col-span-2"
+          title={t('dashboard.newCustomers')}
+          description={periodLabel}
+          icon={<UserPlus />}
+          tone="blue"
+          action={<StatusPill tone="blue" dot={false}>{newCustomers.length} {t('dashboard.customers')}</StatusPill>}
+          bodyClassName="px-0 pb-0 sm:px-0 sm:pb-0"
+        >
+          {newCustomersLoading ? (
+            <div className="px-4 pb-4 sm:px-5"><SkeletonRows rows={3} /></div>
+          ) : newCustomers.length === 0 ? (
+            <EmptyState compact icon={<UserPlus />} title={t('dashboard.noNewCustomers')} />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="ao-table w-full text-left">
+                <thead>
+                  <tr className="border-y border-border">
+                    {[t('dashboard.customerName'), 'Username', t('dashboard.package'), 'Area', t('dashboard.registeredAt'), 'Status'].map((h) => (
+                      <th key={h} className="whitespace-nowrap px-4 py-2.5 sm:px-5">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {newCustomers.map((c) => {
+                    const key = c.status.toLowerCase();
+                    const tone: Tone = key === 'active' ? 'emerald' : key === 'isolated' || key === 'suspended' ? 'amber' : key === 'blocked' || key === 'stop' ? 'red' : 'slate';
+                    return (
+                      <tr key={c.id}>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-foreground sm:px-5">{c.name}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.username}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.profile?.name || '-'}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.area?.name || '-'}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-muted-foreground sm:px-5">{formatWIB(new Date(c.createdAt), 'dd MMM yyyy')}</td>
+                        <td className="whitespace-nowrap px-4 py-3 sm:px-5"><StatusPill tone={tone}>{STATUS_DISPLAY[key]?.label ?? c.status}</StatusPill></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </SectionCard>
+      </div>
+
     </div>
   );
 }

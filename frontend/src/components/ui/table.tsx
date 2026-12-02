@@ -7,10 +7,8 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
     <div
       data-slot="table-container"
       className={cn(
-        "relative w-full overflow-x-auto rounded-xl",
-        "border-2 border-cyan-500/20",
-        "hover:border-cyan-500/30",
-        "transition duration-300 backdrop-blur-sm"
+        "ao-table relative w-full overflow-x-auto rounded-2xl",
+        "border border-border bg-card shadow-[var(--ao-shadow-sm)]"
       )}
     >
       <table
@@ -27,8 +25,8 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
     <thead
       data-slot="table-header"
       className={cn(
-        "bg-cyan-500/5",
-        "[&_tr]:border-b-2 [&_tr]:border-cyan-500/20",
+        "bg-muted/80",
+        "[&_tr]:border-b [&_tr]:border-border",
         className
       )}
       {...props}
@@ -40,7 +38,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0 bg-background/50", className)}
+      className={cn("[&_tr:last-child]:border-0", className)}
       {...props}
     />
   )
@@ -64,9 +62,9 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-white/5 transition duration-300",
-        "hover:bg-cyan-500/5",
-        "data-[state=selected]:bg-cyan-500/10 data-[state=selected]:border-cyan-500/30",
+        "border-b border-border/70 transition-colors duration-150",
+        "hover:bg-primary/[0.04]",
+        "data-[state=selected]:bg-primary/[0.08]",
         className
       )}
       {...props}
@@ -79,9 +77,9 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-11 sm:h-12 px-3 sm:px-4 text-left align-middle",
-        "font-semibold text-sm",
-        "text-cyan-400",
+        "h-11 px-3 sm:px-4 text-left align-middle",
+        "font-semibold text-xs",
+        "text-muted-foreground",
         "whitespace-nowrap",
         "[&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
@@ -96,7 +94,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "p-3 sm:p-4 align-middle text-foreground",
+        "px-3 py-3 sm:px-4 align-middle text-foreground text-sm",
         "[&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className
       )}

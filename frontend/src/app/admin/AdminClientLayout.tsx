@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useSession, signOut, SessionProvider } from 'next-auth/react';
 import { useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
-import { LayoutDashboard, BookOpen, Users, Wrench, Wifi, Receipt, CreditCard, Wallet, Clock, MessageSquare, Settings, Menu, X, ChevronDown, Shield, LogOut, Router, AlertTriangle, Timer, Server, Bell, UserCheck, Sun, Moon, Gift, Globe, BarChart3, FileText, Activity, Cable, GitBranch, Mail, MessageCircle, Send, Inbox, TrendingDown, Landmark, Heart } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, Wrench, Wifi, Receipt, CreditCard, Wallet, Clock, MessageSquare, Settings, Menu, X, ChevronDown, ChevronRight, Shield, LogOut, Router, AlertTriangle, Timer, Server, Bell, UserCheck, Gift, Globe, BarChart3, FileText, Activity, Cable, GitBranch, Mail, MessageCircle, Send, Inbox, TrendingDown, Landmark, Heart, Search, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { apiAdmin, onUnauthorized } from '@/lib/api';
 import { useAppStore } from '@/lib/store';
@@ -16,7 +16,8 @@ import { AdminLoadingGlow } from '@/components/AdminBackgroundGlow';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useIdleTimeout } from '@/hooks/useIdleTimeout';
-import { useTheme } from '@/hooks/useTheme';
+import { ThemeSwitcher } from '@/components/ao';
+import { AdminPermissionsContext } from './admin-context';
 import { CyberToastProvider, useToast } from '@/components/cyberpunk/CyberToast';
 import SidebarPushToggle from '@/components/push/SidebarPushToggle';
 import { registerGlobalToast, registerGlobalConfirm } from '@/lib/sweetalert';
@@ -400,58 +401,66 @@ const menuGroups: MenuGroup[] = [
   },
 ];
 
-function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unreadNotifications, userPermissions, t, onNavigate }: {
-  titleKey: string;
-  items: MenuItem[];
-  pendingCount: number;
-  manualPaymentsCount: number;
-  unreadNotifications: number;
-  userPermissions: string[];
-  t: (key: string, params?: Record<string, string | number>) => string;
-  onNavigate?: () => void;
-}) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const fullPath = searchParams.toString() ? `${pathname}?${searchParams.toString()}` : pathname;
-  const _hasActiveItem = items.some(item =>
-    item.href === pathname || item.href === fullPath || item.children?.some(c => c.href === pathname || c.href === fullPath)
-  );
-  const [isOpen, setIsOpen] = useState(true);
+type TFn = (key: string, params?: Record<string, string | number>) => string;
 
-  const visibleItems = items
+function filterByPermission(items: MenuItem[], userPermissions: string[]): MenuItem[] {
+  return items
     .filter(item => !item.requiredPermission || userPermissions.includes(item.requiredPermission))
     .map(item => ({
       ...item,
       children: item.children?.filter(child => !child.requiredPermission || userPermissions.includes(child.requiredPermission)),
     }))
     .filter(item => !item.children || item.children.length > 0);
+}
+
+function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unreadNotifications, userPermissions, collapsed, query, t, onNavigate, onExpand }: {
+  titleKey: string;
+  items: MenuItem[];
+  pendingCount: number;
+  manualPaymentsCount: number;
+  unreadNotifications: number;
+  userPermissions: string[];
+  collapsed?: boolean;
+  query?: string;
+  t: TFn;
+  onNavigate?: () => void;
+  onExpand?: () => void;
+}) {
+  const [isOpen, setIsOpen] = useState(true);
+  const q = (query || '').trim().toLowerCase();
+
+  let visibleItems = filterByPermission(items, userPermissions);
+  if (q) {
+    visibleItems = visibleItems
+      .map(item => {
+        if (t(item.titleKey).toLowerCase().includes(q)) return item;
+        if (!item.children) return null;
+        const children = item.children.filter(c => t(c.titleKey).toLowerCase().includes(q));
+        return children.length ? { ...item, children } : null;
+      })
+      .filter((x): x is MenuItem => x !== null);
+  }
 
   if (visibleItems.length === 0) return null;
+  const open = isOpen || !!q;
 
   return (
-    <div className="mb-0">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center gap-1.5 px-2 py-1 group"
-        aria-expanded={isOpen}
-      >
-        <span className="text-[9px] text-gray-500 tracking-[0.25em] uppercase font-bold group-hover:text-muted-foreground dark:group-hover:text-gray-300 transition-colors flex-shrink-0">
-          {t(titleKey)}
-        </span>
-        <div className="flex-1 h-px bg-gradient-to-r from-gray-300 via-gray-200 to-transparent dark:from-brand-400/35 dark:via-brand-400/20" />
-        <ChevronDown
-          className={cn(
-            'w-3 h-3 text-gray-500 group-hover:text-gray-600 dark:text-brand-400/60 dark:group-hover:text-brand-400 transition duration-200 flex-shrink-0',
-            isOpen ? 'rotate-180' : ''
-          )}
-        />
-      </button>
-      <div
-        className={cn(
-          'overflow-hidden transition duration-300 ease-in-out space-y-0',
-          isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
-        )}
-      >
+    <div className="pt-3 first:pt-1">
+      {collapsed ? (
+        <div className="mx-auto my-1 h-px w-8 bg-sidebar-border" aria-hidden />
+      ) : (
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="ao-focus group flex w-full items-center justify-between rounded-lg px-3 py-1.5"
+          aria-expanded={open}
+        >
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/80 transition-colors group-hover:text-foreground">
+            {t(titleKey)}
+          </span>
+          <ChevronDown className={cn('h-3.5 w-3.5 text-muted-foreground/70 transition-transform duration-200', open ? '' : '-rotate-90')} />
+        </button>
+      )}
+      <div className={cn('space-y-0.5', !collapsed && !open && 'hidden')}>
         {visibleItems.map(item => (
           <NavItem
             key={item.titleKey}
@@ -459,8 +468,11 @@ function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unre
             pendingCount={pendingCount}
             manualPaymentsCount={manualPaymentsCount}
             unreadNotifications={unreadNotifications}
+            collapsed={collapsed}
+            forceOpen={!!q}
             t={t}
             onNavigate={onNavigate}
+            onExpand={onExpand}
           />
         ))}
       </div>
@@ -468,114 +480,139 @@ function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unre
   );
 }
 
-function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications, collapsed, t, onNavigate }: { item: MenuItem; pendingCount: number; manualPaymentsCount: number; unreadNotifications: number; collapsed?: boolean; t: (key: string, params?: Record<string, string | number>) => string; onNavigate?: () => void }) {
+function NavBadge({ count, tone = 'red' }: { count: number; tone?: 'red' | 'amber' }) {
+  if (count <= 0) return null;
+  return (
+    <span className={cn(
+      'ml-auto min-w-[20px] shrink-0 rounded-full px-1.5 py-0.5 text-center text-[11px] font-semibold leading-none tabular-nums',
+      tone === 'red' ? 'bg-red-500 text-white' : 'bg-amber-400 text-amber-950',
+    )}>
+      {count > 99 ? '99+' : count}
+    </span>
+  );
+}
+
+function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications, collapsed, forceOpen, t, onNavigate, onExpand }: { item: MenuItem; pendingCount: number; manualPaymentsCount: number; unreadNotifications: number; collapsed?: boolean; forceOpen?: boolean; t: TFn; onNavigate?: () => void; onExpand?: () => void }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const fullPath = searchParams.toString() ? `${pathname}?${searchParams.toString()}` : pathname;
   const isActive = item.href === pathname || item.href === fullPath || item.children?.some(c => c.href === pathname || c.href === fullPath);
   const [isOpen, setIsOpen] = useState(isActive);
+  const open = isOpen || !!forceOpen;
+  const label = t(item.titleKey);
+
+  const childBadge = (badge?: string) =>
+    badge === 'pending' ? pendingCount : badge === 'manualPayments' ? manualPaymentsCount : 0;
+  const groupBadge = item.children?.reduce((sum, c) => sum + childBadge(c.badge), 0) ?? 0;
+
+  const rowCls = (active: boolean) => cn(
+    'ao-focus group relative flex w-full items-center gap-3 rounded-xl text-[13.5px] font-medium transition-colors duration-150',
+    collapsed ? 'h-11 justify-center px-0' : 'h-10 px-3',
+    active
+      ? 'ao-nav-active'
+      : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+  );
+  const iconCls = (active: boolean) => cn(
+    'flex shrink-0 items-center justify-center [&_svg]:h-[18px] [&_svg]:w-[18px]',
+    active ? 'text-white' : 'text-muted-foreground group-hover:text-sidebar-accent-foreground',
+  );
 
   if (item.children) {
     return (
       <div>
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          className={cn(
-            'w-full flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg transition duration-200 group',
-            isActive
-              ? 'text-brand-500 bg-brand-50 dark:text-brand-400 dark:bg-brand-500/[0.12]'
-              : 'text-gray-800 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-white/5',
-          )}
+          onClick={() => {
+            if (collapsed) { onExpand?.(); setIsOpen(true); return; }
+            setIsOpen(!isOpen);
+          }}
+          aria-expanded={collapsed ? undefined : open}
+          title={collapsed ? label : undefined}
+          aria-label={collapsed ? label : undefined}
+          className={cn(rowCls(false), isActive && !collapsed && 'text-primary dark:text-[#a5b4fc] bg-primary/[0.07]', isActive && collapsed && 'bg-primary/10 text-primary')}
         >
-          <span className={cn(
-            'flex-shrink-0 p-0.5 rounded-md transition duration-200 flex items-center justify-center',
-            isActive ? 'text-brand-500 dark:text-brand-400' : 'text-gray-600 group-hover:text-gray-800 dark:text-gray-400 dark:group-hover:text-gray-300'
-          )}>
-            {item.icon}
-          </span>
+          <span className={cn(iconCls(false), isActive && 'text-primary dark:text-[#a5b4fc]')}>{item.icon}</span>
           {!collapsed && (
             <>
-              <span className="flex-1 text-left truncate tracking-wide">{t(item.titleKey)}</span>
-              <ChevronDown className={cn('w-3.5 h-3.5 transition-transform duration-300', isOpen && 'rotate-180')} />
+              <span className="flex-1 truncate text-left">{label}</span>
+              {!open && <NavBadge count={groupBadge} />}
+              <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200', open && 'rotate-180')} />
             </>
           )}
+          {collapsed && groupBadge > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" aria-hidden />}
         </button>
-        {!collapsed && (
-          <div className={cn(
-            'overflow-hidden transition duration-300 ease-in-out',
-            isOpen ? 'max-h-[500px] opacity-100 mt-0.5' : 'max-h-0 opacity-0'
-          )}>
-            <div className="ml-3.5 pl-2 border-l-2 border-gray-200 dark:border-primary/20 space-y-0.5">
-              {item.children.map((child) => (
+        {!collapsed && open && (
+          <div className="ml-[22px] mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
+            {item.children.map((child) => {
+              const active = pathname === child.href || fullPath === child.href;
+              const count = childBadge(child.badge);
+              return (
                 <Link
                   key={child.href}
                   href={child.href}
                   onClick={onNavigate}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex items-center justify-between px-2.5 py-1.5 text-xs rounded-md transition duration-200 group/item',
-                    (pathname === child.href || fullPath === child.href)
-                      ? 'text-brand-500 bg-brand-50 dark:text-brand-400 dark:bg-brand-500/[0.12]'
-                      : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-white/5'
+                    'ao-focus flex min-h-9 items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] transition-colors duration-150',
+                    active
+                      ? 'bg-primary/10 font-semibold text-primary dark:bg-primary/15 dark:text-[#a5b4fc]'
+                      : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                   )}
                 >
-                  <span className="tracking-wide">{t(child.titleKey)}</span>
-                  {child.badge === 'pending' && pendingCount > 0 && (
-                    <span className="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-md font-bold min-w-[18px] text-center shadow-md shadow-red-500/20 animate-pulse">
-                      {pendingCount}
-                    </span>
-                  )}
-                  {child.badge === 'manualPayments' && manualPaymentsCount > 0 && (
-                    <span className="bg-amber-500 text-black text-[9px] px-1.5 py-0.5 rounded-md font-bold min-w-[18px] text-center animate-pulse">
-                      {manualPaymentsCount}
-                    </span>
-                  )}
+                  <span className="truncate">{t(child.titleKey)}</span>
+                  <NavBadge count={count} tone={child.badge === 'manualPayments' ? 'amber' : 'red'} />
                 </Link>
-              ))}
-            </div>
+              );
+            })}
           </div>
         )}
       </div>
     );
   }
 
-  // Get badge count based on badge type
-  const getBadgeCount = () => {
-    if (item.badge === 'notifications') return unreadNotifications;
-    return 0;
-  };
-
-  const badgeCount = getBadgeCount();
+  const badgeCount = item.badge === 'notifications' ? unreadNotifications : 0;
+  const active = pathname === item.href;
 
   return (
     <Link
       href={item.href!}
       onClick={onNavigate}
-      className={cn(
-        'flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg transition duration-200 group',
-        pathname === item.href
-          ? 'text-brand-500 bg-brand-50 dark:text-brand-400 dark:bg-brand-500/[0.12]'
-          : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-white/5',
-      )}
+      aria-current={active ? 'page' : undefined}
+      title={collapsed ? label : undefined}
+      aria-label={collapsed ? label : undefined}
+      className={rowCls(active)}
     >
-      <span className={cn(
-        'flex-shrink-0 p-0.5 rounded-md transition duration-200 flex items-center justify-center',
-        pathname === item.href ? 'text-brand-500 dark:text-brand-400' : 'text-gray-600 group-hover:text-gray-800 dark:text-gray-400 dark:group-hover:text-gray-300'
-      )}>
-        {item.icon}
-      </span>
+      <span className={iconCls(active)}>{item.icon}</span>
       {!collapsed && (
         <>
-          <span className="truncate tracking-wide">{t(item.titleKey)}</span>
-          {badgeCount > 0 && (
-            <span className="ml-auto flex-shrink-0 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md min-w-[18px] text-center shadow-md shadow-red-500/20 animate-pulse">
-              {badgeCount > 99 ? '99+' : badgeCount}
-            </span>
-          )}
+          <span className="truncate">{label}</span>
+          {badgeCount > 0 && (active
+            ? <span className="ml-auto rounded-full bg-white/25 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white tabular-nums">{badgeCount > 99 ? '99+' : badgeCount}</span>
+            : <NavBadge count={badgeCount} />)}
         </>
       )}
+      {collapsed && badgeCount > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" aria-hidden />}
     </Link>
   );
+}
+
+/** Breadcrumb trail for the current admin page, from the same menu tree. */
+function useAdminBreadcrumb(t: TFn): string[] {
+  const pathname = usePathname();
+  if (pathname === '/admin') return [t('nav.dashboard')];
+  let best: { trail: string[]; len: number } | null = null;
+  const consider = (href: string | undefined, trail: string[]) => {
+    if (!href) return;
+    const base = href.split('?')[0];
+    if ((pathname === base || pathname.startsWith(base + '/')) && (!best || base.length > best.len)) best = { trail, len: base.length };
+  };
+  consider(guideMenuItem.href, [t(guideMenuItem.titleKey)]);
+  for (const g of menuGroups) {
+    for (const item of g.items) {
+      consider(item.href, [t(g.titleKey), t(item.titleKey)]);
+      for (const c of item.children ?? []) consider(c.href, [t(g.titleKey), t(item.titleKey), t(c.titleKey)]);
+    }
+  }
+  return (best as { trail: string[] } | null)?.trail ?? [];
 }
 
 function AdminLayoutContent({
@@ -633,7 +670,36 @@ function AdminLayoutContent({
   const [idleCountdown, setIdleCountdown] = useState(60);
   const { company, setCompany } = useAppStore();
   const { t } = useTranslation();
-  const { isDark, toggleTheme } = useTheme();
+  const breadcrumb = useAdminBreadcrumb(t);
+  const [collapsed, setCollapsed] = useState(false);
+  const [menuQuery, setMenuQuery] = useState('');
+  const menuSearchRef = useRef<HTMLInputElement>(null);
+
+  // Desktop collapse is remembered per browser.
+  useEffect(() => {
+    try { setCollapsed(localStorage.getItem('adminSidebarCollapsed') === '1'); } catch { /* ignore */ }
+  }, []);
+  const toggleCollapsed = useCallback(() => {
+    setCollapsed(prev => {
+      const next = !prev;
+      try { localStorage.setItem('adminSidebarCollapsed', next ? '1' : '0'); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  // Ctrl/Cmd+K focuses the menu search (opens the drawer on mobile).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCollapsed(false);
+        setSidebarOpen(true);
+        setTimeout(() => menuSearchRef.current?.focus(), 50);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const isLoginPage = pathname === '/admin/login';
 
@@ -901,7 +967,7 @@ function AdminLayoutContent({
             <div className="w-12 h-12 border-3 border-brand-500/30 border-t-brand-400 rounded-full animate-spin" />
             <div className="absolute inset-0 w-12 h-12 border-3 border-blue-500/20 border-b-blue-400 rounded-full animate-spin animate-reverse" style={{ animationDuration: '1.5s' }} />
           </div>
-          <p className="text-sm text-brand-400/80 font-medium tracking-wider uppercase animate-pulse">{t('common.loading')}</p>
+          <p className="text-sm text-muted-foreground font-medium">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -919,33 +985,25 @@ function AdminLayoutContent({
             <div className="w-12 h-12 border-3 border-brand-500/30 border-t-brand-400 rounded-full animate-spin" />
             <div className="absolute inset-0 w-12 h-12 border-3 border-blue-500/20 border-b-blue-400 rounded-full animate-spin animate-reverse" style={{ animationDuration: '1.5s' }} />
           </div>
-          <p className="text-sm text-brand-400/80 font-medium tracking-wider uppercase animate-pulse">{t('common.redirectingToLogin')}</p>
+          <p className="text-sm text-muted-foreground font-medium">{t('common.redirectingToLogin')}</p>
         </div>
       </div>
     );
   }
 
+  const isCollapsed = collapsed; // desktop only; the mobile drawer is always full width
+  const closeDrawer = () => setSidebarOpen(false);
+  const userName = session?.user?.name || 'Admin';
+  const userInitial = userName.charAt(0).toUpperCase() || 'A';
+
   return (
-    <div className="min-h-dvh bg-background relative overflow-x-hidden">
-      {/* Cyberpunk Background Effects */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        {/* Primary glow orbs */}
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-500/5 rounded-full blur-[70px] animate-pulse" style={{ willChange: 'opacity', transform: 'translateZ(0)' }} />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/5 rounded-full blur-[70px] animate-pulse delay-1000" style={{ willChange: 'opacity', transform: 'translateZ(0)' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-blue-500/3 rounded-full blur-[80px]" />
-
-        {/* Scan lines overlay - dark mode only */}
-        <div className="hidden dark:block absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(70,95,255,0.01)_2px,rgba(70,95,255,0.01)_4px)]" />
-
-        {/* Grid pattern - dark mode only */}
-        <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(70,95,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(70,95,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
-
+    <AdminPermissionsContext.Provider value={userPermissions}>
+    <div className="min-h-dvh relative overflow-x-hidden">
       {/* Mobile overlay - tap or swipe to close */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-md z-40 lg:hidden transition-opacity duration-300"
-          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-200"
+          onClick={closeDrawer}
           onTouchStart={(e) => {
             const touch = e.touches[0];
             (e.currentTarget as unknown as HTMLDivElement & { touchStartX: number }).touchStartX = touch.clientX;
@@ -953,85 +1011,73 @@ function AdminLayoutContent({
           onTouchEnd={(e) => {
             const touchStartX = (e.currentTarget as unknown as HTMLDivElement & { touchStartX: number }).touchStartX;
             const touchEndX = e.changedTouches[0].clientX;
-            if (touchStartX - touchEndX > 50) {
-              setSidebarOpen(false);
-            }
+            if (touchStartX - touchEndX > 50) closeDrawer();
           }}
         />
       )}
 
-      {/* Sidebar - optimized for mobile */}
-      <aside 
+      {/* Sidebar */}
+      <aside
         data-sidebar="sidebar"
+        aria-label="Navigasi admin"
         className={cn(
           'salfanet-portal-sidebar',
-          'fixed top-0 left-0 z-50 h-dvh w-64 transition-transform duration-300 ease-out',
-          'bg-sidebar/95',
-          'border-r border-sidebar-border',
-          'shadow-[5px_0_30px_rgba(0,0,0,0.15)]',
-          'safe-area-inset-left',
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+          'fixed top-0 left-0 z-50 h-dvh w-[264px] bg-sidebar border-r border-sidebar-border',
+          'transition-[transform,width] duration-200 ease-out safe-area-inset-left',
+          isCollapsed && 'lg:w-[76px]',
+          sidebarOpen ? 'translate-x-0 shadow-2xl lg:shadow-none' : '-translate-x-full lg:translate-x-0'
         )}
       >
-        {/* Top neon line - dark mode only */}
-        <div className="hidden dark:block absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-400 to-transparent" />
-
-        <div className="flex flex-col h-full">
-          {/* Logo */}
-          <div className="flex-shrink-0 flex items-center justify-between p-4 border-b border-sidebar-border bg-sidebar-accent/50">
-            <div className="flex items-center gap-3">
-              {company.logo ? (
-                <div className="w-12 h-12 rounded-lg bg-white/90 p-1 border border-brand-400/30 flex items-center justify-center overflow-hidden">
-                  <Image
-                    unoptimized
-                    src={company.logo}
-                    alt={company.name || 'Company Logo'}
-                    width={48}
-                    height={48}
-                    className="max-w-full max-h-full w-auto h-auto object-contain"
-                  />
-                </div>
-              ) : (
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center border border-brand-400/40">
-                  <span className="text-white font-black text-base">{company.name?.charAt(0) || 'S'}</span>
-                </div>
-              )}
-              <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-black tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
-                  {company.name || 'Loading...'}
-                </h1>
-                <p className="text-[10px] text-brand-600 dark:text-brand-400/60 tracking-[0.15em] uppercase font-medium">{t('common.billingSystem')}</p>
+        <div className="flex h-full flex-col">
+          {/* Brand + tenant */}
+          <div className={cn('flex-shrink-0 flex items-center gap-3 px-4 pt-4 pb-3', isCollapsed && 'lg:justify-center lg:px-2')}>
+            {company.logo ? (
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sidebar-border bg-white p-1">
+                <Image unoptimized src={company.logo} alt={company.name || 'Logo perusahaan'} width={44} height={44} className="max-h-full max-w-full h-auto w-auto object-contain" />
               </div>
+            ) : (
+              <div className="ao-gradient-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)]">
+                {company.name?.charAt(0) || 'S'}
+              </div>
+            )}
+            <div className={cn('min-w-0 flex-1', isCollapsed && 'lg:hidden')}>
+              <p className="truncate text-[15px] font-bold leading-tight text-foreground">{company.name || 'Salfanet Radius'}</p>
+              <p className="truncate text-xs text-muted-foreground">{t('common.billingSystem')}</p>
             </div>
             <button
-              onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-2 hover:bg-primary/20 rounded-lg text-muted-foreground hover:text-primary transition-colors border border-transparent hover:border-primary/30 active:scale-95"
-              aria-label="Close menu"
+              onClick={closeDrawer}
+              className="ao-focus lg:hidden flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+              aria-label="Tutup menu"
             >
-              <X className="w-4 h-4" />
+              <X className="h-5 w-5" />
             </button>
           </div>
 
-          {/* Navigation - optimized scrolling for mobile */}
-          <nav aria-label="Main navigation" className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2 py-1.5 custom-scrollbar touch-pan-y">
-            <div className="mb-1">
-              <NavItem
-                item={dashboardMenuItem}
-                pendingCount={pendingRegistrations}
-                manualPaymentsCount={pendingManualPayments}
-                unreadNotifications={unreadNotifications}
-                t={t}
-                onNavigate={() => setSidebarOpen(false)}
+          {/* Menu search */}
+          <div className={cn('flex-shrink-0 px-3 pb-2', isCollapsed && 'lg:hidden')}>
+            <label className="relative block">
+              <span className="sr-only">Cari menu</span>
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                ref={menuSearchRef}
+                value={menuQuery}
+                onChange={(e) => setMenuQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Escape') setMenuQuery(''); }}
+                placeholder="Cari menu…"
+                className="h-10 w-full rounded-xl border border-sidebar-border bg-background/60 pl-9 pr-12 text-sm text-foreground placeholder:text-muted-foreground/80 outline-none transition-[border-color,box-shadow] focus:border-primary focus:ring-4 focus:ring-primary/15"
               />
-              <NavItem
-                item={guideMenuItem}
-                pendingCount={pendingRegistrations}
-                manualPaymentsCount={pendingManualPayments}
-                unreadNotifications={unreadNotifications}
-                t={t}
-                onNavigate={() => setSidebarOpen(false)}
-              />
-            </div>
+              <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-sidebar-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:block">Ctrl K</kbd>
+            </label>
+          </div>
+
+          {/* Navigation */}
+          <nav aria-label="Menu utama" className={cn('flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pb-3 custom-scrollbar touch-pan-y', isCollapsed && 'lg:px-2')}>
+            {!menuQuery && (
+              <div className="space-y-0.5">
+                <NavItem item={dashboardMenuItem} pendingCount={pendingRegistrations} manualPaymentsCount={pendingManualPayments} unreadNotifications={unreadNotifications} collapsed={isCollapsed} t={t} onNavigate={closeDrawer} onExpand={() => setCollapsed(false)} />
+                <NavItem item={guideMenuItem} pendingCount={pendingRegistrations} manualPaymentsCount={pendingManualPayments} unreadNotifications={unreadNotifications} collapsed={isCollapsed} t={t} onNavigate={closeDrawer} onExpand={() => setCollapsed(false)} />
+              </div>
+            )}
             {menuGroups.map(group => (
               <CategoryItem
                 key={group.titleKey}
@@ -1041,115 +1087,130 @@ function AdminLayoutContent({
                 manualPaymentsCount={pendingManualPayments}
                 unreadNotifications={unreadNotifications}
                 userPermissions={userPermissions}
+                collapsed={isCollapsed}
+                query={menuQuery}
                 t={t}
-                onNavigate={() => setSidebarOpen(false)}
+                onNavigate={() => { closeDrawer(); setMenuQuery(''); }}
+                onExpand={() => setCollapsed(false)}
               />
             ))}
           </nav>
 
-          {/* Version badge */}
-          <div className="flex-shrink-0 px-3 py-1.5">
+          {/* Footer: version + support links */}
+          <div className={cn('flex-shrink-0 border-t border-sidebar-border px-3 py-2', isCollapsed && 'lg:hidden')}>
             <AppVersionBadge systemAccess={userPermissions.includes('settings.view')} />
           </div>
-
-          {/* User - fixed at bottom */}
-          <div className="flex-shrink-0 px-2.5 py-2 border-t border-sidebar-border bg-sidebar-accent/50">
-            <div className="relative">
-              <button
-                onClick={() => setShowUserMenu(!showUserMenu)}
-                className="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-primary/20 transition duration-300 border border-transparent hover:border-primary/30 group"
-              >
-                <div className="w-9 h-9 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex items-center justify-center text-white text-sm font-black">
-                  {session?.user?.name?.charAt(0).toUpperCase() || 'A'}
-                </div>
-                <div className="flex-1 min-w-0 text-left">
-                  <p className="text-xs font-bold text-foreground truncate tracking-wide">
-                    {session?.user?.name || 'Admin'}
-                  </p>
-                  <p className="text-[10px] text-brand-600 dark:text-brand-400 truncate font-medium tracking-wider capitalize">
-                    {session?.user?.role || 'admin'}
-                  </p>
-                </div>
-                <ChevronDown className={cn('w-3.5 h-3.5 text-muted-foreground group-hover:text-brand-400 transition duration-300', showUserMenu && 'rotate-180')} />
-              </button>
-
-              {showUserMenu && (
-                <div className="absolute bottom-full left-0 right-0 mb-2 bg-sidebar/95 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.4)] border border-sidebar-border overflow-hidden animate-in slide-in-from-bottom-2 duration-200">
-                  <div className="absolute top-0 left-2 right-2 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent" />
-                  <div className="p-3 border-b border-sidebar-border bg-sidebar-accent/50">
-                    <p className="text-[9px] text-muted-foreground uppercase tracking-[0.2em] font-medium">{t('auth.signedInAs')}</p>
-                    <p className="text-xs font-bold text-brand-600 dark:text-brand-400 truncate mt-1">
-                      {session?.user?.username}
-                    </p>
-                  </div>
-                  <div className="p-2 border-b border-sidebar-border">
-                    <SidebarPushToggle role="admin" />
-                  </div>
-                  <button
-                    onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-4 py-3 text-xs font-bold text-red-600 dark:text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors tracking-wider"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    {t('auth.signOut')}
-                  </button>
-                </div>
-              )}
-            </div>
+          {/* Collapse control (desktop) */}
+          <div className="hidden flex-shrink-0 border-t border-sidebar-border p-2 lg:block">
+            <button
+              onClick={toggleCollapsed}
+              className={cn('ao-focus flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground', isCollapsed && 'justify-center px-0')}
+              aria-label={isCollapsed ? 'Lebarkan sidebar' : 'Ciutkan sidebar'}
+              title={isCollapsed ? 'Lebarkan sidebar' : 'Ciutkan sidebar'}
+            >
+              {isCollapsed ? <PanelLeftOpen className="h-[18px] w-[18px]" /> : <><PanelLeftClose className="h-[18px] w-[18px]" /> Ciutkan</>}
+            </button>
           </div>
         </div>
       </aside>
 
       {/* Main */}
-      <div className="lg:pl-64 min-h-dvh flex flex-col relative z-10 transition duration-300">
-        {/* Header - optimized for mobile */}
-        <header className="salfanet-portal-header sticky top-0 z-30 bg-background/80 border-b border-gray-200 dark:border-primary/15 shadow-theme-sm safe-area-inset-top">
-          {/* Top neon line - dark mode only */}
-          <div className="hidden dark:block absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-400 to-transparent" />
-
-          <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3">
+      <div className={cn('min-h-dvh flex flex-col relative z-10 transition-[padding] duration-200', isCollapsed ? 'lg:pl-[76px]' : 'lg:pl-[264px]')}>
+        <header className="salfanet-portal-header sticky top-0 z-30 border-b border-border safe-area-inset-top">
+          <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2.5 sm:p-2 hover:bg-primary/20 rounded-lg text-foreground hover:text-primary transition-colors border border-transparent hover:border-primary/30 active:scale-95"
-              aria-label="Open menu"
+              className="ao-focus lg:hidden flex h-10 w-10 items-center justify-center rounded-xl text-foreground hover:bg-muted"
+              aria-label="Buka menu"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="h-5 w-5" />
             </button>
 
-            {/* Mobile title - show on small screens */}
-            <div className="flex-1 sm:hidden min-w-0">
-              <h1 className="text-sm font-bold text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:to-blue-400 truncate">
-                {company.name}
-              </h1>
+            {/* Breadcrumb (desktop) / company name (mobile) */}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-foreground sm:hidden">{company.name}</p>
+              <nav aria-label="Breadcrumb" className="hidden min-w-0 sm:block">
+                <ol className="flex min-w-0 items-center gap-1.5 text-sm">
+                  <li className="shrink-0"><Link href="/admin" className="ao-focus rounded text-muted-foreground hover:text-foreground">Admin</Link></li>
+                  {breadcrumb.map((crumb, i) => (
+                    <li key={`${crumb}-${i}`} className="flex min-w-0 items-center gap-1.5">
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" aria-hidden />
+                      <span className={cn('truncate', i === breadcrumb.length - 1 ? 'font-semibold text-foreground' : 'text-muted-foreground')} aria-current={i === breadcrumb.length - 1 ? 'page' : undefined}>{crumb}</span>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
             </div>
 
-            <div className="hidden sm:block flex-1" />
+            {/* Menu search shortcut */}
+            <button
+              onClick={() => { setCollapsed(false); setSidebarOpen(true); setTimeout(() => menuSearchRef.current?.focus(), 50); }}
+              className="ao-focus hidden md:flex h-10 w-56 items-center gap-2 rounded-xl border border-border bg-card px-3 text-sm text-muted-foreground shadow-[var(--ao-shadow-sm)] transition-colors hover:border-primary/40 lg:w-64"
+            >
+              <Search className="h-4 w-4" />
+              <span className="flex-1 text-left">Cari menu…</span>
+              <kbd className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium">Ctrl K</kbd>
+            </button>
 
-            {/* Actions - compact on mobile */}
-            <div className="flex items-center gap-1 sm:gap-2">
-              {/* Live datetime - hidden on mobile */}
-              {now && (
-                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-card/50 border border-primary/20 text-muted-foreground">
-                  <Clock className="w-3.5 h-3.5 text-accent/70 flex-shrink-0" />
-                  <span className="text-xs tabular-nums">
-                    {formatInTimeZone(now, getCurrentTimezone(), 'EEEE, d MMMM yyyy  HH:mm:ss', { locale: localeId })}
-                  </span>
-                </div>
-              )}
+            {now && (
+              <div className="hidden 2xl:flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-muted-foreground">
+                <Clock className="h-3.5 w-3.5 flex-shrink-0" />
+                <span className="text-xs tabular-nums">
+                  {formatInTimeZone(now, getCurrentTimezone(), 'EEE, d MMM yyyy  HH:mm:ss', { locale: localeId })}
+                </span>
+              </div>
+            )}
+
+            <div className="flex items-center gap-1">
               <PageGuideButton />
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-lg hover:bg-primary/20 text-muted-foreground hover:text-primary transition-colors border border-transparent hover:border-primary/30"
-                title={t('common.toggleTheme')}
-              >
-                {isDark ? <Sun className="w-4 h-4 text-yellow-600 dark:text-yellow-400" /> : <Moon className="w-4 h-4" />}
-              </button>
+              <ThemeSwitcher />
               <NotificationDropdown />
+            </div>
+
+            {/* User menu */}
+            <div className="relative">
+              <button
+                onClick={() => setShowUserMenu(!showUserMenu)}
+                aria-haspopup="menu"
+                aria-expanded={showUserMenu}
+                className="ao-focus flex h-11 items-center gap-2.5 rounded-xl border border-transparent pl-1 pr-1 sm:pr-2.5 transition-colors hover:border-border hover:bg-card"
+              >
+                <span className="ao-gradient-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white">{userInitial}</span>
+                <span className="hidden min-w-0 text-left md:block">
+                  <span className="block max-w-[140px] truncate text-sm font-semibold leading-tight text-foreground">{userName}</span>
+                  <span className="block max-w-[140px] truncate text-xs capitalize leading-tight text-muted-foreground">{session?.user?.role || 'admin'}</span>
+                </span>
+                <ChevronDown className={cn('hidden h-4 w-4 text-muted-foreground transition-transform md:block', showUserMenu && 'rotate-180')} />
+              </button>
+              {showUserMenu && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setShowUserMenu(false)} aria-hidden />
+                  <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)] animate-in fade-in-0 zoom-in-95 duration-150">
+                    <div className="border-b border-border p-4">
+                      <p className="text-xs text-muted-foreground">{t('auth.signedInAs')}</p>
+                      <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{session?.user?.username}</p>
+                    </div>
+                    <div className="border-b border-border p-2">
+                      <SidebarPushToggle role="admin" />
+                    </div>
+                    <div className="p-2">
+                      <button
+                        onClick={handleLogout}
+                        className="ao-focus flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        {t('auth.signOut')}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </header>
 
-        {/* Content - with safe area padding */}
-        <main className="flex-1 p-3 sm:p-4 md:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))] md:pb-[calc(3rem+env(safe-area-inset-bottom))] animate-in fade-in duration-500">{children}</main>
+        {/* Content */}
+        <main className="flex-1 p-3 sm:p-5 lg:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</main>
       </div>
 
       {/* Idle Timeout Warning Modal — uses the shared Dialog instead of a
@@ -1166,14 +1227,14 @@ function AdminLayoutContent({
         >
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/30 animate-pulse flex items-center justify-center">
-                <Timer className="w-6 h-6 text-amber-400" />
+              <div className="p-3 ao-tone-amber ao-tone-icon rounded-xl flex items-center justify-center">
+                <Timer className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-foreground tracking-wider uppercase">
+                <h3 className="text-lg font-semibold text-foreground">
                   {t('common.sessionTimeout')}
                 </h3>
-                <p className="text-[10px] text-brand-400/60 tracking-[0.2em] uppercase font-medium">
+                <p className="text-xs text-muted-foreground">
                   {t('common.securityProtocolActive')}
                 </p>
               </div>
@@ -1183,25 +1244,25 @@ function AdminLayoutContent({
               <p className="text-sm text-muted-foreground mb-4">
                 {t('common.autoLogoutInactivity')}
               </p>
-              <div className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-                <AlertTriangle className="w-5 h-5 text-amber-400 animate-pulse" />
-                <span className="text-2xl sm:text-3xl md:text-4xl font-mono font-black text-amber-400 tabular-nums">
+              <div className="inline-flex items-center justify-center gap-3 px-6 py-4 ao-tone-amber ao-tone-icon rounded-2xl">
+                <AlertTriangle className="w-5 h-5" />
+                <span className="text-3xl sm:text-4xl font-bold tabular-nums">
                   {idleCountdown}
                 </span>
-                <span className="text-xs text-amber-400 uppercase font-bold tracking-wider">{t('common.seconds')}</span>
+                <span className="text-xs font-semibold">{t('common.seconds')}</span>
               </div>
             </div>
 
             <div className="flex gap-3">
               <button
                 onClick={handleLogout}
-                className="flex-1 px-4 py-3 text-sm font-bold text-muted-foreground hover:text-destructive bg-card/50 hover:bg-destructive/10 border-2 border-border hover:border-destructive/30 rounded-xl transition duration-300 uppercase tracking-wider"
+                className="ao-focus flex-1 min-h-11 px-4 py-2.5 text-sm font-semibold text-foreground bg-card border border-border hover:border-destructive/40 hover:text-destructive rounded-xl transition-colors"
               >
                 {t('auth.logout')}
               </button>
               <button
                 onClick={handleStayLoggedIn}
-                className="flex-1 px-4 py-3 text-sm font-black text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 border-2 border-brand-400 rounded-xl transition duration-300 uppercase tracking-wider"
+                className="ao-focus flex-1 min-h-11 px-4 py-2.5 text-sm font-semibold text-white ao-gradient-primary hover:brightness-110 rounded-xl transition"
               >
                 {t('common.stayActive')}
               </button>
@@ -1210,6 +1271,7 @@ function AdminLayoutContent({
         </DialogContent>
       </Dialog>
     </div>
+    </AdminPermissionsContext.Provider>
   );
 }
 
@@ -1256,7 +1318,7 @@ function AppVersionBadge({ systemAccess }: { systemAccess: boolean }) {
         </span>
       </div>
       {info.hasUpdate && (
-        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-400/50 dark:border-amber-500/30 animate-pulse">
+        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300">
           UPDATE
         </span>
       )}

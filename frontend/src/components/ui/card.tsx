@@ -7,10 +7,9 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-4 rounded-xl",
-        "border-2 border-cyan-500/20 backdrop-blur-sm",
-        "hover:border-cyan-500/40",
-        "transition duration-300",
+        "bg-card text-card-foreground flex flex-col gap-4 rounded-2xl",
+        "border border-border shadow-[var(--ao-shadow-sm)]",
+        "transition-[border-color,box-shadow] duration-200",
         className
       )}
       {...props}
@@ -83,7 +82,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="card-footer"
       className={cn(
         "flex items-center gap-2 px-4 sm:px-6 [.border-t]:pt-4 sm:[.border-t]:pt-6",
-        "[.border-t]:border-cyan-500/20",
+        "[.border-t]:border-border",
         className
       )}
       {...props}

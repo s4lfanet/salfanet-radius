@@ -6,91 +6,31 @@ import { cn } from '@/lib/utils';
 
 const cyberBadgeVariants = cva(
   // Base styles
-  'inline-flex items-center justify-center font-bold uppercase tracking-wider whitespace-nowrap transition duration-300',
+  'inline-flex items-center justify-center font-semibold whitespace-nowrap transition-colors duration-150',
   {
     variants: {
       variant: {
-        // Neon cyan
-        default: [
-          'bg-brand-500/20 text-brand-600 dark:text-brand-400 border border-brand-500/50',
-          'shadow-md shadow-brand-500/20',
-        ].join(' '),
-        
-        // Neon magenta
-        magenta: [
-          'bg-pink-500/20 text-pink-400 border border-pink-500/50',
-          'shadow-md shadow-pink-500/20',
-        ].join(' '),
-        
-        // Neon purple
-        purple: [
-          'bg-primary/10 text-violet-600 dark:text-primary border border-border',
-          'shadow-md shadow-violet-500/20',
-        ].join(' '),
-        
-        // Neon green (success)
-        success: [
-          'bg-green-500/20 text-green-400 border border-green-500/50',
-          'shadow-md shadow-green-500/20',
-        ].join(' '),
-        
-        // Neon red (destructive)
-        destructive: [
-          'bg-red-500/20 text-red-400 border border-red-500/50',
-          'shadow-md shadow-red-500/20',
-        ].join(' '),
-        
-        // Neon orange (warning)
-        warning: [
-          'bg-orange-500/20 text-orange-400 border border-orange-500/50',
-          'shadow-md shadow-orange-500/20',
-        ].join(' '),
-        
-        // Neon blue (info)
-        info: [
-          'bg-blue-500/20 text-blue-400 border border-blue-500/50',
-          'shadow-md shadow-blue-500/20',
-        ].join(' '),
-        
-        // Solid variants
-        'solid-cyan': [
-          'bg-brand-500 text-black border border-cyan-400',
-          'shadow-md shadow-brand-500/40',
-        ].join(' '),
-        
-        'solid-magenta': [
-          'bg-pink-500 text-white border border-pink-400',
-          'shadow-md shadow-pink-500/20',
-        ].join(' '),
-        
-        'solid-success': [
-          'bg-green-500 text-black border border-green-400',
-          'shadow-md shadow-green-500/20',
-        ].join(' '),
-        
-        'solid-destructive': [
-          'bg-red-500 text-white border border-red-400',
-          'shadow-md shadow-red-500/20',
-        ].join(' '),
-        
-        // Outline
-        outline: [
-          'bg-transparent text-foreground border border-border',
-          'hover:border-brand-500/50 hover:text-brand-600 dark:text-brand-400',
-        ].join(' '),
-        
-        // Glass
-        glass: [
-          'bg-card/40 backdrop-blur-sm text-foreground border border-border/50',
-        ].join(' '),
+        default: 'bg-primary/10 text-primary border border-primary/20 dark:bg-primary/15 dark:text-[#a5b4fc] dark:border-primary/30',
+        magenta: 'bg-violet-500/10 text-violet-700 border border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30',
+        purple: 'bg-violet-500/10 text-violet-700 border border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30',
+        success: 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+        destructive: 'bg-red-500/10 text-red-700 border border-red-500/20 dark:bg-red-500/15 dark:text-red-300 dark:border-red-500/30',
+        warning: 'bg-amber-500/10 text-amber-700 border border-amber-500/25 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+        info: 'bg-sky-500/10 text-sky-700 border border-sky-500/20 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30',
+        'solid-cyan': 'ao-gradient-primary text-white border border-transparent',
+        'solid-magenta': 'bg-violet-500 text-white border border-transparent',
+        'solid-success': 'bg-emerald-500 text-white border border-transparent',
+        'solid-destructive': 'bg-red-500 text-white border border-transparent',
+        outline: 'bg-transparent text-foreground border border-border hover:border-primary/40 hover:text-primary',
+        glass: 'bg-muted text-muted-foreground border border-border',
       },
       size: {
-        sm: 'px-2 py-0.5 text-[9px] rounded-md',
-        default: 'px-2.5 py-1 text-[10px] rounded-lg',
-        lg: 'px-3 py-1.5 text-xs rounded-lg',
+        sm: 'px-2 py-0.5 text-[11px] rounded-full',
+        default: 'px-2.5 py-0.5 text-xs rounded-full',
+        lg: 'px-3 py-1 text-xs rounded-full',
       },
       animated: {
-        true: 'animate-neon-pulse',
+        true: '',
         false: '',
       },
     },

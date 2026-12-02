@@ -75,6 +75,16 @@ export const BandwidthChart = dynamic(() => import('./RechartsComponents').then(
   loading: () => loadingFallback(),
 });
 
+export const RevenueTrendChart = dynamic(() => import('./RechartsComponents').then(m => m.RevenueTrendChart), {
+  ssr: false,
+  loading: () => loadingFallback(240),
+});
+
+export const StatusDonut = dynamic(() => import('./RechartsComponents').then(m => m.StatusDonut), {
+  ssr: false,
+  loading: () => loadingFallback(200),
+});
+
 export const IncomeExpenseChart = dynamic(() => import('./RechartsComponents').then(m => m.IncomeExpenseChart), {
   ssr: false,
   loading: () => loadingFallback(),
@@ -128,11 +138,11 @@ interface ChartCardProps {
 
 export function ChartCard({ title, subtitle, children, action }: ChartCardProps) {
   return (
-    <div className="bg-card rounded-lg border border-border p-3">
-      <div className="flex items-center justify-between mb-3 min-w-0">
-        <div>
-          <h3 className="text-sm font-semibold text-card-foreground">{title}</h3>
-          {subtitle && <p className="text-[10px] text-muted-foreground">{subtitle}</p>}
+    <div className="ao-card p-4 sm:p-5 min-w-0">
+      <div className="flex items-start justify-between gap-3 mb-3 min-w-0">
+        <div className="min-w-0">
+          <h3 className="text-[15px] font-semibold text-card-foreground">{title}</h3>
+          {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
         </div>
         {action}
       </div>

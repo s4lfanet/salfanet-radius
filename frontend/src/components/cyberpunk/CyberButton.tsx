@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 const cyberButtonVariants = cva(
   // Base styles - clean, modern
-  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold tracking-wide transition duration-200 disabled:pointer-events-none disabled:opacity-50 overflow-hidden',
+  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold transition-[color,background-color,border-color,box-shadow,filter] duration-150 ease-out disabled:pointer-events-none disabled:opacity-50 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
   {
     variants: {
       variant: {
@@ -92,9 +92,9 @@ const cyberButtonVariants = cva(
 
         // Link
         link: [
-          'bg-transparent text-blue-600 dark:text-blue-400 underline-offset-4',
+          'bg-transparent text-primary dark:text-[#a5b4fc] underline-offset-4',
           'border-none shadow-none',
-          'hover:underline hover:text-blue-700 dark:hover:text-blue-300',
+          'hover:underline',
         ].join(' '),
 
         // Glass - subtle overlay
@@ -141,7 +141,7 @@ const CyberButton = React.forwardRef<HTMLButtonElement, CyberButtonProps>(
         disabled={disabled || loading}
         className={cn(
           cyberButtonVariants({ variant, size }),
-          glowPulse && 'animate-neon-pulse',
+          
           className
         )}
         {...props}

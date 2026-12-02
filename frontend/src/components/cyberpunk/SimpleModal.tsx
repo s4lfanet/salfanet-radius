@@ -120,10 +120,7 @@ export function SimpleModal({
             onClick={handleClick}
         >
             {/* Backdrop with blur and subtle grid */}
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-md animate-in fade-in-0 duration-200">
-                {/* Scan line effect */}
-                <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(139,92,246,0.02)_2px,rgba(139,92,246,0.02)_4px)] pointer-events-none" />
-            </div>
+            <div className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm animate-in fade-in-0 duration-200" />
 
             {/* Modal Container */}
             <div
@@ -132,20 +129,18 @@ export function SimpleModal({
                     'relative w-full modal-content max-h-[90vh] flex flex-col',
                     sizeClasses[size],
                     // Animation
-                    'animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-300',
+                    'animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-200',
                     // Base styles - theme aware
-                    'bg-card dark:bg-muted rounded-xl overflow-hidden',
+                    'bg-card text-card-foreground rounded-[20px] overflow-hidden',
                     // Border with glow
-                    'border-2 border-border dark:border-border',
+                    'border border-border',
                     // Shadow glow effect
-                    'shadow-xl dark:shadow-lg dark:shadow-violet-500/25',
+                    'shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]',
                     className
                 )}
                 onClick={(e) => e.stopPropagation()}
                 onTouchStart={(e) => e.stopPropagation()}
             >
-                {/* Top neon line accent */}
-                <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-primary dark:via-brand-500 to-transparent" />
 
                 {/* Close button */}
                 {showClose && (
@@ -154,8 +149,8 @@ export function SimpleModal({
                         className={cn(
                             'absolute right-3 top-3 z-10 rounded-lg p-2',
                             'text-muted-foreground hover:text-primary',
-                            'bg-muted/50 hover:bg-muted dark:bg-card/50 dark:hover:bg-primary/10',
-                            'border border-border dark:border-border hover:border-primary/50',
+                            'bg-transparent hover:bg-muted',
+                            'border border-transparent',
                             'transition duration-200',
                             'focus:outline-none focus:ring-2 focus:ring-primary/50'
                         )}
@@ -236,10 +231,10 @@ export function ModalInput({ className, ...props }: React.InputHTMLAttributes<HT
         <Field
             className={cn(
                 'w-full px-3 py-2 text-sm',
-                'bg-background dark:bg-card border-2 border-input dark:border-border rounded-lg',
+                'bg-card border border-border rounded-[10px]',
                 'text-foreground placeholder-muted-foreground',
-                'focus:border-primary dark:focus:border-brand-500 focus:ring-1 focus:ring-primary/50 dark:focus:ring-brand-500/50',
-                'dark:focus:shadow-md dark:focus:shadow-brand-500/20',
+                'focus:border-primary focus:ring-4 focus:ring-primary/15',
+                
                 'disabled:opacity-50 disabled:cursor-not-allowed',
                 'transition outline-none',
                 className
@@ -254,9 +249,9 @@ export function ModalSelect({ className, children, ...props }: React.SelectHTMLA
         <select
             className={cn(
                 'w-full px-3 py-2 text-sm',
-                'bg-background dark:bg-card border-2 border-input dark:border-border rounded-lg',
+                'bg-card border border-border rounded-[10px]',
                 'text-foreground',
-                'focus:border-primary dark:focus:border-brand-500 focus:ring-1 focus:ring-primary/50 dark:focus:ring-brand-500/50',
+                'focus:border-primary focus:ring-4 focus:ring-primary/15',
                 'transition outline-none appearance-none cursor-pointer',
                 className
             )}
@@ -272,10 +267,10 @@ export function ModalTextarea({ className, ...props }: React.TextareaHTMLAttribu
         <textarea
             className={cn(
                 'w-full px-3 py-2 text-sm',
-                'bg-background dark:bg-card border-2 border-input dark:border-border rounded-lg',
+                'bg-card border border-border rounded-[10px]',
                 'text-foreground placeholder-muted-foreground',
-                'focus:border-primary dark:focus:border-brand-500 focus:ring-1 focus:ring-primary/50 dark:focus:ring-brand-500/50',
-                'dark:focus:shadow-md dark:focus:shadow-brand-500/20',
+                'focus:border-primary focus:ring-4 focus:ring-primary/15',
+                
                 'transition outline-none resize-none',
                 className
             )}
@@ -301,33 +296,10 @@ export function ModalButton({
     ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'success' }) {
     const variants = {
-        primary: cn(
-            'bg-primary hover:bg-primary/90',
-            'dark:bg-gradient-to-r dark:from-primary dark:to-brand-500',
-            'dark:hover:from-primary dark:hover:to-brand-600',
-            'text-primary-foreground font-bold',
-            'dark:',
-            'dark:hover:'
-        ),
-        secondary: cn(
-            'bg-secondary border-2 border-border dark:border-border',
-            'hover:bg-secondary/80 dark:hover:border-brand-500/50 dark:hover:bg-primary/10',
-            'text-secondary-foreground'
-        ),
-        danger: cn(
-            'bg-destructive hover:bg-destructive/90',
-            'dark:bg-gradient-to-r dark:from-red-500 dark:to-pink-500',
-            'dark:hover:from-red-600 dark:hover:to-pink-600',
-            'text-destructive-foreground font-bold',
-            'dark:shadow-md dark:shadow-red-500/30'
-        ),
-        success: cn(
-            'bg-green-600 hover:bg-green-700 text-white',
-            'dark:bg-gradient-to-r dark:from-green-500 dark:to-brand-500',
-            'dark:hover:from-green-600 dark:hover:to-brand-600',
-            'dark:text-black font-bold',
-            'dark:shadow-md dark:shadow-green-500/30'
-        ),
+        primary: 'ao-gradient-primary text-white font-semibold shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] hover:brightness-110',
+        secondary: 'bg-card border border-border text-foreground hover:border-primary/40 hover:text-primary',
+        danger: 'bg-destructive text-white font-semibold hover:bg-destructive/90',
+        success: 'bg-emerald-600 text-white font-semibold hover:bg-emerald-700',
     };
 
     return (
