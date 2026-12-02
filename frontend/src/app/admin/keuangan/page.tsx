@@ -556,7 +556,7 @@ export default function KeuanganPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="salfanet-page-title">{t('keuangan.title')}</h1>
+          <h1 className="salfanet-page-title text-foreground tracking-tight">{t('keuangan.title')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('keuangan.transactions')}</p>
         </div>
         <div className="flex gap-2">
@@ -573,7 +573,7 @@ export default function KeuanganPage() {
 
       {/* Stats - Cyberpunk Style */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
-        <div className="bg-card rounded-xl border border-border p-3 sm:p-4 hover:border-border hover: transition">
+        <div className="ao-card p-3 sm:p-4">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
               <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.income')}</p>
@@ -600,7 +600,7 @@ export default function KeuanganPage() {
           </div>
         </div>
 
-        <div className="bg-card rounded-xl border border-border p-3 sm:p-4 hover:border-border hover: transition">
+        <div className="ao-card p-3 sm:p-4">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
               <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.expense')}</p>
@@ -613,7 +613,7 @@ export default function KeuanganPage() {
           </div>
         </div>
 
-        <div className="bg-card rounded-xl border border-border p-3 sm:p-4 hover:border-border hover: transition">
+        <div className="ao-card p-3 sm:p-4">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
               <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.balance')}</p>
@@ -628,7 +628,7 @@ export default function KeuanganPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-card rounded-lg border border-border p-3">
+      <div className="ao-card p-3">
         <div className="flex items-center justify-between mb-2 min-w-0">
           <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
             <Filter className="w-3.5 h-3.5" />
@@ -712,7 +712,7 @@ export default function KeuanganPage() {
       </div>
 
       {/* Transactions */}
-      <div className="bg-card rounded-lg border border-border">
+      <div className="ao-card">
         <div className="p-3 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span className="text-xs font-medium text-foreground">{t('keuangan.transactions')}</span>
           <div className="flex gap-1">

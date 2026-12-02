@@ -91,7 +91,7 @@ export default function EVoucherPage() {
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-pink-500/25 rounded-full blur-[100px]" />
           <div className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[60%] h-[60%] bg-brand-500/15 rounded-full blur-[150px]" />
         </div>
-        <Loader2 className="w-6 h-6 animate-spin text-brand-500 drop- relative z-10" />
+        <Loader2 className="w-6 h-6 animate-spin text-brand-500 relative z-10" />
       </div>
     );
   }
@@ -112,7 +112,7 @@ export default function EVoucherPage() {
         {/* Title Section */}
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-card border border-border rounded-xl  mb-3 backdrop-blur-md">
-            <Wifi className="w-7 h-7 text-primary drop-" />
+            <Wifi className="w-7 h-7 text-primary" />
           </div>
           <h1 className="salfanet-page-title">Beli Voucher WiFi</h1>
           <p className="text-sm text-muted-foreground/80 tracking-wide">Pilih paket sesuai kebutuhan Anda</p>
@@ -125,7 +125,7 @@ export default function EVoucherPage() {
           {/* Packages */}
           <div className="lg:col-span-2">
             <h2 className="text-base font-bold mb-4 flex items-center gap-2 text-foreground">
-              <Zap className="w-5 h-5 text-brand-500 drop-" />
+              <Zap className="w-5 h-5 text-brand-500" />
               Paket Tersedia
             </h2>
             
@@ -154,18 +154,18 @@ export default function EVoucherPage() {
                         </span>
                         <h3 className="text-base font-bold text-white line-clamp-1 mb-1 ">{profile.name}</h3>
                         <div className="flex items-center text-xs text-muted-foreground/80 mt-1">
-                          <Clock className="w-3.5 h-3.5 mr-1 text-brand-500 drop-" />
+                          <Clock className="w-3.5 h-3.5 mr-1 text-brand-500" />
                           {formatValidity(profile.validityValue, profile.validityUnit)}
                         </div>
                       </div>
                       {selectedProfile?.id === profile.id && (
-                        <CheckCircle className="w-5 h-5 text-brand-500 drop-" />
+                        <CheckCircle className="w-5 h-5 text-brand-500" />
                       )}
                     </div>
                     <div className="pt-3 border-t border-border flex justify-between items-center">
                       <div>
                         <p className="text-[11px] text-muted-foreground/60 font-medium uppercase tracking-wide">Harga</p>
-                        <p className="text-base font-bold text-brand-500 drop-">{formatCurrency(profile.sellingPrice)}</p>
+                        <p className="text-base font-bold text-brand-500">{formatCurrency(profile.sellingPrice)}</p>
                       </div>
                       <button className={`px-3 py-1.5 text-xs font-bold rounded-md transition ${
                         selectedProfile?.id === profile.id 
@@ -185,22 +185,22 @@ export default function EVoucherPage() {
           <div>
             <div className="bg-card border border-border rounded-lg  sticky top-4">
               <div className="p-4 border-b-2 border-border">
-                <h3 className="flex items-center gap-2 text-base font-bold text-primary drop-">
-                  <ShoppingCart className="w-5 h-5 text-primary drop-" />
+                <h3 className="flex items-center gap-2 text-base font-bold text-primary">
+                  <ShoppingCart className="w-5 h-5 text-primary" />
                   Ringkasan Pesanan
                 </h3>
               </div>
               <div className="p-4 space-y-4">
                 {selectedProfile ? (
                   <div className="bg-primary/10 border border-border rounded-lg p-3 ">
-                    <p className="text-xs font-bold text-brand-500 uppercase mb-2 tracking-wider drop-">Paket Dipilih</p>
+                    <p className="text-xs font-bold text-brand-500 uppercase mb-2 tracking-wider">Paket Dipilih</p>
                     <p className="text-base font-bold text-white mb-1 ">{selectedProfile.name}</p>
                     <p className="text-xs text-muted-foreground/80">
                       {formatValidity(selectedProfile.validityValue, selectedProfile.validityUnit)}
                     </p>
                     <div className="pt-3 mt-3 border-t-2 border-border flex justify-between items-baseline">
-                      <span className="text-xs text-brand-500 font-semibold uppercase tracking-wide drop-">Total Bayar</span>
-                      <span className="text-xl font-bold text-brand-500 drop-">{formatCurrency(selectedProfile.sellingPrice)}</span>
+                      <span className="text-xs text-brand-500 font-semibold uppercase tracking-wide">Total Bayar</span>
+                      <span className="text-xl font-bold text-brand-500">{formatCurrency(selectedProfile.sellingPrice)}</span>
                     </div>
                   </div>
                 ) : (
@@ -212,7 +212,7 @@ export default function EVoucherPage() {
 
                 <form onSubmit={handlePurchase} className="space-y-4">
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide drop-">
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
                       <User className="w-3.5 h-3.5 text-brand-500" /> Nama Lengkap *
                     </label>
                     <input
@@ -226,7 +226,7 @@ export default function EVoucherPage() {
                   </div>
 
                   <div>
-                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide drop-">
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
                       <Bell className="w-3.5 h-3.5 text-brand-500" /> Kirim Notifikasi Melalui
                     </label>
                     <div className="space-y-1.5">
@@ -265,7 +265,7 @@ export default function EVoucherPage() {
 
                   {(formData.notificationMethod === 'whatsapp' || formData.notificationMethod === 'both') && (
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide drop-">
+                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
                         <Phone className="w-3.5 h-3.5 text-brand-500" /> Nomor WhatsApp *
                       </label>
                       <input
@@ -281,7 +281,7 @@ export default function EVoucherPage() {
 
                   {(formData.notificationMethod === 'email' || formData.notificationMethod === 'both') && (
                     <div>
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide drop-">
+                      <label className="flex items-center gap-1.5 text-xs font-semibold text-brand-500 mb-2 uppercase tracking-wide">
                         <Mail className="w-3.5 h-3.5 text-brand-500" /> Email *
                       </label>
                       <input
@@ -298,7 +298,7 @@ export default function EVoucherPage() {
                   <button
                     type="submit"
                     disabled={!selectedProfile || purchasing}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-500 hover:bg-brand-500/90 disabled:bg-primary/10 disabled:cursor-not-allowed disabled:shadow-none disabled:text-muted-foreground/40 text-black font-bold rounded-lg transition  hover: text-sm"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-500 hover:bg-brand-500/90 disabled:bg-primary/10 disabled:cursor-not-allowed disabled:shadow-none disabled:text-muted-foreground/40 text-black font-bold rounded-lg transition  text-sm"
                   >
                     {purchasing ? (
                       <><Loader2 className="w-5 h-5 animate-spin" />Memproses...</>

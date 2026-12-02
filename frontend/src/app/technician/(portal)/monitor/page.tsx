@@ -285,19 +285,19 @@ export default function TechnicianMonitorPage() {
                 <table className="w-full">
                   <thead>
                     <tr className="bg-input/50 border-b border-border/50">
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground uppercase tracking-wide">
+                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
                         Pelanggan / Username
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground uppercase tracking-wide">
+                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
                         IP / Router
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground uppercase tracking-wide">
+                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
                         <Clock className="w-3 h-3 inline mr-1" />Uptime
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground uppercase tracking-wide">
+                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
                         <Download className="w-3 h-3 inline mr-1" />DL
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground uppercase tracking-wide">
+                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
                         <Upload className="w-3 h-3 inline mr-1" />UL
                       </th>
                     </tr>

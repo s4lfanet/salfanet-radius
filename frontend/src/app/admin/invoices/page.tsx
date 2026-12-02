@@ -880,7 +880,7 @@ export default function InvoicesPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0 flex items-center gap-2">
             <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />
-            <h1 className="salfanet-page-title">{t('invoices.title')}</h1>
+            <h1 className="salfanet-page-title text-foreground tracking-tight">{t('invoices.title')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('invoices.monthlyBilling')}</p>
           </div>
           <div className="flex gap-1.5 flex-wrap">
@@ -921,48 +921,48 @@ export default function InvoicesPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-          <div className="bg-card rounded-xl border border-border p-3 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-3 sm:p-4">
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide truncate">{t('common.total')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.total}</p>
+                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('common.total')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.total}</p>
               </div>
-              <div className="p-1.5 sm:p-2 rounded-lg shadow-lg bg-primary/10 flex-shrink-0 flex items-center justify-center">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-primary/10 flex-shrink-0 flex items-center justify-center">
                 <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-3 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-3 sm:p-4">
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide truncate">{t('invoices.pending')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.unpaid}</p>
+                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('invoices.pending')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.unpaid}</p>
                 <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 truncate">{formatCurrency(Number(stats.totalUnpaidAmount))}</p>
               </div>
-              <div className="p-1.5 sm:p-2 rounded-lg shadow-lg bg-red-400/20 flex-shrink-0 flex items-center justify-center">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-red-400/20 flex-shrink-0 flex items-center justify-center">
                 <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600 dark:text-red-400" />
               </div>
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-3 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-3 sm:p-4">
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide truncate">{t('invoices.paid')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.paid}</p>
+                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('invoices.paid')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.paid}</p>
                 <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 truncate">{formatCurrency(Number(stats.totalPaidAmount))}</p>
               </div>
-              <div className="p-1.5 sm:p-2 rounded-lg shadow-lg bg-green-400/20 flex-shrink-0 flex items-center justify-center">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-green-400/20 flex-shrink-0 flex items-center justify-center">
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-600 dark:text-green-400" />
               </div>
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-3 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-3 sm:p-4">
             <div className="flex items-center justify-between gap-2 min-w-0">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide truncate">{t('invoices.overdue')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.overdue}</p>
+                <p className="text-xs sm:text-[13px] font-medium text-muted-foreground truncate">{t('invoices.overdue')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.overdue}</p>
               </div>
-              <div className="p-1.5 sm:p-2 rounded-lg shadow-lg bg-amber-400/20 flex-shrink-0 flex items-center justify-center">
+              <div className="p-1.5 sm:p-2 rounded-xl bg-amber-400/20 flex-shrink-0 flex items-center justify-center">
                 <DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
               </div>
             </div>
@@ -970,7 +970,7 @@ export default function InvoicesPage() {
         </div>
 
         {/* Invoice List */}
-        <div className="bg-card rounded-lg border border-border">
+        <div className="ao-card">
           {/* Tabs & Search */}
           <div className="p-3 border-b border-border flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
             <div className="flex gap-1">

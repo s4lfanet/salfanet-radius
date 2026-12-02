@@ -230,7 +230,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
             <ChevronRight className="h-3.5 w-3.5" />
             <span className="text-foreground">Parameters</span>
           </div>
-          <h1 className="mt-1 text-xl font-semibold text-foreground">Parameter Browser</h1>
+          <h1 className="mt-1 text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Parameter Browser</h1>
           {!loading && (
             <p className="text-sm text-muted-foreground">
               {totalParams} parameters cached · {filtered.length} shown · {selected.size} selected
@@ -333,10 +333,10 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
               <thead className="sticky top-0 bg-muted z-10">
                 <tr>
                   <th className="w-8 px-3 py-2" />
-                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">Path</th>
-                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground w-48">Value</th>
-                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground w-32">Type</th>
-                  <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground w-20">RW</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Path</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground w-48">Value</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground w-32">Type</th>
+                  <th className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground w-20">RW</th>
                   <th className="w-8 px-3 py-2" />
                 </tr>
               </thead>

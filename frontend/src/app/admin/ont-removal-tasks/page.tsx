@@ -166,7 +166,7 @@ export default function AdminOntRemovalTasksPage() {
             <Unplug className="w-5 h-5 text-orange-500" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-foreground">Tugas Cabut ONT</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Tugas Cabut ONT</h1>
             <p className="text-xs text-muted-foreground">{filtered.length} tugas</p>
           </div>
         </div>

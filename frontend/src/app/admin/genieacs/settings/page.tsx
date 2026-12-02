@@ -174,8 +174,8 @@ export default function GenieACSSettingsPage() {
       <div className="relative z-10 space-y-6 max-w-2xl">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-3">
-            <Server className="w-6 h-6 text-brand-500 drop-" />
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <Server className="w-6 h-6 text-brand-500" />
             {t('genieacs.title')}
           </h1>
           <div className="flex items-center justify-between mt-2">
@@ -198,7 +198,7 @@ export default function GenieACSSettingsPage() {
 
       {/* Quick Stats */}
       {settings.isActive && (
-        <div className="bg-card rounded-lg border border-border p-4">
+        <div className="ao-card p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/10 dark:bg-primary/20">
@@ -221,7 +221,7 @@ export default function GenieACSSettingsPage() {
       )}
 
       {/* Settings Form */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         <div className="p-3 border-b border-border bg-muted">
           <h2 className="text-sm font-semibold text-foreground">{t('genieacs.serverConfiguration')}</h2>
           <p className="text-xs text-muted-foreground mt-0.5">{t('genieacs.enterCredentials')}</p>
@@ -314,7 +314,7 @@ export default function GenieACSSettingsPage() {
       </div>
 
       {/* Help Section */}
-      <div className="bg-card rounded-lg border border-border p-4">
+      <div className="ao-card p-4">
         <h3 className="text-sm font-semibold text-foreground mb-2">{t('genieacs.help')}</h3>
         <ul className="text-xs text-muted-foreground dark:text-muted-foreground space-y-1.5">
           <li className="flex items-start gap-2">

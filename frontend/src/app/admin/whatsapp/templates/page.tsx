@@ -269,7 +269,7 @@ export default function WhatsAppTemplatesPage() {
     };
 
     return (
-      <div className="bg-card rounded-lg border border-border">
+      <div className="ao-card">
         <div className="px-3 sm:px-4 py-2.5 sm:py-3 border-b border-border">
           <div className="flex items-center justify-between gap-2 min-w-0">
             <div className="flex-1 min-w-0">
@@ -498,7 +498,7 @@ export default function WhatsAppTemplatesPage() {
         <div className="max-w-6xl mx-auto space-y-3 sm:space-y-4">
         {/* Header */}
         <div className="px-1 sm:px-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <svg className="w-5 h-5 sm:w-6 sm:h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
@@ -509,7 +509,7 @@ export default function WhatsAppTemplatesPage() {
         </div>
 
         {/* Tabs - Wrapping on mobile */}
-        <div className="bg-card rounded-lg border border-border p-1 overflow-hidden">
+        <div className="ao-card p-1 overflow-hidden">
           <div className="flex flex-wrap gap-1 sm:gap-1.5">
             {templateTypes.map((type) => (
               <button

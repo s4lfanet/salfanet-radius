@@ -158,7 +158,7 @@ export default function OLTMonitoringPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 tracking-tight">
             <Activity className="h-5 w-5 text-brand-500" />
             OLT Monitoring
           </h1>
@@ -205,7 +205,7 @@ export default function OLTMonitoringPage() {
         {/* OLT Status */}
         <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">OLT</p>
+            <p className="text-xs font-medium text-muted-foreground">OLT</p>
             <Server className="h-4 w-4 text-brand-500" />
           </div>
           <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{olts.length}</p>
@@ -228,7 +228,7 @@ export default function OLTMonitoringPage() {
             : 'bg-card border-slate-200 dark:border-slate-800'
         }`}>
           <div className="flex items-center justify-between mb-1">
-            <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">Alert Aktif</p>
+            <p className="text-xs font-medium text-muted-foreground">Alert Aktif</p>
             <AlertCircle className={`h-4 w-4 ${totalAlerts > 0 ? 'text-red-500' : 'text-slate-400'}`} />
           </div>
           <p className={`text-2xl font-bold ${totalAlerts > 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-100'}`}>
@@ -240,7 +240,7 @@ export default function OLTMonitoringPage() {
         {/* ONU Total */}
         <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">Total ONU</p>
+            <p className="text-xs font-medium text-muted-foreground">Total ONU</p>
             <Users className="h-4 w-4 text-blue-500" />
           </div>
           <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{totalOnu}</p>
@@ -262,7 +262,7 @@ export default function OLTMonitoringPage() {
             : 'bg-card border-slate-200 dark:border-slate-800'
         }`}>
           <div className="flex items-center justify-between mb-1">
-            <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">ONU Offline</p>
+            <p className="text-xs font-medium text-muted-foreground">ONU Offline</p>
             <WifiOff className={`h-4 w-4 ${totalOnuOffline > 0 ? 'text-amber-500' : 'text-slate-400'}`} />
           </div>
           <p className={`text-2xl font-bold ${totalOnuOffline > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-800 dark:text-slate-100'}`}>

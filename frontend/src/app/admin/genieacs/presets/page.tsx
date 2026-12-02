@@ -131,7 +131,7 @@ export default function GenieACSPresetsPage() {
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold">GenieACS Presets</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">GenieACS Presets</h1>
           <p className="text-sm text-slate-500">Kelola preset provisioning di NBI server · {items.length} preset</p>
         </div>
         <div className="flex flex-wrap gap-2">

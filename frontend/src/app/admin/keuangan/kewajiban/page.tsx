@@ -239,7 +239,7 @@ export default function KewajibanPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold text-foreground">Kewajiban BHP & USO</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Kewajiban BHP & USO</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Dibayar dari pendapatan ISP, tidak ditambahkan ke tagihan pelanggan. Tahun buku {report.year} jatuh tempo 30 April {report.year + 1}.
           </p>

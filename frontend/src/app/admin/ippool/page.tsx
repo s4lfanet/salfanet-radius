@@ -248,7 +248,7 @@ export default function IPPoolPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-cyan-600 dark:text-cyan-400 flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 text-foreground tracking-tight">
             <Network className="w-6 h-6" />
             IP Pool Management
           </h1>

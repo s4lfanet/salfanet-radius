@@ -240,7 +240,7 @@ export default function ManualPaymentsPage() {
       </div>
       <div className="relative z-10 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 drop-">{t('manualPayment.title')}</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('manualPayment.title')}</h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1">
           {t('manualPayment.description')}
         </p>
@@ -251,25 +251,25 @@ export default function ManualPaymentsPage() {
         <Card className="border border-warning/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-warning uppercase tracking-wide">{t('manualPayment.pendingVerification')}</CardDescription>
-            <CardTitle className="text-2xl sm:text-3xl md:text-4xl font-bold text-warning drop-">{stats.pending}</CardTitle>
+            <CardTitle className="text-2xl sm:text-3xl md:text-4xl font-bold text-warning">{stats.pending}</CardTitle>
           </CardHeader>
         </Card>
         <Card className="border border-success/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-success uppercase tracking-wide">{t('manualPayment.approved')}</CardDescription>
-            <CardTitle className="text-4xl font-bold text-success drop-">{stats.approved}</CardTitle>
+            <CardTitle className="text-4xl font-bold text-success">{stats.approved}</CardTitle>
           </CardHeader>
         </Card>
         <Card className="border border-destructive/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-destructive uppercase tracking-wide">{t('manualPayment.rejected')}</CardDescription>
-            <CardTitle className="text-4xl font-bold text-destructive drop-">{stats.rejected}</CardTitle>
+            <CardTitle className="text-4xl font-bold text-destructive">{stats.rejected}</CardTitle>
           </CardHeader>
         </Card>
         <Card className="border border-primary/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-primary uppercase tracking-wide">{t('manualPayments.totalLabel')}</CardDescription>
-            <CardTitle className="text-4xl font-bold text-primary drop-">{stats.total}</CardTitle>
+            <CardTitle className="text-4xl font-bold text-primary">{stats.total}</CardTitle>
           </CardHeader>
         </Card>
       </div>
@@ -563,11 +563,11 @@ export default function ManualPaymentsPage() {
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('manualPayments.statusLabel')}</Label>
+                  <Label className="text-[13px] font-semibold text-foreground">{t('manualPayments.statusLabel')}</Label>
                   <div className="mt-2">{getStatusBadge(selectedPayment.status)}</div>
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('manualPayment.paymentDate')}</Label>
+                  <Label className="text-[13px] font-semibold text-foreground">{t('manualPayment.paymentDate')}</Label>
                   <div className="mt-2 text-sm font-medium text-foreground">
                     {formatWIB(selectedPayment.paymentDate, 'dd MMMM yyyy HH:mm')}
                   </div>
@@ -578,19 +578,19 @@ export default function ManualPaymentsPage() {
                 <h4 className="font-bold text-primary mb-3 uppercase tracking-wide text-sm">{t('manualPayment.customerInfo')}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('common.name')}</Label>
+                    <Label className="text-[13px] font-semibold text-foreground">{t('common.name')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.name}</div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('auth.username')}</Label>
+                    <Label className="text-[13px] font-semibold text-foreground">{t('auth.username')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.username}</div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('common.phone')}</Label>
+                    <Label className="text-[13px] font-semibold text-foreground">{t('common.phone')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.phone}</div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('common.email')}</Label>
+                    <Label className="text-[13px] font-semibold text-foreground">{t('common.email')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.email || '-'}</div>
                   </div>
                 </div>
@@ -650,14 +650,14 @@ export default function ManualPaymentsPage() {
 
               {selectedPayment.notes && (
                 <div className="border-t-2 border-primary/20 pt-4">
-                  <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('common.notes')}</Label>
+                  <Label className="text-[13px] font-semibold text-foreground">{t('common.notes')}</Label>
                   <div className="mt-2 p-3 bg-card rounded-lg border border-primary/20 text-sm text-foreground">{selectedPayment.notes}</div>
                 </div>
               )}
 
               {selectedPayment.receiptImage && (
                 <div className="border-t-2 border-primary/20 pt-4">
-                  <Label className="text-xs text-accent font-bold uppercase tracking-wide">{t('manualPayment.transferReceipt')}</Label>
+                  <Label className="text-[13px] font-semibold text-foreground">{t('manualPayment.transferReceipt')}</Label>
                   <div className="mt-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img

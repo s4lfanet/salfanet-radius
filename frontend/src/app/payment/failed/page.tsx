@@ -40,7 +40,7 @@ function PaymentFailedContent() {
         <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-red-500/20 rounded-full blur-3xl animate-pulse"></div>
       </div>
       <div className="text-center relative z-10">
-        <Loader2 className="w-10 h-10 animate-spin mx-auto text-cyber-pink drop- mb-3" />
+        <Loader2 className="w-10 h-10 animate-spin mx-auto text-cyber-pink mb-3" />
         <p className="text-xs text-muted-foreground/70">{t('payment.loadingInfo')}</p>
       </div>
     </div>
@@ -70,7 +70,7 @@ function PaymentFailedContent() {
           <div className="p-5 space-y-4">
             <div className="flex justify-center">
               <div className="w-14 h-14 bg-pink-500/20 rounded-full flex items-center justify-center border border-pink-500/30">
-                <AlertTriangle className="w-7 h-7 text-pink-500 drop-" />
+                <AlertTriangle className="w-7 h-7 text-pink-500" />
               </div>
             </div>
 
@@ -132,7 +132,7 @@ export default function PaymentFailedPage() {
   return (
     <Suspense fallback={
       <div className="min-h-dvh bg-muted flex items-center justify-center">
-        <Loader2 className="w-10 h-10 animate-spin text-cyber-pink drop-" />
+        <Loader2 className="w-10 h-10 animate-spin text-cyber-pink" />
       </div>
     }>
       <PaymentFailedContent />

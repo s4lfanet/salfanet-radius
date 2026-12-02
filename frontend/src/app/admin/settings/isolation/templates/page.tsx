@@ -184,7 +184,7 @@ export default function TemplatesPage() {
       const containerWidth = viewMode === 'mobile' ? '375px' : viewMode === 'tablet' ? '768px' : '100%';
       
       return (
-        <div className="bg-card rounded-lg border border-border overflow-hidden">
+        <div className="ao-card overflow-hidden">
           <div className="flex items-center gap-2 p-3 border-b border-border bg-muted">
             <button
               onClick={() => setViewMode('desktop')}
@@ -261,7 +261,7 @@ export default function TemplatesPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
                 {editingTemplate.type === 'whatsapp' && <MessageCircle className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />}
                 {editingTemplate.type === 'email' && <Mail className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />}
                 {editingTemplate.type === 'html_page' && <Globe className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />}
@@ -385,7 +385,7 @@ export default function TemplatesPage() {
           {/* Variables Reference */}
           <div>
             <h3 className="font-semibold text-foreground mb-3">{t('isolation.availableVariables')}</h3>
-            <div className="bg-card rounded-lg border border-border p-4">
+            <div className="ao-card p-4">
               <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-3">
                 {t('isolation.insertVariable')}:
               </p>
@@ -444,7 +444,7 @@ export default function TemplatesPage() {
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- mb-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-2 tracking-tight">
             <FileText className="w-8 h-8 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />
             {t('isolation.templatesTitle')}
           </h1>
@@ -469,7 +469,7 @@ export default function TemplatesPage() {
       {/* Mobile Card View */}
       <div className="block md:hidden space-y-3">
         {templates.map((template) => (
-          <div key={template.id} className="bg-card rounded-xl border border-border p-3">
+          <div key={template.id} className="ao-card p-3">
             <div className="flex items-start justify-between mb-2 min-w-0">
               <div className="flex items-center gap-2">
                 {getTemplateIcon(template.type)}

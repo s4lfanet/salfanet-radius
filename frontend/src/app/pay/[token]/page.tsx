@@ -111,7 +111,7 @@ export default function PaymentPage() {
         <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
       </div>
       <div className="text-center relative z-10">
-        <Loader2 className="w-10 h-10 animate-spin mx-auto text-brand-500 drop- mb-3" />
+        <Loader2 className="w-10 h-10 animate-spin mx-auto text-brand-500 mb-3" />
         <p className="text-xs text-muted-foreground/70">Loading...</p>
       </div>
     </div>
@@ -123,7 +123,7 @@ export default function PaymentPage() {
         <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-red-500/20 rounded-full blur-3xl"></div>
       </div>
       <div className="relative z-10 bg-muted/80 rounded-2xl border border-red-500/50 p-6 max-w-sm w-full text-center ">
-        <AlertCircle className="w-12 h-12 text-cyber-pink mx-auto mb-3 drop-" />
+        <AlertCircle className="w-12 h-12 text-cyber-pink mx-auto mb-3" />
         <h2 className="text-base font-bold text-white mb-1">Tagihan Tidak Ditemukan</h2>
         <p className="text-xs text-muted-foreground/70">{error || 'Link pembayaran tidak valid atau sudah kadaluarsa.'}</p>
       </div>
@@ -138,7 +138,7 @@ export default function PaymentPage() {
       </div>
       <div className="relative z-10 bg-muted/80 rounded-2xl border border-green-500/50 p-6 max-w-sm w-full text-center ">
         <div className="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/50 ">
-          <CheckCircle className="w-7 h-7 text-green-500 drop-" />
+          <CheckCircle className="w-7 h-7 text-green-500" />
         </div>
         <h2 className="text-base font-bold text-white mb-1">Pembayaran Diterima</h2>
         <p className="text-xs text-muted-foreground/70 mb-4">Tagihan ini sudah dibayar</p>
@@ -278,7 +278,7 @@ export default function PaymentPage() {
             {/* Amount */}
             <div className="salfanet-featured bg-card rounded-xl p-5 text-center border border-border">
               <p className="text-[11px] text-muted-foreground/60 mb-1">Total Tagihan</p>
-              <p className="text-3xl font-bold text-brand-500 drop-">{formatCurrency(invoice.amount)}</p>
+              <p className="text-3xl font-bold text-brand-500">{formatCurrency(invoice.amount)}</p>
             </div>
 
             {/* Dates */}
@@ -322,7 +322,7 @@ export default function PaymentPage() {
               <button
                                onClick={() => handlePayment('qris_own')}
                 disabled={processing}
-                className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card hover: transition disabled:opacity-50 mb-2"
+                className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card transition disabled:opacity-50 mb-2"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-primary rounded-xl flex items-center justify-center ">
@@ -367,7 +367,7 @@ export default function PaymentPage() {
                               key={method.code}
                               onClick={() => handlePayment('duitku', method.code)}
                               disabled={processing}
-                              className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card hover: transition disabled:opacity-50"
+                              className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card transition disabled:opacity-50"
                             >
                               <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 bg-gradient-to-br from-primary to-brand-500 rounded-xl flex items-center justify-center">
@@ -396,7 +396,7 @@ export default function PaymentPage() {
                       key={gateway.id}
                       onClick={() => handlePayment(gateway.provider)}
                       disabled={processing}
-                      className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card hover: transition disabled:opacity-50"
+                      className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card transition disabled:opacity-50"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-gradient-to-br from-primary to-brand-500 rounded-xl flex items-center justify-center">

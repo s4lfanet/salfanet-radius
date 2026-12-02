@@ -501,7 +501,7 @@ export default function OLTsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 text-foreground tracking-tight">
             <Server className="h-5 w-5 text-brand-500" />
             {t('olt.title')}
           </h1>
@@ -571,21 +571,21 @@ export default function OLTsPage() {
           <table className="w-full">
             <thead className="bg-muted/50">
               <tr>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">{t('common.name')}</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">{t('network.ipAddress')}</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden lg:table-cell">Username</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden lg:table-cell">Password</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden md:table-cell">Community</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden xl:table-cell">{t('common.location')}</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden xl:table-cell">{t('olt.followRoad')}</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden lg:table-cell">{t('nav.routers')}</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden xl:table-cell">Vendor / Model</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">ONUs</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase">ONU Status</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden sm:table-cell">ODC</th>
-                <th className="px-3 py-2 text-left text-[11px] font-medium text-gray-500 uppercase hidden sm:table-cell">{t('nav.odp')}</th>
-                <th className="px-3 py-2 text-right text-[11px] font-medium text-gray-500 uppercase"></th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500">{t('common.name')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500">{t('network.ipAddress')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden lg:table-cell">Username</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden lg:table-cell">Password</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden md:table-cell">Community</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500">Status</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden xl:table-cell">{t('common.location')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden xl:table-cell">{t('olt.followRoad')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden lg:table-cell">{t('nav.routers')}</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden xl:table-cell">Vendor / Model</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500">ONUs</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500">ONU Status</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden sm:table-cell">ODC</th>
+                <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 hidden sm:table-cell">{t('nav.odp')}</th>
+                <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -828,7 +828,7 @@ export default function OLTsPage() {
           </div>
         ) : (
           olts.map((olt) => (
-            <div key={olt.id} className="bg-card rounded-lg border border-border p-3">
+            <div key={olt.id} className="ao-card p-3">
               {/* Header */}
               <div className="flex items-start justify-between gap-2 mb-3 min-w-0">
                 <div className="flex items-center gap-2 flex-1 min-w-0">

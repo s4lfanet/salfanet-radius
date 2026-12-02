@@ -117,7 +117,7 @@ export default function FreeRADIUSStatusPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                    <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
                         <Server className="w-6 h-6 text-primary" />
                         {t('radius.statusTitle')}
                     </h1>
@@ -138,7 +138,7 @@ export default function FreeRADIUSStatusPage() {
             </div>
 
             {/* Status Card */}
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
+            <div className="ao-card overflow-hidden">
                 <div className="p-6">
                     {/* Service Status */}
                     <div className="flex items-center justify-between mb-8">
@@ -317,7 +317,7 @@ export default function FreeRADIUSStatusPage() {
             </div>
 
             {/* Debug Mode Section */}
-            <div className="bg-card rounded-xl border border-border p-6">
+            <div className="ao-card p-6">
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
                         <Terminal className="w-5 h-5 text-primary" />

@@ -98,7 +98,7 @@ export default function AgentDepositsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Deposit Agen</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Deposit Agen</h1>
         <p className="text-sm text-muted-foreground mt-1">Verifikasi deposit saldo agen</p>
       </div>
 
@@ -126,7 +126,7 @@ export default function AgentDepositsPage() {
         </button>
       </div>
 
-      <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {/* Mobile Card View */}
         <div className="block md:hidden divide-y divide-border">
           {loading ? (
@@ -214,13 +214,13 @@ export default function AgentDepositsPage() {
           <table className="w-full min-w-[760px]">
             <thead className="bg-muted/70 border-b border-border">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Agen</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Jumlah</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Rekening Tujuan</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Status</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Tanggal</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Bukti TF</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide">Aksi</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Agen</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Jumlah</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Rekening Tujuan</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Tanggal</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Bukti TF</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold">Aksi</th>
               </tr>
             </thead>
             <tbody>

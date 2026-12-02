@@ -769,7 +769,7 @@ export default function DownloadApkPage() {
             <Smartphone className="w-5 h-5 text-cyan-400" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white tracking-wide">Build Aplikasi Android</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-white tracking-tight">Build Aplikasi Android</h1>
             <p className="text-xs text-slate-400 mt-0.5">Build APK langsung di server - download setelah selesai, tanpa GitHub.</p>
           </div>
         </div>

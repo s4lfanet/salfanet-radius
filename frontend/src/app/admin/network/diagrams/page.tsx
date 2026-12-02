@@ -430,7 +430,7 @@ export default function NetworkDiagramsPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground">{t('network.diagram.title')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('network.diagram.title')}</h1>
           <p className="text-muted-foreground mt-2">
             {t('network.diagram.description')}
           </p>
@@ -833,7 +833,7 @@ export default function NetworkDiagramsPage() {
                       {/* Right col: input/output segments info */}
                       <div className="space-y-4">
                         {/* Input segments - grouped by cable */}
-                        <div className="bg-card rounded-lg border border-border p-4">
+                        <div className="ao-card p-4">
                           <h3 className="font-semibold text-foreground text-sm mb-3">Kabel Masuk (dari OTB)</h3>
                           {(jcDetail?.inputSegments?.length ?? 0) === 0 ? (
                             <p className="text-xs text-muted-foreground/70">Belum ada kabel yang masuk.</p>
@@ -877,7 +877,7 @@ export default function NetworkDiagramsPage() {
                         </div>
 
                         {/* Output segments - grouped by cable */}
-                        <div className="bg-card rounded-lg border border-border p-4">
+                        <div className="ao-card p-4">
                           <h3 className="font-semibold text-foreground text-sm mb-3">Kabel Keluar (ke JC/ODC/ODP)</h3>
                           {(jcDetail?.outputSegments?.length ?? 0) === 0 ? (
                             <p className="text-xs text-muted-foreground/70">Belum ada kabel yang keluar.</p>
@@ -914,7 +914,7 @@ export default function NetworkDiagramsPage() {
                         </div>
 
                         {/* Splice summary */}
-                        <div className="bg-card rounded-lg border border-border p-4">
+                        <div className="ao-card p-4">
                           <h3 className="font-semibold text-foreground text-sm mb-2">Splice Points</h3>
                           <p className="text-xs text-muted-foreground">
                             {jcDetail?.splicePoints?.length ?? 0} sambungan tersimpan

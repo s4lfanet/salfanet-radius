@@ -360,7 +360,7 @@ function DeleteButton({ onClick, loading, label = 'Delete' }: { onClick: () => v
 
 function Th({ children }: { children?: React.ReactNode }) {
   return (
-    <th className="px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide whitespace-nowrap">
+    <th className="px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground whitespace-nowrap">
       {children}
     </th>
   );
@@ -465,7 +465,7 @@ export default function InfrastrukturPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground">{t('infrastruktur.title')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('infrastruktur.title')}</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
             {t('infrastruktur.subtitle')}
           </p>
@@ -491,7 +491,7 @@ export default function InfrastrukturPage() {
       </div>
 
       {/* Card */}
-      <div className="bg-card rounded-xl border border-border shadow-sm">
+      <div className="ao-card">
         {/* Tabs + search bar */}
         <div className="flex items-center justify-between gap-4 px-4 border-b border-border flex-wrap">
           {/* Tabs */}

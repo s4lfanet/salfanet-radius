@@ -474,7 +474,7 @@ export default function PPPoEProfilesPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">{t('pppoe.profilesTitle')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.profilesTitle')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.profilesSubtitle')}</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -495,19 +495,19 @@ export default function PPPoEProfilesPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{profiles.length}</p></div>
-              <FileText className="h-7 w-7 text-brand-500 drop-" />
+              <div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{profiles.length}</p></div>
+              <FileText className="h-7 w-7 text-brand-500" />
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.active')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{profiles.filter(p => p.isActive).length}</p></div>
-              <CheckCircle2 className="h-7 w-7 text-green-600 dark:text-green-400 drop-" />
+              <div><p className="text-[13px] font-medium text-muted-foreground">{t('pppoe.active')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{profiles.filter(p => p.isActive).length}</p></div>
+              <CheckCircle2 className="h-7 w-7 text-green-600 dark:text-green-400" />
             </div>
           </div>
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div><p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.synced')}</p><p className="text-base font-bold text-primary">{profiles.filter(p => p.syncedToRadius).length}</p></div>
               <CheckCircle2 className="h-5 w-5 text-primary" />
@@ -521,7 +521,7 @@ export default function PPPoEProfilesPage() {
             <div className="bg-card rounded-xl border border-border p-6 text-center text-muted-foreground text-xs">{t('pppoe.noProfiles')}</div>
           ) : (
             profiles.map((profile) => (
-              <div key={profile.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={profile.id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div>
                     <p className="font-medium text-sm text-foreground">{profile.name}</p>
@@ -558,14 +558,14 @@ export default function PPPoEProfilesPage() {
             <table className="w-full min-w-[900px]">
               <thead className="bg-muted/50">
                 <tr>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Nama Paket</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Group RADIUS</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Kecepatan</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Harga</th>
-                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Pelanggan</th>
-                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Status</th>
-                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">RADIUS</th>
-                  <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Aksi</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Nama Paket</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Group RADIUS</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Kecepatan</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Harga</th>
+                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">Pelanggan</th>
+                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">Status</th>
+                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">RADIUS</th>
+                  <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-muted-foreground">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

@@ -248,15 +248,15 @@ export default function CreateTicketPage() {
     return (
       <div className="flex items-center justify-center p-4 py-12">
         <CyberCard className="p-8 max-w-md w-full text-center bg-card border border-success/30 ">
-          <CheckCircle size={64} className="text-success mx-auto mb-4 drop-" />
-          <h2 className="text-2xl font-bold text-success mb-2 drop-">
+          <CheckCircle size={64} className="text-success mx-auto mb-4" />
+          <h2 className="text-2xl font-bold text-success mb-2">
             {t('ticket.ticketCreated')}
           </h2>
           <p className="text-muted-foreground mb-4">
             {t('ticket.ticketNumberIs')}:
           </p>
           <div className="bg-success/10 border border-success/30 rounded-lg p-4 mb-6 ">
-            <span className="text-2xl font-mono font-bold text-success drop-">
+            <span className="text-2xl font-mono font-bold text-success">
               #{ticketNumber}
             </span>
           </div>
@@ -277,12 +277,12 @@ export default function CreateTicketPage() {
       <div className="flex items-center gap-3">
         <Link
           href="/customer/tickets"
-          className="text-cyan-600 dark:text-cyan-400 hover:text-cyan-300 transition-colors drop-"
+          className="text-cyan-600 dark:text-cyan-400 hover:text-cyan-300 transition-colors"
         >
           <ArrowLeft size={22} />
         </Link>
         <div>
-          <h1 className="text-xl font-bold text-cyan-600 dark:text-cyan-400 drop-">
+          <h1 className="text-xl font-bold text-cyan-600 dark:text-cyan-400">
             {t('ticket.createTicket')}
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -295,7 +295,7 @@ export default function CreateTicketPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Customer Name */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               {t('ticket.customerName')} <span className="text-red-600 dark:text-red-400">*</span>
             </label>
             <input
@@ -314,7 +314,7 @@ export default function CreateTicketPage() {
 
           {/* Customer Phone */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               {t('ticket.customerPhone')} <span className="text-red-600 dark:text-red-400">*</span>
             </label>
             <input
@@ -333,7 +333,7 @@ export default function CreateTicketPage() {
 
           {/* Customer Email */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               {t('ticket.customerEmail')}
             </label>
             <input
@@ -347,7 +347,7 @@ export default function CreateTicketPage() {
 
           {/* Subject */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               {t('ticket.subject')} <span className="text-red-600 dark:text-red-400">*</span>
             </label>
             <input
@@ -366,7 +366,7 @@ export default function CreateTicketPage() {
 
           {/* Category */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               {t('ticket.category')}
             </label>
             <select
@@ -385,7 +385,7 @@ export default function CreateTicketPage() {
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               {t('ticket.description')} <span className="text-red-600 dark:text-red-400">*</span>
             </label>
             <textarea
@@ -407,7 +407,7 @@ export default function CreateTicketPage() {
 
           {/* Location Tag */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               <MapPin size={14} className="inline mr-1" />
               Lokasi / Alamat Rumah
             </label>
@@ -485,7 +485,7 @@ export default function CreateTicketPage() {
 
           {/* File Upload */}
           <div>
-            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2 drop-">
+            <label className="block text-sm font-medium text-cyan-600 dark:text-cyan-400 mb-2">
               <Upload size={14} className="inline mr-1" />
               Lampiran (Foto / Dokumen)
             </label>

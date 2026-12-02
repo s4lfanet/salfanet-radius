@@ -172,7 +172,7 @@ export default function IsolationSettingsPage() {
       <div className="relative z-10 space-y-4">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- mb-1">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-1 tracking-tight">
             <Shield className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />
             {t('isolation.title')}
           </h1>
@@ -196,7 +196,7 @@ export default function IsolationSettingsPage() {
 
       <div className="space-y-3">
         {/* General Settings */}
-        <div className="bg-card rounded-lg border border-border p-4">
+        <div className="ao-card p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
             <Server className="w-4 h-4" />
             {t('isolation.generalSettings')}
@@ -269,7 +269,7 @@ export default function IsolationSettingsPage() {
         </div>
 
         {/* Network Settings */}
-        <div className="bg-card rounded-lg border border-border p-4">
+        <div className="ao-card p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
             <Wifi className="w-4 h-4" />
             {t('isolation.networkSettings')}
@@ -333,7 +333,7 @@ export default function IsolationSettingsPage() {
         </div>
 
         {/* Access Control */}
-        <div className="bg-card rounded-lg border border-border p-4">
+        <div className="ao-card p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
             <Globe className="w-4 h-4" />
             {t('isolation.accessControl')}
@@ -370,7 +370,7 @@ export default function IsolationSettingsPage() {
         </div>
 
         {/* Landing Page Settings */}
-        <div className="bg-card rounded-lg border border-border p-4">
+        <div className="ao-card p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
             <LinkIcon className="w-4 h-4" />
             {t('isolation.landingPage')}
@@ -415,7 +415,7 @@ export default function IsolationSettingsPage() {
         </div>
 
         {/* Notification Settings */}
-        <div className="bg-card rounded-lg border border-border p-4">
+        <div className="ao-card p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
             <Bell className="w-4 h-4" />
             {t('isolation.notifications')}

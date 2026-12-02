@@ -662,7 +662,7 @@ export default function GenieACSDevicesPage() {
           <div className="space-y-4">
             {/* Header */}
             <div>
-              <h1 className="salfanet-page-title flex items-center gap-3">
+              <h1 className="salfanet-page-title flex items-center gap-3 text-foreground tracking-tight">
                 <Server className="w-6 h-6 text-brand-500" />
                 <div>
                   <span>{t('genieacs.devicesTitle')}</span>
@@ -706,7 +706,7 @@ export default function GenieACSDevicesPage() {
         <div className="space-y-3">
           {/* Header */}
           <div>
-            <h1 className="salfanet-page-title flex items-center gap-2">
+            <h1 className="salfanet-page-title flex items-center gap-2 text-foreground tracking-tight">
               <Server className="w-6 h-6 text-brand-500" />
               <div>
                 <span>{t('genieacs.devicesTitle')}</span>
@@ -726,7 +726,7 @@ export default function GenieACSDevicesPage() {
 
           {/* Stats */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-primary/20 dark:bg-blue-900/30 flex items-center justify-center">
                   <Server className="w-3 h-3 text-primary" />
@@ -737,7 +737,7 @@ export default function GenieACSDevicesPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-success/20 dark:bg-green-900/30 flex items-center justify-center">
                   <Wifi className="w-3 h-3 text-success" />
@@ -748,7 +748,7 @@ export default function GenieACSDevicesPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-destructive/20 dark:bg-red-900/30 flex items-center justify-center">
                   <WifiOff className="w-3 h-3 text-destructive" />
@@ -762,7 +762,7 @@ export default function GenieACSDevicesPage() {
           </div>
 
           {/* Devices Table */}
-          <div className="bg-card rounded-lg border border-border overflow-hidden">
+          <div className="ao-card overflow-hidden">
             {/* Search & Actions */}
             <div className="p-3 border-b border-border">
               <div className="flex gap-2">
@@ -805,7 +805,7 @@ export default function GenieACSDevicesPage() {
                 </div>
               ) : (
                 filteredDevices.map((device) => (
-                  <div key={device._id} className="bg-card rounded-xl border border-border p-3">
+                  <div key={device._id} className="ao-card p-3">
                     <div className="flex items-center justify-between mb-2 min-w-0">
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-foreground truncate">{device.serialNumber || '-'}</p>
@@ -894,15 +894,15 @@ export default function GenieACSDevicesPage() {
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-border bg-muted">
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('genieacs.serialNumber')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('common.model')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('genieacs.ipTr069')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">PPPoE</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('genieacs.ponMode')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('genieacs.rxPower')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('common.uptime')}</th>
-                    <th className="text-center py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('common.status')}</th>
-                    <th className="text-center py-2 px-2 text-[11px] font-semibold text-muted-foreground uppercase whitespace-nowrap">{t('common.actions')}</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.serialNumber')}</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.model')}</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.ipTr069')}</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">PPPoE</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.ponMode')}</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.rxPower')}</th>
+                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.uptime')}</th>
+                    <th className="text-center py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.status')}</th>
+                    <th className="text-center py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.actions')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1096,7 +1096,7 @@ export default function GenieACSDevicesPage() {
                       {/* Main Grid */}
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         {/* Device Information */}
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center gap-2 p-2 bg-muted border-b border-border">
                             <Server className="w-3.5 h-3.5 text-primary" />
                             <span className="text-xs font-semibold text-foreground">{t('genieacs.deviceInformation')}</span>
@@ -1113,7 +1113,7 @@ export default function GenieACSDevicesPage() {
                         </div>
 
                         {/* Connection Info */}
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center gap-2 p-2 bg-muted border-b border-border">
                             <Globe className="w-3.5 h-3.5 text-success" />
                             <span className="text-xs font-semibold text-foreground">{t('genieacs.connectionInfo')}</span>
@@ -1129,7 +1129,7 @@ export default function GenieACSDevicesPage() {
                         </div>
 
                         {/* Optical Info */}
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center gap-2 p-2 bg-muted border-b border-border">
                             <Activity className="w-3.5 h-3.5 text-accent" />
                             <span className="text-xs font-semibold text-foreground">{t('genieacs.opticalInfo')}</span>
@@ -1152,7 +1152,7 @@ export default function GenieACSDevicesPage() {
                         </div>
 
                         {/* LAN Info */}
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center gap-2 p-2 bg-muted border-b border-border">
                             <Network className="w-3.5 h-3.5 text-primary" />
                             <span className="text-xs font-semibold text-foreground">{t('genieacs.lanInfo')}</span>
@@ -1168,7 +1168,7 @@ export default function GenieACSDevicesPage() {
 
                       {/* WiFi SSIDs */}
                       {selectedDevice.wlanConfigs && selectedDevice.wlanConfigs.length > 0 && (
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center justify-between p-2 bg-muted border-b border-border">
                             <div className="flex items-center gap-2">
                               <Radio className="w-3.5 h-3.5 text-info" />
@@ -1223,7 +1223,7 @@ export default function GenieACSDevicesPage() {
 
                       {/* WAN Connections */}
                       {selectedDevice.wanConnections && selectedDevice.wanConnections.length > 0 && (
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center justify-between p-2 bg-muted border-b border-border">
                             <div className="flex items-center gap-2">
                               <Globe className="w-3.5 h-3.5 text-success" />
@@ -1279,7 +1279,7 @@ export default function GenieACSDevicesPage() {
 
                       {/* Connected Devices */}
                       {selectedDevice.connectedDevices && selectedDevice.connectedDevices.length > 0 && (
-                        <div className="bg-card rounded-lg border border-border overflow-hidden">
+                        <div className="ao-card overflow-hidden">
                           <div className="flex items-center justify-between p-2 bg-muted border-b border-border">
                             <div className="flex items-center gap-2">
                               <Smartphone className="w-3.5 h-3.5 text-primary" />

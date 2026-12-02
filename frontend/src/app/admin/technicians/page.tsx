@@ -134,7 +134,7 @@ export default function AdminTechniciansPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Wrench className="w-5 h-5" /> Kelola Teknisi
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">

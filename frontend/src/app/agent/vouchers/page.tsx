@@ -408,14 +408,14 @@ export default function AgentVouchersPage() {
                     className="rounded border-border"
                   />
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.voucherCode')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.batch')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.package')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.router')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.status')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.firstUsed')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.expired')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.created')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.voucherCode')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.batch')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.package')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.router')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.status')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.firstUsed')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.expired')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.created')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

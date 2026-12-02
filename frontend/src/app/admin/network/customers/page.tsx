@@ -274,8 +274,8 @@ export default function CustomerAssignmentPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-3">
-              <Link2 className="h-6 w-6 text-brand-500 drop-" />
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+              <Link2 className="h-6 w-6 text-brand-500" />
               Customer - ODP Assignment
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2">
@@ -293,41 +293,41 @@ export default function CustomerAssignmentPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4 ">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-brand-500 uppercase tracking-wide">{t('network.totalAssignments')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{assignments.length}</p>
+                <p className="text-[13px] font-medium text-muted-foreground">{t('network.totalAssignments')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{assignments.length}</p>
               </div>
-              <Link2 className="h-8 w-8 text-brand-500 drop-" />
+              <Link2 className="h-8 w-8 text-brand-500" />
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4 ">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-brand-500 uppercase tracking-wide">{t('network.uniqueOdps')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">
+                <p className="text-[13px] font-medium text-muted-foreground">{t('network.uniqueOdps')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">
                   {new Set(assignments.map(a => a.odpId)).size}
                 </p>
               </div>
-              <Box className="h-8 w-8 text-brand-500 drop-" />
+              <Box className="h-8 w-8 text-brand-500" />
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4 ">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-brand-500 uppercase tracking-wide">{t('network.uniqueCustomers')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">
+                <p className="text-[13px] font-medium text-muted-foreground">{t('network.uniqueCustomers')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">
                   {new Set(assignments.map(a => a.customerId)).size}
                 </p>
               </div>
-              <Users className="h-8 w-8 text-brand-500 drop-" />
+              <Users className="h-8 w-8 text-brand-500" />
             </div>
           </div>
         </div>
 
         {/* Search Filter */}
-        <div className="bg-card rounded-lg border border-border p-3">
+        <div className="ao-card p-3">
           <div className="flex items-center gap-2">
           <Search className="h-4 w-4 text-muted-foreground" />
           <input
@@ -356,7 +356,7 @@ export default function CustomerAssignmentPage() {
             </div>
           ) : (
             filteredAssignments.map((assignment) => (
-              <div key={assignment.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={assignment.id} className="ao-card p-3">
                 <div className="flex items-center justify-between mb-2 min-w-0">
                   <div className="flex items-center gap-2">
                     <User className="h-4 w-4 text-primary" />
@@ -440,12 +440,12 @@ export default function CustomerAssignmentPage() {
             <table className="w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('network.customer')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">ODP</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('network.port')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('network.distance')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">{t('common.notes')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase"></th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('network.customer')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">ODP</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('network.port')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('network.distance')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('common.notes')}</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

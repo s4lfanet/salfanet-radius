@@ -418,7 +418,7 @@ export default function WhatsAppProvidersPage() {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2"><MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />{t('whatsapp.providersTitle')}</h1>
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight"><MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />{t('whatsapp.providersTitle')}</h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.providersSubtitle')}</p>
             </div>
             <button
@@ -433,7 +433,7 @@ export default function WhatsAppProvidersPage() {
           </div>
 
           {/* Webhook URL Info */}
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-start gap-2">
               <svg className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

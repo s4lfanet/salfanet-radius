@@ -85,7 +85,7 @@ function TwoFactorForm() {
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary to-brand-500 rounded-2xl mb-5  border border-border">
             <Smartphone className="w-10 h-10 text-foreground" />
           </div>
-          <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-white to-pink-500 drop-">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             {companyName}
           </h1>
           <p className="text-sm text-primary dark:text-brand-500 mt-2 font-mono uppercase tracking-wide">

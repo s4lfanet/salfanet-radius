@@ -74,7 +74,7 @@ function PaymentPendingContent() {
         <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
       </div>
       <div className="text-center relative z-10">
-        <Loader2 className="w-10 h-10 animate-spin mx-auto text-brand-500 drop- mb-3" />
+        <Loader2 className="w-10 h-10 animate-spin mx-auto text-brand-500 mb-3" />
         <p className="text-xs text-muted-foreground/70">Mengecek status...</p>
       </div>
     </div>
@@ -127,7 +127,7 @@ function PaymentPendingContent() {
           <div className="p-5 space-y-4">
             <div className="text-center py-5 bg-gradient-to-br from-pink-500/10 to-primary/10 rounded-xl border border-pink-500/20">
               <p className="text-[11px] text-muted-foreground/60 mb-1">Total Pembayaran</p>
-              <p className="text-3xl font-bold text-brand-500 drop-">{formatCurrency(invoice.amount)}</p>
+              <p className="text-3xl font-bold text-brand-500">{formatCurrency(invoice.amount)}</p>
             </div>
 
             <div className="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4">
@@ -150,7 +150,7 @@ function PaymentPendingContent() {
             </div>
 
             {invoice.paymentLink && (
-              <a href={invoice.paymentLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-primary to-brand-500 rounded-xl  hover: transition">
+              <a href={invoice.paymentLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-primary to-brand-500 rounded-xl  transition">
                 <ExternalLink className="w-4 h-4" />Buka Halaman Pembayaran
               </a>
             )}
@@ -182,7 +182,7 @@ export default function PaymentPendingPage() {
   return (
     <Suspense fallback={
       <div className="min-h-dvh bg-muted flex items-center justify-center">
-        <Loader2 className="w-10 h-10 animate-spin text-brand-500 drop-" />
+        <Loader2 className="w-10 h-10 animate-spin text-brand-500" />
       </div>
     }>
       <PaymentPendingContent />

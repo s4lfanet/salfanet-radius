@@ -206,7 +206,7 @@ export default function EVoucherManagementPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <ShoppingCart className="w-5 h-5 text-brand-500" />
             {t('evoucher.title')}
           </h1>
@@ -332,7 +332,7 @@ export default function EVoucherManagementPage() {
           <div className="text-center py-8 text-muted-foreground"><Ticket className="w-8 h-8 mx-auto mb-2 opacity-40" /><p className="text-xs">{t('evoucher.noOrdersFound')}</p></div>
         ) : (
           filteredOrders.map((order) => (
-            <div key={order.id} className="bg-card rounded-xl border border-border p-3">
+            <div key={order.id} className="ao-card p-3">
               <div className="flex items-start justify-between mb-2 min-w-0">
                 <div className="flex items-center gap-2">
                   <input
@@ -405,14 +405,14 @@ export default function EVoucherManagementPage() {
                       className="rounded border-gray-300 text-primary focus:ring-primary"
                     />
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('evoucher.order')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('evoucher.customer')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('evoucher.profile')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('evoucher.quantity')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('evoucher.amount')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('common.date')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.order')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.customer')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('evoucher.profile')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.quantity')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.amount')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('common.date')}</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

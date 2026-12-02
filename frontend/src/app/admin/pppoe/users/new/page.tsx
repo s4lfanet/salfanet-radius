@@ -240,7 +240,7 @@ export default function NewPppoeUserPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
         </button>
         <div>
-          <h1 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             Registrasi Pelanggan Baru
           </h1>
           <p className="text-[11px] text-muted-foreground">PSB - Pasang Baru</p>

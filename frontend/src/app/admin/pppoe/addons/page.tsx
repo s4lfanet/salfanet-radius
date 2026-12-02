@@ -93,7 +93,7 @@ export default function AddonTypesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground dark:text-muted-foreground flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Package className="h-5 w-5" />
             Layanan Tambahan
           </h1>
@@ -126,12 +126,12 @@ export default function AddonTypesPage() {
             <table className="w-full">
               <thead className="bg-muted/50">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Nama Layanan</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">Keterangan</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Harga</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Tipe</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Status</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">Aksi</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Nama Layanan</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Keterangan</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Harga</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Tipe</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Status</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border dark:divide-violet-500/20">

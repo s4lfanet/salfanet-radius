@@ -264,7 +264,7 @@ export default function NotificationsPage() {
           <div className="flex items-center gap-2">
             <Bell className="w-5 h-5" />
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold">{t('notifications.title')}</h1>
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('notifications.title')}</h1>
               <p className="text-sm text-white/80 mt-1">{t('notifications.manageAll')}</p>
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function NotificationsPage() {
       </div>
 
       {/* Category Filter Buttons */}
-      <div className="bg-card rounded-lg border border-border p-4">
+      <div className="ao-card p-4">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
           {NOTIFICATION_CATEGORIES.map((category) => {
             const Icon = category.icon;
@@ -369,7 +369,7 @@ export default function NotificationsPage() {
       )}
 
       {/* Notifications List */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="w-5 h-5 animate-spin text-primary" />

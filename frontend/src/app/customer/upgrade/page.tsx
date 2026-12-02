@@ -198,7 +198,7 @@ export default function UpgradePackagePage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-brand-500 drop-" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -310,7 +310,7 @@ export default function UpgradePackagePage() {
                   >
                     {isSelected && !isCurrentPackage && (
                       <div className="absolute top-2 right-2">
-                        <CheckCircle className="w-5 h-5 text-brand-500 drop-" />
+                        <CheckCircle className="w-5 h-5 text-brand-500" />
                       </div>
                     )}
                     <div className="flex items-start justify-between mb-2 min-w-0 pr-6">
@@ -322,7 +322,7 @@ export default function UpgradePackagePage() {
                     <p className="text-xs text-muted-foreground dark:text-muted-foreground/60 mb-3">
                       {pkg.description || pkg.name}
                     </p>
-                    <p className="text-lg font-bold text-brand-500 drop-">
+                    <p className="text-lg font-bold text-brand-500">
                       {formatCurrency(pkg.displayPrice ?? pkg.price)}<span className="text-[11px] font-normal text-muted-foreground dark:text-muted-foreground/40">/{t('common.month')}</span>
                     </p>
                     {pkg.description && (
@@ -383,7 +383,7 @@ export default function UpgradePackagePage() {
                         </div>
                       </div>
                       {selectedGateway === gateway.provider && (
-                        <CheckCircle className="w-5 h-5 text-brand-500 drop-" />
+                        <CheckCircle className="w-5 h-5 text-brand-500" />
                       )}
                     </div>
                   </button>

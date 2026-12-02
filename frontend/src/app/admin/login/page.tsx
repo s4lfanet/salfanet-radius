@@ -193,7 +193,7 @@ function LoginForm() {
         <div className="absolute bottom-[-30px] left-[-30px] w-28 h-28 bg-white/5 rounded-full pointer-events-none" />
         <div className="relative z-10">
           <span className="text-xs font-semibold uppercase tracking-wide text-blue-200">Panel Admin</span>
-          <h1 className="text-3xl font-extrabold text-white mt-1 leading-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-extrabold text-white mt-1 leading-tight tracking-tight">
             {companyName}
           </h1>
           <p className="text-sm text-blue-100/80 mt-2 leading-relaxed">
@@ -377,7 +377,7 @@ function LoginForm() {
             <span className="text-xs font-semibold uppercase tracking-wide text-primary dark:text-[#a5b4fc]">Panel Admin</span>
           </div>
           {/* Company name */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-2 text-foreground">
+          <h1 className="text-[1.375rem] sm:text-2xl font-extrabold leading-tight mb-2 text-foreground tracking-tight">
             {companyName}
           </h1>
           <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-[#465fff] to-[#6366f1]" />

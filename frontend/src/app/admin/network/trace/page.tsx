@@ -342,7 +342,7 @@ export default function TracePage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-foreground mb-1">Network Trace</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-1 tracking-tight">Network Trace</h1>
           <p className="text-muted-foreground">Logical path tracing and physical fiber tracing</p>
         </div>
 

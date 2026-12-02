@@ -225,7 +225,7 @@ export default function DatabaseSettingsPage() {
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
         <div className="absolute inset-0 overflow-hidden pointer-events-none"><div className="absolute top-0 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl"></div><div className="absolute top-1/3 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl"></div><div className="absolute bottom-0 left-1/2 w-48 h-48 sm:w-96 sm:h-96 bg-pink-500/20 rounded-full blur-3xl"></div><div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div></div>
         <div className="relative z-10 text-center">
-          <Shield className="w-16 h-16 text-red-600 dark:text-red-400 drop- mx-auto mb-4" />
+          <Shield className="w-16 h-16 text-red-600 dark:text-red-400 mx-auto mb-4" />
           <h2 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 mb-2">
             Access Denied
           </h2>
@@ -252,7 +252,7 @@ export default function DatabaseSettingsPage() {
       <div className="relative z-10 space-y-6">
         {/* Header */}
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
           <Database className="w-6 h-6 text-brand-500 inline mr-2" />
           Database Management
         </h1>
@@ -263,7 +263,7 @@ export default function DatabaseSettingsPage() {
 
       {/* Database Health Status */}
       {dbHealth && (
-        <div className="bg-card rounded-lg border border-border shadow-sm p-6">
+        <div className="ao-card p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
               <Activity className="w-5 h-5" />
@@ -332,7 +332,7 @@ export default function DatabaseSettingsPage() {
           {/* Manual Backup/Restore */}
           <div className="grid md:grid-cols-2 gap-6">
             {/* Backup Card */}
-            <div className="bg-card rounded-lg border border-border shadow-sm p-6">
+            <div className="ao-card p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Download className="w-5 h-5" />
                 Create Backup
@@ -360,7 +360,7 @@ export default function DatabaseSettingsPage() {
             </div>
 
             {/* Restore Card */}
-            <div className="bg-card rounded-lg border border-border shadow-sm p-6">
+            <div className="ao-card p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Upload className="w-5 h-5" />
                 Restore Database
@@ -401,7 +401,7 @@ export default function DatabaseSettingsPage() {
           </div>
 
           {/* Backup History */}
-          <div className="bg-card rounded-lg border border-border shadow-sm">
+          <div className="ao-card">
             <div className="p-4 sm:p-6 border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 <Clock className="w-5 h-5" />
@@ -545,22 +545,22 @@ export default function DatabaseSettingsPage() {
                         </button>
                       </th>
                     )}
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Date & Time
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Filename
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Size
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Type
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Status
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Actions
                     </th>
                   </tr>

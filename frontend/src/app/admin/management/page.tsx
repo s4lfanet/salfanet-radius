@@ -296,7 +296,7 @@ export default function ManagementPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">{t('management.title')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('management.title')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('management.subtitle')}</p>
           </div>
           {hasPermission(PERMISSIONS.USERS_CREATE) && (
@@ -322,7 +322,7 @@ export default function ManagementPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-3  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-3">
             <div className="flex items-center gap-2">
               <div className="p-1.5 bg-primary/10 rounded">
                 <svg className="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -335,7 +335,7 @@ export default function ManagementPage() {
               </div>
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-3  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-3">
             <div className="flex items-center gap-2">
               <div className="p-1.5 bg-destructive/10 rounded">
                 <svg className="w-3.5 h-3.5 text-destructive" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -350,7 +350,7 @@ export default function ManagementPage() {
               </div>
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-3  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-3">
             <div className="flex items-center gap-2">
               <div className="p-1.5 bg-info/10 rounded">
                 <svg className="w-3.5 h-3.5 text-info" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -365,7 +365,7 @@ export default function ManagementPage() {
               </div>
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-3  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-3">
             <div className="flex items-center gap-2">
               <div className="p-1.5 bg-primary/10 rounded">
                 <svg className="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -384,7 +384,7 @@ export default function ManagementPage() {
         </div>
 
         {/* Users Table */}
-        <div className="bg-card rounded-lg border border-border overflow-hidden">
+        <div className="ao-card overflow-hidden">
           {/* Mobile Card View */}
           <div className="block sm:hidden divide-y divide-border">
             {users.length === 0 ? (
@@ -457,13 +457,13 @@ export default function ManagementPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border bg-muted">
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('management.username')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('management.email')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide hidden md:table-cell">{t('management.phoneNumber')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('management.role')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide hidden md:table-cell">{t('management.permissions')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wide hidden lg:table-cell">{t('management.createdAt')}</th>
-                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('management.username')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('management.email')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('management.phoneNumber')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('management.role')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('management.permissions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('management.createdAt')}</th>
+                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

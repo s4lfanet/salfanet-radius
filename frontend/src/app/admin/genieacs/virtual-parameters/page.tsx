@@ -193,7 +193,7 @@ export default function VirtualParametersPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <Cpu className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop-" />
               {t('genieacs.virtualParamsTitle')}
             </h1>
@@ -246,7 +246,7 @@ export default function VirtualParametersPage() {
           </div>
         </div>
 
-        <div className="bg-card rounded-lg border border-border">
+        <div className="ao-card">
           <div className="px-4 py-3 border-b border-border flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold text-foreground dark:text-gray-100">{t('genieacs.parameterList')}</p>
@@ -291,7 +291,7 @@ export default function VirtualParametersPage() {
             {/* Mobile Card View */}
             <div className="block md:hidden space-y-3 p-3">
               {items.map((vp) => (
-                <div key={vp.id} className="bg-card rounded-xl border border-border p-3">
+                <div key={vp.id} className="ao-card p-3">
                   <div className="flex items-start justify-between mb-2 min-w-0">
                     <div className="flex-1 min-w-0">
                       <span className="text-sm font-semibold text-foreground">{vp.name}</span>

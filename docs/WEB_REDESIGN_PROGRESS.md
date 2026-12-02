@@ -28,3 +28,12 @@ Branch `feature/web-azure-ocean-redesign`. Status per fase, ditulis apa adanya.
 - Dicek tanpa overflow horizontal di 390px dan 1280px: Data Pelanggan, Tagihan, Sesi PPPoE, Router, Profil Perusahaan, dan 4 beranda role.
 
 Masih tersisa: kartu statistik dan header di dalam halaman admin lain masih pola lama per halaman (label kapital, warna per halaman), tabel `<table>` mentah, dan warna hex di halaman OLT/isolir.
+
+## Tahap 3 (halaman admin)
+
+- Judul halaman admin diseragamkan (22–24px, tebal, tanpa teks gradasi): 112 file.
+- 162 wadah kartu `bg-card rounded border` di 70 file menjadi `ao-card` (radius 18px, bayangan lembut).
+- Kartu statistik di dalam halaman: label abu tenang tanpa huruf kapital, angka `tabular-nums`.
+- 249 judul kolom tabel tidak lagi huruf kapital semua, ditulis tebal dan abu.
+- Kelas rusak sisa redesign lama (`drop-`, `hover:` kosong) dihapus di 86 tempat.
+- Warna hex yang tersisa di detail OLT (warna jenis kartu perangkat), halaman isolir, dan logo payment gateway sengaja dipertahankan karena mewakili perangkat/merek, bukan tema.

@@ -159,7 +159,7 @@ function PaymentSuccessContent() {
         <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
       </div>
       <div className="text-center relative z-10">
-        <Loader2 className="w-10 h-10 animate-spin text-green-500 mx-auto mb-3 drop-" />
+        <Loader2 className="w-10 h-10 animate-spin text-green-500 mx-auto mb-3" />
         <p className="text-xs text-muted-foreground/70">{t('payment.checkingStatus')}</p>
       </div>
     </div>
@@ -213,7 +213,7 @@ function PaymentSuccessContent() {
             <div className="p-5 space-y-4">
               <div className="text-center py-5 bg-gradient-to-br from-green-500/10 to-brand-500/10 rounded-xl border border-green-500/20">
                 <p className="text-[11px] text-muted-foreground/60 mb-1">{t('payment.depositAmount')}</p>
-                <p className="text-3xl font-bold text-green-500 drop-">{formatCurrency(deposit.amount)}</p>
+                <p className="text-3xl font-bold text-green-500">{formatCurrency(deposit.amount)}</p>
               </div>
               <div className="space-y-3">
                 <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
@@ -295,7 +295,7 @@ function PaymentSuccessContent() {
           <div className="p-5 space-y-4">
             <div className="text-center py-5 bg-gradient-to-br from-green-500/10 to-brand-500/10 rounded-xl border border-green-500/20">
               <p className="text-[11px] text-muted-foreground/60 mb-1">{t('payment.totalPayment')}</p>
-              <p className="text-3xl font-bold text-green-500 drop-">{formatCurrency(invoice?.amount || 0)}</p>
+              <p className="text-3xl font-bold text-green-500">{formatCurrency(invoice?.amount || 0)}</p>
             </div>
             <div className="space-y-3">
               <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
@@ -352,7 +352,7 @@ export default function PaymentSuccessPage() {
   return (
     <Suspense fallback={
       <div className="min-h-dvh bg-muted flex items-center justify-center">
-        <Loader2 className="w-10 h-10 animate-spin text-green-500 drop-" />
+        <Loader2 className="w-10 h-10 animate-spin text-green-500" />
       </div>
     }>
       <PaymentSuccessContent />

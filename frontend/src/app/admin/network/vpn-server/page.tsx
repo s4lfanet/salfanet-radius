@@ -891,7 +891,7 @@ export default function VpnServerPage() {
                   <div className="p-2.5 bg-gradient-to-br from-primary to-brand-500 rounded-xl  flex items-center justify-center">
                     <Shield className="w-6 h-6 text-white" />
                   </div>
-                  <h1 className="text-3xl lg:text-4xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">
+                  <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
                     {t('network.vpnServerManagement')}
                   </h1>
                 </div>
@@ -901,7 +901,7 @@ export default function VpnServerPage() {
               </div>
               <button
                 onClick={handleAdd}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition duration-300 transform hover:scale-105"
+                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addVpnServer')}
@@ -1019,7 +1019,7 @@ export default function VpnServerPage() {
               </p>
               <button
                 onClick={handleAdd}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstVpnServer')}
@@ -1030,7 +1030,7 @@ export default function VpnServerPage() {
               {servers.map((server) => (
                 <div
                   key={server.id}
-                  className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border overflow-hidden hover:border-brand-500/50 hover: transition duration-300 group"
+                  className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl border border-border overflow-hidden hover:border-brand-500/50 transition duration-300 group"
                 >
                   {/* Server Header */}
                   <div className="p-6 border-b border-border">
@@ -1081,19 +1081,19 @@ export default function VpnServerPage() {
                   <div className="p-6">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.hostAddress')}</p>
+                        <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.hostAddress')}</p>
                         <p className="font-mono text-foreground">{server.host}</p>
                       </div>
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.username')}</p>
+                        <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.username')}</p>
                         <p className="font-mono text-foreground">{server.username}</p>
                       </div>
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiPort')}</p>
+                        <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.apiPort')}</p>
                         <p className="font-mono text-foreground">{server.apiPort}</p>
                       </div>
                       <div>
-                        <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnSubnet')}</p>
+                        <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.vpnSubnet')}</p>
                         <p className="font-mono text-foreground text-sm">{server.subnet}</p>
                       </div>
                     </div>
@@ -1123,7 +1123,7 @@ export default function VpnServerPage() {
                       <button
                         onClick={() => handleSetup(server)}
                         disabled={settingUpId === server.id}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition disabled:opacity-50"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition disabled:opacity-50"
                       >
                         {settingUpId === server.id ? (
                           <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1390,7 +1390,7 @@ export default function VpnServerPage() {
                     </button>
                     <button
                       type="submit"
-                      className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition"
+                      className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition"
                     >
                       {editingServer ? t('common.update') : t('common.save')}
                     </button>

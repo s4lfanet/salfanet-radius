@@ -253,7 +253,7 @@ export default function AdminCollectorSettlementsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-foreground">Setoran Kolektor</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Setoran Kolektor</h1>
         <p className="mt-1 text-sm text-muted-foreground">Semua pembayaran yang diterima kolektor. Centang yang sudah cocok dengan setorannya, lalu konfirmasi.</p>
       </div>
 

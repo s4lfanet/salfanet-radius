@@ -379,7 +379,7 @@ export default function PushNotificationsPage() {
             <Bell className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold tracking-tight text-foreground">
               {t('pushNotif.title')}
             </h1>
             <p className="text-sm text-muted-foreground">

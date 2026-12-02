@@ -119,7 +119,7 @@ export default function TopUpRequestsPage() {
       <div className="relative z-10 space-y-6">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- mb-2">{t('topup.requestsTitle')}</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-2 tracking-tight">{t('topup.requestsTitle')}</h1>
         <p className="text-xs sm:text-sm text-muted-foreground">
           {t('topup.requestsDesc')}
         </p>

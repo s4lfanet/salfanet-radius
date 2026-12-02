@@ -101,7 +101,7 @@ export default function ApprovalsPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <UserCheck className="w-5 h-5 text-primary" />
             Approval Pendaftaran Teknisi
           </h1>

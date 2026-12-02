@@ -380,7 +380,7 @@ ${firewallNatScript}
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-4">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- mb-1.5">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-1.5 tracking-tight">
             <Server className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />
             {t('isolation.mikrotikTitle')}
           </h1>
@@ -406,7 +406,7 @@ ${firewallNatScript}
         {!settings.isolationServerIp && (
         <div className="bg-gradient-to-r from-red-500/10 to-pink-500/10 border border-red-500/50 rounded-lg p-4 mb-4">
           <div className="flex items-start gap-3">
-            <AlertCircle className="w-6 h-6 text-cyber-pink flex-shrink-0 mt-0.5 drop-" />
+            <AlertCircle className="w-6 h-6 text-cyber-pink flex-shrink-0 mt-0.5" />
             <div className="flex-1">
               <h3 className="font-bold text-foreground mb-2 flex items-center gap-2">
                 Server IP belum dikonfigurasi!
@@ -440,7 +440,7 @@ ${firewallNatScript}
 
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           {/* Current Settings */}
-          <div className="bg-card rounded-lg border border-border p-4">
+          <div className="ao-card p-4">
             <h3 className="font-semibold text-sm text-foreground mb-3 flex items-center gap-1.5">
               <Shield className="w-4 h-4" />
               {t('isolation.currentSettings')}
@@ -468,7 +468,7 @@ ${firewallNatScript}
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-card rounded-lg border border-border p-4">
+          <div className="ao-card p-4">
             <h3 className="font-semibold text-sm text-foreground mb-3">{t('isolation.quickActions')}</h3>
             <div className="space-y-2">
               <button
@@ -625,7 +625,7 @@ interface ScriptCardProps {
 
 function ScriptCard({ title, description, script, icon, copied, onCopy, onDownload }: ScriptCardProps) {
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
+    <div className="ao-card overflow-hidden">
       <div className="p-4 border-b border-border">
         <div className="flex items-start justify-between">
           <div className="flex items-start gap-3">

@@ -216,7 +216,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
-          <h1 className="text-lg font-bold text-foreground">Detail Pelanggan PPPoE</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Detail Pelanggan PPPoE</h1>
           <p className="text-xs text-muted-foreground font-mono">ID: {user.customerId || user.id}</p>
         </div>
         <button onClick={fetchData} className="ml-auto p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground" title="Refresh">

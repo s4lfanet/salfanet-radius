@@ -96,7 +96,7 @@ export default function RadCheckPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                    <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
                         <Database className="w-6 h-6 text-primary" />
                         {t('radius.radCheckTitle')}
                     </h1>
@@ -117,7 +117,7 @@ export default function RadCheckPage() {
             </div>
 
             {/* Main Card */}
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
+            <div className="ao-card overflow-hidden">
                 {/* Search */}
                 <div className="p-4 border-b border-border bg-muted/20">
                     <div className="relative max-w-md">
@@ -142,7 +142,7 @@ export default function RadCheckPage() {
                         <div className="text-center py-8 text-muted-foreground text-sm"><KeyRound className="w-8 h-8 mx-auto mb-2 opacity-40" /><p>{t('radius.noRecords')}</p></div>
                     ) : (
                         items.map((item) => (
-                            <div key={item.id} className="bg-card rounded-xl border border-border p-3">
+                            <div key={item.id} className="ao-card p-3">
                                 <div className="flex items-center justify-between mb-2 min-w-0">
                                     <span className="text-sm font-medium text-foreground">{item.username}</span>
                                     <button

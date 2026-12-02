@@ -222,7 +222,7 @@ export default function HotspotSessionsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <WifiOff className="w-5 h-5 text-pink-500" />
               {t('sessions.hotspotSessions')}
             </h1>
@@ -250,13 +250,13 @@ export default function HotspotSessionsPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
-            <p className="text-xs text-brand-500 uppercase tracking-wide">{t('sessions.activeSessions')}</p>
-            <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats?.hotspot || 0}</p>
+          <div className="ao-card p-2.5 sm:p-4">
+            <p className="text-[13px] font-medium text-muted-foreground">{t('sessions.activeSessions')}</p>
+            <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats?.hotspot || 0}</p>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
-            <p className="text-xs text-brand-500 uppercase tracking-wide">{t('sessions.router')}</p>
-            <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{routers.length || '-'}</p>
+          <div className="ao-card p-2.5 sm:p-4">
+            <p className="text-[13px] font-medium text-muted-foreground">{t('sessions.router')}</p>
+            <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{routers.length || '-'}</p>
           </div>
         </div>
 
@@ -287,7 +287,7 @@ export default function HotspotSessionsPage() {
         </div>
 
         {/* Sessions Table */}
-        <div className="bg-card rounded-lg border border-border overflow-hidden">
+        <div className="ao-card overflow-hidden">
           {/* Pagination Header */}
           <div className="px-3 py-2 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -391,16 +391,16 @@ export default function HotspotSessionsPage() {
                       className="rounded border-border w-3.5 h-3.5"
                     />
                   </th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.username')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.profile')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.agent')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.startTime')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.lastUpdate')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.duration')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.router')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.ipAddress')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.macAddress')}</th>
-                  <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase"></th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.username')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.profile')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.agent')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.startTime')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.lastUpdate')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.duration')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.router')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.ipAddress')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.macAddress')}</th>
+                  <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

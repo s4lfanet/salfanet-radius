@@ -166,7 +166,7 @@ export default function TelegramBotSettingsPage() {
           <Bot className="w-6 h-6 text-teal-600" />
         </div>
         <div>
-          <h1 className="text-xl font-bold">Telegram Bot 2-Arah</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Telegram Bot 2-Arah</h1>
           <p className="text-sm text-muted-foreground">
             Bot untuk teknisi/admin: cek redaman ONU & detail pelanggan langsung dari Telegram
           </p>

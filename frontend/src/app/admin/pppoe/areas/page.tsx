@@ -144,7 +144,7 @@ export default function AreasPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">{t('pppoe.areasTitle')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.areasTitle')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               {t('pppoe.areasSubtitle')}
             </p>
@@ -168,16 +168,16 @@ export default function AreasPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.totalArea')}</p>
-                <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{areas.length}</p>
+                <p className="text-[13px] font-medium text-muted-foreground">{t('pppoe.totalArea')}</p>
+                <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{areas.length}</p>
               </div>
               <MapPin className="h-5 w-5 text-primary" />
             </div>
           </div>
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.activeArea')}</p>
@@ -186,7 +186,7 @@ export default function AreasPage() {
               <MapPin className="h-5 w-5 text-success" />
             </div>
           </div>
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.totalCustomers')}</p>
@@ -198,7 +198,7 @@ export default function AreasPage() {
         </div>
 
         {/* Search */}
-        <div className="bg-card rounded-lg border border-border p-3">
+        <div className="ao-card p-3">
           <div className="relative">
             <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <input
@@ -230,7 +230,7 @@ export default function AreasPage() {
             </div>
           ) : (
             filteredAreas.map((area) => (
-              <div key={area.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={area.id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div className="flex items-center gap-2">
                     <MapPin className="h-3.5 w-3.5 text-primary" />
@@ -265,19 +265,19 @@ export default function AreasPage() {
             <table className="w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">
                     {t('pppoe.areaName')}
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">
                     {t('common.description')}
                   </th>
-                  <th className="px-3 py-2 text-center text-[11px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">
                     {t('pppoe.customer')}
                   </th>
-                  <th className="px-3 py-2 text-center text-[11px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">
                     {t('common.status')}
                   </th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">
                     {t('common.actions')}
                   </th>
                 </tr>

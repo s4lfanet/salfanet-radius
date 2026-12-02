@@ -222,7 +222,7 @@ export default function SendMessagePage() {
         <div className="max-w-7xl mx-auto space-y-3">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2"><Send className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />{t('whatsapp.sendTitle')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight"><Send className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />{t('whatsapp.sendTitle')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.sendSubtitle')}</p>
         </div>
 
@@ -255,7 +255,7 @@ export default function SendMessagePage() {
         {/* Single Message Tab */}
         {activeTab === 'single' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="bg-card rounded-lg border border-border">
+            <div className="ao-card">
               <div className="px-3 py-2.5 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.sendMessage')}</h3>
                 <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.messageViaSent')}</p>
@@ -309,7 +309,7 @@ export default function SendMessagePage() {
               </form>
             </div>
 
-            <div className="bg-card rounded-lg border border-border">
+            <div className="ao-card">
               <div className="px-3 py-2.5 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.result')}</h3>
                 <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.sendStatus')}</p>
@@ -352,7 +352,7 @@ export default function SendMessagePage() {
         {activeTab === 'broadcast' && (
           <div className="space-y-3">
             {/* Filters */}
-            <div className="bg-card rounded-lg border border-border">
+            <div className="ao-card">
               <div className="px-3 py-2.5 border-b border-border flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.filterUsers')}</h3>
@@ -471,7 +471,7 @@ export default function SendMessagePage() {
                         <div className="text-center py-6 text-[11px] text-muted-foreground">{t('whatsapp.noUsersFound')}</div>
                       ) : (
                         users.map((user) => (
-                          <div key={user.id} className="bg-card rounded-xl border border-border p-3">
+                          <div key={user.id} className="ao-card p-3">
                             <div className="flex items-center gap-2 mb-2">
                               <input
                                 type="checkbox"
@@ -520,12 +520,12 @@ export default function SendMessagePage() {
                                 className="w-3 h-3 rounded border-gray-300 text-primary focus:ring-primary"
                               />
                             </th>
-                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.name')}</th>
-                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden sm:table-cell">{t('common.username')}</th>
-                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.phone')}</th>
-                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden md:table-cell">{t('common.profile')}</th>
-                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase hidden lg:table-cell">ODP</th>
-                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase">{t('common.status')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.name')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden sm:table-cell">{t('common.username')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.phone')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden md:table-cell">{t('common.profile')}</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden lg:table-cell">ODP</th>
+                            <th className="px-2 py-1.5 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.status')}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
@@ -576,7 +576,7 @@ export default function SendMessagePage() {
             </div>
 
             {/* Broadcast Message */}
-            <div className="bg-card rounded-lg border border-border">
+            <div className="ao-card">
               <div className="px-3 py-2.5 border-b border-border">
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.broadcastMessage')}</h3>
                 <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">
