@@ -36,7 +36,7 @@ interface Result {
 
 const fmtIDR = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
 
-export const GlobalSearch = React.forwardRef<HTMLInputElement, { menu: MenuEntry[]; className?: string }>(function GlobalSearch({ menu, className }, ref) {
+export const GlobalSearch = React.forwardRef<HTMLInputElement, { menu: MenuEntry[]; className?: string; onNavigate?: () => void }>(function GlobalSearch({ menu, className, onNavigate }, ref) {
   const router = useRouter();
   const [q, setQ] = React.useState('');
   const [open, setOpen] = React.useState(false);
@@ -85,6 +85,7 @@ export const GlobalSearch = React.forwardRef<HTMLInputElement, { menu: MenuEntry
   const go = (r: Result) => {
     setOpen(false);
     setQ('');
+    onNavigate?.();
     router.push(r.href);
   };
 
@@ -116,7 +117,7 @@ export const GlobalSearch = React.forwardRef<HTMLInputElement, { menu: MenuEntry
           className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-14 text-sm text-foreground shadow-[var(--ao-shadow-sm)] outline-none transition-[border-color,box-shadow] hover:border-primary/40 focus:border-primary focus:ring-4 focus:ring-primary/15"
         />
         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
-          {loading ? <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" /> : <kbd className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">Ctrl K</kbd>}
+          {loading ? <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" /> : <kbd className="hidden rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground md:inline-block">Ctrl K</kbd>}
         </span>
       </label>
 

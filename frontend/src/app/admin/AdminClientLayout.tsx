@@ -716,6 +716,8 @@ function AdminLayoutContent({
   const { t } = useTranslation();
   const breadcrumb = useAdminBreadcrumb(t);
   const headerSearchRef = useRef<HTMLInputElement>(null);
+  const mobileSearchRef = useRef<HTMLInputElement>(null);
+  const [mobileSearch, setMobileSearch] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [menuQuery, setMenuQuery] = useState('');
   const menuSearchRef = useRef<HTMLInputElement>(null);
@@ -1215,6 +1217,13 @@ function AdminLayoutContent({
             )}
 
             <div className="flex items-center gap-1">
+              <button
+                onClick={() => { setMobileSearch(true); setTimeout(() => mobileSearchRef.current?.focus(), 50); }}
+                className="ao-focus md:hidden flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground"
+                aria-label="Cari"
+              >
+                <Search className="h-[18px] w-[18px]" />
+              </button>
               <PageGuideButton />
               <ThemeSwitcher />
               <NotificationDropdown />
@@ -1261,6 +1270,21 @@ function AdminLayoutContent({
             </div>
           </div>
         </header>
+
+        {/* Mobile search panel */}
+        {mobileSearch && (
+          <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="Cari">
+            <button className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" aria-label="Tutup pencarian" onClick={() => setMobileSearch(false)} />
+            <div className="relative border-b border-border bg-background p-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
+              <div className="flex items-center gap-2">
+                <GlobalSearch ref={mobileSearchRef} menu={menuEntries} className="flex-1" onNavigate={() => setMobileSearch(false)} />
+                <button onClick={() => setMobileSearch(false)} className="ao-focus flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted" aria-label="Tutup">
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Content */}
         <main className="flex-1 p-3 sm:p-5 lg:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</main>
