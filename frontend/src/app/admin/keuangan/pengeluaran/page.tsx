@@ -289,7 +289,7 @@ export default function BiayaOperasionalPage() {
                 <li key={e.id} className="flex items-start gap-3 px-4 py-3">
                   <div className="w-12 shrink-0 text-center">
                     <div className="text-lg font-bold leading-none text-foreground">{formatWIB(e.date, 'd')}</div>
-                    <div className="mt-0.5 text-[11px] uppercase text-muted-foreground">{formatWIB(e.date, 'MMM')}</div>
+                    <div className="mt-0.5 text-[11px] text-muted-foreground">{formatWIB(e.date, 'MMM')}</div>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="break-words text-sm font-medium text-foreground">{e.description}</p>

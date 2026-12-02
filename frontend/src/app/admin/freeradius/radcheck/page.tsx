@@ -179,7 +179,7 @@ export default function RadCheckPage() {
                 {/* Desktop Table */}
                 <div className="overflow-x-auto hidden md:block">
                     <table className="ao-table w-full text-sm text-left">
-                        <thead className="text-xs text-muted-foreground uppercase bg-muted/50 border-b border-border">
+                        <thead className="text-xs text-muted-foreground bg-muted/50 border-b border-border">
                             <tr>
                                 <th className="px-6 py-3">ID</th>
                                 <th className="px-6 py-3">{t('radius.username')}</th>

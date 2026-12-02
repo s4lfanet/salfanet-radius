@@ -1542,7 +1542,7 @@ export default function VpnServerPage() {
                     <div className="flex items-center gap-3">
                       {l2tpStatus.connected ? <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" /> : <XCircle className="w-6 h-6 text-red-600 dark:text-red-400" />}
                       <div>
-                        <p className="text-xs text-muted-foreground uppercase mb-0.5">VPN Tunnel</p>
+                        <p className="text-xs text-muted-foreground mb-0.5">VPN Tunnel</p>
                         <p className={`font-semibold ${l2tpStatus.connected ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                           {l2tpStatus.connected ? 'Connected' : 'Disconnected'}
                         </p>
@@ -1551,15 +1551,15 @@ export default function VpnServerPage() {
                     {l2tpStatus.connected && (
                       <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="bg-muted/50 dark:bg-slate-900/60 rounded-lg p-2">
-                          <p className="text-[11px] text-gray-500 uppercase mb-0.5">VPN IP (VPS)</p>
+                          <p className="text-[11px] text-gray-500 mb-0.5">VPN IP (VPS)</p>
                           <p className="text-sm font-mono text-foreground">{l2tpStatus.vpnIp ?? '-'}</p>
                         </div>
                         <div className="bg-muted/50 dark:bg-slate-900/60 rounded-lg p-2">
-                          <p className="text-[11px] text-gray-500 uppercase mb-0.5">Remote (CHR)</p>
+                          <p className="text-[11px] text-gray-500 mb-0.5">Remote (CHR)</p>
                           <p className="text-sm font-mono text-foreground">{l2tpStatus.vpnPeer ?? '-'}</p>
                         </div>
                         <div className="bg-muted/50 dark:bg-slate-900/60 rounded-lg p-2">
-                          <p className="text-[11px] text-gray-500 uppercase mb-0.5">Interface</p>
+                          <p className="text-[11px] text-gray-500 mb-0.5">Interface</p>
                           <p className="text-sm font-mono text-foreground">{l2tpStatus.pppIface ?? '-'}</p>
                         </div>
                       </div>
@@ -1594,7 +1594,7 @@ export default function VpnServerPage() {
 
               {l2tpLogs.length > 0 && (
                 <div className="p-4 bg-slate-950 rounded-xl border border-border max-h-60 overflow-y-auto">
-                  <p className="text-brand-500 text-xs uppercase mb-2">{t('network.recentLogs')}</p>
+                  <p className="text-brand-500 text-xs mb-2">{t('network.recentLogs')}</p>
                   <pre className="text-xs text-muted-foreground font-mono whitespace-pre-wrap">{l2tpLogs.join('\n')}</pre>
                 </div>
               )}

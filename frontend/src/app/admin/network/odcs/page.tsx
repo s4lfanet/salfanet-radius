@@ -203,7 +203,7 @@ export default function ODCsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">Total ODCs</p>
+                <p className="text-[11px] text-muted-foreground">Total ODCs</p>
                 <p className="text-base font-bold text-orange-600">{odcs.length}</p>
               </div>
               <HardDrive className="h-5 w-5 text-orange-600" />
@@ -212,7 +212,7 @@ export default function ODCsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">Active</p>
+                <p className="text-[11px] text-muted-foreground">Active</p>
                 <p className="text-base font-bold text-success">
                   {odcs.filter(o => o.status === 'active').length}
                 </p>
@@ -223,7 +223,7 @@ export default function ODCsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">Total ODPs</p>
+                <p className="text-[11px] text-muted-foreground">Total ODPs</p>
                 <p className="text-base font-bold text-primary">
                   {odcs.reduce((sum, o) => sum + (o._count?.odps || 0), 0)}
                 </p>

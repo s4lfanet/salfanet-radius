@@ -249,7 +249,7 @@ export default function BalanceManagementPage() {
         {/* Current Balance */}
         <div className="bg-card border border-border rounded-lg p-4">
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('pppoe.currentBalance')}</p>
+            <p className="text-xs text-muted-foreground">{t('pppoe.currentBalance')}</p>
             <DollarSign className="w-5 h-5 text-primary" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-primary">
@@ -274,7 +274,7 @@ export default function BalanceManagementPage() {
         {/* Total Deposit */}
         <div className="bg-card border border-border rounded-lg p-4">
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('pppoe.totalTopUp')}</p>
+            <p className="text-xs text-muted-foreground">{t('pppoe.totalTopUp')}</p>
             <TrendingUp className="w-5 h-5 text-success" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-success">
@@ -288,7 +288,7 @@ export default function BalanceManagementPage() {
         {/* Total Spent */}
         <div className="bg-card border border-border rounded-lg p-4">
           <div className="flex items-center justify-between mb-2 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase">{t('pppoe.totalUsed')}</p>
+            <p className="text-xs text-muted-foreground">{t('pppoe.totalUsed')}</p>
             <Calendar className="w-5 h-5 text-warning" />
           </div>
           <p className="text-lg sm:text-2xl font-bold text-warning">

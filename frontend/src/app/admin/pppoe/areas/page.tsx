@@ -179,7 +179,7 @@ export default function AreasPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.activeArea')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('pppoe.activeArea')}</p>
                 <p className="text-base font-bold text-success">{activeAreas}</p>
               </div>
               <MapPin className="h-5 w-5 text-success" />
@@ -188,7 +188,7 @@ export default function AreasPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.totalCustomers')}</p>
+                <p className="text-[11px] text-muted-foreground">{t('pppoe.totalCustomers')}</p>
                 <p className="text-base font-bold text-primary">{totalUsers}</p>
               </div>
               <Users className="h-5 w-5 text-primary" />

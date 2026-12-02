@@ -230,7 +230,7 @@ export default function FreeRADIUSStatusPage() {
                             <div className="bg-muted/50 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     <Clock className="w-4 h-4 text-primary" />
-                                    <span className="text-xs font-medium text-muted-foreground uppercase">{t('radius.uptime')}</span>
+                                    <span className="text-xs font-medium text-muted-foreground">{t('radius.uptime')}</span>
                                 </div>
                                 <p className="text-lg font-bold text-foreground">{status.uptime || 'N/A'}</p>
                             </div>
@@ -239,7 +239,7 @@ export default function FreeRADIUSStatusPage() {
                             <div className="bg-muted/50 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     <Cpu className="w-4 h-4 text-blue-500" />
-                                    <span className="text-xs font-medium text-muted-foreground uppercase">{t('radius.cpuUsage')}</span>
+                                    <span className="text-xs font-medium text-muted-foreground">{t('radius.cpuUsage')}</span>
                                 </div>
                                 <p className="text-lg font-bold text-foreground">{status.cpu?.toFixed(1) || '0'}%</p>
                                 <div className="mt-2 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -254,7 +254,7 @@ export default function FreeRADIUSStatusPage() {
                             <div className="bg-muted/50 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     <HardDrive className="w-4 h-4 text-primary" />
-                                    <span className="text-xs font-medium text-muted-foreground uppercase">{t('radius.memoryUsage')}</span>
+                                    <span className="text-xs font-medium text-muted-foreground">{t('radius.memoryUsage')}</span>
                                 </div>
                                 <p className="text-lg font-bold text-foreground">{status.memoryMB?.toFixed(0) || '0'} MB</p>
                                 <p className="text-xs text-muted-foreground">{status.memory?.toFixed(1) || '0'}% of system</p>
@@ -264,7 +264,7 @@ export default function FreeRADIUSStatusPage() {
                             <div className="bg-muted/50 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     <Activity className="w-4 h-4 text-green-500" />
-                                    <span className="text-xs font-medium text-muted-foreground uppercase">{t('radius.activeConnections')}</span>
+                                    <span className="text-xs font-medium text-muted-foreground">{t('radius.activeConnections')}</span>
                                 </div>
                                 <p className="text-lg font-bold text-foreground">{status.activeConnections || 0}</p>
                                 <p className="text-xs text-muted-foreground">connections</p>

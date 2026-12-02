@@ -394,7 +394,7 @@ export default function HotspotProfilePage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.total')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
                 <div className="text-lg font-bold text-foreground">{profiles.length}</div>
               </div>
               <Ticket className="w-4 h-4 text-info" />
@@ -403,7 +403,7 @@ export default function HotspotProfilePage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.active')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground">{t('common.active')}</div>
                 <div className="text-lg font-bold text-success">{profiles.filter(p => p.isActive).length}</div>
               </div>
               <Ticket className="w-4 h-4 text-success" />
@@ -412,7 +412,7 @@ export default function HotspotProfilePage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.avgPrice')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground">{t('hotspot.avgPrice')}</div>
                 <div className="text-sm font-bold text-primary">
                   {profiles.length > 0 ? formatCurrency(profiles.reduce((sum, p) => sum + p.sellingPrice, 0) / profiles.length) : 'Rp 0'}
                 </div>

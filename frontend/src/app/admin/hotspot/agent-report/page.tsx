@@ -206,37 +206,37 @@ export default function AgentReportPage() {
         {summary && (
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
             <div className="bg-card p-3 rounded-lg border border-primary/30 ">
-              <div className="text-[11px] text-primary font-bold uppercase mb-1 flex items-center gap-1">
+              <div className="text-[11px] text-primary font-bold mb-1 flex items-center gap-1">
                 <Users className="w-3 h-3" /> Agent
               </div>
               <div className="text-lg font-bold text-primary">{summary.totalAgents}</div>
             </div>
             <div className="bg-card p-3 rounded-lg border border-success/30 ">
-              <div className="text-[11px] text-success font-bold uppercase mb-1 flex items-center gap-1">
+              <div className="text-[11px] text-success font-bold mb-1 flex items-center gap-1">
                 <Package className="w-3 h-3" /> Stok
               </div>
               <div className="text-lg font-bold text-success">{summary.totalStock.toLocaleString()}</div>
             </div>
             <div className="bg-card p-3 rounded-lg border border-warning/30 ">
-              <div className="text-[11px] text-warning font-bold uppercase mb-1 flex items-center gap-1">
+              <div className="text-[11px] text-warning font-bold mb-1 flex items-center gap-1">
                 <Ticket className="w-3 h-3" /> Terjual
               </div>
               <div className="text-lg font-bold text-warning">{summary.totalSold.toLocaleString()}</div>
             </div>
             <div className="bg-card p-3 rounded-lg border border-brand-500/30 ">
-              <div className="text-[11px] text-brand-500 font-bold uppercase mb-1 flex items-center gap-1">
+              <div className="text-[11px] text-brand-500 font-bold mb-1 flex items-center gap-1">
                 <Wallet className="w-3 h-3" /> Pendapatan
               </div>
               <div className="text-sm font-bold text-brand-500">{formatCurrency(summary.totalRevenue)}</div>
             </div>
             <div className="bg-card p-3 rounded-lg border border-border ">
-              <div className="text-[11px] text-primary font-bold uppercase mb-1 flex items-center gap-1">
+              <div className="text-[11px] text-primary font-bold mb-1 flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" /> Komisi
               </div>
               <div className="text-sm font-bold text-primary">{formatCurrency(summary.totalCommission)}</div>
             </div>
             <div className="bg-card p-3 rounded-lg border border-emerald/30 ">
-              <div className="text-[11px] text-emerald-500 font-bold uppercase mb-1">Admin Earn</div>
+              <div className="text-[11px] text-emerald-500 font-bold mb-1">Admin Earn</div>
               <div className="text-sm font-bold text-emerald-500">{formatCurrency(summary.totalAdminEarnings)}</div>
             </div>
           </div>

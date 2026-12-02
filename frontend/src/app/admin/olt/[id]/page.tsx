@@ -224,13 +224,13 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {([['Mode', mode], ['TLS', parsed['TLS'] ?? '-']] as [string,string][]).map(([label, val]) => (
             <div key={label} className="p-2 rounded-lg bg-input border border-border text-center">
-              <div className="text-[11px] text-muted-foreground uppercase">{label}</div>
+              <div className="text-[11px] text-muted-foreground">{label}</div>
               <div className="text-sm font-bold text-foreground mt-0.5 break-all">{val}</div>
             </div>
           ))}
           {/* PVID with inline edit/remove */}
           <div className="p-2 rounded-lg bg-input border border-border">
-            <div className="text-[11px] text-muted-foreground uppercase mb-1">PVID (Access)</div>
+            <div className="text-[11px] text-muted-foreground mb-1">PVID (Access)</div>
             {pvid && pvid !== '-' ? (
               <div className="flex items-center gap-1.5">
                 <span className="text-sm font-bold font-mono text-amber-400">{pvid}</span>
@@ -318,7 +318,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {specs.map(([label, val]) => (
               <div key={label} className="p-1.5 rounded bg-slate-100 dark:bg-slate-950 border border-border">
-                <div className="text-[11px] text-slate-500 uppercase">{label}</div>
+                <div className="text-[11px] text-slate-500">{label}</div>
                 <div className="text-xs font-mono text-foreground mt-0.5 break-all">{val}</div>
               </div>
             ))}
@@ -1141,7 +1141,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
           <div>
             <h2 className="font-semibold text-foreground flex items-center gap-2">
               <Plus className="h-4 w-4 text-green-600" /> Register ONU
-              <span className="text-xs font-normal text-gray-500 uppercase ml-1">{v}</span>
+              <span className="text-xs font-normal text-gray-500 ml-1">{v}</span>
             </h2>
             <p className="text-xs text-gray-500 mt-0.5 font-mono">
               PON {onu.frame}/{onu.slot}/{ponPort} · ONU ID {onuId}
@@ -2308,7 +2308,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                 : <WifiOff className="h-5 w-5 text-red-500 shrink-0" />}
               <span className="truncate">{olt.name}</span>
               {olt.vendor && (
-                <span className="shrink-0 text-xs font-normal bg-muted text-muted-foreground px-2 py-0.5 rounded-full uppercase">
+                <span className="shrink-0 text-xs font-normal bg-muted text-muted-foreground px-2 py-0.5 rounded-full">
                   {olt.vendor}
                 </span>
               )}
@@ -2503,7 +2503,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
 
                       <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
                         <div>
-                          <div className="text-[11px] uppercase text-muted-foreground">RX</div>
+                          <div className="text-[11px] text-muted-foreground">RX</div>
                           {onu.rxPower !== null ? (
                             <div className={`font-mono font-medium ${onu.rxPower < -27 ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
                               {onu.rxPower.toFixed(1)} dBm
@@ -2511,11 +2511,11 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                           ) : <div className="text-gray-400">-</div>}
                         </div>
                         <div>
-                          <div className="text-[11px] uppercase text-muted-foreground">Sinyal</div>
+                          <div className="text-[11px] text-muted-foreground">Sinyal</div>
                           <div className={`font-medium ${signalQuality.color}`}>{signalQuality.label}</div>
                         </div>
                         <div>
-                          <div className="text-[11px] uppercase text-muted-foreground">Jarak</div>
+                          <div className="text-[11px] text-muted-foreground">Jarak</div>
                           <div className="font-mono text-muted-foreground">{onu.distance !== null ? `${onu.distance} m` : '-'}</div>
                         </div>
                       </div>
