@@ -232,7 +232,7 @@ export default function FiberCablesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 text-foreground tracking-tight">
             <Cable className="h-5 w-5 text-blue-500" />
             {t('fiberCable.title')}
           </h1>

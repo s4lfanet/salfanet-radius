@@ -134,7 +134,7 @@ export default function AgentReportPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <Users className="w-5 h-5 text-brand-500" />
               Laporan Reseller/Agent
             </h1>
@@ -250,7 +250,7 @@ export default function AgentReportPage() {
         )}
 
         {/* Agent Report Table */}
-        <div className="bg-card rounded-lg border border-border overflow-hidden">
+        <div className="ao-card overflow-hidden">
           <div className="px-4 py-3 border-b border-border">
             <h2 className="text-sm font-bold text-foreground">
               Detail per Agent - {periodLabel}

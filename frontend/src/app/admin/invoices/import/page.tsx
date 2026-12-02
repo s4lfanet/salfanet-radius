@@ -188,7 +188,7 @@ export default function ImportInvoicePage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl font-bold">{t('invoicesImport.title')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('invoicesImport.title')}</h1>
           <p className="text-sm text-gray-500">
             {t('invoicesImport.subtitle')}
           </p>

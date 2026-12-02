@@ -296,7 +296,7 @@ export default function RegistrationsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <UserPlus className="w-6 h-6 text-brand-500" />
               {t('pppoe.registrationsTitle')}
             </h1>
@@ -381,7 +381,7 @@ export default function RegistrationsPage() {
             <div className="bg-card rounded-xl border border-border p-6 text-center text-muted-foreground text-xs">{t('pppoe.noRegistrations')}</div>
           ) : (
             registrations.filter(reg => reg.status !== 'INSTALLED').map((reg) => (
-              <div key={reg.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={reg.id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div>
                     <p className="font-medium text-sm text-foreground">{reg.name}</p>
@@ -451,15 +451,15 @@ export default function RegistrationsPage() {
             <table className="w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('pppoe.customer')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('pppoe.contact')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('pppoe.profile')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('pppoe.gpsLocation')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('pppoe.pppoeUser')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">{t('pppoe.invoice')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">{t('common.date')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('pppoe.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('pppoe.customer')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('pppoe.contact')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('pppoe.profile')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('pppoe.gpsLocation')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('pppoe.pppoeUser')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('pppoe.invoice')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('common.date')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('pppoe.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

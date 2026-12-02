@@ -275,8 +275,8 @@ export default function ODPsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-3">
-              <Box className="h-6 w-6 text-brand-500 drop-" />
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+              <Box className="h-6 w-6 text-brand-500" />
               ODP Management
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2">
@@ -301,7 +301,7 @@ export default function ODPsPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] text-muted-foreground uppercase">{t('network.totalOdps')}</p>
@@ -310,7 +310,7 @@ export default function ODPsPage() {
               <Box className="h-5 w-5 text-primary" />
             </div>
           </div>
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] text-muted-foreground uppercase">{t('network.active')}</p>
@@ -321,7 +321,7 @@ export default function ODPsPage() {
               <Activity className="h-5 w-5 text-success" />
             </div>
           </div>
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] text-muted-foreground uppercase">{t('network.totalPorts')}</p>
@@ -332,7 +332,7 @@ export default function ODPsPage() {
               <LinkIcon className="h-5 w-5 text-accent" />
             </div>
           </div>
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[11px] text-muted-foreground uppercase">{t('network.withChildren')}</p>
@@ -346,7 +346,7 @@ export default function ODPsPage() {
         </div>
 
         {/* Filter */}
-        <div className="bg-card rounded-lg border border-border p-3">
+        <div className="ao-card p-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
               <label className="text-[11px] font-medium text-muted-foreground">OLT:</label>
@@ -396,7 +396,7 @@ export default function ODPsPage() {
             </div>
           ) : (
             filteredOdps.map((odp) => (
-              <div key={odp.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={odp.id} className="ao-card p-3">
                 <div className="flex items-center justify-between mb-2 min-w-0">
                   <div className="flex items-center gap-2">
                     <Box className="h-4 w-4 text-primary" />
@@ -516,13 +516,13 @@ export default function ODPsPage() {
             <table className="w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Name</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Connection</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">PON</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">Location</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Ports</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Status</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase"></th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Name</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Connection</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">PON</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Location</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Ports</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Status</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

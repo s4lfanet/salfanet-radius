@@ -72,7 +72,7 @@ export default function RadiusAuthLogPage() {
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-brand-500" />
-            <h1 className="text-lg font-semibold text-foreground">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
               {t('dashboard.radiusAuthLog') || 'Log Autentikasi RADIUS'}
             </h1>
           </div>

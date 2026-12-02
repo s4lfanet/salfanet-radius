@@ -235,7 +235,7 @@ export default function BalanceManagementPage() {
         <div className="bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-lg p-6">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-lg sm:text-2xl font-bold mb-1">{user.name || user.username}</h1>
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold mb-1 text-foreground tracking-tight">{user.name || user.username}</h1>
               <p className="text-cyan-100 text-sm">@{user.username}</p>
               <p className="text-cyan-100 text-sm">{user.phone || '-'}</p>
             </div>
@@ -353,7 +353,7 @@ export default function BalanceManagementPage() {
             </div>
           ) : (
             transactions.map((transaction) => (
-              <div key={transaction.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={transaction.id} className="ao-card p-3">
                 <div className="flex items-center justify-between mb-2 min-w-0">
                   <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
                     transaction.type === 'DEPOSIT'
@@ -399,12 +399,12 @@ export default function BalanceManagementPage() {
           <table className="w-full">
             <thead className="bg-muted/50">
               <tr>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase">{t('pppoe.date')}</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase">{t('pppoe.type')}</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase">{t('pppoe.description')}</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase">{t('pppoe.method')}</th>
-                <th className="px-4 py-2 text-right text-xs font-medium text-muted-foreground uppercase">{t('pppoe.amount')}</th>
-                <th className="px-4 py-2 text-center text-xs font-medium text-muted-foreground uppercase">{t('common.status')}</th>
+                <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.date')}</th>
+                <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.type')}</th>
+                <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.description')}</th>
+                <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.method')}</th>
+                <th className="px-4 py-2 text-right text-xs font-semibold text-muted-foreground">{t('pppoe.amount')}</th>
+                <th className="px-4 py-2 text-center text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

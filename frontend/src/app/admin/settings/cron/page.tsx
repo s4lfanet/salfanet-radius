@@ -349,7 +349,7 @@ export default function CronSettingsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 flex items-center gap-3">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               <Clock className="w-7 h-7 text-brand-500 dark:text-brand-500" />
               {t('settings.cronTitle')}
             </h1>
@@ -383,7 +383,7 @@ export default function CronSettingsPage() {
         {activeTab === 'jobs' && (
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {jobs.map((job) => (
-              <div key={job.type} className="bg-card rounded-lg border border-border shadow-sm p-4">
+              <div key={job.type} className="ao-card p-4">
                 <div className="space-y-3">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -433,7 +433,7 @@ export default function CronSettingsPage() {
 
         {/* ── TAB: JADWAL CRON ── */}
         {activeTab === 'schedules' && (
-          <div className="bg-card rounded-lg border border-border shadow-sm overflow-hidden">
+          <div className="ao-card overflow-hidden">
             <div className="px-6 py-4 border-b border-border">
               <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 <Settings2 className="w-5 h-5" />
@@ -464,11 +464,11 @@ export default function CronSettingsPage() {
               <table className="w-full">
                 <thead className="bg-muted">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">Job</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">Default</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">Aktif</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">Aksi</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">Job</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">Default</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">Aktif</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">Status</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">Aksi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -573,7 +573,7 @@ export default function CronSettingsPage() {
 
         {/* ── TAB: RIWAYAT EKSEKUSI ── */}
         {activeTab === 'history' && (
-          <div className="bg-card rounded-lg border border-border shadow-sm">
+          <div className="ao-card">
             <div className="px-6 py-4 border-b border-border">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
@@ -625,7 +625,7 @@ export default function CronSettingsPage() {
                 <thead className="bg-muted">
                   <tr>
                     {[t('settings.type'), t('settings.startedAt'), t('settings.completedAt'), t('settings.duration'), t('common.status'), t('settings.result')].map(h => (
-                      <th key={h} className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">{h}</th>
+                      <th key={h} className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">{h}</th>
                     ))}
                   </tr>
                 </thead>

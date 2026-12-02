@@ -66,7 +66,7 @@ export default function RadTestPage() {
         <div className="space-y-6">
             {/* Header */}
             <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
                     <Shield className="w-6 h-6 text-primary" />
                     {t('radius.radTestTitle')}
                 </h1>
@@ -77,7 +77,7 @@ export default function RadTestPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Test Form */}
-                <div className="bg-card rounded-xl border border-border p-6">
+                <div className="ao-card p-6">
                     <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
                         <Key className="w-5 h-5 text-primary" />
                         {t('radius.authTest')}
@@ -183,7 +183,7 @@ export default function RadTestPage() {
                 </div>
 
                 {/* Results */}
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                <div className="ao-card overflow-hidden">
                     <div className="p-4 border-b border-border flex items-center justify-between">
                         <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
                             <Terminal className="w-5 h-5 text-primary" />
@@ -269,7 +269,7 @@ export default function RadTestPage() {
             </div>
 
             {/* Command Help */}
-            <div className="bg-card rounded-xl border border-border p-6">
+            <div className="ao-card p-6">
                 <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                     <Terminal className="w-4 h-4 text-primary" />
                     {t('radius.manualCommand')}

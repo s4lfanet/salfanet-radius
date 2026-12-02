@@ -148,7 +148,7 @@ function DaftarPageInner() {
           <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
           <div className="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
         </div>
-        <Loader2 className="w-12 h-12 animate-spin text-brand-500 drop- relative z-10" />
+        <Loader2 className="w-12 h-12 animate-spin text-brand-500 relative z-10" />
       </div>
     );
   }
@@ -166,7 +166,7 @@ function DaftarPageInner() {
 
         <div className="relative z-10 bg-muted/80 rounded-2xl border border-green-500/50 p-8 max-w-sm w-full text-center ">
           <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/50 ">
-            <CheckCircle className="w-8 h-8 text-green-500 drop-" />
+            <CheckCircle className="w-8 h-8 text-green-500" />
           </div>
           <h2 className="text-xl font-bold mb-2 text-foreground">
             Pendaftaran Berhasil!
@@ -180,7 +180,7 @@ function DaftarPageInner() {
               setFormData({ name: '', phone: '', email: '', address: '', areaId: '', profileId: '', notes: '', referralCode: '', idCardNumber: '', latitude: null, longitude: null });
               setIdCardPhoto('');
             }}
-            className="w-full px-4 py-3 bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 text-white text-sm font-bold rounded-xl transition duration-300  hover:"
+            className="w-full px-4 py-3 bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 text-white text-sm font-bold rounded-xl transition duration-300 "
           >
             Daftar Lagi
           </button>
@@ -215,7 +215,7 @@ function DaftarPageInner() {
         <div className="bg-muted/80 rounded-2xl border border-border p-5 ">
           <div className="flex items-center gap-2 mb-5">
             <div className="p-2 bg-primary/10 rounded-lg border border-border flex items-center justify-center">
-              <UserPlus className="w-5 h-5 text-primary drop-" />
+              <UserPlus className="w-5 h-5 text-primary" />
             </div>
             <h2 className="text-base font-bold text-white">Formulir Pendaftaran</h2>
           </div>
@@ -544,7 +544,7 @@ function DaftarPageInner() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 disabled:from-gray-600 disabled:to-gray-600 text-white text-sm font-bold rounded-xl transition duration-300  hover: disabled:shadow-none"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 disabled:from-gray-600 disabled:to-gray-600 text-white text-sm font-bold rounded-xl transition duration-300  disabled:shadow-none"
             >
               {submitting ? (
                 <><Loader2 className="w-4 h-4 animate-spin" />Mengirim...</>

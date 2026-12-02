@@ -381,7 +381,7 @@ export default function EmailSettingsPage() {
       <div className="relative z-10 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             <Mail className="w-6 h-6 text-brand-500 inline mr-2" />
             {t('emailSettings.title')}
           </h1>
@@ -538,7 +538,7 @@ export default function EmailSettingsPage() {
             </div>
 
             {/* Main Form */}
-            <div className="bg-card rounded-lg border border-border p-4">
+            <div className="ao-card p-4">
               <div className="space-y-4">
                 {/* Enable Toggle */}
                 <div className="flex items-center justify-between pb-4 border-b dark:border-border">
@@ -944,7 +944,7 @@ function TemplatesTab({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Template Type Tabs - Responsive with flex-wrap on mobile */}
-      <div className="bg-card rounded-lg border border-border">
+      <div className="ao-card">
         <div className="border-b border-border px-2 sm:px-4 py-2">
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {templateTypes.map((type) => {
@@ -1242,7 +1242,7 @@ function HistoryTab() {
     <>
     <div className="space-y-4">
       {/* Filters */}
-      <div className="bg-card rounded-lg border border-border p-4">
+      <div className="ao-card p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           {/* Search */}
           <div className="flex-1">
@@ -1285,7 +1285,7 @@ function HistoryTab() {
       </div>
 
       {/* Email History Table */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -1300,7 +1300,7 @@ function HistoryTab() {
             {/* Mobile Card View */}
             <div className="block md:hidden space-y-3 p-4">
               {filteredHistory.map((email) => (
-                <div key={email.id} className="bg-card rounded-xl border border-border p-3">
+                <div key={email.id} className="ao-card p-3">
                   <div className="flex items-center justify-between mb-2 min-w-0">
                     {email.status === 'sent' ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/20 dark:bg-green-900/30 text-green-800 dark:text-success">
@@ -1347,19 +1347,19 @@ function HistoryTab() {
               <table className="w-full">
                 <thead className="bg-muted border-b border-border">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Date & Time
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Recipient
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Subject
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">
                       Status
                     </th>
-                    <th className="px-6 py-3 text-center text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <th className="px-6 py-3 text-center text-xs font-semibold text-muted-foreground">
                       Action
                     </th>
                   </tr>

@@ -145,7 +145,7 @@ export default function AdminTicketDetailPage() {
   if (!ticket) {
     return (
       <div className="mx-auto max-w-md py-16 text-center">
-        <h1 className="text-lg font-semibold text-foreground">{t('ticket.ticketNotFound')}</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('ticket.ticketNotFound')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">Tiket mungkin sudah dihapus atau tautannya salah.</p>
         <Link href="/admin/tickets" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t('ticket.backToTickets')}
@@ -168,7 +168,7 @@ export default function AdminTicketDetailPage() {
           <span className="mx-2" aria-hidden="true">·</span>
           Dibuat {formatWIB(ticket.createdAt, 'd MMM yyyy, HH:mm')}
         </p>
-        <h1 className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">{ticket.subject}</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold leading-snug text-foreground tracking-tight">{ticket.subject}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={ticket.status} label={t(`ticket.status_${ticket.status}`)} />
           <PriorityBadge priority={ticket.priority} withPrefix />

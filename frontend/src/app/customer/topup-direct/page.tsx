@@ -244,11 +244,11 @@ export default function TopUpDirectPage() {
           <CyberCard className="p-5 bg-card border border-brand-500/30 ">
             <div className="flex items-center gap-3 mb-3">
               <div className="p-2 bg-brand-500/20 rounded-lg border border-brand-500/30  flex items-center justify-center">
-                <Wallet className="w-5 h-5 text-brand-500 drop-" />
+                <Wallet className="w-5 h-5 text-brand-500" />
               </div>
               <span className="text-sm text-muted-foreground/70 uppercase tracking-wide">{t('customer.currentBalance')}</span>
             </div>
-            <h3 className="text-3xl font-bold text-brand-500 drop-">
+            <h3 className="text-3xl font-bold text-brand-500">
               {formatCurrency(user.balance || 0)}
             </h3>
           </CyberCard>
@@ -283,7 +283,7 @@ export default function TopUpDirectPage() {
                   }`}
               >
                 <p className="text-xs text-muted-foreground/60 mb-1 uppercase tracking-wide">Top-Up</p>
-                <p className="font-bold text-brand-500 drop-">{formatCurrency(preset)}</p>
+                <p className="font-bold text-brand-500">{formatCurrency(preset)}</p>
               </button>
             ))}
           </div>
@@ -435,7 +435,7 @@ export default function TopUpDirectPage() {
                             </div>
                           </div>
                           {selectedChannel === ch.code && (
-                            <CheckCircle className="w-6 h-6 text-brand-500 drop-" />
+                            <CheckCircle className="w-6 h-6 text-brand-500" />
                           )}
                         </div>
                       </button>

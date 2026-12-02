@@ -84,7 +84,7 @@ export default function ReferralSettingsPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
           <Gift className="w-6 h-6 text-cyan-500" />
           {t('referrals.settingsTitle')}
         </h1>

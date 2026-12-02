@@ -47,7 +47,7 @@ export default function SystemTicketCategoriesPage() {
             <Tag className="w-6 h-6 text-brand-500 dark:text-cyan-400" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-foreground dark:text-cyan-400">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
               {t('ticket.categoriesPage.title')}
             </h1>
             <p className="text-sm text-muted-foreground">

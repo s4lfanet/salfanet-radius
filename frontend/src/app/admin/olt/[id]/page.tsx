@@ -797,7 +797,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
         </div>
 
         {selectedPon && (
-          <div className="bg-card rounded-lg border border-border p-4">
+          <div className="ao-card p-4">
             <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200">PON {selectedPon.slot}/{selectedPon.port + 1}</h3>
             <PonOptical oltId={olt.id} slot={selectedPon.slot} port={selectedPon.port} />
           </div>
@@ -805,7 +805,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
 
         {/* ── Per-port detail table ── */}
         {Object.keys(portStats).length > 0 && (
-          <div className="bg-card rounded-lg border border-border p-4">
+          <div className="ao-card p-4">
             <h3 className="text-sm font-semibold mb-3 text-gray-800 dark:text-gray-200">Detail Per Port PON</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
               {Object.entries(portStats)
@@ -2302,7 +2302,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
             </Button>
           </Link>
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold flex items-center gap-2 min-w-0">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 min-w-0 text-foreground tracking-tight">
               {olt.isOnline
                 ? <Wifi className="h-5 w-5 text-green-500 shrink-0" />
                 : <WifiOff className="h-5 w-5 text-red-500 shrink-0" />}

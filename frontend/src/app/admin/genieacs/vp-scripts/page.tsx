@@ -224,7 +224,7 @@ export default function VpScriptsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-foreground">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             VP Scripts (GenieACS)
           </h1>
           <p className="text-sm text-muted-foreground">

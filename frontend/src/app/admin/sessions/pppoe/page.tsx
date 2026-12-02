@@ -214,7 +214,7 @@ export default function PPPoESessionsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Wifi className="w-4 h-4 sm:w-5 sm:h-5 text-brand-500 flex-shrink-0" />
             {t('sessions.pppoeSessions')}
           </h1>
@@ -249,18 +249,18 @@ export default function PPPoESessionsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-        <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
-          <p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('sessions.activeSessions')}</p>
-          <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats?.pppoe || 0}</p>
+        <div className="ao-card p-2.5 sm:p-4">
+          <p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('sessions.activeSessions')}</p>
+          <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats?.pppoe || 0}</p>
         </div>
-        <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
-          <p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('sessions.router')}</p>
-          <p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{routers.length || '-'}</p>
+        <div className="ao-card p-2.5 sm:p-4">
+          <p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('sessions.router')}</p>
+          <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{routers.length || '-'}</p>
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {/* Filters */}
         <div className="px-3 py-2 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-muted">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -370,15 +370,15 @@ export default function PPPoESessionsPage() {
                     className="rounded border-border w-3.5 h-3.5"
                   />
                 </th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.serviceNumber')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.customer')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.username')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.startTime')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.lastUpdate')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.uptime')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.router')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.ipAddress')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.macAddress')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.serviceNumber')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.customer')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.username')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.startTime')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.lastUpdate')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.uptime')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.router')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.ipAddress')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.macAddress')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

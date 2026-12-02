@@ -130,7 +130,7 @@ export default function AdminSuspendRequestsPage() {
         <div className="flex items-center gap-3">
           <PauseCircle className="w-7 h-7 text-primary" />
           <div>
-            <h1 className="text-2xl font-bold">{t('suspendRequests.title')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('suspendRequests.title')}</h1>
             <p className="text-sm text-gray-500">{t('suspendRequests.subtitle')}</p>
           </div>
         </div>

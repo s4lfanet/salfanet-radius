@@ -114,7 +114,7 @@ export default function FooterSettingsPage() {
           <FileText className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-lg font-bold text-foreground">Pengaturan Footer Login</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Pengaturan Footer Login</h1>
           <p className="text-xs text-muted-foreground">Teks footer yang ditampilkan di bawah halaman login setiap portal</p>
         </div>
       </div>

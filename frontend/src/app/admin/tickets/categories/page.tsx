@@ -184,7 +184,7 @@ export default function TicketCategoriesPage() {
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
               {t('ticket.ticketCategories')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">

@@ -103,7 +103,7 @@ export default function GenieACSFaultsPage() {
     <div className="p-4 md:p-6 space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 text-foreground tracking-tight">
             <AlertTriangle className="w-6 h-6 text-amber-500" /> GenieACS Faults
           </h1>
           <p className="text-sm text-slate-500">Daftar fault provisioning per device</p>

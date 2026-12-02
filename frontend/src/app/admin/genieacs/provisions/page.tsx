@@ -111,7 +111,7 @@ export default function GenieACSProvisionsPage() {
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold">GenieACS Provisions</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">GenieACS Provisions</h1>
           <p className="text-sm text-slate-500">Skrip provisioning yang dipanggil oleh preset · {items.length} script</p>
         </div>
         <div className="flex flex-wrap gap-2">

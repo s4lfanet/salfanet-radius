@@ -106,7 +106,7 @@ export default function TopUpRequestPage() {
               <DollarSign className="w-7 h-7 text-primary" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-white drop-">
+              <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-white">
                 {t('customer.topupRequest')}
               </h1>
               <p className="text-muted-foreground/70 text-sm mt-0.5">

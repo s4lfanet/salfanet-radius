@@ -1521,7 +1521,7 @@ export default function PppoeUsersPage() {
           <div className="flex items-center gap-3">
             <Users className="w-5 h-5 sm:w-6 sm:h-6 text-brand-500 shrink-0" />
             <div className="min-w-0">
-              <h1 className="salfanet-page-title">{t('pppoe.title')}</h1>
+              <h1 className="salfanet-page-title text-foreground tracking-tight">{t('pppoe.title')}</h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.subtitle')}</p>
             </div>
             {/* Tombol Kirim Notifikasi di Header */}
@@ -1576,34 +1576,34 @@ export default function PppoeUsersPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.registrationsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{registrationsThisMonth}</p></div>
-              <UserPlus className="h-5 w-5 sm:h-8 sm:w-8 text-brand-500 drop- flex-shrink-0" />
+              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.registrationsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{registrationsThisMonth}</p></div>
+              <UserPlus className="h-5 w-5 sm:h-8 sm:w-8 text-brand-500 flex-shrink-0" />
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.renewalsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{renewalsThisMonth}</p></div>
-              <RefreshCw className="h-5 w-5 sm:h-8 sm:w-8 text-green-600 dark:text-green-400 drop- flex-shrink-0" />
+              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.renewalsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{renewalsThisMonth}</p></div>
+              <RefreshCw className="h-5 w-5 sm:h-8 sm:w-8 text-green-600 dark:text-green-400 flex-shrink-0" />
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.isolatedExpired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{isolatedExpired}</p></div>
-              <Clock className="h-5 w-5 sm:h-8 sm:w-8 text-amber-400 drop- flex-shrink-0" />
+              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.isolatedExpired')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{isolatedExpired}</p></div>
+              <Clock className="h-5 w-5 sm:h-8 sm:w-8 text-amber-400 flex-shrink-0" />
             </div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.blockedUsers')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{blockedUsers}</p></div>
+              <div className="min-w-0"><p className="text-xs sm:text-[13px] font-medium text-muted-foreground">{t('pppoe.blockedUsers')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{blockedUsers}</p></div>
               <Ban className="h-5 w-5 sm:h-8 sm:w-8 text-red-600 dark:text-red-400 drop-shadow-md shadow-red-500/40 flex-shrink-0" />
             </div>
           </div>
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-card rounded-lg border border-border overflow-hidden">
+        <div className="ao-card overflow-hidden">
           {/* Search bar - always visible */}
           <div className="p-3 flex items-center gap-2">
             <div className="flex-1 relative">
@@ -1689,7 +1689,7 @@ export default function PppoeUsersPage() {
         </div>
 
         {/* Users Table */}
-        <div className="bg-card rounded-lg border border-border overflow-hidden">
+        <div className="ao-card overflow-hidden">
           <div className="px-3 py-2 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span className="text-xs font-medium">{t('pppoe.usersList')}</span>
             {selectedUsers.size > 0 && (
@@ -1828,27 +1828,27 @@ export default function PppoeUsersPage() {
               <thead className="bg-gray-50 bg-muted/50">
                 <tr>
                   <th className="px-2 py-2 text-center w-8"><input type="checkbox" checked={selectedUsers.size === filteredUsers.length && filteredUsers.length > 0} onChange={toggleSelectAll} className="rounded border-gray-300 w-3 h-3" /></th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">No Layanan</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('name')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">No Layanan</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground cursor-pointer hover:bg-muted" onClick={() => handleSort('name')}>
                     <div className="flex items-center gap-1">Data Pelanggan <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('username')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground cursor-pointer hover:bg-muted" onClick={() => handleSort('username')}>
                     <div className="flex items-center gap-1">PPPoE <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('profile')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('profile')}>
                     <div className="flex items-center gap-1">Paket <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">Router/NAS</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden xl:table-cell">Lokasi</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('createdAt')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">Router/NAS</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden xl:table-cell">Lokasi</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('createdAt')}>
                     <div className="flex items-center gap-1">Tanggal <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('status')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground cursor-pointer hover:bg-muted" onClick={() => handleSort('status')}>
                     <div className="flex items-center gap-1">Status <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Online</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">RADIUS</th>
-                  <th className="px-2 py-2 text-center w-10 text-[11px] font-medium text-muted-foreground uppercase sticky right-0 bg-muted/50 z-20">Aksi</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Online</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">RADIUS</th>
+                  <th className="px-2 py-2 text-center w-10 text-[11px] font-semibold text-muted-foreground sticky right-0 bg-muted/50 z-20">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

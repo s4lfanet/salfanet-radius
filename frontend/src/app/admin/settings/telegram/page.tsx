@@ -185,7 +185,7 @@ export default function TelegramSettingsPage() {
           <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(rgba(139,92,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
         </div>
         <div className="relative z-10 text-center">
-          <Shield className="w-16 h-16 text-red-600 dark:text-red-400 drop- mx-auto mb-4" />
+          <Shield className="w-16 h-16 text-red-600 dark:text-red-400 mx-auto mb-4" />
           <h2 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 mb-2">
             Access Denied
           </h2>
@@ -223,7 +223,7 @@ export default function TelegramSettingsPage() {
       <div className="relative z-10 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             <Send className="w-6 h-6 text-brand-500 inline mr-2" />
             Telegram Auto-Backup
           </h1>
@@ -233,7 +233,7 @@ export default function TelegramSettingsPage() {
         </div>
 
         {/* Form */}
-        <div className="bg-card rounded-lg border border-border shadow-sm p-6">
+        <div className="ao-card p-6">
           <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
             <Send className="w-5 h-5" />
             Telegram Auto-Backup Configuration
@@ -442,7 +442,7 @@ export default function TelegramSettingsPage() {
 
         {/* Status backup otomatis */}
         {statusQuery.data?.success && (
-          <div className="bg-card rounded-lg border border-border shadow-sm p-6">
+          <div className="ao-card p-6">
             <div className="flex items-center justify-between gap-2 mb-3">
               <h3 className="font-semibold text-foreground">Status Backup Otomatis</h3>
               <button onClick={refreshStatus} className="text-xs text-muted-foreground hover:text-foreground">Muat ulang</button>

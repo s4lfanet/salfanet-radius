@@ -402,25 +402,25 @@ export default function TechnicianCustomersPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-border bg-input/40">
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.name')} / Username
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.phone')}
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Paket
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Area / Router
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Lokasi
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Expired
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Status
                     </th>
                   </tr>

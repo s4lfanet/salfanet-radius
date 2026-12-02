@@ -253,7 +253,7 @@ export default function VoucherTemplatesPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <FileCode className="w-5 h-5 text-brand-500" />
               {t('hotspot.templateTitle')}
             </h1>
@@ -294,7 +294,7 @@ export default function VoucherTemplatesPage() {
             <div className="text-center py-8 text-muted-foreground"><LayoutTemplate className="w-8 h-8 mx-auto mb-2 opacity-40" /><p className="text-xs">{t('hotspot.noTemplates')}</p></div>
           ) : (
             templates.map((template) => (
-              <div key={template.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={template.id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div className="font-medium text-sm text-foreground">{template.name}</div>
                   <div className="flex items-center gap-1">
@@ -329,10 +329,10 @@ export default function VoucherTemplatesPage() {
             <table className="w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.name')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.default')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.name')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.default')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

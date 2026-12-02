@@ -231,7 +231,7 @@ export default function SystemPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-primary dark:from-cyan-400 dark:to-pink-400 tracking-wider">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             {t('system.title')}
           </h1>
           <p className="text-xs text-muted-foreground mt-1">{t('system.subtitle')}</p>

@@ -346,7 +346,7 @@ export default function SessionsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Activity className="w-6 h-6 text-brand-500" />
             {t('sessions.title')}
           </h1>
@@ -387,25 +387,25 @@ export default function SessionsPage() {
       {/* Stats */}
       {stats && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
-            <div className="text-xs text-brand-500 uppercase tracking-wide">{t('sessions.active')}</div>
-            <div className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.total}</div>
+          <div className="ao-card p-2.5 sm:p-4">
+            <div className="text-[13px] font-medium text-muted-foreground">{t('sessions.active')}</div>
+            <div className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.total}</div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="text-xs text-brand-500 uppercase tracking-wide flex items-center gap-1">
               <Wifi className="w-4 h-4" /> PPPoE
             </div>
-            <div className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.pppoe}</div>
+            <div className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.pppoe}</div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
+          <div className="ao-card p-2.5 sm:p-4">
             <div className="text-xs text-brand-500 uppercase tracking-wide flex items-center gap-1">
               <WifiOff className="w-4 h-4" /> Hotspot
             </div>
-            <div className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.hotspot}</div>
+            <div className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.hotspot}</div>
           </div>
-          <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
-            <div className="text-xs text-brand-500 uppercase tracking-wide">{t('dashboard.bandwidth')}</div>
-            <div className="text-lg sm:text-2xl font-bold text-foreground mt-1">{stats.totalBandwidthFormatted}</div>
+          <div className="ao-card p-2.5 sm:p-4">
+            <div className="text-[13px] font-medium text-muted-foreground">{t('dashboard.bandwidth')}</div>
+            <div className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{stats.totalBandwidthFormatted}</div>
           </div>
         </div>
       )}
@@ -490,7 +490,7 @@ export default function SessionsPage() {
       </div>
 
       {/* Sessions Table */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {/* Pagination Header */}
         <div className="px-3 py-2 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/50">
           <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-muted-foreground">
@@ -603,18 +603,18 @@ export default function SessionsPage() {
                     className="rounded border-gray-300 w-3.5 h-3.5"
                   />
                 </th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.type')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.username')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('sessions.profile')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden xl:table-cell">{t('sessions.startTime')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden xl:table-cell">{t('sessions.lastUpdate')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('sessions.duration')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">↑ {t('sessions.upload')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">↓ {t('sessions.download')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('sessions.router')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('sessions.ipAddress')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden 2xl:table-cell">{t('sessions.macAddress')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase"></th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.type')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.username')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('sessions.profile')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden xl:table-cell">{t('sessions.startTime')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden xl:table-cell">{t('sessions.lastUpdate')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.duration')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">↑ {t('sessions.upload')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">↓ {t('sessions.download')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('sessions.router')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('sessions.ipAddress')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden 2xl:table-cell">{t('sessions.macAddress')}</th>
+                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

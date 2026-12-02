@@ -514,7 +514,7 @@ export default function RouterPage() {
                   <div className="p-2.5 bg-gradient-to-br from-brand-500 to-primary rounded-xl  flex items-center justify-center">
                     <Server className="w-6 h-6 text-white" />
                   </div>
-                  <h1 className="text-3xl lg:text-4xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">
+                  <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
                     {t('network.routerManagement')}
                   </h1>
                 </div>
@@ -524,7 +524,7 @@ export default function RouterPage() {
               </div>
               <button
                 onClick={() => { setEditingRouter(null); resetForm(); setShowModal(true) }}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition duration-300 transform hover:scale-105"
+                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addRouter')}
@@ -656,7 +656,7 @@ export default function RouterPage() {
               </p>
               <button
                 onClick={() => { setEditingRouter(null); resetForm(); setShowModal(true) }}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstRouter')}
@@ -669,7 +669,7 @@ export default function RouterPage() {
                 return (
                   <div
                     key={routerData.id}
-                    className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 hover: transition duration-300 group"
+                    className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-300 group"
                   >
                     {/* Router Header */}
                     <div className="p-6 border-b border-border">
@@ -750,7 +750,7 @@ export default function RouterPage() {
                     <div className="p-6">
                       <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.nasName')}</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.nasName')}</p>
                           <div className="flex items-center gap-2">
                             <code className="font-mono text-sm text-foreground">{routerData.nasname}</code>
                             <button
@@ -762,27 +762,27 @@ export default function RouterPage() {
                           </div>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.shortName')}</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.shortName')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.shortname}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('common.type')}</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('common.type')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.type}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">Auth Mode</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">Auth Mode</p>
                           <p className="font-mono text-sm text-foreground">{routerData.authMode || 'radius'}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiPort')}</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.apiPort')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.port}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.radiusPort')}</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.radiusPort')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.ports}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.radiusSecret')}</p>
+                          <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.radiusSecret')}</p>
                           <div className="flex items-center gap-2">
                             <code className="font-mono text-sm text-foreground">{'*'.repeat(8)}</code>
                             <button
@@ -800,13 +800,13 @@ export default function RouterPage() {
                         <div className="mt-4 pt-4 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {status.identity && (
                             <div>
-                              <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.routerIdentityLabel')}</p>
+                              <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.routerIdentityLabel')}</p>
                               <p className="font-mono text-sm text-foreground">{status.identity}</p>
                             </div>
                           )}
                           {status.uptime && (
                             <div>
-                              <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.uptimeLabel')}</p>
+                              <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.uptimeLabel')}</p>
                               <p className="font-mono text-sm text-foreground">{status.uptime}</p>
                             </div>
                           )}
@@ -1069,7 +1069,7 @@ export default function RouterPage() {
                         type="button"
                         onClick={handleTestConnection}
                         disabled={testing}
-                        className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-lg hover: transition disabled:opacity-50 text-sm"
+                        className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-lg transition disabled:opacity-50 text-sm"
                       >
                         {testing ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
                         {testing ? t('network.testing') : t('common.test')}
@@ -1103,7 +1103,7 @@ export default function RouterPage() {
                   <button
                     type="submit"
                     disabled={creating}
-                    className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition disabled:opacity-50"
+                    className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition disabled:opacity-50"
                   >
                     {creating ? t('common.saving') : (editingRouter ? t('network.updateRouter') : t('network.addRouter'))}
                   </button>

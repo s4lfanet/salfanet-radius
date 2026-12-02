@@ -140,7 +140,7 @@ export default function CloudflareTunnelPage() {
       <div className="relative z-10 space-y-6 max-w-3xl">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Cloud className="w-6 h-6 text-brand-500 dark:text-brand-500" />
             Cloudflare Tunnel
           </h1>

@@ -255,7 +255,7 @@ export default function ParameterConfigPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <Settings2 className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop-" />
               {t('genieacs.paramConfigTitle')}
             </h1>
@@ -344,7 +344,7 @@ export default function ParameterConfigPage() {
             <Loader2 className="w-5 h-5 animate-spin text-brand-500 dark:text-brand-500 dark:drop-" />
           </div>
         ) : (
-          <div className="bg-card rounded-lg border border-border">
+          <div className="ao-card">
             <div className="p-4 space-y-6">
               {Object.entries(groupedConfigs).map(([section, sectionConfigs]) => (
                 <div key={section} className="space-y-3">

@@ -915,7 +915,7 @@ ${vpnCmd}
                   <div className="p-2.5 bg-gradient-to-br from-brand-500 to-primary rounded-xl  flex items-center justify-center">
                     <Users className="w-6 h-6 text-white" />
                   </div>
-                  <h1 className="text-3xl lg:text-4xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">
+                  <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
                     {t('network.vpnClientManagement')}
                   </h1>
                 </div>
@@ -928,7 +928,7 @@ ${vpnCmd}
                   setFormData({ name: '', description: '', vpnServerId: '', vpnType: 'l2tp', customVpnIp: '', localNetworks: '' })
                   setShowModal(true)
                 }}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition duration-300 transform hover:scale-105"
+                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addVpnClient')}
@@ -1235,7 +1235,7 @@ ${vpnCmd}
                   setFormData({ name: '', description: '', vpnServerId: '', vpnType: 'l2tp', customVpnIp: '', localNetworks: '' })
                   setShowModal(true)
                 }}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstVpnClient')}
@@ -1246,7 +1246,7 @@ ${vpnCmd}
               {clients.map((client) => (
                 <div
                   key={client.id}
-                  className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 hover: transition duration-300 group"
+                  className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition duration-300 group"
                 >
                   <div className="p-6">
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
@@ -1265,13 +1265,13 @@ ${vpnCmd}
 
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
                           <div>
-                            <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnServer')}</p>
+                            <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.vpnServer')}</p>
                             <p className="font-medium text-foreground text-sm">
                               {resolveServer(client.vpnServerId)?.name || 'N/A'}
                             </p>
                           </div>
                           <div>
-                            <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnIp')}</p>
+                            <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.vpnIp')}</p>
                             {editingIpClientId === client.id ? (
                               <div className="flex items-center gap-1.5">
                                 <input
@@ -1313,13 +1313,13 @@ ${vpnCmd}
                             )}
                           </div>
                           <div>
-                            <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.username')}</p>
+                            <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.username')}</p>
                             <p className="font-mono text-foreground text-sm">{client.username}</p>
                           </div>
                           {client.winboxPort && (
                             <div>
-                              <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.winboxRemote')}</p>
-                              <p className="font-mono text-brand-500 text-sm drop-">
+                              <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.winboxRemote')}</p>
+                              <p className="font-mono text-brand-500 text-sm">
                                 {resolveServer(client.vpnServerId)?.host}:{client.winboxPort}
                               </p>
                             </div>
@@ -1618,7 +1618,7 @@ ${vpnCmd}
                   <button
                     type="submit"
                     disabled={creating}
-                    className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl hover: transition disabled:opacity-50"
+                    className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition disabled:opacity-50"
                   >
                     {creating ? t('common.creating') : t('network.createClient')}
                   </button>
@@ -1643,36 +1643,36 @@ ${vpnCmd}
                 {/* Credentials Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-5 bg-gradient-to-br from-primary/10 to-brand-500/10 border border-border rounded-xl">
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnServer')}</p>
+                    <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.vpnServer')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.server}</p>
                   </div>
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.vpnIp')}</p>
+                    <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.vpnIp')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.vpnIp}</p>
                   </div>
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.username')}</p>
+                    <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.username')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.username}</p>
                   </div>
                   <div>
-                    <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.password')}</p>
+                    <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.password')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.password}</p>
                   </div>
                   {credentials.winboxRemote && (
                     <div>
-                      <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.winboxRemote')}</p>
-                      <p className="font-mono text-sm text-brand-500 drop-">{credentials.winboxRemote}</p>
+                      <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.winboxRemote')}</p>
+                      <p className="font-mono text-sm text-brand-500">{credentials.winboxRemote}</p>
                     </div>
                   )}
                   {credentials.apiUsername && (
                     <div>
-                      <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiUsername')}</p>
+                      <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.apiUsername')}</p>
                       <p className="font-mono text-sm text-green-600 dark:text-green-400">{credentials.apiUsername}</p>
                     </div>
                   )}
                   {credentials.apiPassword && (
                     <div>
-                      <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiPassword')}</p>
+                      <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.apiPassword')}</p>
                       <p className="font-mono text-sm text-green-600 dark:text-green-400">{credentials.apiPassword}</p>
                     </div>
                   )}
@@ -1749,7 +1749,7 @@ ${vpnCmd}
                     </p>
                     <button
                       onClick={() => copyToClipboard(generateMikroTikScript())}
-                      className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-pink-500 text-white font-bold rounded-lg hover: transition text-sm"
+                      className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-pink-500 text-white font-bold rounded-lg transition text-sm"
                     >
                       <Copy className="w-4 h-4" />
                       {t('network.copyScript')}
@@ -1864,7 +1864,7 @@ ${vpnCmd}
                 <button
                   onClick={executeApplyRouting}
                   disabled={applyRoutingRunning}
-                  className="flex-1 px-4 py-2.5 text-sm font-bold bg-gradient-to-r from-brand-500 to-cyber-teal text-black rounded-xl hover: transition disabled:opacity-50"
+                  className="flex-1 px-4 py-2.5 text-sm font-bold bg-gradient-to-r from-brand-500 to-cyber-teal text-black rounded-xl transition disabled:opacity-50"
                 >
                   {applyRoutingRunning ? 'Menjalankan...' : 'Apply Routing'}
                 </button>

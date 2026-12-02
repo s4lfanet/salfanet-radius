@@ -320,7 +320,7 @@ export default function AgentPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <Users className="w-5 h-5 text-brand-500 dark:text-brand-500" />
               {t('agent.title')}
             </h1>
@@ -401,7 +401,7 @@ export default function AgentPage() {
             <div className="text-center py-8 text-muted-foreground"><Users className="w-8 h-8 mx-auto mb-2 opacity-40" /><p className="text-xs">{t('agent.noAgentsFound')}</p></div>
           ) : (
             agents.map((agent) => (
-              <div key={agent.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={agent.id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div className="flex items-center gap-2">
                     <input
@@ -480,18 +480,18 @@ export default function AgentPage() {
                       className="w-3.5 h-3.5 rounded border-border text-primary focus:ring-primary"
                     />
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.name')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('common.phone')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('agent.router')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.stockLabel')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">{t('hotspot.lastLoginLabel')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('agent.balance')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.name')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('common.phone')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('agent.router')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.stockLabel')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('hotspot.lastLoginLabel')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('agent.balance')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">
                     <div>{currentMonthName}</div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden xl:table-cell">{t('agent.allTime')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden xl:table-cell">{t('agent.allTime')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -676,7 +676,7 @@ export default function AgentPage() {
           <ModalBody className="space-y-4">
             <div className="bg-primary/10 rounded-lg p-3 border border-border">
               <p className="text-[11px] text-muted-foreground">{t('agent.currentBalance')}</p>
-              <p className="text-lg font-bold text-brand-500 drop-">{selectedAgentForBalance && formatCurrency(selectedAgentForBalance.balance)}</p>
+              <p className="text-lg font-bold text-brand-500">{selectedAgentForBalance && formatCurrency(selectedAgentForBalance.balance)}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" onClick={() => setBalanceType('add')} className={`px-3 py-2 rounded-lg border-2 text-xs font-medium transition ${balanceType === 'add' ? 'border-green-500 bg-green-500/10 text-green-500 ' : 'border-border hover:border-green-500/50'}`}>

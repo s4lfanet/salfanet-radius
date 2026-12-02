@@ -681,7 +681,7 @@ export default function HotspotVoucherPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop-">{t('hotspot.title')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.title')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('hotspot.generateVoucher')}</p>
         </div>
         <div className="flex gap-1.5 flex-wrap">
@@ -897,25 +897,25 @@ export default function HotspotVoucherPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition relative">
-          <div className="flex items-center justify-between"><div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.total}</p></div><Ticket className="h-6 w-6 text-brand-500 drop-" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.total}</p></div><Ticket className="h-6 w-6 text-brand-500" /></div>
           {isSSEConnected && <div className="absolute top-2 right-2" title="Real-time updates active"><Wifi className="h-3 w-3 text-green-600 dark:text-green-400 animate-pulse" /></div>}
         </div>
-        <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition">
-          <div className="flex items-center justify-between"><div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('hotspot.waiting')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.waiting}</p></div><Ticket className="h-6 w-6 text-amber-400 drop-" /></div>
+        <div className="ao-card p-3">
+          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.waiting')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.waiting}</p></div><Ticket className="h-6 w-6 text-amber-400" /></div>
         </div>
-        <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition">
-          <div className="flex items-center justify-between"><div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('hotspot.active')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.active}</p></div><Ticket className="h-6 w-6 text-green-600 dark:text-green-400 drop-" /></div>
+        <div className="ao-card p-3">
+          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.active')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.active}</p></div><Ticket className="h-6 w-6 text-green-600 dark:text-green-400" /></div>
         </div>
-        <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition">
-          <div className="flex items-center justify-between"><div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('hotspot.expired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.expired}</p></div><Ticket className="h-6 w-6 text-red-600 dark:text-red-400 drop-shadow-md shadow-red-500/40" /></div>
+        <div className="ao-card p-3">
+          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.expired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.expired}</p></div><Ticket className="h-6 w-6 text-red-600 dark:text-red-400 drop-shadow-md shadow-red-500/40" /></div>
         </div>
         <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition col-span-2 sm:col-span-1">
-          <div className="flex items-center justify-between"><div><p className="text-xs text-brand-500 uppercase tracking-wide">{t('common.total')} {t('common.price')}</p><p className="text-xl font-bold text-foreground drop-shadow-none mt-1">{formatCurrency(stats.totalValue)}</p></div><Ticket className="h-6 w-6 text-pink-500 drop-" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')} {t('common.price')}</p><p className="text-xl font-bold text-foreground drop-shadow-none mt-1">{formatCurrency(stats.totalValue)}</p></div><Ticket className="h-6 w-6 text-pink-500" /></div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="bg-card rounded-lg border border-border p-3">
+      <div className="ao-card p-3">
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
           <div className="relative col-span-2 sm:col-span-1">
             <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
@@ -931,7 +931,7 @@ export default function HotspotVoucherPage() {
       </div>
 
       {/* Vouchers Table */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         <div className="px-3 py-2 border-b border-border flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-medium">{t('nav.voucher')} ({vouchers.length})</span>
           <div className="flex gap-1 flex-wrap">

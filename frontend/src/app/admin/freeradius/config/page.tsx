@@ -155,7 +155,7 @@ export default function RadiusConfigPage() {
         <div className="space-y-6 h-[calc(100vh-8rem)] flex flex-col">
             {/* Header */}
             <div className="flex-shrink-0">
-                <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
                     <Settings className="w-6 h-6 text-primary" />
                     {t('radius.configTitle')}
                 </h1>

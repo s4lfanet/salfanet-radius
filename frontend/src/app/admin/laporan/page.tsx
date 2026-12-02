@@ -215,8 +215,8 @@ export default function LaporanPage() {
       {/* ── Header ── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-3">
-            <BarChart3 className="w-7 h-7 text-brand-500 drop-" />
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <BarChart3 className="w-7 h-7 text-brand-500" />
             {t('laporan.title')}
           </h1>
           <p className="text-sm text-slate-400 mt-1">{t('laporan.subtitle')}</p>
@@ -310,7 +310,7 @@ export default function LaporanPage() {
           <button
             onClick={fetchData}
             disabled={loading}
-            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-[#9b10d4] text-white text-sm font-bold rounded-xl hover: disabled:opacity-50 transition"
+            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-[#9b10d4] text-white text-sm font-bold rounded-xl disabled:opacity-50 transition"
           >
             {loading
               ? <><Loader2 className="w-4 h-4 animate-spin" />{t('laporan.loading')}</>
@@ -323,7 +323,7 @@ export default function LaporanPage() {
               <button
                 onClick={exportExcel}
                 disabled={exporting !== null}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white text-sm font-bold rounded-xl hover: disabled:opacity-50 transition"
+                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white text-sm font-bold rounded-xl disabled:opacity-50 transition"
               >
                 {exporting === 'excel'
                   ? <><Loader2 className="w-4 h-4 animate-spin" />{t('laporan.exporting')}</>
@@ -334,7 +334,7 @@ export default function LaporanPage() {
               <button
                 onClick={exportPdf}
                 disabled={exporting !== null}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-rose-600 to-rose-700 text-white text-sm font-bold rounded-xl hover: disabled:opacity-50 transition"
+                className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-rose-600 to-rose-700 text-white text-sm font-bold rounded-xl disabled:opacity-50 transition"
               >
                 {exporting === 'pdf'
                   ? <><Loader2 className="w-4 h-4 animate-spin" />{t('laporan.exporting')}</>
@@ -409,7 +409,7 @@ export default function LaporanPage() {
               <thead>
                 <tr className="bg-muted/50 dark:bg-slate-900/60">
                   {previewColumns.map((col) => (
-                    <th key={col} className="px-4 py-3 text-left text-xs font-bold text-brand-500 uppercase tracking-wide whitespace-nowrap border-b border-slate-700/50">
+                    <th key={col} className="px-4 py-3 text-left text-xs font-bold text-brand-500 whitespace-nowrap border-b border-slate-700/50">
                       {col}
                     </th>
                   ))}

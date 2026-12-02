@@ -28,7 +28,7 @@ export default function GuideHubPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Pusat Panduan</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Pusat Panduan</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Urutan menyiapkan Salfanet Radius dari awal, dan cara memakai setiap halaman. Panduan halaman yang sedang dibuka juga
           bisa dibuka dari tombol Panduan di bilah atas.

@@ -183,7 +183,7 @@ export default function BiayaOperasionalPage() {
     <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold text-foreground sm:text-2xl">Biaya Operasional</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Biaya Operasional</h1>
           <p className="mt-1 text-sm text-muted-foreground">Pengeluaran yang dibayar dari pendapatan: bandwidth, gaji, alat, sewa, dan lainnya.</p>
         </div>
         <div className="flex flex-wrap items-end gap-2">

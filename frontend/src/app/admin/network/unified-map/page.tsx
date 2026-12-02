@@ -165,7 +165,7 @@ export default function UnifiedMapPage() {
       {/* Page Header */}
       <div className="bg-card border-b border-border px-4 py-3 shrink-0 flex items-center gap-3">
         <div className="flex-1 min-w-0">
-          <h1 className="salfanet-page-title truncate">{t('network.unifiedMap.title')}</h1>
+          <h1 className="salfanet-page-title truncate text-foreground tracking-tight">{t('network.unifiedMap.title')}</h1>
           <p className="hidden sm:block text-muted-foreground mt-0.5 text-sm">{t('network.unifiedMap.subtitle')}</p>
         </div>
       </div>

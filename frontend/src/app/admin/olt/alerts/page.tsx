@@ -120,7 +120,7 @@ export default function OLTAlertsPage() {
             </button>
           </Link>
           <div>
-            <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 tracking-tight">
               <AlertCircle className="h-5 w-5 text-red-500" />
               OLT Alerts
             </h1>
@@ -157,24 +157,24 @@ export default function OLTAlertsPage() {
         <div className={`rounded-lg border p-3 ${
           criticalCount > 0 ? 'bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-800' : 'bg-card border-slate-200 dark:border-slate-800'
         }`}>
-          <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">Critical</p>
+          <p className="text-xs font-medium text-muted-foreground">Critical</p>
           <p className={`text-2xl font-bold ${criticalCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-foreground'}`}>{criticalCount}</p>
           <p className="text-[11px] text-slate-400">Aktif</p>
         </div>
         <div className={`rounded-lg border p-3 ${
           warningCount > 0 ? 'bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800' : 'bg-card border-slate-200 dark:border-slate-800'
         }`}>
-          <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">Warning</p>
+          <p className="text-xs font-medium text-muted-foreground">Warning</p>
           <p className={`text-2xl font-bold ${warningCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}`}>{warningCount}</p>
           <p className="text-[11px] text-slate-400">Aktif</p>
         </div>
         <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
-          <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">Total</p>
+          <p className="text-xs font-medium text-muted-foreground">Total</p>
           <p className="text-2xl font-bold text-slate-800 dark:text-slate-100">{alerts.length}</p>
           <p className="text-[11px] text-slate-400">Semua waktu</p>
         </div>
         <div className="bg-card rounded-lg border border-slate-200 dark:border-slate-800 p-3">
-          <p className="text-[11px] text-slate-500 uppercase font-medium tracking-wide">Resolved</p>
+          <p className="text-xs font-medium text-muted-foreground">Resolved</p>
           <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{resolvedCount}</p>
           <p className="text-[11px] text-slate-400">Selesai</p>
         </div>

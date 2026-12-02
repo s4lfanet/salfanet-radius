@@ -92,7 +92,7 @@ export default function BankAccountsPage() {
         <div className="space-y-3">
           {/* Header */}
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <Building2 className="w-6 h-6 text-brand-500" />
               <span>{t('settings.bankAccountsTitle') || 'Rekening Bank'}</span>
             </h1>
@@ -102,7 +102,7 @@ export default function BankAccountsPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="bg-card rounded-lg border border-border p-3">
+          <form onSubmit={handleSubmit} className="ao-card p-3">
             <div className="space-y-4">
               {bankAccounts.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">

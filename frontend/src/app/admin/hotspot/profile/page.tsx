@@ -366,7 +366,7 @@ export default function HotspotProfilePage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <Ticket className="w-5 h-5 text-brand-500" />
               {t('hotspot.profiles')}
             </h1>
@@ -438,7 +438,7 @@ export default function HotspotProfilePage() {
             <div className="text-center py-8 text-muted-foreground"><Wifi className="w-8 h-8 mx-auto mb-2 opacity-40" /><p className="text-xs">{t('hotspot.noProfiles')}</p></div>
           ) : (
             profiles.map((profile) => (
-              <div key={profile.id} className="bg-card rounded-xl border border-border p-3">
+              <div key={profile.id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div>
                     <div className="font-medium text-sm text-foreground">{profile.name}</div>
@@ -498,15 +498,15 @@ export default function HotspotProfilePage() {
             <table className="w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.profile')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.speed')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.validity')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">Kuota</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">Durasi</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('hotspot.costPrice')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.sellingPrice')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.profile')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.speed')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.validity')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Kuota</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Durasi</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('hotspot.costPrice')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.sellingPrice')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -600,7 +600,7 @@ export default function HotspotProfilePage() {
                   </div>
                   <div className="bg-green-500/10 p-2 rounded-lg border border-green-500/30">
                     <div className="text-[11px] text-muted-foreground">{t('hotspot.sellingPrice')}</div>
-                    <div className="text-base font-bold text-green-500 drop-">{formatCurrency(sellingPrice)}</div>
+                    <div className="text-base font-bold text-green-500">{formatCurrency(sellingPrice)}</div>
                   </div>
                   <div>
                     <ModalLabel>{t('hotspot.groupProfile')}</ModalLabel>

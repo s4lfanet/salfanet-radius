@@ -124,7 +124,7 @@ export default function WhatsAppHistoryPage() {
         <div className="max-w-7xl mx-auto space-y-3">
           {/* Header */}
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -135,7 +135,7 @@ export default function WhatsAppHistoryPage() {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 bg-primary/20 dark:bg-blue-900/30 rounded">
                   <svg className="w-3.5 h-3.5 text-primary dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -148,7 +148,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 bg-success/20 dark:bg-green-900/30 rounded">
                   <svg className="w-3.5 h-3.5 text-success dark:text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,7 +161,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 bg-destructive/20 dark:bg-red-900/30 rounded">
                   <svg className="w-3.5 h-3.5 text-destructive dark:text-destructive" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,7 +174,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-card rounded-lg border border-border p-2">
+            <div className="ao-card p-2">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 bg-accent/20 dark:bg-purple-900/30 rounded">
                   <svg className="w-3.5 h-3.5 text-accent dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -190,7 +190,7 @@ export default function WhatsAppHistoryPage() {
           </div>
 
           {/* Filters */}
-          <div className="bg-card rounded-lg border border-border p-3">
+          <div className="ao-card p-3">
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex gap-1">
                 {['all', 'sent', 'failed'].map((status) => (
@@ -228,7 +228,7 @@ export default function WhatsAppHistoryPage() {
           </div>
 
           {/* History Table */}
-          <div className="bg-card rounded-lg border border-border overflow-hidden">
+          <div className="ao-card overflow-hidden">
             {loading ? (
               <div className="flex items-center justify-center py-12">
                 <div className="w-6 h-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
@@ -245,7 +245,7 @@ export default function WhatsAppHistoryPage() {
                 {/* Mobile Card View */}
                 <div className="block md:hidden space-y-3 p-3">
                   {history.map((item) => (
-                    <div key={item.id} className="bg-card rounded-xl border border-border p-3">
+                    <div key={item.id} className="ao-card p-3">
                       <div className="flex items-center justify-between mb-2 min-w-0">
                         <span className="text-xs font-mono text-foreground">{item.phone}</span>
                         {item.status === 'sent' ? (
@@ -304,12 +304,12 @@ export default function WhatsAppHistoryPage() {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-border bg-background/50">
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase tracking-wide">{t('common.time')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase tracking-wide">{t('whatsapp.number')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase tracking-wide hidden md:table-cell">{t('whatsapp.message')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase tracking-wide hidden sm:table-cell">{t('whatsapp.provider')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase tracking-wide">{t('common.status')}</th>
-                        <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground uppercase tracking-wide">{t('common.action')}</th>
+                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.time')}</th>
+                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('whatsapp.number')}</th>
+                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden md:table-cell">{t('whatsapp.message')}</th>
+                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden sm:table-cell">{t('whatsapp.provider')}</th>
+                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.status')}</th>
+                        <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.action')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">

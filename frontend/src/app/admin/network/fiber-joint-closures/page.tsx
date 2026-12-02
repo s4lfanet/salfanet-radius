@@ -207,7 +207,7 @@ export default function FiberJointClosuresPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <Link2 className="h-6 w-6 text-primary" />
             {t('network.jointClosure.title') || 'Joint Closure Management'}
           </h1>
@@ -269,7 +269,7 @@ export default function FiberJointClosuresPage() {
           { label: t('network.tracing.maintenance') || 'Maintenance', value: jointClosures.filter(j => j.status === 'maintenance').length, color: 'text-yellow-600' },
           { label: t('network.tracing.damaged') || 'Damaged', value: jointClosures.filter(j => j.status === 'damaged').length, color: 'text-red-600' },
         ].map(({ label, value, color }) => (
-          <div key={label} className="bg-card rounded-lg border border-border p-4">
+          <div key={label} className="ao-card p-4">
             <p className={`text-2xl font-bold ${color}`}>{value}</p>
             <p className="text-sm text-muted-foreground">{label}</p>
           </div>
@@ -277,7 +277,7 @@ export default function FiberJointClosuresPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {loading ? (
           <div className="text-center py-12">
             <RefreshCcw className="h-8 w-8 animate-spin text-primary mx-auto mb-2" />
@@ -305,19 +305,19 @@ export default function FiberJointClosuresPage() {
             <table className="w-full">
               <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-border">
                 <tr>
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground">
                     {t('network.jointClosure.code') || 'Code'} / {t('network.jointClosure.name') || 'Name'}
                   </th>
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide hidden sm:table-cell">
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground hidden sm:table-cell">
                     {t('network.jointClosure.type') || 'Type'}
                   </th>
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide hidden md:table-cell">
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground hidden md:table-cell">
                     {t('network.jointClosure.fiberCount') || 'Fibers'}
                   </th>
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground">
                     {t('common.status') || 'Status'}
                   </th>
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide hidden md:table-cell">
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground hidden md:table-cell">
                     {t('network.jointClosure.location') || 'Location'}
                   </th>
                   <th className="py-3 px-4" />

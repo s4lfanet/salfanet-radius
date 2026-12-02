@@ -176,7 +176,7 @@ export default function GenieACSTasksPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-3">
       {/* Header */}
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 dark:drop- flex items-center gap-2">
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
           <ListTodo className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop-" />
           {t('genieacs.tasksTitle')}
         </h1>
@@ -236,7 +236,7 @@ export default function GenieACSTasksPage() {
       </div>
 
       {/* Tasks Table */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         {/* Search & Actions */}
         <div className="p-3 border-b border-border">
           <div className="flex gap-2">
@@ -296,7 +296,7 @@ export default function GenieACSTasksPage() {
             </div>
           ) : (
             filteredTasks.map((task) => (
-              <div key={task._id} className="bg-card rounded-xl border border-border p-3">
+              <div key={task._id} className="ao-card p-3">
                 <div className="flex items-start justify-between mb-2 min-w-0">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-foreground truncate">{getTaskNameLabel(task.name)}</p>
@@ -353,13 +353,13 @@ export default function GenieACSTasksPage() {
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border bg-muted">
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('genieacs.taskId')}</th>
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('genieacs.device')}</th>
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('genieacs.taskName')}</th>
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('genieacs.timestamp')}</th>
-                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('genieacs.retries')}</th>
-                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('common.status')}</th>
-                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground uppercase">{t('common.actions')}</th>
+                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.taskId')}</th>
+                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.device')}</th>
+                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.taskName')}</th>
+                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.timestamp')}</th>
+                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.retries')}</th>
+                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
               </tr>
             </thead>
             <tbody>

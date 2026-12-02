@@ -115,7 +115,7 @@ export default function InstallersPage() {
     <div className="space-y-4 pb-8">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <HardHat className="w-5 h-5 text-muted-foreground" />
             Instalatur
           </h1>

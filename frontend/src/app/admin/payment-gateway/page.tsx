@@ -329,7 +329,7 @@ export default function PaymentGatewayPage() {
         <div className="flex items-center gap-2">
           <CreditCard className="w-5 h-5" />
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold">{t('paymentGateway.title')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('paymentGateway.title')}</h1>
             <p className="text-sm text-white/80 mt-1">{t('paymentGateway.subtitle')}</p>
           </div>
         </div>
@@ -358,7 +358,7 @@ export default function PaymentGatewayPage() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-card rounded-lg border border-border overflow-hidden">
+      <div className="ao-card overflow-hidden">
         <div className="flex border-b border-border overflow-x-auto">
           {[
             { id: 'logs', label: t('paymentGateway.webhookLogs'), icon: List },
@@ -435,7 +435,7 @@ export default function PaymentGatewayPage() {
                   <div className="text-center py-6 text-muted-foreground text-xs">{t('paymentGateway.noLogs')}</div>
                 ) : (
                   webhookLogs.map((log) => (
-                    <div key={log.id} className="bg-card rounded-xl border border-border p-3">
+                    <div key={log.id} className="ao-card p-3">
                       <div className="flex items-start justify-between mb-2 min-w-0">
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-mono text-foreground truncate">{log.orderId}</p>
@@ -469,13 +469,13 @@ export default function PaymentGatewayPage() {
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase">{t('common.time')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase">{t('paymentGateway.gatewayLabel')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase">{t('paymentGateway.orderIdLabel')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase">{t('common.status')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase hidden md:table-cell">{t('common.amount')}</th>
-                      <th className="text-center py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase">{t('paymentGateway.result')}</th>
-                      <th className="text-right py-1.5 px-2 text-[11px] font-semibold text-muted-foreground uppercase">{t('common.action')}</th>
+                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.time')}</th>
+                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('paymentGateway.gatewayLabel')}</th>
+                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('paymentGateway.orderIdLabel')}</th>
+                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('common.amount')}</th>
+                      <th className="text-center py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('paymentGateway.result')}</th>
+                      <th className="text-right py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.action')}</th>
                     </tr>
                   </thead>
                   <tbody>

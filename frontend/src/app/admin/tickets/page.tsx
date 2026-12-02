@@ -286,7 +286,7 @@ export default function AdminTicketsPage() {
     <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold text-foreground sm:text-2xl">{t('ticket.tickets')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('ticket.tickets')}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             {t('ticket.manageAllTickets')}
             {stats && <> · {stats.total} tiket</>}
@@ -740,7 +740,7 @@ export default function AdminTicketsPage() {
                   <button onClick={() => !dispatchLoading && setShowDispatch(false)} disabled={dispatchLoading} className="flex-1 py-2.5 text-sm font-semibold bg-muted text-foreground border border-border rounded-xl hover:bg-muted/80 transition disabled:opacity-50">
                     Batal
                   </button>
-                  <button onClick={handleDispatch} disabled={dispatchLoading} className="flex-[2] py-2.5 text-sm font-semibold bg-gradient-to-r from-primary to-[#9b10d6] text-white rounded-xl  hover: transition disabled:opacity-50 flex items-center justify-center gap-2">
+                  <button onClick={handleDispatch} disabled={dispatchLoading} className="flex-[2] py-2.5 text-sm font-semibold bg-gradient-to-r from-primary to-[#9b10d6] text-white rounded-xl  transition disabled:opacity-50 flex items-center justify-center gap-2">
                     {dispatchLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                     {dispatchLoading ? 'Mengirim...' : `Kirim ke ${dispatchData?.technicians.length ?? 0} Teknisi`}
                   </button>

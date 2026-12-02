@@ -204,7 +204,7 @@ export default function FreeRADIUSBackupPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                    <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
                         <Archive className="w-6 h-6 text-primary" />
                         Backup & Restore FreeRADIUS
                     </h1>
@@ -248,7 +248,7 @@ export default function FreeRADIUSBackupPage() {
             </div>
 
             {/* Backup List */}
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
+            <div className="ao-card overflow-hidden">
                 <div className="px-4 py-3 border-b border-border bg-muted/20 flex items-center justify-between">
                     <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
                         <Archive className="w-4 h-4 text-primary" />
@@ -317,7 +317,7 @@ export default function FreeRADIUSBackupPage() {
             )}
 
             {/* Restore from other VPS - Upload section */}
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
+            <div className="ao-card overflow-hidden">
                 <div className="px-4 py-3 border-b border-border bg-muted/20 flex items-center gap-2">
                     <Server className="w-4 h-4 text-primary" />
                     <h2 className="text-sm font-semibold text-foreground">Restore dari VPS lain</h2>
@@ -368,7 +368,7 @@ export default function FreeRADIUSBackupPage() {
             </div>
 
             {/* Backup Log */}
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
+            <div className="ao-card overflow-hidden">
                 <div className="px-4 py-3 border-b border-border bg-muted/20 flex items-center justify-between">
                     <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
                         <Terminal className="w-4 h-4 text-primary" />
