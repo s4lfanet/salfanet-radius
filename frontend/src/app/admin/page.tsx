@@ -335,17 +335,17 @@ export default function AdminDashboard() {
       </section>
 
       {/* Key metrics */}
-      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
-        <StatCard title={t('dashboard.totalPppoeUsers')} value={stats?.totalPppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Users />} tone="blue" href="/admin/pppoe/users" loading={loading} hint="Semua pelanggan PPPoE" />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
+        <StatCard title="Total Pelanggan" value={stats?.totalPppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Users />} tone="blue" href="/admin/pppoe/users" loading={loading} hint="Semua pelanggan PPPoE" />
         <StatCard title="Pelanggan Aktif" value={stats?.activePppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Wifi />} tone="emerald" loading={loading} hint="Status PPPoE aktif" />
         <StatCard title="Tagihan Belum Dibayar" value={stats?.unpaidInvoicesCount.toLocaleString('id-ID') ?? '—'} icon={<Receipt />} tone="red" href="/admin/invoices" loading={loading} hint="Pending dan lewat jatuh tempo" />
-        <StatCard title="Pendapatan" value={stats ? fmtIDR(totalMonthRevenue) : '—'} icon={<TrendingUp />} tone="violet" loading={loading} hint={`Invoice + voucher · ${period}`} />
-        <StatCard title="Registrasi Menunggu" value={stats?.newRegistrations.toLocaleString('id-ID') ?? '—'} icon={<UserPlus />} tone="amber" href="/admin/pppoe/registrations" loading={loading} hint="Registrasi online baru" className="min-[420px]:col-span-2 lg:col-span-1" />
+        <StatCard title="Pendapatan" value={stats ? fmtIDR(totalMonthRevenue) : '—'} icon={<TrendingUp />} tone="violet" loading={loading} hint={`Invoice + voucher · ${period}`} className="order-last col-span-2 lg:order-none lg:col-span-1" />
+        <StatCard title="Registrasi Menunggu" value={stats?.newRegistrations.toLocaleString('id-ID') ?? '—'} icon={<UserPlus />} tone="amber" href="/admin/pppoe/registrations" loading={loading} hint="Registrasi online baru" />
       </div>
 
       {/* Secondary metrics */}
       {stats && (
-        <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
           <MiniStat label={t('dashboard.activePppoeSessions')} value={stats.activeSessionsPPPoE.toLocaleString('id-ID')} icon={<Activity />} tone="sky" href="/admin/sessions/pppoe" />
           <MiniStat label={t('dashboard.activeHotspotSessions')} value={stats.activeSessionsHotspot.toLocaleString('id-ID')} icon={<Wifi />} tone="sky" href="/admin/sessions/hotspot" />
           <MiniStat label={t('dashboard.unusedVouchers')} value={stats.unusedVouchers.toLocaleString('id-ID')} icon={<Ticket />} tone="blue" />
@@ -388,7 +388,7 @@ export default function AdminDashboard() {
         </SectionCard>
       </div>
 
-      {/* Network + payments + quick actions */}
+      {/* Network + payments + due soon */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
         <SectionCard title="Ringkasan Jaringan" description="Kondisi layanan dari data sesi dan RADIUS" icon={<Network />} tone="sky">
           <ul className="divide-y divide-border">
@@ -460,20 +460,8 @@ export default function AdminDashboard() {
           )}
         </SectionCard>
 
-        <SectionCard title="Aksi Cepat" description="Menu yang sering dipakai" icon={<Zap />} tone="amber" className="lg:col-span-2 xl:col-span-1">
-          {visibleActions.length === 0 ? (
-            <EmptyState compact icon={<Zap />} title="Belum ada aksi untuk akun ini" />
-          ) : (
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
-              {visibleActions.map((a) => <QuickActionCard key={a.href} label={a.label} href={a.href} icon={a.icon} tone={a.tone} />)}
-            </div>
-          )}
-        </SectionCard>
-      </div>
-
-      {/* Due soon + agent sales */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <SectionCard
+          className="lg:col-span-2 xl:col-span-1"
           title="Perlu Tindakan"
           description={stats?.upcomingInvoices?.length ? `${stats.upcomingInvoices.length} pelanggan (H-7 s/d jatuh tempo)` : 'Pelanggan dengan tagihan mendekati jatuh tempo'}
           icon={<CalendarClock />}
@@ -508,6 +496,21 @@ export default function AdminDashboard() {
             </ul>
           )}
         </SectionCard>
+      </div>
+
+      {/* Quick actions */}
+        <SectionCard title="Aksi Cepat" description="Menu yang sering dipakai" icon={<Zap />} tone="amber">
+          {visibleActions.length === 0 ? (
+            <EmptyState compact icon={<Zap />} title="Belum ada aksi untuk akun ini" />
+          ) : (
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-8">
+              {visibleActions.map((a) => <QuickActionCard key={a.href} label={a.label} href={a.href} icon={a.icon} tone={a.tone} />)}
+            </div>
+          )}
+        </SectionCard>
+
+      {/* Agent sales + new customers */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
 
         <SectionCard
           title={t('dashboard.agentVoucherSales')}
@@ -538,51 +541,51 @@ export default function AdminDashboard() {
             </>
           )}
         </SectionCard>
+        <SectionCard
+          className="xl:col-span-2"
+          title={t('dashboard.newCustomers')}
+          description={periodLabel}
+          icon={<UserPlus />}
+          tone="blue"
+          action={<StatusPill tone="blue" dot={false}>{newCustomers.length} {t('dashboard.customers')}</StatusPill>}
+          bodyClassName="px-0 pb-0 sm:px-0 sm:pb-0"
+        >
+          {newCustomersLoading ? (
+            <div className="px-4 pb-4 sm:px-5"><SkeletonRows rows={3} /></div>
+          ) : newCustomers.length === 0 ? (
+            <EmptyState compact icon={<UserPlus />} title={t('dashboard.noNewCustomers')} />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="ao-table w-full text-left">
+                <thead>
+                  <tr className="border-y border-border">
+                    {[t('dashboard.customerName'), 'Username', t('dashboard.package'), 'Area', t('dashboard.registeredAt'), 'Status'].map((h) => (
+                      <th key={h} className="whitespace-nowrap px-4 py-2.5 sm:px-5">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {newCustomers.map((c) => {
+                    const key = c.status.toLowerCase();
+                    const tone: Tone = key === 'active' ? 'emerald' : key === 'isolated' || key === 'suspended' ? 'amber' : key === 'blocked' || key === 'stop' ? 'red' : 'slate';
+                    return (
+                      <tr key={c.id}>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-foreground sm:px-5">{c.name}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.username}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.profile?.name || '-'}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.area?.name || '-'}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-muted-foreground sm:px-5">{formatWIB(new Date(c.createdAt), 'dd MMM yyyy')}</td>
+                        <td className="whitespace-nowrap px-4 py-3 sm:px-5"><StatusPill tone={tone}>{STATUS_DISPLAY[key]?.label ?? c.status}</StatusPill></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </SectionCard>
       </div>
 
-      {/* New customers */}
-      <SectionCard
-        title={t('dashboard.newCustomers')}
-        description={periodLabel}
-        icon={<UserPlus />}
-        tone="blue"
-        action={<StatusPill tone="blue" dot={false}>{newCustomers.length} {t('dashboard.customers')}</StatusPill>}
-        bodyClassName="px-0 pb-0 sm:px-0 sm:pb-0"
-      >
-        {newCustomersLoading ? (
-          <div className="px-4 pb-4 sm:px-5"><SkeletonRows rows={3} /></div>
-        ) : newCustomers.length === 0 ? (
-          <EmptyState compact icon={<UserPlus />} title={t('dashboard.noNewCustomers')} />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="ao-table w-full text-left">
-              <thead>
-                <tr className="border-y border-border">
-                  {[t('dashboard.customerName'), 'Username', t('dashboard.package'), 'Area', t('dashboard.registeredAt'), 'Status'].map((h) => (
-                    <th key={h} className="whitespace-nowrap px-4 py-2.5 sm:px-5">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {newCustomers.map((c) => {
-                  const key = c.status.toLowerCase();
-                  const tone: Tone = key === 'active' ? 'emerald' : key === 'isolated' || key === 'suspended' ? 'amber' : key === 'blocked' || key === 'stop' ? 'red' : 'slate';
-                  return (
-                    <tr key={c.id}>
-                      <td className="whitespace-nowrap px-4 py-3 text-sm font-medium text-foreground sm:px-5">{c.name}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.username}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.profile?.name || '-'}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground sm:px-5">{c.area?.name || '-'}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-muted-foreground sm:px-5">{formatWIB(new Date(c.createdAt), 'dd MMM yyyy')}</td>
-                      <td className="whitespace-nowrap px-4 py-3 sm:px-5"><StatusPill tone={tone}>{STATUS_DISPLAY[key]?.label ?? c.status}</StatusPill></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </SectionCard>
     </div>
   );
 }

@@ -94,7 +94,7 @@ export default function TechnicianLoginPage() {
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={Wrench} />
 
           {/* Subtitle */}
-          <p className="text-center text-sm text-blue-600 dark:text-blue-400 font-semibold mb-6">
+          <p className="text-center text-sm text-primary dark:text-[#a5b4fc] font-semibold mb-6">
             Portal Teknisi
           </p>
 
@@ -107,8 +107,8 @@ export default function TechnicianLoginPage() {
           )}
 
           <form onSubmit={handleLogin} className="space-y-4">
-            <div className="flex rounded-lg overflow-hidden border border-gray-300 dark:border-slate-600 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-800/50 transition">
-              <div className="bg-blue-600 px-4 flex items-center justify-center flex-shrink-0">
+            <div className="flex rounded-xl overflow-hidden border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition">
+              <div className="bg-primary px-4 flex items-center justify-center flex-shrink-0">
                 <User className="w-5 h-5 text-white" />
               </div>
               <input
@@ -118,12 +118,12 @@ export default function TechnicianLoginPage() {
                 placeholder="Masukkan username"
                 required
                 autoComplete="username"
-                className="flex-1 px-4 py-3 text-sm bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+                className="flex-1 px-4 py-3 text-sm bg-card text-foreground placeholder:text-muted-foreground/70 focus:bg-card focus:outline-none transition-colors"
               />
             </div>
 
-            <div className="flex rounded-lg overflow-hidden border border-gray-300 dark:border-slate-600 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-800/50 transition">
-              <div className="bg-blue-600 px-4 flex items-center justify-center flex-shrink-0">
+            <div className="flex rounded-xl overflow-hidden border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition">
+              <div className="bg-primary px-4 flex items-center justify-center flex-shrink-0">
                 <Lock className="w-5 h-5 text-white" />
               </div>
               <input
@@ -133,7 +133,7 @@ export default function TechnicianLoginPage() {
                 placeholder="Masukkan password"
                 required
                 autoComplete="current-password"
-                className="flex-1 px-4 py-3 text-sm bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+                className="flex-1 px-4 py-3 text-sm bg-card text-foreground placeholder:text-muted-foreground/70 focus:bg-card focus:outline-none transition-colors"
               />
             </div>
 
@@ -157,12 +157,12 @@ export default function TechnicianLoginPage() {
 
       {/* -- Right Panel: Brand Info -- */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-blue-100/60 dark:bg-blue-900/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-56 h-56 bg-cyan-100/50 dark:bg-cyan-900/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-500 dark:text-blue-400">Portal Teknisi</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary dark:text-[#a5b4fc]">Portal Teknisi</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
             {companyName}
@@ -174,8 +174,8 @@ export default function TechnicianLoginPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
             <div className="bg-card rounded-2xl p-4 shadow-sm border border-border text-center">
-              <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center mx-auto mb-3">
-                <svg className="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+              <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                <svg className="w-5 h-5 text-primary dark:text-[#a5b4fc]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
               </div>
               <p className="text-sm font-bold text-foreground mb-1">Tiket Kerja</p>
               <p className="text-xs text-muted-foreground leading-snug">Terima &amp; selesaikan tiket gangguan</p>

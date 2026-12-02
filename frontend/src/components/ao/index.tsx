@@ -126,24 +126,22 @@ export function StatCard({
       <span aria-hidden className="ao-tone-watermark pointer-events-none absolute -bottom-3 -right-2">
         {React.cloneElement(icon, { className: 'h-20 w-20' })}
       </span>
-      <div className="relative flex items-start gap-3">
-        <span className="ao-tone-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+      <div className="relative flex items-center gap-3">
+        <span className="ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10">
           {React.cloneElement(icon, { className: 'h-5 w-5' })}
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-muted-foreground" title={title}>{title}</p>
-          {loading ? (
-            <span className="mt-1.5 block h-7 w-24 animate-pulse rounded-md bg-muted" />
-          ) : (
-            <p className="mt-0.5 truncate text-[1.375rem] font-bold leading-tight tabular-nums text-foreground sm:text-2xl">{value}</p>
-          )}
-        </div>
+        <p className="min-w-0 flex-1 line-clamp-2 text-[13px] font-medium leading-snug text-muted-foreground" title={title}>{title}</p>
       </div>
-      {hint && <p className="relative mt-3 truncate text-xs text-muted-foreground">{hint}</p>}
+      {loading ? (
+        <span className="relative mt-3 block h-7 w-28 animate-pulse rounded-md bg-muted" />
+      ) : (
+        <p className="relative mt-3 truncate text-lg font-bold leading-tight tabular-nums text-foreground sm:text-xl 2xl:text-2xl" title={typeof value === 'string' ? value : undefined}>{value}</p>
+      )}
+      {hint && <p className="relative mt-1 truncate text-xs text-muted-foreground">{hint}</p>}
     </>
   );
   const cls = cn(
-    'ao-stat relative flex min-h-[112px] flex-col justify-between overflow-hidden rounded-[18px] p-4 shadow-[var(--ao-shadow-sm)] transition-[box-shadow,border-color] duration-200',
+    'ao-stat relative flex min-h-[124px] flex-col overflow-hidden rounded-[18px] p-4 shadow-[var(--ao-shadow-sm)] transition-[box-shadow,border-color] duration-200',
     toneClass[tone],
     href && 'hover:shadow-[var(--ao-shadow-md)] ao-focus',
     className,

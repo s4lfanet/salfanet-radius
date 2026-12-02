@@ -58,6 +58,7 @@ interface BaseChartProps {
 // Currency formatter
 const formatCurrency = (value: number) => {
   if (value >= 1000000000) return `${(value / 1000000000).toFixed(1)}M`;
+  if (value >= 10000000) return `${Math.round(value / 1000000)}Jt`;
   if (value >= 1000000) return `${(value / 1000000).toFixed(1)}Jt`;
   if (value >= 1000) return `${(value / 1000).toFixed(0)}K`;
   return value.toString();
@@ -412,7 +413,7 @@ export function RevenueTrendChart({
 
   return (
     <ResponsiveContainer width="100%" height={h}>
-      <AreaChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+      <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
         <defs>
           {series.map((s) => (
             <linearGradient key={s.key} id={`ao-fill-${s.key}`} x1="0" y1="0" x2="0" y2="1">
@@ -423,7 +424,7 @@ export function RevenueTrendChart({
         </defs>
         <CartesianGrid strokeDasharray="4 4" stroke={GRID_STROKE} vertical={false} />
         <XAxis dataKey={xKey} tick={AXIS_TICK} tickLine={false} axisLine={false} />
-        <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} width={48} />
+        <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} width={56} />
         <Tooltip content={<CustomTooltip valuePrefix="Rp " />} cursor={{ stroke: 'var(--primary)', strokeOpacity: 0.25 }} />
         {series.length > 1 && <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '12px', color: 'var(--muted-foreground)' }} />}
         {series.map((s) => (
@@ -480,7 +481,7 @@ export function StatusDonut({ data, loading, height = 200, centerLabel = 'Total'
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: colorOf(String(d.name), i) }} />
               <span className="min-w-0 flex-1 truncate text-foreground">{String(d.name)}</span>
               <span className="font-semibold tabular-nums text-foreground">{v.toLocaleString('id-ID')}</span>
-              <span className="w-12 text-right text-xs tabular-nums text-muted-foreground">{total ? ((v / total) * 100).toFixed(1) : '0'}%</span>
+              <span className="w-14 text-right text-xs tabular-nums text-muted-foreground">{total ? ((v / total) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) : '0'}%</span>
             </li>
           );
         })}

@@ -213,7 +213,7 @@ function LoginForm() {
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={step === 'twoFactor' ? Smartphone : Shield} />
 
           {/* Subtitle */}
-          <p className="text-center text-sm text-blue-600 dark:text-blue-400 font-semibold mb-6">
+          <p className="text-center text-sm text-primary dark:text-[#a5b4fc] font-semibold mb-6">
             {step === 'twoFactor' ? 'Autentikasi 2 Faktor' : t('auth.adminControlPanel')}
           </p>
 
@@ -240,8 +240,8 @@ function LoginForm() {
           {/* ── STEP 1: Credentials ── */}
           {step === 'credentials' && (
             <form onSubmit={handleCredentialsSubmit} className="space-y-4">
-              <div className="flex rounded-lg overflow-hidden border border-gray-300 dark:border-slate-600 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-800/50 transition">
-                <div className="bg-blue-600 px-4 flex items-center justify-center flex-shrink-0">
+              <div className="flex rounded-xl overflow-hidden border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition">
+                <div className="bg-primary px-4 flex items-center justify-center flex-shrink-0">
                   <User className="w-5 h-5 text-white" />
                 </div>
                 <input
@@ -252,15 +252,15 @@ function LoginForm() {
                   onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                   placeholder={t('auth.enterUsername')}
                   disabled={loading}
-                  className="flex-1 px-4 py-3 text-sm bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+                  className="flex-1 px-4 py-3 text-sm bg-card text-foreground placeholder:text-muted-foreground/70 focus:bg-card focus:outline-none transition-colors"
                 />
               </div>
 
-              <div className="flex rounded-lg overflow-hidden border border-gray-300 dark:border-slate-600 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-200 dark:focus-within:ring-blue-800/50 transition">
-                <div className="bg-blue-600 px-4 flex items-center justify-center flex-shrink-0">
+              <div className="flex rounded-xl overflow-hidden border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition">
+                <div className="bg-primary px-4 flex items-center justify-center flex-shrink-0">
                   <Lock className="w-5 h-5 text-white" />
                 </div>
-                <div className="flex-1 flex items-center bg-blue-50 dark:bg-slate-900 focus-within:bg-white dark:focus-within:bg-slate-800 transition-colors">
+                <div className="flex-1 flex items-center bg-card focus-within:bg-card transition-colors">
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
@@ -269,7 +269,7 @@ function LoginForm() {
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder={t('auth.enterPassword')}
                     disabled={loading}
-                    className="flex-1 px-4 py-3 text-sm bg-transparent text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none"
+                    className="flex-1 px-4 py-3 text-sm bg-transparent text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
                   />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="pr-3 text-gray-400 hover:text-gray-600 dark:hover:text-slate-300 transition-colors" disabled={loading}>
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -280,7 +280,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition shadow-sm flex items-center justify-center gap-2"
+                className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition shadow-sm flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <><Loader2 className="w-4 h-4 animate-spin" />{t('auth.signingIn')}</>
@@ -304,7 +304,7 @@ function LoginForm() {
                 </div>
               </div>
 
-              <div className="flex rounded-lg overflow-hidden border border-gray-300 dark:border-slate-600 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-200 dark:focus-within:ring-indigo-800/50 transition">
+              <div className="flex rounded-xl overflow-hidden border border-border focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-200 dark:focus-within:ring-indigo-800/50 transition">
                 <div className="bg-indigo-600 px-4 flex items-center justify-center flex-shrink-0">
                   <KeyRound className="w-5 h-5 text-white" />
                 </div>
@@ -316,7 +316,7 @@ function LoginForm() {
                   required
                   value={tfaCode}
                   onChange={(e) => handleTfaCodeChange(e.target.value)}
-                  className="flex-1 px-4 py-4 text-center text-xl font-mono tracking-widest bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-600 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+                  className="flex-1 px-4 py-4 text-center text-xl font-mono tracking-widest bg-card text-foreground placeholder:text-muted-foreground/70 focus:bg-card focus:outline-none transition-colors"
                   placeholder="000 000"
                   disabled={loading}
                   maxLength={7}
@@ -339,7 +339,7 @@ function LoginForm() {
                 type="button"
                 onClick={handleBackToCredentials}
                 disabled={loading}
-                className="w-full text-xs text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center justify-center gap-1.5"
+                className="w-full text-xs text-muted-foreground hover:text-primary dark:hover:text-[#a5b4fc] transition-colors flex items-center justify-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Kembali ke Login
@@ -368,19 +368,19 @@ function LoginForm() {
       {/* ── Right Panel: Brand Info ── */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8 relative overflow-hidden">
         {/* Decorative blobs */}
-        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-blue-100/60 dark:bg-blue-900/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-56 h-56 bg-indigo-100/50 dark:bg-indigo-900/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           {/* Portal label */}
           <div className="mb-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-blue-500 dark:text-blue-400">Panel Admin</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary dark:text-[#a5b4fc]">Panel Admin</span>
           </div>
           {/* Company name */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-2 text-foreground">
             {companyName}
           </h1>
-          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-blue-600 to-indigo-500" />
+          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-[#465fff] to-[#6366f1]" />
           <p className="text-base text-muted-foreground mb-6 leading-relaxed">
             Solusi manajemen Billing ISP terlengkap. Kelola ribuan pelanggan MikroTik secara otomatis, aman, dan efisien dalam satu dashboard.
           </p>
@@ -388,8 +388,8 @@ function LoginForm() {
           {/* Feature cards */}
           <div className="grid grid-cols-3 gap-4 mb-6">
             <div className="bg-card rounded-2xl p-4 shadow-sm border border-border text-center">
-              <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center mx-auto mb-3">
-                <svg className="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                <svg className="w-5 h-5 text-primary dark:text-[#a5b4fc]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               </div>
               <p className="text-sm font-bold text-foreground mb-1">User Friendly</p>
               <p className="text-xs text-muted-foreground leading-snug">Mudah digunakan oleh semua tim</p>
@@ -433,7 +433,7 @@ export default function LoginPage() {
   return (
     <Suspense fallback={
       <div className="min-h-dvh bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600 dark:text-blue-400" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary dark:text-[#a5b4fc]" />
       </div>
     }>
       <LoginForm />
