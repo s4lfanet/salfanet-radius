@@ -93,7 +93,7 @@ export default function WhatsAppHistoryPage() {
             <h2 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">{t('whatsapp.messageDetail')}</h2>
             <button onClick={() => setViewingItem(null)} className="text-muted-foreground hover:text-foreground transition-colors text-xl leading-none">&times;</button>
           </div>
-          <div className="p-5 overflow-y-auto flex-1 space-y-3 text-sm">
+          <div className="min-h-0 p-5 overflow-y-auto overscroll-contain flex-1 space-y-3 text-sm">
             <div className="flex gap-2"><span className="font-semibold text-gray-400 min-w-[80px]">{t('whatsapp.numberLabel')}:</span><span className="text-gray-200">{viewingItem.phone}</span></div>
             <div className="flex gap-2"><span className="font-semibold text-gray-400 min-w-[80px]">{t('whatsapp.statusLabel')}:</span><span className={viewingItem.status === 'sent' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}>{viewingItem.status === 'sent' ? `${t('whatsapp.sentStatus')}` : `${t('whatsapp.failedStatus')}`}</span></div>
             {viewingItem.providerName && <div className="flex gap-2"><span className="font-semibold text-gray-400 min-w-[80px]">{t('whatsapp.providerLabel')}:</span><span className="text-gray-200">{viewingItem.providerName} <span className="text-primary">({viewingItem.providerType?.toUpperCase()})</span></span></div>}

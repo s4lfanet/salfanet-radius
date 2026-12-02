@@ -55,6 +55,9 @@ function inferOntVendor(serial: string | null | undefined): string | null {
     TPLG: 'TP-Link',
   };
 
+  // Serial GPON diawali kode vendor 4 huruf (ZTEG, HWTC, ...). Serial lain,
+  // misalnya berformat MAC (F8:53:29:...), tidak punya kode vendor.
+  if (!/^[A-Z]{4}$/.test(prefix)) return null;
   return map[prefix] ?? prefix;
 }
 
