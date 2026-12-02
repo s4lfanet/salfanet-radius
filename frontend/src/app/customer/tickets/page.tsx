@@ -91,7 +91,7 @@ export default function CustomerTicketsPage() {
         </Link>
       </header>
 
-      <div role="tablist" aria-label="Saring status" className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-1 lg:mx-0 lg:px-0">
+      <div role="tablist" aria-label="Saring status" className="flex flex-wrap gap-1.5">
         {FILTERS.map((f) => (
           <button
             key={f.value}

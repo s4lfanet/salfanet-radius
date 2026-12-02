@@ -290,7 +290,7 @@ export default function CustomerReferralPage() {
           </div>
 
           {/* Flow steps */}
-          <div className="border-t border-gray-100 dark:border-gray-800 pt-3 space-y-3">
+          <div className="border-t border-gray-100 dark:border-border pt-3 space-y-3">
             <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Cara Kerja</p>
             <div className="flex gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-xs font-bold text-cyan-600 dark:text-cyan-400">1</div>

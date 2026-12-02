@@ -269,9 +269,9 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
             </div>
             <div><ModalLabel required>{t('pppoe.profile')}</ModalLabel><ModalSelect value={formData.profileId} onChange={(e) => setFormData(prev => ({ ...prev, profileId: e.target.value }))} required><option value="" className="dark:bg-card">{t('common.select')}</option>{profiles.map((p) => <option key={p.id} value={p.id} className="dark:bg-card">{p.name} - Rp {p.price.toLocaleString('id-ID')}</option>)}</ModalSelect></div>
             <div><ModalLabel>NAS ({t('common.optional')})</ModalLabel><ModalSelect value={formData.routerId} onChange={(e) => setFormData(prev => ({ ...prev, routerId: e.target.value }))}><option value="" className="dark:bg-card">{t('pppoe.global')}</option>{routers.map((r) => <option key={r.id} value={r.id} className="dark:bg-card">{r.name} ({r.ipAddress})</option>)}</ModalSelect></div>
-            <div><ModalLabel>Area <span className="text-muted-foreground text-[10px]">({t('common.optional')})</span></ModalLabel><ModalSelect value={formData.areaId} onChange={(e) => setFormData(prev => ({ ...prev, areaId: e.target.value }))}><option value="" className="dark:bg-card">-- Pilih Area --</option>{areas.map((a) => <option key={a.id} value={a.id} className="dark:bg-card">{a.name}</option>)}</ModalSelect></div>
+            <div><ModalLabel>Area <span className="text-muted-foreground text-[11px]">({t('common.optional')})</span></ModalLabel><ModalSelect value={formData.areaId} onChange={(e) => setFormData(prev => ({ ...prev, areaId: e.target.value }))}><option value="" className="dark:bg-card">-- Pilih Area --</option>{areas.map((a) => <option key={a.id} value={a.id} className="dark:bg-card">{a.name}</option>)}</ModalSelect></div>
             <div>
-              <ModalLabel>Instalatur <span className="text-muted-foreground text-[10px]">({t('common.optional')})</span></ModalLabel>
+              <ModalLabel>Instalatur <span className="text-muted-foreground text-[11px]">({t('common.optional')})</span></ModalLabel>
               <ModalSelect value={formData.installerId} onChange={(e) => setFormData(prev => ({ ...prev, installerId: e.target.value }))}>
                 <InstallerOptions />
               </ModalSelect>
@@ -285,8 +285,8 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
             <div>
               <div className="flex items-center justify-between mb-1"><ModalLabel>{t('pppoe.gpsLocation')}</ModalLabel>
                 <div className="flex gap-1">
-                  <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center px-2 py-0.5 text-[10px] bg-primary/10 text-primary border border-primary/50 rounded hover:bg-primary/20 dark:bg-brand-500/20 dark:text-brand-500 dark:border-brand-500/50 dark:hover:bg-brand-500/30"><Map className="h-2.5 w-2.5 mr-1" />{t('pppoe.openMap')}</button>
-                  <button type="button" onClick={async () => { if (navigator.geolocation) { navigator.geolocation.getCurrentPosition((p) => { setFormData(prev => ({ ...prev, latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) })); }, async () => { await showError(t('pppoe.gpsFailed')); }, { enableHighAccuracy: true, timeout: 10000 }); } }} className="inline-flex items-center px-2 py-0.5 text-[10px] bg-green-100 text-green-600 border border-green-300 rounded hover:bg-green-200 dark:bg-green-500/20 dark:text-green-500 dark:border-green-500/50 dark:hover:bg-green-500/30"><MapPin className="h-2.5 w-2.5 mr-1" />{t('pppoe.autoGps')}</button>
+                  <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center px-2 py-0.5 text-[11px] bg-primary/10 text-primary border border-primary/50 rounded hover:bg-primary/20 dark:bg-brand-500/20 dark:text-brand-500 dark:border-brand-500/50 dark:hover:bg-brand-500/30"><Map className="h-2.5 w-2.5 mr-1" />{t('pppoe.openMap')}</button>
+                  <button type="button" onClick={async () => { if (navigator.geolocation) { navigator.geolocation.getCurrentPosition((p) => { setFormData(prev => ({ ...prev, latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) })); }, async () => { await showError(t('pppoe.gpsFailed')); }, { enableHighAccuracy: true, timeout: 10000 }); } }} className="inline-flex items-center px-2 py-0.5 text-[11px] bg-green-100 text-green-600 border border-green-300 rounded hover:bg-green-200 dark:bg-green-500/20 dark:text-green-500 dark:border-green-500/50 dark:hover:bg-green-500/30"><MapPin className="h-2.5 w-2.5 mr-1" />{t('pppoe.autoGps')}</button>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -299,22 +299,22 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <label className={`flex items-center p-2 border-2 rounded-lg cursor-pointer transition ${formData.subscriptionType === 'POSTPAID' ? 'border-primary bg-primary/10 dark:border-brand-500 dark:bg-brand-500/10 dark:' : 'border-border hover:border-primary/50 dark:border-border dark:hover:border-brand-500/50'}`}>
                   <input type="radio" name="subscriptionType" value="POSTPAID" checked={formData.subscriptionType === 'POSTPAID'} onChange={(e) => setFormData(prev => ({ ...prev, subscriptionType: e.target.value as 'POSTPAID' }))} className="w-3 h-3 accent-primary dark:text-brand-500 border-border dark:border-border focus:ring-primary dark:focus:ring-brand-500" />
-                  <div className="ml-2 flex-1"><div className="text-[10px] font-medium text-foreground"><Calendar className="w-3 h-3 inline mr-0.5" />{t('pppoe.postpaid')}</div><div className="text-[9px] text-muted-foreground">{t('pppoe.fixedDueDate')}</div></div>
+                  <div className="ml-2 flex-1"><div className="text-[11px] font-medium text-foreground"><Calendar className="w-3 h-3 inline mr-0.5" />{t('pppoe.postpaid')}</div><div className="text-[11px] text-muted-foreground">{t('pppoe.fixedDueDate')}</div></div>
                 </label>
                 <label className={`flex items-center p-2 border-2 rounded-lg cursor-pointer transition ${formData.subscriptionType === 'PREPAID' ? 'border-primary bg-primary/10 dark:border-violet-500 dark:bg-primary/10 dark:' : 'border-border hover:border-primary/50 dark:border-border dark:hover:border-border'}`}>
                   <input type="radio" name="subscriptionType" value="PREPAID" checked={formData.subscriptionType === 'PREPAID'} onChange={(e) => setFormData(prev => ({ ...prev, subscriptionType: e.target.value as 'PREPAID' }))} className="w-3 h-3 accent-primary dark:text-primary border-border dark:border-border focus:ring-primary dark:focus:ring-primary" />
-                  <div className="ml-2 flex-1"><div className="text-[10px] font-medium text-foreground">{t('pppoe.prepaid')}</div><div className="text-[9px] text-muted-foreground">{t('pppoe.followsPayment')}</div></div>
+                  <div className="ml-2 flex-1"><div className="text-[11px] font-medium text-foreground">{t('pppoe.prepaid')}</div><div className="text-[11px] text-muted-foreground">{t('pppoe.followsPayment')}</div></div>
                 </label>
               </div>
             </div>
             {formData.subscriptionType === 'POSTPAID' && (
-              <div><ModalLabel><Calendar className="w-3 h-3 inline mr-0.5" />{t('pppoe.billingDate')}</ModalLabel><ModalSelect value={formData.billingDay} onChange={(e) => setFormData(prev => ({ ...prev, billingDay: e.target.value }))}>{Array.from({ length: 31 }, (_, i) => i + 1).map(day => (<option key={day} value={day} className="dark:bg-card">{t('pppoe.dayOf')} {day}</option>))}</ModalSelect><p className="text-[10px] text-muted-foreground mt-1">{t('pppoe.monthlyDueDateDesc')}</p></div>
+              <div><ModalLabel><Calendar className="w-3 h-3 inline mr-0.5" />{t('pppoe.billingDate')}</ModalLabel><ModalSelect value={formData.billingDay} onChange={(e) => setFormData(prev => ({ ...prev, billingDay: e.target.value }))}>{Array.from({ length: 31 }, (_, i) => i + 1).map(day => (<option key={day} value={day} className="dark:bg-card">{t('pppoe.dayOf')} {day}</option>))}</ModalSelect><p className="text-[11px] text-muted-foreground mt-1">{t('pppoe.monthlyDueDateDesc')}</p></div>
             )}
             {formData.subscriptionType === 'PREPAID' && (
               <div>
                 <ModalLabel>{t('pppoe.expiredAt')} (opsional)</ModalLabel>
                 <ModalInput type="date" value={formData.expiredAt} onChange={(e) => setFormData(prev => ({ ...prev, expiredAt: e.target.value }))} />
-                <p className="text-[10px] text-muted-foreground mt-1">{t('pppoe.leaveEmptyForAuto')}</p>
+                <p className="text-[11px] text-muted-foreground mt-1">{t('pppoe.leaveEmptyForAuto')}</p>
               </div>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -325,8 +325,8 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
               <div><ModalLabel>{t('pppoe.expiryDate')}</ModalLabel><ModalInput type="date" value={formData.expiredAt} onChange={(e) => setFormData(prev => ({ ...prev, expiredAt: e.target.value }))} /></div>
             )}
             <div><ModalLabel>Komentar / Catatan</ModalLabel><ModalTextarea value={formData.comment} onChange={(e) => setFormData(prev => ({ ...prev, comment: e.target.value }))} placeholder="Catatan tambahan tentang pelanggan ini..." rows={2} /></div>
-            <div><ModalLabel>Tanggal Register</ModalLabel><ModalInput type="date" value={formData.registeredAt} onChange={(e) => setFormData(prev => ({ ...prev, registeredAt: e.target.value }))} /><p className="text-[10px] text-muted-foreground mt-1">Tanggal pelanggan terdaftar. Default hari ini, bisa diubah untuk data historis.</p></div>
-            <div><ModalLabel>Kode Referral <span className="text-muted-foreground text-[10px]">(opsional)</span></ModalLabel><ModalInput type="text" value={formData.referralCode} onChange={(e) => setFormData(prev => ({ ...prev, referralCode: e.target.value }))} placeholder="Masukkan kode referral" /></div>
+            <div><ModalLabel>Tanggal Register</ModalLabel><ModalInput type="date" value={formData.registeredAt} onChange={(e) => setFormData(prev => ({ ...prev, registeredAt: e.target.value }))} /><p className="text-[11px] text-muted-foreground mt-1">Tanggal pelanggan terdaftar. Default hari ini, bisa diubah untuk data historis.</p></div>
+            <div><ModalLabel>Kode Referral <span className="text-muted-foreground text-[11px]">(opsional)</span></ModalLabel><ModalInput type="text" value={formData.referralCode} onChange={(e) => setFormData(prev => ({ ...prev, referralCode: e.target.value }))} placeholder="Masukkan kode referral" /></div>
 
             {/* Dokumen Pelanggan */}
             <div className="border border-border dark:border-border rounded-lg p-3 space-y-3">
@@ -380,7 +380,7 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
                   </button>
                 </div>
                 )}
-                <p className="text-[9px] text-muted-foreground mt-1">Bisa upload beberapa foto. Maks. 5MB per foto. Kamera otomatis mengambil GPS.</p>
+                <p className="text-[11px] text-muted-foreground mt-1">Bisa upload beberapa foto. Maks. 5MB per foto. Kamera otomatis mengambil GPS.</p>
               </div>
               {formData.installationPhotos.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -388,7 +388,7 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
                     <div key={index} className="relative">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={photo} alt={`Instalasi ${index + 1}`} className="w-full h-20 object-cover rounded border border-border dark:border-brand-500/20" loading="lazy" />
-                      <button type="button" onClick={() => handleRemoveInstallationPhoto(index)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[9px] hover:bg-red-600"><X className="w-2.5 h-2.5" /></button>
+                      <button type="button" onClick={() => handleRemoveInstallationPhoto(index)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[11px] hover:bg-red-600"><X className="w-2.5 h-2.5" /></button>
                     </div>
                   ))}
                 </div>
@@ -1533,7 +1533,7 @@ export default function PppoeUsersPage() {
                 >
                   <Bell className="h-3.5 w-3.5" />
                   {t('pppoe.sendNotification')}
-                  <span className="bg-primary/100 text-white text-[10px] px-1.5 py-0.5 rounded-full ml-1">
+                  <span className="bg-primary/100 text-white text-[11px] px-1.5 py-0.5 rounded-full ml-1">
                     {selectedUsers.size}
                   </span>
                 </button>
@@ -1578,25 +1578,25 @@ export default function PppoeUsersPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
           <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[10px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.registrationsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{registrationsThisMonth}</p></div>
+              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.registrationsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{registrationsThisMonth}</p></div>
               <UserPlus className="h-5 w-5 sm:h-8 sm:w-8 text-brand-500 drop- flex-shrink-0" />
             </div>
           </div>
           <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[10px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.renewalsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{renewalsThisMonth}</p></div>
+              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.renewalsThisMonth')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{renewalsThisMonth}</p></div>
               <RefreshCw className="h-5 w-5 sm:h-8 sm:w-8 text-green-600 dark:text-green-400 drop- flex-shrink-0" />
             </div>
           </div>
           <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[10px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.isolatedExpired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{isolatedExpired}</p></div>
+              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.isolatedExpired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{isolatedExpired}</p></div>
               <Clock className="h-5 w-5 sm:h-8 sm:w-8 text-amber-400 drop- flex-shrink-0" />
             </div>
           </div>
           <div className="bg-card rounded-xl border border-border p-2.5 sm:p-4  hover:border-border transition">
             <div className="flex items-center justify-between">
-              <div className="min-w-0"><p className="text-[10px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.blockedUsers')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{blockedUsers}</p></div>
+              <div className="min-w-0"><p className="text-[11px] sm:text-xs text-brand-500 uppercase tracking-wide">{t('pppoe.blockedUsers')}</p><p className="text-lg sm:text-2xl font-bold text-foreground mt-1">{blockedUsers}</p></div>
               <Ban className="h-5 w-5 sm:h-8 sm:w-8 text-red-600 dark:text-red-400 drop-shadow-md shadow-red-500/40 flex-shrink-0" />
             </div>
           </div>
@@ -1614,7 +1614,7 @@ export default function PppoeUsersPage() {
             <button onClick={() => setShowFilters(!showFilters)} className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition ${showFilters ? 'bg-primary/10 border-primary/30 text-primary' : 'bg-muted border-border text-muted-foreground hover:text-foreground'}`}>
               <Filter className="h-3.5 w-3.5" />
               {t('common.filter') || 'Filter'}
-              {(filterProfile || filterRouter || filterStatus || filterSession || filterPaymentStatus || filterInstaller) && <span className="ml-0.5 inline-flex items-center justify-center w-4 h-4 text-[9px] font-bold rounded-full bg-primary text-primary-foreground">{[filterProfile, filterRouter, filterStatus, filterSession, filterPaymentStatus, filterInstaller].filter(Boolean).length}</span>}
+              {(filterProfile || filterRouter || filterStatus || filterSession || filterPaymentStatus || filterInstaller) && <span className="ml-0.5 inline-flex items-center justify-center w-4 h-4 text-[11px] font-bold rounded-full bg-primary text-primary-foreground">{[filterProfile, filterRouter, filterStatus, filterSession, filterPaymentStatus, filterInstaller].filter(Boolean).length}</span>}
             </button>
           </div>
 
@@ -1624,14 +1624,14 @@ export default function PppoeUsersPage() {
               {/* All filters as dropdowns in a single grid */}
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
                 <div>
-                  <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">{t('pppoe.profile')}</label>
+                  <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">{t('pppoe.profile')}</label>
                   <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-lg bg-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition">
                     <option value="">{t('pppoe.allProfiles')}</option>
                     {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">NAS / Router</label>
+                  <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">NAS / Router</label>
                   <select value={filterRouter} onChange={(e) => setFilterRouter(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-lg bg-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition">
                     <option value="">{t('pppoe.allNas')}</option>
                     <option value="global">{t('pppoe.global')}</option>
@@ -1639,7 +1639,7 @@ export default function PppoeUsersPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">{t('common.status')}</label>
+                  <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">{t('common.status')}</label>
                   <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-lg bg-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition">
                     <option value="">{t('common.all')}</option>
                     <option value="active">{t('pppoe.active')}</option>
@@ -1649,8 +1649,8 @@ export default function PppoeUsersPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block flex items-center gap-1">Sesi
-                    <span className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded text-[9px] font-medium bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400" title="Live">
+                  <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block flex items-center gap-1">Sesi
+                    <span className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded text-[11px] font-medium bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400" title="Live">
                       <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />Live
                     </span>
                   </label>
@@ -1661,7 +1661,7 @@ export default function PppoeUsersPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">Pembayaran</label>
+                  <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">Pembayaran</label>
                   <select value={filterPaymentStatus} onChange={(e) => setFilterPaymentStatus(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-border rounded-lg bg-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 transition">
                     <option value="">Semua</option>
                     <option value="paid">Sudah Bayar</option>
@@ -1670,7 +1670,7 @@ export default function PppoeUsersPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="filter-installer" className="text-[10px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">Instalatur</label>
+                  <label htmlFor="filter-installer" className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1 block">Instalatur</label>
                   <InstallerFilter id="filter-installer" value={filterInstaller} onChange={setFilterInstaller} />
                 </div>
               </div>
@@ -1678,11 +1678,11 @@ export default function PppoeUsersPage() {
               {/* Reset + count */}
               <div className="flex items-center justify-between gap-2 min-w-0 pt-1 border-t border-border/50">
                 {(searchQuery || filterProfile || filterRouter || filterStatus || filterSession || filterPaymentStatus || filterInstaller) ? (
-                  <button onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); }} className="text-[10px] text-destructive hover:text-destructive/80 font-medium flex items-center gap-0.5"><X className="h-3 w-3" />{t('common.reset')}</button>
+                  <button onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); }} className="text-[11px] text-destructive hover:text-destructive/80 font-medium flex items-center gap-0.5"><X className="h-3 w-3" />{t('common.reset')}</button>
                 ) : (
                   <span />
                 )}
-                <span className="text-[10px] text-muted-foreground">{t('table.showing')} {filteredUsers.length} {t('table.of')} {totalCount}</span>
+                <span className="text-[11px] text-muted-foreground">{t('table.showing')} {filteredUsers.length} {t('table.of')} {totalCount}</span>
               </div>
             </div>
           )}
@@ -1694,7 +1694,7 @@ export default function PppoeUsersPage() {
             <span className="text-xs font-medium">{t('pppoe.usersList')}</span>
             {selectedUsers.size > 0 && (
               <div className="flex items-center gap-1 flex-wrap">
-                <span className="text-[10px] text-muted-foreground">{selectedUsers.size} {t('pppoe.selected')}</span>
+                <span className="text-[11px] text-muted-foreground">{selectedUsers.size} {t('pppoe.selected')}</span>
                 <button onClick={() => handleBulkStatusChange('active')} className="px-2.5 py-2 min-h-[36px] text-xs bg-success text-white rounded-md flex items-center gap-1"><Shield className="h-3.5 w-3.5" />{t('pppoe.active')}</button>
                 <button onClick={() => handleBulkStatusChange('isolated')} className="px-2.5 py-2 min-h-[36px] text-xs bg-warning text-white rounded-md flex items-center gap-1"><ShieldOff className="h-3.5 w-3.5" />{t('pppoe.isolir')}</button>
                 <button onClick={() => handleBulkStatusChange('blocked')} className="px-2.5 py-2 min-h-[36px] text-xs bg-destructive text-destructive-foreground rounded-md flex items-center gap-1"><Ban className="h-3.5 w-3.5" />{t('pppoe.block')}</button>
@@ -1734,19 +1734,19 @@ export default function PppoeUsersPage() {
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
                       {invoiceCounts[user.id] > 0 && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400">
                           <DollarSign className="h-2 w-2 mr-0.5" />{invoiceCounts[user.id]}
                         </span>
                       )}
-                      <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium ${user.status === 'active' ? 'bg-success/20 text-success' : user.status === 'isolated' ? 'bg-warning/20 text-warning' : 'bg-destructive/20 text-destructive'}`}>{user.status}</span>
+                      <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${user.status === 'active' ? 'bg-success/20 text-success' : user.status === 'isolated' ? 'bg-warning/20 text-warning' : 'bg-destructive/20 text-destructive'}`}>{user.status}</span>
                       {user.isOnline
-                        ? <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-medium bg-success/20 text-success"><span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse flex-shrink-0" />Online</span>
-                        : <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-muted text-muted-foreground">Offline</span>
+                        ? <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium bg-success/20 text-success"><span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse flex-shrink-0" />Online</span>
+                        : <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-muted text-muted-foreground">Offline</span>
                       }
                     </div>
                   </div>
                   {/* Info grid */}
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px] pl-6">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] pl-6">
                     <div className="flex justify-between gap-1">
                       <span className="text-muted-foreground">ID:</span>
                       <span className="font-mono font-medium truncate">{user.customerId || '-'}</span>
@@ -1808,7 +1808,7 @@ export default function PppoeUsersPage() {
                     </button>
                     <button onClick={() => setPrintDialogUser(user)} className="compact-action p-1.5 text-primary hover:bg-primary/10 rounded cursor-pointer flex items-center justify-center focus:outline-none" aria-label="Cetak Invoice" title="Cetak Invoice"><Printer className="h-3.5 w-3.5 pointer-events-none" /></button>
                     {invoiceCounts[user.id] > 0 ? (
-                      <button onClick={() => handleMarkAllPaid(user.id, user.name)} disabled={markingPaid === user.id} className="compact-action px-2 py-1 text-[10px] font-medium bg-primary text-white rounded hover:bg-primary/90 disabled:opacity-50 ml-auto cursor-pointer focus:outline-none">
+                      <button onClick={() => handleMarkAllPaid(user.id, user.name)} disabled={markingPaid === user.id} className="compact-action px-2 py-1 text-[11px] font-medium bg-primary text-white rounded hover:bg-primary/90 disabled:opacity-50 ml-auto cursor-pointer focus:outline-none">
                         {markingPaid === user.id ? <Loader2 className="h-3 w-3 animate-spin" /> : t('pppoe.markPaid')}
                       </button>
                     ) : (
@@ -1828,27 +1828,27 @@ export default function PppoeUsersPage() {
               <thead className="bg-gray-50 bg-muted/50">
                 <tr>
                   <th className="px-2 py-2 text-center w-8"><input type="checkbox" checked={selectedUsers.size === filteredUsers.length && filteredUsers.length > 0} onChange={toggleSelectAll} className="rounded border-gray-300 w-3 h-3" /></th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">No Layanan</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('name')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">No Layanan</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('name')}>
                     <div className="flex items-center gap-1">Data Pelanggan <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('username')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('username')}>
                     <div className="flex items-center gap-1">PPPoE <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden lg:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('profile')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('profile')}>
                     <div className="flex items-center gap-1">Paket <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden lg:table-cell">Router/NAS</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden xl:table-cell">Lokasi</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden sm:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('createdAt')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">Router/NAS</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden xl:table-cell">Lokasi</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell cursor-pointer hover:bg-muted" onClick={() => handleSort('createdAt')}>
                     <div className="flex items-center gap-1">Tanggal <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('status')}>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase cursor-pointer hover:bg-muted" onClick={() => handleSort('status')}>
                     <div className="flex items-center gap-1">Status <ArrowUpDown className="w-3 h-3" /></div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">Online</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden md:table-cell">RADIUS</th>
-                  <th className="px-2 py-2 text-center w-10 text-[10px] font-medium text-muted-foreground uppercase sticky right-0 bg-muted/50 z-20">Aksi</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">Online</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">RADIUS</th>
+                  <th className="px-2 py-2 text-center w-10 text-[11px] font-medium text-muted-foreground uppercase sticky right-0 bg-muted/50 z-20">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -1859,7 +1859,7 @@ export default function PppoeUsersPage() {
                     <tr key={user.id} className="hover:bg-muted/50">
                       <td className="px-2 py-2 text-center"><input type="checkbox" checked={selectedUsers.has(user.id)} onChange={() => toggleSelectUser(user.id)} className="rounded border-gray-300 w-3 h-3" /></td>
                       {/* ID */}
-                      <td className="px-3 py-2 text-[10px] font-mono font-medium text-muted-foreground">{user.customerId || '-'}</td>
+                      <td className="px-3 py-2 text-[11px] font-mono font-medium text-muted-foreground">{user.customerId || '-'}</td>
                       {/* Data Pelanggan */}
                       <td className="px-3 py-2">
                         <div className="flex items-center gap-2">
@@ -1867,11 +1867,11 @@ export default function PppoeUsersPage() {
                           <div>
                             <>
                               <p className="text-xs font-semibold">{user.name}</p>
-                              <p className="text-[10px] text-muted-foreground">{user.phone}</p>
-                              {user.email && <p className="text-[10px] text-brand-500 truncate max-w-[140px]">{user.email}</p>}
+                              <p className="text-[11px] text-muted-foreground">{user.phone}</p>
+                              {user.email && <p className="text-[11px] text-brand-500 truncate max-w-[140px]">{user.email}</p>}
                             </>
                             {user.area && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 mt-0.5">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 mt-0.5">
                                 <MapPin className="h-2 w-2 mr-0.5" />{user.area.name}
                               </span>
                             )}
@@ -1880,67 +1880,67 @@ export default function PppoeUsersPage() {
                       </td>
                       {/* PPPoE */}
                       <td className="px-3 py-2">
-                        <p className="text-xs font-mono font-medium flex items-center gap-1"><span className="text-muted-foreground text-[10px]">User:</span> {user.username}</p>
-                        <p className="text-[10px] text-muted-foreground flex items-center gap-1"><span className="text-[10px]">Pass:</span> ••••••</p>
-                        {user.ipAddress && <p className="text-[10px] text-muted-foreground flex items-center gap-1"><span className="text-[10px]">IP:</span> {user.ipAddress}</p>}
-                        {user.macAddress && <p className="text-[10px] text-muted-foreground flex items-center gap-1"><span className="text-[10px]">MAC:</span> {user.macAddress}</p>}
+                        <p className="text-xs font-mono font-medium flex items-center gap-1"><span className="text-muted-foreground text-[11px]">User:</span> {user.username}</p>
+                        <p className="text-[11px] text-muted-foreground flex items-center gap-1"><span className="text-[11px]">Pass:</span> ••••••</p>
+                        {user.ipAddress && <p className="text-[11px] text-muted-foreground flex items-center gap-1"><span className="text-[11px]">IP:</span> {user.ipAddress}</p>}
+                        {user.macAddress && <p className="text-[11px] text-muted-foreground flex items-center gap-1"><span className="text-[11px]">MAC:</span> {user.macAddress}</p>}
                         {user.subscriptionType && (
-                          <span className={`inline-flex items-center px-1 py-0.5 rounded text-[9px] font-medium mt-0.5 ${user.subscriptionType === 'POSTPAID' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'}`}>{user.subscriptionType}</span>
+                          <span className={`inline-flex items-center px-1 py-0.5 rounded text-[11px] font-medium mt-0.5 ${user.subscriptionType === 'POSTPAID' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'}`}>{user.subscriptionType}</span>
                         )}
                       </td>
                       {/* Paket */}
                       <td className="px-3 py-2 hidden lg:table-cell">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-primary/10 text-primary">{user.profile?.name || '-'}</span>
-                        <p className="text-[10px] text-muted-foreground font-mono mt-0.5">{user.profile?.groupName || ''}</p>
-                        <p className="text-[10px] mt-0.5" title="Instalatur">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-primary/10 text-primary">{user.profile?.name || '-'}</span>
+                        <p className="text-[11px] text-muted-foreground font-mono mt-0.5">{user.profile?.groupName || ''}</p>
+                        <p className="text-[11px] mt-0.5" title="Instalatur">
                           <span className="text-muted-foreground">Instalatur:</span>{' '}
                           <span className={user.installer ? 'text-foreground' : 'text-muted-foreground'}>{user.installer?.name || INSTALLER_UNSET_LABEL}</span>
                         </p>
                       </td>
                       {/* Network */}
                       <td className="px-3 py-2 hidden lg:table-cell">
-                        <p className="text-[10px]"><span className="text-muted-foreground">NAS:</span> {user.router?.name || '-'}</p>
-                        <p className="text-[10px]"><span className="text-muted-foreground">IP NAS:</span> {user.router?.ipAddress || user.router?.nasname || '-'}</p>
+                        <p className="text-[11px]"><span className="text-muted-foreground">NAS:</span> {user.router?.name || '-'}</p>
+                        <p className="text-[11px]"><span className="text-muted-foreground">IP NAS:</span> {user.router?.ipAddress || user.router?.nasname || '-'}</p>
                       </td>
                       {/* Teknis */}
                       <td className="px-3 py-2 hidden xl:table-cell">
-                        {user.address && <p className="text-[10px] text-muted-foreground truncate max-w-[140px] flex items-center gap-0.5"><MapPin className="h-2.5 w-2.5 flex-shrink-0" />{user.address}</p>}
+                        {user.address && <p className="text-[11px] text-muted-foreground truncate max-w-[140px] flex items-center gap-0.5"><MapPin className="h-2.5 w-2.5 flex-shrink-0" />{user.address}</p>}
                         {user.latitude && user.longitude && (
                           <a
                             href={`https://www.google.com/maps?q=${Number(user.latitude)},${Number(user.longitude)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-[10px] text-brand-500 hover:text-brand-500/80 hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-0.5 text-[11px] text-brand-500 hover:text-brand-500/80 hover:underline cursor-pointer"
                             title="Buka di Google Maps"
                           >
                             <MapPin className="h-2.5 w-2.5 flex-shrink-0" />
                             {Number(user.latitude).toFixed(4)}, {Number(user.longitude).toFixed(4)}
                           </a>
                         )}
-                        {user.followRoad && <span className="inline-flex items-center px-1 py-0.5 rounded text-[9px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Follow Road</span>}
+                        {user.followRoad && <span className="inline-flex items-center px-1 py-0.5 rounded text-[11px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Follow Road</span>}
                       </td>
                       {/* Tanggal */}
-                      <td className="px-3 py-2 text-[10px] hidden sm:table-cell">
+                      <td className="px-3 py-2 text-[11px] hidden sm:table-cell">
                         <p><span className="text-muted-foreground">Daftar:</span> {formatWIB(user.createdAt, 'dd MMM yyyy')}</p>
                         <p className={user.expiredAt && isExpired(user.expiredAt) ? 'text-destructive font-medium' : ''}><span className="text-muted-foreground">Expired:</span> {user.expiredAt ? formatWIB(user.expiredAt, 'dd MMM yyyy') : '-'}</p>
                       </td>
                       {/* Status */}
                       <td className="px-3 py-2">
-                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium ${user.status === 'active' ? 'bg-success/20 text-success dark:bg-green-900/30' : user.status === 'isolated' ? 'bg-warning/20 text-warning dark:bg-yellow-900/30' : 'bg-destructive/20 text-destructive dark:bg-red-900/30'}`}>{user.status}</span>
+                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${user.status === 'active' ? 'bg-success/20 text-success dark:bg-green-900/30' : user.status === 'isolated' ? 'bg-warning/20 text-warning dark:bg-yellow-900/30' : 'bg-destructive/20 text-destructive dark:bg-red-900/30'}`}>{user.status}</span>
                       </td>
                       {/* Sesi */}
                       <td className="px-3 py-2">
                         {user.isOnline
-                          ? <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-medium bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />Online</span>
-                          : <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-muted text-muted-foreground">Offline</span>
+                          ? <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />Online</span>
+                          : <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-muted text-muted-foreground">Offline</span>
                         }
                       </td>
                       {/* RADIUS */}
                       <td className="px-3 py-2 hidden md:table-cell">
                         {user.syncedToRadius ? (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-accent/20 text-accent dark:bg-purple-900/30"><CheckCircle2 className="h-2 w-2 mr-0.5" />Synced</span>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-accent/20 text-accent dark:bg-purple-900/30"><CheckCircle2 className="h-2 w-2 mr-0.5" />Synced</span>
                         ) : (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-muted text-muted-foreground">Not synced</span>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-muted text-muted-foreground">Not synced</span>
                         )}
                       </td>
                       {/* Aksi - Sticky right + Dropdown */}
@@ -2077,7 +2077,7 @@ export default function PppoeUsersPage() {
                           <code className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-1.5 py-0.5 rounded font-mono whitespace-nowrap truncate overflow-hidden flex-shrink-0 min-w-[110px]">{item.col}</code>
                           <div className="flex-1 min-w-0">
                             <span className="text-foreground">{item.desc}</span>
-                            <span className="text-muted-foreground ml-1.5">- contoh: <code className="bg-muted px-1 rounded text-[10px]">{item.ex}</code></span>
+                            <span className="text-muted-foreground ml-1.5">- contoh: <code className="bg-muted px-1 rounded text-[11px]">{item.ex}</code></span>
                           </div>
                         </div>
                       ))}
@@ -2098,7 +2098,7 @@ export default function PppoeUsersPage() {
                           <code className="bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded font-mono whitespace-nowrap truncate overflow-hidden flex-shrink-0 min-w-[110px]">{item.col}</code>
                           <div className="flex-1 min-w-0">
                             <span className="text-foreground">{item.desc}</span>
-                            <span className="text-muted-foreground ml-1.5">- contoh: <code className="bg-muted px-1 rounded text-[10px]">{item.ex}</code></span>
+                            <span className="text-muted-foreground ml-1.5">- contoh: <code className="bg-muted px-1 rounded text-[11px]">{item.ex}</code></span>
                           </div>
                         </div>
                       ))}
@@ -2128,7 +2128,7 @@ export default function PppoeUsersPage() {
                           <code className="bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-1.5 py-0.5 rounded font-mono whitespace-nowrap truncate overflow-hidden flex-shrink-0 min-w-[110px]">{item.col}</code>
                           <div className="flex-1 min-w-0">
                             <span className="text-foreground">{item.desc}</span>
-                            <span className="text-muted-foreground ml-1.5">- contoh: <code className="bg-muted px-1 rounded text-[10px]">{item.ex}</code></span>
+                            <span className="text-muted-foreground ml-1.5">- contoh: <code className="bg-muted px-1 rounded text-[11px]">{item.ex}</code></span>
                           </div>
                         </div>
                       ))}
@@ -2136,7 +2136,7 @@ export default function PppoeUsersPage() {
                   </div>
 
                   {/* Legend */}
-                  <div className="flex items-center gap-3 px-2 py-1.5 bg-muted/30 dark:bg-card/40 rounded text-[10px] border border-border/50">
+                  <div className="flex items-center gap-3 px-2 py-1.5 bg-muted/30 dark:bg-card/40 rounded text-[11px] border border-border/50">
                     <span className="text-red-500 font-semibold">● Wajib</span>
                     <span className="text-amber-500 font-semibold">● Disarankan</span>
                     <span className="text-muted-foreground">● Opsional</span>
@@ -2193,16 +2193,16 @@ export default function PppoeUsersPage() {
                     <div className="space-y-2">
                       {/* Summary badges */}
                       <div className="flex gap-2 flex-wrap items-center">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded text-[10px] font-semibold">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded text-[11px] font-semibold">
                           <CheckCircle2 className="h-3 w-3" />{validRows.length} akan diimpor
                         </span>
                         {noProfileRows.length > 0 && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded text-[10px] font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded text-[11px] font-semibold">
                             <AlertTriangle className="h-3 w-3" />{noProfileRows.length} tanpa paket
                           </span>
                         )}
                         {skipRows.length > 0 && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded text-[10px] font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded text-[11px] font-semibold">
                             <XCircle className="h-3 w-3" />{skipRows.length} dilewati (data tidak lengkap)
                           </span>
                         )}
@@ -2210,7 +2210,7 @@ export default function PppoeUsersPage() {
 
                       {/* Preview table */}
                       <div className="overflow-x-auto rounded border border-border/50">
-                        <table className="w-full border-collapse text-[10px]">
+                        <table className="w-full border-collapse text-[11px]">
                           <thead>
                             <tr className="bg-muted/50 dark:bg-card/60 text-left">
                               <th className="px-2 py-1 font-medium text-muted-foreground">#</th>
@@ -2248,7 +2248,7 @@ export default function PppoeUsersPage() {
                         </table>
                       </div>
                       {importPreview.length > 8 && (
-                        <p className="text-[10px] text-muted-foreground italic text-center">... dan {importPreview.length - 8} baris lainnya</p>
+                        <p className="text-[11px] text-muted-foreground italic text-center">... dan {importPreview.length - 8} baris lainnya</p>
                       )}
                     </div>
                   );
@@ -2267,7 +2267,7 @@ export default function PppoeUsersPage() {
                   <div className="text-red-500 dark:text-red-500">
                     <div className="font-medium mb-1">{importResult.failed} {t('notifications.failed')}</div>
                     {importResult.errors && importResult.errors.length > 0 && (
-                      <div className="space-y-1 mt-2 text-[10px]">
+                      <div className="space-y-1 mt-2 text-[11px]">
                         {importResult.errors.map((error: { line: number; username?: string; error: string }, idx: number) => (
                           <div key={idx} className="p-1.5 bg-red-50 dark:bg-red-500/10 rounded border border-red-300 dark:border-red-500/30">
                             <div className="font-medium text-foreground">Baris {error.line}: {error.username || 'N/A'}</div>
@@ -2293,7 +2293,7 @@ export default function PppoeUsersPage() {
         {/* Delete Dialog */}
         <SimpleModal isOpen={!!deleteUserId} onClose={() => { setDeleteUserId(null); setDeletePassword(''); }} size="sm">
           <ModalBody className="text-center py-6">
-            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-red-500/50">
+            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/50">
               <Trash2 className="w-7 h-7 text-cyber-pink" />
             </div>
             <h2 className="text-base font-bold text-foreground mb-2">{t('pppoe.deleteUser')}</h2>
@@ -2311,7 +2311,7 @@ export default function PppoeUsersPage() {
                 autoFocus
                 onKeyDown={(e) => { if (e.key === 'Enter' && !deleting) handleDelete(); }}
               />
-              <p className="text-[10px] text-muted-foreground mt-1">
+              <p className="text-[11px] text-muted-foreground mt-1">
                 Demi keamanan, masukkan password superadmin untuk mengonfirmasi penghapusan pelanggan. Hanya Super Admin yang dapat menghapus pelanggan.
               </p>
             </div>
@@ -2327,7 +2327,7 @@ export default function PppoeUsersPage() {
         {/* Bulk Delete Dialog */}
         <SimpleModal isOpen={bulkDeleteModalOpen} onClose={() => { setBulkDeleteModalOpen(false); setBulkDeletePassword(''); }} size="sm">
           <ModalBody className="text-center py-6">
-            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-red-500/50">
+            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/50">
               <Trash2 className="w-7 h-7 text-cyber-pink" />
             </div>
             <h2 className="text-base font-bold text-foreground mb-2">{t('pppoe.deleteUser')}</h2>
@@ -2345,7 +2345,7 @@ export default function PppoeUsersPage() {
                 autoFocus
                 onKeyDown={(e) => { if (e.key === 'Enter' && !bulkDeleting && bulkDeletePassword.trim()) confirmBulkDelete(); }}
               />
-              <p className="text-[10px] text-muted-foreground mt-1">
+              <p className="text-[11px] text-muted-foreground mt-1">
                 Demi keamanan, masukkan password superadmin untuk mengonfirmasi penghapusan massal pelanggan.
               </p>
             </div>
@@ -2379,7 +2379,7 @@ export default function PppoeUsersPage() {
                   <option key={r.id} value={r.id} className="dark:bg-card">{r.name} ({r.ipAddress})</option>
                 ))}
               </select>
-              <p className="text-[10px] text-muted-foreground mt-1">Pindah router akan sync RADIUS & MikroTik secret otomatis.</p>
+              <p className="text-[11px] text-muted-foreground mt-1">Pindah router akan sync RADIUS & MikroTik secret otomatis.</p>
             </div>
 
             {/* Billing Day */}
@@ -2395,7 +2395,7 @@ export default function PppoeUsersPage() {
                   <option key={day} value={day} className="dark:bg-card">Tanggal {day}</option>
                 ))}
               </select>
-              <p className="text-[10px] text-muted-foreground mt-1">Hari tagihan bulanan untuk pelanggan POSTPAID (1-28).</p>
+              <p className="text-[11px] text-muted-foreground mt-1">Hari tagihan bulanan untuk pelanggan POSTPAID (1-28).</p>
             </div>
 
             {/* Auto Isolation */}
@@ -2410,7 +2410,7 @@ export default function PppoeUsersPage() {
                 <option value="true">Aktif (auto isolir saat jatuh tempo)</option>
                 <option value="false">Nonaktif (tidak auto isolir)</option>
               </select>
-              <p className="text-[10px] text-muted-foreground mt-1">Jika aktif, pelanggan akan diisolir otomatis saat tagihan jatuh tempo.</p>
+              <p className="text-[11px] text-muted-foreground mt-1">Jika aktif, pelanggan akan diisolir otomatis saat tagihan jatuh tempo.</p>
             </div>
 
             {/* Postpaid isolir date */}
@@ -2425,7 +2425,7 @@ export default function PppoeUsersPage() {
                 <option value="DUE_DATE">Sama dengan tanggal tagihan</option>
                 <option value="PAYMENT_DATE">Otomatis mengikuti tanggal bayar</option>
               </select>
-              <p className="text-[10px] text-muted-foreground mt-1">Hanya berlaku untuk pelanggan pascabayar yang terpilih.</p>
+              <p className="text-[11px] text-muted-foreground mt-1">Hanya berlaku untuk pelanggan pascabayar yang terpilih.</p>
             </div>
           </ModalBody>
           <ModalFooter>
@@ -2477,19 +2477,19 @@ export default function PppoeUsersPage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div className="bg-card border border-border rounded-lg p-3 text-center">
                   <p className="text-2xl font-bold text-foreground">{auditData.stats.dbCount}</p>
-                  <p className="text-[10px] text-muted-foreground mt-1">DB Users</p>
+                  <p className="text-[11px] text-muted-foreground mt-1">DB Users</p>
                 </div>
                 <div className="bg-card border border-border rounded-lg p-3 text-center">
                   <p className="text-2xl font-bold text-foreground">{auditData.stats.mtCount}</p>
-                  <p className="text-[10px] text-muted-foreground mt-1">MikroTik Secrets</p>
+                  <p className="text-[11px] text-muted-foreground mt-1">MikroTik Secrets</p>
                 </div>
                 <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-500/30 rounded-lg p-3 text-center">
                   <p className="text-2xl font-bold text-green-600 dark:text-green-400">{auditData.stats.matched}</p>
-                  <p className="text-[10px] text-green-700 dark:text-green-300 mt-1">Matched</p>
+                  <p className="text-[11px] text-green-700 dark:text-green-300 mt-1">Matched</p>
                 </div>
                 <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-500/30 rounded-lg p-3 text-center">
                   <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{auditData.differences.length}</p>
-                  <p className="text-[10px] text-orange-700 dark:text-orange-300 mt-1">Differences</p>
+                  <p className="text-[11px] text-orange-700 dark:text-orange-300 mt-1">Differences</p>
                 </div>
               </div>
             )}
@@ -2503,8 +2503,8 @@ export default function PppoeUsersPage() {
                     Perbedaan Ditemukan ({auditData.differences.length})
                   </h4>
                   <div className="flex gap-2">
-                    <button onClick={() => { const all = new Set<string>(); auditData.differences.forEach((d, i) => all.add(`${d.username}::${d.type}::${i}`)); setAuditSelectedFixes(all); }} className="text-[10px] px-2 py-1 border border-border rounded hover:bg-muted">Select All</button>
-                    <button onClick={() => setAuditSelectedFixes(new Set())} className="text-[10px] px-2 py-1 border border-border rounded hover:bg-muted">Clear</button>
+                    <button onClick={() => { const all = new Set<string>(); auditData.differences.forEach((d, i) => all.add(`${d.username}::${d.type}::${i}`)); setAuditSelectedFixes(all); }} className="text-[11px] px-2 py-1 border border-border rounded hover:bg-muted">Select All</button>
+                    <button onClick={() => setAuditSelectedFixes(new Set())} className="text-[11px] px-2 py-1 border border-border rounded hover:bg-muted">Clear</button>
                   </div>
                 </div>
                 <div className="max-h-80 overflow-y-auto space-y-1.5">
@@ -2541,17 +2541,17 @@ export default function PppoeUsersPage() {
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {typeIcons[diff.type]}
                             <span className="text-xs font-mono font-medium text-foreground">{diff.username}</span>
-                            <span className="text-[10px] px-1.5 py-0.5 bg-muted text-muted-foreground rounded">{diff.type.replace(/_/g, ' ')}</span>
+                            <span className="text-[11px] px-1.5 py-0.5 bg-muted text-muted-foreground rounded">{diff.type.replace(/_/g, ' ')}</span>
                           </div>
                           <p className="text-[11px] text-muted-foreground mt-1">{diff.message}</p>
                           {(diff.db.password || diff.mikrotik.password) && diff.type === 'password_mismatch' && (
-                            <div className="text-[10px] mt-1 flex gap-3">
+                            <div className="text-[11px] mt-1 flex gap-3">
                               <span className="text-foreground">DB: <code className="bg-muted px-1 rounded">{diff.db.password}</code></span>
                               <span className="text-foreground">MT: <code className="bg-muted px-1 rounded">{diff.mikrotik.password}</code></span>
                             </div>
                           )}
                           {(diff.db.profile || diff.mikrotik.profile) && diff.type === 'profile_mismatch' && (
-                            <div className="text-[10px] mt-1 flex gap-3">
+                            <div className="text-[11px] mt-1 flex gap-3">
                               <span className="text-foreground">DB: <code className="bg-muted px-1 rounded">{diff.db.profile || '(kosong)'}</code></span>
                               <span className="text-foreground">MT: <code className="bg-muted px-1 rounded">{diff.mikrotik.profile || '(kosong)'}</code></span>
                             </div>
@@ -2581,7 +2581,7 @@ export default function PppoeUsersPage() {
                   <div className="mt-2 space-y-1">
                     <p className="font-medium">Detail kegagalan:</p>
                     {auditFixResult.results.filter(r => !r.success).map((r, i) => (
-                      <p key={i} className="text-[10px]">• {r.username}: {r.message}</p>
+                      <p key={i} className="text-[11px]">• {r.username}: {r.message}</p>
                     ))}
                   </div>
                 )}
@@ -2630,8 +2630,8 @@ export default function PppoeUsersPage() {
                     <span className="text-muted-foreground ml-2">Total: {syncPreview.data?.total} | Baru: <span className="text-green-600 dark:text-green-500 font-medium">{syncPreview.data?.new}</span> | Sudah ada: <span className="text-orange-500 dark:text-warn-orange">{syncPreview.data?.existing}</span></span>
                   </div>
                   <div className="flex gap-2">
-                    <button onClick={() => toggleSyncSelectAll(true)} className="text-[10px] text-primary dark:text-brand-500 hover:underline">{t('pppoe.selectAllNew')}</button>
-                    <button onClick={() => toggleSyncSelectAll(false)} className="text-[10px] text-muted-foreground hover:underline">{t('pppoe.deselectAll')}</button>
+                    <button onClick={() => toggleSyncSelectAll(true)} className="text-[11px] text-primary dark:text-brand-500 hover:underline">{t('pppoe.selectAllNew')}</button>
+                    <button onClick={() => toggleSyncSelectAll(false)} className="text-[11px] text-muted-foreground hover:underline">{t('pppoe.deselectAll')}</button>
                   </div>
                 </div>
                 <div className="max-h-60 overflow-y-auto">
@@ -2647,7 +2647,7 @@ export default function PppoeUsersPage() {
                           <td className="px-2 py-1.5 text-muted-foreground">{secret.profile}</td>
                           <td className="px-2 py-1.5 text-muted-foreground">{secret.remoteAddress || '-'}</td>
                           <td className="px-2 py-1.5">
-                            {secret.disabled ? (<span className="px-1.5 py-0.5 bg-muted text-muted-foreground rounded text-[9px]">{t('pppoe.disabledLabel')}</span>) : secret.isNew ? (<span className="px-1.5 py-0.5 bg-green-100 text-green-600 dark:bg-green-500/20 dark:text-green-500 rounded text-[9px]">{t('pppoe.new')}</span>) : (<span className="px-1.5 py-0.5 bg-orange-100 text-orange-600 dark:bg-warn-orange/20 dark:text-warn-orange rounded text-[9px]">{t('pppoe.existing')}</span>)}
+                            {secret.disabled ? (<span className="px-1.5 py-0.5 bg-muted text-muted-foreground rounded text-[11px]">{t('pppoe.disabledLabel')}</span>) : secret.isNew ? (<span className="px-1.5 py-0.5 bg-green-100 text-green-600 dark:bg-green-500/20 dark:text-green-500 rounded text-[11px]">{t('pppoe.new')}</span>) : (<span className="px-1.5 py-0.5 bg-orange-100 text-orange-600 dark:bg-warn-orange/20 dark:text-warn-orange rounded text-[11px]">{t('pppoe.existing')}</span>)}
                           </td>
                         </tr>
                       ))}
@@ -2661,16 +2661,16 @@ export default function PppoeUsersPage() {
               <div className={`p-3 rounded-lg border ${syncResult.stats?.failed > 0 ? 'bg-orange-50 dark:bg-warn-orange/10 border-orange-300 dark:border-warn-orange/30' : 'bg-green-50 dark:bg-green-500/10 border-green-300 dark:border-green-500/30'}`}>
                 <div className="text-xs space-y-1">
                   <div className="font-medium text-foreground">{syncResult.message}</div>
-                  <div className="flex gap-4 text-[10px]">
+                  <div className="flex gap-4 text-[11px]">
                     <span className="text-green-600 dark:text-green-500">✓ Imported: {syncResult.stats?.imported}</span>
                     <span className="text-orange-500 dark:text-warn-orange">⊘ Skipped: {syncResult.stats?.skipped}</span>
                     <span className="text-red-500 dark:text-red-500">✗ Failed: {syncResult.stats?.failed}</span>
                   </div>
-                  {syncResult.errors && syncResult.errors.length > 0 && (<div className="mt-2 text-[10px] text-red-500 dark:text-red-500">Errors: {syncResult.errors.map((e: { username: string; error: string }) => `${e.username}: ${e.error}`).join(', ')}</div>)}
+                  {syncResult.errors && syncResult.errors.length > 0 && (<div className="mt-2 text-[11px] text-red-500 dark:text-red-500">Errors: {syncResult.errors.map((e: { username: string; error: string }) => `${e.username}: ${e.error}`).join(', ')}</div>)}
                 </div>
               </div>
             )}
-            <div className="p-3 bg-primary/10 dark:bg-brand-500/10 border border-primary/30 dark:border-brand-500/30 rounded-lg text-[10px] text-primary dark:text-brand-500">
+            <div className="p-3 bg-primary/10 dark:bg-brand-500/10 border border-primary/30 dark:border-brand-500/30 rounded-lg text-[11px] text-primary dark:text-brand-500">
               <p className="font-medium mb-1">ℹ️ {t('pppoe.infoTitle')}</p>
               <ul className="list-disc list-inside space-y-0.5 text-primary/80 dark:text-brand-500/80">
                 <li>{t('pppoe.syncInfo1')}</li>
@@ -2706,7 +2706,7 @@ export default function PppoeUsersPage() {
                 <ModalSelect value={selectedProfileForExtend} onChange={(e) => setSelectedProfileForExtend(e.target.value)}>
                   {profiles.map((p) => (<option key={p.id} value={p.id} className="dark:bg-card">{p.name} - Rp {p.price.toLocaleString('id-ID')}{p.id === selectedUserForExtend.profile?.id ? ` ${t('pppoe.currentPackageLabel')}` : ''}</option>))}
                 </ModalSelect>
-                <p className="text-[10px] text-muted-foreground mt-1">{selectedProfileForExtend !== selectedUserForExtend.profile?.id ? `${t('pppoe.packageWillChange')}` : t('pppoe.extendSamePackage')}</p>
+                <p className="text-[11px] text-muted-foreground mt-1">{selectedProfileForExtend !== selectedUserForExtend.profile?.id ? `${t('pppoe.packageWillChange')}` : t('pppoe.extendSamePackage')}</p>
               </div>
               <div className="bg-primary/10 dark:bg-brand-500/10 border border-primary/30 dark:border-brand-500/30 rounded-lg p-3 text-xs"><p className="text-primary dark:text-brand-500">ℹ️ {t('pppoe.extendPaymentInfo')}</p></div>
             </ModalBody>

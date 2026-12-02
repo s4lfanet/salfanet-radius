@@ -213,7 +213,7 @@ export default function UpgradePackagePage() {
 
       {/* Error Alert */}
       {error && (
-        <div className="flex items-center gap-3 p-4 bg-red-500/10 border-2 border-red-500/30 rounded-xl">
+        <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
           <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
           <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
         </div>
@@ -232,7 +232,7 @@ export default function UpgradePackagePage() {
                     <Package className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-muted-foreground/50 uppercase tracking-wider font-bold">{t('customer.currentPackage')}</p>
+                    <p className="text-[11px] text-muted-foreground/50 uppercase tracking-wide font-bold">{t('customer.currentPackage')}</p>
                     <h3 className="font-bold text-lg text-white leading-tight">{currentPackage.name}</h3>
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function UpgradePackagePage() {
                 <div className="flex items-center gap-2 p-2.5 bg-muted/20 rounded-lg border border-border/50">
                   <Calendar className="w-4 h-4 text-accent flex-shrink-0" />
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Expired</p>
+                    <p className="text-[11px] text-muted-foreground">Expired</p>
                     <p className="text-xs font-semibold text-white">
                       {formatWIB(currentPackage.expiredAt, 'd MMMM yyyy')}
                     </p>
@@ -252,7 +252,7 @@ export default function UpgradePackagePage() {
           )}
 
           {/* Info Box */}
-          <CyberCard className="p-4 bg-card border-2 border-cyan-500/20">
+          <CyberCard className="p-4 bg-card border border-cyan-500/20">
             <div className="flex items-start gap-3">
               <div className="p-1.5 bg-cyan-500/20 rounded-lg border border-cyan-500/30 flex-shrink-0 mt-0.5 flex items-center justify-center">
                 <Wifi className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
@@ -266,7 +266,7 @@ export default function UpgradePackagePage() {
                     'Invoice akan dibuat dan dikirim ke akun Anda',
                     'Paket aktif setelah pembayaran dikonfirmasi',
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-1.5 text-[10px] text-muted-foreground dark:text-muted-foreground/60">
+                    <li key={i} className="flex items-start gap-1.5 text-[11px] text-muted-foreground dark:text-muted-foreground/60">
                       <span className="w-3.5 h-3.5 flex-shrink-0 rounded-full bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-[8px] font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">{i + 1}</span>
                       {item}
                     </li>
@@ -280,12 +280,12 @@ export default function UpgradePackagePage() {
         {/* -- RIGHT COLUMN: Package selection + payment (3/5) -- */}
         <div className="lg:col-span-3 space-y-4">
           {/* Available Packages */}
-          <CyberCard className="bg-card border-2 border-brand-500/30">
+          <CyberCard className="bg-card border border-brand-500/30">
             <div className="px-5 pt-5 pb-3 border-b border-brand-500/10 flex items-center gap-3">
               <div className="p-2 bg-amber-500/20 rounded-lg border border-amber-500/30 flex items-center justify-center">
                 <Zap className="w-4 h-4 text-amber-400" />
               </div>
-              <h2 className="text-sm font-bold text-amber-400 uppercase tracking-wider">{t('customer.selectNewPackage')}</h2>
+              <h2 className="text-sm font-bold text-amber-400 uppercase tracking-wide">{t('customer.selectNewPackage')}</h2>
             </div>
 
             <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -316,17 +316,17 @@ export default function UpgradePackagePage() {
                     <div className="flex items-start justify-between mb-2 min-w-0 pr-6">
                       <h3 className="font-bold text-sm text-white leading-tight">{pkg.name}</h3>
                       {isCurrentPackage && (
-                        <span className="text-[9px] px-1.5 py-0.5 bg-slate-700/50 text-slate-400 rounded-full border border-slate-600/50 absolute top-2 right-2">Aktif</span>
+                        <span className="text-[11px] px-1.5 py-0.5 bg-slate-700/50 text-slate-400 rounded-full border border-slate-600/50 absolute top-2 right-2">Aktif</span>
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground dark:text-muted-foreground/60 mb-3">
                       {pkg.description || pkg.name}
                     </p>
                     <p className="text-lg font-bold text-brand-500 drop-">
-                      {formatCurrency(pkg.displayPrice ?? pkg.price)}<span className="text-[10px] font-normal text-muted-foreground dark:text-muted-foreground/40">/{t('common.month')}</span>
+                      {formatCurrency(pkg.displayPrice ?? pkg.price)}<span className="text-[11px] font-normal text-muted-foreground dark:text-muted-foreground/40">/{t('common.month')}</span>
                     </p>
                     {pkg.description && (
-                      <p className="text-[10px] text-muted-foreground dark:text-muted-foreground/40 mt-1.5 leading-tight">{pkg.description}</p>
+                      <p className="text-[11px] text-muted-foreground dark:text-muted-foreground/40 mt-1.5 leading-tight">{pkg.description}</p>
                     )}
                   </button>
                 );
@@ -341,9 +341,9 @@ export default function UpgradePackagePage() {
             return (
               <div className="flex items-center gap-3 p-3 bg-brand-500/5 border border-brand-500/20 rounded-xl">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <span className="text-[10px] text-muted-foreground dark:text-muted-foreground/50">Dipilih:</span>
+                  <span className="text-[11px] text-muted-foreground dark:text-muted-foreground/50">Dipilih:</span>
                   <span className="text-xs font-bold text-white truncate">{pkg.name}</span>
-                  <span className="text-[10px] text-muted-foreground dark:text-muted-foreground/50 hidden sm:inline">({formatSpeed(pkg.downloadSpeed)}/{formatSpeed(pkg.uploadSpeed)})</span>
+                  <span className="text-[11px] text-muted-foreground dark:text-muted-foreground/50 hidden sm:inline">({formatSpeed(pkg.downloadSpeed)}/{formatSpeed(pkg.uploadSpeed)})</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-brand-500 flex-shrink-0" />
                 <span className="text-sm font-bold text-brand-500 flex-shrink-0">{formatCurrency(pkg.displayPrice ?? pkg.price)}</span>
@@ -353,12 +353,12 @@ export default function UpgradePackagePage() {
 
           {/* Payment Gateway Selection */}
           {selectedPackage && paymentGateways.length > 0 && (
-            <CyberCard className="bg-card border-2 border-pink-500/30">
+            <CyberCard className="bg-card border border-pink-500/30">
               <div className="px-5 pt-5 pb-3 border-b border-pink-500/10 flex items-center gap-3">
                 <div className="p-2 bg-pink-500/20 rounded-lg border border-pink-500/30 flex items-center justify-center">
                   <CreditCard className="w-4 h-4 text-pink-500" />
                 </div>
-                <h2 className="text-sm font-bold text-pink-500 uppercase tracking-wider">{t('customer.paymentMethod')}</h2>
+                <h2 className="text-sm font-bold text-pink-500 uppercase tracking-wide">{t('customer.paymentMethod')}</h2>
               </div>
 
               <div className="p-4 space-y-2">
@@ -379,7 +379,7 @@ export default function UpgradePackagePage() {
                         </div>
                         <div>
                           <p className="font-bold text-sm text-white">{gateway.name}</p>
-                          <p className="text-[10px] text-muted-foreground dark:text-muted-foreground/50 capitalize">{gateway.provider}</p>
+                          <p className="text-[11px] text-muted-foreground dark:text-muted-foreground/50 capitalize">{gateway.provider}</p>
                         </div>
                       </div>
                       {selectedGateway === gateway.provider && (
@@ -404,7 +404,7 @@ export default function UpgradePackagePage() {
                         <><CreditCard className="w-5 h-5" />{t('customer.payNow')}</>
                       )}
                     </CyberButton>
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground/40 text-center">{t('customer.paymentRedirectInfo')}</p>
+                    <p className="text-[11px] text-muted-foreground dark:text-muted-foreground/40 text-center">{t('customer.paymentRedirectInfo')}</p>
                   </>
                 )}
               </div>
@@ -413,7 +413,7 @@ export default function UpgradePackagePage() {
 
           {/* No-gateway fallback */}
           {selectedPackage && paymentGateways.length === 0 && (
-            <CyberCard className="p-5 bg-card border-2 border-brand-500/30">
+            <CyberCard className="p-5 bg-card border border-brand-500/30">
               <div className="flex items-start gap-3 mb-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
                 <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-yellow-600 dark:text-yellow-400">{t('customer.contactAdminPayment')}</p>

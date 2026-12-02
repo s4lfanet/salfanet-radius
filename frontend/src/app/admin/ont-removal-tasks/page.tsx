@@ -314,7 +314,7 @@ export default function AdminOntRemovalTasksPage() {
                   </div>
                 )}
                 {!form.username && customerSearch && (
-                  <p className="text-[10px] text-red-500 mt-1">Pilih pelanggan dari daftar di atas.</p>
+                  <p className="text-[11px] text-red-500 mt-1">Pilih pelanggan dari daftar di atas.</p>
                 )}
               </div>
               <div>
@@ -342,7 +342,7 @@ export default function AdminOntRemovalTasksPage() {
                     <option key={c.id} value={c.id}>{c.name}{c.phone ? ` (${c.phone})` : ''}</option>
                   ))}
                 </select>
-                <p className="text-[10px] text-muted-foreground mt-1">Pilih teknisi, kolektor, atau keduanya. Siapa pun yang menyelesaikan lebih dulu menutup tugas.</p>
+                <p className="text-[11px] text-muted-foreground mt-1">Pilih teknisi, kolektor, atau keduanya. Siapa pun yang menyelesaikan lebih dulu menutup tugas.</p>
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Alasan (opsional)</label>

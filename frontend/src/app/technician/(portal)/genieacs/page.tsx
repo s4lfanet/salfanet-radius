@@ -448,7 +448,7 @@ export default function TechnicianGenieACSPage() {
                       <div className="flex items-center justify-between mb-2 min-w-0">
                         <p className="text-xs font-bold text-foreground/80">{t('techPortal.pppoeInfo')}</p>
                         {detailDevice.pppoeStatus !== '-' && (
-                          <span className={`flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          <span className={`flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${
                             detailDevice.pppoeStatus.toLowerCase().includes('connected') && !detailDevice.pppoeStatus.toLowerCase().includes('disconnected')
                               ? 'bg-green-500/10 text-green-600 dark:text-green-400'
                               : 'bg-red-500/10 text-red-600 dark:text-red-400'
@@ -526,7 +526,7 @@ export default function TechnicianGenieACSPage() {
                                 <p className="text-muted-foreground/70">{w.band} - {w.totalAssociations} {t('techPortal.online').toLowerCase()}</p>
                               </div>
                               <div className="flex items-center gap-1.5">
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${w.enabled ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-600'}`}>
+                                <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${w.enabled ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-600'}`}>
                                   {w.enabled ? 'ON' : 'OFF'}
                                 </span>
                                 <button
@@ -547,7 +547,7 @@ export default function TechnicianGenieACSPage() {
                             {wifiEdit?.deviceId === detailDevice._id && wifiEdit?.index === w.index && (
                               <div className="border-t border-border pt-2 space-y-2">
                                 <div>
-                                  <label className="text-[10px] font-semibold text-muted-foreground">{t('techPortal.wifiSsid')}</label>
+                                  <label className="text-[11px] font-semibold text-muted-foreground">{t('techPortal.wifiSsid')}</label>
                                   <input
                                     value={wifiEdit.ssid}
                                     onChange={e => setWifiEdit({ ...wifiEdit, ssid: e.target.value })}
@@ -556,7 +556,7 @@ export default function TechnicianGenieACSPage() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="text-[10px] font-semibold text-muted-foreground">{t('techPortal.wifiPassword')}</label>
+                                  <label className="text-[11px] font-semibold text-muted-foreground">{t('techPortal.wifiPassword')}</label>
                                   <input
                                     type="password"
                                     value={wifiEdit.wifiPassword}
@@ -601,9 +601,9 @@ export default function TechnicianGenieACSPage() {
                               <p className="text-muted-foreground/70">{h.ipAddress !== '-' ? h.ipAddress + '  ' : ''}{h.macAddress}</p>
                             </div>
                             <div className="text-right ml-2">
-                              <p className="text-[10px] text-slate-400">{h.interfaceType}</p>
+                              <p className="text-[11px] text-slate-400">{h.interfaceType}</p>
                               {h.rssi && h.rssi !== '-' && (
-                                <p className={`text-[10px] font-mono ${parseInt(h.rssi) > -65 ? 'text-green-500' : parseInt(h.rssi) > -80 ? 'text-yellow-500' : 'text-red-500'}`}>{h.rssi} dBm</p>
+                                <p className={`text-[11px] font-mono ${parseInt(h.rssi) > -65 ? 'text-green-500' : parseInt(h.rssi) > -80 ? 'text-yellow-500' : 'text-red-500'}`}>{h.rssi} dBm</p>
                               )}
                             </div>
                           </div>

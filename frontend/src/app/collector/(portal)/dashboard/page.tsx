@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight, Receipt, UserX, Wallet, Banknote, Smartphone
 import { ScopeFilter, scopeQuery, type ScopeValue } from '@/components/collector/ScopeFilter';
 import { PageHeader, IconBox, ErrorState, ui, fmtRp, toneText } from '@/components/collector/ui';
 import { cn } from '@/lib/utils';
+import { StatCard } from '@/components/ao';
+import { CircleCheck, CircleAlert } from 'lucide-react';
 
 interface Summary {
   period: string;
@@ -100,9 +102,16 @@ export default function CollectorDashboardPage() {
       ) : !s ? (
         <div className={cn(ui.card, 'h-56 animate-pulse')} aria-label="Memuat ringkasan" />
       ) : (
+        <>
+        <div className={cn('mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4 transition-opacity', loading && 'opacity-60')}>
+          <StatCard title="Belum dibayar" value={fmtRp(s.unpaid_amount)} hint={`${s.unpaid_count} tagihan`} icon={<CircleAlert />} tone="red" href="/collector/billing" />
+          <StatCard title="Sudah lunas" value={fmtRp(s.bill_paid_amount)} hint={`${s.bill_paid_count} dari ${s.bill_count} tagihan`} icon={<CircleCheck />} tone="emerald" />
+          <StatCard title="Setoran saya" value={fmtRp(s.total_amount)} hint={`${s.invoice_count} transaksi`} icon={<Wallet />} tone="violet" href="/collector/settlements" />
+          <StatCard title="Pelanggan isolir" value={s.isolir_count.toLocaleString('id-ID')} hint="Saat ini" icon={<UserX />} tone="amber" href="/collector/isolir" />
+        </div>
         <div className={cn('grid gap-4 lg:grid-cols-5 lg:items-start transition-opacity', loading && 'opacity-60')}>
           {/* Focal point: what is still to collect this month. */}
-          <section className={cn(ui.card, 'salfanet-featured p-4 sm:p-5 lg:col-span-3')} aria-labelledby="billing-title">
+          <section className={cn(ui.card, 'ao-hero p-4 sm:p-5 lg:col-span-3 [&>*]:relative')} aria-labelledby="billing-title">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 id="billing-title" className="text-sm font-semibold text-foreground capitalize">Tagihan {month}</h3>
@@ -156,7 +165,7 @@ export default function CollectorDashboardPage() {
               </div>
               <IconBox tone="green"><Wallet className="w-5 h-5" /></IconBox>
             </div>
-            <p className="mt-3 text-2xl font-extrabold tracking-tight text-foreground">{fmtRp(s.total_amount)}</p>
+            <p className="mt-3 text-2xl font-bold tabular-nums tracking-tight text-foreground">{fmtRp(s.total_amount)}</p>
             <p className="text-sm text-muted-foreground">{s.invoice_count} transaksi</p>
 
             <ul className="mt-4 divide-y divide-border border-t border-border">
@@ -186,6 +195,7 @@ export default function CollectorDashboardPage() {
             <Link href="/collector/settlements" className={cn(ui.btnSecondary, 'mt-2 w-full')}>Lihat setoran per hari</Link>
           </section>
         </div>
+        </>
       )}
     </div>
   );

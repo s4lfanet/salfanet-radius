@@ -333,7 +333,7 @@ export default function TechnicianCustomersPage() {
                       <span className={`w-1.5 h-8 rounded-full flex-shrink-0 ${cfg.dot}`} />
                       <div className="min-w-0">
                         {nameButton(c, 'block truncate max-w-full')}
-                        <p className="text-[11px] font-mono text-[#00bcd4] dark:text-brand-500 truncate">
+                        <p className="text-[11px] font-mono text-sky-600 dark:text-brand-500 truncate">
                           {c.username}
                           {c.customerId && <span className="ml-1.5 text-primary/60">#{c.customerId}</span>}
                         </p>
@@ -341,7 +341,7 @@ export default function TechnicianCustomersPage() {
                     </div>
                     <div className="flex items-center gap-1.5 flex-shrink-0">
                       {c.paymentStatus && c.paymentStatus !== 'paid' && (
-                        <span className={`inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-full ${
+                        <span className={`inline-flex items-center px-2 py-0.5 text-[11px] font-bold rounded-full ${
                           c.paymentStatus === 'overdue'
                             ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30'
                             : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30'
@@ -349,7 +349,7 @@ export default function TechnicianCustomersPage() {
                           {c.paymentStatus === 'overdue' ? 'Terlambat' : 'Belum Lunas'}
                         </span>
                       )}
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full ${cfg.badge}`}>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-full ${cfg.badge}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                         {STATUS_LABEL[c.status] ?? c.status}
                       </span>
@@ -402,25 +402,25 @@ export default function TechnicianCustomersPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-border bg-input/40">
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.name')} / Username
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.phone')}
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       Paket
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       Area / Router
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       Lokasi
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       Expired
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/70 whitespace-nowrap">
                       Status
                     </th>
                   </tr>
@@ -440,7 +440,7 @@ export default function TechnicianCustomersPage() {
                             <span className={`w-1.5 h-8 rounded-full flex-shrink-0 ${cfg.dot}`} />
                             <div className="min-w-0">
                               {nameButton(c, 'block truncate max-w-[160px]')}
-                              <p className="text-[11px] font-mono text-[#00bcd4] dark:text-brand-500 truncate">
+                              <p className="text-[11px] font-mono text-sky-600 dark:text-brand-500 truncate">
                                 {c.username}
                                 {c.customerId && (
                                   <span className="ml-1.5 text-primary/60 dark:text-primary/50">
@@ -522,7 +522,7 @@ export default function TechnicianCustomersPage() {
 
                         {/* Status badge */}
                         <td className="px-4 py-3">
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full ${cfg.badge}`}>
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-full ${cfg.badge}`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot} flex-shrink-0`} />
                             {STATUS_LABEL[c.status] ?? c.status}
                           </span>

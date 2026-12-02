@@ -440,16 +440,16 @@ export default function WhatsAppProvidersPage() {
               </svg>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-foreground mb-1">Webhook URL (Incoming Messages)</p>
-                <p className="text-[10px] text-muted-foreground mb-2">
+                <p className="text-[11px] text-muted-foreground mb-2">
                   Gunakan URL ini di dashboard provider WhatsApp Anda (Kirimi.id, Wablas, Fonnte, WAHA) untuk menerima pesan masuk.
                 </p>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 font-mono text-[10px] bg-muted text-foreground px-2 py-1.5 rounded break-all">
+                  <code className="flex-1 font-mono text-[11px] bg-muted text-foreground px-2 py-1.5 rounded break-all">
                     {typeof window !== 'undefined' ? `${window.location.origin}/api/whatsapp/webhook` : '/api/whatsapp/webhook'}
                   </code>
                   <button
                     onClick={copyWebhookUrl}
-                    className="flex-shrink-0 h-7 px-2.5 bg-primary hover:bg-primary/90 text-white text-[10px] font-medium rounded flex items-center gap-1 transition-colors"
+                    className="flex-shrink-0 h-7 px-2.5 bg-primary hover:bg-primary/90 text-white text-[11px] font-medium rounded flex items-center gap-1 transition-colors"
                   >
                     {copiedWebhook ? (
                       <><svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg> Copied!</>
@@ -474,11 +474,11 @@ export default function WhatsAppProvidersPage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">{provider.name}</h3>
                     <div className="flex gap-1.5 items-center mt-1 flex-wrap">
-                      <span className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium ${getTypeColor(provider.type)}`}>
+                      <span className={`inline-flex px-1.5 py-0.5 rounded text-[11px] font-medium ${getTypeColor(provider.type)}`}>
                         {provider.type.toUpperCase()}
                       </span>
                       {providerStatuses[provider.id] && (
-                        <span className={`inline-flex px-1.5 py-0.5 rounded text-[10px] font-medium ${providerStatuses[provider.id].connected
+                        <span className={`inline-flex px-1.5 py-0.5 rounded text-[11px] font-medium ${providerStatuses[provider.id].connected
                             ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success'
                             : 'bg-destructive/20 text-destructive dark:bg-red-900/30 dark:text-destructive'
                           }`}>
@@ -508,18 +508,18 @@ export default function WhatsAppProvidersPage() {
                 <div className="space-y-1.5 text-xs">
                   <div>
                     <span className="text-muted-foreground dark:text-muted-foreground">{t('whatsapp.baseUrl')}:</span>
-                    <p className="font-mono text-[10px] text-foreground break-all">{provider.apiUrl}</p>
+                    <p className="font-mono text-[11px] text-foreground break-all">{provider.apiUrl}</p>
                   </div>
                   {provider.senderNumber && (
                     <div>
                       <span className="text-muted-foreground dark:text-muted-foreground">{t('whatsapp.senderNumber')}:</span>
-                      <span className="font-mono text-[10px] text-foreground ml-1">{provider.senderNumber}</span>
+                      <span className="font-mono text-[11px] text-foreground ml-1">{provider.senderNumber}</span>
                     </div>
                   )}
                   {providerStatuses[provider.id]?.phone && (
                     <div>
                       <span className="text-muted-foreground dark:text-muted-foreground">{t('whatsapp.connected')}:</span>
-                      <span className="font-mono text-[10px] text-success dark:text-success ml-1">{providerStatuses[provider.id].phone}</span>
+                      <span className="font-mono text-[11px] text-success dark:text-success ml-1">{providerStatuses[provider.id].phone}</span>
                     </div>
                   )}
                   <div>
@@ -527,7 +527,7 @@ export default function WhatsAppProvidersPage() {
                     <span className="font-semibold text-foreground ml-1">{provider.priority}</span>
                   </div>
                   {provider.description && (
-                    <p className="text-[10px] text-muted-foreground dark:text-muted-foreground">{provider.description}</p>
+                    <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{provider.description}</p>
                   )}
                 </div>
 
@@ -537,7 +537,7 @@ export default function WhatsAppProvidersPage() {
                     {(provider.type === 'waha' || provider.type === 'mpwa' || provider.type === 'gowa' || provider.type === 'baileys') && (
                       <button
                         onClick={() => showQrCode(provider)}
-                        className="flex-1 h-7 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-[10px] font-medium rounded flex items-center justify-center gap-1 transition-colors"
+                        className="flex-1 h-7 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-[11px] font-medium rounded flex items-center justify-center gap-1 transition-colors"
                       >
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
@@ -547,7 +547,7 @@ export default function WhatsAppProvidersPage() {
                     )}
                     <button
                       onClick={() => editProvider(provider)}
-                      className="flex-1 h-7 bg-muted hover:bg-muted/80 text-foreground dark:text-gray-200 text-[10px] font-medium rounded flex items-center justify-center gap-1 transition-colors"
+                      className="flex-1 h-7 bg-muted hover:bg-muted/80 text-foreground dark:text-gray-200 text-[11px] font-medium rounded flex items-center justify-center gap-1 transition-colors"
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -556,7 +556,7 @@ export default function WhatsAppProvidersPage() {
                     </button>
                     <button
                       onClick={() => deleteProvider(provider.id)}
-                      className="h-7 px-2 bg-destructive hover:bg-destructive/90 text-destructive-foreground text-white text-[10px] font-medium rounded transition-colors"
+                      className="h-7 px-2 bg-destructive hover:bg-destructive/90 text-destructive-foreground text-white text-[11px] font-medium rounded transition-colors"
                       title="Hapus"
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -568,7 +568,7 @@ export default function WhatsAppProvidersPage() {
                     <button
                       onClick={() => restartSession(provider)}
                       disabled={restartingProvider === provider.id}
-                      className="w-full h-7 bg-warning/100 hover:bg-warning text-white text-[10px] font-medium rounded flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
+                      className="w-full h-7 bg-warning/100 hover:bg-warning text-white text-[11px] font-medium rounded flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
                     >
                       {restartingProvider === provider.id ? (
                         <>
@@ -645,7 +645,7 @@ export default function WhatsAppProvidersPage() {
                       <button
                         type="button"
                         onClick={() => setFormData({ ...formData, apiUrl: DEFAULT_URLS[formData.type] })}
-                        className="text-[9px] px-1.5 py-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 border border-primary/30"
+                        className="text-[11px] px-1.5 py-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 border border-primary/30"
                       >
                         ↺ reset default
                       </button>
@@ -661,7 +661,7 @@ export default function WhatsAppProvidersPage() {
                   />
                   {formData.type === 'wablas' && (
                     <div className="mt-1">
-                      <p className="text-[9px] text-muted-foreground mb-1">Pilih server Wablas Anda:</p>
+                      <p className="text-[11px] text-muted-foreground mb-1">Pilih server Wablas Anda:</p>
                       <div className="flex flex-wrap gap-1">
                         {WABLAS_SERVERS.map(srv => {
                           const url = `https://${srv}.wablas.com`;
@@ -671,7 +671,7 @@ export default function WhatsAppProvidersPage() {
                               key={srv}
                               type="button"
                               onClick={() => setFormData({ ...formData, apiUrl: url })}
-                              className={`text-[9px] px-1.5 py-0.5 rounded border transition-colors ${
+                              className={`text-[11px] px-1.5 py-0.5 rounded border transition-colors ${
                                 active
                                   ? 'bg-primary text-background border-primary'
                                   : 'bg-primary/10 text-primary border-primary/30 hover:bg-primary/20'
@@ -682,25 +682,25 @@ export default function WhatsAppProvidersPage() {
                           );
                         })}
                       </div>
-                      <p className="text-[9px] text-muted-foreground/60 mt-0.5">Server sesuai akun Wablas Anda - lihat di dashboard Wablas</p>
+                      <p className="text-[11px] text-muted-foreground/60 mt-0.5">Server sesuai akun Wablas Anda - lihat di dashboard Wablas</p>
                     </div>
                   )}
                   {formData.type !== 'wablas' && DEFAULT_URLS[formData.type] && formData.apiUrl === DEFAULT_URLS[formData.type] && (
-                    <p className="text-[9px] text-primary/70 mt-0.5">✓ URL default {formData.type} - bisa diubah manual</p>
+                    <p className="text-[11px] text-primary/70 mt-0.5">✓ URL default {formData.type} - bisa diubah manual</p>
                   )}
                   {formData.type !== 'wablas' && DEFAULT_URLS[formData.type] && formData.apiUrl !== DEFAULT_URLS[formData.type] && formData.apiUrl && (
-                    <p className="text-[9px] text-amber-500 mt-0.5">⚠ URL custom - berbeda dari default</p>
+                    <p className="text-[11px] text-amber-500 mt-0.5">⚠ URL custom - berbeda dari default</p>
                   )}
                   {!DEFAULT_URLS[formData.type] && (
-                    <p className="text-[9px] text-muted-foreground mt-0.5">Self-hosted - isi URL server {formData.type.toUpperCase()} Anda</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Self-hosted - isi URL server {formData.type.toUpperCase()} Anda</p>
                   )}
                 </div>
                 <div>
                   <ModalLabel required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi')}>{t('whatsapp.apiKey')}</ModalLabel>
                   <ModalInput type="text" value={formData.type === 'baileys' ? 'internal' : formData.apiKey} onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })} placeholder={formData.type === 'gowa' ? 'username:password' : formData.type === 'kirimi' ? 'user_code:secret' : 'API Key or Token'} required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi')} disabled={formData.type === 'baileys'} />
-                  {formData.type === 'gowa' && <p className="text-[9px] text-muted-foreground mt-0.5">Format: username:password</p>}
-                  {formData.type === 'kirimi' && <p className="text-[9px] text-muted-foreground mt-0.5">Format: user_code:secret (dari dashboard kirimi.id)</p>}
-                  {formData.type === 'wablas' && <p className="text-[9px] text-muted-foreground mt-0.5">Format: <b>token.secret_key</b> (dari Device → Settings di dashboard Wablas)</p>}
+                  {formData.type === 'gowa' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: username:password</p>}
+                  {formData.type === 'kirimi' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: user_code:secret (dari dashboard kirimi.id)</p>}
+                  {formData.type === 'wablas' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: <b>token.secret_key</b> (dari Device → Settings di dashboard Wablas)</p>}
                 </div>
               </div>
               {formData.type === 'mpwa' && (
@@ -757,8 +757,8 @@ export default function WhatsAppProvidersPage() {
                 <div className="p-3 bg-white rounded-lg ">
                   <img src={qrImage} alt="QR Code" width={192} height={192} className="w-48 h-48" />
                 </div>
-                <p className="text-[10px] text-muted-foreground text-center">{t('whatsapp.scanWhatsapp')}</p>
-                <div className="flex items-center gap-2 text-[10px] text-amber-400">
+                <p className="text-[11px] text-muted-foreground text-center">{t('whatsapp.scanWhatsapp')}</p>
+                <div className="flex items-center gap-2 text-[11px] text-amber-400">
                   <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                   Menunggu scan...
                 </div>

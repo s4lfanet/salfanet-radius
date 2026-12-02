@@ -1042,7 +1042,7 @@ export default function UserDetailModal({
                             <ZoomIn className="w-3.5 h-3.5" /> Perbesar
                           </div>
                         </div>
-                        <div className="absolute bottom-1 left-1 text-[9px] bg-black/60 text-white px-1.5 py-0.5 rounded">
+                        <div className="absolute bottom-1 left-1 text-[11px] bg-black/60 text-white px-1.5 py-0.5 rounded">
                           Foto {index + 1}
                         </div>
                       </div>
@@ -1056,7 +1056,7 @@ export default function UserDetailModal({
                 )}
               </div>
 
-              <p className="text-[10px] text-muted-foreground text-center">
+              <p className="text-[11px] text-muted-foreground text-center">
                 Untuk menambah / menghapus foto, buka tab Info Pengguna
               </p>
             </div>
@@ -1104,7 +1104,7 @@ export default function UserDetailModal({
               <button
                 type="submit"
                 form="user-detail-form"
-                className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 transition-colors"
+                className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-500 text-white hover:brightness-110 active:bg-brand-700 transition-colors"
               >
                 {t('common.saveChanges')}
               </button>
@@ -1210,7 +1210,7 @@ function CustomerAddonsTab({ userId }: { userId: string }) {
                   {a.notes ? ` · ${a.notes}` : ''}
                 </div>
                 {a.priceOverride != null && (
-                  <div className="text-[10px] text-amber-500 mt-0.5">Harga custom</div>
+                  <div className="text-[11px] text-amber-500 mt-0.5">Harga custom</div>
                 )}
               </div>
               <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
@@ -1396,7 +1396,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 rounded shrink-0">AKTIF</span>
+                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 rounded shrink-0">AKTIF</span>
                 <span className="text-sm font-medium text-foreground">
                   Janji bayar hingga {formatWIB(activePromise.promiseDate, 'd MMMM yyyy')}
                 </span>
@@ -1404,7 +1404,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
               {activePromise.notes && (
                 <p className="text-xs text-muted-foreground mb-2">{activePromise.notes}</p>
               )}
-              <p className="text-[10px] text-muted-foreground flex items-center gap-1.5 flex-wrap">
+              <p className="text-[11px] text-muted-foreground flex items-center gap-1.5 flex-wrap">
                 <span>Dibuat: {activePromise.createdAt ? formatWIB(activePromise.createdAt, 'd MMM yyyy') : '-'}</span>
                 {activePromise.createdByRole && (
                   <span className="px-1 py-0.5 rounded bg-muted text-muted-foreground">
@@ -1447,12 +1447,12 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
                   <span className="flex items-center gap-1.5 flex-wrap">
                     {formatWIB(p.promiseDate, 'd MMM yyyy')}
                     {p.createdByRole && (
-                      <span className="px-1 py-0.5 rounded bg-muted text-muted-foreground text-[10px]">
+                      <span className="px-1 py-0.5 rounded bg-muted text-muted-foreground text-[11px]">
                         {p.createdByRole === 'collector' ? 'Kolektor' : 'Admin'}
                       </span>
                     )}
                   </span>
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium shrink-0 ${
  p.status === 'active' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400' :
  p.status === 'fulfilled' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
  'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'

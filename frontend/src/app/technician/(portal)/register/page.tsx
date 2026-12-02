@@ -317,14 +317,14 @@ export default function TechnicianRegisterPage() {
                     </div>
                   </div>
                   <div>
-                    <label className={labelClass}>Email <span className="text-slate-400 text-[10px]">(opsional)</span></label>
+                    <label className={labelClass}>Email <span className="text-slate-400 text-[11px]">(opsional)</span></label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                       <input type="email" value={form.email} onChange={(e) => setValue('email', e.target.value)} placeholder="email@contoh.com" className={inputClass} />
                     </div>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Alamat Lengkap <span className="text-slate-400 text-[10px]">(opsional)</span></label>
+                    <label className={labelClass}>Alamat Lengkap <span className="text-slate-400 text-[11px]">(opsional)</span></label>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-3 w-3.5 h-3.5 text-slate-400" />
                       <textarea rows={2} value={form.address} onChange={(e) => setValue('address', e.target.value)} placeholder="Masukkan alamat lengkap pelanggan" className={`${inputClass} resize-none`} />
@@ -333,14 +333,14 @@ export default function TechnicianRegisterPage() {
 
                   {/* GPS Koordinat */}
                   <div>
-                    <label className={labelClass}>Latitude <span className="text-red-500 text-[10px]">*</span></label>
+                    <label className={labelClass}>Latitude <span className="text-red-500 text-[11px]">*</span></label>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                       <NumberInput type="number" step="any" value={form.latitude} onChange={(e) => setValue('latitude', e.target.value)} placeholder="-6.200000" className={inputClass} />
                     </div>
                   </div>
                   <div>
-                    <label className={labelClass}>Longitude <span className="text-red-500 text-[10px]">*</span></label>
+                    <label className={labelClass}>Longitude <span className="text-red-500 text-[11px]">*</span></label>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                       <NumberInput type="number" step="any" value={form.longitude} onChange={(e) => setValue('longitude', e.target.value)} placeholder="106.816666" className={inputClass} />
@@ -373,7 +373,7 @@ export default function TechnicianRegisterPage() {
 
                   {/* Tanggal Register */}
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Tanggal Register <span className="text-slate-400 text-[10px]">(opsional, default: hari ini)</span></label>
+                    <label className={labelClass}>Tanggal Register <span className="text-slate-400 text-[11px]">(opsional, default: hari ini)</span></label>
                     <div className="relative">
                       <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                       <input type="date" value={form.registeredAt} onChange={(e) => setValue('registeredAt', e.target.value)} max={new Date().toISOString().slice(0, 10)} className={inputClass} />
@@ -381,7 +381,7 @@ export default function TechnicianRegisterPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Kode Referral <span className="text-slate-400 text-[10px]">(opsional)</span></label>
+                    <label className={labelClass}>Kode Referral <span className="text-slate-400 text-[11px]">(opsional)</span></label>
                     <div className="relative">
                       <Gift className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                       <input type="text" value={form.referralCode} onChange={(e) => setValue('referralCode', e.target.value)} placeholder="Masukkan kode referral jika ada" className={inputClass} />
@@ -452,7 +452,7 @@ export default function TechnicianRegisterPage() {
                       })()}
                     </div>
                     <div>
-                      <label className={labelClass}>Router <span className="text-slate-400 text-[10px]">(opsional)</span></label>
+                      <label className={labelClass}>Router <span className="text-slate-400 text-[11px]">(opsional)</span></label>
                       <div className="relative">
                         <Monitor className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
                         <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
@@ -463,7 +463,7 @@ export default function TechnicianRegisterPage() {
                       </div>
                     </div>
                     <div>
-                      <label className={labelClass}>Area <span className="text-slate-400 text-[10px]">(opsional)</span></label>
+                      <label className={labelClass}>Area <span className="text-slate-400 text-[11px]">(opsional)</span></label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
                         <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
@@ -518,7 +518,7 @@ export default function TechnicianRegisterPage() {
               <div className="bg-card/60 rounded-2xl border border-border/50 p-5">
                 <h2 className="text-sm font-bold text-foreground mb-4 flex items-center gap-2">
                   <CreditCard className="w-4 h-4 text-primary" />
-                  Dokumen Identitas (KTP) <span className="text-red-500 text-[10px]">*</span>
+                  Dokumen Identitas (KTP) <span className="text-red-500 text-[11px]">*</span>
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -607,7 +607,7 @@ export default function TechnicianRegisterPage() {
               <div className="bg-card/60 rounded-2xl border border-border/50 p-5">
                 <h2 className="text-sm font-bold text-foreground mb-4 flex items-center gap-2">
                   <Hash className="w-4 h-4 text-brand-500" />
-                  Pengaturan Lanjutan <span className="text-slate-400 text-[10px] font-normal">(opsional)</span>
+                  Pengaturan Lanjutan <span className="text-slate-400 text-[11px] font-normal">(opsional)</span>
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>

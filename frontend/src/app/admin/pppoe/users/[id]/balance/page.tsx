@@ -467,7 +467,7 @@ export default function BalanceManagementPage() {
             <div>
               <ModalLabel required>{t('pppoe.topUpAmountLabel')}</ModalLabel>
               <ModalInput type="number" value={topUpData.amount} onChange={(e) => setTopUpData({ ...topUpData, amount: e.target.value })} placeholder="50000" required min={1000} step={1000} />
-              <p className="text-[10px] text-muted-foreground mt-1">{t('pppoe.minAmount')}</p>
+              <p className="text-[11px] text-muted-foreground mt-1">{t('pppoe.minAmount')}</p>
             </div>
             <div>
               <ModalLabel required>{t('pppoe.paymentMethod')}</ModalLabel>

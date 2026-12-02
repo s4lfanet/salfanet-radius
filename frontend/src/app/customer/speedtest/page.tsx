@@ -48,7 +48,7 @@ export default function CustomerSpeedTestPage() {
         </button>
       </div>
 
-      <CyberCard className="p-0 overflow-hidden bg-card border-2 border-cyan-500/30 ">
+      <CyberCard className="p-0 overflow-hidden bg-card border border-cyan-500/30 ">
         <div className="relative w-full" style={{ height: 'calc(100dvh - 220px)', minHeight: 480 }}>
           {loading && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-card z-10">
@@ -70,14 +70,14 @@ export default function CustomerSpeedTestPage() {
       </CyberCard>
 
       <div className="flex items-center justify-between px-1">
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-[11px] text-muted-foreground">
           Powered by OpenSpeedTest - hasil dapat bervariasi tergantung jaringan lokal Anda.
         </p>
         <a
           href={testUrl ?? DEFAULT_SPEEDTEST_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[10px] text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 flex-shrink-0"
+          className="text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 flex-shrink-0"
         >
           Buka di tab baru <ExternalLink className="w-2.5 h-2.5" />
         </a>

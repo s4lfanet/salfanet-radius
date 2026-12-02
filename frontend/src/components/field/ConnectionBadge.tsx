@@ -27,7 +27,7 @@ export function SourceBadge({ source }: { source?: 'radius' | 'mikrotik' | null 
   return (
     <span
       title={radius ? 'Terdeteksi dari RADIUS (accounting)' : 'Terdeteksi langsung dari router MikroTik (mode lokal)'}
-      className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-bold ${radius ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400'}`}
+      className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-bold ${radius ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400'}`}
     >
       {radius ? 'RADIUS' : 'Lokal'}
     </span>

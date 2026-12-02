@@ -333,10 +333,10 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
               <thead className="sticky top-0 bg-muted z-10">
                 <tr>
                   <th className="w-8 px-3 py-2" />
-                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Path</th>
-                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground w-48">Value</th>
-                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground w-32">Type</th>
-                  <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground w-20">RW</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">Path</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground w-48">Value</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground w-32">Type</th>
+                  <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground w-20">RW</th>
                   <th className="w-8 px-3 py-2" />
                 </tr>
               </thead>

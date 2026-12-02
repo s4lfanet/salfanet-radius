@@ -272,7 +272,7 @@ export default function SecuritySettingsPage() {
           )}
 
           <div>
-            <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wider block mb-2">
+            <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wide block mb-2">
               Authenticator Code
             </label>
             <input
@@ -287,7 +287,7 @@ export default function SecuritySettingsPage() {
                 setSetupCode(f);
               }}
               placeholder="000 000"
-              className="w-full bg-background dark:bg-slate-900 border-2 border-border dark:border-border rounded-xl px-4 py-3.5 text-foreground dark:text-white text-2xl font-mono tracking-[0.5em] text-center placeholder-muted-foreground dark:placeholder-slate-600 focus:border-primary dark:focus:border-brand-500 focus:outline-none transition"
+              className="w-full bg-background dark:bg-slate-900 border border-border dark:border-border rounded-xl px-4 py-3.5 text-foreground dark:text-white text-2xl font-mono tracking-[0.5em] text-center placeholder-muted-foreground dark:placeholder-slate-600 focus:border-primary dark:focus:border-brand-500 focus:outline-none transition"
             />
           </div>
 
@@ -332,7 +332,7 @@ export default function SecuritySettingsPage() {
 
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wide block mb-2">
                 Current Password
               </label>
               <div className="relative">
@@ -342,7 +342,7 @@ export default function SecuritySettingsPage() {
                   onChange={e => setDisablePassword(e.target.value)}
                   placeholder="Enter your password"
                   autoFocus
-                  className="w-full bg-background dark:bg-slate-900 border-2 border-border dark:border-border rounded-xl px-4 py-3 pr-12 text-foreground dark:text-white placeholder-muted-foreground dark:placeholder-slate-600 focus:border-primary dark:focus:border-brand-500 focus:outline-none transition"
+                  className="w-full bg-background dark:bg-slate-900 border border-border dark:border-border rounded-xl px-4 py-3 pr-12 text-foreground dark:text-white placeholder-muted-foreground dark:placeholder-slate-600 focus:border-primary dark:focus:border-brand-500 focus:outline-none transition"
                 />
                 <button onClick={() => setShowDisablePassword(s => !s)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white">
                   {showDisablePassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -351,7 +351,7 @@ export default function SecuritySettingsPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-semibold text-primary dark:text-brand-500 uppercase tracking-wide block mb-2">
                 Authenticator Code
               </label>
               <input
@@ -365,7 +365,7 @@ export default function SecuritySettingsPage() {
                   setDisableCode(f);
                 }}
                 placeholder="000 000"
-                className="w-full bg-background dark:bg-slate-900 border-2 border-border dark:border-border rounded-xl px-4 py-3.5 text-foreground dark:text-white text-xl font-mono tracking-[0.5em] text-center placeholder-muted-foreground dark:placeholder-slate-600 focus:border-primary dark:focus:border-brand-500 focus:outline-none transition"
+                className="w-full bg-background dark:bg-slate-900 border border-border dark:border-border rounded-xl px-4 py-3.5 text-foreground dark:text-white text-xl font-mono tracking-[0.5em] text-center placeholder-muted-foreground dark:placeholder-slate-600 focus:border-primary dark:focus:border-brand-500 focus:outline-none transition"
               />
             </div>
           </div>

@@ -171,7 +171,7 @@ function NotificationBell() {
       >
         <Bell className="w-4 h-4 text-muted-foreground" />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/20 animate-bounce">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/20 animate-bounce">
             {count > 9 ? '9+' : count}
           </span>
         )}
@@ -183,7 +183,7 @@ function NotificationBell() {
             <div className="px-3 py-2 border-b border-border flex items-center justify-between">
               <p className="text-xs font-bold text-foreground">Notifikasi</p>
               {notifications.length > 0 && (
-                <button onClick={() => { setNotifications([]); setCount(0); }} className="text-[10px] text-muted-foreground hover:text-foreground transition">
+                <button onClick={() => { setNotifications([]); setCount(0); }} className="text-[11px] text-muted-foreground hover:text-foreground transition">
                   Bersihkan
                 </button>
               )}
@@ -198,7 +198,7 @@ function NotificationBell() {
                       {!n.isRead && <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-400 flex-shrink-0" />}
                       <div className="min-w-0 flex-1">
                         <p className={cn('text-xs font-semibold truncate', n.isRead ? 'text-muted-foreground' : 'text-foreground')}>{n.title}</p>
-                        {n.message && <p className="text-[10px] text-muted-foreground/70 truncate">{n.message}</p>}
+                        {n.message && <p className="text-[11px] text-muted-foreground/70 truncate">{n.message}</p>}
                       </div>
                     </div>
                   </Link>
@@ -206,7 +206,7 @@ function NotificationBell() {
               )}
             </div>
             <div className="px-3 py-2 border-t border-border">
-              <Link href="/technician/tickets" onClick={() => setOpen(false)} className="text-[10px] text-brand-500 hover:underline font-medium">
+              <Link href="/technician/tickets" onClick={() => setOpen(false)} className="text-[11px] text-brand-500 hover:underline font-medium">
                 Lihat semua tiket →
               </Link>
             </div>
@@ -273,10 +273,10 @@ function TechSidebar({
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-black tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
                   {company.name || t('techPortal.title')}
                 </h1>
-                <p className="text-[10px] text-brand-600 dark:text-brand-400/60 tracking-[0.15em] uppercase font-medium">{t('techPortal.subtitle')}</p>
+                <p className="text-xs text-muted-foreground">{t('techPortal.subtitle')}</p>
               </div>
             </div>
             <button
@@ -299,7 +299,7 @@ function TechSidebar({
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-sidebar-foreground truncate">{tech.name}</p>
-                  <p className="text-[10px] text-gray-500 dark:text-gray-400 flex items-center gap-1 truncate">
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1 truncate">
                     <Phone className="w-2.5 h-2.5 flex-shrink-0" />
                     {tech.phoneNumber}
                   </p>
@@ -511,7 +511,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
               </button>
               <div>
                 <h1 className="text-base font-bold text-foreground">{company.name || t('techPortal.title')}</h1>
-                <p className="text-[10px] text-muted-foreground">{tech?.name}</p>
+                <p className="text-[11px] text-muted-foreground">{tech?.name}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">

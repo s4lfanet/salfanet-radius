@@ -32,7 +32,7 @@ export default function TicketAttachments({ attachments }: { attachments?: strin
               className="flex flex-col items-center justify-center gap-1 aspect-square rounded-lg border border-border bg-background hover:border-cyan-500/40"
             >
               <FileText size={22} className="text-red-400" />
-              <span className="text-[10px] text-muted-foreground">PDF {idx + 1}</span>
+              <span className="text-[11px] text-muted-foreground">PDF {idx + 1}</span>
             </a>
           ) : (
             <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="block aspect-square">

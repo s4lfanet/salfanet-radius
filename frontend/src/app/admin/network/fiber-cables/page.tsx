@@ -258,28 +258,28 @@ export default function FiberCablesPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-card rounded-lg border dark:border-gray-800 p-3">
+        <div className="bg-card rounded-lg border dark:border-border p-3">
           <div className="flex items-center gap-2">
             <Cable className="h-4 w-4 text-blue-500" />
             <span className="text-xs text-gray-500">{t('fiberCable.totalCables')}</span>
           </div>
           <p className="text-xl font-bold mt-1">{stats.total}</p>
         </div>
-        <div className="bg-card rounded-lg border dark:border-gray-800 p-3">
+        <div className="bg-card rounded-lg border dark:border-border p-3">
           <div className="flex items-center gap-2">
             <Circle className="h-4 w-4 text-primary" />
             <span className="text-xs text-gray-500">{t('fiberCable.totalCores')}</span>
           </div>
           <p className="text-xl font-bold mt-1 text-purple-600">{stats.totalCores}</p>
         </div>
-        <div className="bg-card rounded-lg border dark:border-gray-800 p-3">
+        <div className="bg-card rounded-lg border dark:border-border p-3">
           <div className="flex items-center gap-2">
             <Activity className="h-4 w-4 text-green-500" />
             <span className="text-xs text-gray-500">{t('common.active')}</span>
           </div>
           <p className="text-xl font-bold mt-1 text-green-600">{stats.active}</p>
         </div>
-        <div className="bg-card rounded-lg border dark:border-gray-800 p-3">
+        <div className="bg-card rounded-lg border dark:border-border p-3">
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-orange-500" />
             <span className="text-xs text-gray-500">{t('fiberCable.cableTypes')}</span>
@@ -289,7 +289,7 @@ export default function FiberCablesPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-card rounded-lg border dark:border-gray-800 p-3">
+      <div className="bg-card rounded-lg border dark:border-border p-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 flex-1 min-w-[200px]">
             <input
@@ -301,7 +301,7 @@ export default function FiberCablesPage() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-[10px] font-medium text-gray-500">{t('common.type')}:</label>
+            <label className="text-[11px] font-medium text-gray-500">{t('common.type')}:</label>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
@@ -313,7 +313,7 @@ export default function FiberCablesPage() {
               ))}
             </select>
           </div>
-          <span className="text-[10px] text-gray-500">
+          <span className="text-[11px] text-gray-500">
             {t('fiberCable.showing', { count: filteredCables.length, total: cables.length })}
           </span>
         </div>
@@ -331,20 +331,20 @@ export default function FiberCablesPage() {
           filteredCables.map((cable) => (
             <div
               key={cable.id}
-              className="bg-card rounded-lg border dark:border-gray-800 overflow-hidden hover:shadow-lg transition-shadow"
+              className="bg-card rounded-lg border dark:border-border overflow-hidden hover:shadow-lg transition-shadow"
             >
               {/* Card Header */}
-              <div className="p-3 border-b dark:border-gray-800 flex items-start justify-between">
+              <div className="p-3 border-b dark:border-border flex items-start justify-between">
                 <div className="flex items-center gap-2">
                   <div className={`p-2 rounded-lg ${getTypeColor(cable.cableType)}`}>
                     <Cable className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-sm">{cable.code}</h3>
-                    <p className="text-[10px] text-gray-500">{cable.name}</p>
+                    <p className="text-[11px] text-gray-500">{cable.name}</p>
                   </div>
                 </div>
-                <span className={`px-2 py-0.5 text-[10px] rounded-full border ${
+                <span className={`px-2 py-0.5 text-[11px] rounded-full border ${
                   (cable.status === 'ACTIVE') 
                     ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-green-300'
                     : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400 border-gray-300'
@@ -354,38 +354,38 @@ export default function FiberCablesPage() {
               </div>
 
               {/* Cable Info */}
-              <div className="p-3 bg-blue-50 dark:bg-blue-900/10 border-b dark:border-gray-800">
+              <div className="p-3 bg-blue-50 dark:bg-blue-900/10 border-b dark:border-border">
                 <div className="flex items-center gap-2 mb-2">
                   <Cable className="h-3.5 w-3.5 text-blue-600" />
-                  <span className="text-[10px] font-medium text-blue-700 dark:text-blue-400">{t('fiberCable.specification')}</span>
+                  <span className="text-[11px] font-medium text-blue-700 dark:text-blue-400">{t('fiberCable.specification')}</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-gray-500">{t('fiberCable.cableType')}:</span>
-                    <span className={`px-1.5 py-0.5 rounded text-[9px] ${getTypeColor(cable.cableType)}`}>
+                    <span className="text-[11px] text-gray-500">{t('fiberCable.cableType')}:</span>
+                    <span className={`px-1.5 py-0.5 rounded text-[11px] ${getTypeColor(cable.cableType)}`}>
                       {cable.cableType}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-gray-500">Tube:</span>
-                    <span className="text-[10px] font-medium">{cable.tubeCount}</span>
+                    <span className="text-[11px] text-gray-500">Tube:</span>
+                    <span className="text-[11px] font-medium">{cable.tubeCount}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-gray-500">{t('fiberCable.coresPerTube')}:</span>
-                    <span className="text-[10px] font-medium">{cable.coresPerTube}</span>
+                    <span className="text-[11px] text-gray-500">{t('fiberCable.coresPerTube')}:</span>
+                    <span className="text-[11px] font-medium">{cable.coresPerTube}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-gray-500">{t('fiberCable.totalCores')}:</span>
-                    <span className="text-[10px] font-bold text-purple-600">{cable.totalCores}</span>
+                    <span className="text-[11px] text-gray-500">{t('fiberCable.totalCores')}:</span>
+                    <span className="text-[11px] font-bold text-purple-600">{cable.totalCores}</span>
                   </div>
                 </div>
               </div>
 
               {/* Diameter */}
               {cable.outerDiameter && (
-                <div className="px-3 py-2 border-b dark:border-gray-800 flex items-center justify-between">
-                  <span className="text-[10px] text-gray-500">{t('fiberCable.diameter')}:</span>
-                  <span className="text-[10px] font-medium">{cable.outerDiameter} mm</span>
+                <div className="px-3 py-2 border-b dark:border-border flex items-center justify-between">
+                  <span className="text-[11px] text-gray-500">{t('fiberCable.diameter')}:</span>
+                  <span className="text-[11px] font-medium">{cable.outerDiameter} mm</span>
                 </div>
               )}
 
@@ -422,13 +422,13 @@ export default function FiberCablesPage() {
       {isDialogOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto">
-            <div className="px-4 py-3 border-b dark:border-gray-800 flex items-center justify-between sticky top-0 bg-card">
+            <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
                   <Cable className="h-4 w-4 text-blue-500" />
                   {editingCable ? t('fiberCable.editTitle') : t('fiberCable.addTitle')}
                 </h2>
-                <p className="text-[10px] text-gray-500">{t('fiberCable.subtitle')}</p>
+                <p className="text-[11px] text-gray-500">{t('fiberCable.subtitle')}</p>
               </div>
               <button
                 onClick={() => { setIsDialogOpen(false); resetForm(); }}
@@ -448,7 +448,7 @@ export default function FiberCablesPage() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[10px] font-medium mb-1">{t('fiberCable.cableCode')} *</label>
+                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.cableCode')} *</label>
                     <input
                       type="text"
                       value={formData.code}
@@ -459,7 +459,7 @@ export default function FiberCablesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium mb-1">{t('fiberCable.cableType')}</label>
+                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.cableType')}</label>
                     <select
                       value={formData.cableType}
                       onChange={(e) => setFormData({ ...formData, cableType: e.target.value })}
@@ -471,7 +471,7 @@ export default function FiberCablesPage() {
                     </select>
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-medium mb-1">{t('fiberCable.cableName')} *</label>
+                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.cableName')} *</label>
                     <input
                       type="text"
                       value={formData.name}
@@ -503,7 +503,7 @@ export default function FiberCablesPage() {
                             : 'border-border hover:border-gray-300'
                         }`}
                       >
-                        <span className="text-[10px] font-medium">{preset.label}</span>
+                        <span className="text-[11px] font-medium">{preset.label}</span>
                       </button>
                     );
                   })}
@@ -517,12 +517,12 @@ export default function FiberCablesPage() {
                   {t('fiberCable.manualConfig')}
                 </h3>
                 {editingCable && (
-                  <p className="text-[10px] text-muted-foreground">Jumlah tube dan core dibuat saat kabel dibuat dan tidak bisa diubah. Hapus lalu buat ulang bila salah.</p>
+                  <p className="text-[11px] text-muted-foreground">Jumlah tube dan core dibuat saat kabel dibuat dan tidak bisa diubah. Hapus lalu buat ulang bila salah.</p>
                 )}
                 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[10px] font-medium mb-1">{t('fiberCable.tubeCount')}</label>
+                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.tubeCount')}</label>
                     <NumberInput
                       type="number"
                       value={formData.tubeCount}
@@ -533,7 +533,7 @@ export default function FiberCablesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium mb-1">{t('fiberCable.coresPerTube')}</label>
+                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.coresPerTube')}</label>
                     <NumberInput
                       type="number"
                       value={formData.coresPerTube}
@@ -544,7 +544,7 @@ export default function FiberCablesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium mb-1">{t('fiberCable.totalCores')}</label>
+                    <label className="block text-[11px] font-medium mb-1">{t('fiberCable.totalCores')}</label>
                     <div className="px-3 py-2 text-sm bg-gray-100 dark:bg-gray-700 rounded-lg font-bold text-purple-600">
                       {parseInt(formData.tubeCount || '0') * parseInt(formData.coresPerTube || '0')}
                     </div>
@@ -554,7 +554,7 @@ export default function FiberCablesPage() {
 
               {/* Diameter */}
               <div>
-                <label className="block text-[10px] font-medium mb-1">{t('fiberCable.outerDiameter')}</label>
+                <label className="block text-[11px] font-medium mb-1">{t('fiberCable.outerDiameter')}</label>
                 <NumberInput
                   type="number"
                   step="0.1"
@@ -566,7 +566,7 @@ export default function FiberCablesPage() {
               </div>
 
               {/* Actions */}
-              <div className="flex justify-end gap-2 pt-4 border-t dark:border-gray-800">
+              <div className="flex justify-end gap-2 pt-4 border-t dark:border-border">
                 <button
                   type="button"
                   onClick={() => { setIsDialogOpen(false); resetForm(); }}
@@ -590,13 +590,13 @@ export default function FiberCablesPage() {
       {isDetailDialogOpen && selectedCable && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="px-4 py-3 border-b dark:border-gray-800 flex items-center justify-between sticky top-0 bg-card">
+            <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
                   <Cable className="h-4 w-4 text-blue-500" />
                   {t('fiberCable.detailTitle', { code: selectedCable.code })}
                 </h2>
-                <p className="text-[10px] text-gray-500">{selectedCable.name}</p>
+                <p className="text-[11px] text-gray-500">{selectedCable.name}</p>
               </div>
               <button
                 onClick={() => setIsDetailDialogOpen(false)}
@@ -610,19 +610,19 @@ export default function FiberCablesPage() {
               {/* Cable Summary */}
               <div className="grid grid-cols-4 gap-3">
                 <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-center">
-                  <p className="text-[10px] text-gray-500">{t('fiberCable.cableType')}</p>
+                  <p className="text-[11px] text-gray-500">{t('fiberCable.cableType')}</p>
                   <p className="text-sm font-bold text-blue-600">{selectedCable.cableType}</p>
                 </div>
                 <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg text-center">
-                  <p className="text-[10px] text-gray-500">Tube</p>
+                  <p className="text-[11px] text-gray-500">Tube</p>
                   <p className="text-sm font-bold text-purple-600">{selectedCable.tubeCount}</p>
                 </div>
                 <div className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg text-center">
-                  <p className="text-[10px] text-gray-500">{t('fiberCable.coresPerTube')}</p>
+                  <p className="text-[11px] text-gray-500">{t('fiberCable.coresPerTube')}</p>
                   <p className="text-sm font-bold text-orange-600">{selectedCable.coresPerTube}</p>
                 </div>
                 <div className="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg text-center">
-                  <p className="text-[10px] text-gray-500">{t('fiberCable.totalCores')}</p>
+                  <p className="text-[11px] text-gray-500">{t('fiberCable.totalCores')}</p>
                   <p className="text-sm font-bold text-green-600">{selectedCable.totalCores}</p>
                 </div>
               </div>
@@ -648,9 +648,9 @@ export default function FiberCablesPage() {
                           style={{ backgroundColor: FIBER_COLORS[tube.colorCode] || '#888' }}
                         />
                         <span className="text-sm font-medium">{t('fiberCable.tubeN', { n: tube.tubeNumber })}</span>
-                        <span className="text-[10px] text-gray-500">({tube.colorCode})</span>
+                        <span className="text-[11px] text-gray-500">({tube.colorCode})</span>
                       </div>
-                      <span className="text-[10px] text-gray-500">{tube.cores?.length || 0} {t('fiberCable.cores')}</span>
+                      <span className="text-[11px] text-gray-500">{tube.cores?.length || 0} {t('fiberCable.cores')}</span>
                     </button>
                     
                     {expandedTubes.has(tube.id) && tube.cores && (
@@ -659,7 +659,7 @@ export default function FiberCablesPage() {
                           {tube.cores.map((core) => (
                             <div
                               key={core.id}
-                              className={`relative group px-2 py-1 rounded text-[9px] flex items-center gap-1 border ${
+                              className={`relative group px-2 py-1 rounded text-[11px] flex items-center gap-1 border ${
                                 core.status === 'AVAILABLE' 
                                   ? 'bg-green-50 dark:bg-green-900/20 border-green-200' 
                                   : core.status === 'ASSIGNED'

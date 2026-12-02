@@ -180,7 +180,7 @@ export default function AreasPage() {
           <div className="bg-card rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase">{t('pppoe.activeArea')}</p>
+                <p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.activeArea')}</p>
                 <p className="text-base font-bold text-success">{activeAreas}</p>
               </div>
               <MapPin className="h-5 w-5 text-success" />
@@ -189,7 +189,7 @@ export default function AreasPage() {
           <div className="bg-card rounded-lg border border-border p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase">{t('pppoe.totalCustomers')}</p>
+                <p className="text-[11px] text-muted-foreground uppercase">{t('pppoe.totalCustomers')}</p>
                 <p className="text-base font-bold text-primary">{totalUsers}</p>
               </div>
               <Users className="h-5 w-5 text-primary" />
@@ -217,7 +217,7 @@ export default function AreasPage() {
               </button>
             )}
           </div>
-          <div className="mt-2 text-[10px] text-muted-foreground">
+          <div className="mt-2 text-[11px] text-muted-foreground">
             {t('pppoe.showing')} {filteredAreas.length} {t('pppoe.of')} {areas.length} {t('pppoe.area')}
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function AreasPage() {
                     <MapPin className="h-3.5 w-3.5 text-primary" />
                     <span className="font-medium text-sm text-foreground">{area.name}</span>
                   </div>
-                  <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium ${area.isActive ? 'bg-success/20 text-success' : 'bg-gray-100 text-muted-foreground dark:bg-input'}`}>
+                  <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${area.isActive ? 'bg-success/20 text-success' : 'bg-gray-100 text-muted-foreground dark:bg-input'}`}>
                     {area.isActive ? t('common.active') : t('common.inactive')}
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export default function AreasPage() {
                   <div><span className="text-muted-foreground">{t('common.description')}:</span><p className="font-medium">{area.description || '-'}</p></div>
                   <div>
                     <span className="text-muted-foreground">{t('pppoe.customer')}:</span>
-                    <p className="mt-0.5"><span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/20 text-primary"><Users className="h-2.5 w-2.5 mr-1" />{area.userCount}</span></p>
+                    <p className="mt-0.5"><span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary/20 text-primary"><Users className="h-2.5 w-2.5 mr-1" />{area.userCount}</span></p>
                   </div>
                 </div>
                 <div className="flex justify-end gap-1 border-t border-border pt-2">
@@ -258,26 +258,26 @@ export default function AreasPage() {
 
         {/* Areas Table */}
         <div className="hidden md:block bg-card rounded-lg border border-border overflow-hidden">
-          <div className="px-3 py-2 border-b dark:border-gray-800">
+          <div className="px-3 py-2 border-b dark:border-border">
             <span className="text-xs font-medium">{t('pppoe.areaList')}</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">
                     {t('pppoe.areaName')}
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">
                     {t('common.description')}
                   </th>
-                  <th className="px-3 py-2 text-center text-[10px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-center text-[11px] font-medium text-muted-foreground uppercase">
                     {t('pppoe.customer')}
                   </th>
-                  <th className="px-3 py-2 text-center text-[10px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-center text-[11px] font-medium text-muted-foreground uppercase">
                     {t('common.status')}
                   </th>
-                  <th className="px-3 py-2 text-right text-[10px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">
                     {t('common.actions')}
                   </th>
                 </tr>
@@ -302,14 +302,14 @@ export default function AreasPage() {
                         {area.description || '-'}
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/20 text-primary">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary/20 text-primary">
                           <Users className="h-2.5 w-2.5 mr-1" />
                           {area.userCount}
                         </span>
                       </td>
                       <td className="px-3 py-2 text-center">
                         <span
-                          className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium ${area.isActive
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${area.isActive
                               ? 'bg-success/20 text-success dark:bg-green-900/30'
                               : 'bg-gray-100 text-muted-foreground dark:bg-input'
                             }`}
@@ -374,7 +374,7 @@ export default function AreasPage() {
         {/* Delete Dialog */}
         <SimpleModal isOpen={!!deleteAreaId} onClose={() => setDeleteAreaId(null)} size="sm">
           <ModalBody className="text-center py-6">
-            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-red-500/50">
+            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/50">
               <Trash2 className="w-7 h-7 text-cyber-pink" />
             </div>
             <h2 className="text-base font-bold text-foreground mb-2">{t('pppoe.deleteArea')}</h2>

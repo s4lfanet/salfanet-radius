@@ -292,7 +292,7 @@ export default function CustomerInvoicesPage() {
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <div className="text-center">
-            <div className="animate-spin w-10 h-10 border-2 border-cyan-400 border-t-transparent rounded-full mx-auto" />
+            <div className="animate-spin w-10 h-10 border border-cyan-400 border-t-transparent rounded-full mx-auto" />
             <p className="mt-3 text-slate-400 text-sm">Memuat tagihan�</p>
           </div>
         </div>
@@ -319,7 +319,7 @@ export default function CustomerInvoicesPage() {
                     {/* Invoice number + type */}
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 font-mono">{inv.invoiceNumber}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-400 border border-slate-600/30">
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-400 border border-slate-600/30">
                         {INVOICE_TYPE_LABEL[inv.invoiceType] || inv.invoiceType}
                       </span>
                     </div>
@@ -350,26 +350,26 @@ export default function CustomerInvoicesPage() {
                     {/* Payment source + manual status */}
                     <div className="flex items-center gap-3 mt-2 flex-wrap">
                       {srcBadge && (
-                        <div className={`flex items-center gap-1 text-[10px] font-medium ${srcBadge.cls}`}>
+                        <div className={`flex items-center gap-1 text-[11px] font-medium ${srcBadge.cls}`}>
                           <srcBadge.Icon className="w-3 h-3" />
                           {srcBadge.label}
                         </div>
                       )}
                       {inv.manualPaymentStatus === 'pending' && (
-                        <span className="flex items-center gap-1 text-[10px] text-yellow-600 dark:text-yellow-400 animate-pulse font-medium">
+                        <span className="flex items-center gap-1 text-[11px] text-yellow-600 dark:text-yellow-400 animate-pulse font-medium">
                           <Clock className="w-3 h-3" />
                           Menunggu konfirmasi admin�
                         </span>
                       )}
                       {inv.manualPaymentBank && (
-                        <span className="text-[10px] text-slate-500">via {inv.manualPaymentBank}</span>
+                        <span className="text-[11px] text-slate-500">via {inv.manualPaymentBank}</span>
                       )}
                     </div>
                   </div>
 
                   {/* Right: status badge + pay button */}
                   <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                    <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border whitespace-nowrap inline-flex items-center gap-1 ${statusBadge.cls}`}>
+                    <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border whitespace-nowrap inline-flex items-center gap-1 ${statusBadge.cls}`}>
                       {statusBadge.Icon && <statusBadge.Icon className="w-3 h-3" />}
                       {statusBadge.label}
                     </span>
@@ -521,7 +521,7 @@ export default function CustomerInvoicesPage() {
                         <div>
                           <p className="text-xs font-bold text-white">{acc.bankName}</p>
                           <p className="font-mono text-sm text-purple-300 tracking-wider mt-0.5">{acc.accountNumber}</p>
-                          <p className="text-[10px] text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
+                          <p className="text-[11px] text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
                         </div>
                         {selectedAdminBank === acc && <Check className="w-4 h-4 text-primary flex-shrink-0" />}
                       </button>

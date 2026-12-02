@@ -174,14 +174,14 @@ export default function SplitterSection({
   }
 
   return (
-    <div className={`bg-card rounded-lg border dark:border-gray-800 ${className}`}>
+    <div className={`bg-card rounded-lg border dark:border-border ${className}`}>
       {/* Header */}
-      <div className="px-4 py-3 border-b dark:border-gray-800 flex items-center justify-between">
+      <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <GitFork className="h-4 w-4 text-orange-500" />
           <div>
             <h3 className="text-sm font-semibold">Splitter Configuration</h3>
-            <p className="text-[10px] text-gray-500">Optical splitter di {deviceName}</p>
+            <p className="text-[11px] text-gray-500">Optical splitter di {deviceName}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -214,7 +214,7 @@ export default function SplitterSection({
       </div>
 
       {/* Stats Row */}
-      <div className="px-4 py-2 bg-muted/50 border-b dark:border-gray-800 flex items-center gap-4 text-[10px]">
+      <div className="px-4 py-2 bg-muted/50 border-b dark:border-border flex items-center gap-4 text-[11px]">
         <span className="text-gray-500">
           Type: <b className="text-orange-600">{config.splitterType}</b>
         </span>
@@ -238,7 +238,7 @@ export default function SplitterSection({
             {/* Type & Ratio Selection */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[10px] font-medium mb-2">Tipe Splitter</label>
+                <label className="block text-[11px] font-medium mb-2">Tipe Splitter</label>
                 <div className="space-y-2">
                   {SPLITTER_TYPES.map(type => (
                     <button
@@ -252,13 +252,13 @@ export default function SplitterSection({
                       }`}
                     >
                       <span className="text-xs font-semibold">{type.value}</span>
-                      <p className="text-[9px] text-gray-500">{type.description}</p>
+                      <p className="text-[11px] text-gray-500">{type.description}</p>
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-[10px] font-medium mb-2">Rasio Split</label>
+                <label className="block text-[11px] font-medium mb-2">Rasio Split</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {SPLITTER_RATIOS.map(ratio => (
                     <button
@@ -272,7 +272,7 @@ export default function SplitterSection({
                       }`}
                     >
                       <span className="text-xs font-bold">{ratio.value}</span>
-                      <p className="text-[9px] text-gray-500">{ratio.ports} port</p>
+                      <p className="text-[11px] text-gray-500">{ratio.ports} port</p>
                     </button>
                   ))}
                 </div>
@@ -283,21 +283,21 @@ export default function SplitterSection({
             <div className="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
               <div className="flex items-center gap-2 mb-2">
                 <AlertCircle className="h-3.5 w-3.5 text-orange-600" />
-                <span className="text-[10px] font-medium text-orange-700 dark:text-orange-400">
+                <span className="text-[11px] font-medium text-orange-700 dark:text-orange-400">
                   Estimasi Insertion Loss
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                 <div className="p-2 bg-card rounded">
-                  <p className="text-[9px] text-gray-500">Input Loss</p>
+                  <p className="text-[11px] text-gray-500">Input Loss</p>
                   <p className="text-sm font-bold text-orange-600">{config.inputLoss} dB</p>
                 </div>
                 <div className="p-2 bg-card rounded">
-                  <p className="text-[9px] text-gray-500">Output Loss</p>
+                  <p className="text-[11px] text-gray-500">Output Loss</p>
                   <p className="text-sm font-bold text-orange-600">{config.outputLoss} dB</p>
                 </div>
                 <div className="p-2 bg-card rounded">
-                  <p className="text-[9px] text-gray-500">Total Loss/Port</p>
+                  <p className="text-[11px] text-gray-500">Total Loss/Port</p>
                   <p className="text-sm font-bold text-red-600">
                     {(config.inputLoss + config.outputLoss).toFixed(1)} dB
                   </p>
@@ -309,7 +309,7 @@ export default function SplitterSection({
           /* View Mode - Port Grid */
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-[10px] font-medium text-gray-500">Output Ports</span>
+              <span className="text-[11px] font-medium text-gray-500">Output Ports</span>
               <div className="flex-1 border-t dark:border-gray-700"></div>
             </div>
             
@@ -329,7 +329,7 @@ export default function SplitterSection({
             </div>
 
             {/* Legend */}
-            <div className="mt-3 pt-3 border-t dark:border-gray-700 flex flex-wrap gap-3 text-[9px]">
+            <div className="mt-3 pt-3 border-t dark:border-gray-700 flex flex-wrap gap-3 text-[11px]">
               <div className="flex items-center gap-1">
                 <div className="w-3 h-3 rounded bg-green-100 border border-green-400"></div>
                 <span>Available</span>

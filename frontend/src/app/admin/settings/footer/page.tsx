@@ -138,7 +138,7 @@ export default function FooterSettingsPage() {
                 </label>
                 <p className="text-[11px] text-muted-foreground mt-0.5">{portal.desc}</p>
               </div>
-              <span className="text-[10px] text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded flex-shrink-0">
+              <span className="text-[11px] text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded flex-shrink-0">
                 {portal.path}
               </span>
             </div>

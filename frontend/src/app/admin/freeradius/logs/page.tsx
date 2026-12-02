@@ -140,7 +140,7 @@ export default function RadiusLogsPage() {
                         <div className="space-y-1">
                             {filteredLogs.map((log, index) => (
                                 <div key={index} className={`break-all hover:bg-white/5 px-2 py-0.5 rounded ${getLogColor(log)}`}>
-                                    <span className="opacity-50 select-none mr-3 text-[10px] w-8 inline-block text-right">{index + 1}</span>
+                                    <span className="opacity-50 select-none mr-3 text-[11px] w-8 inline-block text-right">{index + 1}</span>
                                     {log}
                                 </div>
                             ))}

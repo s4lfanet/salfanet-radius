@@ -219,7 +219,7 @@ export default function CustomerWiFiPage() {
     return (
       <div className="p-4 lg:p-6 flex items-center justify-center py-20">
         <div className="text-center">
-          <div className="animate-spin w-10 h-10 border-2 border-cyan-400 border-t-transparent rounded-full mx-auto" />
+          <div className="animate-spin w-10 h-10 border border-cyan-400 border-t-transparent rounded-full mx-auto" />
           <p className="mt-3 text-slate-400 text-sm">Memuat info perangkat…</p>
         </div>
       </div>
@@ -539,7 +539,7 @@ export default function CustomerWiFiPage() {
                     >
                       {saving ? (
                         <div className="flex items-center gap-2">
-                          <div className="animate-spin w-4 h-4 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full" />
+                          <div className="animate-spin w-4 h-4 border border-cyan-400/30 border-t-cyan-400 rounded-full" />
                           Menyimpan…
                         </div>
                       ) : (

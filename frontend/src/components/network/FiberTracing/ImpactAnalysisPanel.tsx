@@ -86,13 +86,13 @@ export function ImpactAnalysisPanel({
 
       {/* Impact Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div className="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800 rounded-lg p-4">
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
           <div className="text-sm text-red-600 dark:text-red-400 mb-1">{t('network.tracing.affectedNodes')}</div>
           <div className="text-3xl font-bold text-red-900 dark:text-red-200">{affectedNodes.length}</div>
           <div className="text-xs text-red-600 dark:text-red-400 mt-1">Network nodes</div>
         </div>
 
-        <div className="bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-200 dark:border-orange-800 rounded-lg p-4">
+        <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-lg p-4">
           <div className="text-sm text-orange-600 dark:text-orange-400 mb-1">{t('network.tracing.affectedCustomers')}</div>
           <div className="text-3xl font-bold text-orange-900 dark:text-orange-200">{totalCustomers}</div>
           <div className="text-xs text-orange-600 dark:text-orange-400 mt-1">{t('network.odp.customer')}</div>
@@ -104,7 +104,7 @@ export function ImpactAnalysisPanel({
           <div className="text-xs text-yellow-600 dark:text-yellow-400 mt-1">Estimated</div>
         </div>
 
-        <div className="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800 rounded-lg p-4">
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
           <div className="text-sm text-red-600 dark:text-red-400 mb-1">{t('network.tracing.revenueImpact')}</div>
           <div className="text-lg font-bold text-red-900 dark:text-red-200">
             {formatCurrency(estimatedRevenueLoss)}

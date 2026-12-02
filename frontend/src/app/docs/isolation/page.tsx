@@ -37,7 +37,7 @@ export default function IsolationDocsPage() {
 
         {/* TOC */}
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-5 mb-8">
-          <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Daftar Isi</h2>
+          <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">Daftar Isi</h2>
           <ol className="space-y-1 text-sm text-blue-600 dark:text-blue-400">
             {[
               'Gambaran Umum',

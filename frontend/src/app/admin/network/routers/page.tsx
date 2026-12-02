@@ -444,7 +444,7 @@ export default function RouterPage() {
     <>
       {showScriptModal && scriptModalData && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setShowScriptModal(false)}>
-          <div className="bg-[#1e1b2e] border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">{t('network.radiusScriptGenerated')}</h2>
               <button onClick={() => setShowScriptModal(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
@@ -452,7 +452,7 @@ export default function RouterPage() {
             <div className="p-4 overflow-y-auto flex-1">
               <p className="text-sm text-muted-foreground mb-3">{t('network.copyScriptBelow')}</p>
               {scriptModalData.scriptRos6 && scriptModalData.scriptRos7 && (
-                <div className="flex gap-1 mb-3 bg-[#0f0a1e] rounded-lg p-1 border border-[#334155]">
+                <div className="flex gap-1 mb-3 bg-card rounded-lg p-1 border border-[#334155]">
                   <button
                     onClick={() => setScriptRosTab(6)}
                     className={`flex-1 py-1.5 text-xs font-bold rounded-md transition-colors ${
@@ -467,12 +467,12 @@ export default function RouterPage() {
                   >RouterOS 7.x</button>
                 </div>
               )}
-              <pre className="bg-[#0f0a1e] border border-[#334155] rounded-lg p-4 text-green-600 dark:text-green-400 text-xs font-mono overflow-auto max-h-64 whitespace-pre-wrap break-words">{
+              <pre className="bg-card border border-[#334155] rounded-lg p-4 text-green-600 dark:text-green-400 text-xs font-mono overflow-auto max-h-64 whitespace-pre-wrap break-words">{
                 scriptRosTab === 6 && scriptModalData.scriptRos6
                   ? scriptModalData.scriptRos6
                   : (scriptModalData.scriptRos7 || scriptModalData.script)
               }</pre>
-              <div className="mt-4 bg-[#0f0a1e] border border-[#334155] rounded-lg p-3 text-sm">
+              <div className="mt-4 bg-card border border-[#334155] rounded-lg p-3 text-sm">
                 <div className="font-semibold text-brand-500 mb-2">{t('network.configuration')}:</div>
                 <div className="text-gray-400 space-y-1">
                   <div>{t('network.server')}: <b className="text-foreground">{scriptModalData.config.radiusServer}</b> ({scriptModalData.config.connectionType})</div>
@@ -543,7 +543,7 @@ export default function RouterPage() {
                   <div className="p-1.5 bg-brand-500/20 rounded-lg flex items-center justify-center">
                     <Info className="w-4 h-4 text-brand-500" />
                   </div>
-                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wider">Cara Penggunaan - Alur NAS / Router</span>
+                  <span className="text-sm font-bold text-brand-500 uppercase tracking-wide">Cara Penggunaan - Alur NAS / Router</span>
                 </div>
                 {showTutorial ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
               </button>
@@ -750,7 +750,7 @@ export default function RouterPage() {
                     <div className="p-6">
                       <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.nasName')}</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.nasName')}</p>
                           <div className="flex items-center gap-2">
                             <code className="font-mono text-sm text-foreground">{routerData.nasname}</code>
                             <button
@@ -762,27 +762,27 @@ export default function RouterPage() {
                           </div>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.shortName')}</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.shortName')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.shortname}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('common.type')}</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('common.type')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.type}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">Auth Mode</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">Auth Mode</p>
                           <p className="font-mono text-sm text-foreground">{routerData.authMode || 'radius'}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.apiPort')}</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.apiPort')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.port}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.radiusPort')}</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.radiusPort')}</p>
                           <p className="font-mono text-sm text-foreground">{routerData.ports}</p>
                         </div>
                         <div>
-                          <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.radiusSecret')}</p>
+                          <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.radiusSecret')}</p>
                           <div className="flex items-center gap-2">
                             <code className="font-mono text-sm text-foreground">{'*'.repeat(8)}</code>
                             <button
@@ -800,13 +800,13 @@ export default function RouterPage() {
                         <div className="mt-4 pt-4 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {status.identity && (
                             <div>
-                              <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.routerIdentityLabel')}</p>
+                              <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.routerIdentityLabel')}</p>
                               <p className="font-mono text-sm text-foreground">{status.identity}</p>
                             </div>
                           )}
                           {status.uptime && (
                             <div>
-                              <p className="text-brand-500 text-xs uppercase tracking-wider mb-1">{t('network.uptimeLabel')}</p>
+                              <p className="text-brand-500 text-xs uppercase tracking-wide mb-1">{t('network.uptimeLabel')}</p>
                               <p className="font-mono text-sm text-foreground">{status.uptime}</p>
                             </div>
                           )}

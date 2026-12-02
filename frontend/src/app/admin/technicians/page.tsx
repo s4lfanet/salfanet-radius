@@ -244,7 +244,7 @@ export default function AdminTechniciansPage() {
                   autoComplete="off"
                   className="w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground disabled:opacity-60"
                 />
-                {editing?.username && <p className="text-[10px] text-muted-foreground mt-1">Username tidak bisa diubah setelah dibuat.</p>}
+                {editing?.username && <p className="text-[11px] text-muted-foreground mt-1">Username tidak bisa diubah setelah dibuat.</p>}
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Nama</label>
@@ -263,7 +263,7 @@ export default function AdminTechniciansPage() {
                   disabled={!!editing}
                   className="w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground disabled:opacity-60"
                 />
-                {editing && <p className="text-[10px] text-muted-foreground mt-1">Nomor telepon tidak bisa diubah setelah dibuat.</p>}
+                {editing && <p className="text-[11px] text-muted-foreground mt-1">Nomor telepon tidak bisa diubah setelah dibuat.</p>}
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Email (opsional)</label>

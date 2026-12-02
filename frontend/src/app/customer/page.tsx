@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { User, Wifi, Receipt, Loader2, ExternalLink, Edit2, X, Check, Package, Zap, FileText, MessageSquare, Gift, Banknote, RefreshCw, Upload, Gauge } from 'lucide-react';
+import { User, Wifi, Receipt, Loader2, ExternalLink, Edit2, X, Check, Package, Zap, FileText, MessageSquare, Gift, Banknote, RefreshCw, Upload, Gauge, CalendarClock } from 'lucide-react';
+import { StatusPill } from '@/components/ao';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 
 // Force dynamic rendering
@@ -417,102 +418,91 @@ export default function CustomerDashboard() {
   return (
     <div className="salfanet-workspace p-3 lg:p-6 w-full space-y-4">
       {/* -- Hero Status Card ------------------------------------------- */}
-      <div className={`rounded-2xl p-5 relative overflow-hidden ${
-        isExpired
-          ? 'bg-card border border-destructive/40'
-          : user.status === 'active'
-          ? 'salfanet-featured bg-card border border-primary/25'
-          : 'bg-card border border-warning/40'
-      }`}>
-        {/* Decorative circles */}
-        <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-foreground/5 pointer-events-none" />
-        <div className="absolute -bottom-8 -right-8 w-24 h-24 rounded-full bg-foreground/5 pointer-events-none" />
-        <div className="relative z-10">
-          {/* Top row: name + status badge */}
-          <div className="flex items-start justify-between mb-3 min-w-0">
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary">Selamat Datang</p>
-              <h1 className="salfanet-page-title mt-0.5">{user.name}</h1>
-              <p className="text-xs text-muted-foreground font-mono">@{user.username}</p>
-            </div>
-            {isExpired
-              ? <span className="px-2.5 py-1 bg-destructive/20 text-destructive text-[10px] font-bold rounded-full border border-destructive/40">Expired</span>
-              : user.status === 'active'
-              ? <span className="px-2.5 py-1 bg-success/20 text-success text-[10px] font-bold rounded-full border border-success/40">Aktif</span>
-              : user.status === 'isolated'
-              ? <span className="px-2.5 py-1 bg-orange-500/20 text-orange-600 dark:text-orange-400 text-[10px] font-bold rounded-full border border-orange-500/40">Terisolir</span>
-              : <span className="px-2.5 py-1 bg-warning/20 text-warning text-[10px] font-bold rounded-full border border-warning/40">{user.status}</span>
-            }
+      <section className="ao-hero ao-card p-5 sm:p-6 [&>*]:relative">
+        <div className="flex items-start justify-between gap-3 min-w-0">
+          <div className="min-w-0">
+            <p className="text-sm text-muted-foreground">Selamat datang,</p>
+            <h1 className="mt-0.5 truncate text-[1.5rem] font-bold leading-tight tracking-tight text-foreground sm:text-[1.75rem]">{user.name}</h1>
+            <p className="text-xs text-muted-foreground font-mono">@{user.username}</p>
           </div>
-          {/* Package + expiry info */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <div className="bg-foreground/5 rounded-xl p-2.5">
-              <p className="text-xs font-medium text-muted-foreground mb-1">Paket</p>
-              <p className="text-sm font-bold text-foreground leading-tight">{user.profile.name}</p>
-            </div>
-            <div className={`rounded-xl p-2.5 ${isExpired ? 'bg-destructive/10' : 'bg-foreground/5'}`}>
-              <p className="text-xs font-medium text-muted-foreground mb-1">Berlaku S/D</p>
-              <p className={`text-sm font-bold leading-tight ${isExpired ? 'text-destructive' : 'text-foreground'}`}>
-                {formatWIB(user.expiredAt, 'd MMM yyyy')}
-              </p>
-              <p className={`text-[10px] font-medium ${isExpired ? 'text-destructive' : daysLeft <= 7 ? 'text-warning' : 'text-success'}`}>
-                {isExpired ? 'Sudah expired' : daysLeft <= 0 ? 'Hari ini!' : `${daysLeft} hari lagi`}
-              </p>
+          {isExpired
+            ? <StatusPill tone="red">Expired</StatusPill>
+            : user.status === 'active'
+            ? <StatusPill tone="emerald">Aktif</StatusPill>
+            : user.status === 'isolated'
+            ? <StatusPill tone="amber">Terisolir</StatusPill>
+            : <StatusPill tone="slate">{user.status}</StatusPill>
+          }
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card/70 p-3">
+            <span className="ao-tone-blue ao-tone-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"><Package className="h-5 w-5" /></span>
+            <div className="min-w-0">
+              <p className="text-xs text-muted-foreground">Paket aktif</p>
+              <p className="truncate text-sm font-semibold text-foreground">{user.profile.name}</p>
             </div>
           </div>
-          {/* CTA Buttons */}
-          <div className="flex gap-2">
-            <button
-              onClick={() => router.push('/customer/renewal')}
-              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-primary hover:bg-brand-600 text-primary-foreground text-sm font-semibold rounded-xl transition active:scale-95"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              Perpanjang
-            </button>
-            <button
-              onClick={() => router.push('/customer/invoices')}
-              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-foreground/10 hover:bg-foreground/15 text-foreground text-xs font-bold rounded-xl transition border border-foreground/20 active:scale-95"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Tagihan
-            </button>
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card/70 p-3">
+            <span className={`${isExpired ? 'ao-tone-red' : daysLeft <= 7 ? 'ao-tone-amber' : 'ao-tone-emerald'} ao-tone-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl`}><CalendarClock className="h-5 w-5" /></span>
+            <div className="min-w-0">
+              <p className="text-xs text-muted-foreground">Berlaku s/d {formatWIB(user.expiredAt, 'd MMM yyyy')}</p>
+              <p className={`text-sm font-semibold ${isExpired ? 'text-red-600 dark:text-red-400' : 'text-foreground'}`}>
+                {isExpired ? 'Sudah expired' : daysLeft <= 0 ? 'Berakhir hari ini' : `Sisa ${daysLeft} hari`}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+        <div className="mt-4 flex gap-2">
+          <button
+            onClick={() => router.push('/customer/renewal')}
+            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] transition hover:brightness-110"
+          >
+            <RefreshCw className="h-4 w-4" />
+            Perpanjang
+          </button>
+          <button
+            onClick={() => router.push('/customer/invoices')}
+            className="ao-focus flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            <FileText className="h-4 w-4" />
+            Tagihan
+          </button>
+        </div>
+      </section>
 
       {/* -- Pending Invoice Alert --------------------------------------- */}
       {invoices.filter(inv => inv.status === 'PENDING' || inv.status === 'OVERDUE').length > 0 && (
         <div className="space-y-2">
-          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest px-1">Tagihan Belum Dibayar</p>
+          <p className="text-sm font-semibold text-foreground px-1">Tagihan belum dibayar</p>
           {invoices.filter(inv => inv.status === 'PENDING' || inv.status === 'OVERDUE').slice(0, 3).map(invoice => (
-            <div key={invoice.id} className={`rounded-xl border-2 p-3 flex items-center gap-3 ${invoice.status === 'OVERDUE' ? 'bg-destructive/5 border-destructive/30' : 'bg-warning/5 border-warning/30'}`}>
+            <div key={invoice.id} className={`ao-stat rounded-2xl p-3 flex items-center gap-3 ${invoice.status === 'OVERDUE' ? 'ao-tone-red' : 'ao-tone-amber'}`}>
               <div className={`p-2 rounded-lg flex-shrink-0 ${invoice.status === 'OVERDUE' ? 'bg-destructive/20' : 'bg-warning/20'}`}>
                 <Receipt className={`w-4 h-4 ${invoice.status === 'OVERDUE' ? 'text-destructive' : 'text-warning'}`} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-foreground font-mono">{invoice.invoiceNumber}</p>
-                <p className="text-[10px] text-muted-foreground">{formatCurrency(invoice.amount)} · JT {formatWIB(invoice.dueDate, 'd MMM')}</p>
+                <p className="text-[11px] text-muted-foreground">{formatCurrency(invoice.amount)} · JT {formatWIB(invoice.dueDate, 'd MMM')}</p>
               </div>
               <div className="flex flex-col gap-1 flex-shrink-0">
                 {invoice.manualPaymentStatus === 'pending' ? (
-                  <span className="text-[9px] text-warning font-medium">Menunggu...</span>
+                  <span className="text-[11px] text-warning font-medium">Menunggu...</span>
                 ) : (
                   <>
                     {invoice.paymentLink && !invoice.paymentLink.includes('localhost') ? (
                       <button onClick={() => window.open(invoice.paymentLink ?? undefined, '_blank', 'noopener,noreferrer')}
-                        className="px-3 py-2.5 min-h-[40px] bg-cyan-500 text-black text-xs font-bold rounded-lg flex items-center gap-1">
+                        className="px-3 py-2.5 min-h-[40px] ao-gradient-primary text-white text-xs font-semibold rounded-xl flex items-center gap-1">
                         Bayar <ExternalLink className="w-3 h-3" />
                       </button>
                     ) : (
                       <button onClick={() => handleRegeneratePayment(invoice.id, invoice.invoiceNumber)}
                         disabled={generatingPayment === invoice.id}
-                        className="px-3 py-2.5 min-h-[40px] bg-yellow-500 text-black text-xs font-bold rounded-lg flex items-center gap-1 disabled:opacity-50">
+                        className="px-3 py-2.5 min-h-[40px] bg-amber-500 text-amber-950 text-xs font-semibold rounded-xl flex items-center gap-1 disabled:opacity-50">
                         {generatingPayment === invoice.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Zap className="w-3 h-3" />}
                         Buat Link
                       </button>
                     )}
                     <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })}
-                      className="px-3 py-2.5 min-h-[40px] bg-primary text-primary-foreground text-xs font-bold rounded-lg flex items-center gap-1">
+                      className="px-3 py-2.5 min-h-[40px] border border-border bg-card text-foreground text-xs font-semibold rounded-xl flex items-center gap-1 hover:border-primary/40">
                       <Banknote className="w-3 h-3" /> Bukti
                     </button>
                   </>
@@ -533,7 +523,7 @@ export default function CustomerDashboard() {
 
       {/* -- Quick Actions Grid ------------------------------------------ */}
       <div>
-        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 px-1">Menu Cepat</p>
+        <p className="text-sm font-semibold text-foreground mb-2 px-1">Menu cepat</p>
         <div className="grid grid-cols-4 lg:grid-cols-8 gap-2">
           {([
             { name: 'Riwayat',      href: '/customer/history',       icon: Receipt,       color: 'text-primary',  bg: 'bg-primary/10 border-border' },
@@ -550,7 +540,7 @@ export default function CustomerDashboard() {
               className={`flex flex-col items-center justify-center gap-2 py-3 px-2 min-h-[80px] rounded-xl border transition active:scale-95 ${bg}`}
             >
               <Icon className={`w-5 h-5 shrink-0 ${color}`} />
-              <span className={`text-[10px] font-bold text-center leading-tight break-words ${color}`}>{name}</span>
+              <span className={`text-[11px] font-bold text-center leading-tight break-words ${color}`}>{name}</span>
             </button>
           ))}
         </div>
@@ -559,16 +549,16 @@ export default function CustomerDashboard() {
       {/* -- ONT/WiFi + All Invoices (desktop 2-col) --------------------- */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         {/* ONT/WiFi Card */}
-        <CyberCard className="p-4 bg-card border-2 border-accent/30">
+        <CyberCard className="p-4">
           <div className="flex items-center justify-between gap-2 min-w-0 mb-3 min-w-0">
             <div className="flex items-center gap-2">
               <div className="p-2 bg-accent/20 rounded-lg border border-accent/30 flex items-center justify-center">
                 <Wifi className="w-4 h-4 text-accent" />
               </div>
-              <h2 className="text-sm font-bold text-accent uppercase tracking-wider">{t('customer.ontWifi')}</h2>
+              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.ontWifi')}</h2>
             </div>
             {ontDevice && (
-              <button onClick={() => router.push('/customer/wifi')} className="text-[10px] text-primary hover:underline">Detail</button>
+              <button onClick={() => router.push('/customer/wifi')} className="text-[11px] text-primary hover:underline">Detail</button>
             )}
           </div>
           
@@ -577,18 +567,18 @@ export default function CustomerDashboard() {
           : (
             <div className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-[10px] uppercase font-bold">{t('customer.model')}</span><span className="font-medium text-foreground text-xs">{ontDevice.manufacturer} {ontDevice.model}</span></div>
-                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-[10px] uppercase font-bold">{t('customer.ontStatus')}</span>
+                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-xs font-medium">{t('customer.model')}</span><span className="font-medium text-foreground text-xs">{ontDevice.manufacturer} {ontDevice.model}</span></div>
+                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-xs font-medium">{t('customer.ontStatus')}</span>
                   <span className={`text-xs font-bold ${ontDevice.status === 'Online' ? 'text-success' : 'text-destructive'}`}>{ontDevice.status}</span>
                 </div>
-                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-[10px] uppercase font-bold">{t('customer.rxPower')}</span><span className="text-xs text-red-700 dark:text-red-300">{ontDevice.signalStrength?.rxPower || '-'}</span></div>
-                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-[10px] uppercase font-bold">{t('customer.connectedDevices')}</span><span className="text-xs font-bold text-primary">{Array.isArray(ontDevice.connectedHosts) ? ontDevice.connectedHosts.length : 0}</span></div>
+                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-xs font-medium">{t('customer.rxPower')}</span><span className="text-xs text-red-700 dark:text-red-300">{ontDevice.signalStrength?.rxPower || '-'}</span></div>
+                <div className="bg-muted/20 rounded-lg p-2"><span className="text-muted-foreground block text-xs font-medium">{t('customer.connectedDevices')}</span><span className="text-xs font-bold text-primary">{Array.isArray(ontDevice.connectedHosts) ? ontDevice.connectedHosts.length : 0}</span></div>
               </div>
               
               {/* WiFi SSIDs */}
               {ontDevice.wlanConfigs && ontDevice.wlanConfigs.length > 0 && (
                 <div className="pt-2 border-t border-accent/20 space-y-2">
-                  <span className="text-[9px] font-bold text-accent uppercase tracking-wide">{t('customer.wifiSettings')}</span>
+                  <span className="text-xs font-semibold text-primary">{t('customer.wifiSettings')}</span>
                   {ontDevice.wlanConfigs.map((wlan: WlanConfig) => {
                     const isEditing = editingWifi === wlan.index;
                     const wlanDevices = connectedDevices.filter((d: ConnectedDevice) => d.associatedDevice === String(wlan.index));
@@ -597,11 +587,11 @@ export default function CustomerDashboard() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
                             <Wifi className="w-3 h-3 text-accent" />
-                            <span className="text-[10px] font-bold text-foreground truncate max-w-[130px]">{wlan.ssid || '(belum ada SSID)'}</span>
-                            <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold ${wlan.enabled ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>{wlan.band || (wlan.index >= 5 ? '5GHz' : '2.4GHz')}</span>
+                            <span className="text-[11px] font-bold text-foreground truncate max-w-[130px]">{wlan.ssid || '(belum ada SSID)'}</span>
+                            <span className={`text-[11px] px-1.5 py-0.5 rounded font-bold ${wlan.enabled ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>{wlan.band || (wlan.index >= 5 ? '5GHz' : '2.4GHz')}</span>
                           </div>
                           {!isEditing && (
-                            <button onClick={() => { setEditingWifi(wlan.index); setWifiForm({ ssid: wlan.ssid || '', password: '' }); }} className="text-[10px] text-primary flex items-center gap-0.5 shrink-0">
+                            <button onClick={() => { setEditingWifi(wlan.index); setWifiForm({ ssid: wlan.ssid || '', password: '' }); }} className="text-[11px] text-primary flex items-center gap-0.5 shrink-0">
                               <Edit2 className="w-2.5 h-2.5" />{t('common.edit')}
                             </button>
                           )}
@@ -609,33 +599,33 @@ export default function CustomerDashboard() {
                         {isEditing && (
                           <div className="space-y-1.5 pt-1">
                             <div>
-                              <label className="text-[10px] text-muted-foreground mb-0.5 block">{t('customer.wifiName')}</label>
+                              <label className="text-[11px] text-muted-foreground mb-0.5 block">{t('customer.wifiName')}</label>
                               <input type="text" value={wifiForm.ssid} onChange={(e) => setWifiForm({ ...wifiForm, ssid: e.target.value })} className="w-full px-2 py-1 text-xs border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder={t('customer.wifiNamePlaceholder')} autoComplete="off" />
                             </div>
                             <div>
-                              <label className="text-[10px] text-muted-foreground mb-0.5 block">{t('customer.wifiPassword')}</label>
+                              <label className="text-[11px] text-muted-foreground mb-0.5 block">{t('customer.wifiPassword')}</label>
                               <input type="text" value={wifiForm.password} onChange={(e) => setWifiForm({ ...wifiForm, password: e.target.value })} className="w-full px-2 py-1 text-xs border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder={t('customer.wifiPasswordPlaceholder')} autoComplete="off" />
-                              <p className="text-[9px] text-muted-foreground mt-0.5">{t('customer.securityModeNote')}</p>
+                              <p className="text-[11px] text-muted-foreground mt-0.5">{t('customer.securityModeNote')}</p>
                             </div>
                             <div className="flex gap-1">
-                              <button onClick={handleUpdateWifi} disabled={updatingWifi} className="flex-1 px-2 py-1 bg-primary text-primary-foreground text-[10px] rounded disabled:opacity-50 flex items-center justify-center gap-1">
+                              <button onClick={handleUpdateWifi} disabled={updatingWifi} className="flex-1 px-2 py-1 bg-primary text-primary-foreground text-[11px] rounded disabled:opacity-50 flex items-center justify-center gap-1">
                                 {updatingWifi ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}{t('common.save')}
                               </button>
-                              <button onClick={() => { setEditingWifi(null); setWifiForm({ ssid: '', password: '' }); }} className="px-2 py-1 border text-[10px] rounded" aria-label="Cancel"><X className="w-3 h-3" /></button>
+                              <button onClick={() => { setEditingWifi(null); setWifiForm({ ssid: '', password: '' }); }} className="px-2 py-1 border text-[11px] rounded" aria-label="Cancel"><X className="w-3 h-3" /></button>
                             </div>
                           </div>
                         )}
                         {wlanDevices.length > 0 && (
                           <div className="pt-1 border-t border-border/50 space-y-1">
-                            <p className="text-[9px] text-muted-foreground">{wlanDevices.length} perangkat terhubung</p>
+                            <p className="text-[11px] text-muted-foreground">{wlanDevices.length} perangkat terhubung</p>
                             {wlanDevices.map((device: ConnectedDevice, idx: number) => (
                               <div key={idx} className="flex items-center gap-2 bg-muted/50 rounded px-2 py-1">
                                 <div className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
                                 <div className="flex-1 min-w-0">
-                                  <p className="text-[10px] font-medium truncate">{device.hostname && device.hostname !== '-' ? device.hostname : device.macAddress}</p>
-                                  <p className="text-[9px] text-muted-foreground font-mono truncate">{device.ipAddress && device.ipAddress !== '-' ? device.ipAddress : device.macAddress}</p>
+                                  <p className="text-[11px] font-medium truncate">{device.hostname && device.hostname !== '-' ? device.hostname : device.macAddress}</p>
+                                  <p className="text-[11px] text-muted-foreground font-mono truncate">{device.ipAddress && device.ipAddress !== '-' ? device.ipAddress : device.macAddress}</p>
                                 </div>
-                                {device.signalStrength && device.signalStrength !== '-' && <span className="text-[9px] text-muted-foreground shrink-0">{device.signalStrength}</span>}
+                                {device.signalStrength && device.signalStrength !== '-' && <span className="text-[11px] text-muted-foreground shrink-0">{device.signalStrength}</span>}
                               </div>
                             ))}
                           </div>
@@ -650,15 +640,15 @@ export default function CustomerDashboard() {
         </CyberCard>
 
         {/* All Invoices Card */}
-        <CyberCard className="p-4 bg-card border-2 border-success/30">
+        <CyberCard className="p-4">
           <div className="flex items-center justify-between gap-2 min-w-0 mb-3 min-w-0">
             <div className="flex items-center gap-2">
               <div className="p-2 bg-success/20 rounded-lg border border-success/30 flex items-center justify-center">
                 <Receipt className="w-4 h-4 text-success" />
               </div>
-              <h2 className="text-sm font-bold text-success uppercase tracking-wider">{t('customer.invoices')}</h2>
+              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.invoices')}</h2>
             </div>
-            <button onClick={() => router.push('/customer/invoices')} className="text-[10px] text-primary hover:underline">Semua</button>
+            <button onClick={() => router.push('/customer/invoices')} className="text-[11px] text-primary hover:underline">Semua</button>
           </div>
           
           {invoices.length === 0 ? <div className="text-center py-4 text-muted-foreground text-xs"><Receipt className="w-8 h-8 mx-auto mb-1 opacity-30" /><p>{t('customer.noInvoices')}</p></div>
@@ -675,34 +665,34 @@ export default function CustomerDashboard() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-0.5">
                           <p className="font-mono text-xs font-semibold text-foreground truncate">{invoice.invoiceNumber}</p>
-                          {isPaid ? <span className="px-1.5 py-0.5 bg-success/20 text-success text-[9px] rounded-full font-bold flex-shrink-0">Lunas</span>
-                          : isCancelled ? <span className="px-1.5 py-0.5 bg-muted text-muted-foreground text-[9px] rounded-full font-bold flex-shrink-0">Batal</span>
-                          : isOverdue ? <span className="px-1.5 py-0.5 bg-destructive/20 text-destructive text-[9px] rounded-full font-bold flex-shrink-0">Terlambat</span>
-                          : <span className="px-1.5 py-0.5 bg-warning/20 text-warning text-[9px] rounded-full font-bold flex-shrink-0">Belum Bayar</span>}
+                          {isPaid ? <span className="px-1.5 py-0.5 bg-success/20 text-success text-[11px] rounded-full font-bold flex-shrink-0">Lunas</span>
+                          : isCancelled ? <span className="px-1.5 py-0.5 bg-muted text-muted-foreground text-[11px] rounded-full font-bold flex-shrink-0">Batal</span>
+                          : isOverdue ? <span className="px-1.5 py-0.5 bg-destructive/20 text-destructive text-[11px] rounded-full font-bold flex-shrink-0">Terlambat</span>
+                          : <span className="px-1.5 py-0.5 bg-warning/20 text-warning text-[11px] rounded-full font-bold flex-shrink-0">Belum Bayar</span>}
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className="text-[10px] text-muted-foreground">JT {formatWIB(invoice.dueDate, 'd MMM yyyy')}</p>
+                          <p className="text-[11px] text-muted-foreground">JT {formatWIB(invoice.dueDate, 'd MMM yyyy')}</p>
                           <p className="text-xs font-bold text-foreground">{formatCurrency(invoice.amount)}</p>
                         </div>
                       </div>
                       {!isPaid && !isCancelled && invoice.manualPaymentStatus !== 'pending' && (isPending || isOverdue) && (
                         <div className="flex flex-col gap-1 ml-1 flex-shrink-0">
                           {invoice.paymentLink && !invoice.paymentLink.includes('localhost') ? (
-                            <button onClick={() => window.open(invoice.paymentLink ?? undefined, '_blank', 'noopener,noreferrer')} className="px-2.5 py-2 min-h-[36px] bg-cyan-500 text-black text-[10px] font-bold rounded-lg flex items-center gap-0.5">
+                            <button onClick={() => window.open(invoice.paymentLink ?? undefined, '_blank', 'noopener,noreferrer')} className="px-2.5 py-2 min-h-[36px] ao-gradient-primary text-white text-[11px] font-bold rounded-lg flex items-center gap-0.5">
                               Bayar <ExternalLink className="w-3 h-3" />
                             </button>
                           ) : (
-                            <button onClick={() => handleRegeneratePayment(invoice.id, invoice.invoiceNumber)} disabled={generatingPayment === invoice.id} className="px-2.5 py-2 min-h-[36px] bg-yellow-500 text-black text-[10px] font-bold rounded-lg disabled:opacity-50">
+                            <button onClick={() => handleRegeneratePayment(invoice.id, invoice.invoiceNumber)} disabled={generatingPayment === invoice.id} className="px-2.5 py-2 min-h-[36px] bg-yellow-500 text-black text-[11px] font-bold rounded-lg disabled:opacity-50">
                               {generatingPayment === invoice.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Zap className="w-3 h-3" />}
                             </button>
                           )}
-                          <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })} className="px-2.5 py-2 min-h-[36px] bg-primary text-primary-foreground text-[10px] font-bold rounded-lg">
+                          <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })} className="px-2.5 py-2 min-h-[36px] bg-primary text-primary-foreground text-[11px] font-bold rounded-lg">
                             <Banknote className="w-3 h-3" />
                           </button>
                         </div>
                       )}
                       {!isPaid && !isCancelled && invoice.manualPaymentStatus === 'pending' && (
-                        <span className="text-[9px] text-warning font-medium ml-1">Menunggu...</span>
+                        <span className="text-[11px] text-warning font-medium ml-1">Menunggu...</span>
                       )}
                     </div>
                   </div>
@@ -721,7 +711,7 @@ export default function CustomerDashboard() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-sm font-bold text-foreground">Kirim Bukti Transfer</h3>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">{manualPayModal.invoiceNumber} - {formatCurrency(manualPayModal.amount)}</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">{manualPayModal.invoiceNumber} - {formatCurrency(manualPayModal.amount)}</p>
                 </div>
                 <button onClick={() => setManualPayModal(null)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50">
                   <X className="w-4 h-4 text-muted-foreground" />
@@ -750,7 +740,7 @@ export default function CustomerDashboard() {
                           <div>
                             <p className="text-xs font-bold text-foreground">{acc.bankName}</p>
                             <p className="font-mono text-sm text-cyan-700 dark:text-cyan-300 tracking-wider mt-0.5">{acc.accountNumber}</p>
-                            <p className="text-[10px] text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
+                            <p className="text-[11px] text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
                           </div>
                           {selectedAdminBank === acc && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />}
                         </button>
@@ -771,7 +761,7 @@ export default function CustomerDashboard() {
                 <div>
                   <label className="text-xs font-bold text-foreground mb-1.5 block">Bukti Transfer *</label>
                   <input type="file" accept="image/*" onChange={e => setManualForm(f => ({ ...f, file: e.target.files?.[0] ?? null }))} className="w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary/20 file:text-primary hover:file:bg-primary/30 cursor-pointer" />
-                  {manualForm.file && <p className="text-[10px] text-success mt-1 flex items-center gap-1"><Check className="w-3 h-3" /> {manualForm.file.name}</p>}
+                  {manualForm.file && <p className="text-[11px] text-success mt-1 flex items-center gap-1"><Check className="w-3 h-3" /> {manualForm.file.name}</p>}
                 </div>
               </div>
               <div className="flex gap-2 mt-4">

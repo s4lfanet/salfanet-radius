@@ -179,8 +179,8 @@ export default function AdminSuspendRequestsPage() {
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{row.user.name}</p>
-                      <p className="text-[10px] font-mono text-muted-foreground">{row.user.username}</p>
-                      <p className="text-[10px] text-muted-foreground">{row.user.phone}</p>
+                      <p className="text-[11px] font-mono text-muted-foreground">{row.user.username}</p>
+                      <p className="text-[11px] text-muted-foreground">{row.user.phone}</p>
                     </div>
                     <Badge className={`${sc?.className || ''} text-xs flex-shrink-0`}>
                       {STATUS_LABELS[row.status] || sc?.label || row.status}
@@ -190,7 +190,7 @@ export default function AdminSuspendRequestsPage() {
                     <div>
                       <span className="text-muted-foreground">Periode:</span>
                       <p className="font-medium">{fmt(row.startDate)} → {fmt(row.endDate)}</p>
-                      <p className="text-[10px] text-muted-foreground">({Math.ceil((new Date(row.endDate).getTime() - new Date(row.startDate).getTime()) / 86400000)} {t('suspendRequests.days')})</p>
+                      <p className="text-[11px] text-muted-foreground">({Math.ceil((new Date(row.endDate).getTime() - new Date(row.startDate).getTime()) / 86400000)} {t('suspendRequests.days')})</p>
                     </div>
                     <div>
                       <span className="text-muted-foreground">Submitted:</span>

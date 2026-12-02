@@ -82,7 +82,7 @@ export default function CollectorProofsPage() {
       <PageHeader title="Bukti Transfer" description="Bukti transfer pelanggan di wilayah tugas Anda dan status pemeriksaan admin" />
 
       <div className="flex flex-col lg:flex-row-reverse lg:items-center lg:justify-end gap-3 mb-4">
-      <div className="flex gap-2 overflow-x-auto pb-1 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter status">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter status">
         {FILTERS.map((f) => (
           <button key={f.key} type="button" aria-pressed={filter === f.key} onClick={() => { setFilter(f.key); setVisibleCount(STEP); }} className={chipClass(filter === f.key)}>
             {f.label}

@@ -318,10 +318,10 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-black tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
                   {companyName}
                 </h1>
-                <p className="text-[10px] text-brand-600 dark:text-brand-400/60 tracking-[0.15em] uppercase font-medium">Panel Pelanggan</p>
+                <p className="text-xs text-muted-foreground">Panel Pelanggan</p>
               </div>
             </div>
             <button
@@ -414,7 +414,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
               >
                 <Bell className="w-4 h-4 text-primary" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/40">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/40">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
@@ -424,7 +424,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   <div className="fixed inset-0 z-40 touch-none" onClick={() => setBellOpen(false)} />
                   <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-card/95 border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
                     <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-                      <span className="text-xs font-bold text-primary uppercase tracking-wider">Notifikasi</span>
+                      <span className="text-sm font-semibold text-foreground">Notifikasi</span>
                       <div className="flex items-center gap-1">
                         {notifHistory.length > 0 && (
                           <button onClick={handleClearAllNotifications} title="Hapus semua" className="p-1 hover:bg-red-500/20 rounded-lg transition-colors">
@@ -457,7 +457,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                                   n.type === 'package_changed' ? 'text-blue-600 dark:text-blue-400' : 'text-primary'
                                 }`}>{n.title}</p>
                                 <p className="text-[11px] text-muted-foreground leading-tight">{n.message}</p>
-                                <p className="text-[10px] text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
+                                <p className="text-[11px] text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
                               </div>
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleDeleteNotification(n.id); }}
@@ -505,7 +505,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 <h1 className="text-sm font-bold text-primary">
                   {companyName}
                 </h1>
-                <p className="text-[10px] text-primary/60 tracking-widest font-bold uppercase">Customer Portal</p>
+                <p className="text-sm font-semibold text-foreground">Portal Pelanggan</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -517,7 +517,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 >
                   <Bell className="w-4 h-4 text-primary" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/40">
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/40">
                       {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                   )}
@@ -527,7 +527,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                     <div className="fixed inset-0 z-40 touch-none" onClick={() => setBellOpen(false)} />
                     <div className="absolute right-0 top-full mt-2 w-64 sm:w-72 bg-card/95 border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
                       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-                        <span className="text-xs font-bold text-primary uppercase tracking-wider">Notifikasi</span>
+                        <span className="text-sm font-semibold text-foreground">Notifikasi</span>
                         <div className="flex items-center gap-1">
                           {notifHistory.length > 0 && (
                             <button onClick={handleClearAllNotifications} title="Hapus semua" className="p-1 hover:bg-red-500/20 rounded-lg transition-colors">
@@ -560,7 +560,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                                   n.type === 'package_changed' ? 'text-blue-600 dark:text-blue-400' : 'text-primary'
                                 }`}>{n.title}</p>
                                 <p className="text-[11px] text-muted-foreground leading-tight">{n.message}</p>
-                                <p className="text-[10px] text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
+                                <p className="text-[11px] text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
                               </div>
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleDeleteNotification(n.id); }}

@@ -248,28 +248,28 @@ export default function ManualPaymentsPage() {
 
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="border-2 border-warning/30 bg-card backdrop-blur-sm ">
+        <Card className="border border-warning/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-warning uppercase tracking-wide">{t('manualPayment.pendingVerification')}</CardDescription>
-            <CardTitle className="text-2xl sm:text-3xl md:text-4xl font-black text-warning drop-">{stats.pending}</CardTitle>
+            <CardTitle className="text-2xl sm:text-3xl md:text-4xl font-bold text-warning drop-">{stats.pending}</CardTitle>
           </CardHeader>
         </Card>
-        <Card className="border-2 border-success/30 bg-card backdrop-blur-sm ">
+        <Card className="border border-success/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-success uppercase tracking-wide">{t('manualPayment.approved')}</CardDescription>
-            <CardTitle className="text-4xl font-black text-success drop-">{stats.approved}</CardTitle>
+            <CardTitle className="text-4xl font-bold text-success drop-">{stats.approved}</CardTitle>
           </CardHeader>
         </Card>
-        <Card className="border-2 border-destructive/30 bg-card backdrop-blur-sm ">
+        <Card className="border border-destructive/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-destructive uppercase tracking-wide">{t('manualPayment.rejected')}</CardDescription>
-            <CardTitle className="text-4xl font-black text-destructive drop-">{stats.rejected}</CardTitle>
+            <CardTitle className="text-4xl font-bold text-destructive drop-">{stats.rejected}</CardTitle>
           </CardHeader>
         </Card>
-        <Card className="border-2 border-primary/30 bg-card backdrop-blur-sm ">
+        <Card className="border border-primary/30 bg-card backdrop-blur-sm ">
           <CardHeader className="p-4 pb-3">
             <CardDescription className="text-xs font-bold text-primary uppercase tracking-wide">{t('manualPayments.totalLabel')}</CardDescription>
-            <CardTitle className="text-4xl font-black text-primary drop-">{stats.total}</CardTitle>
+            <CardTitle className="text-4xl font-bold text-primary drop-">{stats.total}</CardTitle>
           </CardHeader>
         </Card>
       </div>
@@ -663,7 +663,7 @@ export default function ManualPaymentsPage() {
                     <img
                       src={selectedPayment.receiptImage}
                       alt={t('manualPayment.transferReceipt')}
-                      className="max-w-full h-auto rounded-lg border-2 border-accent/30 "
+                      className="max-w-full h-auto rounded-lg border border-accent/30 "
                       loading="lazy"
                     />
                   </div>
@@ -671,7 +671,7 @@ export default function ManualPaymentsPage() {
               )}
 
               {selectedPayment.status === 'APPROVED' && selectedPayment.approvedAt && (
-                <div className="border-t-2 border-success/30 pt-4 bg-success/10 p-4 rounded-lg border-2 border-success/30">
+                <div className="border-t-2 border-success/30 pt-4 bg-success/10 p-4 rounded-lg border border-success/30">
                   <h4 className="font-bold text-success mb-3 uppercase tracking-wide text-sm">{t('manualPayment.approvalInfo')}</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1">

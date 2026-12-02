@@ -387,7 +387,7 @@ export default function AdminCollectorSettlementsPage() {
           ) : (
             <section className="space-y-3" aria-label="Pembayaran kolektor">
               {/* Collector totals double as the collector filter */}
-              <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter kolektor">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kolektor">
                 {[{ id: '', name: 'Semua kolektor', count: payments.length, total: summary.total, open: summary.openCount }, ...data.map((c) => ({
                   id: c.collector_id,
                   name: c.collector_name || c.collector_username,

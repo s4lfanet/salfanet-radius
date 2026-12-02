@@ -202,7 +202,7 @@ export default function KeuanganPage() {
     return (
       <div className="flex items-baseline justify-between gap-2">
         <span className={`text-[11px] font-semibold ${tx.pppoeUser?.installer ? "text-foreground" : "text-muted-foreground"}`}>{h.name}</span>
-        <span className="text-[10px] text-muted-foreground tabular-nums">{h.detail}</span>
+        <span className="text-[11px] text-muted-foreground tabular-nums">{h.detail}</span>
       </div>
     );
   };
@@ -576,15 +576,15 @@ export default function KeuanganPage() {
         <div className="bg-card rounded-xl border border-border p-3 sm:p-4 hover:border-border hover: transition">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.income')}</p>
+              <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.income')}</p>
               <p className="text-lg sm:text-xl font-bold text-foreground drop-shadow-none mt-1 truncate">{formatCurrency(stats.totalIncome)}</p>
-              <p className="text-[10px] sm:text-xs text-muted-foreground mt-1">{stats.incomeCount} trans</p>
+              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{stats.incomeCount} trans</p>
             </div>
             <div className="p-1.5 sm:p-2 rounded-lg bg-success/10 shadow-lg flex-shrink-0 flex items-center justify-center">
               <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-success" />
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-border space-y-1 text-[10px] sm:text-xs">
+          <div className="mt-3 pt-3 border-t border-border space-y-1 text-[11px] sm:text-xs">
             <div className="flex justify-between">
               <span className="text-muted-foreground">{t('keuangan.pppoeLabel')}</span>
               <span className="font-medium text-foreground truncate ml-2">{formatCurrency(stats.pppoeIncome || 0)}</span>
@@ -603,9 +603,9 @@ export default function KeuanganPage() {
         <div className="bg-card rounded-xl border border-border p-3 sm:p-4 hover:border-border hover: transition">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.expense')}</p>
+              <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.expense')}</p>
               <p className="text-lg sm:text-xl font-bold text-foreground drop-shadow-none mt-1 truncate">{formatCurrency(stats.totalExpense)}</p>
-              <p className="text-[10px] sm:text-xs text-muted-foreground mt-1">{stats.expenseCount} trans</p>
+              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{stats.expenseCount} trans</p>
             </div>
             <div className="p-1.5 sm:p-2 rounded-lg bg-destructive/10 shadow-lg flex-shrink-0 flex items-center justify-center">
               <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5 text-destructive" />
@@ -616,9 +616,9 @@ export default function KeuanganPage() {
         <div className="bg-card rounded-xl border border-border p-3 sm:p-4 hover:border-border hover: transition">
           <div className="flex items-center justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.balance')}</p>
+              <p className="text-[11px] sm:text-xs font-medium text-brand-500 uppercase tracking-wide">{t('keuangan.balance')}</p>
               <p className={`text-lg sm:text-xl font-bold text-foreground mt-1 truncate`}>{formatCurrency(stats.balance)}</p>
-              <p className="text-[10px] sm:text-xs text-muted-foreground mt-1">{t('keuangan.income')} - {t('keuangan.expense')}</p>
+              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">{t('keuangan.income')} - {t('keuangan.expense')}</p>
             </div>
             <div className={`p-1.5 sm:p-2 rounded-lg shadow-lg flex-shrink-0 flex items-center justify-center ${stats.balance >= 0 ? "bg-info/10" : "bg-warning/10"}`}>
               <Wallet className={`w-4 h-4 sm:w-5 sm:h-5 ${stats.balance >= 0 ? "text-info" : "text-warning"}`} />
@@ -634,7 +634,7 @@ export default function KeuanganPage() {
             <Filter className="w-3.5 h-3.5" />
             {t('common.filter')}
           </div>
-          <button onClick={resetFilters} className="text-[10px] text-muted-foreground hover:text-foreground">
+          <button onClick={resetFilters} className="text-[11px] text-muted-foreground hover:text-foreground">
             {t('common.reset')}
           </button>
         </div>
@@ -644,7 +644,7 @@ export default function KeuanganPage() {
             <button
               key={tp}
               onClick={() => setQuickDate(tp as "thisMonth" | "lastMonth" | "thisYear")}
-              className="px-2 py-1 text-[10px] bg-muted hover:bg-muted/80 rounded"
+              className="px-2 py-1 text-[11px] bg-muted hover:bg-muted/80 rounded"
             >
               {tp === "thisMonth" ? t('time.thisMonth') : tp === "lastMonth" ? t('time.lastMonth') : t('time.thisYear')}
             </button>
@@ -705,7 +705,7 @@ export default function KeuanganPage() {
           Kelompokkan per instalatur
         </label>
         {filterInstaller && (
-          <p className="mt-1.5 text-[10px] text-muted-foreground">
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
             Hanya transaksi pelanggan dari instalatur ini. Pengeluaran dan transaksi tanpa pelanggan tidak ikut.
           </p>
         )}
@@ -719,7 +719,7 @@ export default function KeuanganPage() {
             <button
               onClick={() => handleExport("excel")}
               disabled={!startDate || !endDate}
-              className="px-2 py-1 text-[10px] bg-muted hover:bg-muted/80 rounded disabled:opacity-50 flex items-center gap-1"
+              className="px-2 py-1 text-[11px] bg-muted hover:bg-muted/80 rounded disabled:opacity-50 flex items-center gap-1"
             >
               <Download className="w-3 h-3" />
               Excel
@@ -727,7 +727,7 @@ export default function KeuanganPage() {
             <button
               onClick={() => handleExport("pdf")}
               disabled={!startDate || !endDate}
-              className="px-2 py-1 text-[10px] bg-muted hover:bg-muted/80 rounded disabled:opacity-50 flex items-center gap-1"
+              className="px-2 py-1 text-[11px] bg-muted hover:bg-muted/80 rounded disabled:opacity-50 flex items-center gap-1"
             >
               <Download className="w-3 h-3" />
               PDF
@@ -802,8 +802,8 @@ export default function KeuanganPage() {
                     />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-foreground truncate">{tx.description}</p>
-                      {tx.notes && <p className="text-[10px] text-muted-foreground truncate">{tx.notes}</p>}
-                      {!groupByInstaller && <p className="text-[10px] text-muted-foreground truncate">Instalatur: {installerOf(tx)}</p>}
+                      {tx.notes && <p className="text-[11px] text-muted-foreground truncate">{tx.notes}</p>}
+                      {!groupByInstaller && <p className="text-[11px] text-muted-foreground truncate">Instalatur: {installerOf(tx)}</p>}
                     </div>
                   </label>
                   <div className="flex items-center gap-0.5 flex-shrink-0">
@@ -817,11 +817,11 @@ export default function KeuanganPage() {
                 </div>
                 <div className="flex items-center justify-between gap-2 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Badge className={`text-[9px] px-1.5 py-0 ${tx.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
+                    <Badge className={`text-[11px] px-1.5 py-0 ${tx.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
                       {tx.type}
                     </Badge>
-                    <Badge variant="outline" className="text-[9px] px-1.5 py-0">{tx.category.name}</Badge>
-                    <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                    <Badge variant="outline" className="text-[11px] px-1.5 py-0">{tx.category.name}</Badge>
+                    <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {formatDate(tx.date)}
                     </span>
@@ -840,15 +840,15 @@ export default function KeuanganPage() {
         <div className="overflow-x-auto hidden sm:block">
           <Table>
             <TableHeader>
-              <TableRow className="text-[10px]">
-                <TableHead className="text-[10px] py-2 w-8"></TableHead>
-                <TableHead className="text-[10px] py-2">{t('keuangan.date')}</TableHead>
-                <TableHead className="text-[10px] py-2">{t('keuangan.description')}</TableHead>
-                <TableHead className="text-[10px] py-2 hidden sm:table-cell">{t('keuangan.category')}</TableHead>
-                {!groupByInstaller && <TableHead className="text-[10px] py-2 hidden lg:table-cell">Instalatur</TableHead>}
-                <TableHead className="text-[10px] py-2">{t('common.type')}</TableHead>
-                <TableHead className="text-[10px] py-2 text-right">{t('keuangan.amount')}</TableHead>
-                <TableHead className="text-[10px] py-2 text-right"></TableHead>
+              <TableRow className="text-[11px]">
+                <TableHead className="text-[11px] py-2 w-8"></TableHead>
+                <TableHead className="text-[11px] py-2">{t('keuangan.date')}</TableHead>
+                <TableHead className="text-[11px] py-2">{t('keuangan.description')}</TableHead>
+                <TableHead className="text-[11px] py-2 hidden sm:table-cell">{t('keuangan.category')}</TableHead>
+                {!groupByInstaller && <TableHead className="text-[11px] py-2 hidden lg:table-cell">Instalatur</TableHead>}
+                <TableHead className="text-[11px] py-2">{t('common.type')}</TableHead>
+                <TableHead className="text-[11px] py-2 text-right">{t('keuangan.amount')}</TableHead>
+                <TableHead className="text-[11px] py-2 text-right"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -876,7 +876,7 @@ export default function KeuanganPage() {
                         className="w-3.5 h-3.5 accent-primary cursor-pointer"
                       />
                     </TableCell>
-                    <TableCell className="py-2 text-[10px]">
+                    <TableCell className="py-2 text-[11px]">
                       <div className="flex items-center gap-1 text-muted-foreground">
                         <Calendar className="w-3 h-3" />
                         {formatDate(t.date)}
@@ -884,18 +884,18 @@ export default function KeuanganPage() {
                     </TableCell>
                     <TableCell className="py-2">
                       <div className="font-medium text-xs truncate max-w-[150px]">{t.description}</div>
-                      {t.notes && <div className="text-[10px] text-muted-foreground truncate">{t.notes}</div>}
+                      {t.notes && <div className="text-[11px] text-muted-foreground truncate">{t.notes}</div>}
                     </TableCell>
                     <TableCell className="py-2 hidden sm:table-cell">
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0">{t.category.name}</Badge>
+                      <Badge variant="outline" className="text-[11px] px-1.5 py-0">{t.category.name}</Badge>
                     </TableCell>
                     {!groupByInstaller && (
-                      <TableCell className="py-2 hidden lg:table-cell text-[10px] text-muted-foreground">
+                      <TableCell className="py-2 hidden lg:table-cell text-[11px] text-muted-foreground">
                         {installerOf(t)}
                       </TableCell>
                     )}
                     <TableCell className="py-2">
-                      <Badge className={`text-[9px] px-1.5 py-0 ${t.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
+                      <Badge className={`text-[11px] px-1.5 py-0 ${t.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
                         {t.type}
                       </Badge>
                     </TableCell>
@@ -925,12 +925,12 @@ export default function KeuanganPage() {
         {loadingMore && (
           <div className="flex justify-center items-center py-3">
             <Loader2 className="w-4 h-4 animate-spin text-primary" />
-            <span className="ml-2 text-[10px] text-muted-foreground">{t('common.loading')}</span>
+            <span className="ml-2 text-[11px] text-muted-foreground">{t('common.loading')}</span>
           </div>
         )}
 
         {!loading && !loadingMore && !hasMore && transactions.length > 0 && (
-          <div className="text-center py-3 text-[10px] text-muted-foreground">
+          <div className="text-center py-3 text-[11px] text-muted-foreground">
             {t('table.showing')} {transactions.length} {t('table.of')} {total}
           </div>
         )}

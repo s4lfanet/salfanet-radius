@@ -266,7 +266,7 @@ export function CameraPhotoInput({
             loading="lazy"
           />
           {/* Success badge */}
-          <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-2 py-0.5 text-[9px] bg-black/60 text-green-400 rounded-full backdrop-blur-sm">
+          <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-2 py-0.5 text-[11px] bg-black/60 text-green-400 rounded-full backdrop-blur-sm">
             <CheckCircle2 className="w-2.5 h-2.5" /> Foto tersimpan
           </div>
           {/* Delete button */}
@@ -281,7 +281,7 @@ export function CameraPhotoInput({
           <div className="absolute bottom-0 inset-x-0 flex gap-1.5 px-2 py-1.5 bg-gradient-to-t from-black/70 to-transparent">
             <label
               htmlFor={uploading ? undefined : galleryId}
-              className={`flex items-center gap-1 px-2.5 py-1 text-[10px] bg-white/10 text-white rounded-full hover:bg-white/20 backdrop-blur-sm ${uploading ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer'}`}
+              className={`flex items-center gap-1 px-2.5 py-1 text-[11px] bg-white/10 text-white rounded-full hover:bg-white/20 backdrop-blur-sm ${uploading ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer'}`}
             >
               <ImageIcon className="w-3 h-3" /> Galeri
             </label>
@@ -289,7 +289,7 @@ export function CameraPhotoInput({
               type="button"
               onClick={() => startCamera()}
               disabled={uploading}
-              className="flex items-center gap-1 px-2.5 py-1 text-[10px] bg-white/10 text-white rounded-full hover:bg-white/20 backdrop-blur-sm disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1 text-[11px] bg-white/10 text-white rounded-full hover:bg-white/20 backdrop-blur-sm disabled:opacity-50"
             >
               <Camera className="w-3 h-3" /> Kamera
             </button>
@@ -297,7 +297,7 @@ export function CameraPhotoInput({
         </div>
 
         {gpsLoading && (
-          <div className={`flex items-center gap-1.5 text-[10px] rounded px-2 py-1 ${gpsBadgeClass}`}>
+          <div className={`flex items-center gap-1.5 text-[11px] rounded px-2 py-1 ${gpsBadgeClass}`}>
             <Loader2 className="w-3 h-3 animate-spin" /> Mengambil lokasi GPS...
           </div>
         )}
@@ -306,7 +306,7 @@ export function CameraPhotoInput({
             href={`https://www.google.com/maps?q=${gps.lat},${gps.lng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center gap-1.5 text-[10px] rounded px-2 py-1 hover:underline ${gpsBadgeClass}`}
+            className={`flex items-center gap-1.5 text-[11px] rounded px-2 py-1 hover:underline ${gpsBadgeClass}`}
           >
             <MapPin className="w-3 h-3" />
             {gps.lat.toFixed(5)}, {gps.lng.toFixed(5)} · Lihat di Maps ↗
@@ -325,7 +325,7 @@ export function CameraPhotoInput({
     <div className="space-y-1.5">
       {uploading ? (
         <div className={`flex items-center justify-center w-full h-20 rounded-xl border-2 border-dashed ${
-          isDark ? 'border-cyber-cyan/40 bg-[#0a0520]' : 'border-border dark:border-cyber-purple/30 bg-muted/30 dark:bg-[#0a0520]/30'
+          isDark ? 'border-cyber-cyan/40 bg-card' : 'border-border dark:border-cyber-purple/30 bg-muted/30'
         }`}>
           <Loader2 className={`w-6 h-6 animate-spin ${isDark ? 'text-cyber-cyan' : 'text-primary dark:text-cyber-cyan'}`} />
         </div>
@@ -336,7 +336,7 @@ export function CameraPhotoInput({
             htmlFor={galleryId}
             className={`flex flex-col items-center justify-center gap-1 w-full py-3 rounded-xl border-2 border-dashed transition text-[11px] cursor-pointer ${
               isDark
-                ? 'border-cyber-purple/40 text-cyber-lavender/60 bg-[#0a0520] hover:border-cyber-purple/70 hover:text-cyber-lavender/90'
+                ? 'border-cyber-purple/40 text-cyber-lavender/60 bg-card hover:border-cyber-purple/70 hover:text-cyber-lavender/90'
                 : 'border-border dark:border-cyber-purple/40 text-muted-foreground dark:text-cyber-lavender/60 hover:bg-muted dark:hover:bg-cyber-purple/10'
             }`}
           >
@@ -349,7 +349,7 @@ export function CameraPhotoInput({
             onClick={() => startCamera()}
             className={`flex flex-col items-center justify-center gap-1 w-full py-3 rounded-xl border-2 border-dashed transition text-[11px] cursor-pointer ${
               isDark
-                ? 'border-cyber-cyan/40 text-cyber-cyan/70 bg-[#0a0520] hover:border-cyber-cyan/70 hover:text-cyber-cyan'
+                ? 'border-cyber-cyan/40 text-cyber-cyan/70 bg-card hover:border-cyber-cyan/70 hover:text-cyber-cyan'
                 : 'border-primary/40 dark:border-cyber-cyan/40 text-primary/70 dark:text-cyber-cyan/70 hover:bg-primary/5 dark:hover:bg-cyber-cyan/10'
             }`}
           >
@@ -359,7 +359,7 @@ export function CameraPhotoInput({
         </div>
       )}
       {hint && (
-        <p className={`text-[9px] ${isDark ? 'text-cyber-lavender/40' : 'text-muted-foreground'}`}>{hint}</p>
+        <p className={`text-[11px] ${isDark ? 'text-cyber-lavender/40' : 'text-muted-foreground'}`}>{hint}</p>
       )}
       {galleryInput}
       {captureInput}

@@ -521,7 +521,7 @@ export default function GenieACSGuidePage() {
       <div className="flex gap-6">
         {/* Section nav */}
         <aside className="hidden lg:block w-56 flex-shrink-0">
-          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Panduan
           </p>
           <nav className="space-y-0.5">

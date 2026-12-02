@@ -355,10 +355,10 @@ export default function AgentVouchersPage() {
                     )}
                     <div className="min-w-0">
                       <p className="font-mono font-bold text-sm text-foreground">{voucher.code}</p>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-500">Batch: {voucher.batchCode || '-'}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-500">Batch: {voucher.batchCode || '-'}</p>
                     </div>
                   </div>
-                  <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-bold flex-shrink-0 ${
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold flex-shrink-0 ${
                     voucher.status === 'ACTIVE'
                       ? 'bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/40'
                       : voucher.status === 'EXPIRED'
@@ -408,14 +408,14 @@ export default function AgentVouchersPage() {
                     className="rounded border-border"
                   />
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.voucherCode')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.batch')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.package')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.router')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.status')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.firstUsed')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.expired')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.created')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.voucherCode')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.batch')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.package')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.router')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.status')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.firstUsed')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.expired')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.created')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

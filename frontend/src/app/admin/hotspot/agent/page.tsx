@@ -367,7 +367,7 @@ export default function AgentPage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-medium text-muted-foreground uppercase">{t('common.total')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.total')}</div>
                 <div className="text-lg font-bold text-foreground">{agents.length}</div>
               </div>
               <Users className="w-4 h-4 text-primary" />
@@ -376,7 +376,7 @@ export default function AgentPage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-medium text-muted-foreground uppercase">{t('common.active')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('common.active')}</div>
                 <div className="text-lg font-bold text-success">{agents.filter((a) => a.isActive).length}</div>
               </div>
               <TrendingUp className="w-4 h-4 text-success" />
@@ -385,7 +385,7 @@ export default function AgentPage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-medium text-muted-foreground uppercase">{t('agent.allTime')}</div>
+                <div className="text-[11px] font-medium text-muted-foreground uppercase">{t('agent.allTime')}</div>
                 <div className="text-sm font-bold text-accent">
                   {formatCurrency(agents.reduce((sum, a) => sum + a.stats.allTime.total, 0))}
                 </div>
@@ -412,39 +412,39 @@ export default function AgentPage() {
                     />
                     <div>
                       <div className="font-medium text-sm text-foreground">{agent.name}</div>
-                      {agent.email && <div className="text-[10px] text-muted-foreground">{agent.email}</div>}
+                      {agent.email && <div className="text-[11px] text-muted-foreground">{agent.email}</div>}
                     </div>
                   </div>
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${agent.isActive ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${agent.isActive ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'}`}>
                     {agent.isActive ? t('common.active') : t('common.inactive')}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
                   <div>
-                    <div className="text-[10px] text-muted-foreground">{t('common.phone')}</div>
+                    <div className="text-[11px] text-muted-foreground">{t('common.phone')}</div>
                     <div>{agent.phone}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-muted-foreground">{t('agent.router')}</div>
+                    <div className="text-[11px] text-muted-foreground">{t('agent.router')}</div>
                     <div>{agent.router ? agent.router.name : <span className="italic text-muted-foreground">{t('agent.notAssigned')}</span>}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-muted-foreground">{t('hotspot.stockLabel')}</div>
+                    <div className="text-[11px] text-muted-foreground">{t('hotspot.stockLabel')}</div>
                     <div className="font-medium text-primary">{agent.voucherStock || 0}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-muted-foreground">{t('agent.balance')}</div>
+                    <div className="text-[11px] text-muted-foreground">{t('agent.balance')}</div>
                     <div className="font-semibold text-success">{formatCurrency(agent.balance)}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-muted-foreground">{currentMonthName}</div>
+                    <div className="text-[11px] text-muted-foreground">{currentMonthName}</div>
                     <div className="font-medium">{formatCurrency(agent.stats.currentMonth.total)}</div>
-                    <div className="text-[9px] text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
+                    <div className="text-[11px] text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-muted-foreground">{t('agent.allTime')}</div>
+                    <div className="text-[11px] text-muted-foreground">{t('agent.allTime')}</div>
                     <div className="font-medium">{formatCurrency(agent.stats.allTime.total)}</div>
-                    <div className="text-[9px] text-muted-foreground">{agent.stats.allTime.count} vcr</div>
+                    <div className="text-[11px] text-muted-foreground">{agent.stats.allTime.count} vcr</div>
                   </div>
                 </div>
                 <div className="flex justify-end gap-1 border-t border-border pt-2">
@@ -480,18 +480,18 @@ export default function AgentPage() {
                       className="w-3.5 h-3.5 rounded border-border text-primary focus:ring-primary"
                     />
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('common.name')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('common.phone')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('agent.router')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('hotspot.stockLabel')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden lg:table-cell">{t('hotspot.lastLoginLabel')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('agent.balance')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.name')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden sm:table-cell">{t('common.phone')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden md:table-cell">{t('agent.router')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('hotspot.stockLabel')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden lg:table-cell">{t('hotspot.lastLoginLabel')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('agent.balance')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">
                     <div>{currentMonthName}</div>
                   </th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase hidden xl:table-cell">{t('agent.allTime')}</th>
-                  <th className="px-3 py-2 text-left text-[10px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-right text-[10px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase hidden xl:table-cell">{t('agent.allTime')}</th>
+                  <th className="px-3 py-2 text-left text-[11px] font-medium text-muted-foreground uppercase">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-right text-[11px] font-medium text-muted-foreground uppercase">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -512,39 +512,39 @@ export default function AgentPage() {
                       </td>
                       <td className="px-3 py-2">
                         <div className="font-medium text-xs text-foreground">{agent.name}</div>
-                        {agent.email && <div className="text-[10px] text-muted-foreground">{agent.email}</div>}
+                        {agent.email && <div className="text-[11px] text-muted-foreground">{agent.email}</div>}
                       </td>
                       <td className="px-3 py-2 text-xs hidden sm:table-cell">{agent.phone}</td>
                       <td className="px-3 py-2 hidden md:table-cell">
                         {agent.router ? (
                           <div>
-                            <div className="font-medium text-[10px]">{agent.router.name}</div>
-                            <div className="text-[9px] text-muted-foreground">{agent.router.nasname}</div>
+                            <div className="font-medium text-[11px]">{agent.router.name}</div>
+                            <div className="text-[11px] text-muted-foreground">{agent.router.nasname}</div>
                           </div>
                         ) : (
-                          <span className="text-[10px] text-muted-foreground italic">{t('agent.notAssigned')}</span>
+                          <span className="text-[11px] text-muted-foreground italic">{t('agent.notAssigned')}</span>
                         )}
                       </td>
                       <td className="px-3 py-2">
                         <div className="font-medium text-xs text-primary">{agent.voucherStock || 0}</div>
-                        <div className="text-[9px] text-muted-foreground">{t('hotspot.voucherLabel')}</div>
+                        <div className="text-[11px] text-muted-foreground">{t('hotspot.voucherLabel')}</div>
                       </td>
                       <td className="px-3 py-2 hidden lg:table-cell">
                         {agent.lastLogin ? (
                           <div>
-                            <div className="text-[10px] font-medium">{formatDate(agent.lastLogin).split(',')[0]}</div>
-                            <div className="text-[9px] text-muted-foreground">{formatDate(agent.lastLogin).split(',')[1]}</div>
+                            <div className="text-[11px] font-medium">{formatDate(agent.lastLogin).split(',')[0]}</div>
+                            <div className="text-[11px] text-muted-foreground">{formatDate(agent.lastLogin).split(',')[1]}</div>
                           </div>
                         ) : (
-                          <span className="text-[10px] text-muted-foreground italic">{t('hotspot.notLoggedIn')}</span>
+                          <span className="text-[11px] text-muted-foreground italic">{t('hotspot.notLoggedIn')}</span>
                         )}
                       </td>
                       <td className="px-3 py-2">
                         <div className="flex items-center gap-1">
                           <div>
-                            <div className="font-semibold text-[10px] text-success">{formatCurrency(agent.balance)}</div>
+                            <div className="font-semibold text-[11px] text-success">{formatCurrency(agent.balance)}</div>
                             {agent.minBalance > 0 && (
-                              <div className="text-[9px] text-muted-foreground">Min: {formatCurrency(agent.minBalance)}</div>
+                              <div className="text-[11px] text-muted-foreground">Min: {formatCurrency(agent.minBalance)}</div>
                             )}
                           </div>
                           <button
@@ -557,15 +557,15 @@ export default function AgentPage() {
                         </div>
                       </td>
                       <td className="px-3 py-2">
-                        <div className="font-medium text-[10px]">{formatCurrency(agent.stats.currentMonth.total)}</div>
-                        <div className="text-[9px] text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
+                        <div className="font-medium text-[11px]">{formatCurrency(agent.stats.currentMonth.total)}</div>
+                        <div className="text-[11px] text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
                       </td>
                       <td className="px-3 py-2 hidden xl:table-cell">
-                        <div className="font-medium text-[10px]">{formatCurrency(agent.stats.allTime.total)}</div>
-                        <div className="text-[9px] text-muted-foreground">{agent.stats.allTime.count} vcr</div>
+                        <div className="font-medium text-[11px]">{formatCurrency(agent.stats.allTime.total)}</div>
+                        <div className="text-[11px] text-muted-foreground">{agent.stats.allTime.count} vcr</div>
                       </td>
                       <td className="px-3 py-2">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${agent.isActive
+                        <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${agent.isActive
                           ? 'bg-success/10 text-success'
                           : 'bg-destructive/10 text-destructive'
                           }`}>
@@ -655,7 +655,7 @@ export default function AgentPage() {
         {/* Delete Confirmation */}
         <SimpleModal isOpen={!!deleteAgentId} onClose={() => setDeleteAgentId(null)} size="sm">
           <ModalBody className="text-center py-6">
-            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-red-500/50">
+            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/50">
               <Trash2 className="w-7 h-7 text-cyber-pink" />
             </div>
             <h2 className="text-base font-bold text-foreground mb-2">{t('agent.deleteAgent')}</h2>
@@ -675,7 +675,7 @@ export default function AgentPage() {
           </ModalHeader>
           <ModalBody className="space-y-4">
             <div className="bg-primary/10 rounded-lg p-3 border border-border">
-              <p className="text-[10px] text-muted-foreground">{t('agent.currentBalance')}</p>
+              <p className="text-[11px] text-muted-foreground">{t('agent.currentBalance')}</p>
               <p className="text-lg font-bold text-brand-500 drop-">{selectedAgentForBalance && formatCurrency(selectedAgentForBalance.balance)}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -731,11 +731,11 @@ export default function AgentPage() {
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                     <div>
-                      <p className="text-[10px] text-muted-foreground">{t('agent.totalSales')}</p>
+                      <p className="text-[11px] text-muted-foreground">{t('agent.totalSales')}</p>
                       <p className="text-sm font-bold text-green-500">{formatCurrency(selectedMonthDetail.total)}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-muted-foreground">{t('agent.vouchers')}</p>
+                      <p className="text-[11px] text-muted-foreground">{t('agent.vouchers')}</p>
                       <p className="text-sm font-bold text-foreground">{selectedMonthDetail.count}</p>
                     </div>
                   </div>
@@ -746,8 +746,8 @@ export default function AgentPage() {
                       <div className="flex justify-between items-start">
                         <div>
                           <p className="font-medium text-xs text-foreground">{sale.voucherCode}</p>
-                          <p className="text-[10px] text-muted-foreground">{sale.profileName}</p>
-                          <p className="text-[9px] text-muted-foreground/40 mt-0.5">{formatDate(sale.createdAt)}</p>
+                          <p className="text-[11px] text-muted-foreground">{sale.profileName}</p>
+                          <p className="text-[11px] text-muted-foreground/40 mt-0.5">{formatDate(sale.createdAt)}</p>
                         </div>
                         <p className="font-semibold text-xs text-green-500">{formatCurrency(sale.amount)}</p>
                       </div>
@@ -769,7 +769,7 @@ export default function AgentPage() {
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="font-medium text-xs text-foreground">{month.monthName}</p>
-                          <p className="text-[10px] text-muted-foreground">{month.count} vouchers</p>
+                          <p className="text-[11px] text-muted-foreground">{month.count} vouchers</p>
                         </div>
                         <div className="text-right">
                           <p className="font-semibold text-xs text-green-500">{formatCurrency(month.total)}</p>
@@ -790,7 +790,7 @@ export default function AgentPage() {
         {/* Bulk Delete Modal */}
         <SimpleModal isOpen={bulkDeleteOpen} onClose={() => setBulkDeleteOpen(false)} size="sm">
           <ModalBody className="text-center py-6">
-            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-red-500/50">
+            <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/50">
               <Trash2 className="w-7 h-7 text-cyber-pink" />
             </div>
             <h2 className="text-base font-bold text-foreground mb-2">{t('hotspot.deleteMultipleAgents')}</h2>

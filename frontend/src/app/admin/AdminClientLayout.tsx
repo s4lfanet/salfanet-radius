@@ -496,7 +496,7 @@ function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unre
           className="ao-focus group flex w-full items-center justify-between rounded-lg px-3 py-1.5"
           aria-expanded={open}
         >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/80 transition-colors group-hover:text-foreground">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80 transition-colors group-hover:text-foreground">
             {t(titleKey)}
           </span>
           <ChevronDown className={cn('h-3.5 w-3.5 text-muted-foreground/70 transition-transform duration-200', open ? '' : '-rotate-90')} />
@@ -1109,7 +1109,7 @@ function AdminLayoutContent({
                 placeholder="Cari menu…"
                 className="h-10 w-full rounded-xl border border-sidebar-border bg-background/60 pl-9 pr-12 text-sm text-foreground placeholder:text-muted-foreground/80 outline-none transition-[border-color,box-shadow] focus:border-primary focus:ring-4 focus:ring-primary/15"
               />
-              <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-sidebar-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:block">Ctrl K</kbd>
+              <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-sidebar-border px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground sm:block">Ctrl K</kbd>
             </label>
           </div>
 
@@ -1193,7 +1193,7 @@ function AdminLayoutContent({
             >
               <Search className="h-4 w-4" />
               <span className="flex-1 text-left">Cari menu…</span>
-              <kbd className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium">Ctrl K</kbd>
+              <kbd className="rounded-md border border-border px-1.5 py-0.5 text-[11px] font-medium">Ctrl K</kbd>
             </button>
 
             {now && (
@@ -1381,7 +1381,7 @@ function AppVersionBadge({ systemAccess }: { systemAccess: boolean }) {
         </span>
       </div>
       {info.hasUpdate && (
-        <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+        <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
           UPDATE
         </span>
       )}

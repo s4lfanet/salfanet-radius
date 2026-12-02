@@ -475,29 +475,29 @@ export default function TemplatesPage() {
                 {getTemplateIcon(template.type)}
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">{template.name}</h3>
-                  <p className="text-[10px] text-muted-foreground capitalize">{template.type.replace('_', ' ')}</p>
+                  <p className="text-[11px] text-muted-foreground capitalize">{template.type.replace('_', ' ')}</p>
                 </div>
               </div>
               {template.isActive ? (
-                <span className="flex items-center gap-1 text-[10px] bg-success/20 dark:bg-green-900/30 text-success px-1.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 text-[11px] bg-success/20 dark:bg-green-900/30 text-success px-1.5 py-0.5 rounded-full">
                   <CheckCircle className="w-3 h-3" />
                   {t('isolation.active')}
                 </span>
               ) : (
-                <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">
+                <span className="text-[11px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">
                   {t('isolation.inactive')}
                 </span>
               )}
             </div>
             {template.subject && (
               <div className="mb-2">
-                <p className="text-[10px] text-muted-foreground">{t('isolation.subject')}:</p>
+                <p className="text-[11px] text-muted-foreground">{t('isolation.subject')}:</p>
                 <p className="text-xs text-foreground font-medium truncate">{template.subject}</p>
               </div>
             )}
             <div className="mb-3">
-              <p className="text-[10px] text-muted-foreground mb-1">{t('isolation.previewLabel')}</p>
-              <div className="bg-card rounded p-2 text-[10px] text-muted-foreground font-mono h-16 overflow-hidden">
+              <p className="text-[11px] text-muted-foreground mb-1">{t('isolation.previewLabel')}</p>
+              <div className="bg-card rounded p-2 text-[11px] text-muted-foreground font-mono h-16 overflow-hidden">
                 {template.message.substring(0, 100)}...
               </div>
             </div>

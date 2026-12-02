@@ -225,8 +225,8 @@ export default function AdminReferralsPage() {
                 <div className="flex items-start justify-between gap-2 min-w-0">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground truncate">{reward.referrer.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{reward.referrer.phone}</p>
-                    <code className="text-[10px] font-mono bg-muted px-1.5 py-0.5 rounded">{reward.referrer.referralCode}</code>
+                    <p className="text-[11px] text-muted-foreground">{reward.referrer.phone}</p>
+                    <code className="text-[11px] font-mono bg-muted px-1.5 py-0.5 rounded">{reward.referrer.referralCode}</code>
                   </div>
                   <Badge
                     variant={
@@ -242,12 +242,12 @@ export default function AdminReferralsPage() {
                   <div>
                     <span className="text-muted-foreground">Referred:</span>
                     <p className="font-medium text-foreground">{reward.referred.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{reward.referred.phone}</p>
+                    <p className="text-[11px] text-muted-foreground">{reward.referred.phone}</p>
                   </div>
                   <div className="text-right">
                     <span className="text-muted-foreground">Reward:</span>
                     <p className="font-semibold text-foreground">{formatCurrency(reward.amount)}</p>
-                    <p className="text-[10px] text-muted-foreground">{formatDate(reward.createdAt)}</p>
+                    <p className="text-[11px] text-muted-foreground">{formatDate(reward.createdAt)}</p>
                   </div>
                 </div>
                 {reward.status === 'PENDING' && (

@@ -128,7 +128,7 @@ export default function BankAccountsPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                     <div>
-                      <label className="text-[10px] text-muted-foreground mb-1 block">
+                      <label className="text-[11px] text-muted-foreground mb-1 block">
                         {t('settings.bankName') || 'Nama Bank'}
                       </label>
                       <input
@@ -141,7 +141,7 @@ export default function BankAccountsPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-muted-foreground mb-1 block">
+                      <label className="text-[11px] text-muted-foreground mb-1 block">
                         {t('settings.accountNo') || 'Nomor Rekening'}
                       </label>
                       <input
@@ -154,7 +154,7 @@ export default function BankAccountsPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-muted-foreground mb-1 block">
+                      <label className="text-[11px] text-muted-foreground mb-1 block">
                         {t('settings.ownerName') || 'Nama Pemilik'}
                       </label>
                       <input

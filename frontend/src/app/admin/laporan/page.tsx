@@ -227,13 +227,13 @@ export default function LaporanPage() {
       <div className="bg-card dark:bg-slate-800/60 backdrop-blur border border-border rounded-2xl p-6 ">
         <div className="flex items-center gap-2 mb-5">
           <Filter className="w-4 h-4 text-primary" />
-          <span className="text-sm font-semibold text-foreground dark:text-slate-300 uppercase tracking-wider">{t('laporan.filterTitle')}</span>
+          <span className="text-sm font-semibold text-foreground dark:text-slate-300 uppercase tracking-wide">{t('laporan.filterTitle')}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Report Type */}
           <div>
-            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wider">{t('laporan.reportType')}</label>
+            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">{t('laporan.reportType')}</label>
             <div className="flex gap-2 flex-wrap">
               {(['invoice', 'payment', 'customer', 'profile', 'installer'] as ReportType[]).map((t) => (
                 <button
@@ -258,7 +258,7 @@ export default function LaporanPage() {
 
           {/* Date From */}
           <div>
-            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wider">
+            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">
               <Calendar className="w-3.5 h-3.5 inline mr-1" />{t('laporan.dateFrom')}
             </label>
             <input
@@ -271,7 +271,7 @@ export default function LaporanPage() {
 
           {/* Date To */}
           <div>
-            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wider">
+            <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">
               <Calendar className="w-3.5 h-3.5 inline mr-1" />{t('laporan.dateTo')}
             </label>
             <input
@@ -285,13 +285,13 @@ export default function LaporanPage() {
           {/* Status filter (invoice & customer only) */}
           {/* Installer filter (every report) */}
           <div>
-            <label htmlFor="laporan-installer" className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wider">Instalatur</label>
+            <label htmlFor="laporan-installer" className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">Instalatur</label>
             <InstallerFilter id="laporan-installer" value={installerId} onChange={(v) => { setInstallerId(v); setLoaded(false); }} />
           </div>
 
           {reportType !== 'payment' && reportType !== 'profile' && reportType !== 'installer' && (
             <div>
-              <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wider">{t('laporan.statusLabel')}</label>
+              <label className="block text-xs font-bold text-brand-500 mb-2 uppercase tracking-wide">{t('laporan.statusLabel')}</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
@@ -409,7 +409,7 @@ export default function LaporanPage() {
               <thead>
                 <tr className="bg-muted/50 dark:bg-slate-900/60">
                   {previewColumns.map((col) => (
-                    <th key={col} className="px-4 py-3 text-left text-xs font-bold text-brand-500 uppercase tracking-wider whitespace-nowrap border-b border-slate-700/50">
+                    <th key={col} className="px-4 py-3 text-left text-xs font-bold text-brand-500 uppercase tracking-wide whitespace-nowrap border-b border-slate-700/50">
                       {col}
                     </th>
                   ))}
@@ -470,7 +470,7 @@ function SummaryCard({ label, value, icon, color }: { label: string; value: Reac
     <div className={`bg-card dark:bg-slate-800/60 backdrop-blur border rounded-xl p-4 ${colorMap[color] || colorMap.cyan}`}>
       <div className={`flex items-center gap-2 mb-2 ${colorMap[color]?.split(' ')[0]}`}>
         {icon}
-        <span className="text-xs font-bold uppercase tracking-wider opacity-80">{label}</span>
+        <span className="text-xs font-bold uppercase tracking-wide opacity-80">{label}</span>
       </div>
       <p className="text-xl font-bold text-foreground">{value}</p>
     </div>

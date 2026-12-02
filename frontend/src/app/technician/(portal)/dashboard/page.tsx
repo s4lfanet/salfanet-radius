@@ -11,6 +11,7 @@ import {
   ClipboardList, CheckCircle2, Clock, AlertTriangle, Filter, RefreshCw,
   Loader2, MessageSquare, User, Phone,
 } from 'lucide-react';
+import { StatCard } from '@/components/ao';
 
 interface Ticket {
   id: string;
@@ -92,8 +93,8 @@ export default function TechnicianDashboardPage() {
     switch (s) {
       case 'RESOLVED': return 'bg-green-500/10 text-green-600 dark:text-green-400 border-green-200 dark:border-green-500/30';
       case 'CLOSED': return 'bg-slate-500/10 text-muted-foreground border-slate-200 dark:border-slate-500/30';
-      case 'IN_PROGRESS': return 'bg-cyan-500/10 text-[#00bcd4] dark:text-brand-500 border-cyan-200 dark:border-brand-500/30';
-      case 'WAITING_CUSTOMER': return 'bg-primary/10 text-purple-600 dark:text-primary border-purple-200 dark:border-border';
+      case 'IN_PROGRESS': return 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-500/30';
+      case 'WAITING_CUSTOMER': return 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-500/30';
       case 'OPEN': return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30';
       default: return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-500/30';
     }
@@ -121,30 +122,16 @@ export default function TechnicianDashboardPage() {
     <div className="salfanet-workspace salfanet-monitoring p-4 lg:p-6 space-y-4">
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {[
-          { label: t('technician.totalTasks'), value: stats.total, icon: ClipboardList, color: 'text-primary', bg: 'bg-primary/10 dark:bg-primary/10', border: 'border-purple-200 dark:border-border' },
-          { label: t('technician.openTasks'), value: stats.open, icon: Clock, color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-200 dark:border-amber-500/20' },
-          { label: t('technician.activeTasks'), value: stats.active, icon: AlertTriangle, color: 'text-[#00bcd4] dark:text-brand-500', bg: 'bg-cyan-500/10 dark:bg-brand-500/10', border: 'border-cyan-200 dark:border-brand-500/20' },
-          { label: t('technician.completedTasks'), value: stats.completed, icon: CheckCircle2, color: 'text-green-500', bg: 'bg-green-500/10', border: 'border-green-200 dark:border-green-500/20' },
-        ].map(({ label, value, icon: Icon, color, bg, border }) => (
-          <div key={label} className={`salfanet-monitoring-card bg-card ${border} border rounded-xl p-4`}>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground mb-1">{label}</p>
-                <p className="text-2xl font-semibold tabular-nums text-foreground">{value}</p>
-              </div>
-              <div className={`p-2.5 ${bg} rounded-xl`}>
-                <Icon className={`w-5 h-5 ${color}`} />
-              </div>
-            </div>
-          </div>
-        ))}
+        <StatCard title={t('technician.totalTasks')} value={stats.total} icon={<ClipboardList />} tone="blue" loading={loading} />
+        <StatCard title={t('technician.openTasks')} value={stats.open} icon={<Clock />} tone="amber" loading={loading} />
+        <StatCard title={t('technician.activeTasks')} value={stats.active} icon={<AlertTriangle />} tone="sky" loading={loading} />
+        <StatCard title={t('technician.completedTasks')} value={stats.completed} icon={<CheckCircle2 />} tone="emerald" loading={loading} />
       </div>
 
       {/* Filters */}
-      <div className="bg-card border border-border rounded-2xl p-3 flex flex-wrap gap-2 items-center">
+      <div className="ao-card p-3 flex flex-wrap gap-2 items-center">
         <Filter className="w-4 h-4 text-muted-foreground" />
-        <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="px-3 py-2 bg-input border border-border rounded-xl text-xs text-foreground">
+        <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="min-h-10 px-3 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15">
           <option value="">{t('technician.allStatus')}</option>
           <option value="OPEN">Terbuka</option>
           <option value="IN_PROGRESS">Dikerjakan</option>
@@ -152,7 +139,7 @@ export default function TechnicianDashboardPage() {
           <option value="RESOLVED">Selesai</option>
           <option value="CLOSED">Ditutup</option>
         </select>
-        <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} className="px-3 py-2 bg-input border border-border rounded-xl text-xs text-foreground">
+        <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} className="min-h-10 px-3 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15">
           <option value="">{t('technician.allPriority')}</option>
           <option value="URGENT">{t('technician.priorityUrgent')}</option>
           <option value="HIGH">{t('technician.priorityHigh')}</option>
@@ -163,7 +150,7 @@ export default function TechnicianDashboardPage() {
           <input type="checkbox" checked={showMyTasks} onChange={(e) => setShowMyTasks(e.target.checked)} className="w-4 h-4 rounded border-border bg-input text-brand-500 focus:ring-brand-500/50" />
           <span className="text-xs text-muted-foreground">{t('technician.myTasksOnly')}</span>
         </label>
-        <button onClick={loadTickets} className="ml-auto p-2 bg-muted border border-border text-muted-foreground rounded-xl hover:bg-accent transition" title="Perbarui Data">
+        <button onClick={loadTickets} className="ml-auto flex h-10 w-10 items-center justify-center bg-card border border-border text-muted-foreground rounded-xl hover:border-primary/40 hover:text-primary transition-colors" title="Perbarui Data" aria-label="Perbarui data">
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
@@ -191,13 +178,13 @@ export default function TechnicianDashboardPage() {
       ) : (
         <div className="space-y-3">
           {tickets.map((ticket) => (
-            <div key={ticket.id} className="bg-card border border-border rounded-2xl p-4 hover:border-accent transition">
+            <div key={ticket.id} className="ao-card p-4 hover:border-primary/35 hover:shadow-[var(--ao-shadow-md)] transition-[border-color,box-shadow]">
               <div className="flex flex-wrap gap-2 justify-between items-start mb-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                    <span className="text-[10px] font-bold text-brand-500 dark:text-brand-500 opacity-70">#{ticket.ticketNumber}</span>
+                    <span className="text-[11px] font-bold text-brand-500 dark:text-brand-500 opacity-70">#{ticket.ticketNumber}</span>
                     {ticket.category && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground">{ticket.category.name}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground">{ticket.category.name}</span>
                     )}
                   </div>
                   <h3 className="text-sm font-bold text-foreground">{ticket.subject}</h3>
@@ -207,8 +194,8 @@ export default function TechnicianDashboardPage() {
                   </p>
                 </div>
                 <div className="flex gap-1.5 flex-wrap">
-                  <span className={`px-2 py-0.5 text-[10px] font-bold rounded-lg border ${getPriorityColor(ticket.priority)}`}>{ticket.priority}</span>
-                  <span className={`px-2 py-0.5 text-[10px] font-bold rounded-lg border ${getStatusColor(ticket.status)}`}>{getStatusLabel(ticket.status)}</span>
+                  <span className={`px-2 py-0.5 text-[11px] font-bold rounded-lg border ${getPriorityColor(ticket.priority)}`}>{ticket.priority}</span>
+                  <span className={`px-2 py-0.5 text-[11px] font-bold rounded-lg border ${getStatusColor(ticket.status)}`}>{getStatusLabel(ticket.status)}</span>
                 </div>
               </div>
 

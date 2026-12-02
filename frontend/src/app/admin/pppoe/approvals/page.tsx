@@ -162,7 +162,7 @@ export default function ApprovalsPage() {
                         {user.customerId && <> · ID: <span className="font-mono text-primary">{user.customerId}</span></>}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 rounded-full">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 rounded-full">
                       <Clock className="w-3 h-3" /> Menunggu
                     </span>
                   </div>

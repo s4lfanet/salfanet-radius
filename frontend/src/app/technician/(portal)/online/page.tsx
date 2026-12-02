@@ -171,7 +171,7 @@ export default function TechnicianOnlinePage() {
                   <tr key={s.id} onClick={() => setDetail(s)} className="border-b border-slate-100 dark:border-border hover:bg-slate-50 dark:hover:bg-primary/10 transition cursor-pointer">
                     <td className="px-4 py-3 font-medium text-foreground">
                       {s.username}
-                      {(s.status === 'isolated' || s.status === 'suspended') && <span className="ml-2 rounded bg-orange-500/10 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 dark:text-orange-400">Isolir</span>}
+                      {(s.status === 'isolated' || s.status === 'suspended') && <span className="ml-2 rounded bg-orange-500/10 px-1.5 py-0.5 text-[11px] font-bold text-orange-600 dark:text-orange-400">Isolir</span>}
                     </td>
                     <td className="px-4 py-3 text-muted-foreground/80">{s.user?.name || '-'}</td>
                     <td className="px-4 py-3 text-muted-foreground/80 font-mono text-xs">{s.framedIpAddress}</td>
@@ -193,7 +193,7 @@ export default function TechnicianOnlinePage() {
               <div key={s.id} onClick={() => setDetail(s)} className="bg-card border border-border rounded-2xl p-4 space-y-2 cursor-pointer">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-bold text-foreground flex items-center gap-1.5">{s.username} <SourceBadge source={s.source} />{(s.status === 'isolated' || s.status === 'suspended') && <span className="rounded bg-orange-500/10 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 dark:text-orange-400">Isolir</span>}</p>
+                    <p className="text-sm font-bold text-foreground flex items-center gap-1.5">{s.username} <SourceBadge source={s.source} />{(s.status === 'isolated' || s.status === 'suspended') && <span className="rounded bg-orange-500/10 px-1.5 py-0.5 text-[11px] font-bold text-orange-600 dark:text-orange-400">Isolir</span>}</p>
                     <p className="text-xs text-muted-foreground">{s.user?.name || '-'}</p>
                   </div>
                   <div className="flex items-center gap-1 px-2 py-1 bg-green-500/10 rounded-lg">

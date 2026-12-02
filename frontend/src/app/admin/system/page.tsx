@@ -100,7 +100,7 @@ function InfoCard({ icon, label, value, className }: { icon: React.ReactNode; la
     <div className={cn('flex items-center gap-3 p-3 rounded-xl bg-card/50 border border-border/50', className)}>
       <div className="p-2 rounded-lg bg-primary/10 text-primary dark:text-cyan-400 flex-shrink-0">{icon}</div>
       <div className="min-w-0">
-        <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{label}</p>
+        <p className="text-[11px] text-muted-foreground uppercase tracking-wide">{label}</p>
         <p className="text-sm font-bold text-foreground truncate font-mono">{value}</p>
       </div>
     </div>
@@ -119,7 +119,7 @@ function CmdBlock({ children }: { children: string }) {
       </pre>
       <button
         onClick={() => { navigator.clipboard.writeText(children); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-        className="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition opacity-0 group-hover:opacity-100"
+        className="absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-bold bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition opacity-0 group-hover:opacity-100"
       >
         {copied ? '✔ copied' : 'copy'}
       </button>
@@ -231,7 +231,7 @@ export default function SystemPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-primary dark:from-cyan-400 dark:to-pink-400 tracking-wider">
+          <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-primary dark:from-cyan-400 dark:to-pink-400 tracking-wider">
             {t('system.title')}
           </h1>
           <p className="text-xs text-muted-foreground mt-1">{t('system.subtitle')}</p>
@@ -355,7 +355,7 @@ export default function SystemPage() {
                     <div className={cn('flex-shrink-0 w-2 h-2 rounded-full mt-1.5', changelog.hasUpdate && idx === 0 ? 'bg-amber-400' : 'bg-cyan-400/60')} />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-medium text-foreground truncate">{commit.subject}</p>
-                      <div className="flex items-center gap-3 mt-0.5 text-[10px] text-muted-foreground">
+                      <div className="flex items-center gap-3 mt-0.5 text-[11px] text-muted-foreground">
                         <span className="font-mono text-cyan-400/80">{commit.hash}</span>
                         <span className="flex items-center gap-1"><User className="w-2.5 h-2.5" />{commit.author}</span>
                         <span className="flex items-center gap-1"><Calendar className="w-2.5 h-2.5" />{formatDate(commit.date)}</span>
@@ -378,7 +378,7 @@ export default function SystemPage() {
             <Terminal className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             <span className="text-sm font-bold text-foreground">Update Progress</span>
             {updateStatus.phase === 'running' && (
-              <span className="ml-auto flex items-center gap-1.5 text-[10px] text-cyan-600 dark:text-cyan-400 font-medium">
+              <span className="ml-auto flex items-center gap-1.5 text-[11px] text-cyan-600 dark:text-cyan-400 font-medium">
                 <RefreshCw className="w-3 h-3 animate-spin" /> Running...
               </span>
             )}
@@ -390,7 +390,7 @@ export default function SystemPage() {
                 <RefreshCw className="w-4 h-4 animate-spin text-cyan-600 dark:text-cyan-400 flex-shrink-0" />
                 <div>
                   <p className="text-xs font-medium text-cyan-600 dark:text-cyan-400">{updateStatus.step || 'Processing...'}</p>
-                  <p className="text-[10px] text-muted-foreground">Update berjalan di background. Halaman ini bisa ditutup.</p>
+                  <p className="text-[11px] text-muted-foreground">Update berjalan di background. Halaman ini bisa ditutup.</p>
                 </div>
               </div>
             )}
@@ -401,7 +401,7 @@ export default function SystemPage() {
                 <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" />
                 <div>
                   <p className="text-xs font-medium text-green-600 dark:text-green-400">Update selesai!</p>
-                  {updateStatus.newCommit && <p className="text-[10px] font-mono text-muted-foreground">Commit: {updateStatus.newCommit}</p>}
+                  {updateStatus.newCommit && <p className="text-[11px] font-mono text-muted-foreground">Commit: {updateStatus.newCommit}</p>}
                 </div>
               </div>
             )}
@@ -412,11 +412,11 @@ export default function SystemPage() {
                 <XCircle className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-red-600 dark:text-red-400">Update gagal: {updateStatus.step || 'unknown step'}</p>
-                  {updateStatus.error && <p className="text-[10px] font-mono text-muted-foreground mt-0.5">{updateStatus.error}</p>}
+                  {updateStatus.error && <p className="text-[11px] font-mono text-muted-foreground mt-0.5">{updateStatus.error}</p>}
                   {updateStatus.logTail && (
                     <details className="mt-2" open>
                       <summary className="text-[11px] text-muted-foreground cursor-pointer select-none">Log terakhir</summary>
-                      <pre className="mt-1 max-h-72 overflow-auto rounded-md bg-black/40 p-2 text-[10px] leading-relaxed text-slate-300 whitespace-pre-wrap break-all">
+                      <pre className="mt-1 max-h-72 overflow-auto rounded-md bg-black/40 p-2 text-[11px] leading-relaxed text-slate-300 whitespace-pre-wrap break-all">
                         {updateStatus.logTail}
                       </pre>
                     </details>
@@ -460,11 +460,11 @@ export default function SystemPage() {
         <div className="p-4 space-y-4">
           <p className="text-xs text-muted-foreground">Update juga bisa dilakukan manual via SSH ke VPS. Jalankan perintah berikut:</p>
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">VPS Lokal</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">VPS Lokal</p>
             <CmdBlock>{`plink -ssh -batch -pw seven7890 root@192.168.54.129 "cd /var/www/salfanet-radius && bash vps-install/updater.sh --branch master --skip-backup" 2>&1`}</CmdBlock>
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pantau log build (live)</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Pantau log build (live)</p>
             <CmdBlock>{`plink -ssh -batch -pw seven7890 root@192.168.54.129 "tail -f /tmp/update-manual.log" 2>&1`}</CmdBlock>
           </div>
         </div>

@@ -341,7 +341,7 @@ export function ReplyComposer({ onSend, onReject, allowInternal, allowPdf = true
           {files.map((file, index) => (
             <li key={`${file.name}-${index}`} className="relative">
               {file.type === 'application/pdf' ? (
-                <span className="flex h-16 w-16 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-muted text-[10px] text-muted-foreground">
+                <span className="flex h-16 w-16 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-muted text-[11px] text-muted-foreground">
                   <FileText size={18} className="text-red-600 dark:text-red-400" aria-hidden="true" /> PDF
                 </span>
               ) : (

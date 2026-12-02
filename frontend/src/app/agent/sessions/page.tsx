@@ -270,7 +270,7 @@ export default function AgentSessionsPage() {
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse flex-shrink-0 mt-1" />
                     <div className="min-w-0">
                       <p className="font-mono font-bold text-sm text-foreground truncate">{session.username}</p>
-                      <p className="text-[10px] text-muted-foreground">{session.profileName || '-'} · {session.routerName || '-'}</p>
+                      <p className="text-[11px] text-muted-foreground">{session.profileName || '-'} · {session.routerName || '-'}</p>
                     </div>
                   </div>
                   <span className="text-xs font-semibold text-slate-600 dark:text-white whitespace-nowrap">
@@ -311,15 +311,15 @@ export default function AgentSessionsPage() {
           <table className="w-full">
             <thead className="bg-input/50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.username')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.profile')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.router')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.ipAddress')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.macAddress')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.upload')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.download')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.duration')}</th>
-                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('agent.portal.startTime')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.username')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.profile')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.router')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.ipAddress')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.macAddress')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.upload')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.download')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.duration')}</th>
+                <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground uppercase tracking-wide">{t('agent.portal.startTime')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

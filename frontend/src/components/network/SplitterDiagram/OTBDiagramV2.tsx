@@ -336,10 +336,10 @@ export function OTBDiagramV2({
                 <text x={70} y={40} textAnchor="middle" className="text-xs fill-purple-600 dark:fill-purple-400">
                   {node.upstreamNode?.code || 'Multi-OLT'}
                 </text>
-                <text x={70} y={56} textAnchor="middle" className="text-[10px] fill-gray-500 dark:fill-gray-400">
+                <text x={70} y={56} textAnchor="middle" className="text-[11px] fill-gray-500 dark:fill-gray-400">
                   Patchcord (1 core)
                 </text>
-                <text x={70} y={70} textAnchor="middle" className="text-[10px] fill-gray-500 dark:fill-gray-400">
+                <text x={70} y={70} textAnchor="middle" className="text-[11px] fill-gray-500 dark:fill-gray-400">
                   per port → kabel feeder
                 </text>
               </g>
@@ -362,10 +362,10 @@ export function OTBDiagramV2({
                 <text x={105} y={45} textAnchor="middle" className="text-sm fill-blue-600 dark:fill-blue-400">
                   {node.code}
                 </text>
-                <text x={105} y={65} textAnchor="middle" className="text-[10px] fill-gray-500 dark:fill-gray-400">
+                <text x={105} y={65} textAnchor="middle" className="text-[11px] fill-gray-500 dark:fill-gray-400">
                   Patch-through (Lurus)
                 </text>
-                <text x={105} y={80} textAnchor="middle" className="text-[10px] fill-gray-400 dark:fill-gray-500">
+                <text x={105} y={80} textAnchor="middle" className="text-[11px] fill-gray-400 dark:fill-gray-500">
                   {node.spliceTrayCount || 1} tray · {tubes.length} tubes · {cableCoreCount} cores
                 </text>
               </g>
@@ -378,14 +378,14 @@ export function OTBDiagramV2({
                     return (
                       <g key={seg.id || i}>
                         <line x1={0} y1={50} x2={40} y2={20 + yOff} stroke="#f59e0b" strokeWidth="2" />
-                        <text x={45} y={24 + yOff} className="text-[10px] fill-amber-600 dark:fill-amber-400">
+                        <text x={45} y={24 + yOff} className="text-[11px] fill-amber-600 dark:fill-amber-400">
                           T{seg.fromPort} → {seg.toDevice?.name || seg.toDevice?.code || 'JC'}
                         </text>
                       </g>
                     );
                   })}
                   {jcCount > 6 && (
-                    <text x={45} y={24 + 6 * 22} className="text-[10px] fill-gray-400">+{jcCount - 6} more...</text>
+                    <text x={45} y={24 + 6 * 22} className="text-[11px] fill-gray-400">+{jcCount - 6} more...</text>
                   )}
                 </g>
               )}

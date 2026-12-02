@@ -247,7 +247,7 @@ export default function CreateTicketPage() {
   if (success) {
     return (
       <div className="flex items-center justify-center p-4 py-12">
-        <CyberCard className="p-8 max-w-md w-full text-center bg-card border-2 border-success/30 ">
+        <CyberCard className="p-8 max-w-md w-full text-center bg-card border border-success/30 ">
           <CheckCircle size={64} className="text-success mx-auto mb-4 drop-" />
           <h2 className="text-2xl font-bold text-success mb-2 drop-">
             {t('ticket.ticketCreated')}
@@ -255,7 +255,7 @@ export default function CreateTicketPage() {
           <p className="text-muted-foreground mb-4">
             {t('ticket.ticketNumberIs')}:
           </p>
-          <div className="bg-success/10 border-2 border-success/30 rounded-lg p-4 mb-6 ">
+          <div className="bg-success/10 border border-success/30 rounded-lg p-4 mb-6 ">
             <span className="text-2xl font-mono font-bold text-success drop-">
               #{ticketNumber}
             </span>
@@ -291,7 +291,7 @@ export default function CreateTicketPage() {
         </div>
       </div>
 
-      <CyberCard className="p-6 bg-card border-2 border-cyan-500/30 ">
+      <CyberCard className="p-6 bg-card border border-cyan-500/30 ">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Customer Name */}
           <div>
@@ -506,7 +506,7 @@ export default function CreateTicketPage() {
               />
               {uploading ? (
                 <div className="flex flex-col items-center gap-2">
-                  <div className="w-6 h-6 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-6 h-6 border border-cyan-400 border-t-transparent rounded-full animate-spin" />
                   <span className="text-xs text-cyan-600 dark:text-cyan-400">Mengupload�</span>
                 </div>
               ) : (

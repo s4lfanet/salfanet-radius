@@ -241,7 +241,7 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-80 md:w-96 bg-card border-2 border-purple-200 dark:border-cyber-cyan/50 rounded-2xl  z-[9999] overflow-hidden">
+        <div className="absolute right-0 top-full mt-2 w-80 md:w-96 bg-card border border-purple-200 dark:border-cyber-cyan/50 rounded-2xl  z-[9999] overflow-hidden">
           <div className="px-4 py-3 bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-cyber-purple/20 dark:to-cyber-cyan/20 border-b border-purple-200 dark:border-cyber-cyan/30 flex items-center justify-between">
             <h3 className="text-base font-bold text-foreground">Notifikasi</h3>
             {notifications.length > 0 && (

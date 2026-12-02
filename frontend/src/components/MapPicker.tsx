@@ -205,14 +205,14 @@ export default function MapPicker({
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white drop-">Pilih Lokasi di Peta</h3>
-              <p className="text-[10px] sm:text-xs text-cyber-lavender/70 hidden sm:block">Klik pada peta untuk menentukan lokasi</p>
+              <p className="text-[11px] sm:text-xs text-cyber-lavender/70 hidden sm:block">Klik pada peta untuk menentukan lokasi</p>
             </div>
           </div>
           <button
             onClick={onClose}
             className="p-1.5 sm:p-2 hover:bg-cyber-purple/20 rounded-lg transition group flex-shrink-0"
           >
-            <X className="h-4 w-4 sm:h-5 sm:w-5 text-cyber-lavender group-hover:text-[#ff44cc]" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5 text-cyber-lavender group-hover:text-violet-600 dark:text-violet-300" />
           </button>
         </div>
 
@@ -225,7 +225,7 @@ export default function MapPicker({
               <div className="bg-slate-900/90 rounded-lg sm:rounded-xl  overflow-hidden border border-cyber-purple/30">
                 <button
                   onClick={() => setBasemap('street')}
-                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[10px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full ${basemap === 'street'
+                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full ${basemap === 'street'
                       ? 'bg-gradient-to-r from-cyber-cyan to-cyber-teal text-black '
                       : 'text-cyber-lavender hover:bg-cyber-purple/20'
                     }`}
@@ -236,7 +236,7 @@ export default function MapPicker({
                 </button>
                 <button
                   onClick={() => setBasemap('satellite')}
-                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[10px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full border-t border-cyber-purple/20 ${basemap === 'satellite'
+                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full border-t border-cyber-purple/20 ${basemap === 'satellite'
                       ? 'bg-gradient-to-r from-cyber-cyan to-cyber-teal text-black '
                       : 'text-cyber-lavender hover:bg-cyber-purple/20'
                     }`}
@@ -253,7 +253,7 @@ export default function MapPicker({
                 className="bg-slate-900/90 rounded-lg sm:rounded-xl  border border-cyber-purple/30 p-2 sm:p-3 hover:bg-cyber-purple/20 hover: transition group"
                 title="Gunakan lokasi saya"
               >
-                <Navigation className="h-4 w-4 sm:h-5 sm:w-5 text-cyber-cyan group-hover:text-[#ff44cc]" />
+                <Navigation className="h-4 w-4 sm:h-5 sm:w-5 text-cyber-cyan group-hover:text-violet-600 dark:text-violet-300" />
               </button>
             </div>
 
@@ -283,8 +283,8 @@ export default function MapPicker({
               <div className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-cyber-purple/20 to-cyber-cyan/20 border border-cyber-cyan/30 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg flex-1 min-w-0">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-cyber-cyan flex-shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <span className="text-[10px] sm:text-xs text-cyber-lavender/70">Koordinat: </span>
-                  <span className="font-mono font-semibold text-[10px] sm:text-xs text-cyber-cyan drop- break-all">
+                  <span className="text-[11px] sm:text-xs text-cyber-lavender/70">Koordinat: </span>
+                  <span className="font-mono font-semibold text-[11px] sm:text-xs text-cyber-cyan drop- break-all">
                     {position[0].toFixed(6)}, {position[1].toFixed(6)}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export default function MapPicker({
             ) : (
               <div className="text-xs sm:text-sm text-cyber-lavender/60 flex items-center gap-1.5 sm:gap-2">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-cyber-purple" />
-                <span className="text-[10px] sm:text-sm">Klik pada peta untuk memilih lokasi</span>
+                <span className="text-[11px] sm:text-sm">Klik pada peta untuk memilih lokasi</span>
               </div>
             )}
           </div>

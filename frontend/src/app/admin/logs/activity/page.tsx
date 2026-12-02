@@ -141,7 +141,7 @@ export default function ActivityLogsPage() {
           </div>
           <button
             onClick={handleSearch}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:bg-brand-600 text-white transition-colors"
+            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:brightness-110 text-white transition-colors"
           >
             Cari
           </button>
@@ -197,11 +197,11 @@ export default function ActivityLogsPage() {
                         {log.username}
                       </div>
                       {log.userRole && (
-                        <div className="text-[10px] text-gray-400 uppercase">{log.userRole}</div>
+                        <div className="text-[11px] text-gray-400 uppercase">{log.userRole}</div>
                       )}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
-                      <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400 uppercase">
+                      <span className="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400 uppercase">
                         {log.module}
                       </span>
                     </td>
@@ -213,7 +213,7 @@ export default function ActivityLogsPage() {
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
                       <span
-                        className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium uppercase ${
+                        className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-medium uppercase ${
                           STATUS_STYLES[log.status] || STATUS_STYLES.success
                         }`}
                       >

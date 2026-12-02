@@ -404,7 +404,7 @@ ${firewallNatScript}
 
         {/* IMPORTANT WARNING BOX - only shown when server IP is not explicitly configured */}
         {!settings.isolationServerIp && (
-        <div className="bg-gradient-to-r from-red-500/10 to-pink-500/10 border-2 border-red-500/50 rounded-lg p-4 mb-4">
+        <div className="bg-gradient-to-r from-red-500/10 to-pink-500/10 border border-red-500/50 rounded-lg p-4 mb-4">
           <div className="flex items-start gap-3">
             <AlertCircle className="w-6 h-6 text-cyber-pink flex-shrink-0 mt-0.5 drop-" />
             <div className="flex-1">

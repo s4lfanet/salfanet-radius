@@ -456,7 +456,7 @@ export default function ParameterConfigPage() {
                       <div className="space-y-2 text-xs">
                         <div className="flex items-center justify-between text-foreground">
                           <span className="font-medium">{t('genieacs.paths')}:</span>
-                          <span className="bg-primary/20 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                          <span className="bg-primary/20 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full text-[11px] font-semibold">
                             {config.parameterPaths.length}
                           </span>
                         </div>
@@ -464,7 +464,7 @@ export default function ParameterConfigPage() {
                         {config.parameterPaths.length > 0 && (
                           <div className="bg-primary/10 border border-primary/30 rounded p-2 max-h-16 overflow-y-auto">
                             {config.parameterPaths.map((path, idx) => (
-                              <div key={idx} className="text-[10px] font-mono text-blue-800 dark:text-blue-200 truncate" title={path}>
+                              <div key={idx} className="text-[11px] font-mono text-blue-800 dark:text-blue-200 truncate" title={path}>
                                 {`\u2022`} {path}
                               </div>
                             ))}
@@ -474,7 +474,7 @@ export default function ParameterConfigPage() {
                         {config.format && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground dark:text-muted-foreground">{t('genieacs.format')}:</span>
-                            <span className="bg-accent/20 dark:bg-purple-900/40 text-accent dark:text-purple-300 px-2 py-0.5 rounded text-[10px] font-semibold">
+                            <span className="bg-accent/20 dark:bg-purple-900/40 text-accent dark:text-purple-300 px-2 py-0.5 rounded text-[11px] font-semibold">
                               {config.format}
                             </span>
                           </div>
@@ -483,7 +483,7 @@ export default function ParameterConfigPage() {
                         {config.icon && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground dark:text-muted-foreground">Icon:</span>
-                            <span className="bg-primary/10 dark:bg-primary/20 text-primary px-2 py-0.5 rounded text-[10px] font-semibold">
+                            <span className="bg-primary/10 dark:bg-primary/20 text-primary px-2 py-0.5 rounded text-[11px] font-semibold">
                               {config.icon}
                             </span>
                           </div>
@@ -492,7 +492,7 @@ export default function ParameterConfigPage() {
                         {activeTab === 'DEVICE_LIST' && config.columnWidth && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground dark:text-muted-foreground">{t('genieacs.width')}:</span>
-                            <span className="bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 px-2 py-0.5 rounded text-[10px] font-semibold">
+                            <span className="bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 px-2 py-0.5 rounded text-[11px] font-semibold">
                               {config.columnWidth}
                             </span>
                           </div>
@@ -502,8 +502,8 @@ export default function ParameterConfigPage() {
 
                     {/* Card Footer */}
                     <div className="px-3 py-2 bg-muted border-t border-border flex items-center justify-between">
-                      <span className="text-[10px] text-muted-foreground dark:text-muted-foreground">{t('genieacs.displayOrder')}</span>
-                      <span className="bg-muted text-foreground px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                      <span className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('genieacs.displayOrder')}</span>
+                      <span className="bg-muted text-foreground px-2 py-0.5 rounded-full text-[11px] font-semibold">
                         #{config.displayOrder}
                       </span>
                     </div>

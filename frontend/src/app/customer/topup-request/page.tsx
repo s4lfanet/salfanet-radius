@@ -125,7 +125,7 @@ export default function TopUpRequestPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Amount */}
             <div>
-              <label className="block text-sm font-bold text-brand-500 mb-2 uppercase tracking-wider">
+              <label className="block text-sm font-bold text-brand-500 mb-2 uppercase tracking-wide">
                 {t('customer.topupAmount')} <span className="text-red-600 dark:text-red-400">*</span>
               </label>
               <div className="relative">
@@ -150,7 +150,7 @@ export default function TopUpRequestPage() {
 
             {/* Payment Method */}
             <div>
-              <label className="block text-sm font-bold text-brand-500 mb-3 uppercase tracking-wider">
+              <label className="block text-sm font-bold text-brand-500 mb-3 uppercase tracking-wide">
                 {t('customer.paymentMethod')} <span className="text-red-600 dark:text-red-400">*</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -207,7 +207,7 @@ export default function TopUpRequestPage() {
             {/* Proof Upload */}
             {formData.paymentMethod !== 'CASH' && (
               <div>
-                <label className="block text-sm font-bold text-brand-500 mb-3 uppercase tracking-wider">
+                <label className="block text-sm font-bold text-brand-500 mb-3 uppercase tracking-wide">
                   {t('customer.paymentProof')} <span className="text-red-600 dark:text-red-400">*</span>
                 </label>
                 <div className="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-brand-500/50 transition-colors bg-slate-900/50">
@@ -233,7 +233,7 @@ export default function TopUpRequestPage() {
 
             {/* Note */}
             <div>
-              <label className="block text-sm font-bold text-brand-500 mb-2 uppercase tracking-wider">
+              <label className="block text-sm font-bold text-brand-500 mb-2 uppercase tracking-wide">
                 {t('customer.note')} ({t('common.optional')})
               </label>
               <textarea
@@ -279,7 +279,7 @@ export default function TopUpRequestPage() {
 
         {/* Info panel â€” 1/3 on desktop, full-width below form on mobile */}
         <div className="lg:col-span-1">
-          <div className="bg-brand-500/10 border-2 border-brand-500/30 rounded-xl p-5">
+          <div className="bg-brand-500/10 border border-brand-500/30 rounded-xl p-5">
             <h3 className="text-sm font-bold text-brand-500 mb-3">â„¹ï¸ {t('customer.importantInfo')}:</h3>
             <ul className="text-xs text-muted-foreground/70 space-y-2">
               <li className="flex gap-2"><span className="text-brand-500 shrink-0">â€¢</span>{t('customer.infoProcessTime')}</li>
