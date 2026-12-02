@@ -1134,8 +1134,8 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="bg-card rounded-xl shadow-2xl w-full max-w-md mx-4 overflow-hidden max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
+      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-md mx-4 overflow-hidden max-h-[90vh] flex flex-col border border-border">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border bg-green-50 dark:bg-green-950 flex-shrink-0">
           <div>
@@ -1666,7 +1666,7 @@ function ONUDetailModal({ oltId, onu, onClose }: { oltId: string; onu: ONU; onCl
   const configRaw = (detail?.telnet?.config?.raw || detail?.telnet?.optical?.raw)?.trim();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 p-0 sm:p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -1898,8 +1898,8 @@ function ONUAssignModal({ oltId, onu, onClose, onSuccess }: { oltId: string; onu
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-card rounded-xl shadow-2xl w-full max-w-lg overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4">
+      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-lg overflow-hidden border border-border">
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border">
           <div>
             <h2 className="font-semibold text-foreground flex items-center gap-2"><UserPlus className="h-4 w-4 text-indigo-500" /> Assign Customer</h2>

@@ -294,7 +294,7 @@ export default function AdminTicketsPage() {
         </div>
         <button
           onClick={openDispatch}
-          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl ao-gradient-primary px-4 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           Kirim ke Teknisi
@@ -455,8 +455,8 @@ export default function AdminTicketsPage() {
 
       {/* Dispatch Modal */}
       {showDispatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
-          <div className="bg-card border border-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
+          <div className="bg-card border border-border rounded-[20px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]" onClick={e => e.stopPropagation()}>
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div>

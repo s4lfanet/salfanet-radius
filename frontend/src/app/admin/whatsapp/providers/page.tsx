@@ -423,7 +423,7 @@ export default function WhatsAppProvidersPage() {
             </div>
             <button
               onClick={() => setShowForm(true)}
-              className="h-7 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-md transition-colors flex items-center gap-1.5 self-start sm:self-auto"
+              className="h-7 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto"
             >
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -449,7 +449,7 @@ export default function WhatsAppProvidersPage() {
                   </code>
                   <button
                     onClick={copyWebhookUrl}
-                    className="flex-shrink-0 h-7 px-2.5 bg-primary hover:bg-primary/90 text-white text-[11px] font-medium rounded flex items-center gap-1 transition-colors"
+                    className="flex-shrink-0 h-7 px-2.5 ao-gradient-primary hover:brightness-110 text-white text-[11px] font-medium rounded flex items-center gap-1 transition-colors"
                   >
                     {copiedWebhook ? (
                       <><svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg> Copied!</>
@@ -601,7 +601,7 @@ export default function WhatsAppProvidersPage() {
               <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-3">{t('whatsapp.noProviders')}</p>
               <button
                 onClick={() => setShowForm(true)}
-                className="h-7 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5"
+                className="h-7 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

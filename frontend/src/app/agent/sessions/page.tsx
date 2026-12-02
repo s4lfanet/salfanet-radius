@@ -239,7 +239,7 @@ export default function AgentSessionsPage() {
             placeholder={t('agent.portal.searchSession') + '...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-input border border-border rounded-lg text-foreground focus:border-cyan-500 dark:focus:border-cyan-400 outline-none"
+            className="w-full pl-10 pr-4 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
           />
         </div>
       </div>

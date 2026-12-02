@@ -682,7 +682,7 @@ export default function GenieACSDevicesPage() {
               </p>
               <Link
                 href="/admin/settings/genieacs"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-sm font-medium rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white text-sm font-medium rounded-xl transition-colors"
               >
                 <Settings2 className="w-4 h-4" />
                 {t('genieacs.openSettings')}
@@ -788,7 +788,7 @@ export default function GenieACSDevicesPage() {
                 <button
                   onClick={handleRefresh}
                   disabled={refreshing}
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg disabled:opacity-50 transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 transition-colors"
                 >
                   <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
                   {t('common.refresh')}
@@ -998,8 +998,8 @@ export default function GenieACSDevicesPage() {
 
           {/* Device Detail Modal */}
           {showDetailModal && createPortal(
-            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-              <div className="bg-card rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4">
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
+              <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4 border border-border">
                 {/* Modal Header */}
                 <div className="bg-gradient-to-r from-primary to-primary p-3 text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1064,7 +1064,7 @@ export default function GenieACSDevicesPage() {
                         {selectedDevice.wlanConfigs && selectedDevice.wlanConfigs.length > 0 && (
                           <button
                             onClick={() => openEditWifiModal(selectedDevice._id, selectedDevice.wlanConfigs[0])}
-                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg transition-colors"
+                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
                           >
                             <Edit className="w-3 h-3" />
                             {t('genieacs.editWifi')}
@@ -1568,8 +1568,8 @@ export default function GenieACSDevicesPage() {
 
       {/* Parameter Browser Modal */}
       {showParamBrowser && createPortal(
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-card rounded-lg shadow-2xl w-full max-w-5xl max-h-[92vh] overflow-hidden mx-4 flex flex-col">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-5xl max-h-[92vh] overflow-hidden mx-4 flex flex-col border border-border">
             {/* Header */}
             <div className="bg-gradient-to-r from-teal-600 to-teal-400 p-3 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
@@ -1603,7 +1603,7 @@ export default function GenieACSDevicesPage() {
                         setGenName(`vp-${selectedDevice?._id?.slice(0,8) ?? 'device'}`);
                         setShowGenModal(true);
                       }}
-                      className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium bg-primary hover:bg-primary/90 text-primary-foreground rounded"
+                      className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium ao-gradient-primary hover:brightness-110 text-white rounded"
                     >
                       <Zap className="w-3 h-3" />
                       Generate VP
@@ -1625,7 +1625,7 @@ export default function GenieACSDevicesPage() {
                         setGenName(`provision-${selectedDevice?._id?.slice(0,8) ?? 'device'}`);
                         setShowGenModal(true);
                       }}
-                      className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium bg-primary hover:bg-primary/90 text-primary-foreground rounded"
+                      className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium ao-gradient-primary hover:brightness-110 text-white rounded"
                     >
                       <Code2 className="w-3 h-3" />
                       Generate Provision
@@ -1791,8 +1791,8 @@ export default function GenieACSDevicesPage() {
 
       {/* Generate Script Modal */}
       {showGenModal && createPortal(
-        <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/70">
-          <div className="bg-card rounded-xl shadow-2xl w-full max-w-2xl mx-4 flex flex-col max-h-[85vh]">
+        <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-2xl mx-4 flex flex-col max-h-[85vh] border border-border">
             <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
               <div>
                 <h3 className="font-semibold text-sm">
@@ -1856,7 +1856,7 @@ export default function GenieACSDevicesPage() {
                     setGenSaving(false);
                   }
                 }}
-                className="px-4 py-2 text-sm rounded-md text-primary-foreground flex items-center gap-2 disabled:opacity-60 bg-primary hover:bg-primary/90"
+                className="px-4 py-2 text-sm rounded-xl text-white flex items-center gap-2 disabled:opacity-60 ao-gradient-primary hover:brightness-110"
               >
                 {genSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 Simpan & Sync ke GenieACS

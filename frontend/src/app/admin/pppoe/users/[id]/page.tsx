@@ -603,7 +603,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
                 href={unpaidInvoices[0].paymentToken ? `/pay/${unpaidInvoices[0].paymentToken}` : unpaidInvoices[0].paymentLink!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground text-xs font-semibold rounded hover:bg-primary/90 transition-colors">
+                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white text-xs font-semibold rounded hover:brightness-110 transition-colors">
                 <CreditCard className="w-3.5 h-3.5" />
                 Bayar Sekarang
               </a>

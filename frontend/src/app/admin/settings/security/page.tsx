@@ -185,7 +185,7 @@ export default function SecuritySettingsPage() {
                 <button
                   onClick={startSetup}
                   disabled={submitting}
-                  className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-sm font-medium transition-opacity shadow-md dark:bg-gradient-to-r dark:from-primary dark:to-brand-500 dark: flex items-center gap-2 disabled:opacity-50"
+                  className="px-4 py-2 ao-gradient-primary text-white hover:brightness-110 rounded-xl text-sm font-medium transition-opacity shadow-md dark: flex items-center gap-2 disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <QrCode className="w-4 h-4" />}
                   Set Up 2FA
@@ -246,7 +246,7 @@ export default function SecuritySettingsPage() {
 
           <button
             onClick={() => { setPhase('setup-verify'); setError(''); }}
-            className="w-full bg-primary text-primary-foreground font-bold py-3 rounded-xl transition shadow-md hover:bg-primary/90 dark:bg-gradient-to-r dark:from-primary dark:to-brand-500 dark:text-white dark: dark:hover:opacity-90"
+            className="w-full ao-gradient-primary text-white font-bold py-3 rounded-xl transition shadow-md hover:brightness-110 dark:text-white dark: dark:hover:opacity-90"
           >
             I&apos;ve Scanned the Code →
           </button>
@@ -298,7 +298,7 @@ export default function SecuritySettingsPage() {
             <button
               onClick={verifyAndEnable}
               disabled={submitting}
-              className="flex-1 bg-primary text-primary-foreground font-bold py-3 rounded-xl shadow-md hover:bg-primary/90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 dark:bg-gradient-to-r dark:from-primary dark:to-brand-500 dark:text-white dark: dark:hover:opacity-90"
+              className="flex-1 ao-gradient-primary text-white font-bold py-3 rounded-xl shadow-md hover:brightness-110 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 dark:text-white dark: dark:hover:opacity-90"
             >
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               Enable 2FA

@@ -241,7 +241,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
           <button
             onClick={openVpModal}
             disabled={selected.size === 0}
-            className="flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-3 py-1.5 text-sm text-white hover:brightness-110 disabled:opacity-40"
           >
             <Zap className="h-4 w-4" />
             Generate VP
@@ -249,7 +249,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
           <button
             onClick={openProvisionModal}
             disabled={selected.size === 0}
-            className="flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-3 py-1.5 text-sm text-white hover:brightness-110 disabled:opacity-40"
           >
             <Code2 className="h-4 w-4" />
             Generate Provision
@@ -369,7 +369,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
 
       {/* Script Modal */}
       {modal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4">
           <div className="w-full max-w-2xl rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900 flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 className="text-base font-semibold text-foreground">{modal.title}</h2>
@@ -421,7 +421,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
               <button
                 onClick={saveModal}
                 disabled={modal.saving}
-                className="flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-4 py-2 text-sm text-white hover:brightness-110 disabled:opacity-50"
               >
                 {modal.saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                 Save to GenieACS

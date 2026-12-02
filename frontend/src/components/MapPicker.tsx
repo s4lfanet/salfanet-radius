@@ -195,7 +195,7 @@ export default function MapPicker({
   if (!isOpen || !isMounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-0 sm:p-2 md:p-4" style={{ zIndex: 10001 }}>
+    <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-2 md:p-4" style={{ zIndex: 10001 }}>
       <div className="bg-gradient-to-br from-slate-900 to-[#1a0f35] rounded-none sm:rounded-xl md:rounded-2xl  border-0 sm:border-2 border-cyber-purple/30 w-full max-w-5xl h-dvh sm:h-auto sm:max-h-[95vh] md:max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4 border-b border-cyber-purple/20 bg-gradient-to-r from-cyber-purple/10 to-cyber-cyan/10 flex-shrink-0">

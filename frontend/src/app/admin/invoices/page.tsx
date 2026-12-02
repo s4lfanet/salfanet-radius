@@ -1020,7 +1020,7 @@ export default function InvoicesPage() {
                 placeholder={t('common.search')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-48 pl-8 pr-3 py-1.5 text-xs bg-muted border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-ring"
+                className="w-full sm:w-48 pl-8 pr-3 py-1.5 text-xs bg-card border border-border rounded-[10px] focus:outline-none focus:ring-4 focus:ring-ring hover:border-primary/40"
               />
             </div>
           </div>
@@ -1368,7 +1368,7 @@ export default function InvoicesPage() {
               <div className="flex flex-col gap-3">
                 <button
                   onClick={() => { if (printDialogInvoice) { setPrintDialogInvoice(null); handlePrintStandard(printDialogInvoice); } }}
-                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:brightness-110 transition-colors"
                 >
                   <FileText className="w-5 h-5 flex-shrink-0" />
                   <div className="text-left">

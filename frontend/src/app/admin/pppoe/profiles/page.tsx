@@ -487,7 +487,7 @@ export default function PPPoEProfilesPage() {
             <button onClick={handleExport} disabled={profiles.length === 0} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded hover:bg-muted text-muted-foreground transition-colors disabled:opacity-40">
               <Download className="h-3 w-3" />Export
             </button>
-            <button onClick={() => { resetForm(); setEditingProfile(null); setIsDialogOpen(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary hover:bg-primary/90 text-white rounded transition-colors">
+            <button onClick={() => { resetForm(); setEditingProfile(null); setIsDialogOpen(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded transition-colors">
               <Plus className="h-3 w-3" />{t('pppoe.addProfile')}
             </button>
           </div>
@@ -778,7 +778,7 @@ export default function PPPoEProfilesPage() {
                 <select
                   value={formData.radiusPoolName}
                   onChange={(e) => setFormData({ ...formData, radiusPoolName: e.target.value })}
-                  className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                 >
                   <option value="">Auto - dari speed tier ({formData.downloadSpeed}Mbps-Pool)</option>
                   {radiusPools.map(p => (
@@ -1226,7 +1226,7 @@ export default function PPPoEProfilesPage() {
                       setSyncPoolRanges(`${selected.start_ip}-${selected.end_ip}`);
                     }
                   }}
-                  className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                 >
                   <option value="">-- Pilih pool (opsional, atau isi manual di bawah) --</option>
                   {radiusPools.map(p => (

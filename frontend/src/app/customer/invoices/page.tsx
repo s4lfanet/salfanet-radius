@@ -446,7 +446,7 @@ export default function CustomerInvoicesPage() {
               setPrintDialogInvoice(null);
               void handlePrintStandard(invoiceId);
             }}
-            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground transition-colors"
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary hover:brightness-110 text-white transition-colors"
           >
             <FileText className="w-5 h-5 flex-shrink-0" />
             <div className="text-left">
@@ -477,8 +477,8 @@ export default function CustomerInvoicesPage() {
 
       {/* Manual Payment Proof Modal */}
       {manualPayModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
-          <div className="bg-card dark:bg-slate-900 border border-border rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto shadow-2xl">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
+          <div className="bg-card dark:bg-slate-900 border border-border rounded-[20px] w-full max-w-md max-h-[80vh] overflow-y-auto shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]">
             <div className="p-5 border-b border-border/50 dark:border-slate-700/50 sticky top-0 bg-card dark:bg-slate-900 z-10">
               <div className="flex items-center justify-between">
                 <div>

@@ -473,7 +473,7 @@ ${firewallNatScript}
             <div className="space-y-2">
               <button
                 onClick={() => downloadScript(completeScript, 'mikrotik-isolation-setup.rsc')}
-                className="w-full flex items-center justify-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white font-medium py-1.5 px-3 text-sm rounded-lg transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 ao-gradient-primary hover:brightness-110 text-white font-medium py-1.5 px-3 text-sm rounded-xl transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 {t('isolation.downloadCompleteScript')}

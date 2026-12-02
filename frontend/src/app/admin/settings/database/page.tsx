@@ -343,7 +343,7 @@ export default function DatabaseSettingsPage() {
               <button
                 onClick={handleBackupNow}
                 disabled={backing || !canEdit}
-                className="w-full px-4 py-3 bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50 text-white rounded-lg transition flex items-center justify-center gap-2 font-medium"
+                className="w-full px-4 py-3 ao-gradient-primary hover:brightness-110 text-white disabled:opacity-50 rounded-xl transition flex items-center justify-center gap-2 font-medium"
               >
                 {backing ? (
                   <>

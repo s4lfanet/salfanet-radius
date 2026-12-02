@@ -331,7 +331,7 @@ export default function AgentPage() {
               <>
                 <button
                   onClick={() => setBulkStatusOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
                 >
                   <Users className="w-3.5 h-3.5" />
                   Set Status ({selectedAgents.length})
@@ -354,7 +354,7 @@ export default function AgentPage() {
             </button>
             <button
               onClick={() => { resetForm(); setEditingAgent(null); setIsDialogOpen(true); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-white rounded-md hover:bg-primary/90"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('agent.addAgent')}

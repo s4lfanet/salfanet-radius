@@ -287,7 +287,7 @@ export default function SendMessagePage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full h-8 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="w-full h-8 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   {sending ? (
                     <>
@@ -626,7 +626,7 @@ export default function SendMessagePage() {
                 <button
                   onClick={handleBroadcast}
                   disabled={broadcasting || selectedUsers.size === 0}
-                  className="w-full h-8 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="w-full h-8 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   {broadcasting ? (
                     <>

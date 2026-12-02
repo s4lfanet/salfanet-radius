@@ -469,8 +469,8 @@ export default function SplicePointsSection({
 
       {/* Create Splice Dialog */}
       {isCreateDialogOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-xl w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
@@ -491,7 +491,7 @@ export default function SplicePointsSection({
               {/* Tray & Type Selection */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Splice Tray</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Splice Tray</label>
                   <select
                     value={formData.trayNumber}
                     onChange={(e) => setFormData(prev => ({ ...prev, trayNumber: e.target.value }))}
@@ -503,7 +503,7 @@ export default function SplicePointsSection({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Tipe Splice</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Tipe Splice</label>
                   <div className="flex gap-2">
                     {SPLICE_TYPES.map(type => {
                       const isActive = formData.spliceType === type.value;
@@ -534,7 +534,7 @@ export default function SplicePointsSection({
                 <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg space-y-2">
                   <h4 className="text-[11px] font-semibold text-blue-700 dark:text-blue-400">Incoming Core</h4>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">Kabel</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">Kabel</label>
                     <select
                       value={selectedCableA}
                       onChange={(e) => {
@@ -550,7 +550,7 @@ export default function SplicePointsSection({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">Core</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">Core</label>
                     <select
                       value={formData.coreAId}
                       onChange={(e) => setFormData(prev => ({ ...prev, coreAId: e.target.value }))}
@@ -571,7 +571,7 @@ export default function SplicePointsSection({
                 <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg space-y-2">
                   <h4 className="text-[11px] font-semibold text-purple-700 dark:text-primary">Outgoing Core</h4>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">Kabel</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">Kabel</label>
                     <select
                       value={selectedCableB}
                       onChange={(e) => {
@@ -587,7 +587,7 @@ export default function SplicePointsSection({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">Core</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">Core</label>
                     <select
                       value={formData.coreBId}
                       onChange={(e) => setFormData(prev => ({ ...prev, coreBId: e.target.value }))}
@@ -610,7 +610,7 @@ export default function SplicePointsSection({
                 <h4 className="text-[11px] font-semibold text-green-700 dark:text-green-400 mb-2">Attenuation Measurement</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                       Insertion Loss (dB) <span className="text-red-500">*</span>
                     </label>
                     <NumberInput
@@ -624,7 +624,7 @@ export default function SplicePointsSection({
                     <p className="text-[8px] text-gray-400 mt-1">Target: ≤0.1 dB (Fusion), ≤0.3 dB (Mech)</p>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">Reflectance (dB)</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">Reflectance (dB)</label>
                     <NumberInput
                       type="number"
                       step="0.001"
@@ -641,7 +641,7 @@ export default function SplicePointsSection({
               {/* Additional Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Spliced By</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Spliced By</label>
                   <input
                     type="text"
                     value={formData.splicedBy}
@@ -651,7 +651,7 @@ export default function SplicePointsSection({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Catatan</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Catatan</label>
                   <input
                     type="text"
                     value={formData.notes}

@@ -391,7 +391,7 @@ export default function HotspotProfilePage() {
             </button>
             <button
               onClick={() => { resetForm(); setIsDialogOpen(true) }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-white rounded-md hover:bg-primary/90"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('hotspot.addProfile')}

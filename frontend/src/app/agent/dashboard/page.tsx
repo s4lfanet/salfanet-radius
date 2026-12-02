@@ -609,7 +609,7 @@ export default function AgentDashboardPage() {
           {loadError && <p className="text-xs text-muted-foreground mb-4">{loadError}</p>}
           <button
             onClick={() => loadDashboard()}
-            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:brightness-110"
+            className="px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm font-semibold hover:brightness-110"
           >
             Coba Lagi
           </button>
@@ -678,7 +678,7 @@ export default function AgentDashboardPage() {
               <select
                 value={selectedProfile}
                 onChange={(e) => setSelectedProfile(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
               >
                 {profiles.map((profile) => (
                   <option key={profile.id} value={profile.id} className="bg-card">
@@ -696,7 +696,7 @@ export default function AgentDashboardPage() {
                 max="50"
                 value={quantity}
                 onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
               />
             </div>
           </div>
@@ -708,7 +708,7 @@ export default function AgentDashboardPage() {
               <select
                 value={codeType}
                 onChange={(e) => setCodeType(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
               >
                 <option value="alpha-upper" className="bg-card">{t('agent.portal.uppercase')}</option>
                 <option value="alpha-lower" className="bg-card">{t('agent.portal.lowercase')}</option>
@@ -727,7 +727,7 @@ export default function AgentDashboardPage() {
                 max="12"
                 value={codeLength}
                 onChange={(e) => setCodeLength(Math.min(12, Math.max(4, parseInt(e.target.value) || 6)))}
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
               />
             </div>
             <div>
@@ -738,7 +738,7 @@ export default function AgentDashboardPage() {
                 value={voucherPrefix}
                 onChange={(e) => setVoucherPrefix(e.target.value)}
                 placeholder="mis. HS-"
-                className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none placeholder:text-muted-foreground/60"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none placeholder:text-muted-foreground/60 hover:border-primary/40"
               />
             </div>
           </div>
@@ -787,8 +787,8 @@ export default function AgentDashboardPage() {
 
       {/* Generated Vouchers Modal */}
       {showVouchersModal && generatedVouchers.length > 0 && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-card border border-border rounded-2xl shadow-xl max-w-md w-full max-h-[80vh] flex flex-col">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-card border border-border rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-md w-full max-h-[80vh] flex flex-col">
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <Zap className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
@@ -849,8 +849,8 @@ export default function AgentDashboardPage() {
 
       {/* Deposit Modal */}
       {showDepositModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto overscroll-contain">
-          <div className="bg-card border border-border rounded-2xl shadow-xl w-full max-w-sm sm:max-w-lg max-h-[92vh] flex flex-col">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto overscroll-contain">
+          <div className="bg-card border border-border rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-sm sm:max-w-lg max-h-[92vh] flex flex-col">
             <div className="px-4 sm:px-5 py-4 border-b border-border shrink-0">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <Wallet className="h-5 w-5 text-violet-600 dark:text-primary" />
@@ -897,7 +897,7 @@ export default function AgentDashboardPage() {
                       loadPaymentMethods(depositGateway, parsed);
                     }
                   }}
-                  className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                  className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
                   min="10000"
                   step="10000"
                 />
@@ -920,7 +920,7 @@ export default function AgentDashboardPage() {
                             setDepositPaymentMethod('');
                           }
                         }}
-                        className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                        className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
                       >
                         {paymentGateways.map((gw) => (
                           <option key={gw.provider} value={gw.provider} className="bg-card">{gw.name}</option>
@@ -1008,7 +1008,7 @@ export default function AgentDashboardPage() {
                       <select
                         value={selectedAdminBankKey}
                         onChange={(e) => setSelectedAdminBankKey(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                        className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
                       >
                         {adminBankAccounts.map((account) => {
                           const key = `${account.bankName}|${account.accountNumber}|${account.accountName}`;
@@ -1033,7 +1033,7 @@ export default function AgentDashboardPage() {
                       value={senderAccountName}
                       onChange={(e) => setSenderAccountName(e.target.value)}
                       placeholder="Nama pemilik rekening pengirim"
-                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                      className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
                     />
                   </div>
 
@@ -1044,7 +1044,7 @@ export default function AgentDashboardPage() {
                       value={senderAccountNumber}
                       onChange={(e) => setSenderAccountNumber(e.target.value)}
                       placeholder="Contoh: 1234567890"
-                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                      className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
                     />
                   </div>
 
@@ -1076,7 +1076,7 @@ export default function AgentDashboardPage() {
                       onChange={(e) => setManualDepositNote(e.target.value)}
                       placeholder="Contoh: Transfer BCA via m-banking"
                       rows={3}
-                      className="w-full px-3 py-2.5 text-sm bg-input border border-border rounded-xl text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none"
+                      className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none hover:border-primary/40"
                     />
                     <p className="text-[11px] text-muted-foreground mt-1">
                       Permintaan akan masuk ke admin untuk diverifikasi manual.

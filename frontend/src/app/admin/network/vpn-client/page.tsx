@@ -1106,19 +1106,19 @@ ${vpnCmd}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                               <label className="text-xs text-muted-foreground mb-1 block">IP Mulai <span className="text-gray-500">(IP lengkap, mis. 10.200.0.2)</span></label>
-                              <input type="text" value={wgPoolForm.poolStart} onChange={(e) => setWgPoolForm(p => ({...p, poolStart: e.target.value}))} className="w-full px-3 py-2 bg-input border border-border rounded-lg text-foreground font-mono text-sm focus:border-teal-400 focus:ring-1 focus:ring-teal-400/30" placeholder="mis. 10.200.0.2" />
+                              <input type="text" value={wgPoolForm.poolStart} onChange={(e) => setWgPoolForm(p => ({...p, poolStart: e.target.value}))} className="w-full px-3 py-2 bg-card border border-border rounded-[10px] text-foreground font-mono text-sm focus:border-teal-400 focus:ring-4 focus:ring-teal-400/30 hover:border-primary/40" placeholder="mis. 10.200.0.2" />
                             </div>
                             <div>
                               <label className="text-xs text-muted-foreground mb-1 block">IP Akhir <span className="text-gray-500">(IP lengkap, mis. 10.200.0.254)</span></label>
-                              <input type="text" value={wgPoolForm.poolEnd} onChange={(e) => setWgPoolForm(p => ({...p, poolEnd: e.target.value}))} className="w-full px-3 py-2 bg-input border border-border rounded-lg text-foreground font-mono text-sm focus:border-teal-400 focus:ring-1 focus:ring-teal-400/30" placeholder="mis. 10.200.0.254" />
+                              <input type="text" value={wgPoolForm.poolEnd} onChange={(e) => setWgPoolForm(p => ({...p, poolEnd: e.target.value}))} className="w-full px-3 py-2 bg-card border border-border rounded-[10px] text-foreground font-mono text-sm focus:border-teal-400 focus:ring-4 focus:ring-teal-400/30 hover:border-primary/40" placeholder="mis. 10.200.0.254" />
                             </div>
                           </div>
                           <div>
                             <label className="text-xs text-muted-foreground mb-1 block">Gateway IP VPS <span className="text-gray-500">(IP wg0 di VPS, default .1)</span></label>
-                            <input type="text" value={wgPoolForm.gatewayIp} onChange={(e) => setWgPoolForm(p => ({...p, gatewayIp: e.target.value}))} className="w-full px-3 py-2 bg-input border border-border rounded-lg text-foreground font-mono text-sm focus:border-teal-400 focus:ring-1 focus:ring-teal-400/30" placeholder={`${wgServerInfo.subnet?.split('/')[0].split('.').slice(0,3).join('.')}.1`} />
+                            <input type="text" value={wgPoolForm.gatewayIp} onChange={(e) => setWgPoolForm(p => ({...p, gatewayIp: e.target.value}))} className="w-full px-3 py-2 bg-card border border-border rounded-[10px] text-foreground font-mono text-sm focus:border-teal-400 focus:ring-4 focus:ring-teal-400/30 hover:border-primary/40" placeholder={`${wgServerInfo.subnet?.split('/')[0].split('.').slice(0,3).join('.')}.1`} />
                           </div>
                           <div className="flex gap-2 pt-1">
-                            <button onClick={handleWgSavePoolConfig} disabled={wgPoolSaving} className="flex-1 py-2 bg-primary text-primary-foreground text-sm font-bold rounded-lg hover:bg-primary/90 disabled:opacity-50 transition-colors">{wgPoolSaving ? 'Menyimpan...' : 'Simpan'}</button>
+                            <button onClick={handleWgSavePoolConfig} disabled={wgPoolSaving} className="flex-1 py-2 ao-gradient-primary text-white text-sm font-bold rounded-xl hover:brightness-110 disabled:opacity-50 transition-colors">{wgPoolSaving ? 'Menyimpan...' : 'Simpan'}</button>
                             <button onClick={() => setWgPoolEdit(false)} className="flex-1 py-2 bg-muted border border-border text-foreground text-sm rounded-lg hover:bg-accent transition-colors">Batal</button>
                           </div>
                         </div>
@@ -1201,7 +1201,7 @@ ${vpnCmd}
                             <input type="text" value={l2tpPoolForm.gateway} onChange={(e) => setL2tpPoolForm(p => ({...p, gateway: e.target.value}))} className="w-full px-3 py-2 bg-input border border-border rounded-lg text-foreground font-mono text-sm" placeholder="mis. 10.201.0.1" />
                           </div>
                           <div className="flex gap-2 pt-1">
-                            <button onClick={handleL2tpSavePoolConfig} disabled={l2tpPoolSaving} className="flex-1 py-2 bg-primary text-primary-foreground text-sm font-bold rounded-lg hover:bg-primary/90 disabled:opacity-50 transition-colors">{l2tpPoolSaving ? 'Menyimpan...' : 'Simpan'}</button>
+                            <button onClick={handleL2tpSavePoolConfig} disabled={l2tpPoolSaving} className="flex-1 py-2 ao-gradient-primary text-white text-sm font-bold rounded-xl hover:brightness-110 disabled:opacity-50 transition-colors">{l2tpPoolSaving ? 'Menyimpan...' : 'Simpan'}</button>
                             <button onClick={() => setL2tpPoolEdit(false)} className="flex-1 py-2 bg-muted border border-border text-foreground text-sm rounded-lg hover:bg-accent transition-colors">Batal</button>
                           </div>
                         </div>
@@ -1433,7 +1433,7 @@ ${vpnCmd}
 
         {/* Add Modal */}
         {showModal && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6 ">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
@@ -1444,13 +1444,13 @@ ${vpnCmd}
 
               <form onSubmit={handleCreate} className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
                     {t('network.vpnServer')} <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
                   <select
                     value={formData.vpnServerId}
                     onChange={(e) => setFormData({ ...formData, vpnServerId: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                     required
                   >
                     <option value="" className="bg-slate-800">{t('network.selectVpnClient')}</option>
@@ -1512,7 +1512,7 @@ ${vpnCmd}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
                     VPN Protocol <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1539,27 +1539,27 @@ ${vpnCmd}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
                     {t('network.clientName')} <span className="text-red-600 dark:text-red-400">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                     placeholder="e.g., Branch Office A"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-brand-500 mb-2">
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
                     {t('network.descriptionOptional')}
                   </label>
                   <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition resize-none"
+                    className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition resize-none hover:border-primary/40"
                     placeholder={t('network.additionalNotes')}
                     rows={3}
                   />
@@ -1568,14 +1568,14 @@ ${vpnCmd}
                 {/* Local Networks - for any WireGuard peer (VPS routes to local subnets behind NAS) */}
                 {formData.vpnType === 'wireguard' && (
                   <div>
-                    <label className="block text-sm font-medium text-brand-500 mb-2">
+                    <label className="block text-sm font-medium text-foreground mb-1.5">
                       IP Lokal / Subnet di Balik NAS <span className="text-muted-foreground font-normal">(opsional)</span>
                     </label>
                     <input
                       type="text"
                       value={formData.localNetworks}
                       onChange={(e) => setFormData({ ...formData, localNetworks: e.target.value })}
-                      className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 font-mono focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 font-mono focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                       placeholder="cth: 192.168.75.0/24,136.1.1.100/32"
                     />
                     <p className="text-xs text-muted-foreground mt-1">
@@ -1594,7 +1594,7 @@ ${vpnCmd}
                       type="text"
                       value={formData.customVpnIp}
                       onChange={(e) => setFormData({ ...formData, customVpnIp: e.target.value })}
-                      className="w-full px-4 py-3 bg-input border border-border rounded-xl text-foreground placeholder-gray-500 font-mono focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 font-mono focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                       placeholder="cth: 10.20.30.15 (kosong = auto-assign)"
                     />
                     {(() => {
@@ -1630,7 +1630,7 @@ ${vpnCmd}
 
         {/* Credentials Modal */}
         {showCredentials && credentials && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-4xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
@@ -1798,7 +1798,7 @@ ${vpnCmd}
 
         {/* Apply Routing via Frontend Modal */}
         {showApplyRoutingModal && applyRoutingClient && (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-brand-500/50 rounded-2xl max-w-xl w-full p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">

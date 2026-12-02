@@ -304,7 +304,7 @@ export default function UserDetailModal({
   const connLabel = user.connectionType === 'STATIC_IP' ? 'Static IP' : user.connectionType === 'HOTSPOT' ? 'Hotspot' : 'PPPoE';
 
   return createPortal(
-    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px] modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
+    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm-[2px] modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
       <div
         className="bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-4xl h-[94vh] sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col border border-border animate-in fade-in-0 slide-in-from-bottom-6 sm:zoom-in-95 duration-250"
         onClick={(e) => e.stopPropagation()}
@@ -1065,7 +1065,7 @@ export default function UserDetailModal({
           {/* Lightbox */}
           {lightboxUrl && (
             <div
-              className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+              className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4"
               onClick={() => setLightboxUrl(null)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1188,7 +1188,7 @@ function CustomerAddonsTab({ userId }: { userId: string }) {
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5"><Puzzle className="w-4 h-4 text-brand-500 shrink-0" />Layanan Tambahan Aktif</h3>
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-primary text-white rounded hover:opacity-90 transition"
+          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded hover:opacity-90 transition"
         >
           <Plus className="w-3.5 h-3.5" /> Tambah
         </button>
@@ -1243,7 +1243,7 @@ function CustomerAddonsTab({ userId }: { userId: string }) {
 
       {/* Assign Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4" onClick={() => setShowModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowModal(false)}>
           <div className="bg-background border border-border rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-foreground mb-4">Tambah Layanan Tambahan</h3>
             <div className="space-y-3">
@@ -1294,7 +1294,7 @@ function CustomerAddonsTab({ userId }: { userId: string }) {
             </div>
             <div className="flex gap-2 mt-5">
               <button onClick={() => setShowModal(false)} className="flex-1 px-4 py-2 text-sm border border-border rounded hover:bg-muted transition">Batal</button>
-              <button onClick={handleAssign} disabled={saving} className="flex-1 px-4 py-2 text-sm bg-primary text-white rounded hover:opacity-90 transition disabled:opacity-50">
+              <button onClick={handleAssign} disabled={saving} className="flex-1 px-4 py-2 text-sm ao-gradient-primary text-white rounded hover:opacity-90 transition disabled:opacity-50">
                 {saving ? 'Menyimpan...' : 'Tambahkan'}
               </button>
             </div>
@@ -1384,7 +1384,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
               setPromiseDate(formatWIB(new Date(nowWIB().getTime() + 86400000), 'yyyy-MM-dd'));
               setShowModal(true);
             }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-primary text-white rounded hover:opacity-90 transition"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded hover:opacity-90 transition"
           >
             <Plus className="w-3.5 h-3.5" /> Buat Janji Bayar
           </button>
@@ -1475,7 +1475,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
 
       {/* Create Promise Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4" onClick={() => setShowModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowModal(false)}>
           <div className="bg-background border border-border rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-foreground mb-4">Buat Janji Bayar</h3>
             <p className="text-xs text-muted-foreground mb-4">
@@ -1505,7 +1505,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
             </div>
             <div className="flex gap-2 mt-5">
               <button onClick={() => setShowModal(false)} className="flex-1 px-4 py-2 text-sm border border-border rounded hover:bg-muted transition">Batal</button>
-              <button onClick={handleCreate} disabled={saving} className="flex-1 px-4 py-2 text-sm bg-primary text-white rounded hover:opacity-90 transition disabled:opacity-50">
+              <button onClick={handleCreate} disabled={saving} className="flex-1 px-4 py-2 text-sm ao-gradient-primary text-white rounded hover:opacity-90 transition disabled:opacity-50">
                 {saving ? 'Menyimpan...' : 'Buat Janji'}
               </button>
             </div>

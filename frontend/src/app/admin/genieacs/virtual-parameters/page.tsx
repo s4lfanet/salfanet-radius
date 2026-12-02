@@ -203,7 +203,7 @@ export default function VirtualParametersPage() {
           </div>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 shadow"
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 shadow"
           >
             <Plus className="w-4 h-4" />
             {t('genieacs.addVirtualParam')}
@@ -280,7 +280,7 @@ export default function VirtualParametersPage() {
               <p className="text-xs text-muted-foreground mb-4">{t('genieacs.createFirstParam')}</p>
               <button
                 onClick={openCreate}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-sm hover:bg-primary/90"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm hover:brightness-110"
               >
                 <Plus className="w-4 h-4" />
                 {t('genieacs.addFirstParam')}

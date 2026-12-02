@@ -120,7 +120,7 @@ export function QrisUnmatchedPanel() {
                 type="button"
                 disabled={busy === item.id}
                 onClick={() => act(item, { action: 'retry' }, 'Proses ulang pembayaran ini?')}
-                className="rounded-lg bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground disabled:opacity-50"
+                className="rounded-xl ao-gradient-primary px-2.5 py-1 text-[11px] font-medium text-white disabled:opacity-50"
               >
                 Proses ulang
               </button>
@@ -139,7 +139,7 @@ export function QrisUnmatchedPanel() {
                     type="button"
                     disabled={busy === item.id}
                     onClick={() => act(item, { action: 'settle', pendingId: c.pendingId }, `Tandai ${c.invoiceNumber ?? c.orderId} (${c.customerName ?? c.customerUsername ?? '-'}) sudah dibayar ${rp(item.amount)}?`)}
-                    className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-medium text-primary-foreground disabled:opacity-50"
+                    className="shrink-0 rounded-xl ao-gradient-primary px-2.5 py-1 text-[11px] font-medium text-white disabled:opacity-50"
                   >
                     Cocokkan
                   </button>

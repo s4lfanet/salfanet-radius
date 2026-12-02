@@ -304,7 +304,7 @@ export default function GenieACSSettingsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-lg disabled:opacity-50 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50 transition-colors"
             >
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               {t('genieacs.saveSettings')}

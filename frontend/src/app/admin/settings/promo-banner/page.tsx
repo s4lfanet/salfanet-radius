@@ -182,7 +182,7 @@ export default function PromoBannerPage() {
           </div>
           <button
             onClick={() => handleOpenModal()}
-            className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors"
+            className="flex items-center gap-2 ao-gradient-primary text-white px-4 py-2 rounded-xl hover:brightness-110 transition-colors"
           >
             <Plus size={20} />
             Tambah Banner

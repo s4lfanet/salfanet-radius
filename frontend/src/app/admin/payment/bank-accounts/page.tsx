@@ -186,7 +186,7 @@ export default function BankAccountsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center justify-center gap-1.5 px-4 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-50"
+                  className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
                 >
                   {saving ? (
                     <>

@@ -174,7 +174,7 @@ export default function CollectorOntPage() {
       )}
 
       {acting && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="Laporan cabut ONT" onClick={() => setActing(null)}>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="Laporan cabut ONT" onClick={() => setActing(null)}>
           <div className="w-full sm:max-w-md bg-card rounded-t-2xl sm:rounded-2xl p-5 space-y-3" onClick={(e) => e.stopPropagation()}>
             <h2 className="text-base font-bold text-foreground">
               {acting.action === 'complete' ? 'Laporkan ONT sudah dicabut' : 'Tugas tidak bisa dikerjakan'}

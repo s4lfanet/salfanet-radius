@@ -384,7 +384,7 @@ export default function SplicePointsPage() {
           </button>
           <button
             onClick={() => { resetForm(); setIsCreateDialogOpen(true); }}
-            className="px-3 py-1.5 text-xs bg-primary hover:bg-primary/90 text-primary-foreground rounded flex items-center gap-1"
+            className="px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded flex items-center gap-1"
           >
             <Plus className="h-3 w-3" />
             {t('splicePoint.createNew')}
@@ -632,8 +632,8 @@ export default function SplicePointsPage() {
 
       {/* Create Splice Dialog */}
       {isCreateDialogOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
@@ -685,7 +685,7 @@ export default function SplicePointsPage() {
                     Incoming Core
                   </h3>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('splicePoint.cableLabel')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('splicePoint.cableLabel')}</label>
                     <select
                       value={selectedCableA}
                       onChange={(e) => {
@@ -703,7 +703,7 @@ export default function SplicePointsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('splicePoint.coreLabel')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('splicePoint.coreLabel')}</label>
                     <select
                       value={formData.coreAId}
                       onChange={(e) => setFormData(prev => ({ ...prev, coreAId: e.target.value }))}
@@ -726,7 +726,7 @@ export default function SplicePointsPage() {
                     Outgoing Core
                   </h3>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('splicePoint.cableLabel')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('splicePoint.cableLabel')}</label>
                     <select
                       value={selectedCableB}
                       onChange={(e) => {
@@ -744,7 +744,7 @@ export default function SplicePointsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium mb-1">{t('splicePoint.coreLabel')}</label>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('splicePoint.coreLabel')}</label>
                     <select
                       value={formData.coreBId}
                       onChange={(e) => setFormData(prev => ({ ...prev, coreBId: e.target.value }))}
@@ -765,7 +765,7 @@ export default function SplicePointsPage() {
               {/* Device where the splice is made */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Jenis Perangkat</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Jenis Perangkat</label>
                   <select
                     value={formData.deviceType}
                     onChange={(e) => setFormData(prev => ({ ...prev, deviceType: e.target.value as DeviceType, deviceId: '' }))}
@@ -775,7 +775,7 @@ export default function SplicePointsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Perangkat *</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Perangkat *</label>
                   <select
                     value={formData.deviceId}
                     onChange={(e) => setFormData(prev => ({ ...prev, deviceId: e.target.value }))}
@@ -792,7 +792,7 @@ export default function SplicePointsPage() {
               {/* Splice Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Tray</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Tray</label>
                   <NumberInput
                     type="number"
                     min={1}
@@ -802,7 +802,7 @@ export default function SplicePointsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                     Insertion Loss (dB)
                     <span className="ml-1 text-gray-400">*important</span>
                   </label>
@@ -819,7 +819,7 @@ export default function SplicePointsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Spliced By</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Spliced By</label>
                   <input
                     type="text"
                     value={formData.splicedBy}
@@ -829,7 +829,7 @@ export default function SplicePointsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('common.notes')}</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('common.notes')}</label>
                   <input
                     type="text"
                     value={formData.notes}
@@ -852,7 +852,7 @@ export default function SplicePointsPage() {
                 <button
                   type="submit"
                   disabled={submitting || !formData.coreAId || !formData.coreBId}
-                  className="px-4 py-2 text-sm bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg disabled:opacity-50"
+                  className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50"
                 >
                   {submitting ? '...' : t('splicePoint.createBtn')}
                 </button>
@@ -864,8 +864,8 @@ export default function SplicePointsPage() {
 
       {/* Detail Dialog */}
       {isDetailDialogOpen && selectedSplice && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-lg w-full border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 <Link2 className="h-4 w-4 text-blue-500" />

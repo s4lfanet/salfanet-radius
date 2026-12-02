@@ -406,8 +406,8 @@ export default function TechnicianGenieACSPage() {
 
       {/* Detail Modal */}
       {(detailDevice || loadingDetail) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => { setDetailDevice(null); setLoadingDetail(false); setWifiEdit(null); }}>
-          <div className="bg-card border border-border rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => { setDetailDevice(null); setLoadingDetail(false); setWifiEdit(null); }}>
+          <div className="bg-card border border-border rounded-[20px] w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]" onClick={e => e.stopPropagation()}>
             {loadingDetail ? (
               <div className="flex items-center justify-center py-20">
                 <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
@@ -575,7 +575,7 @@ export default function TechnicianGenieACSPage() {
                                   <button
                                     onClick={handleSaveWifi}
                                     disabled={savingWifi || (!wifiEdit.ssid && !wifiEdit.wifiPassword)}
-                                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] text-xs font-bold bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg transition disabled:opacity-50"
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] text-xs font-bold ao-gradient-primary hover:brightness-110 text-white rounded-xl transition disabled:opacity-50"
                                   >
                                     {savingWifi ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
                                     {savingWifi ? t('techPortal.savingWifi') : t('techPortal.save')}

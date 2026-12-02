@@ -109,7 +109,7 @@ export default function RadCheckPage() {
                 </div>
                 <button
                     onClick={() => setShowAdd(true)}
-                    className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors shadow-sm"
+                    className="flex items-center gap-2 px-4 py-2 ao-gradient-primary text-white font-medium rounded-xl hover:brightness-110 transition-colors shadow-sm"
                 >
                     <Plus className="w-4 h-4" />
                     {t('radius.addAttribute')}
@@ -241,8 +241,8 @@ export default function RadCheckPage() {
 
             {/* Add Item Modal/Panel - Simplified inline for now */}
             {showAdd && createPortal(
-                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-2.5 sm:p-4">
-                    <div className="bg-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl border border-border shadow-xl p-4 sm:p-6">
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-2.5 sm:p-4">
+                    <div className="bg-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[20px] border border-border shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] p-4 sm:p-6">
                         <h3 className="text-lg font-bold mb-4">{t('radius.addAttribute')}</h3>
                         <div className="space-y-4">
                             <div>
@@ -289,7 +289,7 @@ export default function RadCheckPage() {
                         </div>
                         <div className="flex justify-end gap-3 mt-6">
                             <button onClick={() => setShowAdd(false)} className="px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted rounded-lg">{t('common.cancel')}</button>
-                            <button onClick={handleAdd} className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg">{t('common.save')}</button>
+                            <button onClick={handleAdd} className="px-4 py-2 text-sm font-medium ao-gradient-primary text-white rounded-xl">{t('common.save')}</button>
                         </div>
                     </div>
                 </div>,

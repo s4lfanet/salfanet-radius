@@ -37,3 +37,11 @@ Masih tersisa: kartu statistik dan header di dalam halaman admin lain masih pola
 - 249 judul kolom tabel tidak lagi huruf kapital semua, ditulis tebal dan abu.
 - Kelas rusak sisa redesign lama (`drop-`, `hover:` kosong) dihapus di 86 tempat.
 - Warna hex yang tersisa di detail OLT (warna jenis kartu perangkat), halaman isolir, dan logo payment gateway sengaja dipertahankan karena mewakili perangkat/merek, bukan tema.
+
+## Tahap 4 (form, filter, dialog)
+
+- 77 kolom isian (input/select/textarea) di halaman: latar kartu, radius 10px, fokus cincin primer lembut, hover border primer.
+- 153 tombol aksi utama memakai gradasi primer dengan teks putih dan radius 12px; sisa kelas gradasi lama yang bentrok dibuang.
+- 75 latar gelap dialog buatan halaman memakai scrim yang sama; 31 kotak dialog memakai radius 20px, border, dan bayangan Azure Ocean.
+- 69 label form tidak lagi biru/kapital, memakai abu redup 12–14px.
+- Perbaikan: aturan lama di globals.css mengubah `bg-slate-950/…` menjadi abu terang di tema terang, sehingga latar dialog sejak tahap 1 tidak meredupkan halaman. Sekarang hanya slate-950 solid yang dipetakan ulang.

@@ -288,7 +288,7 @@ export default function TemplatesPage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground px-3 py-1.5 text-sm rounded-lg transition-colors disabled:opacity-50"
+              className="flex items-center gap-1.5 ao-gradient-primary hover:brightness-110 text-white px-3 py-1.5 text-sm rounded-xl transition-colors disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -503,7 +503,7 @@ export default function TemplatesPage() {
             </div>
             <button
               onClick={() => handleEdit(template)}
-              className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white font-medium p-2 rounded-lg transition-colors text-sm"
+              className="w-full flex items-center justify-center gap-2 ao-gradient-primary hover:brightness-110 text-white font-medium p-2 rounded-xl transition-colors text-sm"
             >
               <Edit className="w-4 h-4" />
               {t('common.edit')}
@@ -560,7 +560,7 @@ export default function TemplatesPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => handleEdit(template)}
-                className="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white font-medium py-2 px-4 rounded-lg transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 ao-gradient-primary hover:brightness-110 text-white font-medium py-2 px-4 rounded-xl transition-colors"
               >
                 <Edit className="w-4 h-4" />
                 {t('common.edit')}

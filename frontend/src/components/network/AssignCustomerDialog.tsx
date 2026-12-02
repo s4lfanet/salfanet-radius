@@ -168,8 +168,8 @@ export default function AssignCustomerDialog({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-card rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-4xl max-h-[90vh] flex flex-col border border-border">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
           <div className="flex items-center gap-3">
@@ -410,7 +410,7 @@ export default function AssignCustomerDialog({
           <button
             onClick={handleAssign}
             disabled={!selectedCustomer || !selectedODP || !selectedPort || loading}
-            className="px-6 py-2 bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground rounded-lg transition-colors disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-6 py-2 ao-gradient-primary text-white hover:brightness-110 disabled:bg-muted disabled:text-muted-foreground rounded-xl transition-colors disabled:cursor-not-allowed flex items-center gap-2"
           >
             {loading ? (
               <>

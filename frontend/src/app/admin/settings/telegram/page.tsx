@@ -431,7 +431,7 @@ export default function TelegramSettingsPage() {
                 <button
                   onClick={handleSaveTelegramSettings}
                   disabled={testing || testingBackup}
-                  className="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-white rounded-lg transition"
+                  className="px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition"
                 >
                   Save Settings
                 </button>

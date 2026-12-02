@@ -82,7 +82,7 @@ function QrisPayment() {
   const backLink = back && (
     <a
       href={back}
-      className="mt-4 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="mt-4 inline-flex h-11 items-center justify-center rounded-xl ao-gradient-primary px-5 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       Lanjutkan
     </a>
@@ -136,7 +136,7 @@ function QrisPayment() {
         {back && (
           <a
             href={back}
-            className="mt-4 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="mt-4 inline-flex h-11 items-center justify-center rounded-xl ao-gradient-primary px-5 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Kembali
           </a>

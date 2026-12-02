@@ -1031,8 +1031,8 @@ export default function OLTsPage() {
 
       {/* Add/Edit Dialog */}
       {isDialogOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-lg shadow-xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold">{editingOlt ? t('olt.edit') : t('olt.add')}</h2>
@@ -1048,7 +1048,7 @@ export default function OLTsPage() {
             <form onSubmit={handleSubmit} className="p-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('olt.name')} *</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('olt.name')} *</label>
                   <input
                     type="text"
                     value={formData.name}
@@ -1059,7 +1059,7 @@ export default function OLTsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('network.ipAddress')} *</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('network.ipAddress')} *</label>
                   <input
                     type="text"
                     value={formData.ipAddress}
@@ -1073,7 +1073,7 @@ export default function OLTsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('olt.vendor')} *</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('olt.vendor')} *</label>
                   <select
                     value={formData.vendor}
                     onChange={(e) => setFormData({ ...formData, vendor: e.target.value, model: '' })}
@@ -1096,7 +1096,7 @@ export default function OLTsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('olt.model')} *</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('olt.model')} *</label>
                   {formData.vendor && VENDOR_MODELS[formData.vendor] ? (
                     <select
                       value={formData.model}
@@ -1128,7 +1128,7 @@ export default function OLTsPage() {
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Firmware Version</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Firmware Version</label>
                   <input
                     type="text"
                     value={formData.firmwareVersion}
@@ -1143,7 +1143,7 @@ export default function OLTsPage() {
               {/* Model Profile Helper */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('network.username')}</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('network.username')}</label>
                   <input
                     type="text"
                     value={formData.username}
@@ -1153,7 +1153,7 @@ export default function OLTsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('network.password')}</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('network.password')}</label>
                   <input
                     type="password"
                     value={formData.password}
@@ -1166,7 +1166,7 @@ export default function OLTsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('olt.snmpCommunityRead')}</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('olt.snmpCommunityRead')}</label>
                   <input
                     type="text"
                     autoComplete="off"
@@ -1177,7 +1177,7 @@ export default function OLTsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">{t('olt.snmpCommunityWrite')}</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('olt.snmpCommunityWrite')}</label>
                   <input
                     type="password"
                     autoComplete="new-password"
@@ -1234,7 +1234,7 @@ export default function OLTsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium mb-1">SNMP Port</label>
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">SNMP Port</label>
                 <NumberInput
                   type="number"
                   min="1"
@@ -1248,7 +1248,7 @@ export default function OLTsPage() {
 
               {formData.vendor === 'hioso' && (
                 <div>
-                  <label className="block text-[11px] font-medium mb-1">Port Web OLT</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Port Web OLT</label>
                   <NumberInput
                     type="number"
                     min="1"
@@ -1334,7 +1334,7 @@ export default function OLTsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium mb-1">{t('common.status')}</label>
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t('common.status')}</label>
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value })}
@@ -1347,7 +1347,7 @@ export default function OLTsPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium mb-1">
+                <label className="block text-xs font-medium text-muted-foreground mb-1.5">
                   {t('olt.uploadRouters')}
                 </label>
                 <div className="border dark:border-gray-700 rounded p-2 max-h-32 overflow-y-auto space-y-1">
@@ -1439,7 +1439,7 @@ export default function OLTsPage() {
 
       {/* Import Dialog */}
       {isImportDialogOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
           <div className="bg-card rounded-lg w-full max-w-md border border-border">
             <div className="p-4 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold">Import OLT from Excel</h2>
