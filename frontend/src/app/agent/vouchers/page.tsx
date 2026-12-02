@@ -397,7 +397,7 @@ export default function AgentVouchersPage() {
 
         {/* Desktop Table */}
         <div className="overflow-x-auto hidden md:block">
-          <table className="w-full">
+          <table className="ao-table w-full">
             <thead className="bg-input/50">
               <tr>
                 <th className="px-4 py-3 w-10">

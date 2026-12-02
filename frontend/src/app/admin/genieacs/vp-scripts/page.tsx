@@ -303,7 +303,7 @@ export default function VpScriptsPage() {
 
       {/* Table */}
       <div className="border rounded-lg overflow-hidden dark:border-slate-700">
-        <table className="w-full text-sm">
+        <table className="ao-table w-full text-sm">
           <thead className="bg-muted">
             <tr>
               <th className="text-left px-4 py-2.5 font-medium">Nama VP</th>

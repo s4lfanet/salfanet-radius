@@ -308,7 +308,7 @@ export default function AgentSessionsPage() {
 
         {/* Desktop Table */}
         <div className="overflow-x-auto hidden md:block">
-          <table className="w-full">
+          <table className="ao-table w-full">
             <thead className="bg-input/50">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-bold text-muted-foreground">{t('agent.portal.username')}</th>

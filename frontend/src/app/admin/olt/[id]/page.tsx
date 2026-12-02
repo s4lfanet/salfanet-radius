@@ -1778,7 +1778,7 @@ function ONUDetailModal({ oltId, onu, onClose }: { oltId: string; onu: ONU; onCl
                   ]} />
                   {servicePorts.length > 0 && (
                     <div className="overflow-x-auto">
-                      <table className="w-full text-sm">
+                      <table className="ao-table w-full text-sm">
                         <caption className="sr-only">Service port</caption>
                         <thead>
                           <tr className="text-left text-xs text-muted-foreground border-b border-border">
@@ -2595,7 +2595,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
           </div>
 
           <div className="hidden md:block overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
+            <table className="ao-table w-full text-sm">
               <thead>
                 <tr className="border-b dark:border-gray-700 text-left text-muted-foreground bg-gray-50 dark:bg-gray-900/60">
                   <th className="py-2.5 pl-3 pr-2">

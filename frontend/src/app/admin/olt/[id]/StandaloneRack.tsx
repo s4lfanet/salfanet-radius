@@ -249,7 +249,7 @@ export function StandaloneRack({ olt }: { olt: RackOlt }) {
             <p className="mt-3 text-sm text-muted-foreground">Tidak ada ONU di port ini.</p>
           ) : (
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[40rem] text-left text-xs">
+              <table className="ao-table w-full min-w-[40rem] text-left text-xs">
                 <thead className="text-muted-foreground">
                   <tr className="border-b border-border">
                     <th className="py-1.5 pr-3 font-medium">ONU</th>

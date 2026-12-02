@@ -399,7 +399,7 @@ export default function TechnicianCustomersPage() {
           {/* Desktop Table */}
           <div className="bg-card rounded-2xl border border-border overflow-hidden hidden md:block">
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ao-table w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-border bg-input/40">
                     <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">

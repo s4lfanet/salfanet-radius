@@ -396,7 +396,7 @@ export default function BalanceManagementPage() {
 
         {/* Desktop Table View */}
         <div className="hidden md:block overflow-x-auto">
-          <table className="w-full">
+          <table className="ao-table w-full">
             <thead className="bg-muted/50">
               <tr>
                 <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.date')}</th>

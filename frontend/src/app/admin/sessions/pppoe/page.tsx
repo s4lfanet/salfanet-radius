@@ -359,7 +359,7 @@ export default function PPPoESessionsPage() {
 
         {/* Desktop Table View */}
         <div className="overflow-x-auto hidden lg:block">
-          <table className="w-full text-xs">
+          <table className="ao-table w-full text-xs">
             <thead className="bg-muted border-b border-border">
               <tr>
                 <th className="px-2 py-2 text-left w-8">

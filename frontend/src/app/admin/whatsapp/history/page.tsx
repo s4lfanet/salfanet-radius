@@ -301,7 +301,7 @@ export default function WhatsAppHistoryPage() {
 
                 {/* Desktop Table */}
                 <div className="overflow-x-auto hidden md:block">
-                  <table className="w-full">
+                  <table className="ao-table w-full">
                     <thead>
                       <tr className="border-b border-border bg-background/50">
                         <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.time')}</th>

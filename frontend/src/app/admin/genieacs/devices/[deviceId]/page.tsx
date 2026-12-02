@@ -291,7 +291,7 @@ export default function DeviceDetailPage({ params }: { params: Promise<{ deviceI
               <p className="px-4 py-3 text-sm text-gray-500">No tasks pending.</p>
             ) : (
               <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+              <table className="ao-table min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
                 <thead className="bg-muted">
                   <tr>
                     {['Task', 'Status', 'Created'].map((h) => (

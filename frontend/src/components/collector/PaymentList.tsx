@@ -36,7 +36,7 @@ export function PaymentList({ rows }: { rows: PaymentRow[] }) {
   return (
     <>
       <div className={cn(ui.card, 'hidden md:block overflow-x-auto')}>
-        <table className="w-full text-[13px]">
+        <table className="ao-table w-full text-[13px]">
           <thead className="border-b border-border bg-muted/50 text-[13px] text-muted-foreground">
             <tr>
               <th scope="col" className="px-3 py-2.5 text-left font-medium">Waktu bayar</th>

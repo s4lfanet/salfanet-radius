@@ -329,7 +329,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
               <p>No parameters match the current filter.</p>
             </div>
           ) : (
-            <table className="min-w-full text-sm">
+            <table className="ao-table min-w-full text-sm">
               <thead className="sticky top-0 bg-muted z-10">
                 <tr>
                   <th className="w-8 px-3 py-2" />

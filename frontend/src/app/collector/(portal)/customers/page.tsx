@@ -314,7 +314,7 @@ export default function CollectorCustomersPage() {
           <>
           {/* Table: tablets and up */}
           <div className={cn(ui.card, 'hidden md:block overflow-x-auto')}>
-            <table className="w-full text-[13px]">
+            <table className="ao-table w-full text-[13px]">
               <thead className="border-b border-border bg-muted/50 text-[13px] text-muted-foreground">
                 <tr>
                   <SortHead k="customerId" className="w-36">No. Layanan</SortHead>

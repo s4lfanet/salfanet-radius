@@ -275,7 +275,7 @@ export default function AdminReferralsPage() {
 
           {/* Desktop Table */}
           <div className="overflow-x-auto hidden md:block">
-            <table className="w-full text-sm">
+            <table className="ao-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
                   <th className="py-3 px-3 text-xs font-semibold text-muted-foreground">{t('referrals.colReferrer')}</th>

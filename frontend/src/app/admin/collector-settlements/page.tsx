@@ -336,7 +336,7 @@ export default function AdminCollectorSettlementsPage() {
                 </p>
               </div>
               <div className="overflow-x-auto border-t border-border">
-                <table className="w-full min-w-[34rem] text-sm">
+                <table className="ao-table w-full min-w-[34rem] text-sm">
                   <thead className="bg-muted/50 text-xs text-muted-foreground">
                     <tr>
                       <th scope="col" className="px-4 py-2 text-left font-medium">Pelanggan</th>
@@ -429,7 +429,7 @@ export default function AdminCollectorSettlementsPage() {
                 <>
                   {/* Tablet and up */}
                   <div className="card hidden overflow-x-auto md:block">
-                    <table className="w-full text-sm">
+                    <table className="ao-table w-full text-sm">
                       <thead className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
                         <tr>
                           <th scope="col" className="w-10 px-3 py-2.5">

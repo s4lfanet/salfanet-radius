@@ -437,7 +437,7 @@ export default function CustomerAssignmentPage() {
             <span className="text-xs font-medium">{t('network.assignmentList')} ({filteredAssignments.length})</span>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="ao-table w-full">
               <thead className="bg-muted">
                 <tr>
                   <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('network.customer')}</th>

@@ -161,7 +161,7 @@ export default function ActivityLogsPage() {
       {/* Table */}
       <div className="bg-card rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="ao-table w-full text-xs">
             <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground uppercase tracking-wide">
               <tr>
                 <th className="px-3 py-2 text-left font-medium">Waktu</th>

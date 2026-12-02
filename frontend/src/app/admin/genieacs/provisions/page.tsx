@@ -139,7 +139,7 @@ export default function GenieACSProvisionsPage() {
       {successMsg && <div className="p-3 rounded-md bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400 text-sm">{successMsg}</div>}
 
       <div className="border rounded-md overflow-hidden dark:border-slate-700">
-        <table className="w-full text-sm">
+        <table className="ao-table w-full text-sm">
           <thead className="bg-muted">
             <tr>
               <th className="text-left px-3 py-2">ID</th>

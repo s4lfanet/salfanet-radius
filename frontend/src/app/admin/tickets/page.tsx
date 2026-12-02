@@ -380,7 +380,7 @@ export default function AdminTicketsPage() {
           </div>
         ) : (
           <>
-            <table className="hidden w-full text-sm md:table">
+            <table className="ao-table hidden w-full text-sm md:table">
               <thead className="border-b border-border bg-muted/60 text-left text-xs text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-2.5 font-medium">Tiket</th>

@@ -396,7 +396,7 @@ function TableWrapper({
   return (
     <div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">{children}</table>
+        <table className="ao-table w-full text-sm">{children}</table>
       </div>
       <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-700">
         <Pagination

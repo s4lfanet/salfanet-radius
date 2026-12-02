@@ -461,7 +461,7 @@ export default function CronSettingsPage() {
 
             {/* Desktop table */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full">
+              <table className="ao-table w-full">
                 <thead className="bg-muted">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-semibold text-muted-foreground">Job</th>
@@ -621,7 +621,7 @@ export default function CronSettingsPage() {
 
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full">
+              <table className="ao-table w-full">
                 <thead className="bg-muted">
                   <tr>
                     {[t('settings.type'), t('settings.startedAt'), t('settings.completedAt'), t('settings.duration'), t('common.status'), t('settings.result')].map(h => (

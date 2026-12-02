@@ -891,7 +891,7 @@ export default function GenieACSDevicesPage() {
 
             {/* Desktop Table */}
             <div className="overflow-x-auto hidden md:block">
-              <table className="w-full text-xs">
+              <table className="ao-table w-full text-xs">
                 <thead>
                   <tr className="border-b border-border bg-muted">
                     <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.serialNumber')}</th>
@@ -1289,7 +1289,7 @@ export default function GenieACSDevicesPage() {
                           </div>
                           <div className="p-3">
                             <div className="overflow-x-auto">
-                              <table className="w-full text-xs">
+                              <table className="ao-table w-full text-xs">
                                 <thead>
                                   <tr className="border-b border-border">
                                     <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('genieacs.deviceName')}</th>
@@ -1703,7 +1703,7 @@ export default function GenieACSDevicesPage() {
                 }
 
                 return (
-                  <table className="w-full text-[11px]">
+                  <table className="ao-table w-full text-[11px]">
                     <thead className="sticky top-0 bg-muted z-10">
                       <tr>
                         <th className="px-3 py-2 w-8">

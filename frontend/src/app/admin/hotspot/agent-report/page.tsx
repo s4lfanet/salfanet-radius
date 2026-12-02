@@ -268,7 +268,7 @@ export default function AgentReportPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-xs">
+              <table className="ao-table w-full text-xs">
                 <thead className="bg-muted/50 border-b border-border">
                   <tr className="text-left text-muted-foreground">
                     <th className="px-3 py-2 font-medium">Agent</th>
@@ -348,7 +348,7 @@ export default function AgentReportPage() {
                                 <div>
                                   <div className="text-[11px] font-bold text-muted-foreground mb-1">Rincian per Paket:</div>
                                   <div className="overflow-x-auto">
-                                    <table className="w-full text-[11px] border border-border rounded">
+                                    <table className="ao-table w-full text-[11px] border border-border rounded">
                                       <thead className="bg-muted/50">
                                         <tr className="text-left text-muted-foreground">
                                           <th className="px-2 py-1 font-medium">Paket</th>

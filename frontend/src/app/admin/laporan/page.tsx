@@ -405,7 +405,7 @@ export default function LaporanPage() {
             <span className="text-xs text-slate-500">{t('laporan.exportHint')}</span>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ao-table w-full text-sm">
               <thead>
                 <tr className="bg-muted/50 dark:bg-slate-900/60">
                   {previewColumns.map((col) => (
