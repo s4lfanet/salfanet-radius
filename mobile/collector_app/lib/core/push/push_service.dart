@@ -13,7 +13,12 @@ import '../api/api_client.dart';
 
 /// Must match the collector channel in backend fcm-push.service.ts and the
 /// manifest's default_notification_channel_id.
-const _channelId = 'salfanet_collector';
+const _channelId = 'salfanet_collector_v2';
+/// Channel lama (nada mengikuti HP). Nada channel Android tidak bisa diubah
+/// setelah dibuat, jadi channel baru dipakai dan yang lama dihapus.
+const _oldChannelId = 'salfanet_collector';
+/// Nada pendek bawaan aplikasi: android/app/src/main/res/raw/notif_simple.ogg
+const _sound = RawResourceAndroidNotificationSound('notif_simple');
 const _channelName = 'Notifikasi Kolektor';
 const _pollTask = 'salfanet-collector-notice-poll';
 
@@ -118,7 +123,7 @@ Future<void> showNewNotices(FlutterLocalNotificationsPlugin plugin) async {
       _notificationId(id),
       n['title']?.toString(),
       n['message']?.toString(),
-      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high)),
+      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high, playSound: true, sound: _sound)),
     );
     seen.add(id);
   }
@@ -321,10 +326,12 @@ class PushService with WidgetsBindingObserver {
         _channelName,
         description: 'Pembayaran masuk, konfirmasi setoran, dan info dari admin',
         importance: Importance.high,
+        playSound: true,
+        sound: _sound,
       );
-      await _localNotifications
-          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-          ?.createNotificationChannel(channel);
+      final androidImpl = _localNotifications.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+      await androidImpl?.deleteNotificationChannel(_oldChannelId);
+      await androidImpl?.createNotificationChannel(channel);
       await _localNotifications.initialize(
         _initSettings,
         onDidReceiveNotificationResponse: (_) => _openNotifications(),
@@ -355,7 +362,7 @@ class PushService with WidgetsBindingObserver {
       n.hashCode,
       n.title,
       n.body,
-      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high)),
+      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high, playSound: true, sound: _sound)),
     );
   }
 

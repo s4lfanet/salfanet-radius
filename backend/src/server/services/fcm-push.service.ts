@@ -111,7 +111,7 @@ export async function removeCustomerPushToken(userId: string, token?: string | n
 type TokenAudience = 'customer' | 'admin' | 'collector' | 'agent';
 
 // Channel ids must match each app's AndroidNotificationChannel.
-const CHANNEL: Record<TokenAudience, string> = { customer: 'salfanet_customer', admin: 'salfanet_admin', collector: 'salfanet_collector', agent: 'salfanet_agent' };
+const CHANNEL: Record<TokenAudience, string> = { customer: 'salfanet_customer_v2', admin: 'salfanet_admin_v2', collector: 'salfanet_collector_v2', agent: 'salfanet_agent_v2' };
 
 async function sendToTokenRows(
   tokenRows: Array<{ id: string; token: string }>,
@@ -136,7 +136,7 @@ async function sendToTokenRows(
         tokens: chunk.map((t) => t.token),
         notification: { title: payload.title, body: payload.body },
         data,
-        android: { priority: 'high', notification: { channelId: CHANNEL[audience] } },
+        android: { priority: 'high', notification: { channelId: CHANNEL[audience], sound: 'notif_simple' } },
       });
       result.responses.forEach((r, idx) => {
         if (r.success) {
