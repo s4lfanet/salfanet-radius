@@ -300,7 +300,7 @@ function RoleCard({
 // ─── published releases ──────────────────────────────────────────────────────
 
 interface ApkRelease {
-  target: 'customer' | 'admin' | 'collector' | 'agent';
+  target: 'customer' | 'admin' | 'collector' | 'agent' | 'technician';
   label: string;
   available: boolean;
   size?: number;

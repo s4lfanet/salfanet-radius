@@ -19,11 +19,20 @@ export async function GET(req: NextRequest) {
       take: 14,
     });
     const shift = state.assignment?.shift;
+    // While on duty the phone needs the running shift's rules (selfie at check-out) and whether a break is open.
+    const runningShift = state.attendance?.shiftId
+      ? await prisma.workShift.findUnique({ where: { id: state.attendance.shiftId }, select: { requirePhoto: true, requireGeofence: true, isOnCall: true } })
+      : null;
+    const onBreak = state.phase === 'IN' && state.attendance
+      ? !!(await prisma.attendanceBreak.findFirst({ where: { attendanceId: state.attendance.id, endedAt: null }, select: { id: true } }))
+      : false;
     return NextResponse.json({
       success: true,
       employee: { id: employee.id, type: employee.employeeType, trackingEnabled: employee.trackingEnabled },
       phase: state.phase,
       current: state.attendance,
+      currentShift: runningShift,
+      onBreak,
       shift: shift
         ? {
             id: shift.id,
