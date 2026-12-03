@@ -1173,6 +1173,25 @@ export const GUIDES: PageGuide[] = [
     related: [{ label: 'Shift & Jadwal', href: '/admin/kepegawaian/shift' }, { label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
   },
   {
+    path: '/admin/kepegawaian/pelacakan',
+    title: 'Pelacakan',
+    section: S.management,
+    summary: 'Peta posisi teknisi dan kolektor yang sedang bertugas, dengan rute per shift.',
+    steps: [
+      'Peta menampilkan posisi terakhir tiap orang yang sedang absen masuk. Hijau online, kuning istirahat, abu-abu tidak ada sinyal. Halaman menyegarkan diri tiap 30 detik.',
+      'Klik nama di daftar atau penanda di peta untuk menampilkan rute shift ini. Titik ungu adalah titik bertanda untuk ditinjau.',
+      'Untuk rute hari lain, pilih karyawan di "Rute riwayat" lalu pilih tanggalnya.',
+    ],
+    notes: [
+      'Pelacakan hanya berjalan saat karyawan absen masuk, sudah menyetujui pelacakan di aplikasinya, dan tidak sedang istirahat. Profil karyawan harus diberi tanda Pelacakan aktif di halaman Karyawan.',
+      'Titik lokasi mentah dihapus otomatis setelah 90 hari.',
+      '"Tidak ada sinyal" bisa berarti HP mati, tanpa internet, atau GPS dimatikan. Itu bukan bukti pelanggaran; hubungi orangnya dulu.',
+      'Titik bertanda (lokasi palsu, loncatan) hanya untuk ditinjau. Tidak ada sanksi otomatis.',
+      'Aplikasi teknisi yang mengirim titik lokasi masuk fase berikutnya.',
+    ],
+    related: [{ label: 'Absensi', href: '/admin/kepegawaian/absensi' }, { label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
+  },
+  {
     path: '/admin/collectors',
     title: 'Kelola Kolektor',
     section: S.management,

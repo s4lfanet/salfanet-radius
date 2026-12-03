@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Pelacakan GPS (Fase 4)
+
+### Web admin
+- **[NEW]** Halaman **Pelacakan**: peta posisi teknisi dan kolektor yang sedang bertugas (online, istirahat, tanpa sinyal), baterai rendah, rute per shift, dan rute riwayat per tanggal. Menyegarkan diri tiap 30 detik
+
+### Backend
+- **[NEW]** Tabel `location_pings` dan `attendance_breaks` (tabel baru saja)
+- **[NEW]** API untuk aplikasi: `GET /api/tracking/status`, `POST /api/tracking/consent` (DELETE mencabut), `POST /api/tracking/ping` (batch titik), `POST /api/tracking/break`
+- Titik hanya disimpan bila profil karyawan bertanda Pelacakan aktif, persetujuan tercatat, absen masuk terbuka, dan tidak sedang istirahat. Selain itu server menjawab alasannya dan tidak menyimpan apa pun
+- Titik bertanda untuk ditinjau: lokasi palsu dan loncatan tidak masuk akal. Tidak ada sanksi otomatis
+- **[NEW]** Cron `tracking_cleanup` menghapus titik mentah lebih dari 90 hari (harian 04:15)
+- Aplikasi teknisi yang mengirim titik menyusul di fase 3
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Absensi (Fase 2)
 
 ### Web admin

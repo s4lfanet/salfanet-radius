@@ -136,3 +136,33 @@ export interface AttendanceListResponse {
   missing: MissingAttendance[];
   summary: Record<string, number>;
 }
+
+export type TrackingStatus = 'ONLINE' | 'OFFLINE' | 'BREAK';
+
+export interface LivePerson {
+  employeeId: string;
+  attendanceId: string;
+  name: string;
+  phone: string | null;
+  employeeType: EmployeeType;
+  shiftName: string | null;
+  checkInAt: string | null;
+  onBreak: boolean;
+  status: TrackingStatus;
+  lastSeenMinutes: number | null;
+  position: { lat: number; lng: number; accuracy: number | null; battery: number | null; flag: string | null; recordedAt: string } | null;
+}
+
+export interface TrailPoint {
+  lat: number;
+  lng: number;
+  accuracy: number | null;
+  battery: number | null;
+  flag: string | null;
+  recordedAt: string;
+}
+
+export interface TrailResponse {
+  points: TrailPoint[];
+  breaks: { startedAt: string; endedAt: string | null }[];
+}

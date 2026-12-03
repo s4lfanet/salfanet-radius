@@ -3314,3 +3314,39 @@ model attendance {
   @@index([status])
   @@map("attendance")
 }
+
+// Titik lokasi selama shift. Hanya dikirim saat absen masuk terbuka, ada persetujuan, dan tidak sedang istirahat.
+// Titik mentah dihapus setelah 90 hari oleh cron tracking_cleanup.
+model locationPing {
+  id           String   @id @default(cuid())
+  employeeId   String   @map("employee_id")
+  attendanceId String   @map("attendance_id")
+  latitude     Float
+  longitude    Float
+  accuracy     Float?
+  speed        Float?
+  battery      Int?
+  isMock       Boolean  @default(false) @map("is_mock")
+  // Penanda untuk ditinjau, mis. JUMP (loncatan tidak masuk akal). Bukan sanksi.
+  flag         String?  @db.VarChar(20)
+  recordedAt   DateTime @map("recorded_at")
+  receivedAt   DateTime @default(now()) @map("received_at")
+
+  @@index([employeeId, recordedAt])
+  @@index([attendanceId, recordedAt])
+  @@index([recordedAt])
+  @@map("location_pings")
+}
+
+// Istirahat dalam giliran siaga 24 jam: pelacakan berhenti selama istirahat berjalan.
+model attendanceBreak {
+  id           String    @id @default(cuid())
+  attendanceId String    @map("attendance_id")
+  employeeId   String    @map("employee_id")
+  startedAt    DateTime  @map("started_at")
+  endedAt      DateTime? @map("ended_at")
+
+  @@index([attendanceId])
+  @@index([employeeId, endedAt])
+  @@map("attendance_breaks")
+}

@@ -336,6 +336,7 @@ const menuGroups: MenuGroup[] = [
           { titleKey: 'nav.employees', href: '/admin/kepegawaian/karyawan', requiredPermission: 'attendance.view' },
           { titleKey: 'nav.shiftSchedule', href: '/admin/kepegawaian/shift', requiredPermission: 'attendance.view' },
           { titleKey: 'nav.attendance', href: '/admin/kepegawaian/absensi', requiredPermission: 'attendance.view' },
+          { titleKey: 'nav.tracking', href: '/admin/kepegawaian/pelacakan', requiredPermission: 'tracking.view' },
         ],
       },
       {
