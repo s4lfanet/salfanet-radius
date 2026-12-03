@@ -3425,10 +3425,60 @@ model payslipLine {
   code      String   @db.VarChar(12)
   label     String   @db.VarChar(120)
   amount    Int
+  // Untuk baris KASBON: id kasbon yang dicicil.
+  refId     String?  @map("ref_id")
   createdAt DateTime @default(now()) @map("created_at")
 
   payslip payslip @relation(fields: [payslipId], references: [id], onDelete: Cascade)
 
   @@index([payslipId])
   @@map("payslip_lines")
+}
+
+// Kasbon (pinjaman di muka). REQUESTED -> APPROVED -> DISBURSED -> SETTLED; atau REJECTED / CANCELLED.
+// Hanya DISBURSED yang dicicil lewat gaji. Aplikasi hanya mencatat; tidak ada uang yang bergerak.
+model cashAdvance {
+  id                 String    @id @default(cuid())
+  employeeId         String    @map("employee_id")
+  employeeName       String    @map("employee_name") @db.VarChar(100)
+  amount             Int
+  installments       Int       @default(1)
+  monthlyInstallment Int       @map("monthly_installment")
+  repaidAmount       Int       @default(0) @map("repaid_amount")
+  reason             String?   @db.VarChar(255)
+  status             String    @default("REQUESTED") @db.VarChar(12)
+  source             String    @default("ADMIN") @db.VarChar(10)
+  requestedBy        String?   @map("requested_by") @db.VarChar(100)
+  requestedAt        DateTime  @default(now()) @map("requested_at")
+  decidedBy          String?   @map("decided_by") @db.VarChar(100)
+  decidedAt          DateTime? @map("decided_at")
+  decisionNote       String?   @map("decision_note") @db.VarChar(255)
+  disbursedAt        DateTime? @map("disbursed_at")
+  settledAt          DateTime? @map("settled_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  repayments cashAdvanceRepayment[]
+
+  @@index([employeeId, status])
+  @@index([status])
+  @@map("cash_advances")
+}
+
+model cashAdvanceRepayment {
+  id        String   @id @default(cuid())
+  advanceId String   @map("advance_id")
+  payslipId String?  @map("payslip_id")
+  amount    Int
+  // PAYROLL: dipotong dari gaji saat periode disetujui. MANUAL: dicatat admin.
+  source    String   @db.VarChar(10)
+  note      String?  @db.VarChar(255)
+  paidAt    DateTime @default(now()) @map("paid_at")
+  createdBy String?  @map("created_by") @db.VarChar(100)
+
+  advance cashAdvance @relation(fields: [advanceId], references: [id], onDelete: Cascade)
+
+  @@unique([advanceId, payslipId])
+  @@index([payslipId])
+  @@map("cash_advance_repayments")
 }

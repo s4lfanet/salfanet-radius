@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Kasbon (Fase 6)
+
+### Web admin
+- **[NEW]** Halaman **Kasbon**: ajukan, setujui atau tolak (alasan wajib), tandai sudah diserahkan, catat bayar tunai, batalkan, dan lihat riwayat cicilan
+
+### Backend
+- **[NEW]** Tabel `cash_advances` dan `cash_advance_repayments`; kolom `ref_id` pada `payslip_lines` (tabel Fase 5 yang belum dirilis)
+- Cicilan kasbon dipotong otomatis di slip saat gaji dihitung, tidak pernah membuat gaji bersih di bawah nol (sisanya dicicil bulan berikutnya), dan dicatat sebagai pembayaran saat periode disetujui, dalam satu transaksi
+- Bila kasbon berubah sejak gaji dihitung, persetujuan periode ditolak sampai dihitung ulang. Satu karyawan satu kasbon berjalan
+- API untuk aplikasi karyawan: `GET` dan `POST /api/cash-advance/me`
+- Hanya mencatat; tidak ada uang yang bergerak
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Gaji (Fase 5)
 
 ### Web admin

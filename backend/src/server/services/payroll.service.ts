@@ -92,3 +92,41 @@ export function totals(lines: Pick<Line, 'kind' | 'amount'>[]) {
   }
   return { grossAmount: gross, deductionAmount: deduction, netAmount: gross - deduction };
 }
+
+// ---------------------------------------------------------------------------
+// Kasbon
+// ---------------------------------------------------------------------------
+
+export const ADVANCE_MAX_INSTALLMENTS = 12;
+
+export interface ActiveAdvance {
+  id: string;
+  amount: number;
+  repaidAmount: number;
+  monthlyInstallment: number;
+}
+
+/** Equal monthly installment, rounded up to whole rupiah. */
+export function installmentOf(amount: number, installments: number): number {
+  return Math.ceil(amount / installments);
+}
+
+/**
+ * Installments to take from one slip. Each advance gives min(monthly installment, still owed),
+ * and the sum never exceeds the pay left after other lines, so a slip never goes negative
+ * because of kasbon. Whatever is not taken stays owed for the next month.
+ */
+export function planKasbon(advances: ActiveAdvance[], netBeforeKasbon: number): { advanceId: string; amount: number }[] {
+  let room = Math.max(0, netBeforeKasbon);
+  const out: { advanceId: string; amount: number }[] = [];
+  for (const a of advances) {
+    const owed = a.amount - a.repaidAmount;
+    if (owed <= 0 || room <= 0) continue;
+    const take = Math.min(a.monthlyInstallment, owed, room);
+    if (take > 0) {
+      out.push({ advanceId: a.id, amount: take });
+      room -= take;
+    }
+  }
+  return out;
+}

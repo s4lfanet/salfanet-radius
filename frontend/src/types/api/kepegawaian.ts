@@ -230,3 +230,33 @@ export interface PayslipRow {
 export interface PayrollPeriodDetail extends Omit<PayrollPeriodSummary, 'payslipCount' | 'totalNet'> {
   payslips: PayslipRow[];
 }
+
+export type AdvanceStatus = 'REQUESTED' | 'APPROVED' | 'REJECTED' | 'DISBURSED' | 'SETTLED' | 'CANCELLED';
+
+export const ADVANCE_STATUS_LABEL: Record<AdvanceStatus, string> = {
+  REQUESTED: 'Diajukan',
+  APPROVED: 'Disetujui',
+  REJECTED: 'Ditolak',
+  DISBURSED: 'Berjalan',
+  SETTLED: 'Lunas',
+  CANCELLED: 'Dibatalkan',
+};
+
+export interface CashAdvanceRow {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  amount: number;
+  installments: number;
+  monthlyInstallment: number;
+  repaidAmount: number;
+  reason: string | null;
+  status: AdvanceStatus;
+  source: 'ADMIN' | 'APP';
+  requestedBy: string | null;
+  requestedAt: string;
+  decidedBy: string | null;
+  decisionNote: string | null;
+  disbursedAt: string | null;
+  repayments: { id: string; amount: number; source: 'PAYROLL' | 'MANUAL'; note: string | null; paidAt: string }[];
+}

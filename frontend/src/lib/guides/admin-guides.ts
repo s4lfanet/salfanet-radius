@@ -1212,6 +1212,25 @@ export const GUIDES: PageGuide[] = [
     related: [{ label: 'Absensi', href: '/admin/kepegawaian/absensi' }, { label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
   },
   {
+    path: '/admin/kepegawaian/kasbon',
+    title: 'Kasbon',
+    section: S.management,
+    summary: 'Catat pengajuan kasbon karyawan, setujui, tandai sudah diserahkan, dan cicil lewat potongan gaji.',
+    steps: [
+      'Klik Ajukan kasbon, pilih karyawan, jumlah, dan lama cicilan (1 sampai 12 bulan). Pengajuan dari aplikasi karyawan juga muncul di sini.',
+      'Setujui atau Tolak (alasan wajib). Setelah uang diserahkan di luar aplikasi, klik Sudah diserahkan.',
+      'Cicilan dipotong otomatis di slip gaji berikutnya dan dicatat sebagai pembayaran saat periode gaji disetujui.',
+      'Bila karyawan membayar tunai, klik Catat bayar. Kasbon menjadi Lunas saat sisanya 0.',
+    ],
+    notes: [
+      'Satu karyawan hanya boleh punya satu kasbon berjalan.',
+      'Potongan kasbon tidak pernah membuat gaji bersih di bawah nol. Sisanya dicicil di bulan berikutnya.',
+      'Aplikasi hanya mencatat. Tidak ada uang yang bergerak dari sini.',
+      'Bila kasbon berubah setelah gaji dihitung (misalnya dibayar tunai), persetujuan periode ditolak sampai Anda klik Hitung ulang.',
+    ],
+    related: [{ label: 'Gaji', href: '/admin/kepegawaian/gaji' }],
+  },
+  {
     path: '/admin/collectors',
     title: 'Kelola Kolektor',
     section: S.management,

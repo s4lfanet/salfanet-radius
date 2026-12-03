@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { auditKepegawaian } from '@/server/services/kepegawaian.service';
-import { calcPayslip, monthRange, totals } from '@/server/services/payroll.service';
+import { calcPayslip, monthRange, planKasbon, totals } from '@/server/services/payroll.service';
 
 /**
  * (Re)calculate slips of a DRAFT period for every active employee who has a salary profile.
@@ -45,13 +45,27 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         });
         await tx.payslipLine.deleteMany({ where: { payslipId: slip.id, code: { not: 'MANUAL' } } });
         if (calc.lines.length) await tx.payslipLine.createMany({ data: calc.lines.map((l) => ({ ...l, payslipId: slip.id })) });
+        type L = { kind: 'EARNING' | 'DEDUCTION'; amount: number };
+        const before = await tx.payslipLine.findMany({ where: { payslipId: slip.id }, select: { kind: true, amount: true } });
+        // Kasbon installments come last and never push the slip below zero.
+        const advances = await tx.cashAdvance.findMany({
+          where: { employeeId: e.id, status: 'DISBURSED' },
+          orderBy: { disbursedAt: 'asc' },
+          select: { id: true, amount: true, repaidAmount: true, monthlyInstallment: true },
+        });
+        const plan = planKasbon(advances, totals(before as L[]).netAmount);
+        if (plan.length) {
+          await tx.payslipLine.createMany({
+            data: plan.map((k) => ({ payslipId: slip.id, kind: 'DEDUCTION', code: 'KASBON', label: 'Cicilan kasbon', amount: k.amount, refId: k.advanceId })),
+          });
+        }
         const all = await tx.payslipLine.findMany({ where: { payslipId: slip.id }, select: { kind: true, amount: true } });
         await tx.payslip.update({
           where: { id: slip.id },
           data: {
             scheduledDays: calc.scheduledDays, presentDays: calc.presentDays, lateMinutes: calc.lateMinutes,
             leaveDays: calc.leaveDays, absentDays: calc.absentDays, unrecordedDays: calc.unrecordedDays,
-            ...totals(all as { kind: 'EARNING' | 'DEDUCTION'; amount: number }[]),
+            ...totals(all as L[]),
           },
         });
         count += 1;
