@@ -73,3 +73,66 @@ export const EMPLOYEE_TYPE_LABEL: Record<EmployeeType, string> = {
   COLLECTOR: 'Kolektor',
   OFFICE: 'Kantor',
 };
+
+export type AttendanceStatus = 'PRESENT' | 'LATE' | 'LEAVE' | 'SICK' | 'ABSENT' | 'OFF';
+
+export const ATTENDANCE_STATUS_LABEL: Record<AttendanceStatus, string> = {
+  PRESENT: 'Hadir',
+  LATE: 'Terlambat',
+  LEAVE: 'Izin',
+  SICK: 'Sakit',
+  ABSENT: 'Alpha',
+  OFF: 'Libur',
+};
+
+export const ATTENDANCE_FLAG_LABEL: Record<string, string> = {
+  MOCK_LOCATION: 'Lokasi palsu',
+  LOW_ACCURACY: 'GPS kurang akurat',
+  NO_LOCATION: 'Tanpa lokasi',
+  OUTSIDE_RADIUS: 'Di luar radius',
+  OUT_MOCK_LOCATION: 'Lokasi palsu (pulang)',
+  OUT_LOW_ACCURACY: 'GPS kurang akurat (pulang)',
+  OUT_NO_LOCATION: 'Tanpa lokasi (pulang)',
+  OUT_OUTSIDE_RADIUS: 'Di luar radius (pulang)',
+};
+
+export interface AttendanceRow {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  employeeType: EmployeeType;
+  workDate: string;
+  shiftName: string | null;
+  scheduledStart: string | null;
+  scheduledEnd: string | null;
+  status: AttendanceStatus;
+  checkInAt: string | null;
+  checkOutAt: string | null;
+  checkInDistance: number | null;
+  checkInPhoto: string | null;
+  checkOutPhoto: string | null;
+  checkInLat: number | null;
+  checkInLng: number | null;
+  lateMinutes: number;
+  earlyLeaveMinutes: number;
+  workMinutes: number;
+  flags: string[] | null;
+  source: 'APP' | 'ADMIN';
+  note: string | null;
+}
+
+export interface MissingAttendance {
+  employeeId: string;
+  employeeName: string;
+  employeeType: EmployeeType;
+  workDate: string;
+  shiftId: string;
+  shiftName: string;
+  shiftTime: string;
+}
+
+export interface AttendanceListResponse {
+  attendance: AttendanceRow[];
+  missing: MissingAttendance[];
+  summary: Record<string, number>;
+}

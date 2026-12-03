@@ -3272,3 +3272,45 @@ model shiftRoster {
   @@index([shiftId])
   @@map("shift_roster")
 }
+
+// Absensi: satu baris per karyawan per tanggal mulai giliran.
+// Jam jadwal disimpan sebagai snapshot supaya perubahan shift tidak mengubah riwayat.
+model attendance {
+  id               String    @id @default(cuid())
+  employeeId       String    @map("employee_id")
+  workDate         DateTime  @map("work_date") @db.Date
+  shiftId          String?   @map("shift_id")
+  shiftName        String?   @map("shift_name") @db.VarChar(100)
+  scheduledStart   DateTime? @map("scheduled_start")
+  scheduledEnd     DateTime? @map("scheduled_end")
+  // PRESENT, LATE, LEAVE, SICK, ABSENT, OFF. Baris tanpa absen masuk hanya dibuat admin.
+  status           String    @default("PRESENT") @db.VarChar(20)
+  checkInAt        DateTime? @map("check_in_at")
+  checkInLat       Float?    @map("check_in_lat")
+  checkInLng       Float?    @map("check_in_lng")
+  checkInAccuracy  Float?    @map("check_in_accuracy")
+  checkInDistance  Int?      @map("check_in_distance")
+  checkInPhoto     String?   @map("check_in_photo") @db.VarChar(255)
+  checkOutAt       DateTime? @map("check_out_at")
+  checkOutLat      Float?    @map("check_out_lat")
+  checkOutLng      Float?    @map("check_out_lng")
+  checkOutAccuracy Float?    @map("check_out_accuracy")
+  checkOutDistance Int?      @map("check_out_distance")
+  checkOutPhoto    String?   @map("check_out_photo") @db.VarChar(255)
+  lateMinutes      Int       @default(0) @map("late_minutes")
+  earlyLeaveMinutes Int      @default(0) @map("early_leave_minutes")
+  workMinutes      Int       @default(0) @map("work_minutes")
+  // Penanda untuk ditinjau admin (lokasi palsu, di luar radius, dll). Hanya penanda, tidak memotong apa pun.
+  flags            Json?
+  source           String    @default("APP") @db.VarChar(10)
+  note             String?   @db.Text
+  correctedBy      String?   @map("corrected_by") @db.VarChar(100)
+  correctedAt      DateTime? @map("corrected_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@unique([employeeId, workDate])
+  @@index([workDate])
+  @@index([status])
+  @@map("attendance")
+}

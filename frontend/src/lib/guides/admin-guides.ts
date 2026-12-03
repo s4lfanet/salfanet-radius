@@ -1147,12 +1147,30 @@ export const GUIDES: PageGuide[] = [
       'Tab Jadwal: centang karyawan, pilih shift, rentang tanggal, dan hari, lalu klik Terapkan jadwal. Pilih "Kosongkan jadwal" untuk menghapus.',
     ],
     notes: [
-      'Toleransi terlambat dan pulang cepat hanya menjadi penanda; status hadir tidak berubah.',
+      'Toleransi dipakai saat absen: masuk lewat jam mulai ditambah toleransi berstatus Terlambat. Itu hanya penanda, tidak ada potongan otomatis.',
       'Shift atau lokasi yang sudah dipakai tidak bisa dihapus, hanya dinonaktifkan.',
       'Radius sebaiknya diberi ruang lebih (misalnya 100 meter) karena GPS di dalam gedung kurang akurat.',
       'Menjadwalkan ulang tanggal yang sudah punya jadwal akan menggantinya. Rentang maksimal 62 hari sekali terapkan.',
     ],
     related: [{ label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
+  },
+  {
+    path: '/admin/kepegawaian/absensi',
+    title: 'Absensi',
+    section: S.management,
+    summary: 'Rekap absen masuk dan pulang teknisi, kolektor, dan karyawan kantor, lengkap dengan foto, lokasi, dan koreksi oleh admin.',
+    steps: [
+      'Pilih rentang tanggal dan jenis karyawan. Kartu di atas menghitung hadir, terlambat, izin/sakit, alpha, dan yang belum absen.',
+      'Buka ikon foto atau pin lokasi pada baris untuk melihat bukti absen. Angka meter adalah jarak dari titik lokasi kerja.',
+      'Bagian "Terjadwal tetapi belum absen" menampilkan orang yang punya jadwal tanpa catatan. Klik Catat untuk mengisi izin, sakit, atau alpha.',
+      'Klik ikon pensil untuk mengoreksi status atau jam. Catatan wajib diisi, dan nilai sebelumnya tersimpan di log aktivitas.',
+    ],
+    notes: [
+      'Absen dilakukan dari aplikasi teknisi atau kolektor. Aplikasi itu masuk fase berikutnya, jadi sementara halaman ini baru terisi dari catatan admin.',
+      'Penanda (lokasi palsu, di luar radius, GPS kurang akurat) hanya untuk ditinjau. Tidak ada potongan otomatis.',
+      'Shift yang melewati tengah malam dicatat pada tanggal mulai giliran.',
+    ],
+    related: [{ label: 'Shift & Jadwal', href: '/admin/kepegawaian/shift' }, { label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
   },
   {
     path: '/admin/collectors',

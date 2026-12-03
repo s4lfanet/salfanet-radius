@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Absensi (Fase 2)
+
+### Web admin
+- **[NEW]** Halaman **Absensi**: rekap harian atau rentang tanggal, kartu ringkasan, foto dan lokasi absen, daftar yang terjadwal tetapi belum absen, serta koreksi dan pencatatan izin/sakit/alpha oleh admin (catatan wajib, nilai lama masuk log aktivitas)
+
+### Backend
+- **[NEW]** Tabel `attendance` (tabel baru saja)
+- **[NEW]** API absen untuk teknisi dan kolektor: `GET /api/attendance/me`, `POST /api/attendance/me/check-in`, `POST /api/attendance/me/check-out`. Mendukung shift lintas tengah malam dan siaga 24 jam, jendela absen, toleransi telat, radius lokasi, dan foto selfie
+- Penanda untuk ditinjau (lokasi palsu, di luar radius, GPS kurang akurat). Tidak ada potongan otomatis
+- Aplikasi teknisi dan kolektor yang memanggil API ini menyusul di fase 3
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Fondasi (Fase 1)
 
 ### Web admin

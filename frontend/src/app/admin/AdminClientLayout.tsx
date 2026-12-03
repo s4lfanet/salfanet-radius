@@ -335,6 +335,7 @@ const menuGroups: MenuGroup[] = [
         children: [
           { titleKey: 'nav.employees', href: '/admin/kepegawaian/karyawan', requiredPermission: 'attendance.view' },
           { titleKey: 'nav.shiftSchedule', href: '/admin/kepegawaian/shift', requiredPermission: 'attendance.view' },
+          { titleKey: 'nav.attendance', href: '/admin/kepegawaian/absensi', requiredPermission: 'attendance.view' },
         ],
       },
       {
