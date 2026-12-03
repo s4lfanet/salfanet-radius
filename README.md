@@ -1128,118 +1128,74 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
-### vBelum dirilis — Kepegawaian: Fondasi (Fase 1)
+### vBelum dirilis — Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
 
 ### Web admin
-- **[NEW]** Menu **Kepegawaian** berisi halaman **Karyawan** (profil teknisi, kolektor, dan staf kantor) dan **Shift & Jadwal** (shift, jadwal harian, lokasi kerja)
-- **[NEW]** Shift mendukung siaga 24 jam, lintas tengah malam, toleransi telat/pulang cepat, wajib foto, dan wajib berada di lokasi kerja
-- Absensi, pelacakan GPS, gaji, dan kasbon belum aktif; dikerjakan di fase berikutnya
-
-### Backend
-- **[NEW]** Tabel baru: `employees`, `tracking_consents`, `work_locations`, `work_shifts`, `shift_roster`. Tidak ada tabel lama yang diubah
-- **[NEW]** Izin baru: lihat/kelola absensi, lihat pelacakan, lihat/kelola/setujui gaji. Server lama mendapat izin ini lewat `sync-permissions.ts` yang dijalankan deploy dan updater
-
-### vBelum dirilis — Nada Notifikasi Aplikasi
+- **[NEW]** Halaman **Laporan Absensi** (`/admin/kepegawaian/laporan`): rekap bulanan per karyawan (hadir, terlambat, izin, sakit, alpa, belum tercatat, jam kerja, jumlah ditandai) dengan filter jenis dan unduh CSV. Hanya membaca data
+- **[NEW]** `GET /api/admin/attendance/report?month=YYYY-MM` (izin `attendance.view`)
 
 ### Aplikasi Android
-- **[NEW]** Aplikasi admin, pelanggan, kolektor, dan agen memakai nada notifikasi sendiri yang pendek (sekitar 0,7 detik) dan tidak lagi mengikuti nada bawaan HP
-- **[CHANGE]** Channel notifikasi dipindah ke `salfanet_*_v2`, karena nada channel Android tidak bisa diubah setelah dibuat. Channel lama dihapus saat aplikasi dibuka. Server mengirim push ke channel baru; aplikasi lama tetap menerima lewat channel bawaan manifest-nya
-- Versi: admin 1.0.59+60, kolektor 1.4.15+24, agen 1.4.9+17, pelanggan 1.2.8+33
-
-### v5.51.0 — 2026-11-30 - Installer Terpisah untuk Debian 12 dan 13
-
-### Installer Debian
-- **[NEW]** `vps-installer-debian.sh` untuk Debian 12 dan 13, memakai MariaDB. Installer Ubuntu tidak diganti. Langkah yang berbeda ada di `frontend/vps-install/debian/`; sisanya dipakai bersama
-- **[NEW]** Menjalankan ulang installer Debian tidak menghapus database: database yang ada dibackup ke `/root/` lalu dipakai terus. Bila backup gagal, instalasi berhenti
-- **[FIX]** Instalasi di Debian selalu gagal karena paket `mysql-server` tidak ada di Debian. Di Debian 13, paket `software-properties-common` dan `ntpdate` juga tidak ada, sehingga seluruh paket dasar batal terpasang tanpa menghentikan installer
-- **[FIX]** fail2ban di Debian diarahkan ke journal systemd karena `/var/log/auth.log` tidak ada
-- **[CHANGE]** `vps-installer.sh` yang dijalankan di Debian kini langsung berhenti dan menunjuk ke installer Debian
-
-### Perbaikan aplikasi
-- **[FIX]** Setujui dan tolak top-up memakai `JSON_UNQUOTE`, agar pemeriksaan status juga benar di MariaDB
+- **[NEW]** Aplikasi **Kolektor 1.5.0**: menu **Absensi** (absen masuk dan pulang dengan selfie dan lokasi, istirahat, persetujuan pelacakan) dan pelacakan lokasi selama shift, memakai API yang sama dengan aplikasi teknisi. Ada juga menu untuk mencabut persetujuan dan mengizinkan berjalan di latar belakang
+- **[NEW]** Aplikasi **Teknisi 1.2.0** setara portal web: Beranda, Absen, Tiket (dengan foto di balasan), Pelanggan (cari, detail, telepon, WhatsApp, navigasi, simpan lokasi dari GPS), Menu berisi Jaringan (online/offline/terisolir), Daftar pelanggan baru (foto KTP dan instalasi, GPS), Tugas cabut ONT, Perangkat ONT GenieACS (reboot, ganti Wi-Fi), Profil, Notifikasi
+- **[NEW]** Push notification (FCM) untuk aplikasi teknisi, dengan cadangan polling bila server belum memakai Firebase. Tabel baru `technician_push_tokens` (hanya tabel, aman untuk `db push`); paket `id.my.salfa.technician_app` ikut dibaca dari google-services.json di Download APK
+- Manifest kolektor dan teknisi kini mendeklarasikan akses telepon, tautan https, dan peta untuk tombol Telepon, WhatsApp, dan Navigasi
+- (rincian awal) Aplikasi **Teknisi 1.1.0**: tab **Tiket** (milik saya atau semua yang tersedia), ambil tiket, ubah status, balas dan catatan internal. Memakai API tiket teknisi yang sudah ada
 
 ### Hal yang perlu diketahui
-- **Installer Debian belum pernah dijalankan di server Debian sungguhan.** Yang sudah diperiksa hanya sintaks skrip, nama paket di Debian 12 dan 13, dan urutan pemanggilan langkahnya. Aplikasi di MariaDB dan login PPPoE lewat FreeRADIUS belum diuji. Coba di server kosong dulu
-- Debian 11 ke bawah tidak didukung
-- Installer Ubuntu masih menghapus database bila dijalankan ulang di server yang sudah terpasang
-- `vps-uninstaller.sh` belum menghapus paket MariaDB
+- Ganti password belum ada di aplikasi teknisi (endpoint profil hanya mengubah password akun admin-teknisi)
+- Detail dan aksi GenieACS untuk akun teknisi biasa meminta routerId/areaId di server (perilaku lama, sama dengan portal web)
+- Kode Flutter hanya diverifikasi lewat build CI, belum diuji di HP
 
-### Catatan Pembaruan
-- Tidak ada perubahan skema. Naikkan versi: root, backend, frontend ke 5.51.0
+### vBelum dirilis — Kepegawaian: Aplikasi Teknisi (Fase 3)
 
-### v5.50.0 — 2026-11-30 - Prorata Tagihan Pertama untuk Pelanggan Baru, Prabayar dan Pascabayar
+### Aplikasi Android
+- **[NEW]** Aplikasi native **Salfanet Teknisi** (`mobile/technician_app`, paket `id.my.salfa.technician_app`), versi 1.0.0+1: absen masuk dan pulang dengan selfie dan lokasi, istirahat, riwayat absen, kasbon (lihat dan ajukan), dan akun
+- **[NEW]** Pelacakan lokasi selama shift lewat layanan latar depan dengan notifikasi tetap. Berjalan hanya bila server mengizinkan (persetujuan, absen masuk terbuka, tidak istirahat). Titik yang belum terkirim disimpan lokal dan dikirim ulang
+- Tiket, pelanggan, dan ONT masih di portal web teknisi (tahap 2). Push notification belum ada di versi ini
 
-### Prorata tagihan pertama
-- **[NEW]** Saat pendaftaran pelanggan baru ada saklar **Hitung prorata**, untuk prabayar dan pascabayar. Menyala: pelanggan hanya ditagih sampai tanggal tagihannya, dan tagihan berikutnya jatuh tempo tiap bulan di tanggal itu. Mati: ditagih satu paket penuh. Ada di web (persetujuan pendaftaran dan tambah pelanggan) dan di aplikasi admin (persetujuan pendaftaran dan tambah pelanggan)
-- **[NEW]** Rincian jumlah tampil sebelum disimpan: harga paket, jumlah hari yang ditagih, biaya pemasangan, PPN, total, dan tanggal masa aktif berakhir. Angkanya dihitung server, jadi sama dengan yang ditagihkan (`POST /api/billing/first-invoice-preview`)
-- **[NEW]** Prorata prabayar menyelaraskan perpanjangan ke satu tanggal tetap tiap bulan. Hanya untuk paket berdurasi 1 bulan; paket berdurasi hari, jam, atau lebih dari 1 bulan ditagih penuh, dan layar menjelaskan alasannya
-- **[NEW]** Tagihan hasil prorata diberi catatan, misalnya "Prorata 2026-11-20 s/d 2026-12-05: 15 dari 30 hari", agar jumlahnya bisa ditelusuri
-
-### Cara menghitung
-- Jumlah = harga paket setelah diskon × hari yang tersisa ÷ hari dalam siklus yang dipotong tanggal tagihan. Siklusnya dihitung dari tanggal tagihan ke tanggal tagihan (5 Nov ke 5 Des = 30 hari), bukan bulan kalender saat mendaftar. Sebelumnya dibagi jumlah hari di bulan pendaftaran
-- Daftar tepat di tanggal tagihan: satu siklus penuh, tanpa prorata
-- Tanggal tagihan yang tidak ada di bulan itu (31 di bulan April) jatuh di hari terakhir bulan itu
-- Dibulatkan ke atas ke Rp 100 supaya mudah ditagih tunai, dan tidak pernah melebihi harga paket. Sebelumnya dibulatkan ke rupiah
-- Biaya pemasangan tidak diprorata. PPN dihitung dari jumlah prorata ditambah biaya pemasangan
-- **Sisa kurang dari 7 hari** sebelum tanggal tagihan: tagihan pertama sekaligus mencakup satu bulan penuh berikutnya. Tanpa ini, pelanggan yang daftar 3 hari sebelum tanggal tagihan menerima tagihan 3 hari lalu tagihan penuh beberapa hari kemudian
-
-### Perbaikan
-- **[FIX]** Masa aktif pelanggan pascabayar dari persetujuan pendaftaran tidak sama dengan periode yang ditagih. Daftar tanggal 2 dengan tanggal tagihan 5: tagihan prorata hanya 3 hari, tetapi masa aktif diset ke 5 bulan depan. Kini tanggal expired dan periode tagihan selalu dari satu perhitungan
-- **[FIX]** Daftar tanggal 31 Januari menghasilkan expired 5 Maret, melewati Februari, karena penambahan bulan meluber. Kini 5 Februari (tanpa prorata) atau 5 Maret setelah digabung dengan siklus berikutnya (prorata)
-- **[FIX]** Pelanggan baru yang sudah mendapat tagihan pertama tidak lagi bisa menerima tagihan bulanan penuh yang jatuh tempo sebelum tanggal ia mendaftar. Menurut kode, cron hanya menghitung tagihan `MONTHLY` dan `RENEWAL` saat mencegah duplikat, sehingga tagihan pertama bertipe `INSTALLATION` tidak dianggap dan tagihan bulan berjalan bisa dibuat lagi dengan jatuh tempo yang sudah lewat. Ini belum diamati di produksi. Pelanggan tanpa tagihan pertama tetap ditagih seperti biasa
-- **[FIX]** Kolektor yang menandai lunas tagihan bulanan pertama pelanggan baru bisa gagal dengan galat server: data pelanggan yang dimuat tidak menyertakan `createdAt`, padahal dibaca saat memeriksa tagihan pertama
-- **[FIX]** Registrasi pelanggan oleh teknisi (menunggu persetujuan admin) tidak lagi dipersingkat masa aktifnya oleh pilihan prorata, karena jalur itu tidak membuat tagihan
-- **[CHANGE]** Perhitungan tagihan pertama yang tadinya ada di tiga tempat (persetujuan pendaftaran, tambah pelanggan, impor massal) dan satu di formulir web kini satu: `first-period-quote.ts`. Formulir web tidak lagi punya salinan rumus sendiri
+### Server dan CI
+- **[NEW]** Target `technician` pada layanan rilis APK (Download APK), dan artifact `salfanet-technician` di workflow build
+- `GET /api/attendance/me` kini juga memberi aturan shift yang sedang berjalan dan status istirahat
 
 ### Hal yang perlu diketahui
-- **Belum diuji dengan database dan perangkat sungguhan.** Perhitungannya diuji 74 kasus (`tests/first-period-quote.test.ts`), termasuk pergantian tahun, tanggal tagihan 31, selisih zona waktu, dan tanggal daftar mundur. Rute persetujuan, rute tambah pelanggan, cron, dan tampilan web serta aplikasi hanya diperiksa tipenya dan dianalisis, belum dijalankan
-- **Bawaan tidak berubah untuk klien lama.** Persetujuan pendaftaran tanpa isian `prorate` tetap memprorata pascabayar dan menagih prabayar penuh. Hanya hasilnya yang berbeda: pembulatan Rp 100, siklus yang dipotong tanggal tagihan, dan masa aktif yang kini sama dengan periode tagihan
-- Tanggal daftar mundur di tambah pelanggan ditagih dari tanggal itu selama masa aktifnya masih berjalan; bila tidak, ditagih dari hari ini
-- Prabayar dengan Tanggal Expired yang diisi manual ditagih penuh dan prorata diabaikan
-- Impor massal tetap memakai tanggal expired dari berkas dan hanya memprorata pascabayar. Rumus jumlahnya kini sama dengan jalur lain
-- Pendaftaran lewat portal teknisi tidak membuat tagihan. Tagihan pertamanya dibuat setelah admin menyetujui, oleh cron bulanan seperti sebelumnya
-- Batas 7 hari tidak bisa diatur dari pengaturan. Ubah `MIN_FIRST_PERIOD_DAYS` di `first-period-quote.ts` bila perlu
-- Dua tes lama gagal sebelum perubahan ini dan tidak terkait: `tests/timezone.test.ts` menguji perilaku `nowWIB()` yang lama, dan `tests/cron-timezone-hardening.test.ts` gagal memuat modul
+Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terpisah dari APK WebView teknisi lama (`net.salfanet.technician`).
 
-### Catatan Pembaruan
-- Tidak ada perubahan skema. Aplikasi admin 1.0.53. Naikkan versi: root, backend, frontend ke 5.50.0
+### vBelum dirilis — Kepegawaian: Kasbon (Fase 6)
 
-### v5.49.0 — 2026-11-27 - Aplikasi Android Agen, Cetak Voucher dari HP, dan Perbaikan Notifikasi
+### Web admin
+- **[NEW]** Halaman **Kasbon**: ajukan, setujui atau tolak (alasan wajib), tandai sudah diserahkan, catat bayar tunai, batalkan, dan lihat riwayat cicilan
 
-### Aplikasi agen (baru, `mobile/agent_app`, paket `id.my.salfa.agent_app`)
-- **[NEW]** Aplikasi Android native untuk agen voucher, pendamping portal web `/agent`. Masuk dengan nomor HP dan kode OTP WhatsApp. Memperbarui dirinya dari APK yang terbit di rilis `apk-latest` (target `agent`)
-- **[NEW]** Ringkasan: saldo, penjualan, dan komisi per periode, stok voucher, akses cepat, deposit terakhir, dan banner promo yang sama dengan aplikasi pelanggan
-- **[NEW]** Voucher: tab status (Semua, Menunggu, Terjual, Aktif, Expired), pencarian kode, saring per paket, detail lengkap (password, masa aktif, kecepatan, kuota), salin, bagikan, dan kirim ke WhatsApp pembeli
-- **[NEW]** Buat voucher setara form admin: tipe voucher (username sama atau beda dengan password), tujuh jenis kode, awalan, panjang kode, dan total biaya yang memperingatkan saat saldo kurang. Hasilnya menampilkan batch, paket, harga, masa aktif, kecepatan, kuota, router, saldo dipotong, dan saldo sekarang
-- **[NEW]** Cetak voucher dari HP mengikuti desain voucher yang dibuat admin: A4 lewat printer biasa atau PDF, dan thermal Bluetooth 58 atau 80 mm, baik sebagai gambar bertema admin maupun teks polos. Printer dipilih dari daftar perangkat yang sudah dipasangkan, dengan dialog penjelasan bila Bluetooth mati, izin ditolak, atau belum ada printer
-- **[NEW]** Isi saldo lewat payment gateway atau transfer manual dengan bukti, tiket bantuan lengkap dengan foto dan balasan, sesi aktif, dan notifikasi
-- **[NEW]** Notifikasi push Firebase ke aplikasi agen. Token perangkat disimpan di tabel baru `agent_push_tokens`
-- **[CHANGE]** Tampilan dirapikan: palet petrol dan amber, tab bergaris bawah tanpa geser, kartu voucher bergaris status, ukuran huruf lebih kecil, dan skala huruf sistem dibatasi
+### Backend
+- **[NEW]** Tabel `cash_advances` dan `cash_advance_repayments`; kolom `ref_id` pada `payslip_lines` (tabel Fase 5 yang belum dirilis)
+- Cicilan kasbon dipotong otomatis di slip saat gaji dihitung, tidak pernah membuat gaji bersih di bawah nol (sisanya dicicil bulan berikutnya), dan dicatat sebagai pembayaran saat periode disetujui, dalam satu transaksi
+- Bila kasbon berubah sejak gaji dihitung, persetujuan periode ditolak sampai dihitung ulang. Satu karyawan satu kasbon berjalan
+- API untuk aplikasi karyawan: `GET` dan `POST /api/cash-advance/me`
+- Hanya mencatat; tidak ada uang yang bergerak
 
-### Notifikasi agen dan admin
-- **[FIX]** Balasan tiket dari agen sekarang masuk ke notifikasi admin dan teknisi
-- **[FIX]** Balasan admin pada tiket agen sekarang sampai ke agen lewat notifikasi aplikasi dan push. Sebelumnya salah diarahkan ke WhatsApp pelanggan. Tiket agen yang diselesaikan atau ditutup juga memberi tahu agen
-- **[NEW]** Endpoint agen baru: `GET /api/agent/voucher-templates`, `POST /api/agent/vouchers/print-html`, dan unggah foto tiket. `POST /api/agent/generate-voucher` menerima `voucherType` dan mengembalikan detail voucher, paket, batch, dan router
+### vBelum dirilis — Kepegawaian: Gaji (Fase 5)
 
-### Web
-- **[NEW]** Halaman Download APK: status push Firebase kini menampilkan aplikasi agen, dan daftar aplikasi di `google-services.json` memakai nama yang benar (kolektor, agen)
-- **[NEW]** Portal agen web: tab status voucher dan cetak termal 58 mm
-- **[NEW]** Paket: penanda **Sembunyikan dari pelanggan**, dan harga paket tampil termasuk PPN
-- **[NEW]** QRIS Mandiri: waktu tunggu 60 menit. Admin bisa mencocokkan, memproses ulang, atau mengabaikan notifikasi QRIS yang tidak cocok
-- **[NEW]** Pengaturan Perusahaan: URL speedtest server sendiri, yang dibuka dari portal pelanggan
-- **[CHANGE]** Mode terang di portal web dan APK pelanggan lebih soft
+### Web admin
+- **[NEW]** Halaman **Gaji**: komponen gaji per karyawan (gaji pokok, tunjangan, uang makan dan transport per hari hadir, potongan alpha dan telat), periode bulanan, hitung gaji dari absensi, rincian slip, baris manual (bonus, BPJS, pajak), setujui, tandai dibayar, dan ekspor CSV
 
-### Perbaikan
-- **[FIX]** Pembayaran pertama pelanggan baru tidak lagi memberi masa aktif dua periode, dan tagihan pertama tidak lagi dibuat otomatis saat admin menambah pelanggan
-- **[FIX]** Portal teknisi memakai satu definisi online, offline, dan isolir, dengan data pelanggan lengkap read-only
-- **[FIX]** Endpoint tulis yang hanya butuh izin `.view` ditutup, dan APK admin menyembunyikan aksi ubah untuk akun read-only
-- **[FIX]** WhatsApp kolektor mengisi tagihan dan nama pelanggan otomatis, dan OTP memakai nama perusahaan dari pengaturan
-- **[FIX]** Pembaruan tidak lagi menyimpan backup source, serta membersihkan cache build dan backup lama
+### Backend
+- **[NEW]** Tabel `salary_profiles`, `payroll_periods`, `payslips`, `payslip_lines` (tabel baru saja). Uang bilangan bulat rupiah
+- Potongan alpha dan telat bernilai 0 bawaan, jadi tidak ada potongan otomatis. Hari terjadwal tanpa catatan absen hanya diberi tanda
+- Hitung ulang hanya untuk periode Draf dan mempertahankan baris manual. Setujui dan bayar memakai penjaga status di query update. Periode yang disetujui terkunci
+- Hanya mencatat status. Tidak ada transfer uang yang dijalankan
+- Izin: `payroll.view`, `payroll.manage`, `payroll.approve` (sudah ada dari fase 1)
 
-### Catatan Pembaruan
-- Ada perubahan skema: tabel `agent_push_tokens`, kolom `speedtestUrl` pada pengaturan perusahaan, dan kolom `hiddenFromPublic` pada paket. Jalankan `npx prisma db push` bila tidak memakai skrip pembaruan
-- Agar push ke aplikasi agen jalan: daftarkan `id.my.salfa.agent_app` di project Firebase, unduh ulang `google-services.json`, lalu unggah di **Admin → Download APK → Notifikasi Push**
-- Versi aplikasi: agen 1.4.2, admin 1.0.49, pelanggan 1.1.20, kolektor 1.4.6. Naikkan versi: root, backend, frontend ke 5.49.0
+### vBelum dirilis — Kepegawaian: Pelacakan GPS (Fase 4)
+
+### Web admin
+- **[NEW]** Halaman **Pelacakan**: peta posisi teknisi dan kolektor yang sedang bertugas (online, istirahat, tanpa sinyal), baterai rendah, rute per shift, dan rute riwayat per tanggal. Menyegarkan diri tiap 30 detik
+
+### Backend
+- **[NEW]** Tabel `location_pings` dan `attendance_breaks` (tabel baru saja)
+- **[NEW]** API untuk aplikasi: `GET /api/tracking/status`, `POST /api/tracking/consent` (DELETE mencabut), `POST /api/tracking/ping` (batch titik), `POST /api/tracking/break`
+- Titik hanya disimpan bila profil karyawan bertanda Pelacakan aktif, persetujuan tercatat, absen masuk terbuka, dan tidak sedang istirahat. Selain itu server menjawab alasannya dan tidak menyimpan apa pun
+- Titik bertanda untuk ditinjau: lokasi palsu dan loncatan tidak masuk akal. Tidak ada sanksi otomatis
+- **[NEW]** Cron `tracking_cleanup` menghapus titik mentah lebih dari 90 hari (harian 04:15)
+- Aplikasi teknisi yang mengirim titik menyusul di fase 3
 
 <!-- AUTO-CHANGELOG:END -->
 
