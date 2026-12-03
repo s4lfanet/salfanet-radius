@@ -1,90 +1,41 @@
-# Salfanet Admin App
+# Salfanet Teknisi (technician_app)
 
-Native Flutter (Android) app for Salfanet staff: a mobile counterpart to the
-`frontend/src/app/admin/*` web panel, using the same admin API
-(`backend/src/app/api/*`, gated by `requirePermission()`).
+Aplikasi Android native untuk teknisi lapangan. Paket `id.my.salfa.technician_app`. Dibuat dari kerangka
+`collector_app` (login, tema, pembaruan aplikasi) dengan layar kepegawaian.
 
-## Scope
+## Isi versi 1
 
-Daily operational work, not the whole web panel:
+- **Absen:** shift hari ini, absen masuk dan pulang dengan selfie dan lokasi, istirahat, status pelacakan.
+- **Riwayat:** 14 catatan absen terakhir.
+- **Kasbon:** riwayat, sisa cicilan, dan pengajuan kasbon.
+- **Akun:** profil, tema, izin latar belakang, cabut persetujuan pelacakan, cek pembaruan, keluar.
 
-- **Tabs:** Dashboard (what needs attention today), Pelanggan (PPPoE list + full
-  detail with invoice/session history and isolir/aktifkan/stop/tandai lunas),
-  Tagihan (invoices, mark paid, reminders, share payment link), Lainnya.
-- **Lainnya:** Registrasi, Persetujuan, Permintaan Suspend, Tiket Bantuan,
-  Pembayaran Manual, Bukti Pembayaran Kolektor, Setoran Kolektor, Top Up Saldo,
-  Keuangan, Referral, Voucher Hotspot, Agent, Deposit Agent, Sesi Online,
-  Router/NAS, Status OLT, Alert OLT, Penarikan ONT, Broadcast Notifikasi,
-  Notifikasi, Staf & Tim, Teknisi Lapangan, Log Aktivitas, Profil & Pengaturan.
+Tiket, pelanggan, dan ONT masih lewat portal web teknisi. Itu masuk tahap 2.
 
-Left on the web on purpose (desktop/NOC tooling): GenieACS/TR-069, raw
-FreeRADIUS config/radtest/backup, fiber GIS maps, database admin, cron editor,
-VPN config, system update, Cloudflare tunnel, and account/permission editing.
+## Pelacakan lokasi
 
-## Authentication — same session as the web panel
+Server yang memutuskan kapan pelacakan berjalan (`GET /api/tracking/status`): profil karyawan bertanda
+Pelacakan aktif, persetujuan sudah diberikan, absen masuk terbuka, dan tidak sedang istirahat. Selama itu aplikasi
+menjalankan layanan latar depan (`geolocator`) dengan notifikasi tetap, mengirim titik tiap sekitar 60 detik ke
+`POST /api/tracking/ping` dalam batch, dan menyimpan titik yang belum terkirim di berkas lokal sampai berhasil.
 
-The admin API authenticates through NextAuth v4 (JWT in an httpOnly cookie);
-there is no Bearer-token path into `requirePermission()`. Instead of changing
-that shared middleware, `lib/core/api/api_client.dart` replays the browser
-flow `signIn('credentials')` performs (`/api/admin/auth/pre-login` → CSRF →
-`/api/auth/callback/credentials` → `/api/auth/session`) and keeps the session
-cookie in a persisted cookie jar. TOTP 2FA is supported. Each staff member's
-existing web permissions apply unchanged; a screen they can't access shows
-"Akses ditolak".
+Batas yang diketahui:
 
-## Server URL — not a single-tenant app
+- Bila aplikasi dimatikan paksa dari daftar aplikasi, sebagian HP menghentikan layanan. Teknisi diminta tidak menutup
+  paksa dan mengizinkan aplikasi berjalan di latar belakang (Akun, "Izinkan berjalan di latar belakang").
+- Titik tidak dikirim saat tidak ada sinyal; semuanya dikirim begitu tersambung lagi (maksimal 2000 titik tertahan).
 
-Every Salfanet Radius install runs on its own domain. The app defaults to
-`https://radius.salfa.my.id`; the login screen's server link opens
-`lib/features/auth/server_settings_screen.dart` to point it at any other
-install (checked against `/api/public/company`, persisted in
-`flutter_secure_storage`).
+## API yang dipakai
 
-## Running
+`/api/technician/auth/*`, `/api/attendance/me` (+ `check-in`, `check-out`), `/api/tracking/*`
+(`status`, `consent`, `ping`, `break`), `/api/cash-advance/me`, `/api/public/apk-releases`.
+
+## Build
 
 ```
+cd mobile/technician_app
 flutter pub get
-flutter run
+flutter build apk --release --split-per-abi --dart-define=API_BASE_URL=https://domain-anda
 ```
 
-Point the default at a local backend:
-
-```
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3001
-```
-
-## Design
-
-Direction and rules are in [DESIGN.md](DESIGN.md). All screens are built from the shared
-widgets in `lib/core/widgets/` and the tokens in `lib/core/theme/app_theme.dart`;
-light and dark themes share one builder, and staff can pick Terang / Gelap /
-Ikuti HP under Profil & Pengaturan.
-
-## Tests
-
-```
-flutter test
-```
-
-`test/layout_test.dart` renders the shared widgets with worst-case content at
-320dp and 360dp in both themes (with the real bundled font) and fails on any
-overflow; it also guards the filter-chip contrast regression.
-
-## Add / edit / delete (CRUD)
-
-Every web admin mutation has an app counterpart. Most modules are declared,
-not hand-built:
-
-- `lib/core/forms/` — `FieldSpec` + `FormScreen` / `SettingsFormScreen`.
-  Blank text/select fields are sent as `""` (what the web sends, and what the
-  backend's zod `.optional()` schemas accept), blank numbers as `null`, blank
-  dates are omitted. `omitWhenEmpty` for "leave unchanged" passwords.
-- `lib/core/crud/` — `CrudConfig` + `CrudListScreen` (search, filters, FAB
-  add, detail sheet with Edit/Hapus, row actions, long-press bulk actions)
-  and `Lookups` for dropdown data (routers, areas, packages, …).
-- `lib/features/resources/*_resources.dart` — one config per web page,
-  grouped by domain (pppoe, hotspot, team, messaging, settings, network, olt,
-  radius, genieacs).
-
-To add a module: write a `CrudConfig` (or `SettingsFormScreen`) against the
-route's real contract, then add an `_Entry` in `more_menu_screen.dart`.
+CI membangunnya bersama aplikasi lain (artifact `salfanet-technician`). Push notification belum ada di versi 1.

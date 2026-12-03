@@ -8,7 +8,7 @@ sendiri. Ada dua jenis APK dengan cara build yang berbeda:
 |---|---|---|
 | WebView portal (admin, customer, technician, agent) | Server VPS, dari **Admin → Download APK** | Java 17 + Android SDK di VPS (bagian A) |
 | QRIS Listener (HP kasir) | Server VPS, dari **Admin → Payment Gateway → tab QRIS Mandiri** | Sama dengan di atas (bagian A) |
-| Native Flutter (`mobile/admin_app`, `customer_app`, `collector_app`, `agent_app`) | PC/laptop atau GitHub Actions, **bukan VPS** | Flutter, keystore (bagian B). Firebase opsional — diatur di server, bukan di APK |
+| Native Flutter (`mobile/admin_app`, `customer_app`, `collector_app`, `agent_app`, `technician_app`) | PC/laptop atau GitHub Actions, **bukan VPS** | Flutter, keystore (bagian B). Firebase opsional — diatur di server, bukan di APK |
 
 ---
 
@@ -43,7 +43,7 @@ Build berjalan 2–5 menit dan memakai RAM cukup besar. Di VPS dengan RAM kecil
 
 ---
 
-## B. APK native (admin_app, customer_app, collector_app, agent_app)
+## B. APK native (admin_app, customer_app, collector_app, agent_app, technician_app)
 
 Keempat aplikasi native ada di `mobile/admin_app`, `mobile/customer_app`,
 `mobile/collector_app`, dan `mobile/agent_app` (Flutter). File `key.properties` dan keystore **tidak disertakan di repo** —

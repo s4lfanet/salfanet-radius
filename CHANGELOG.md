@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Aplikasi Teknisi (Fase 3)
+
+### Aplikasi Android
+- **[NEW]** Aplikasi native **Salfanet Teknisi** (`mobile/technician_app`, paket `id.my.salfa.technician_app`), versi 1.0.0+1: absen masuk dan pulang dengan selfie dan lokasi, istirahat, riwayat absen, kasbon (lihat dan ajukan), dan akun
+- **[NEW]** Pelacakan lokasi selama shift lewat layanan latar depan dengan notifikasi tetap. Berjalan hanya bila server mengizinkan (persetujuan, absen masuk terbuka, tidak istirahat). Titik yang belum terkirim disimpan lokal dan dikirim ulang
+- Tiket, pelanggan, dan ONT masih di portal web teknisi (tahap 2). Push notification belum ada di versi ini
+
+### Server dan CI
+- **[NEW]** Target `technician` pada layanan rilis APK (Download APK), dan artifact `salfanet-technician` di workflow build
+- `GET /api/attendance/me` kini juga memberi aturan shift yang sedang berjalan dan status istirahat
+
+### Hal yang perlu diketahui
+Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terpisah dari APK WebView teknisi lama (`net.salfanet.technician`).
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Kasbon (Fase 6)
 
 ### Web admin
