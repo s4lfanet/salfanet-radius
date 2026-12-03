@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'dart:convert';
+
 import '../../core/api/api_client.dart';
+import '../../core/media/photos.dart';
+import '../../core/ui/helpers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
@@ -138,6 +142,15 @@ class _TicketsScreenState extends State<TicketsScreen> {
   }
 }
 
+List<String> _attachments(dynamic raw) {
+  try {
+    final v = raw is String ? jsonDecode(raw) : raw;
+    return v is List ? v.whereType<String>().toList() : const [];
+  } catch (_) {
+    return const [];
+  }
+}
+
 /// One ticket: the conversation, taking the ticket, changing its status, and replying.
 class TicketDetailScreen extends StatefulWidget {
   const TicketDetailScreen({super.key, required this.ticket});
@@ -154,6 +167,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
   bool _loading = true;
   bool _internal = false;
   bool _sending = false;
+  final List<String> _photos = [];
   final _text = TextEditingController();
 
   String get _id => '${_ticket['id']}';
@@ -231,17 +245,25 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
     await _patch({'action': 'update_status', 'status': picked}, success: 'Status diubah');
   }
 
+  Future<void> _addPhoto() async {
+    if (_photos.length >= 5) return showToast(context, 'Maksimal 5 foto per pesan.');
+    final path = await pickPhoto();
+    if (path != null && mounted) setState(() => _photos.add(path));
+  }
+
   Future<void> _send() async {
     final msg = _text.text.trim();
-    if (msg.isEmpty || _sending) return;
+    if ((msg.isEmpty && _photos.isEmpty) || _sending) return;
     setState(() => _sending = true);
     final ok = await runAction(context, () async {
-      await ApiClient.instance.patch('/api/technician/tickets', data: {'ticketId': _id, 'action': 'reply', 'message': msg, 'isInternal': _internal});
+      final urls = <String>[for (final path in _photos) await uploadPhoto(path, 'ticket')];
+      await ApiClient.instance.patch('/api/technician/tickets', data: {'ticketId': _id, 'action': 'reply', 'message': msg, 'isInternal': _internal, if (urls.isNotEmpty) 'attachments': urls});
     });
     if (!mounted) return;
     setState(() => _sending = false);
     if (ok) {
       _text.clear();
+      setState(() => _photos.clear());
       _load();
     }
   }
@@ -305,6 +327,12 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
                             Text('${m['message']}', style: system ? const TextStyle(fontStyle: FontStyle.italic) : null),
+                            for (final url in _attachments(m['attachments']))
+                              TextButton.icon(
+                                onPressed: () => openLink(context, Uri.parse('${ApiClient.instance.baseUrl}$url')),
+                                icon: const Icon(Icons.image_outlined, size: 18),
+                                label: const Text('Lihat foto'),
+                              ),
                           ],
                         ),
                       );
@@ -323,6 +351,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                       const Expanded(child: Text('Catatan internal (pelanggan tidak melihat)')),
                     ]),
                     Row(children: [
+                      IconButton(onPressed: _sending ? null : _addPhoto, icon: Badge(isLabelVisible: _photos.isNotEmpty, label: Text('${_photos.length}'), child: const Icon(Icons.photo_camera_outlined)), tooltip: 'Tambah foto'),
                       Expanded(child: TextField(controller: _text, minLines: 1, maxLines: 4, decoration: const InputDecoration(hintText: 'Tulis balasan'))),
                       IconButton(onPressed: _sending ? null : _send, icon: const Icon(Icons.send_rounded), tooltip: 'Kirim'),
                     ]),

@@ -120,6 +120,8 @@ class ApiClient {
 
   Future<dynamic> patch(String path, {Object? data}) => _run(() => _dio.patch(path, data: data));
 
+  Future<dynamic> put(String path, {Object? data}) => _run(() => _dio.put(path, data: data));
+
   Future<dynamic> delete(String path, {Map<String, dynamic>? query}) => _run(() => _dio.delete(path, queryParameters: query));
 
   Future<dynamic> upload(String path, String filePath, {String field = 'file', String? filename, Map<String, dynamic>? fields}) async {
