@@ -8,6 +8,9 @@ import '../../core/theme/theme_controller.dart';
 import '../../core/update/app_updater.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
+import 'package:permission_handler/permission_handler.dart';
+import '../../core/location/tracking_controller.dart';
+import '../attendance/attendance_screen.dart';
 import '../auth/auth_provider.dart';
 import '../auth/server_settings_screen.dart';
 import '../collections/collections_screen.dart';
@@ -46,6 +49,7 @@ class _MoreScreenState extends State<MoreScreen> {
         (
           'Pekerjaan',
           [
+            const _Item(Icons.fingerprint_rounded, Tone.success, 'Absensi', 'Absen masuk dan pulang, istirahat', page: AttendancePage()),
             const _Item(Icons.account_balance_wallet_outlined, Tone.warning, 'Setoran Saya', 'Uang tagihan yang harus disetor ke admin', page: SettlementsScreen()),
             const _Item(Icons.person_off_outlined, Tone.danger, 'Pelanggan Terisolir', 'Daftar isolir dan kirim link bayar', page: IsolirScreen()),
             const _Item(Icons.history_rounded, Tone.success, 'Koleksi Saya', 'Riwayat 6 bulan dan transaksi terbaru', page: CollectionsScreen()),
@@ -57,6 +61,8 @@ class _MoreScreenState extends State<MoreScreen> {
           'Akun',
           [
             const _Item(Icons.notifications_outlined, Tone.neutral, 'Notifikasi', 'Info yang masuk ke akun Anda', page: NotificationsScreen()),
+            _Item(Icons.battery_saver_outlined, Tone.neutral, 'Berjalan di latar belakang', 'Agar pelacakan shift tidak dimatikan sistem', action: (_) => Permission.ignoreBatteryOptimizations.request()),
+            _Item(Icons.location_off_outlined, Tone.neutral, 'Cabut persetujuan pelacakan', 'Pelacakan lokasi saat shift berhenti', action: _revokeConsent),
             _Item(Icons.system_update_rounded, Tone.primary, 'Pembaruan Aplikasi', 'Versi terpasang dan update APK', page: const AppUpdateScreen()),
           ],
         ),
@@ -68,6 +74,22 @@ class _MoreScreenState extends State<MoreScreen> {
           ],
         ),
       ];
+
+  Future<void> _revokeConsent(BuildContext context) async {
+    final ok = await confirmAction(
+      context,
+      title: 'Cabut persetujuan?',
+      message: 'Pelacakan lokasi berhenti. Admin tidak lagi melihat posisi Anda selama shift.',
+      confirmLabel: 'Cabut persetujuan',
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    final tracking = context.read<TrackingController>();
+    final done = await runAction(context, () async {
+      await ApiClient.instance.delete('/api/tracking/consent');
+    }, success: 'Persetujuan dicabut');
+    if (done) await tracking.sync();
+  }
 
   void _open(BuildContext context, _Item item) {
     if (item.action != null) {
@@ -153,7 +175,12 @@ class _MoreScreenState extends State<MoreScreen> {
           subtitle: 'Akhiri sesi di perangkat ini',
           onTap: () async {
             final ok = await confirmAction(context, title: 'Keluar?', message: 'Anda harus masuk kembali untuk menagih.', confirmLabel: 'Keluar', destructive: true);
-            if (ok && context.mounted) context.read<AuthProvider>().logout();
+            if (ok && context.mounted) {
+              final tracking = context.read<TrackingController>();
+              final auth = context.read<AuthProvider>();
+              await tracking.reset();
+              await auth.logout();
+            }
           },
         ))
         ..add(const SizedBox(height: Gap.lg))

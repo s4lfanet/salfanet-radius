@@ -260,3 +260,25 @@ export interface CashAdvanceRow {
   disbursedAt: string | null;
   repayments: { id: string; amount: number; source: 'PAYROLL' | 'MANUAL'; note: string | null; paidAt: string }[];
 }
+
+export interface AttendanceReportRow {
+  employeeId: string;
+  employeeCode: string | null;
+  employeeName: string;
+  employeeType: EmployeeType;
+  scheduledDays: number;
+  present: number;
+  late: number;
+  lateMinutes: number;
+  leave: number;
+  sick: number;
+  absent: number;
+  unrecorded: number;
+  workMinutes: number;
+  flagged: number;
+}
+
+export interface AttendanceReportResponse {
+  month: string;
+  rows: AttendanceReportRow[];
+}

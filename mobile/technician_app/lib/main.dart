@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import 'core/api/api_client.dart';
 import 'core/location/tracking_controller.dart';
+import 'core/push/push_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/auth/auth_provider.dart';
@@ -18,6 +19,7 @@ Future<void> main() async {
   await initializeDateFormatting('id_ID', null);
   final themeController = ThemeController();
   await themeController.restore();
+  await PushService.instance.initialize();
   runApp(TechnicianApp(themeController: themeController));
 }
 
@@ -36,6 +38,7 @@ class TechnicianApp extends StatelessWidget {
       child: Consumer<ThemeController>(
         builder: (context, theme, _) => MaterialApp(
           title: 'Salfanet Teknisi',
+          navigatorKey: PushService.instance.navigatorKey,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,

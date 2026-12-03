@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/push/push_service.dart';
 import '../../models/technician_user.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
@@ -15,6 +16,7 @@ class AuthProvider extends ChangeNotifier {
     await ApiClient.instance.init();
     final ok = await _fetchSession();
     status = ok ? AuthStatus.authenticated : AuthStatus.unauthenticated;
+    if (ok) await PushService.instance.onSignedIn();
     notifyListeners();
   }
 
@@ -38,6 +40,7 @@ class AuthProvider extends ChangeNotifier {
       final ok = await _fetchSession();
       if (!ok) throw ApiException('Login gagal, sesi tidak ditemukan.');
       status = AuthStatus.authenticated;
+      await PushService.instance.onSignedIn();
     } on ApiException catch (e) {
       error = e.message;
       rethrow;
@@ -48,6 +51,8 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    // Before signOut: the token is removed with this session, so the phone stops getting this account's alerts.
+    await PushService.instance.onSigningOut();
     await ApiClient.instance.signOut();
     user = null;
     status = AuthStatus.unauthenticated;
@@ -57,6 +62,7 @@ class AuthProvider extends ChangeNotifier {
   /// Called by ApiClient when any request comes back 401.
   void forceLogout() {
     if (status != AuthStatus.authenticated) return;
+    PushService.instance.signedIn = false;
     ApiClient.instance.clearSession();
     user = null;
     status = AuthStatus.unauthenticated;

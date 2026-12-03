@@ -3,6 +3,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/api/api_client.dart';
+import '../notifications/notifications_screen.dart';
 import '../../core/location/tracking_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_controller.dart';
@@ -64,6 +65,13 @@ class AccountScreen extends StatelessWidget {
           subtitle: Text(user?.phone ?? user?.email ?? ''),
         ),
         const Divider(),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.notifications_outlined),
+          title: const Text('Notifikasi'),
+          subtitle: const Text('Tiket dan tugas yang masuk ke akun Anda'),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NotificationsScreen())),
+        ),
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.dns_outlined),

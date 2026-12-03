@@ -1809,6 +1809,20 @@ model collectorPushToken {
   @@map("collector_push_tokens")
 }
 
+// FCM device token for the technician Flutter app. technicianId is either a technician or an
+// adminUser with role TECHNICIAN, so there is no relation.
+model technicianPushToken {
+  id           String   @id @default(cuid())
+  technicianId String
+  token        String   @unique @db.VarChar(500)
+  platform     String   @default("android")
+  createdAt    DateTime @default(now())
+  lastUsedAt   DateTime @default(now())
+
+  @@index([technicianId])
+  @@map("technician_push_tokens")
+}
+
 // FCM device token for the agent Flutter app.
 model agentPushToken {
   id         String   @id @default(cuid())

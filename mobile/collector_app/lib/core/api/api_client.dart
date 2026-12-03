@@ -130,6 +130,15 @@ class ApiClient {
     return _run(() => _dio.post(path, data: form));
   }
 
+  /// Multipart POST with plain fields and an optional file (attendance: lat, lng, accuracy, mock + selfie).
+  Future<dynamic> postForm(String path, Map<String, dynamic> fields, {String? filePath, String fileField = 'photo'}) async {
+    final form = FormData.fromMap({
+      ...fields,
+      if (filePath != null) fileField: await MultipartFile.fromFile(filePath, filename: 'selfie.jpg'),
+    });
+    return _run(() => _dio.post(path, data: form));
+  }
+
   Future<List<int>> getBytes(String path) async {
     try {
       final res = await _dio.get<List<int>>(path, options: Options(responseType: ResponseType.bytes));

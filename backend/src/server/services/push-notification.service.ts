@@ -798,6 +798,13 @@ export async function sendWebPushToTechnician(
     where: { technicianId, isActive: true },
     select: { id: true, endpoint: true, p256dh: true, auth: true, expirationTime: true },
   });
+  // The Android technician app gets the same notice through FCM. Best effort.
+  try {
+    const { sendFcmToTechnician } = await import('@/server/services/fcm-push.service');
+    await sendFcmToTechnician(technicianId, { title: payload.title, body: payload.body, url: payload.url, tag: payload.tag });
+  } catch (error) {
+    console.error('[Push] technician FCM failed:', error instanceof Error ? error.message : error);
+  }
   return sendToStoredSubscriptions(subscriptions, payload, 'technician');
 }
 
@@ -850,6 +857,12 @@ export async function sendWebPushToAllTechnicians(
     where: { isActive: true },
     select: { id: true, endpoint: true, p256dh: true, auth: true, expirationTime: true },
   });
+  try {
+    const { sendFcmToAllTechnicians } = await import('@/server/services/fcm-push.service');
+    await sendFcmToAllTechnicians({ title: payload.title, body: payload.body, url: payload.url, tag: payload.tag });
+  } catch (error) {
+    console.error('[Push] technician FCM broadcast failed:', error instanceof Error ? error.message : error);
+  }
   return sendToStoredSubscriptions(subscriptions, payload, 'technician');
 }
 
