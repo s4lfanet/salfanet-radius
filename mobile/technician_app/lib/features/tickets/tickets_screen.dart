@@ -1,0 +1,337 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../core/api/api_client.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/dialogs.dart';
+import '../../core/widgets/state_views.dart';
+
+const _statusLabel = {
+  'OPEN': 'Baru',
+  'IN_PROGRESS': 'Dikerjakan',
+  'WAITING_CUSTOMER': 'Menunggu pelanggan',
+  'RESOLVED': 'Selesai',
+  'CLOSED': 'Ditutup',
+};
+
+const _priorityLabel = {
+  'LOW': 'Rendah',
+  'MEDIUM': 'Sedang',
+  'HIGH': 'Tinggi',
+  'URGENT': 'Mendesak',
+};
+
+String _stamp(dynamic iso) {
+  final d = DateTime.tryParse('${iso ?? ''}');
+  return d == null ? '-' : DateFormat('d MMM, HH:mm', 'id_ID').format(d.toLocal());
+}
+
+/// Tickets assigned to this technician, plus open tickets nobody has taken yet.
+class TicketsScreen extends StatefulWidget {
+  const TicketsScreen({super.key});
+
+  @override
+  State<TicketsScreen> createState() => _TicketsScreenState();
+}
+
+class _TicketsScreenState extends State<TicketsScreen> {
+  List<Map<String, dynamic>> _rows = const [];
+  String? _error;
+  bool _loading = true;
+  bool _mine = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final res = await ApiClient.instance.get('/api/technician/tickets', query: {if (_mine) 'mine': 'true'});
+      final list = (res is Map ? res['tickets'] : null) as List? ?? const [];
+      if (!mounted) return;
+      setState(() {
+        _rows = list.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+        _error = null;
+        _loading = false;
+      });
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.message;
+        _loading = false;
+      });
+    }
+  }
+
+  Future<void> _open(Map<String, dynamic> t) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => TicketDetailScreen(ticket: t)));
+    if (mounted) _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Gap.page, Gap.page, Gap.page, Gap.sm),
+          child: Row(
+            children: [
+              Expanded(child: Text('Tiket', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800))),
+              SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(value: true, label: Text('Milik saya')),
+                  ButtonSegment(value: false, label: Text('Semua')),
+                ],
+                selected: {_mine},
+                onSelectionChanged: (s) {
+                  setState(() {
+                    _mine = s.first;
+                    _loading = true;
+                  });
+                  _load();
+                },
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: DataStateView(
+            loading: _loading,
+            error: _error,
+            isEmpty: _rows.isEmpty,
+            emptyIcon: Icons.confirmation_number_outlined,
+            emptyMessage: _mine ? 'Belum ada tiket untuk Anda.' : 'Tidak ada tiket.',
+            onRetry: _load,
+            child: RefreshIndicator(
+              onRefresh: _load,
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: Gap.page),
+                itemCount: _rows.length,
+                separatorBuilder: (_, __) => const Divider(height: 1),
+                itemBuilder: (context, i) {
+                  final t = _rows[i];
+                  final who = [t['customerName'], t['customerPhone']].where((e) => e != null && '$e'.isNotEmpty).join(' · ');
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text('#${t['ticketNumber']}${who.isEmpty ? '' : '\n$who'}'),
+                    isThreeLine: who.isNotEmpty,
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(_statusLabel['${t['status']}'] ?? '${t['status']}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                        Text(_priorityLabel['${t['priority']}'] ?? '${t['priority']}', style: Theme.of(context).textTheme.bodySmall),
+                      ],
+                    ),
+                    onTap: () => _open(t),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One ticket: the conversation, taking the ticket, changing its status, and replying.
+class TicketDetailScreen extends StatefulWidget {
+  const TicketDetailScreen({super.key, required this.ticket});
+  final Map<String, dynamic> ticket;
+
+  @override
+  State<TicketDetailScreen> createState() => _TicketDetailScreenState();
+}
+
+class _TicketDetailScreenState extends State<TicketDetailScreen> {
+  late Map<String, dynamic> _ticket = Map<String, dynamic>.from(widget.ticket);
+  List<Map<String, dynamic>> _messages = const [];
+  String? _error;
+  bool _loading = true;
+  bool _internal = false;
+  bool _sending = false;
+  final _text = TextEditingController();
+
+  String get _id => '${_ticket['id']}';
+  String get _status => '${_ticket['status']}';
+  bool get _taken => _ticket['assignedToId'] != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final res = await ApiClient.instance.get('/api/technician/tickets', query: {'ticketId': _id});
+      final list = res is List ? res : const [];
+      if (!mounted) return;
+      setState(() {
+        _messages = list.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+        _error = null;
+        _loading = false;
+      });
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.message;
+        _loading = false;
+      });
+    }
+  }
+
+  Future<void> _patch(Map<String, dynamic> body, {required String success}) async {
+    final ok = await runAction(context, () async {
+      final res = await ApiClient.instance.patch('/api/technician/tickets', data: {'ticketId': _id, ...body});
+      if (res is Map && res['ticket'] is Map) {
+        _ticket = {..._ticket, ...Map<String, dynamic>.from(res['ticket'] as Map)};
+      }
+    }, success: success);
+    if (ok && mounted) {
+      setState(() {});
+      _load();
+    }
+  }
+
+  Future<void> _claim() async {
+    final ok = await confirmAction(context, title: 'Ambil tiket ini?', message: 'Tiket menjadi tanggung jawab Anda dan statusnya Dikerjakan.', confirmLabel: 'Ambil tiket');
+    if (!ok || !mounted) return;
+    await _patch({'action': 'claim'}, success: 'Tiket diambil');
+  }
+
+  Future<void> _setStatus() async {
+    final options = _statusLabel.keys.where((s) => s != _status).toList();
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final s in options) ListTile(title: Text(_statusLabel[s]!), onTap: () => Navigator.pop(ctx, s)),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    if (picked == 'RESOLVED' || picked == 'CLOSED') {
+      final ok = await confirmAction(context, title: 'Ubah status ke ${_statusLabel[picked]}?', message: 'Pelanggan mendapat pemberitahuan.', confirmLabel: 'Ubah status');
+      if (!ok || !mounted) return;
+    }
+    await _patch({'action': 'update_status', 'status': picked}, success: 'Status diubah');
+  }
+
+  Future<void> _send() async {
+    final msg = _text.text.trim();
+    if (msg.isEmpty || _sending) return;
+    setState(() => _sending = true);
+    final ok = await runAction(context, () async {
+      await ApiClient.instance.patch('/api/technician/tickets', data: {'ticketId': _id, 'action': 'reply', 'message': msg, 'isInternal': _internal});
+    });
+    if (!mounted) return;
+    setState(() => _sending = false);
+    if (ok) {
+      _text.clear();
+      _load();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = _ticket;
+    // The list only holds tickets that are free or ours, so a taken ticket here is ours.
+    final canWork = _taken;
+    return Scaffold(
+      appBar: AppBar(title: Text('#${t['ticketNumber']}')),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(Gap.page),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${t['subject']}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                  const SizedBox(height: Gap.xs),
+                  Text('${_statusLabel[_status] ?? _status} · ${_priorityLabel['${t['priority']}'] ?? t['priority']}'),
+                  if (t['customerName'] != null) Text('${t['customerName']}${t['customerPhone'] != null ? ' · ${t['customerPhone']}' : ''}'),
+                  if (t['description'] != null && '${t['description']}'.isNotEmpty) ...[
+                    const SizedBox(height: Gap.sm),
+                    Text('${t['description']}'),
+                  ],
+                  const SizedBox(height: Gap.sm),
+                  Wrap(spacing: Gap.sm, children: [
+                    if (!_taken) FilledButton.icon(onPressed: _claim, icon: const Icon(Icons.assignment_ind_outlined), label: const Text('Ambil tiket')),
+                    if (canWork) OutlinedButton.icon(onPressed: _setStatus, icon: const Icon(Icons.swap_horiz), label: const Text('Ubah status')),
+                  ]),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: DataStateView(
+                loading: _loading,
+                error: _error,
+                isEmpty: _messages.isEmpty,
+                emptyIcon: Icons.forum_outlined,
+                emptyMessage: 'Belum ada percakapan.',
+                onRetry: _load,
+                child: RefreshIndicator(
+                  onRefresh: _load,
+                  child: ListView.builder(
+                    padding: const EdgeInsets.all(Gap.page),
+                    itemCount: _messages.length,
+                    itemBuilder: (context, i) {
+                      final m = _messages[i];
+                      final system = '${m['senderType']}' == 'SYSTEM';
+                      final internal = m['isInternal'] == true;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: Gap.md),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${m['senderName'] ?? ''} · ${_stamp(m['createdAt'])}${internal ? ' · catatan internal' : ''}',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            Text('${m['message']}', style: system ? const TextStyle(fontStyle: FontStyle.italic) : null),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+            if (canWork && _status != 'CLOSED')
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Gap.page, Gap.xs, Gap.page, Gap.sm),
+                child: Column(
+                  children: [
+                    Row(children: [
+                      Checkbox(value: _internal, onChanged: (v) => setState(() => _internal = v ?? false)),
+                      const Expanded(child: Text('Catatan internal (pelanggan tidak melihat)')),
+                    ]),
+                    Row(children: [
+                      Expanded(child: TextField(controller: _text, minLines: 1, maxLines: 4, decoration: const InputDecoration(hintText: 'Tulis balasan'))),
+                      IconButton(onPressed: _sending ? null : _send, icon: const Icon(Icons.send_rounded), tooltip: 'Kirim'),
+                    ]),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
+
+### Web admin
+- **[NEW]** Halaman **Laporan Absensi** (`/admin/kepegawaian/laporan`): rekap bulanan per karyawan (hadir, terlambat, izin, sakit, alpa, belum tercatat, jam kerja, jumlah ditandai) dengan filter jenis dan unduh CSV. Hanya membaca data
+- **[NEW]** `GET /api/admin/attendance/report?month=YYYY-MM` (izin `attendance.view`)
+
+### Aplikasi Android
+- **[NEW]** Aplikasi **Kolektor 1.5.0**: menu **Absensi** (absen masuk dan pulang dengan selfie dan lokasi, istirahat, persetujuan pelacakan) dan pelacakan lokasi selama shift, memakai API yang sama dengan aplikasi teknisi. Ada juga menu untuk mencabut persetujuan dan mengizinkan berjalan di latar belakang
+- **[NEW]** Aplikasi **Teknisi 1.1.0**: tab **Tiket** (milik saya atau semua yang tersedia), ambil tiket, ubah status, balas dan catatan internal. Memakai API tiket teknisi yang sudah ada
+
+### Hal yang perlu diketahui
+- Lampiran foto pada tiket dan push notification belum ada di aplikasi teknisi. Pelanggan dan ONT masih di portal web teknisi
+- Kode Flutter hanya diverifikasi lewat build CI, belum diuji di HP
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Aplikasi Teknisi (Fase 3)
 
 ### Aplikasi Android

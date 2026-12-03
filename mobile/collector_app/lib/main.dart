@@ -5,6 +5,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
 import 'core/api/api_client.dart';
+import 'core/location/tracking_controller.dart';
 import 'core/push/push_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
@@ -34,6 +35,7 @@ class CollectorApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: themeController),
         ChangeNotifierProvider(create: (_) => AuthProvider()..bootstrap()),
         ChangeNotifierProvider(create: (_) => NotificationsProvider()),
+        ChangeNotifierProvider(create: (_) => TrackingController()),
       ],
       child: Consumer<ThemeController>(
         builder: (context, theme, _) => MaterialApp(
@@ -71,6 +73,7 @@ class _AuthGateState extends State<_AuthGate> {
   void initState() {
     super.initState();
     ApiClient.instance.onUnauthorized = () {
+      context.read<TrackingController>().reset();
       context.read<AuthProvider>().forceLogout();
     };
     Timer(const Duration(milliseconds: 1700), () {

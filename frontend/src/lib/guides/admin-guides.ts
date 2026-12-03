@@ -1231,6 +1231,23 @@ export const GUIDES: PageGuide[] = [
     related: [{ label: 'Gaji', href: '/admin/kepegawaian/gaji' }],
   },
   {
+    path: '/admin/kepegawaian/laporan',
+    title: 'Laporan Absensi',
+    section: S.management,
+    summary: 'Rekap absensi per karyawan dalam satu bulan: hadir, terlambat, izin, sakit, alpa, dan jam kerja. Bisa diunduh sebagai CSV.',
+    steps: [
+      'Pilih bulan dan, bila perlu, jenis karyawan.',
+      'Baca tabel rekap. Kolom Belum tercatat adalah hari terjadwal sampai hari ini yang belum punya data absen.',
+      'Klik Unduh CSV untuk dibuka di Excel atau Google Sheets.',
+    ],
+    notes: [
+      'Belum tercatat tidak dihitung sebagai alpa. Periksa di halaman Absensi lalu catat statusnya.',
+      'Kolom Ditandai berisi jumlah absen dengan penanda (lokasi palsu, di luar radius, dll) untuk ditinjau. Penanda tidak memotong gaji.',
+      'Halaman ini hanya membaca data, tidak mengubah apa pun.',
+    ],
+    related: [{ label: 'Absensi', href: '/admin/kepegawaian/absensi' }, { label: 'Gaji', href: '/admin/kepegawaian/gaji' }],
+  },
+  {
     path: '/admin/collectors',
     title: 'Kelola Kolektor',
     section: S.management,
