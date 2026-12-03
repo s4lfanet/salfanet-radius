@@ -35,6 +35,21 @@ export interface SetupStep {
 /** First-time setup, in the order the parts depend on each other. */
 export const SETUP_STEPS: SetupStep[] = [
   {
+    title: 'Login pertama dan ganti password',
+    detail:
+      'Buka alamat panel di browser, misalnya http://IP-SERVER/admin/login. Akun bawaan instalasi baru adalah username superadmin dengan password admin123. Segera ganti password itu: buka Admin & Role, edit akun superadmin, isi password baru lalu simpan. Selama masih memakai password bawaan, siapa pun yang tahu alamat panel bisa masuk.',
+    links: [{ label: 'Admin & Role', href: '/admin/management' }],
+  },
+  {
+    title: 'Pastikan instalasi sehat',
+    detail:
+      'Buka Sistem & Pembaruan untuk melihat versi yang terpasang, dan Cron Jobs untuk memastikan jadwal otomatis berjalan. Pop-up Update tersedia muncul untuk Super Admin bila ada versi baru di GitHub. Cadangkan database sebelum memperbarui.',
+    links: [
+      { label: 'Sistem & Pembaruan', href: '/admin/system' },
+      { label: 'Cron Jobs', href: '/admin/settings/cron' },
+    ],
+  },
+  {
     title: 'Isi profil perusahaan',
     detail:
       'Nama, logo, telepon, Base URL (alamat panel yang dipakai di link bayar dan pesan), zona waktu, dan berapa hari sebelum jatuh tempo tagihan dibuat. Base URL yang salah membuat link pembayaran di WhatsApp tidak bisa dibuka pelanggan.',
@@ -160,8 +175,14 @@ export const GUIDES: PageGuide[] = [
       'Pakai tombol bulan di kanan atas untuk melihat angka bulan lain.',
       'Klik kartu angka untuk membuka daftar di baliknya, misalnya Pelanggan Diisolir atau Belum Bayar.',
       'Daftar Tagihan Jatuh Tempo adalah tagihan yang perlu ditagih minggu ini.',
+      'Grafik tren pendapatan punya pilihan 7, 30, dan 90 hari, atau 6 bulan terakhir. Pilih periode di atas grafik.',
+      'Tekan Ctrl K (atau klik ikon cari di bilah atas) untuk mencari pelanggan, tagihan, tiket, atau menu dari halaman mana pun.',
     ],
-    notes: ['Angka pendapatan hanya menghitung tagihan dan voucher yang sudah lunas pada bulan yang dipilih.'],
+    notes: [
+      'Angka pendapatan hanya menghitung tagihan dan voucher yang sudah lunas pada bulan yang dipilih.',
+      'Sapaan di atas dashboard memakai nama lengkap akun yang sedang login, perannya, dan waktu setempat. Bila nama lengkap kosong, yang tampil username.',
+      'Klik tombol tema di bilah atas untuk memilih Terang, Gelap, atau Sistem (mengikuti pengaturan perangkat).',
+    ],
   },
 
   // Pelanggan & Agen
@@ -171,6 +192,7 @@ export const GUIDES: PageGuide[] = [
     section: S.customers,
     summary: 'Daftar pelanggan internet rumah. Setiap pelanggan adalah akun PPPoE di RADIUS dengan paket, area, tanggal tagihan, dan status (aktif, isolir, stop).',
     steps: [
+      'Kartu di bagian atas menampilkan Pelanggan Aktif beserta total pelanggan, lalu pendaftaran dan perpanjangan bulan ini, isolir, dan diblokir. Angka status dihitung dari seluruh pelanggan, tidak terpengaruh pencarian, filter, atau halaman yang sedang dibuka.',
       'Klik Tambah Pengguna, isi username dan password PPPoE yang sama dengan yang dipasang di ONT/router pelanggan.',
       'Pilih paket dan area. Isi nomor WhatsApp agar tagihan dan pengingat terkirim.',
       'Pilih tipe langganan: Postpaid (jatuh tempo tanggal tetap tiap bulan) atau Prepaid (masa aktif bertambah sejak tanggal bayar).',
@@ -467,7 +489,7 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/invoices',
     title: 'Tagihan',
     section: S.billing,
-    summary: 'Semua invoice pelanggan. Tagihan bulanan dibuat otomatis setiap pagi untuk pelanggan yang jatuh temponya masuk rentang hari di Profil Perusahaan (bawaan 7 hari).',
+    summary: 'Semua invoice pelanggan. Tagihan prabayar dibuat otomatis setiap pagi untuk pelanggan yang jatuh temponya masuk rentang hari di Profil Perusahaan (bawaan 7 hari). Tagihan pascabayar dibuat otomatis hanya pada tanggal 1 setiap bulan (zona waktu perusahaan).',
     steps: [
       'Saring per status: Belum Bayar, Jatuh Tempo, Lunas.',
       'Kirim pengingat satu pelanggan lewat WhatsApp, atau pilih beberapa invoice lalu Broadcast Tagihan.',
@@ -479,6 +501,8 @@ export const GUIDES: PageGuide[] = [
     notes: [
       'Pembayaran lewat payment gateway dan QRIS Mandiri melunasi invoice otomatis; tidak perlu ditandai manual.',
       'Pengingat otomatis diatur di WhatsApp > Pengaturan Reminder.',
+      'Tagihan bulan lalu yang belum lunas tidak hilang saat tagihan pascabayar bulan baru dibuat tanggal 1, jadi pelanggan bisa punya dua tagihan terbuka sekaligus.',
+      'Tombol Generate Tagihan manual dan menjalankan job dari halaman Cron Jobs tidak terikat tanggal 1; keduanya bisa dipakai kapan saja.',
     ],
     related: [
       { label: 'Pengaturan Reminder', href: '/admin/settings/whatsapp?tab=notifications' },
@@ -718,15 +742,31 @@ export const GUIDES: PageGuide[] = [
     title: 'Monitoring OLT',
     section: S.network,
     summary: 'Kondisi setiap OLT: ONU online dan offline, suhu, CPU, memori, uptime, dan alert aktif.',
-    steps: ['Klik Poll Semua untuk mengambil data terbaru, atau Poll Manual per OLT.', 'Buka Detail untuk daftar ONU dan sinyalnya.'],
-    notes: ['Data diperbarui otomatis oleh job OLT Poll setiap 5 menit.'],
+    steps: [
+      'Klik Poll Semua untuk mengambil data terbaru, atau Poll Manual per OLT.',
+      'Buka Detail untuk daftar ONU dan sinyalnya. Tab di halaman detail: ONU List, Port Map, Alerts, Settings, dan Logs.',
+      'Di ONU List, tiap ONU menampilkan label SN / MAC, lokasi (frame/slot/port:nomor ONU), daya Rx, kualitas sinyal, jarak, dan pelanggan yang terhubung. Pada OLT Hioso, MAC adalah identitas ONU, jadi SN dan MAC sama.',
+      'Klik Detail pada satu ONU untuk membuka jendela rincian. Isinya bisa digulir (scroll) di HP maupun komputer.',
+      'Klik Assign untuk menghubungkan ONU dengan pelanggan, lalu Config atau Reboot bila perlu.',
+    ],
+    notes: [
+      'Data diperbarui otomatis oleh job OLT Poll setiap 5 menit.',
+      'Rincian langsung dari OLT (layanan, VLAN, profil, dan keluaran CLI) saat ini hanya tersedia untuk OLT ZTE dan butuh Telnet aktif. Untuk Hioso dan merek lain, jendela rincian menampilkan data dari polling terakhir: SN/MAC, tipe, Rx, Tx, suhu, jarak, dan waktu terakhir terlihat; jendelanya akan menjelaskan hal ini.',
+      'Pada ZTE, nomor port di panel ditampilkan sesuai perintah CLI (mulai dari 1), sedangkan database menyimpannya mulai dari 0. Selisih satu itu normal.',
+    ],
   },
   {
     path: '/admin/olt/alerts',
     title: 'Alert OLT',
     section: S.network,
     summary: 'Kejadian di jaringan optik: OLT offline, suhu tinggi, ONU offline, sinyal lemah, dying gasp (listrik pelanggan padam), dan ONU tidak sah.',
-    steps: ['Saring per tingkat (critical, warning, info) dan jenis.', 'Tandai Selesai setelah masalah ditangani.'],
+    steps: [
+      'Saring per tingkat (critical, warning, info) dan jenis.',
+      'Dahulukan alert critical, misalnya OLT offline.',
+      'Tandai Selesai setelah masalah ditangani.',
+    ],
+    notes: ['Dying gasp berarti ONU sempat mengirim sinyal terakhir karena listrik di rumah pelanggan padam, bukan kerusakan fiber. Beberapa ONU offline sekaligus di satu port PON biasanya menunjuk ke kabel atau perangkat di port itu.'],
+    related: [{ label: 'Monitoring OLT', href: '/admin/olt/monitoring' }],
   },
   {
     path: '/admin/genieacs/devices',
@@ -805,7 +845,7 @@ export const GUIDES: PageGuide[] = [
     title: 'Config GenieACS',
     section: S.network,
     summary: 'Pengaturan runtime server GenieACS (key dan value), misalnya cwmp.realm.',
-    steps: ['Ubah hanya bila tahu efeknya; kesalahan di sini memengaruhi semua perangkat.'],
+    steps: ['Ubah hanya bila tahu efeknya; kesalahan di sini memengaruhi semua perangkat.', 'Catat nilai lama sebelum mengubah, supaya mudah dikembalikan.'],
     related: [{ label: 'Panduan GenieACS', href: '/admin/genieacs/guide' }],
   },
   {
@@ -830,7 +870,8 @@ export const GUIDES: PageGuide[] = [
     title: 'Panduan GenieACS',
     section: S.network,
     summary: 'Panduan lengkap GenieACS: setup server, konfigurasi ONT, WiFi, task, virtual parameter, dan troubleshooting.',
-    steps: ['Mulai dari Overview dan Setup GenieACS, lalu baca bagian yang dibutuhkan.'],
+    steps: ['Mulai dari Overview dan Setup GenieACS, lalu baca bagian yang dibutuhkan.', 'Untuk mengganti WiFi pelanggan, lihat bagian WiFi Configuration lalu kerjakan di Perangkat GenieACS.'],
+    related: [{ label: 'Perangkat GenieACS', href: '/admin/genieacs/devices' }],
   },
   {
     path: '/admin/freeradius/status',
@@ -838,7 +879,14 @@ export const GUIDES: PageGuide[] = [
     section: S.network,
     summary: 'Kondisi layanan FreeRADIUS yang memeriksa login PPPoE dan hotspot: berjalan atau berhenti, uptime, dan jumlah permintaan.',
     steps: ['Pastikan status Berjalan.', 'Restart hanya bila diperlukan, misalnya setelah mengubah konfigurasi.'],
-    notes: ['Menghentikan layanan membuat login baru gagal; sesi yang sudah online tetap jalan.'],
+    notes: [
+      'Menghentikan layanan membuat login baru gagal; sesi yang sudah online tetap jalan.',
+      'Bila status Berjalan tetapi pelanggan tetap tidak bisa login, lanjut ke RadTest untuk menguji satu akun, lalu Log Langsung untuk melihat penolakannya.',
+    ],
+    related: [
+      { label: 'RadTest', href: '/admin/freeradius/radtest' },
+      { label: 'Log FreeRADIUS', href: '/admin/freeradius/logs' },
+    ],
   },
   {
     path: '/admin/freeradius/config',
@@ -855,6 +903,12 @@ export const GUIDES: PageGuide[] = [
     section: S.network,
     summary: 'Menguji login satu username ke RADIUS tanpa router, untuk memastikan masalah ada di akun atau di jaringan.',
     steps: ['Isi username dan password pelanggan, IP NAS, dan shared secret.', 'Jalankan. Access-Accept berarti akun benar; Access-Reject berarti username, password, atau status akun bermasalah.'],
+    notes: ['Bila RadTest berhasil tetapi pelanggan tetap ditolak di router, masalahnya ada di router atau pendaftaran NAS-nya, bukan di akun. Lihat Log FreeRADIUS dan Router / NAS.'],
+    related: [
+      { label: 'Log FreeRADIUS', href: '/admin/freeradius/logs' },
+      { label: 'Log Autentikasi', href: '/admin/freeradius/auth-log' },
+      { label: 'Router / NAS', href: '/admin/network/routers' },
+    ],
   },
   {
     path: '/admin/freeradius/radcheck',
@@ -1028,7 +1082,7 @@ export const GUIDES: PageGuide[] = [
     title: 'Log Aktivitas',
     section: S.management,
     summary: 'Catatan siapa melakukan apa di panel: login, perubahan pelanggan, tagihan, pembayaran, dan pengaturan.',
-    steps: ['Saring per modul atau cari username, aksi, atau IP.'],
+    steps: ['Saring per modul atau cari username, aksi, atau IP.', 'Dipakai untuk menelusuri siapa mengubah data pelanggan, tagihan, atau pengaturan, dan kapan.'],
   },
   {
     path: '/admin/management',
@@ -1148,11 +1202,17 @@ export const GUIDES: PageGuide[] = [
     section: S.management,
     summary: 'Versi aplikasi, commit, dan pembaruan dari GitHub.',
     steps: [
+      'Bila ada pembaruan, Super Admin melihat pop-up Update tersedia dengan daftar perubahan. Klik Update sekarang untuk memperbarui langsung dari pop-up, tanpa SSH.',
+      'Pop-up bisa ditutup: Nanti menyembunyikannya sampai sesi browser berikutnya, Abaikan versi ini menyembunyikannya sampai ada versi yang lebih baru lagi.',
       'Bila ada pembaruan, buka Lihat Changelog lalu Update Sekarang.',
       'Tunggu sampai PM2 restart selesai. Bila gagal, log terakhir tampil di halaman ini.',
       'Pembaruan juga bisa dijalankan lewat SSH dengan perintah yang tertera.',
     ],
-    notes: ['Update butuh sisa disk minimal 3 GB.'],
+    notes: [
+      'Update butuh sisa disk minimal 3 GB.',
+      'Pop-up hanya muncul untuk Super Admin dan memeriksa GitHub paling sering sekali tiap 30 menit. Di halaman ini sendiri pop-up tidak ditampilkan, karena halamannya sudah memuat tombol update.',
+      'Proses update berjalan lima langkah: Git pull, Prisma db push, build backend, build frontend, lalu restart PM2. Jangan menutup panel sampai selesai. Cadangkan database sebelum update besar.',
+    ],
   },
   {
     path: '/admin/settings/cloudflare-tunnel',
@@ -1258,3 +1318,99 @@ export function guideFor(pathname: string): PageGuide | undefined {
   }
   return best;
 }
+
+
+export interface GlossaryTerm {
+  term: string;
+  meaning: string;
+}
+
+/** Istilah yang sering muncul di panel, dalam bahasa sehari-hari. */
+export const GLOSSARY: GlossaryTerm[] = [
+  { term: 'RADIUS / FreeRADIUS', meaning: 'Server yang memeriksa username dan password pelanggan saat mereka menyambung ke internet. Bila berhenti, pelanggan tidak bisa login.' },
+  { term: 'NAS / Router', meaning: 'Router MikroTik yang menerima koneksi pelanggan dan bertanya ke RADIUS apakah pelanggan boleh masuk. Setiap router harus didaftarkan di Router / NAS.' },
+  { term: 'PPPoE', meaning: 'Cara pelanggan internet rumah login: satu username dan password per pelanggan, dipasang di ONT atau router mereka.' },
+  { term: 'Hotspot / Voucher', meaning: 'Internet berbasis kode yang dijual per paket waktu atau kuota, dipakai di WiFi publik. Pelanggan login dengan kode voucher.' },
+  { term: 'Prabayar / Pascabayar', meaning: 'Prabayar: masa aktif bertambah sejak pelanggan membayar. Pascabayar: tagihan jatuh tempo di tanggal tetap tiap bulan.' },
+  { term: 'Isolir', meaning: 'Pelanggan yang menunggak tetap tersambung tetapi diarahkan ke halaman pembayaran, bukan diputus. Setelah membayar, aksesnya kembali otomatis.' },
+  { term: 'Prorata', meaning: 'Tagihan pertama yang dihitung sesuai sisa hari sampai tanggal tagihan, supaya pelanggan baru tidak membayar sebulan penuh.' },
+  { term: 'Base URL', meaning: 'Alamat panel yang dibuka pelanggan, misalnya https://billing.domainanda.id. Dipakai di link pembayaran yang dikirim lewat WhatsApp.' },
+  { term: 'OLT / ONU / ONT', meaning: 'OLT adalah perangkat pusat jaringan fiber. ONU atau ONT adalah modem fiber di rumah pelanggan. Panel memantau sinyal dan statusnya.' },
+  { term: 'SN / MAC', meaning: 'Nomor identitas ONU. Beberapa merek (misalnya Hioso) memakai MAC sebagai identitas, jadi SN dan MAC bernilai sama.' },
+  { term: 'Rx / Tx power', meaning: 'Kekuatan sinyal optik yang diterima dan dikirim ONU, dalam dBm. Makin mendekati 0 makin kuat; nilai yang sangat negatif berarti sinyal lemah.' },
+  { term: 'ODC / ODP', meaning: 'Kotak distribusi kabel fiber di lapangan. ODC adalah titik pembagi besar, ODP titik pembagi terdekat ke pelanggan.' },
+  { term: 'GenieACS / TR-069', meaning: 'Sistem untuk mengatur ONT dari jauh, misalnya mengganti nama dan password WiFi pelanggan tanpa datang ke rumahnya.' },
+  { term: 'Cron Job', meaning: 'Tugas otomatis terjadwal, misalnya membuat tagihan, mengirim pengingat, mengisolir, dan backup.' },
+  { term: 'Payment Gateway', meaning: 'Layanan pembayaran online (misalnya QRIS atau virtual account). Pembayaran lewat gateway melunasi tagihan otomatis.' },
+];
+
+export interface AppGuide {
+  name: string;
+  forWho: string;
+  detail: string;
+}
+
+/** Aplikasi Android yang ikut dalam proyek. Dibuat per instalasi. */
+export const APPS: AppGuide[] = [
+  { name: 'Aplikasi Pelanggan', forWho: 'Pelanggan', detail: 'Cek tagihan dan bayar, kontrol WiFi, tiket dengan foto, dan notifikasi.' },
+  { name: 'Aplikasi Admin', forWho: 'Staf kantor', detail: 'Pantau pelanggan dan tagihan dari HP, termasuk cetak voucher lewat printer thermal Bluetooth.' },
+  { name: 'Aplikasi Kolektor', forWho: 'Penagih lapangan', detail: 'Catat pembayaran pelanggan dan cetak kuitansi lewat printer thermal Bluetooth.' },
+  { name: 'Aplikasi Agen', forWho: 'Agen voucher', detail: 'Isi saldo, buat dan cetak voucher, kirim voucher lewat WhatsApp, dan lihat tiket.' },
+];
+
+export const APPS_NOTE =
+  'Aplikasi native dibuat untuk instalasi Anda sendiri, bukan diunduh dari toko aplikasi. Langkah build, sumber pembaruan di aplikasi, dan Firebase untuk notifikasi ada di halaman Aplikasi Android.';
+
+export interface Troubleshoot {
+  problem: string;
+  check: string[];
+  link?: GuideLink;
+}
+
+/** Masalah yang paling sering ditanyakan, dengan urutan memeriksanya. */
+export const TROUBLESHOOTING: Troubleshoot[] = [
+  {
+    problem: 'Pelanggan tidak bisa login PPPoE atau hotspot',
+    check: [
+      'Buka Status FreeRADIUS: harus Berjalan.',
+      'Uji username itu di RadTest. Bila RadTest berhasil tetapi router menolak, buka Log Langsung.',
+      'Pesan "unknown client" berarti IP router belum cocok dengan yang terdaftar di Router / NAS.',
+      'Pastikan RADIUS Script sudah ditempel di terminal MikroTik.',
+    ],
+    link: { label: 'Status FreeRADIUS', href: '/admin/freeradius/status' },
+  },
+  {
+    problem: 'Link pembayaran di WhatsApp tidak bisa dibuka pelanggan',
+    check: ['Periksa Base URL di Profil Perusahaan. Alamat yang salah atau masih IP lama membuat link tidak terbuka.'],
+    link: { label: 'Profil Perusahaan', href: '/admin/settings/company' },
+  },
+  {
+    problem: 'Tagihan atau pengingat tidak terkirim',
+    check: [
+      'Buka Cron Jobs dan pastikan job terkait aktif dan riwayatnya tidak berisi error.',
+      'Tagihan pascabayar otomatis dibuat tanggal 1; prabayar dibuat sesuai rentang hari di Profil Perusahaan.',
+      'Untuk pesan WhatsApp, pastikan provider tersambung dan reminder diaktifkan di Pengaturan Reminder.',
+    ],
+    link: { label: 'Cron Jobs', href: '/admin/settings/cron' },
+  },
+  {
+    problem: 'Semua jadwal otomatis berhenti',
+    check: ['Periksa proses salfanet-cron di server (PM2). Bila tidak berjalan, jalankan ulang lalu cek Cron Jobs.'],
+    link: { label: 'Cron Jobs', href: '/admin/settings/cron' },
+  },
+  {
+    problem: 'Pelanggan yang menunggak tidak diarahkan ke halaman bayar',
+    check: [
+      'Pastikan auto isolir aktif di Pengaturan Isolasi.',
+      'Pastikan script di Setup MikroTik Isolir sudah ditempel ke router.',
+    ],
+    link: { label: 'Pengaturan Isolasi', href: '/admin/settings/isolation' },
+  },
+  {
+    problem: 'Detail ONU sedikit isinya di OLT Hioso',
+    check: [
+      'Rincian langsung dari OLT (layanan, VLAN, profil, CLI) baru tersedia untuk ZTE. Untuk Hioso yang tampil adalah data polling terakhir, dan jendela rincian menjelaskannya.',
+    ],
+    link: { label: 'Monitoring OLT', href: '/admin/olt/monitoring' },
+  },
+];
