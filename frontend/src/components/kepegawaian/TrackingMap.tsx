@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, Polyline, CircleMarker, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Polyline, CircleMarker, Circle, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { LivePerson, TrailPoint, TrackingStatus } from '@/types/api/kepegawaian';
@@ -30,17 +30,29 @@ function Fit({ points }: { points: [number, number][] }) {
   return null;
 }
 
+export interface MyLocation { lat: number; lng: number; accuracy: number | null }
+
+const MY_ICON = L.divIcon({
+  className: '',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+  html: '<span style="display:block;width:20px;height:20px;border-radius:9999px;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 4px rgba(37,99,235,.25),0 1px 6px rgba(0,0,0,.45)"></span>',
+});
+
 interface Props {
+  me?: MyLocation | null;
   people: LivePerson[];
   selectedId: string | null;
   trail: TrailPoint[];
   onSelect: (employeeId: string) => void;
 }
 
-export default function TrackingMap({ people, selectedId, trail, onSelect }: Props) {
+export default function TrackingMap({ me, people, selectedId, trail, onSelect }: Props) {
   const located = people.filter((p) => p.position);
   const route: [number, number][] = trail.map((t) => [t.lat, t.lng]);
-  const fitPoints: [number, number][] = route.length > 0 ? route : located.map((p) => [p.position!.lat, p.position!.lng]);
+  const fitPoints: [number, number][] = route.length > 0
+    ? route
+    : [...located.map((p): [number, number] => [p.position!.lat, p.position!.lng]), ...(me ? [[me.lat, me.lng] as [number, number]] : [])];
 
   return (
     <MapContainer center={[-2.5, 118]} zoom={5} scrollWheelZoom style={{ height: '100%', width: '100%', minHeight: 360 }}>
@@ -52,6 +64,14 @@ export default function TrackingMap({ people, selectedId, trail, onSelect }: Pro
           <Popup>Titik bertanda: {t.flag}</Popup>
         </CircleMarker>
       ))}
+      {me && (
+        <>
+          {me.accuracy !== null && me.accuracy < 500 && <Circle center={[me.lat, me.lng]} radius={me.accuracy} pathOptions={{ color: '#2563eb', weight: 1, fillOpacity: 0.08 }} />}
+          <Marker position={[me.lat, me.lng]} icon={MY_ICON} zIndexOffset={1000}>
+            <Popup><strong>Lokasi saya</strong>{me.accuracy !== null && <><br />akurasi ±{Math.round(me.accuracy)} m</>}</Popup>
+          </Marker>
+        </>
+      )}
       {located.map((p) => (
         <Marker key={p.employeeId} position={[p.position!.lat, p.position!.lng]} icon={pin(p.status, p.employeeId === selectedId)} eventHandlers={{ click: () => onSelect(p.employeeId) }}>
           <Popup>
