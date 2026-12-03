@@ -17,6 +17,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Sinkron secret PPP tidak menimpa data manual
+
+- **[FIX]** Sinkron/buat secret PPP pada secret yang sudah ada tidak lagi memaksa `service=pppoe` dan tidak menimpa komentar yang ditulis manual. Komentar kosong atau berawalan `Salfanet-` tetap diperbarui. Secret baru tetap dibuat dengan `service=pppoe`
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
 
 ### Web admin
