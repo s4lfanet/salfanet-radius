@@ -1,6 +1,7 @@
 import 'server-only'
 import { prisma } from '@/server/db/client';
 import { AdminRole } from '@prisma/client';
+import { ensurePermissionsSynced } from '@/server/services/permission-sync.service';
 
 /**
  * Get all permissions for a user
@@ -21,6 +22,16 @@ export async function getUserPermissions(userId: string): Promise<string[]> {
 
   if (!user) {
     return [];
+  }
+
+  // Bring the permission tables up to date once per server process, so an
+  // update never needs a manual step (new permissions reach every role).
+  await ensurePermissionsSynced();
+
+  // SUPER_ADMIN always has every active permission.
+  if (user.role === 'SUPER_ADMIN') {
+    const all = await prisma.permission.findMany({ where: { isActive: true }, select: { key: true } });
+    return all.map((p) => p.key);
   }
 
   // 2. If user has custom permissions, use those
