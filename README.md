@@ -1128,6 +1128,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Nada Notifikasi Aplikasi
+
+### Aplikasi Android
+- **[NEW]** Aplikasi admin, pelanggan, kolektor, dan agen memakai nada notifikasi sendiri yang pendek (sekitar 0,7 detik) dan tidak lagi mengikuti nada bawaan HP
+- **[CHANGE]** Channel notifikasi dipindah ke `salfanet_*_v2`, karena nada channel Android tidak bisa diubah setelah dibuat. Channel lama dihapus saat aplikasi dibuka. Server mengirim push ke channel baru; aplikasi lama tetap menerima lewat channel bawaan manifest-nya
+- Versi: admin 1.0.59+60, kolektor 1.4.15+24, agen 1.4.9+17, pelanggan 1.2.8+33
+
 ### v5.51.0 — 2026-11-30 - Installer Terpisah untuk Debian 12 dan 13
 
 ### Installer Debian
@@ -1269,37 +1276,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### Catatan Pembaruan
 - Tidak ada perubahan skema. Aplikasi admin 1.0.49 dan pelanggan 1.1.20. Naikkan versi: root, backend, frontend ke 5.48.0
-
-### v5.47.0 — 2026-11-12 - Foto dan Catatan Internal Tiket Tampil di Semua Peran
-
-### Foto di percakapan tiket
-- **[FIX]** Foto yang dikirim admin atau pelanggan lewat balasan tiket tidak pernah tersimpan: rute pesan tidak membaca lampiran sama sekali. Kini tersimpan dan ikut terbaca oleh admin, teknisi, dan pelanggan
-- **[FIX]** Halaman tiket admin dan pelanggan (web dan APK) tidak menampilkan foto pada pesan, sehingga foto dari teknisi tidak terlihat di sana. Kini tampil sebagai gambar kecil yang dibuka ukuran penuh. Pesan yang hanya berisi foto tidak lagi menampilkan tulisan "Foto dikirim" di sampingnya
-- **[NEW]** Admin dan pelanggan bisa mengirim foto atau PDF di balasan (paling banyak 5, masing-masing 10 MB), di web dan di aplikasi admin serta pelanggan. Pesan boleh hanya berisi foto
-- **[CHANGE]** Lampiran pesan hanya diterima bila berupa berkas yang diunggah lewat unggahan tiket (`/uploads/tickets/...`). Alamat lain ditolak dengan kode 400. Tanpa batas ini, pelanggan bisa menyimpan alamat sembarang yang dibuka di browser staf
-
-### Catatan internal
-- **[FIX]** Teknisi tidak bisa membaca catatan internal: daftar pesan teknisi menyaring semuanya, termasuk catatan dari admin. Kini terbaca
-- **[NEW]** Teknisi bisa menulis catatan internal (kotak **Catatan internal** di balasan, juga dengan foto). Admin dan teknisi membacanya, pelanggan tidak, dan pelanggan tidak diberi notifikasi
-- **[CHANGE]** Percakapan menyegarkan diri tiap 15 detik (admin, teknisi) dan 20 detik (pelanggan, kedua aplikasi), tanpa menutup dan membuka tiket lagi. Sebelumnya balasan baru tidak muncul sampai halaman dimuat ulang
-
-### Build APK
-- **[FIX]** Build APK untuk rilis ini gagal di ketiga aplikasi (admin, pelanggan, kolektor) pada langkah build, juga setelah 6 kali diulang. Workflow memakai Flutter `stable` tanpa versi, dan stable naik ke 3.50.0 pada 2026-11-11. Workflow kini dikunci ke Flutter 3.47.9, versi build sukses terakhir, dan build ulang lewat tag `apk-v5.47.0-2` sukses: admin 1.0.48, pelanggan 1.1.19, dan kolektor 1.4.5 ada di rilis `apk-latest`
-- **[CHANGE]** Versi Flutter untuk build APK tidak lagi ikut naik sendiri. Naikkan `flutter-version` di `.github/workflows/build-apk.yml` dengan sengaja, lalu coba build sekali
-- **[DOCS]** `docs/BUILD-APK.md` dan README menjelaskan pemicu workflow (tag `apk-v*` atau Run workflow, bukan push ke `master`) dan kunci versi Flutter. README tidak lagi menyebut `google-services.json` diambil dari secrets, sesuai dokumen build
-- **[FIX]** `scripts/sync-readme-changelog.mjs` kini membaca CHANGELOG berakhiran baris CRLF. Bila dijalankan di Windows, skrip itu menyalin garis pemisah antarentri ke README, yang lalu dihapus lagi oleh bot GitHub
-
-### Hal yang perlu diketahui
-- **Bagian Flutter 3.50.0 yang membuat build gagal belum diketahui.** Log build tidak diperiksa. Kesimpulan bahwa versi Flutter penyebabnya datang dari build yang kembali sukses setelah versi dikunci
-- **Catatan internal lama dari admin kini terlihat oleh teknisi**, termasuk yang ditulis sebelum pembaruan. Itu yang diminta, tetapi periksa dulu bila ada catatan yang tidak untuk teknisi
-- Foto yang pernah dikirim admin atau pelanggan lewat balasan sebelum pembaruan tidak tersimpan dan tidak bisa dipulihkan
-- Teknisi masih mengirim satu foto per balasan dan hanya gambar, bukan PDF
-- Bila balasan gagal terkirim setelah fotonya terunggah, berkas itu tetap ada di server dan tidak dibersihkan otomatis
-- Diuji dengan rute asli dan database tiruan: foto dari pelanggan terbaca admin dan teknisi, foto dan catatan internal teknisi terbaca admin, catatan internal tidak sampai ke pelanggan, alamat berbahaya ditolak. Uji yang sama gagal pada rute lama. **Tampilan web dan aplikasi belum dijalankan di browser atau perangkat**, hanya diperiksa tipenya dan dianalisis. Notifikasi push tidak ikut diuji
-- "Catatan Internal" di formulir pelanggan (data PSB) adalah kolom lain dan tidak diubah
-
-### Catatan Pembaruan
-- Tidak ada perubahan skema. Aplikasi admin 1.0.48 dan pelanggan 1.1.19. Naikkan versi: root, backend, frontend ke 5.47.0
 
 <!-- AUTO-CHANGELOG:END -->
 
