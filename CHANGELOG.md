@@ -14,10 +14,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Aplikasi Android
 - **[NEW]** Aplikasi **Kolektor 1.5.0**: menu **Absensi** (absen masuk dan pulang dengan selfie dan lokasi, istirahat, persetujuan pelacakan) dan pelacakan lokasi selama shift, memakai API yang sama dengan aplikasi teknisi. Ada juga menu untuk mencabut persetujuan dan mengizinkan berjalan di latar belakang
-- **[NEW]** Aplikasi **Teknisi 1.1.0**: tab **Tiket** (milik saya atau semua yang tersedia), ambil tiket, ubah status, balas dan catatan internal. Memakai API tiket teknisi yang sudah ada
+- **[NEW]** Aplikasi **Teknisi 1.2.0** setara portal web: Beranda, Absen, Tiket (dengan foto di balasan), Pelanggan (cari, detail, telepon, WhatsApp, navigasi, simpan lokasi dari GPS), Menu berisi Jaringan (online/offline/terisolir), Daftar pelanggan baru (foto KTP dan instalasi, GPS), Tugas cabut ONT, Perangkat ONT GenieACS (reboot, ganti Wi-Fi), Profil, Notifikasi
+- **[NEW]** Push notification (FCM) untuk aplikasi teknisi, dengan cadangan polling bila server belum memakai Firebase. Tabel baru `technician_push_tokens` (hanya tabel, aman untuk `db push`); paket `id.my.salfa.technician_app` ikut dibaca dari google-services.json di Download APK
+- Manifest kolektor dan teknisi kini mendeklarasikan akses telepon, tautan https, dan peta untuk tombol Telepon, WhatsApp, dan Navigasi
+- (rincian awal) Aplikasi **Teknisi 1.1.0**: tab **Tiket** (milik saya atau semua yang tersedia), ambil tiket, ubah status, balas dan catatan internal. Memakai API tiket teknisi yang sudah ada
 
 ### Hal yang perlu diketahui
-- Lampiran foto pada tiket dan push notification belum ada di aplikasi teknisi. Pelanggan dan ONT masih di portal web teknisi
+- Ganti password belum ada di aplikasi teknisi (endpoint profil hanya mengubah password akun admin-teknisi)
+- Detail dan aksi GenieACS untuk akun teknisi biasa meminta routerId/areaId di server (perilaku lama, sama dengan portal web)
 - Kode Flutter hanya diverifikasi lewat build CI, belum diuji di HP
 
 ---
