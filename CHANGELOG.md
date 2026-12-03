@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Nada Notifikasi Aplikasi
+
+### Aplikasi Android
+- **[NEW]** Aplikasi admin, pelanggan, kolektor, dan agen memakai nada notifikasi sendiri yang pendek (sekitar 0,7 detik) dan tidak lagi mengikuti nada bawaan HP
+- **[CHANGE]** Channel notifikasi dipindah ke `salfanet_*_v2`, karena nada channel Android tidak bisa diubah setelah dibuat. Channel lama dihapus saat aplikasi dibuka. Server mengirim push ke channel baru; aplikasi lama tetap menerima lewat channel bawaan manifest-nya
+- Versi: admin 1.0.59+60, kolektor 1.4.15+24, agen 1.4.9+17, pelanggan 1.2.8+33
+
+---
+
 ## [5.51.0] - 2026-11-30 - Installer Terpisah untuk Debian 12 dan 13
 
 ### Installer Debian

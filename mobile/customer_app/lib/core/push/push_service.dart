@@ -13,7 +13,12 @@ import '../storage/secure_storage.dart';
 
 /// Must match the androidnotification.channelId the backend sends in
 /// fcm-push.service.ts, and the manifest's default_notification_channel_id.
-const _channelId = 'salfanet_customer';
+const _channelId = 'salfanet_customer_v2';
+/// Channel lama (nada mengikuti HP). Nada channel Android tidak bisa diubah
+/// setelah dibuat, jadi channel baru dipakai dan yang lama dihapus.
+const _oldChannelId = 'salfanet_customer';
+/// Nada pendek bawaan aplikasi: android/app/src/main/res/raw/notif_simple.ogg
+const _sound = RawResourceAndroidNotificationSound('notif_simple');
 const _channelName = 'Notifikasi Salfanet';
 const _pollTask = 'salfanet-notice-poll';
 
@@ -119,7 +124,7 @@ Future<void> showNewNotices(FlutterLocalNotificationsPlugin plugin) async {
       _notificationId(id),
       n['title']?.toString(),
       n['body']?.toString(),
-      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high)),
+      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high, playSound: true, sound: _sound)),
     );
     seen.add(id);
   }
@@ -297,10 +302,12 @@ class PushService with WidgetsBindingObserver {
         _channelName,
         description: 'Tagihan, tiket, dan info akun Anda',
         importance: Importance.high,
+        playSound: true,
+        sound: _sound,
       );
-      await _localNotifications
-          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-          ?.createNotificationChannel(androidChannel);
+      final androidImpl = _localNotifications.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+      await androidImpl?.deleteNotificationChannel(_oldChannelId);
+      await androidImpl?.createNotificationChannel(androidChannel);
 
       await _localNotifications.initialize(
         _initSettings,
@@ -337,7 +344,7 @@ class PushService with WidgetsBindingObserver {
       notification.title,
       notification.body,
       const NotificationDetails(
-        android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high),
+        android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high, playSound: true, sound: _sound),
       ),
     );
   }

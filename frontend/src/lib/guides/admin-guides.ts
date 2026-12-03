@@ -1239,6 +1239,7 @@ export const GUIDES: PageGuide[] = [
     notes: [
       'Pakai Unggahan sendiri bila APK Anda memakai logo, alamat server, atau kunci tanda tangan sendiri. Android menolak update bila kunci tanda tangannya berbeda dari yang terpasang.',
       'Aplikasi mengecek pembaruan saat dibuka. Pembaruan dikonfirmasi dulu oleh pengguna di layar Android.',
+      'Semua aplikasi memakai nada notifikasi sendiri yang pendek (sekitar 0,7 detik), tidak mengikuti nada bawaan HP. Setelah memperbarui aplikasi, nada baru berlaku di channel notifikasi baru. Bila pengguna pernah mengubah suara notifikasi aplikasi di pengaturan Android, pilihan itu tidak terbawa ke channel baru dan bisa diatur ulang di sana.',
       'Sumber GitHub hanya bisa diubah Super Admin. Bila GitHub tidak terjangkau dari server, APK unggahan yang ditawarkan.',
     ],
   },

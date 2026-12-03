@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nada notifikasi dipanggil lewat nama saja; jangan dibuang saat shrink resource. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/notif_simple" />

@@ -56,7 +56,7 @@
         <!-- Matches the androidnotification.channelId sent by fcm-push.service.ts -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
-            android:value="salfanet_customer" />
+            android:value="salfanet_customer_v2" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
