@@ -1119,6 +1119,42 @@ export const GUIDES: PageGuide[] = [
     ],
   },
   {
+    path: '/admin/kepegawaian/karyawan',
+    title: 'Karyawan',
+    section: S.management,
+    summary: 'Profil kepegawaian teknisi, kolektor, dan karyawan kantor. Ini dasar untuk absensi, pelacakan lokasi, dan gaji yang ditambahkan bertahap.',
+    steps: [
+      'Buat akun login dulu di Kelola Teknisi, Kelola Kolektor, atau Admin & Role.',
+      'Klik Tambah Karyawan, pilih akunnya, lalu isi jenis, jabatan, tanggal masuk, shift bawaan, dan atasan.',
+      'Pakai Edit untuk mengubah profil. Klik tanda Aktif untuk menonaktifkan karyawan yang berhenti.',
+    ],
+    notes: [
+      'Profil tidak dihapus supaya riwayat tetap ada. Karyawan yang berhenti cukup dinonaktifkan; akun loginnya tidak ikut berubah.',
+      'Kotak "Aktifkan pelacakan lokasi" baru menyiapkan pengaturan. Pelacakan sendiri belum berjalan sebelum aplikasi absensi tersedia, dan nantinya butuh persetujuan karyawan.',
+      'Melihat daftar butuh hak akses attendance.view, mengubah butuh attendance.manage. Super admin otomatis boleh keduanya.',
+    ],
+    related: [{ label: 'Shift & Jadwal', href: '/admin/kepegawaian/shift' }],
+  },
+  {
+    path: '/admin/kepegawaian/shift',
+    title: 'Shift & Jadwal',
+    section: S.management,
+    summary: 'Atur jam kerja (shift), jadwal siapa memakai shift apa pada tanggal berapa, dan titik lokasi untuk absen.',
+    steps: [
+      'Tab Shift: klik Tambah Shift, isi nama dan jam mulai serta selesai. Jam selesai lebih kecil dari jam mulai berarti shift berakhir keesokan harinya.',
+      'Untuk teknisi yang jaga 24 jam, centang Siaga 24 jam. Satu giliran dihitung 24 jam dari jam mulai.',
+      'Tab Lokasi kerja: tambahkan titik kantor dan radiusnya. Tombol "Pakai lokasi saya sekarang" mengisi koordinat dari peramban.',
+      'Tab Jadwal: centang karyawan, pilih shift, rentang tanggal, dan hari, lalu klik Terapkan jadwal. Pilih "Kosongkan jadwal" untuk menghapus.',
+    ],
+    notes: [
+      'Toleransi terlambat dan pulang cepat hanya menjadi penanda; status hadir tidak berubah.',
+      'Shift atau lokasi yang sudah dipakai tidak bisa dihapus, hanya dinonaktifkan.',
+      'Radius sebaiknya diberi ruang lebih (misalnya 100 meter) karena GPS di dalam gedung kurang akurat.',
+      'Menjadwalkan ulang tanggal yang sudah punya jadwal akan menggantinya. Rentang maksimal 62 hari sekali terapkan.',
+    ],
+    related: [{ label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
+  },
+  {
     path: '/admin/collectors',
     title: 'Kelola Kolektor',
     section: S.management,

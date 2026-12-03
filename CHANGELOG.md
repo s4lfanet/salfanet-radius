@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Fondasi (Fase 1)
+
+### Web admin
+- **[NEW]** Menu **Kepegawaian** berisi halaman **Karyawan** (profil teknisi, kolektor, dan staf kantor) dan **Shift & Jadwal** (shift, jadwal harian, lokasi kerja)
+- **[NEW]** Shift mendukung siaga 24 jam, lintas tengah malam, toleransi telat/pulang cepat, wajib foto, dan wajib berada di lokasi kerja
+- Absensi, pelacakan GPS, gaji, dan kasbon belum aktif; dikerjakan di fase berikutnya
+
+### Backend
+- **[NEW]** Tabel baru: `employees`, `tracking_consents`, `work_locations`, `work_shifts`, `shift_roster`. Tidak ada tabel lama yang diubah
+- **[NEW]** Izin baru: lihat/kelola absensi, lihat pelacakan, lihat/kelola/setujui gaji. Server lama mendapat izin ini lewat `sync-permissions.ts` yang dijalankan deploy dan updater
+
+---
+
 ## [Belum dirilis] - Nada Notifikasi Aplikasi
 
 ### Aplikasi Android

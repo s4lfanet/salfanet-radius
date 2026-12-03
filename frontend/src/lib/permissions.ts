@@ -37,6 +37,14 @@ export const PERMISSIONS = {
   NETWORK_VIEW: 'network.view',
   ROUTERS_VIEW: 'routers.view',
 
+  // Kepegawaian
+  ATTENDANCE_VIEW: 'attendance.view',
+  ATTENDANCE_MANAGE: 'attendance.manage',
+  TRACKING_VIEW: 'tracking.view',
+  PAYROLL_VIEW: 'payroll.view',
+  PAYROLL_MANAGE: 'payroll.manage',
+  PAYROLL_APPROVE: 'payroll.approve',
+
   // Reports
   REPORTS_VIEW: 'reports.view',
 
