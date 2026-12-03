@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Perbaikan keamanan: Sync Audit tidak lagi menghapus secret sembarangan
+
+### Backend dan web admin
+- **[FIX]** Sync Audit: secret yang "tidak ada di database" kini dibandingkan dengan semua pelanggan di semua status dan router. Sebelumnya hanya `active` dan `isolated`, sehingga secret pelanggan `stop`/`blocked` (yang memang di-disable) ikut terhapus
+- **[FIX]** Selisih `missing_in_db` tidak lagi tercentang otomatis. Penghapusan butuh konfirmasi dengan daftar nama, dan server menolaknya tanpa `confirmDelete`
+- **[FIX]** Penghapusan hanya untuk secret berkomentar `Salfanet-` dan yang username-nya tidak ada di database (dicek ulang di server). Secret buatan manual hanya ditampilkan, tidak bisa dihapus dari audit
+- **[NEW]** Parameter `dryRun` pada `POST /api/pppoe/users/sync-audit` untuk melihat hasil tanpa mengubah MikroTik
+- **[FIX]** Hapus pelanggan yang tidak punya router: perintah hapus ke semua router kini hanya menghapus secret berkomentar `Salfanet-`
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
 
 ### Web admin

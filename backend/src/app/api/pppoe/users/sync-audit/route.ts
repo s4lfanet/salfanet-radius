@@ -7,6 +7,9 @@ import { getMikrotikProfileName, managePppSecret } from '@/server/services/mikro
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
 
+/** Comment Salfanet puts on the PPP secrets it creates. Secrets without it are never deleted from here. */
+const SALFANET_COMMENT_PREFIX = 'Salfanet-';
+
 interface MtSecret {
   '.id': string;
   name: string;
@@ -23,6 +26,8 @@ interface DiffEntry {
   routerId: string;
   routerName: string;
   type: 'missing_in_mikrotik' | 'missing_in_db' | 'password_mismatch' | 'profile_mismatch' | 'status_mismatch';
+  /** missing_in_db only: true when Salfanet made this secret, so it may be deleted from the audit. */
+  deletable?: boolean;
   db: {
     password?: string;
     profile?: string;
@@ -237,14 +242,24 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    // A secret is "not in the database" only when no customer has that username at all, on any
+    // router and in any status. Stopped and blocked customers keep a disabled secret on purpose.
+    const knownNames = new Set<string>();
+    const candidateNames = mtSecrets.filter((x) => !dbMap.has(x.name)).map((x) => x.name);
+    for (let i = 0; i < candidateNames.length; i += 500) {
+      const rows = await prisma.pppoeUser.findMany({ where: { username: { in: candidateNames.slice(i, i + 500) } }, select: { username: true } });
+      for (const r of rows) knownNames.add(r.username);
+    }
+
     // Check MikroTik secrets not in DB
     for (const mtSecret of mtSecrets) {
-      if (!dbMap.has(mtSecret.name)) {
+      if (!dbMap.has(mtSecret.name) && !knownNames.has(mtSecret.name)) {
         differences.push({
           username: mtSecret.name,
           routerId: router.id,
           routerName: router.name,
           type: 'missing_in_db',
+          deletable: String(mtSecret.comment || '').startsWith(SALFANET_COMMENT_PREFIX),
           db: {},
           mikrotik: {
             password: mtSecret.password,
@@ -305,7 +320,11 @@ export async function POST(request: NextRequest) {
     const { routerId, fixes } = body as {
       routerId: string;
       fixes: Array<{ username: string; action: string }>;
+      dryRun?: boolean;
+      confirmDelete?: boolean;
     };
+    const dryRun = (body as { dryRun?: boolean }).dryRun === true;
+    const confirmDelete = (body as { confirmDelete?: boolean }).confirmDelete === true;
 
     if (!routerId) {
       return NextResponse.json({ success: false, error: 'Router ID is required' }, { status: 400 });
@@ -338,9 +357,28 @@ export async function POST(request: NextRequest) {
         });
 
         if (fix.action === 'delete_secret') {
-          // Delete secret from MikroTik that doesn't exist in DB
-          const r = await managePppSecret(routerId, 'delete', { username: fix.username });
+          // Deleting is the one irreversible fix, so it has to be asked for explicitly, and it is
+          // re-checked here instead of trusting the list the page was showing.
+          if (!confirmDelete && !dryRun) {
+            results.push({ username: fix.username, action: fix.action, success: false, message: 'Penghapusan harus dikonfirmasi (confirmDelete)' });
+            continue;
+          }
+          const stillKnown = await prisma.pppoeUser.findFirst({ where: { username: fix.username }, select: { status: true } });
+          if (stillKnown) {
+            results.push({ username: fix.username, action: fix.action, success: false, message: `Dilewati: pelanggan ini ada di database (status ${stillKnown.status})` });
+            continue;
+          }
+          if (dryRun) {
+            results.push({ username: fix.username, action: fix.action, success: true, message: 'Akan dihapus bila bukan dry-run (hanya bila komentar berawalan ' + SALFANET_COMMENT_PREFIX + ')' });
+            continue;
+          }
+          const r = await managePppSecret(routerId, 'delete', { username: fix.username, requireCommentPrefix: SALFANET_COMMENT_PREFIX });
           results.push({ username: fix.username, action: fix.action, success: r.success, message: r.message });
+          continue;
+        }
+
+        if (dryRun) {
+          results.push({ username: fix.username, action: fix.action, success: true, message: 'Dry-run: tidak ada yang diubah' });
           continue;
         }
 

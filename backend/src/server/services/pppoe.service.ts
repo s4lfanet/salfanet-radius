@@ -1342,6 +1342,9 @@ export async function deletePppoeUser(
             payload.macAddress = user.macAddress || '';
           } else {
             payload.username = user.username;
+            // No router is recorded for this customer, so the delete is sent to every router.
+            // Only remove a secret Salfanet made; a same-named secret someone else made stays.
+            if (op === 'sync_mikrotik_delete') payload.requireCommentPrefix = 'Salfanet-';
           }
           await enqueueTask(tx, 'pppoe_user', `${id}_${r.id}`, op, payload);
         }

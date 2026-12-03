@@ -140,6 +140,7 @@ interface SyncAuditDiff {
   routerId: string;
   routerName: string;
   type: 'missing_in_mikrotik' | 'missing_in_db' | 'password_mismatch' | 'profile_mismatch' | 'status_mismatch';
+  deletable?: boolean;
   db: { password?: string; profile?: string; status?: string };
   mikrotik: { password?: string; profile?: string; disabled?: string };
   message: string;
@@ -1272,7 +1273,8 @@ export default function PppoeUsersPage() {
         setAuditData(data);
         // Auto-select all fixes
         const allKeys = new Set<string>();
-        data.differences.forEach((d, i) => allKeys.add(`${d.username}::${d.type}::${i}`));
+        // Deleting a secret from MikroTik cannot be undone, so it is never ticked for you.
+        data.differences.forEach((d, i) => { if (d.type !== 'missing_in_db') allKeys.add(`${d.username}::${d.type}::${i}`); });
         setAuditSelectedFixes(allKeys);
       } else {
         await showError(data.error || 'Gagal audit sync');
@@ -1301,7 +1303,16 @@ export default function PppoeUsersPage() {
         const diffEntry = auditData?.differences.find((d, i) => `${d.username}::${d.type}::${i}` === key);
         return { username, action: getFixAction(diffEntry?.type || '') };
       });
-      const data = await pppoeApi.syncAuditFix(auditRouterId, fixes) as SyncAuditFixResult;
+      const deletes = fixes.filter(f => f.action === 'delete_secret').map(f => f.username);
+      if (deletes.length > 0) {
+        const shown = deletes.slice(0, 15).join(', ') + (deletes.length > 15 ? ` dan ${deletes.length - 15} lainnya` : '');
+        const ok = await showConfirm(
+          `Hapus ${deletes.length} secret dari MikroTik? Ini tidak bisa dibatalkan. Hanya secret buatan Salfanet yang tidak ada di database yang dihapus. ${shown}`,
+          'Hapus secret MikroTik'
+        );
+        if (!ok) { setAuditFixing(false); return; }
+      }
+      const data = await pppoeApi.syncAuditFix(auditRouterId, fixes, { confirmDelete: deletes.length > 0 }) as SyncAuditFixResult;
       setAuditFixResult(data);
       if (data.success) {
         await showSuccess(data.message);
@@ -2464,7 +2475,7 @@ export default function PppoeUsersPage() {
                     Perbedaan Ditemukan ({auditData.differences.length})
                   </h4>
                   <div className="flex gap-2">
-                    <button onClick={() => { const all = new Set<string>(); auditData.differences.forEach((d, i) => all.add(`${d.username}::${d.type}::${i}`)); setAuditSelectedFixes(all); }} className="text-[11px] px-2 py-1 border border-border rounded hover:bg-muted">Select All</button>
+                    <button onClick={() => { const all = new Set<string>(); auditData.differences.forEach((d, i) => { if (d.type !== 'missing_in_db') all.add(`${d.username}::${d.type}::${i}`); }); setAuditSelectedFixes(all); }} className="text-[11px] px-2 py-1 border border-border rounded hover:bg-muted">Pilih semua (tanpa hapus)</button>
                     <button onClick={() => setAuditSelectedFixes(new Set())} className="text-[11px] px-2 py-1 border border-border rounded hover:bg-muted">Clear</button>
                   </div>
                 </div>
@@ -2491,6 +2502,7 @@ export default function PppoeUsersPage() {
                         <input
                           type="checkbox"
                           checked={isSelected}
+                          disabled={diff.type === 'missing_in_db' && !diff.deletable}
                           onChange={(e) => {
                             const next = new Set(auditSelectedFixes);
                             if (e.target.checked) next.add(fixKey); else next.delete(fixKey);
@@ -2505,6 +2517,9 @@ export default function PppoeUsersPage() {
                             <span className="text-[11px] px-1.5 py-0.5 bg-muted text-muted-foreground rounded">{diff.type.replace(/_/g, ' ')}</span>
                           </div>
                           <p className="text-[11px] text-muted-foreground mt-1">{diff.message}</p>
+                          {diff.type === 'missing_in_db' && (
+                            <p className="text-[11px] mt-1 text-amber-600">{diff.deletable ? 'Dibuat oleh Salfanet. Centang sendiri bila memang mau dihapus.' : 'Bukan buatan Salfanet (tanpa komentar Salfanet-). Tidak bisa dihapus dari sini.'}</p>
+                          )}
                           {(diff.db.password || diff.mikrotik.password) && diff.type === 'password_mismatch' && (
                             <div className="text-[11px] mt-1 flex gap-3">
                               <span className="text-foreground">DB: <code className="bg-muted px-1 rounded">{diff.db.password}</code></span>

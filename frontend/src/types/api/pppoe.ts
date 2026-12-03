@@ -224,6 +224,8 @@ export interface SyncAuditDiffEntry {
   routerId: string;
   routerName: string;
   type: 'missing_in_mikrotik' | 'missing_in_db' | 'password_mismatch' | 'profile_mismatch' | 'status_mismatch';
+  /** missing_in_db only: Salfanet made this secret, so it may be deleted. */
+  deletable?: boolean;
   db: {
     password?: string;
     profile?: string;
