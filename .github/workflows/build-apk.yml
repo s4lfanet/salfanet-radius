@@ -80,6 +80,8 @@ jobs:
             artifact: salfanet-collector
           - app_dir: mobile/agent_app
             artifact: salfanet-agent
+          - app_dir: mobile/technician_app
+            artifact: salfanet-technician
 
     steps:
       - uses: actions/checkout@v4

@@ -28,6 +28,7 @@ import { pollAllOLTs } from '@/lib/olt/poller'
 import { runAcsAlert } from '@/lib/genieacs/acs-alert'
 import { runTelegramBackup } from '@/server/cron/telegram-backup'
 import { timingSafeEqual } from 'crypto'
+import { purgeOldPings } from '@/server/services/tracking.service'
 
 /**
  * Timing-safe string comparison to prevent timing attacks on CRON_SECRET.
@@ -197,6 +198,9 @@ export async function POST(request: NextRequest) {
           break
         case 'cron_history_cleanup':
           result = await runCronHistoryCleanup()
+          break
+        case 'tracking_cleanup':
+          result = { deleted: await purgeOldPings(90) }
           break
         case 'radpostauth_cleanup':
           result = await runRadpostauthCleanup()

@@ -120,3 +120,53 @@ export function parseShiftBody(body: Record<string, unknown>): { data: ShiftInpu
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Absensi
+// ---------------------------------------------------------------------------
+
+export const ATTENDANCE_STATUSES = ['PRESENT', 'LATE', 'LEAVE', 'SICK', 'ABSENT', 'OFF'] as const;
+export type AttendanceStatus = (typeof ATTENDANCE_STATUSES)[number];
+
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+/** 'YYYY-MM-DD' of the given instant on the Asia/Jakarta calendar. */
+export function wibDateString(at: Date): string {
+  return new Date(at.getTime() + WIB_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/** Instant for 'HH:mm' on a date-only value, read as Asia/Jakarta time. */
+export function wibInstant(workDate: Date, time: string): Date {
+  const [h, m] = time.split(':').map(Number);
+  return new Date(workDate.getTime() + (h * 60 + m) * 60000 - WIB_OFFSET_MS);
+}
+
+export interface ShiftTimes {
+  startTime: string;
+  endTime: string;
+  crossesMidnight: boolean;
+  isOnCall: boolean;
+}
+
+/** Start and end instants of a shift that begins on workDate. On-call shifts last 24 hours. */
+export function shiftWindow(workDate: Date, shift: ShiftTimes): { start: Date; end: Date } {
+  const start = wibInstant(workDate, shift.startTime);
+  let end = wibInstant(workDate, shift.endTime);
+  if (shift.isOnCall) end = new Date(start.getTime() + 24 * 3600000);
+  else if (shift.crossesMidnight || end <= start) end = new Date(end.getTime() + 24 * 3600000);
+  return { start, end };
+}
+
+/** Distance in meters between two coordinates (haversine). */
+export function distanceMeters(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLng = rad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+export function isLatLng(lat: unknown, lng: unknown): lat is number {
+  return typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng) &&
+    lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+}

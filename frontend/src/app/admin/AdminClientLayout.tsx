@@ -335,6 +335,11 @@ const menuGroups: MenuGroup[] = [
         children: [
           { titleKey: 'nav.employees', href: '/admin/kepegawaian/karyawan', requiredPermission: 'attendance.view' },
           { titleKey: 'nav.shiftSchedule', href: '/admin/kepegawaian/shift', requiredPermission: 'attendance.view' },
+          { titleKey: 'nav.attendance', href: '/admin/kepegawaian/absensi', requiredPermission: 'attendance.view' },
+          { titleKey: 'nav.tracking', href: '/admin/kepegawaian/pelacakan', requiredPermission: 'tracking.view' },
+          { titleKey: 'nav.attendanceReport', href: '/admin/kepegawaian/laporan', requiredPermission: 'attendance.view' },
+          { titleKey: 'nav.payroll', href: '/admin/kepegawaian/gaji', requiredPermission: 'payroll.view' },
+          { titleKey: 'nav.cashAdvance', href: '/admin/kepegawaian/kasbon', requiredPermission: 'payroll.view' },
         ],
       },
       {

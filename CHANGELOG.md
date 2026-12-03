@@ -6,6 +6,98 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
+
+### Web admin
+- **[NEW]** Halaman **Laporan Absensi** (`/admin/kepegawaian/laporan`): rekap bulanan per karyawan (hadir, terlambat, izin, sakit, alpa, belum tercatat, jam kerja, jumlah ditandai) dengan filter jenis dan unduh CSV. Hanya membaca data
+- **[NEW]** `GET /api/admin/attendance/report?month=YYYY-MM` (izin `attendance.view`)
+
+### Aplikasi Android
+- **[NEW]** Aplikasi **Kolektor 1.5.0**: menu **Absensi** (absen masuk dan pulang dengan selfie dan lokasi, istirahat, persetujuan pelacakan) dan pelacakan lokasi selama shift, memakai API yang sama dengan aplikasi teknisi. Ada juga menu untuk mencabut persetujuan dan mengizinkan berjalan di latar belakang
+- **[NEW]** Aplikasi **Teknisi 1.2.0** setara portal web: Beranda, Absen, Tiket (dengan foto di balasan), Pelanggan (cari, detail, telepon, WhatsApp, navigasi, simpan lokasi dari GPS), Menu berisi Jaringan (online/offline/terisolir), Daftar pelanggan baru (foto KTP dan instalasi, GPS), Tugas cabut ONT, Perangkat ONT GenieACS (reboot, ganti Wi-Fi), Profil, Notifikasi
+- **[NEW]** Push notification (FCM) untuk aplikasi teknisi, dengan cadangan polling bila server belum memakai Firebase. Tabel baru `technician_push_tokens` (hanya tabel, aman untuk `db push`); paket `id.my.salfa.technician_app` ikut dibaca dari google-services.json di Download APK
+- Manifest kolektor dan teknisi kini mendeklarasikan akses telepon, tautan https, dan peta untuk tombol Telepon, WhatsApp, dan Navigasi
+- (rincian awal) Aplikasi **Teknisi 1.1.0**: tab **Tiket** (milik saya atau semua yang tersedia), ambil tiket, ubah status, balas dan catatan internal. Memakai API tiket teknisi yang sudah ada
+
+### Hal yang perlu diketahui
+- Ganti password belum ada di aplikasi teknisi (endpoint profil hanya mengubah password akun admin-teknisi)
+- Detail dan aksi GenieACS untuk akun teknisi biasa meminta routerId/areaId di server (perilaku lama, sama dengan portal web)
+- Kode Flutter hanya diverifikasi lewat build CI, belum diuji di HP
+
+---
+
+## [Belum dirilis] - Kepegawaian: Aplikasi Teknisi (Fase 3)
+
+### Aplikasi Android
+- **[NEW]** Aplikasi native **Salfanet Teknisi** (`mobile/technician_app`, paket `id.my.salfa.technician_app`), versi 1.0.0+1: absen masuk dan pulang dengan selfie dan lokasi, istirahat, riwayat absen, kasbon (lihat dan ajukan), dan akun
+- **[NEW]** Pelacakan lokasi selama shift lewat layanan latar depan dengan notifikasi tetap. Berjalan hanya bila server mengizinkan (persetujuan, absen masuk terbuka, tidak istirahat). Titik yang belum terkirim disimpan lokal dan dikirim ulang
+- Tiket, pelanggan, dan ONT masih di portal web teknisi (tahap 2). Push notification belum ada di versi ini
+
+### Server dan CI
+- **[NEW]** Target `technician` pada layanan rilis APK (Download APK), dan artifact `salfanet-technician` di workflow build
+- `GET /api/attendance/me` kini juga memberi aturan shift yang sedang berjalan dan status istirahat
+
+### Hal yang perlu diketahui
+Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terpisah dari APK WebView teknisi lama (`net.salfanet.technician`).
+
+---
+
+## [Belum dirilis] - Kepegawaian: Kasbon (Fase 6)
+
+### Web admin
+- **[NEW]** Halaman **Kasbon**: ajukan, setujui atau tolak (alasan wajib), tandai sudah diserahkan, catat bayar tunai, batalkan, dan lihat riwayat cicilan
+
+### Backend
+- **[NEW]** Tabel `cash_advances` dan `cash_advance_repayments`; kolom `ref_id` pada `payslip_lines` (tabel Fase 5 yang belum dirilis)
+- Cicilan kasbon dipotong otomatis di slip saat gaji dihitung, tidak pernah membuat gaji bersih di bawah nol (sisanya dicicil bulan berikutnya), dan dicatat sebagai pembayaran saat periode disetujui, dalam satu transaksi
+- Bila kasbon berubah sejak gaji dihitung, persetujuan periode ditolak sampai dihitung ulang. Satu karyawan satu kasbon berjalan
+- API untuk aplikasi karyawan: `GET` dan `POST /api/cash-advance/me`
+- Hanya mencatat; tidak ada uang yang bergerak
+
+---
+
+## [Belum dirilis] - Kepegawaian: Gaji (Fase 5)
+
+### Web admin
+- **[NEW]** Halaman **Gaji**: komponen gaji per karyawan (gaji pokok, tunjangan, uang makan dan transport per hari hadir, potongan alpha dan telat), periode bulanan, hitung gaji dari absensi, rincian slip, baris manual (bonus, BPJS, pajak), setujui, tandai dibayar, dan ekspor CSV
+
+### Backend
+- **[NEW]** Tabel `salary_profiles`, `payroll_periods`, `payslips`, `payslip_lines` (tabel baru saja). Uang bilangan bulat rupiah
+- Potongan alpha dan telat bernilai 0 bawaan, jadi tidak ada potongan otomatis. Hari terjadwal tanpa catatan absen hanya diberi tanda
+- Hitung ulang hanya untuk periode Draf dan mempertahankan baris manual. Setujui dan bayar memakai penjaga status di query update. Periode yang disetujui terkunci
+- Hanya mencatat status. Tidak ada transfer uang yang dijalankan
+- Izin: `payroll.view`, `payroll.manage`, `payroll.approve` (sudah ada dari fase 1)
+
+---
+
+## [Belum dirilis] - Kepegawaian: Pelacakan GPS (Fase 4)
+
+### Web admin
+- **[NEW]** Halaman **Pelacakan**: peta posisi teknisi dan kolektor yang sedang bertugas (online, istirahat, tanpa sinyal), baterai rendah, rute per shift, dan rute riwayat per tanggal. Menyegarkan diri tiap 30 detik
+
+### Backend
+- **[NEW]** Tabel `location_pings` dan `attendance_breaks` (tabel baru saja)
+- **[NEW]** API untuk aplikasi: `GET /api/tracking/status`, `POST /api/tracking/consent` (DELETE mencabut), `POST /api/tracking/ping` (batch titik), `POST /api/tracking/break`
+- Titik hanya disimpan bila profil karyawan bertanda Pelacakan aktif, persetujuan tercatat, absen masuk terbuka, dan tidak sedang istirahat. Selain itu server menjawab alasannya dan tidak menyimpan apa pun
+- Titik bertanda untuk ditinjau: lokasi palsu dan loncatan tidak masuk akal. Tidak ada sanksi otomatis
+- **[NEW]** Cron `tracking_cleanup` menghapus titik mentah lebih dari 90 hari (harian 04:15)
+- Aplikasi teknisi yang mengirim titik menyusul di fase 3
+
+---
+
+## [Belum dirilis] - Kepegawaian: Absensi (Fase 2)
+
+### Web admin
+- **[NEW]** Halaman **Absensi**: rekap harian atau rentang tanggal, kartu ringkasan, foto dan lokasi absen, daftar yang terjadwal tetapi belum absen, serta koreksi dan pencatatan izin/sakit/alpha oleh admin (catatan wajib, nilai lama masuk log aktivitas)
+
+### Backend
+- **[NEW]** Tabel `attendance` (tabel baru saja)
+- **[NEW]** API absen untuk teknisi dan kolektor: `GET /api/attendance/me`, `POST /api/attendance/me/check-in`, `POST /api/attendance/me/check-out`. Mendukung shift lintas tengah malam dan siaga 24 jam, jendela absen, toleransi telat, radius lokasi, dan foto selfie
+- Penanda untuk ditinjau (lokasi palsu, di luar radius, GPS kurang akurat). Tidak ada potongan otomatis
+- Aplikasi teknisi dan kolektor yang memanggil API ini menyusul di fase 3
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Fondasi (Fase 1)
 
 ### Web admin

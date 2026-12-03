@@ -1809,6 +1809,20 @@ model collectorPushToken {
   @@map("collector_push_tokens")
 }
 
+// FCM device token for the technician Flutter app. technicianId is either a technician or an
+// adminUser with role TECHNICIAN, so there is no relation.
+model technicianPushToken {
+  id           String   @id @default(cuid())
+  technicianId String
+  token        String   @unique @db.VarChar(500)
+  platform     String   @default("android")
+  createdAt    DateTime @default(now())
+  lastUsedAt   DateTime @default(now())
+
+  @@index([technicianId])
+  @@map("technician_push_tokens")
+}
+
 // FCM device token for the agent Flutter app.
 model agentPushToken {
   id         String   @id @default(cuid())
@@ -3271,4 +3285,214 @@ model shiftRoster {
   @@index([workDate])
   @@index([shiftId])
   @@map("shift_roster")
+}
+
+// Absensi: satu baris per karyawan per tanggal mulai giliran.
+// Jam jadwal disimpan sebagai snapshot supaya perubahan shift tidak mengubah riwayat.
+model attendance {
+  id               String    @id @default(cuid())
+  employeeId       String    @map("employee_id")
+  workDate         DateTime  @map("work_date") @db.Date
+  shiftId          String?   @map("shift_id")
+  shiftName        String?   @map("shift_name") @db.VarChar(100)
+  scheduledStart   DateTime? @map("scheduled_start")
+  scheduledEnd     DateTime? @map("scheduled_end")
+  // PRESENT, LATE, LEAVE, SICK, ABSENT, OFF. Baris tanpa absen masuk hanya dibuat admin.
+  status           String    @default("PRESENT") @db.VarChar(20)
+  checkInAt        DateTime? @map("check_in_at")
+  checkInLat       Float?    @map("check_in_lat")
+  checkInLng       Float?    @map("check_in_lng")
+  checkInAccuracy  Float?    @map("check_in_accuracy")
+  checkInDistance  Int?      @map("check_in_distance")
+  checkInPhoto     String?   @map("check_in_photo") @db.VarChar(255)
+  checkOutAt       DateTime? @map("check_out_at")
+  checkOutLat      Float?    @map("check_out_lat")
+  checkOutLng      Float?    @map("check_out_lng")
+  checkOutAccuracy Float?    @map("check_out_accuracy")
+  checkOutDistance Int?      @map("check_out_distance")
+  checkOutPhoto    String?   @map("check_out_photo") @db.VarChar(255)
+  lateMinutes      Int       @default(0) @map("late_minutes")
+  earlyLeaveMinutes Int      @default(0) @map("early_leave_minutes")
+  workMinutes      Int       @default(0) @map("work_minutes")
+  // Penanda untuk ditinjau admin (lokasi palsu, di luar radius, dll). Hanya penanda, tidak memotong apa pun.
+  flags            Json?
+  source           String    @default("APP") @db.VarChar(10)
+  note             String?   @db.Text
+  correctedBy      String?   @map("corrected_by") @db.VarChar(100)
+  correctedAt      DateTime? @map("corrected_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@unique([employeeId, workDate])
+  @@index([workDate])
+  @@index([status])
+  @@map("attendance")
+}
+
+// Titik lokasi selama shift. Hanya dikirim saat absen masuk terbuka, ada persetujuan, dan tidak sedang istirahat.
+// Titik mentah dihapus setelah 90 hari oleh cron tracking_cleanup.
+model locationPing {
+  id           String   @id @default(cuid())
+  employeeId   String   @map("employee_id")
+  attendanceId String   @map("attendance_id")
+  latitude     Float
+  longitude    Float
+  accuracy     Float?
+  speed        Float?
+  battery      Int?
+  isMock       Boolean  @default(false) @map("is_mock")
+  // Penanda untuk ditinjau, mis. JUMP (loncatan tidak masuk akal). Bukan sanksi.
+  flag         String?  @db.VarChar(20)
+  recordedAt   DateTime @map("recorded_at")
+  receivedAt   DateTime @default(now()) @map("received_at")
+
+  @@index([employeeId, recordedAt])
+  @@index([attendanceId, recordedAt])
+  @@index([recordedAt])
+  @@map("location_pings")
+}
+
+// Istirahat dalam giliran siaga 24 jam: pelacakan berhenti selama istirahat berjalan.
+model attendanceBreak {
+  id           String    @id @default(cuid())
+  attendanceId String    @map("attendance_id")
+  employeeId   String    @map("employee_id")
+  startedAt    DateTime  @map("started_at")
+  endedAt      DateTime? @map("ended_at")
+
+  @@index([attendanceId])
+  @@index([employeeId, endedAt])
+  @@map("attendance_breaks")
+}
+
+// Komponen gaji tetap per karyawan. Semua uang dalam rupiah bulat (Int).
+// Potongan alpha dan telat bernilai 0 secara bawaan: tidak ada potongan kecuali admin mengisinya.
+model salaryProfile {
+  id                     String   @id @default(cuid())
+  employeeId             String   @unique @map("employee_id")
+  baseSalary             Int      @default(0) @map("base_salary")
+  mealPerDay             Int      @default(0) @map("meal_per_day")
+  transportPerDay        Int      @default(0) @map("transport_per_day")
+  fixedAllowance         Int      @default(0) @map("fixed_allowance")
+  absentDeductionPerDay  Int      @default(0) @map("absent_deduction_per_day")
+  lateDeductionPerMinute Int      @default(0) @map("late_deduction_per_minute")
+  note                   String?  @db.VarChar(255)
+  updatedBy              String?  @map("updated_by") @db.VarChar(100)
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  @@map("salary_profiles")
+}
+
+// Periode gaji bulanan. DRAFT boleh dihitung ulang; APPROVED dan PAID terkunci.
+model payrollPeriod {
+  id         String    @id @default(cuid())
+  month      String    @unique @db.VarChar(7)
+  status     String    @default("DRAFT") @db.VarChar(10)
+  note       String?   @db.VarChar(255)
+  approvedBy String?   @map("approved_by") @db.VarChar(100)
+  approvedAt DateTime? @map("approved_at")
+  paidAt     DateTime? @map("paid_at")
+  createdBy  String?   @map("created_by") @db.VarChar(100)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  payslips payslip[]
+
+  @@index([status])
+  @@map("payroll_periods")
+}
+
+model payslip {
+  id            String   @id @default(cuid())
+  periodId      String   @map("period_id")
+  employeeId    String   @map("employee_id")
+  // Nama saat dibuat, supaya slip lama tetap terbaca bila akun dihapus.
+  employeeName  String   @map("employee_name") @db.VarChar(100)
+  scheduledDays Int      @default(0) @map("scheduled_days")
+  presentDays   Int      @default(0) @map("present_days")
+  lateMinutes   Int      @default(0) @map("late_minutes")
+  leaveDays     Int      @default(0) @map("leave_days")
+  absentDays    Int      @default(0) @map("absent_days")
+  // Hari terjadwal tanpa catatan absen. Hanya informasi, tidak dipotong.
+  unrecordedDays Int     @default(0) @map("unrecorded_days")
+  grossAmount   Int      @default(0) @map("gross_amount")
+  deductionAmount Int    @default(0) @map("deduction_amount")
+  netAmount     Int      @default(0) @map("net_amount")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  period payrollPeriod @relation(fields: [periodId], references: [id], onDelete: Cascade)
+  lines  payslipLine[]
+
+  @@unique([periodId, employeeId])
+  @@index([employeeId])
+  @@map("payslips")
+}
+
+model payslipLine {
+  id        String   @id @default(cuid())
+  payslipId String   @map("payslip_id")
+  // EARNING menambah, DEDUCTION mengurangi.
+  kind      String   @db.VarChar(10)
+  // BASE, FIXED, MEAL, TRANSPORT, ABSENT, LATE, KASBON, MANUAL
+  code      String   @db.VarChar(12)
+  label     String   @db.VarChar(120)
+  amount    Int
+  // Untuk baris KASBON: id kasbon yang dicicil.
+  refId     String?  @map("ref_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  payslip payslip @relation(fields: [payslipId], references: [id], onDelete: Cascade)
+
+  @@index([payslipId])
+  @@map("payslip_lines")
+}
+
+// Kasbon (pinjaman di muka). REQUESTED -> APPROVED -> DISBURSED -> SETTLED; atau REJECTED / CANCELLED.
+// Hanya DISBURSED yang dicicil lewat gaji. Aplikasi hanya mencatat; tidak ada uang yang bergerak.
+model cashAdvance {
+  id                 String    @id @default(cuid())
+  employeeId         String    @map("employee_id")
+  employeeName       String    @map("employee_name") @db.VarChar(100)
+  amount             Int
+  installments       Int       @default(1)
+  monthlyInstallment Int       @map("monthly_installment")
+  repaidAmount       Int       @default(0) @map("repaid_amount")
+  reason             String?   @db.VarChar(255)
+  status             String    @default("REQUESTED") @db.VarChar(12)
+  source             String    @default("ADMIN") @db.VarChar(10)
+  requestedBy        String?   @map("requested_by") @db.VarChar(100)
+  requestedAt        DateTime  @default(now()) @map("requested_at")
+  decidedBy          String?   @map("decided_by") @db.VarChar(100)
+  decidedAt          DateTime? @map("decided_at")
+  decisionNote       String?   @map("decision_note") @db.VarChar(255)
+  disbursedAt        DateTime? @map("disbursed_at")
+  settledAt          DateTime? @map("settled_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  repayments cashAdvanceRepayment[]
+
+  @@index([employeeId, status])
+  @@index([status])
+  @@map("cash_advances")
+}
+
+model cashAdvanceRepayment {
+  id        String   @id @default(cuid())
+  advanceId String   @map("advance_id")
+  payslipId String?  @map("payslip_id")
+  amount    Int
+  // PAYROLL: dipotong dari gaji saat periode disetujui. MANUAL: dicatat admin.
+  source    String   @db.VarChar(10)
+  note      String?  @db.VarChar(255)
+  paidAt    DateTime @default(now()) @map("paid_at")
+  createdBy String?  @map("created_by") @db.VarChar(100)
+
+  advance cashAdvance @relation(fields: [advanceId], references: [id], onDelete: Cascade)
+
+  @@unique([advanceId, payslipId])
+  @@index([payslipId])
+  @@map("cash_advance_repayments")
 }

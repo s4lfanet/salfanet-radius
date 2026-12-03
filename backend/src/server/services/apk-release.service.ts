@@ -14,6 +14,7 @@ export const APK_RELEASES = {
   admin: { file: 'salfanet-admin.apk', label: 'Aplikasi Admin' },
   collector: { file: 'salfanet-collector.apk', label: 'Aplikasi Kolektor' },
   agent: { file: 'salfanet-agent.apk', label: 'Aplikasi Agen' },
+  technician: { file: 'salfanet-technician.apk', label: 'Aplikasi Teknisi' },
 } as const;
 export type ApkTarget = keyof typeof APK_RELEASES;
 

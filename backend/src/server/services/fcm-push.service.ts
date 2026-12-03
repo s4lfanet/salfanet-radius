@@ -108,10 +108,10 @@ export async function removeCustomerPushToken(userId: string, token?: string | n
   return result.count;
 }
 
-type TokenAudience = 'customer' | 'admin' | 'collector' | 'agent';
+type TokenAudience = 'customer' | 'admin' | 'collector' | 'agent' | 'technician';
 
 // Channel ids must match each app's AndroidNotificationChannel.
-const CHANNEL: Record<TokenAudience, string> = { customer: 'salfanet_customer_v2', admin: 'salfanet_admin_v2', collector: 'salfanet_collector_v2', agent: 'salfanet_agent_v2' };
+const CHANNEL: Record<TokenAudience, string> = { customer: 'salfanet_customer_v2', admin: 'salfanet_admin_v2', collector: 'salfanet_collector_v2', agent: 'salfanet_agent_v2', technician: 'salfanet_technician_v2' };
 
 async function sendToTokenRows(
   tokenRows: Array<{ id: string; token: string }>,
@@ -157,7 +157,7 @@ async function sendToTokenRows(
 
   if (staleIds.length > 0) {
     const where = { where: { id: { in: staleIds } } };
-    const del = audience === 'admin' ? prisma.adminPushToken.deleteMany(where) : audience === 'collector' ? prisma.collectorPushToken.deleteMany(where) : audience === 'agent' ? prisma.agentPushToken.deleteMany(where) : prisma.customerPushToken.deleteMany(where);
+    const del = audience === 'admin' ? prisma.adminPushToken.deleteMany(where) : audience === 'collector' ? prisma.collectorPushToken.deleteMany(where) : audience === 'agent' ? prisma.agentPushToken.deleteMany(where) : audience === 'technician' ? prisma.technicianPushToken.deleteMany(where) : prisma.customerPushToken.deleteMany(where);
     await del.catch(() => {});
   }
 
@@ -246,6 +246,39 @@ export async function sendFcmToCollector(collectorId: string, payload: FcmPushPa
   return sendToTokenRows(rows, { url: '/collector/dashboard', ...payload }, 'collector');
 }
 
+
+// ── Technician Flutter app ────────────────────────────────────────────────
+
+export async function registerTechnicianPushToken(technicianId: string, token: string, platform = 'android') {
+  const cleanToken = token.trim();
+  if (!cleanToken) throw new Error('Invalid FCM token');
+  return prisma.technicianPushToken.upsert({
+    where: { token: cleanToken },
+    update: { technicianId, platform, lastUsedAt: new Date() },
+    create: { technicianId, token: cleanToken, platform },
+  });
+}
+
+export async function removeTechnicianPushToken(technicianId: string, token?: string | null) {
+  const where: { technicianId: string; token?: string } = { technicianId };
+  if (token?.trim()) where.token = token.trim();
+  const result = await prisma.technicianPushToken.deleteMany({ where });
+  return result.count;
+}
+
+/** Pushes to every phone the technician is signed in on. */
+export async function sendFcmToTechnician(technicianId: string, payload: FcmPushPayload): Promise<{ sent: number; failed: number }> {
+  if (!getFcmApp()) return { sent: 0, failed: 0 };
+  const rows = await prisma.technicianPushToken.findMany({ where: { technicianId }, select: { id: true, token: true } });
+  return sendToTokenRows(rows, { url: '/technician/dashboard', ...payload }, 'technician');
+}
+
+/** Pushes to every technician phone (broadcast). */
+export async function sendFcmToAllTechnicians(payload: FcmPushPayload): Promise<{ sent: number; failed: number }> {
+  if (!getFcmApp()) return { sent: 0, failed: 0 };
+  const rows = await prisma.technicianPushToken.findMany({ select: { id: true, token: true } });
+  return sendToTokenRows(rows, { url: '/technician/dashboard', ...payload }, 'technician');
+}
 
 // ── Agent Flutter app ─────────────────────────────────────────────────────
 
