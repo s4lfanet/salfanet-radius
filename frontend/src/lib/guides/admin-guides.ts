@@ -605,6 +605,8 @@ export const GUIDES: PageGuide[] = [
     section: S.billing,
     summary: 'Transfer deposit saldo dari agen yang perlu diverifikasi.',
     steps: ['Lihat bukti transfer dan rekening tujuannya.', 'Setujui untuk menambah saldo agen, atau Tolak.'],
+    notes: ['Saat deposit disetujui, notifikasi juga dikirim ke aplikasi admin (bila Firebase sudah diatur di Aplikasi Android).'],
+    related: [{ label: 'Permintaan Top-Up Agen', href: '/admin/topup-requests' }],
   },
   {
     path: '/admin/hotspot/rekap-voucher',
@@ -1145,6 +1147,7 @@ export const GUIDES: PageGuide[] = [
       'Base URL adalah alamat panel yang dipakai pelanggan, misalnya https://billing.domainanda.id. Dipakai di link bayar.',
       'Pilih zona waktu. Layanan direstart otomatis agar berlaku; halaman menunggu sampai panel kembali lalu memuat ulang sendiri, jadi tidak perlu dibuka ulang.',
       'Atur berapa hari sebelum jatuh tempo tagihan dibuat.',
+      'URL Speedtest (opsional): isi alamat server speedtest Anda sendiri, misalnya OpenSpeedTest yang dipasang di jaringan Anda. Halaman Speed Test pelanggan membuka alamat ini agar hasilnya mengukur kecepatan ke server terdekat. Kosongkan untuk memakai openspeedtest.com.',
     ],
   },
   {
@@ -1211,6 +1214,7 @@ export const GUIDES: PageGuide[] = [
     notes: [
       'Update butuh sisa disk minimal 3 GB.',
       'Pop-up hanya muncul untuk Super Admin dan memeriksa GitHub paling sering sekali tiap 30 menit. Di halaman ini sendiri pop-up tidak ditampilkan, karena halamannya sudah memuat tombol update.',
+      'Setelah update, sistem membersihkan cache build dan cadangan lama, dan tidak menyimpan salinan source, supaya disk tidak cepat penuh.',
       'Proses update berjalan lima langkah: Git pull, Prisma db push, build backend, build frontend, lalu restart PM2. Jangan menutup panel sampai selesai. Cadangkan database sebelum update besar.',
     ],
   },
@@ -1225,12 +1229,12 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/download-apk',
     title: 'Aplikasi Android',
     section: S.management,
-    summary: 'Rilis APK aplikasi native (admin, pelanggan, dan kolektor), sumber pembaruan di aplikasi, Firebase untuk notifikasi, dan build APK WebView per portal.',
+    summary: 'Rilis APK aplikasi native (admin, pelanggan, kolektor, dan agen), sumber pembaruan di aplikasi, Firebase untuk notifikasi, dan build APK WebView per portal.',
     steps: [
       'Pilih Sumber pembaruan di aplikasi. GitHub: aplikasi yang terpasang langsung ditawari build terbaru dari rilis apk-latest, sesuai arsitektur HP, tanpa unggah. Unggahan sendiri: aplikasi menawarkan APK yang Anda unggah di sini.',
       'Untuk Unggahan sendiri, unggah APK release aplikasi. Nomor build harus lebih tinggi dan kunci tanda tangannya sama.',
       'Isi catatan rilis, centang Wajib update bila versi lama tidak boleh dipakai lagi.',
-      'Notifikasi: unggah satu google-services.json dan kunci service account Firebase. Satu file cukup untuk aplikasi admin, pelanggan, dan kolektor; tanpa Firebase aplikasi mengecek notifikasi berkala.',
+      'Notifikasi: unggah satu google-services.json dan kunci service account Firebase. Satu file cukup untuk aplikasi admin, pelanggan, kolektor, dan agen; tanpa Firebase aplikasi mengecek notifikasi berkala.',
     ],
     notes: [
       'Pakai Unggahan sendiri bila APK Anda memakai logo, alamat server, atau kunci tanda tangan sendiri. Android menolak update bila kunci tanda tangannya berbeda dari yang terpasang.',
@@ -1265,7 +1269,10 @@ export const GUIDES: PageGuide[] = [
       'Pengaturan Reminder: aktifkan, pilih jam kirim dan hari (H-7, H-3, H, H+1, dan seterusnya dari jatuh tempo).',
       'Kirim Pesan untuk uji kirim atau broadcast, lalu cek Riwayat.',
     ],
-    notes: ['Jadwal reminder yang sama dipakai untuk email dan notifikasi aplikasi pelanggan.'],
+    notes: [
+      'Jadwal reminder yang sama dipakai untuk email dan notifikasi aplikasi pelanggan.',
+      'Saat tagihan baru terbit (otomatis, manual, generate, atau perpanjangan oleh admin), aplikasi pelanggan juga menerima notifikasi push bila Firebase sudah diatur.',
+    ],
   },
   {
     path: '/admin/settings/email',
@@ -1340,6 +1347,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'Rx / Tx power', meaning: 'Kekuatan sinyal optik yang diterima dan dikirim ONU, dalam dBm. Makin mendekati 0 makin kuat; nilai yang sangat negatif berarti sinyal lemah.' },
   { term: 'ODC / ODP', meaning: 'Kotak distribusi kabel fiber di lapangan. ODC adalah titik pembagi besar, ODP titik pembagi terdekat ke pelanggan.' },
   { term: 'GenieACS / TR-069', meaning: 'Sistem untuk mengatur ONT dari jauh, misalnya mengganti nama dan password WiFi pelanggan tanpa datang ke rumahnya.' },
+  { term: 'Grup Telegram Salfanet', meaning: 'Tautan di bagian bawah sidebar admin menuju grup Telegram komunitas Salfanet, tempat bertanya dan berbagi pengalaman dengan pengguna lain.' },
   { term: 'Cron Job', meaning: 'Tugas otomatis terjadwal, misalnya membuat tagihan, mengirim pengingat, mengisolir, dan backup.' },
   { term: 'Payment Gateway', meaning: 'Layanan pembayaran online (misalnya QRIS atau virtual account). Pembayaran lewat gateway melunasi tagihan otomatis.' },
 ];
