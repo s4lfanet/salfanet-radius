@@ -20,7 +20,8 @@ export type ActivityModule =
   | 'settings'
   | 'user'
   | 'auth'
-  | 'ont-removal';
+  | 'ont-removal'
+  | 'kepegawaian';
 
 export type ActivityStatus = 'success' | 'warning' | 'error';
 

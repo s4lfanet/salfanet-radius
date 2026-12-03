@@ -329,6 +329,15 @@ const menuGroups: MenuGroup[] = [
         requiredPermission: 'users.view',
       },
       {
+        titleKey: 'nav.kepegawaian',
+        icon: <UserCheck className="w-4 h-4" />,
+        requiredPermission: 'attendance.view',
+        children: [
+          { titleKey: 'nav.employees', href: '/admin/kepegawaian/karyawan', requiredPermission: 'attendance.view' },
+          { titleKey: 'nav.shiftSchedule', href: '/admin/kepegawaian/shift', requiredPermission: 'attendance.view' },
+        ],
+      },
+      {
         titleKey: 'nav.settingsMenu',
         icon: <Settings className="w-4 h-4" />,
         requiredPermission: 'settings.view',
@@ -437,6 +446,7 @@ const NAV_TONE: Record<string, string> = {
   'nav.management': 'ao-tone-violet',
   'nav.manageTechnicians': 'ao-tone-amber',
   'nav.manageCollectors': 'ao-tone-emerald',
+  'nav.kepegawaian': 'ao-tone-sky',
   'nav.settingsMenu': 'ao-tone-slate',
   'nav.notifications': 'ao-tone-red',
   'nav.pushNotifications': 'ao-tone-violet',

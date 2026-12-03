@@ -85,6 +85,10 @@ echo "[>] Generating Prisma Client..."
 echo "[>] Updating database schema..."
 ( cd backend && pnpm exec prisma db push --accept-data-loss )
 
+# Add any permission keys that are new in this release (never removes or resets).
+echo "[>] Syncing new permissions..."
+( cd backend && pnpm exec tsx prisma/seeds/sync-permissions.ts ) || echo "[!] Permission sync failed (continuing)"
+
 # Clean build output + Next.js's own incremental cache before rebuilding —
 # an incremental build normally invalidates correctly on its own, but a
 # clean build removes any doubt (and disk is cheap compared to a confusing

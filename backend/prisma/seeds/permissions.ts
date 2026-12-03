@@ -80,6 +80,14 @@ export const PERMISSIONS = [
   { key: 'settings.payment', name: 'Payment Gateway', category: 'SETTINGS', description: 'Manage payment gateway' },
   { key: 'settings.genieacs', name: 'GenieACS Settings', category: 'SETTINGS', description: 'Manage GenieACS settings' },
   { key: 'settings.cron', name: 'Cron Settings', category: 'SETTINGS', description: 'Manage cron jobs' },
+
+  // KEPEGAWAIAN (attendance, tracking, payroll)
+  { key: 'attendance.view', name: 'View Attendance', category: 'KEPEGAWAIAN', description: 'View employees, shifts and attendance' },
+  { key: 'attendance.manage', name: 'Manage Attendance', category: 'KEPEGAWAIAN', description: 'Manage employees, shifts, schedules and attendance corrections' },
+  { key: 'tracking.view', name: 'View Tracking', category: 'KEPEGAWAIAN', description: 'View employee live location and route history' },
+  { key: 'payroll.view', name: 'View Payroll', category: 'KEPEGAWAIAN', description: 'View payroll and salary advances' },
+  { key: 'payroll.manage', name: 'Manage Payroll', category: 'KEPEGAWAIAN', description: 'Prepare payroll and manage salary advances' },
+  { key: 'payroll.approve', name: 'Approve Payroll', category: 'KEPEGAWAIAN', description: 'Approve and lock payroll' },
 ];
 
 // Define role permission templates
@@ -104,6 +112,10 @@ export const ROLE_TEMPLATES: Record<AdminRole, string[]> = {
     'reports.export',
     'reports.financial',
     'notifications.view',
+    'attendance.view',
+    'payroll.view',
+    'payroll.manage',
+    'payroll.approve',
   ],
 
   CUSTOMER_SERVICE: [

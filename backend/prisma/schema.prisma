@@ -3158,3 +3158,117 @@ model paymentAttempt {
   @@index([invoiceId, status]) // Phase 7: find active attempts for invoice
   @@map("payment_attempts")
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Kepegawaian (tahap 1): profil karyawan, shift, jadwal, lokasi kerja.
+// Semua tabel baru. Tabel lama (technicians, admin_users) tidak diubah: profil
+// karyawan menunjuk ke akun lewat kolom id biasa, tanpa foreign key.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Profil kepegawaian. Menunjuk ke salah satu akun: technicians (teknisi) atau
+// admin_users (kolektor dan karyawan kantor).
+model employee {
+  id              String    @id @default(cuid())
+  employeeType    String    @default("TECHNICIAN") // TECHNICIAN, COLLECTOR, OFFICE
+  technicianId    String?   @unique @map("technician_id")
+  adminUserId     String?   @unique @map("admin_user_id")
+  employeeCode    String?   @map("employee_code") @db.VarChar(50)
+  position        String?   @db.VarChar(100)
+  joinDate        DateTime? @map("join_date") @db.Date
+  supervisorId    String?   @map("supervisor_id") // employees.id
+  defaultShiftId  String?   @map("default_shift_id")
+  // Pelacakan lokasi hanya boleh aktif bila true DAN karyawan sudah menyetujui.
+  trackingEnabled Boolean   @default(false) @map("tracking_enabled")
+  isActive        Boolean   @default(true) @map("is_active")
+  leftAt          DateTime? @map("left_at")
+  notes           String?   @db.Text
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  defaultShift workShift?         @relation("employeeDefaultShift", fields: [defaultShiftId], references: [id], onDelete: SetNull)
+  consents     trackingConsent[]
+  roster       shiftRoster[]
+
+  @@index([employeeType])
+  @@index([isActive])
+  @@index([supervisorId])
+  @@index([defaultShiftId])
+  @@map("employees")
+}
+
+// Persetujuan pelacakan lokasi: versi teks, waktu setuju, waktu dicabut.
+model trackingConsent {
+  id         String    @id @default(cuid())
+  employeeId String    @map("employee_id")
+  version    String    @db.VarChar(20)
+  grantedAt  DateTime  @default(now()) @map("granted_at")
+  revokedAt  DateTime? @map("revoked_at")
+  deviceInfo String?   @map("device_info") @db.VarChar(255)
+
+  employee employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
+  @@map("tracking_consents")
+}
+
+// Titik kantor atau area kerja untuk geofence absen.
+model workLocation {
+  id           String   @id @default(cuid())
+  name         String   @db.VarChar(100)
+  latitude     Float
+  longitude    Float
+  radiusMeters Int      @default(100) @map("radius_meters")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  shifts workShift[]
+
+  @@index([isActive])
+  @@map("work_locations")
+}
+
+// Master shift. Jam dalam format HH:mm (zona Asia/Jakarta).
+model workShift {
+  id                   String   @id @default(cuid())
+  name                 String   @db.VarChar(100)
+  startTime            String   @map("start_time") @db.VarChar(5)
+  endTime              String   @map("end_time") @db.VarChar(5)
+  crossesMidnight      Boolean  @default(false) @map("crosses_midnight")
+  // Siaga 24 jam: satu absen masuk dan satu absen pulang per giliran, status berganti selama giliran.
+  isOnCall             Boolean  @default(false) @map("is_on_call")
+  lateGraceMinutes     Int      @default(15) @map("late_grace_minutes")
+  earlyGraceMinutes    Int      @default(15) @map("early_grace_minutes")
+  checkInOpenMinutes   Int      @default(60) @map("check_in_open_minutes")
+  requirePhoto         Boolean  @default(true) @map("require_photo")
+  requireGeofence      Boolean  @default(false) @map("require_geofence")
+  workLocationId       String?  @map("work_location_id")
+  isActive             Boolean  @default(true) @map("is_active")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  workLocation     workLocation? @relation(fields: [workLocationId], references: [id], onDelete: SetNull)
+  defaultEmployees employee[]    @relation("employeeDefaultShift")
+  roster           shiftRoster[]
+
+  @@index([isActive])
+  @@index([workLocationId])
+  @@map("work_shifts")
+}
+
+// Jadwal: shift apa yang dipakai karyawan pada tanggal mulai giliran tertentu.
+model shiftRoster {
+  id         String   @id @default(cuid())
+  employeeId String   @map("employee_id")
+  shiftId    String   @map("shift_id")
+  workDate   DateTime @map("work_date") @db.Date
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  employee employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  shift    workShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, workDate])
+  @@index([workDate])
+  @@index([shiftId])
+  @@map("shift_roster")
+}
