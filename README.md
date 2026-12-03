@@ -1128,6 +1128,15 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Perbaikan keamanan: Sync Audit tidak lagi menghapus secret sembarangan
+
+### Backend dan web admin
+- **[FIX]** Sync Audit: secret yang "tidak ada di database" kini dibandingkan dengan semua pelanggan di semua status dan router. Sebelumnya hanya `active` dan `isolated`, sehingga secret pelanggan `stop`/`blocked` (yang memang di-disable) ikut terhapus
+- **[FIX]** Selisih `missing_in_db` tidak lagi tercentang otomatis. Penghapusan butuh konfirmasi dengan daftar nama, dan server menolaknya tanpa `confirmDelete`
+- **[FIX]** Penghapusan hanya untuk secret berkomentar `Salfanet-` dan yang username-nya tidak ada di database (dicek ulang di server). Secret buatan manual hanya ditampilkan, tidak bisa dihapus dari audit
+- **[NEW]** Parameter `dryRun` pada `POST /api/pppoe/users/sync-audit` untuk melihat hasil tanpa mengubah MikroTik
+- **[FIX]** Hapus pelanggan yang tidak punya router: perintah hapus ke semua router kini hanya menghapus secret berkomentar `Salfanet-`
+
 ### vBelum dirilis — Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
 
 ### Web admin
@@ -1183,19 +1192,6 @@ Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terp
 - Hitung ulang hanya untuk periode Draf dan mempertahankan baris manual. Setujui dan bayar memakai penjaga status di query update. Periode yang disetujui terkunci
 - Hanya mencatat status. Tidak ada transfer uang yang dijalankan
 - Izin: `payroll.view`, `payroll.manage`, `payroll.approve` (sudah ada dari fase 1)
-
-### vBelum dirilis — Kepegawaian: Pelacakan GPS (Fase 4)
-
-### Web admin
-- **[NEW]** Halaman **Pelacakan**: peta posisi teknisi dan kolektor yang sedang bertugas (online, istirahat, tanpa sinyal), baterai rendah, rute per shift, dan rute riwayat per tanggal. Menyegarkan diri tiap 30 detik
-
-### Backend
-- **[NEW]** Tabel `location_pings` dan `attendance_breaks` (tabel baru saja)
-- **[NEW]** API untuk aplikasi: `GET /api/tracking/status`, `POST /api/tracking/consent` (DELETE mencabut), `POST /api/tracking/ping` (batch titik), `POST /api/tracking/break`
-- Titik hanya disimpan bila profil karyawan bertanda Pelacakan aktif, persetujuan tercatat, absen masuk terbuka, dan tidak sedang istirahat. Selain itu server menjawab alasannya dan tidak menyimpan apa pun
-- Titik bertanda untuk ditinjau: lokasi palsu dan loncatan tidak masuk akal. Tidak ada sanksi otomatis
-- **[NEW]** Cron `tracking_cleanup` menghapus titik mentah lebih dari 90 hari (harian 04:15)
-- Aplikasi teknisi yang mengirim titik menyusul di fase 3
 
 <!-- AUTO-CHANGELOG:END -->
 
