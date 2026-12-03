@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { MapPinned, RefreshCw, Loader2, BatteryLow, Coffee, WifiOff, Wifi } from 'lucide-react';
+import { LocateFixed, MapPinned, RefreshCw, Loader2, BatteryLow, Coffee, WifiOff, Wifi } from 'lucide-react';
 import { useApiQuery } from '@/lib/api/hooks';
 import {
   EMPLOYEE_TYPE_LABEL,
@@ -15,6 +15,8 @@ const TrackingMap = dynamic(() => import('@/components/kepegawaian/TrackingMap')
   ssr: false,
   loading: () => <div className="h-full min-h-[360px] flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>,
 });
+
+import type { MyLocation } from '@/components/kepegawaian/TrackingMap';
 
 const WIB_MS = 7 * 3600000;
 const todayWib = () => new Date(Date.now() + WIB_MS).toISOString().slice(0, 10);
@@ -35,6 +37,20 @@ export default function PelacakanPage() {
   );
   const { data: empData } = useApiQuery<EmployeeListResponse>('/api/admin/employees', { staleTime: 60000 });
   const people = data?.people || [];
+
+  // Posisi admin sendiri, dari GPS/peramban perangkat yang membuka halaman ini.
+  // Hanya ditampilkan di layar ini; tidak dikirim atau disimpan ke server.
+  const [me, setMe] = useState<MyLocation | null>(null);
+  const [meError, setMeError] = useState('');
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) { setMeError('Peramban tidak mendukung lokasi'); return; }
+    const id = navigator.geolocation.watchPosition(
+      (pos) => { setMeError(''); setMe({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy ?? null }); },
+      (err) => setMeError(err.code === 1 ? 'Izin lokasi ditolak di peramban' : 'Lokasi saya belum tersedia'),
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 },
+    );
+    return () => navigator.geolocation.clearWatch(id);
+  }, []);
 
   const [selected, setSelected] = useState<string | null>(null);
   const [histEmployee, setHistEmployee] = useState('');
@@ -83,6 +99,9 @@ export default function PelacakanPage() {
         <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 font-semibold">{counts.online} online</span>
         <span className="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 font-semibold">{counts.brk} istirahat</span>
         <span className="px-2.5 py-1 rounded-full bg-muted text-muted-foreground font-semibold">{counts.off} tanpa sinyal</span>
+        <span className={`px-2.5 py-1 rounded-full font-semibold flex items-center gap-1 ${me ? 'bg-blue-500/10 text-blue-600' : 'bg-muted text-muted-foreground'}`}>
+          <LocateFixed className="w-3.5 h-3.5" />{me ? 'Lokasi saya aktif' : meError || 'Mencari lokasi saya...'}
+        </span>
         <span className="ml-auto flex flex-wrap items-center gap-2">
           <select value={histEmployee} onChange={(e) => { setHistEmployee(e.target.value); setSelected(null); }} aria-label="Riwayat rute karyawan" className={inputCls}>
             <option value="">Rute riwayat...</option>
@@ -94,7 +113,7 @@ export default function PelacakanPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 bg-card border border-border rounded-2xl overflow-hidden h-[420px] lg:h-[560px]">
-          <TrackingMap people={people} selectedId={selected} trail={trailPoints} onSelect={pickPerson} />
+          <TrackingMap me={me} people={people} selectedId={selected} trail={trailPoints} onSelect={pickPerson} />
         </div>
 
         <div className="bg-card border border-border rounded-2xl p-3 space-y-2 max-h-[560px] overflow-y-auto">
