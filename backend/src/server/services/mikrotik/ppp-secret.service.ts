@@ -95,12 +95,17 @@ export async function managePppSecret(
       if (existing) {
         // Idempotent: update existing secret
         const id = existing['.id'] || existing.id
-        const upd: string[] = [`=.id=${id}`, `=disabled=${disabledVal}`, `=service=${service}`]
+        const upd: string[] = [`=.id=${id}`, `=disabled=${disabledVal}`]
+        // The service of a secret that already exists is kept (it may be l2tp, ovpn, any...) unless
+        // the caller asked for one. Only a new secret defaults to pppoe.
+        if (params.service) upd.push(`=service=${params.service}`)
         // Only update password if a non-empty password is provided
         // Empty string would overwrite the existing password with blank
         if (params.password) upd.push(`=password=${params.password}`)
         if (params.profile) upd.push(`=profile=${params.profile}`)
-        if (params.comment !== undefined) upd.push(`=comment=${params.comment}`)
+        // A comment someone wrote by hand stays; only an empty one or Salfanet's own is replaced.
+        const oldComment = String(existing.comment || '')
+        if (params.comment !== undefined && (oldComment === '' || oldComment.startsWith('Salfanet-'))) upd.push(`=comment=${params.comment}`)
         await menu('/ppp/secret/set', upd)
         return { success: true, action, username: params.username, message: `Updated existing secret (disabled=${disabledVal})` }
       } else {
