@@ -109,6 +109,24 @@ export default function ManagementPage() {
     queryClient.invalidateQueries({ queryKey: buildQueryKey('/api/admin/users') });
   };
 
+  const [syncingPerms, setSyncingPerms] = useState(false);
+  const handleSyncPermissions = async () => {
+    setSyncingPerms(true);
+    try {
+      const res = await apiAdmin<{ success: boolean; created: number; userLinks: number }>('/api/admin/permissions/sync', { method: 'POST' });
+      addToast({
+        type: 'success',
+        title: 'Izin tersinkron',
+        description: `${res.created} izin baru, ${res.userLinks} akses user ditambahkan. Logout lalu login lagi untuk melihat menu.`,
+        duration: 5000,
+      });
+    } catch (e: unknown) {
+      addToast({ type: 'error', title: 'Gagal', description: e instanceof Error ? e.message : 'Gagal sinkronisasi izin', duration: 4000 });
+    } finally {
+      setSyncingPerms(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -289,6 +307,15 @@ export default function ManagementPage() {
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('management.title')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('management.subtitle')}</p>
           </div>
+          {currentUserIsSuperAdmin && (
+            <button
+              onClick={handleSyncPermissions}
+              disabled={syncingPerms}
+              className="h-8 px-3 border border-border hover:bg-muted text-foreground text-xs font-medium rounded-xl transition-colors disabled:opacity-60 self-start sm:self-auto"
+            >
+              {syncingPerms ? 'Menyinkronkan...' : 'Sinkronkan izin menu baru'}
+            </button>
+          )}
           {hasPermission(PERMISSIONS.USERS_CREATE) && (
             <button
               onClick={openCreateModal}
