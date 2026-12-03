@@ -1137,6 +1137,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - **[NEW]** Parameter `dryRun` pada `POST /api/pppoe/users/sync-audit` untuk melihat hasil tanpa mengubah MikroTik
 - **[FIX]** Hapus pelanggan yang tidak punya router: perintah hapus ke semua router kini hanya menghapus secret berkomentar `Salfanet-`
 
+### vBelum dirilis — Sinkron secret PPP tidak menimpa data manual
+
+- **[FIX]** Sinkron/buat secret PPP pada secret yang sudah ada tidak lagi memaksa `service=pppoe` dan tidak menimpa komentar yang ditulis manual. Komentar kosong atau berawalan `Salfanet-` tetap diperbarui. Secret baru tetap dibuat dengan `service=pppoe`
+
 ### vBelum dirilis — Kepegawaian: Laporan, Absen Kolektor, Tiket Teknisi (Fase 7)
 
 ### Web admin
@@ -1180,18 +1184,6 @@ Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terp
 - Bila kasbon berubah sejak gaji dihitung, persetujuan periode ditolak sampai dihitung ulang. Satu karyawan satu kasbon berjalan
 - API untuk aplikasi karyawan: `GET` dan `POST /api/cash-advance/me`
 - Hanya mencatat; tidak ada uang yang bergerak
-
-### vBelum dirilis — Kepegawaian: Gaji (Fase 5)
-
-### Web admin
-- **[NEW]** Halaman **Gaji**: komponen gaji per karyawan (gaji pokok, tunjangan, uang makan dan transport per hari hadir, potongan alpha dan telat), periode bulanan, hitung gaji dari absensi, rincian slip, baris manual (bonus, BPJS, pajak), setujui, tandai dibayar, dan ekspor CSV
-
-### Backend
-- **[NEW]** Tabel `salary_profiles`, `payroll_periods`, `payslips`, `payslip_lines` (tabel baru saja). Uang bilangan bulat rupiah
-- Potongan alpha dan telat bernilai 0 bawaan, jadi tidak ada potongan otomatis. Hari terjadwal tanpa catatan absen hanya diberi tanda
-- Hitung ulang hanya untuk periode Draf dan mempertahankan baris manual. Setujui dan bayar memakai penjaga status di query update. Periode yang disetujui terkunci
-- Hanya mencatat status. Tidak ada transfer uang yang dijalankan
-- Izin: `payroll.view`, `payroll.manage`, `payroll.approve` (sudah ada dari fase 1)
 
 <!-- AUTO-CHANGELOG:END -->
 
