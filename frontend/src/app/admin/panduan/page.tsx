@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { GUIDES, SETUP_STEPS } from '@/lib/guides/admin-guides';
+import { GUIDES, SETUP_STEPS, GLOSSARY, APPS, APPS_NOTE, TROUBLESHOOTING } from '@/lib/guides/admin-guides';
 import { GuideBody } from '@/components/admin/PageGuide';
 
 /**
@@ -30,7 +30,7 @@ export default function GuideHubPage() {
       <div>
         <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Pusat Panduan</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Urutan menyiapkan Salfanet Radius dari awal, dan cara memakai setiap halaman. Panduan halaman yang sedang dibuka juga
+          Urutan menyiapkan Salfanet Radius dari awal, jalan keluar untuk masalah umum, arti istilah, dan cara memakai setiap halaman. Panduan halaman yang sedang dibuka juga
           bisa dibuka dari tombol Panduan di bilah atas.
         </p>
       </div>
@@ -70,6 +70,83 @@ export default function GuideHubPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="trouble-heading" className="space-y-3">
+        <div>
+          <h2 id="trouble-heading" className="text-base font-semibold text-foreground">
+            Masalah umum
+          </h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">Periksa berurutan dari atas. Klik masalahnya untuk melihat langkahnya.</p>
+        </div>
+        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+          {TROUBLESHOOTING.map((t) => (
+            <details key={t.problem} className="group">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-3 px-4 py-3 text-sm font-medium text-foreground hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0">{t.problem}</span>
+                <span aria-hidden className="mt-0.5 text-muted-foreground transition-transform group-open:rotate-90">
+                  ›
+                </span>
+              </summary>
+              <div className="space-y-3 px-4 pb-4 pt-1">
+                <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  {t.check.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ol>
+                {t.link && (
+                  <Link
+                    href={t.link.href}
+                    className="inline-flex min-h-[36px] items-center rounded-md border border-border px-3 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    {t.link.label}
+                  </Link>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="apps-heading" className="space-y-3">
+        <div>
+          <h2 id="apps-heading" className="text-base font-semibold text-foreground">
+            Aplikasi Android
+          </h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">{APPS_NOTE}</p>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {APPS.map((a) => (
+            <li key={a.name} className="rounded-xl border border-border bg-card p-4">
+              <p className="text-sm font-semibold text-foreground">{a.name}</p>
+              <p className="text-xs text-muted-foreground">Untuk: {a.forWho}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{a.detail}</p>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/admin/download-apk"
+          className="inline-flex min-h-[36px] items-center rounded-md border border-border px-3 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Buka Aplikasi Android
+        </Link>
+      </section>
+
+      <section aria-labelledby="glossary-heading" className="space-y-3">
+        <div>
+          <h2 id="glossary-heading" className="text-base font-semibold text-foreground">
+            Arti istilah
+          </h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">Istilah teknis yang sering muncul di panel.</p>
+        </div>
+        <dl className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+          {GLOSSARY.map((g) => (
+            <div key={g.term} className="px-4 py-3 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-4">
+              <dt className="text-sm font-medium text-foreground">{g.term}</dt>
+              <dd className="mt-0.5 text-sm leading-relaxed text-muted-foreground sm:mt-0">{g.meaning}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section aria-labelledby="pages-heading" className="space-y-4">
