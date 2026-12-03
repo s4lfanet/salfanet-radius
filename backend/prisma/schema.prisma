@@ -3350,3 +3350,85 @@ model attendanceBreak {
   @@index([employeeId, endedAt])
   @@map("attendance_breaks")
 }
+
+// Komponen gaji tetap per karyawan. Semua uang dalam rupiah bulat (Int).
+// Potongan alpha dan telat bernilai 0 secara bawaan: tidak ada potongan kecuali admin mengisinya.
+model salaryProfile {
+  id                     String   @id @default(cuid())
+  employeeId             String   @unique @map("employee_id")
+  baseSalary             Int      @default(0) @map("base_salary")
+  mealPerDay             Int      @default(0) @map("meal_per_day")
+  transportPerDay        Int      @default(0) @map("transport_per_day")
+  fixedAllowance         Int      @default(0) @map("fixed_allowance")
+  absentDeductionPerDay  Int      @default(0) @map("absent_deduction_per_day")
+  lateDeductionPerMinute Int      @default(0) @map("late_deduction_per_minute")
+  note                   String?  @db.VarChar(255)
+  updatedBy              String?  @map("updated_by") @db.VarChar(100)
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  @@map("salary_profiles")
+}
+
+// Periode gaji bulanan. DRAFT boleh dihitung ulang; APPROVED dan PAID terkunci.
+model payrollPeriod {
+  id         String    @id @default(cuid())
+  month      String    @unique @db.VarChar(7)
+  status     String    @default("DRAFT") @db.VarChar(10)
+  note       String?   @db.VarChar(255)
+  approvedBy String?   @map("approved_by") @db.VarChar(100)
+  approvedAt DateTime? @map("approved_at")
+  paidAt     DateTime? @map("paid_at")
+  createdBy  String?   @map("created_by") @db.VarChar(100)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  payslips payslip[]
+
+  @@index([status])
+  @@map("payroll_periods")
+}
+
+model payslip {
+  id            String   @id @default(cuid())
+  periodId      String   @map("period_id")
+  employeeId    String   @map("employee_id")
+  // Nama saat dibuat, supaya slip lama tetap terbaca bila akun dihapus.
+  employeeName  String   @map("employee_name") @db.VarChar(100)
+  scheduledDays Int      @default(0) @map("scheduled_days")
+  presentDays   Int      @default(0) @map("present_days")
+  lateMinutes   Int      @default(0) @map("late_minutes")
+  leaveDays     Int      @default(0) @map("leave_days")
+  absentDays    Int      @default(0) @map("absent_days")
+  // Hari terjadwal tanpa catatan absen. Hanya informasi, tidak dipotong.
+  unrecordedDays Int     @default(0) @map("unrecorded_days")
+  grossAmount   Int      @default(0) @map("gross_amount")
+  deductionAmount Int    @default(0) @map("deduction_amount")
+  netAmount     Int      @default(0) @map("net_amount")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  period payrollPeriod @relation(fields: [periodId], references: [id], onDelete: Cascade)
+  lines  payslipLine[]
+
+  @@unique([periodId, employeeId])
+  @@index([employeeId])
+  @@map("payslips")
+}
+
+model payslipLine {
+  id        String   @id @default(cuid())
+  payslipId String   @map("payslip_id")
+  // EARNING menambah, DEDUCTION mengurangi.
+  kind      String   @db.VarChar(10)
+  // BASE, FIXED, MEAL, TRANSPORT, ABSENT, LATE, KASBON, MANUAL
+  code      String   @db.VarChar(12)
+  label     String   @db.VarChar(120)
+  amount    Int
+  createdAt DateTime @default(now()) @map("created_at")
+
+  payslip payslip @relation(fields: [payslipId], references: [id], onDelete: Cascade)
+
+  @@index([payslipId])
+  @@map("payslip_lines")
+}

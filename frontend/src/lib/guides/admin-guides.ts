@@ -1192,6 +1192,26 @@ export const GUIDES: PageGuide[] = [
     related: [{ label: 'Absensi', href: '/admin/kepegawaian/absensi' }, { label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
   },
   {
+    path: '/admin/kepegawaian/gaji',
+    title: 'Gaji',
+    section: S.management,
+    summary: 'Hitung gaji bulanan dari komponen tetap dan absensi, tinjau tiap slip, setujui, lalu tandai dibayar.',
+    steps: [
+      'Tab Komponen gaji: klik Atur pada tiap karyawan dan isi gaji pokok, tunjangan, uang makan dan transport per hari hadir, serta potongan bila dipakai.',
+      'Tab Periode gaji: pilih bulan lalu Buat periode, buka periodenya, dan klik Hitung gaji. Slip dibuat dari absensi bulan itu.',
+      'Klik baris karyawan untuk melihat rincian. Tambah baris manual untuk bonus, lembur, BPJS, pajak, atau koreksi.',
+      'Setelah semua benar, klik Setujui. Periode terkunci. Setelah uang dibayarkan di luar aplikasi, klik Tandai dibayar.',
+    ],
+    notes: [
+      'Semua uang bilangan bulat rupiah. Potongan alpha dan terlambat bernilai 0 secara bawaan, artinya tidak ada potongan sampai Anda mengisinya.',
+      'Hari terjadwal yang belum ada catatan absennya hanya diberi tanda di slip dan tidak dipotong. Lengkapi dulu di halaman Absensi lalu hitung ulang.',
+      'Hitung ulang hanya untuk periode Draf. Baris manual tetap ada, baris otomatis dibuat ulang dari data terbaru.',
+      'Aplikasi ini hanya mencatat status. Tidak ada transfer uang yang dijalankan dari sini.',
+      'Perubahan komponen gaji hanya memengaruhi slip yang dihitung sesudahnya; slip yang sudah disetujui tidak berubah.',
+    ],
+    related: [{ label: 'Absensi', href: '/admin/kepegawaian/absensi' }, { label: 'Karyawan', href: '/admin/kepegawaian/karyawan' }],
+  },
+  {
     path: '/admin/collectors',
     title: 'Kelola Kolektor',
     section: S.management,

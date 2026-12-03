@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Kepegawaian: Gaji (Fase 5)
+
+### Web admin
+- **[NEW]** Halaman **Gaji**: komponen gaji per karyawan (gaji pokok, tunjangan, uang makan dan transport per hari hadir, potongan alpha dan telat), periode bulanan, hitung gaji dari absensi, rincian slip, baris manual (bonus, BPJS, pajak), setujui, tandai dibayar, dan ekspor CSV
+
+### Backend
+- **[NEW]** Tabel `salary_profiles`, `payroll_periods`, `payslips`, `payslip_lines` (tabel baru saja). Uang bilangan bulat rupiah
+- Potongan alpha dan telat bernilai 0 bawaan, jadi tidak ada potongan otomatis. Hari terjadwal tanpa catatan absen hanya diberi tanda
+- Hitung ulang hanya untuk periode Draf dan mempertahankan baris manual. Setujui dan bayar memakai penjaga status di query update. Periode yang disetujui terkunci
+- Hanya mencatat status. Tidak ada transfer uang yang dijalankan
+- Izin: `payroll.view`, `payroll.manage`, `payroll.approve` (sudah ada dari fase 1)
+
+---
+
 ## [Belum dirilis] - Kepegawaian: Pelacakan GPS (Fase 4)
 
 ### Web admin

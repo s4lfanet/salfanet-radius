@@ -166,3 +166,67 @@ export interface TrailResponse {
   points: TrailPoint[];
   breaks: { startedAt: string; endedAt: string | null }[];
 }
+
+export interface SalaryProfileRow {
+  employeeId: string;
+  name: string;
+  employeeType: EmployeeType;
+  employeeCode: string | null;
+  position: string | null;
+  configured: boolean;
+  baseSalary: number;
+  mealPerDay: number;
+  transportPerDay: number;
+  fixedAllowance: number;
+  absentDeductionPerDay: number;
+  lateDeductionPerMinute: number;
+  note: string | null;
+}
+
+export type PayrollStatus = 'DRAFT' | 'APPROVED' | 'PAID';
+
+export const PAYROLL_STATUS_LABEL: Record<PayrollStatus, string> = {
+  DRAFT: 'Draf',
+  APPROVED: 'Disetujui',
+  PAID: 'Dibayar',
+};
+
+export interface PayrollPeriodSummary {
+  id: string;
+  month: string;
+  status: PayrollStatus;
+  note: string | null;
+  approvedBy: string | null;
+  approvedAt: string | null;
+  paidAt: string | null;
+  payslipCount: number;
+  totalNet: number;
+}
+
+export interface PayslipLineRow {
+  id: string;
+  kind: 'EARNING' | 'DEDUCTION';
+  code: string;
+  label: string;
+  amount: number;
+}
+
+export interface PayslipRow {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  scheduledDays: number;
+  presentDays: number;
+  lateMinutes: number;
+  leaveDays: number;
+  absentDays: number;
+  unrecordedDays: number;
+  grossAmount: number;
+  deductionAmount: number;
+  netAmount: number;
+  lines: PayslipLineRow[];
+}
+
+export interface PayrollPeriodDetail extends Omit<PayrollPeriodSummary, 'payslipCount' | 'totalNet'> {
+  payslips: PayslipRow[];
+}
