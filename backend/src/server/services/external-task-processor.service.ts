@@ -199,6 +199,7 @@ async function executeSyncMikrotik(payload: any, action: 'create' | 'update' | '
       profile: effectiveProfile,
       disabled: effectiveDisabled,
       comment: payload.comment,
+      requireCommentPrefix: action === 'delete' ? payload.requireCommentPrefix : undefined,
     });
     return `MikroTik ${action} for ${payload.username}: ${result.message}`;
   } catch (error: any) {

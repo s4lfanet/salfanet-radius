@@ -201,10 +201,10 @@ export const pppoeApi = {
   },
 
   /** Sync audit fix: apply fixes to MikroTik */
-  syncAuditFix(routerId: string, fixes: Array<{ username: string; action: string }>): Promise<SyncAuditFixResponse> {
+  syncAuditFix(routerId: string, fixes: Array<{ username: string; action: string }>, options: { confirmDelete?: boolean; dryRun?: boolean } = {}): Promise<SyncAuditFixResponse> {
     return apiAdmin<SyncAuditFixResponse>('/api/pppoe/users/sync-audit', {
       method: 'POST',
-      body: JSON.stringify({ routerId, fixes }),
+      body: JSON.stringify({ routerId, fixes, ...options }),
     });
   },
 

@@ -9,6 +9,8 @@ export interface PppSecretParams {
   disabled?: boolean  // true = disabled, false = enabled
   service?: string    // default 'pppoe'
   comment?: string
+  /** For 'delete': only remove a secret whose comment starts with this (e.g. 'Salfanet-'). Anything else is left alone. */
+  requireCommentPrefix?: string
 }
 
 export type PppSecretAction = 'create' | 'update' | 'delete' | 'enable' | 'disable' | 'rename'
@@ -138,6 +140,9 @@ export async function managePppSecret(
     } else if (action === 'delete') {
       if (!existing) {
         return { success: true, action, username: params.username, message: 'Already absent' }
+      }
+      if (params.requireCommentPrefix && !String(existing.comment || '').startsWith(params.requireCommentPrefix)) {
+        return { success: false, action, username: params.username, message: 'Dilewati: bukan secret buatan Salfanet (komentar tidak berawalan ' + params.requireCommentPrefix + ')' }
       }
       const id = existing['.id'] || existing.id
       await menu('/ppp/secret/remove', [`=.id=${id}`])
