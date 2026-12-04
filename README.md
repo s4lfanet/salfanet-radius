@@ -1128,6 +1128,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — APK Teknisi 1.3.0: pembaruan otomatis
+
+- Versi APK Teknisi dinaikkan ke 1.3.0 (build 4). Versi sebelumnya tidak naik di rilis terbaru, jadi HP yang sudah memasangnya tidak ditawari pembaruan. Setelah APK ini terpasang, pembaruan berikutnya muncul otomatis seperti APK lain.
+- Berisi perbaikan absensi (pesan galat kamera dan GPS, GPS dalam ruangan, refresh tab, istirahat), kartu absensi di Beranda, area tiket, dan perbaikan antrean pelacakan.
+
 ### vBelum dirilis — APK: isi pesan dan form sesuai web app
 
 - APK Agent: pesan voucher (bagikan dan kirim WhatsApp) memakai format yang sama dengan portal web agen: judul, kode, paket, status, total, penutup. Password hanya ditambahkan bila berbeda dari kode. Tombol Salin tetap menyalin daftar kode saja.
@@ -1151,10 +1156,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Persetujuan bukti bayar manual: pada router mode lokal, secret PPP / user hotspot kini diaktifkan kembali dengan profil pelanggan dan sesi lama di-kick. Sebelumnya hanya RADIUS + CoA, sehingga pelanggan isolir tetap di profil isolir.
 - Tagihan (admin): pelanggan berstatus stop/blocked ikut diaktifkan kembali saat dilunaskan, sama dengan gateway dan kolektor.
 - Tandai lunas di daftar PPPoE: restore dan kick sesi hanya bila pelanggan sedang terputus atau ganti paket, agar pelanggan yang online tidak terputus saat tagihannya dilunaskan.
-
-### vBelum dirilis — Perbaikan: update dari web gagal "EACCES ... corepack"
-
-- Skrip update web memaksa `HOME=/root`. Pada server yang berjalan sebagai user lain, `pnpm` (shim corepack) gagal membuka `/root/.cache/node/corepack` (EACCES) dan build backend berhenti. Kini memakai HOME user yang menjalankan server, dan bila HOME tidak bisa ditulis, cache corepack dialihkan ke folder sementara yang bisa ditulis.
 
 <!-- AUTO-CHANGELOG:END -->
 
