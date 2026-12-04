@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - APK Teknisi 1.3.0: pembaruan otomatis
+
+- Versi APK Teknisi dinaikkan ke 1.3.0 (build 4). Versi sebelumnya tidak naik di rilis terbaru, jadi HP yang sudah memasangnya tidak ditawari pembaruan. Setelah APK ini terpasang, pembaruan berikutnya muncul otomatis seperti APK lain.
+- Berisi perbaikan absensi (pesan galat kamera dan GPS, GPS dalam ruangan, refresh tab, istirahat), kartu absensi di Beranda, area tiket, dan perbaikan antrean pelacakan.
+
 ## [Belum dirilis] - APK: isi pesan dan form sesuai web app
 
 - APK Agent: pesan voucher (bagikan dan kirim WhatsApp) memakai format yang sama dengan portal web agen: judul, kode, paket, status, total, penutup. Password hanya ditambahkan bila berbeda dari kode. Tombol Salin tetap menyalin daftar kode saja.
