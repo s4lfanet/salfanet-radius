@@ -1128,6 +1128,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — APK: isi pesan dan form sesuai web app
+
+- APK Agent: pesan voucher (bagikan dan kirim WhatsApp) memakai format yang sama dengan portal web agen: judul, kode, paket, status, total, penutup. Password hanya ditambahkan bila berbeda dari kode. Tombol Salin tetap menyalin daftar kode saja.
+- APK Admin: form Tambah Pelanggan punya kolom Biaya pemasangan (boleh 0) dengan penjelasan alur tagihan awal; teks persetujuan pendaftaran menjelaskan tagihan awal hanya terlihat di admin dan info akun dikirim setelah lunas.
+- Hasil audit: pengiriman tagihan, pengingat, kode voucher (admin), dan pesan WhatsApp kolektor di APK sudah memakai backend/templat yang sama dengan web.
+
 ### vBelum dirilis — Panduan: tagihan awal dan biaya pemasangan
 
 - Panduan Pelanggan dan Pendaftaran Online diperbarui: biaya pemasangan, tagihan awal pascabayar, tanpa notifikasi tagihan ke pelanggan, dan info akun setelah lunas. Istilah Tagihan awal ditambahkan.
@@ -1149,11 +1155,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 ### vBelum dirilis — Perbaikan: update dari web gagal "EACCES ... corepack"
 
 - Skrip update web memaksa `HOME=/root`. Pada server yang berjalan sebagai user lain, `pnpm` (shim corepack) gagal membuka `/root/.cache/node/corepack` (EACCES) dan build backend berhenti. Kini memakai HOME user yang menjalankan server, dan bila HOME tidak bisa ditulis, cache corepack dialihkan ke folder sementara yang bisa ditulis.
-
-### vBelum dirilis — Perbaikan: "Tandai lunas" di daftar PPPoE kini memperpanjang masa berlaku
-
-- Tombol Tandai lunas di daftar pelanggan PPPoE (web dan aplikasi admin) hanya mengubah tagihan menjadi lunas: masa berlaku tidak bertambah dan pelanggan tidak menerima konfirmasi. Kini memakai aturan yang sama dengan halaman Tagihan, kolektor, dan gateway: prabayar bertambah sesuai masa paket, pascabayar mengikuti tanggal tagih berikutnya atau tanggal bayar, tagihan ganti paket mengubah paket dan menjaga masa berlaku.
-- Konfirmasi lunas dikirim ke pelanggan (WhatsApp, email, notifikasi aplikasi) dan ke kolektor pelanggan itu.
 
 <!-- AUTO-CHANGELOG:END -->
 
