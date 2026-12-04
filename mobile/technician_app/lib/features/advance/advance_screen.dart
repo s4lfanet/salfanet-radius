@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/formatters.dart';
 import '../../core/theme/app_theme.dart';
@@ -85,12 +86,12 @@ class _AdvanceScreenState extends State<AdvanceScreen> {
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(Gap.page, Gap.page, Gap.page, 96),
               itemCount: _rows.length + 1,
-              separatorBuilder: (_, __) => const Divider(height: 1),
+              separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
               itemBuilder: (context, i) {
                 if (i == 0) {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: Gap.md),
-                    child: Text('Kasbon', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+                    child: Text('Kasbon', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
                   );
                 }
                 final r = _rows[i - 1];
@@ -98,8 +99,7 @@ class _AdvanceScreenState extends State<AdvanceScreen> {
                 final repaid = (r['repaidAmount'] as num?) ?? 0;
                 final status = '${r['status']}';
                 final date = DateTime.tryParse('${r['requestedAt']}');
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
+                return CardTile(
                   title: Text(formatCurrency(amount)),
                   subtitle: Text(
                     '${date == null ? '' : DateFormat('d MMM yyyy', 'id_ID').format(date.toLocal())}, '

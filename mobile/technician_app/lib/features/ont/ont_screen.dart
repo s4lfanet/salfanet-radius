@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
@@ -97,12 +98,13 @@ class _OntScreenState extends State<OntScreen> {
                 child: ListView.separated(
                   padding: const EdgeInsets.symmetric(horizontal: Gap.page),
                   itemCount: _rows.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1),
+                  separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
                   itemBuilder: (context, i) {
                     final t = _rows[i];
                     final phone = str(t['phone'], '');
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Gap.sm),
+                    return Card(
+                      child: Padding(
+                      padding: const EdgeInsets.all(Gap.md),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(str(t['customerName']), style: const TextStyle(fontWeight: FontWeight.w700)),
                         Text('${str(t['username'])} · ${str(t['address'])}'),
@@ -113,7 +115,7 @@ class _OntScreenState extends State<OntScreen> {
                             TextButton(onPressed: () => _act(t, false), child: const Text('Batalkan')),
                           ]),
                       ]),
-                    );
+                    ));
                   },
                 ),
               ),

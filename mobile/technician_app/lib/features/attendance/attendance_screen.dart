@@ -202,7 +202,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         child: ListView(
           padding: const EdgeInsets.all(Gap.page),
           children: [
-            Text('Absen', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+            Text('Absen', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: Gap.lg),
             if (data != null) ..._body(context, data, tracking),
           ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/state_views.dart';
@@ -62,13 +63,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: ListView.separated(
               padding: const EdgeInsets.all(Gap.page),
               itemCount: _rows.length,
-              separatorBuilder: (_, __) => const Divider(height: 1),
+              separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
               itemBuilder: (context, i) {
                 final n = _rows[i];
                 final d = DateTime.tryParse('${n['createdAt']}');
                 final ont = '${n['type']}' == 'ont_task';
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
+                return CardTile(
                   leading: Icon(ont ? Icons.router_outlined : Icons.confirmation_number_outlined),
                   title: Text('${n['title']}', style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text('${n['message']}${d == null ? '' : '\n${DateFormat('d MMM, HH:mm', 'id_ID').format(d.toLocal())}'}'),
