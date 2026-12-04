@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Perbaikan: "Tandai lunas" di daftar PPPoE kini memperpanjang masa berlaku
+
+- Tombol Tandai lunas di daftar pelanggan PPPoE (web dan aplikasi admin) hanya mengubah tagihan menjadi lunas: masa berlaku tidak bertambah dan pelanggan tidak menerima konfirmasi. Kini memakai aturan yang sama dengan halaman Tagihan, kolektor, dan gateway: prabayar bertambah sesuai masa paket, pascabayar mengikuti tanggal tagih berikutnya atau tanggal bayar, tagihan ganti paket mengubah paket dan menjaga masa berlaku.
+- Konfirmasi lunas dikirim ke pelanggan (WhatsApp, email, notifikasi aplikasi) dan ke kolektor pelanggan itu.
+
 ## [Belum dirilis] - Tiket: kirim ke teknisi tertentu dan area gangguan
 
 - Kirim Tiket ke Teknisi: admin memilih area gangguan dan penerima (semua teknisi, teknisi di area itu, atau pilih manual). Tiket yang ditujukan ke teknisi tertentu hanya terlihat oleh mereka sampai diklaim.

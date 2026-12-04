@@ -2,6 +2,11 @@
 import { requirePermission } from '@/server/middleware/api-auth';
 import { prisma } from '@/server/db/client';
 import { recordInvoiceIncome } from '@/server/services/billing/invoice-income.service';
+import { expiryForInvoicePayment } from '@/server/services/billing/first-period';
+import { nowWIB } from '@/lib/timezone';
+import { sendPaymentSuccess } from '@/server/services/notifications/whatsapp-templates.service';
+import { sendPushToUser } from '@/server/services/notifications/push-templates.service';
+import { EmailService } from '@/server/services/notifications/email.service';
 import { managePppSecret, shouldManagePppSecretForSuspend, kickPppoeSession } from '@/server/services/mikrotik/ppp-secret.service';
 
 export async function POST(
@@ -20,9 +25,19 @@ export async function POST(
       select: {
         username: true,
         name: true,
+        phone: true,
+        email: true,
+        customerId: true,
         password: true,
         ipAddress: true,
-        profile: { select: { groupName: true, name: true } },
+        createdAt: true,
+        expiredAt: true,
+        status: true,
+        profileId: true,
+        subscriptionType: true,
+        postpaidIsolirMode: true,
+        billingDay: true,
+        profile: { select: { groupName: true, name: true, validityUnit: true, validityValue: true } },
         router: { select: { id: true, authMode: true } },
       },
     });
@@ -48,6 +63,7 @@ export async function POST(
     }
 
     const now = new Date();
+    const nowLocal = nowWIB();
 
     // ─── ATOMIC: mark invoices paid + create transaction records ────────────────
     // Use updateMany with status condition to prevent double-processing under
@@ -100,14 +116,60 @@ export async function POST(
         });
       }
 
-      // Update user status to active
+      // Extend the subscription for each invoice, oldest first, exactly as the Tagihan
+      // page and the gateway do (prepaid: + package validity; postpaid: next billing
+      // day / payment date; a package-change invoice keeps the expiry and switches the
+      // package; a first-period invoice keeps the expiry the customer was created with).
+      let runningExpiry: Date | null = userRecord.expiredAt;
+      let targetProfileId = userRecord.profileId;
+      let targetProfileName = userRecord.profile?.name || '';
+      let targetGroupName = userRecord.profile?.groupName || '';
+      const paidNumbers: string[] = [];
+      for (const invoice of markedInvoices) {
+        paidNumbers.push(invoice.invoiceNumber);
+        const fees = invoice.additionalFees as { items?: Array<{ metadata?: { type?: string; newPackageId?: string } }> } | null;
+        const pkgItem = fees?.items?.find((item) => (item.metadata?.type === 'package_change' || item.metadata?.type === 'package_upgrade') && item.metadata?.newPackageId);
+        if (pkgItem?.metadata?.newPackageId) {
+          const next = await tx.pppoeProfile.findUnique({ where: { id: pkgItem.metadata.newPackageId }, select: { id: true, name: true, groupName: true } });
+          if (next) {
+            targetProfileId = next.id;
+            targetProfileName = next.name;
+            targetGroupName = next.groupName;
+          }
+          continue; // package change: expiry preserved
+        }
+        if (userRecord.profile) {
+          runningExpiry = await expiryForInvoicePayment(
+            tx,
+            { id, createdAt: userRecord.createdAt, expiredAt: runningExpiry, subscriptionType: userRecord.subscriptionType, postpaidIsolirMode: userRecord.postpaidIsolirMode, billingDay: userRecord.billingDay },
+            invoice.id,
+            invoice.dueDate,
+            userRecord.profile,
+            nowLocal,
+          );
+        }
+      }
+
+      // Update user: active again, with the new expiry (and package, if it changed)
       await tx.pppoeUser.update({
         where: { id },
-        data: { status: 'active' },
+        data: {
+          status: 'active',
+          ...(runningExpiry ? { expiredAt: runningExpiry } : {}),
+          ...(targetProfileId !== userRecord.profileId ? { profileId: targetProfileId } : {}),
+        },
         select: { username: true },
       });
 
-      return { markedCount, totalAmount, alreadyProcessed: false as const };
+      return {
+        markedCount,
+        totalAmount,
+        alreadyProcessed: false as const,
+        newExpiredAt: runningExpiry,
+        paidNumbers,
+        targetProfileName,
+        targetGroupName,
+      };
     });
 
     if (result.alreadyProcessed) {
@@ -117,7 +179,7 @@ export async function POST(
       );
     }
 
-    const { markedCount, totalAmount } = result;
+    const { markedCount, totalAmount, newExpiredAt, paidNumbers, targetProfileName, targetGroupName } = result;
 
     // Admin notification feed — this button settles an invoice directly
     // (e.g. cash at the counter) with no customer-submitted proof and no
@@ -134,10 +196,59 @@ export async function POST(
       console.error('[MarkPaid] Admin notification error:', e?.message || e);
     }
 
+    // Payment confirmation to the customer (WhatsApp, email, app push) and to the
+    // collectors of that customer, like every other payment channel. Best effort.
+    try {
+      const invoiceNumbers = paidNumbers.join(', ');
+      if (userRecord.phone) {
+        await sendPaymentSuccess({
+          customerName: userRecord.name,
+          customerPhone: userRecord.phone,
+          customerId: userRecord.customerId || undefined,
+          username: userRecord.username,
+          password: userRecord.password,
+          profileName: targetProfileName,
+          invoiceNumber: invoiceNumbers,
+          amount: totalAmount,
+          newExpiredAt,
+        }).catch((e: unknown) => console.error('[MarkPaid] WhatsApp error:', e instanceof Error ? e.message : e));
+      }
+      if (userRecord.email) {
+        const company = await prisma.company.findFirst();
+        await EmailService.sendPaymentConfirmation({
+          email: userRecord.email,
+          customerName: userRecord.name,
+          customerUsername: userRecord.username,
+          invoiceNumber: invoiceNumbers,
+          amount: totalAmount,
+          paymentMethod: 'Manual',
+          companyName: company?.name || '',
+          companyPhone: company?.phone || '',
+          newExpiredAt: newExpiredAt ? newExpiredAt.toISOString() : '',
+        }).catch((e: unknown) => console.error('[MarkPaid] Email error:', e instanceof Error ? e.message : e));
+      }
+      const pushCompany = await prisma.company.findFirst();
+      await sendPushToUser(id, 'payment-success', {
+        customerName: userRecord.name,
+        username: userRecord.username,
+        invoiceNumber: invoiceNumbers,
+        amount: totalAmount,
+        profileName: targetProfileName,
+        expiredDate: newExpiredAt ?? undefined,
+        companyName: pushCompany?.name || '',
+        companyPhone: pushCompany?.phone || '',
+      }).catch((e: unknown) => console.error('[MarkPaid] Push error:', e instanceof Error ? e.message : e));
+      const { notifyCollectorsCustomerPaid } = await import('@/server/services/collector-notification.service');
+      await notifyCollectorsCustomerPaid({ userId: id, invoiceNumber: invoiceNumbers, amount: totalAmount });
+    } catch (e: unknown) {
+      console.error('[MarkPaid] Customer notification error:', e instanceof Error ? e.message : e);
+    }
+
     // Restore RADIUS tables so the user reconnects with correct profile.
     // Critical when user was isolated (radusergroup = 'isolir') — without this
     // they would still get restricted isolir access even after paying.
     if (userRecord.profile) {
+      const groupName = targetGroupName || userRecord.profile.groupName;
       const nasIdentifier = userRecord.router?.id || null;
       try {
         // Remove any old rejection/suspension markers — scoped by nas_identifier
@@ -164,7 +275,7 @@ export async function POST(
         `;
         await prisma.$executeRaw`
           INSERT INTO radusergroup (username, groupname, priority, nas_identifier)
-          VALUES (${userRecord.username}, ${userRecord.profile.groupName}, 1, ${nasIdentifier})
+          VALUES (${userRecord.username}, ${groupName}, 1, ${nasIdentifier})
         `;
 
         // Restore static IP — scoped by nas_identifier
@@ -209,9 +320,9 @@ export async function POST(
             managePppSecret(userRecord.router.id, 'enable', {
               username: userRecord.username,
               password: userRecord.password,
-              profile: userRecord.profile?.groupName || '',
+              profile: groupName,
             }).then((r) => {
-              console.log(`[MarkPaid] PPP secret restored to "${userRecord.profile?.groupName || ''}" for ${userRecord.username}: ${r.message}`);
+              console.log(`[MarkPaid] PPP secret restored to "${groupName}" for ${userRecord.username}: ${r.message}`);
             }).catch((e) => {
               console.error(`[MarkPaid] PPP secret restore failed for ${userRecord.username}:`, e?.message || e);
             });
