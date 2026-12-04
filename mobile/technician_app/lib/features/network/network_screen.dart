@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
@@ -79,7 +80,7 @@ abstract class _ListTabState<T extends StatefulWidget> extends State<T> {
         child: ListView.separated(
           padding: const EdgeInsets.all(Gap.page),
           itemCount: rows.length + 1,
-          separatorBuilder: (_, __) => const Divider(height: 1),
+          separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
           itemBuilder: (context, i) => i == 0 ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: header()) : tile(rows[i - 1]),
         ),
       ),
@@ -114,8 +115,7 @@ class _OnlineTabState extends _ListTabState<_OnlineTab> {
   }
 
   @override
-  Widget tile(Map<String, dynamic> r) => ListTile(
-        contentPadding: EdgeInsets.zero,
+  Widget tile(Map<String, dynamic> r) => CardTile(
         title: Text(str(r['customerName'], str(r['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle: Text('${str(r['username'])} · ${str(r['framedIp'])}\n${str(r['profileName'])} · ${str(r['routerName'])}'),
         isThreeLine: true,
@@ -178,8 +178,7 @@ class _IsolatedTabState extends _ListTabState<_IsolatedTab> {
   @override
   Widget tile(Map<String, dynamic> r) {
     final customer = r['customer'];
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
+    return CardTile(
       title: Text(str(r['name'], str(r['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text('${str(r['username'])} · ${str(r['profileName'])}\n${str(r['unpaidInvoicesCount'], '0')} tagihan · ${rupiah(num.tryParse('${r['totalUnpaid']}') ?? 0)}'),
       isThreeLine: true,

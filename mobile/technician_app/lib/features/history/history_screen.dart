@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/state_views.dart';
@@ -71,19 +72,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
         child: ListView.separated(
           padding: const EdgeInsets.all(Gap.page),
           itemCount: _rows.length + 1,
-          separatorBuilder: (_, __) => const Divider(height: 1),
+          separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
           itemBuilder: (context, i) {
             if (i == 0) {
               return Padding(
                 padding: const EdgeInsets.only(bottom: Gap.md),
-                child: Text('Riwayat absen', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+                child: Text('Riwayat absen', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
               );
             }
             final r = _rows[i - 1];
             final date = DateTime.tryParse('${r['workDate']}');
             final late = (r['lateMinutes'] as num?)?.toInt() ?? 0;
-            return ListTile(
-              contentPadding: EdgeInsets.zero,
+            return CardTile(
               title: Text(date == null ? '${r['workDate']}' : DateFormat('EEE, d MMM yyyy', 'id_ID').format(date)),
               subtitle: Text(
                 'Masuk ${_clock(r['checkInAt'])}, pulang ${_clock(r['checkOutAt'])}${late > 0 ? ', telat $late menit' : ''}'

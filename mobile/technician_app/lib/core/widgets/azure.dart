@@ -124,3 +124,36 @@ class WelcomeHeader extends StatelessWidget {
     );
   }
 }
+
+/// Baris daftar dalam kartu: pengganti ListTile polos agar semua daftar
+/// memakai bentuk, jarak, dan target sentuh yang sama.
+class CardTile extends StatelessWidget {
+  const CardTile({super.key, required this.title, this.subtitle, this.leading, this.trailing, this.onTap, this.isThreeLine = false, this.spaced = false});
+  final Widget title;
+  final Widget? subtitle;
+  final Widget? leading;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool isThreeLine;
+
+  /// Beri jarak bawah sendiri (untuk Column/ListView tanpa separator).
+  final bool spaced;
+
+  @override
+  Widget build(BuildContext context) {
+    final card = Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: 4),
+        minVerticalPadding: 8,
+        leading: leading,
+        title: DefaultTextStyle.merge(style: const TextStyle(fontWeight: FontWeight.w700), child: title),
+        subtitle: subtitle,
+        isThreeLine: isThreeLine,
+        trailing: trailing,
+        onTap: onTap,
+      ),
+    );
+    return spaced ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: card) : card;
+  }
+}

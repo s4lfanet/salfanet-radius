@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
@@ -75,12 +76,11 @@ class _GenieacsScreenState extends State<GenieacsScreen> {
                 child: ListView.separated(
                   padding: const EdgeInsets.symmetric(horizontal: Gap.page),
                   itemCount: rows.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1),
+                  separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
                   itemBuilder: (context, i) {
                     final d = rows[i];
                     final online = str(d['status'], '').toLowerCase() == 'online';
-                    return ListTile(
-                      contentPadding: EdgeInsets.zero,
+                    return CardTile(
                       title: Text(str(d['pppoeUsername'], str(d['serialNumber'])), style: const TextStyle(fontWeight: FontWeight.w700)),
                       subtitle: Text('${str(d['model'])} · SSID ${str(d['ssid'])}\nRX ${str(d['rxPower'])} dBm · ${str(d['userConnected'], '0')} perangkat'),
                       isThreeLine: true,
@@ -219,8 +219,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
                     const SizedBox(height: Gap.md),
                     Text('Wi-Fi', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                     for (final w in maps(d['wlanConfigs']))
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
+                      CardTile(
                         title: Text(str(w['ssid'])),
                         subtitle: Text('Indeks ${str(w['index'] ?? w['wifiIndex'], '1')}'),
                         trailing: TextButton(onPressed: () => _wifi(w), child: const Text('Ubah')),
