@@ -1128,6 +1128,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Tagihan awal pelanggan baru dan biaya pemasangan
+
+- Tambah Pelanggan: kolom biaya pemasangan (boleh 0). Pascabayar: tagihan awal hanya biaya pemasangan (tipe INSTALLATION); tanpa biaya pemasangan tidak ada tagihan awal, dan tagihan layanan pertama dibuat otomatis oleh cron bulan depan. Masa aktif tidak berubah. Prabayar tidak berubah.
+- Persetujuan pendaftaran mengikuti aturan yang sama dan tidak lagi mengirim WhatsApp/email berisi tagihan ke pelanggan. Username dan password ditampilkan ke admin untuk disampaikan sendiri.
+- Pengingat jatuh tempo otomatis (WhatsApp, email, push) melewati tagihan awal pelanggan baru: hanya admin yang melihatnya.
+
 ### vBelum dirilis — Perbaikan: auto-on setelah pembayaran di NAS mode lokal
 
 - Persetujuan bukti bayar manual: pada router mode lokal, secret PPP / user hotspot kini diaktifkan kembali dengan profil pelanggan dan sesi lama di-kick. Sebelumnya hanya RADIUS + CoA, sehingga pelanggan isolir tetap di profil isolir.
@@ -1148,15 +1154,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Kirim Tiket ke Teknisi: admin memilih area gangguan dan penerima (semua teknisi, teknisi di area itu, atau pilih manual). Tiket yang ditujukan ke teknisi tertentu hanya terlihat oleh mereka sampai diklaim.
 - Kelola Teknisi: area tugas perbaikan per teknisi.
 - Database: tabel baru `technician_areas`; kolom baru `areaId`, `areaName`, `targetTechnicianIds` (opsional) di `tickets`. Dibuat otomatis oleh updater (`prisma db push`).
-
-### vBelum dirilis — Perbaikan keamanan: Sync Audit tidak lagi menghapus secret sembarangan
-
-### Backend dan web admin
-- **[FIX]** Sync Audit: secret yang "tidak ada di database" kini dibandingkan dengan semua pelanggan di semua status dan router. Sebelumnya hanya `active` dan `isolated`, sehingga secret pelanggan `stop`/`blocked` (yang memang di-disable) ikut terhapus
-- **[FIX]** Selisih `missing_in_db` tidak lagi tercentang otomatis. Penghapusan butuh konfirmasi dengan daftar nama, dan server menolaknya tanpa `confirmDelete`
-- **[FIX]** Penghapusan hanya untuk secret berkomentar `Salfanet-` dan yang username-nya tidak ada di database (dicek ulang di server). Secret buatan manual hanya ditampilkan, tidak bisa dihapus dari audit
-- **[NEW]** Parameter `dryRun` pada `POST /api/pppoe/users/sync-audit` untuk melihat hasil tanpa mengubah MikroTik
-- **[FIX]** Hapus pelanggan yang tidak punya router: perintah hapus ke semua router kini hanya menghapus secret berkomentar `Salfanet-`
 
 <!-- AUTO-CHANGELOG:END -->
 
