@@ -230,6 +230,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         subtitle: shift['isOnCall'] == true
             ? 'Siaga 24 jam, mulai ${_clock(shift['start'])}'
             : '${_clock(shift['start'])} - ${_clock(shift['end'])}',
+        icon: Icons.login_rounded,
+        tone: Tone.warning,
         lines: [
           if (location != null) 'Lokasi: ${location['name']} (radius ${location['radiusMeters']} m)',
           if (shift['requirePhoto'] == true) 'Perlu foto selfie',
@@ -248,6 +250,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       widgets.add(_Panel(
         title: onBreak ? 'Sedang istirahat' : 'Sedang bertugas',
         subtitle: '${cur['shiftName'] ?? 'Shift'}, masuk ${_clock(cur['checkInAt'])}',
+        icon: onBreak ? Icons.free_breakfast_outlined : Icons.work_outline_rounded,
+        tone: onBreak ? Tone.warning : Tone.success,
         lines: [if (late > 0) 'Terlambat $late menit'],
       ));
       widgets.add(const SizedBox(height: Gap.md));
@@ -276,6 +280,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       widgets.add(_Panel(
         title: 'Absen hari ini selesai',
         subtitle: 'Masuk ${_clock(cur['checkInAt'])}, pulang ${_clock(cur['checkOutAt'])}',
+        icon: Icons.check_circle_outline_rounded,
+        tone: Tone.success,
         lines: [
           if ((cur['workMinutes'] as num? ?? 0) > 0) 'Durasi ${(cur['workMinutes'] as num) ~/ 60} jam ${(cur['workMinutes'] as num) % 60} menit',
         ],
@@ -292,33 +298,41 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.title, required this.subtitle, required this.lines});
+  const _Panel({required this.title, required this.subtitle, required this.lines, this.icon = Icons.schedule_rounded, this.tone = Tone.primary});
   final String title;
   final String subtitle;
   final List<String> lines;
+  final IconData icon;
+  final Tone tone;
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(Gap.lg),
-      decoration: BoxDecoration(
-        color: t.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-        border: Border.all(color: t.colorScheme.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: Gap.xs),
-          Text(subtitle, style: t.textTheme.bodyMedium),
-          for (final l in lines) ...[
-            const SizedBox(height: Gap.xs),
-            Text(l, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+    final c = context.tone(tone);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.lg),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            RoleIconTile(icon: icon, color: c, size: 48),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                  const SizedBox(height: Gap.xs),
+                  Text(subtitle, style: t.textTheme.bodyMedium),
+                  for (final l in lines) ...[
+                    const SizedBox(height: Gap.xs),
+                    Text(l, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+                  ],
+                ],
+              ),
+            ),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -360,12 +374,18 @@ class _TrackingLine extends StatelessWidget {
       'NO_PERMISSION' => (Icons.location_off, 'Lokasi tidak bisa dibaca. Aktifkan GPS dan izin lokasi'),
       _ => (Icons.location_disabled, 'Pelacakan tidak aktif'),
     };
-    return Row(
-      children: [
-        Icon(icon, size: 18, color: t.colorScheme.onSurfaceVariant),
-        const SizedBox(width: Gap.sm),
-        Expanded(child: Text(text, style: t.textTheme.bodySmall)),
-      ],
+    final ok = tracking.active;
+    final c = context.tone(ok ? Tone.success : Tone.neutral);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm + 2),
+      decoration: BoxDecoration(color: c.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusControl)),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: c),
+          const SizedBox(width: Gap.sm),
+          Expanded(child: Text(text, style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600))),
+        ],
+      ),
     );
   }
 }
@@ -381,6 +401,7 @@ class _ConsentCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(Gap.lg),
       decoration: BoxDecoration(
+        color: t.colorScheme.primary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppTheme.radiusCard),
         border: Border.all(color: t.colorScheme.primary),
       ),

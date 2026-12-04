@@ -75,13 +75,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
           emptyMessage: '',
           onRetry: _load,
           child: ListView(padding: const EdgeInsets.all(Gap.page), children: [
-            ListTile(contentPadding: EdgeInsets.zero, title: const Text('Username / HP'), subtitle: Text(str(_p['username'], str(_p['phone'])))),
-            const SizedBox(height: Gap.sm),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(Gap.lg),
+                child: Row(children: [
+                  RoleIconTile(icon: Icons.person_rounded, color: context.tone(Tone.primary), size: 52),
+                  const SizedBox(width: Gap.md),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(str(_p['name'], str(_p['username'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                      Text(str(_p['username'], str(_p['phone'])), style: TextStyle(color: context.colors.onSurfaceVariant)),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+            const SizedBox(height: Gap.lg),
             TextField(controller: _name, decoration: const InputDecoration(labelText: 'Nama')),
             const SizedBox(height: Gap.md),
             TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
             const SizedBox(height: Gap.lg),
-            FilledButton(onPressed: _save, style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)), child: const Text('Simpan')),
+            FilledButton(onPressed: _save, style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)), child: const Text('Simpan')),
           ]),
         ),
       ),
