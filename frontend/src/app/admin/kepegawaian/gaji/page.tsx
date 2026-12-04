@@ -4,6 +4,7 @@ import { Fragment, useState } from 'react';
 import { Wallet, RefreshCw, Loader2, Plus, X, ChevronDown, ChevronRight, Download, Trash2, Calculator, Lock } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
+import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
@@ -57,7 +58,7 @@ export default function GajiPage() {
   const [profile, setProfile] = useState<SalaryProfileRow | null>(null);
   const [pForm, setPForm] = useState<Record<string, string>>({});
 
-  const { data: pData, isLoading: pLoading } = useApiQuery<{ periods: PayrollPeriodSummary[] }>('/api/admin/payroll/periods', { staleTime: 15000 });
+  const { data: pData, isLoading: pLoading, error: loadError, refetch } = useApiQuery<{ periods: PayrollPeriodSummary[] }>('/api/admin/payroll/periods', { staleTime: 15000 });
   const { data: detailData, isLoading: dLoading } = useApiQuery<{ period: PayrollPeriodDetail }>(`/api/admin/payroll/periods/${openId}`, { enabled: !!openId, staleTime: 5000 });
   const { data: profData, isLoading: profLoading } = useApiQuery<{ profiles: SalaryProfileRow[] }>('/api/admin/payroll/profiles', { staleTime: 15000 });
   const periods = pData?.periods || [];
@@ -135,6 +136,7 @@ export default function GajiPage() {
           <RefreshCw className="w-3.5 h-3.5" />
         </button>
       </div>
+      <LoadError error={loadError} onRetry={() => refetch()} />
 
       <div className="flex border-b border-border">{tabBtn('periode', 'Periode gaji')}{tabBtn('komponen', 'Komponen gaji')}</div>
 

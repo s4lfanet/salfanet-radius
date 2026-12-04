@@ -4,6 +4,7 @@ import { Fragment, useState } from 'react';
 import { HandCoins, RefreshCw, Loader2, Plus, X, ChevronDown, ChevronRight } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
+import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
@@ -47,7 +48,7 @@ export default function KasbonPage() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ employeeId: '', amount: '', installments: '1', reason: '', note: '' });
 
-  const { data, isLoading: loading } = useApiQuery<{ advances: CashAdvanceRow[] }>('/api/admin/cash-advances', { staleTime: 15000 });
+  const { data, isLoading: loading, error: loadError, refetch } = useApiQuery<{ advances: CashAdvanceRow[] }>('/api/admin/cash-advances', { staleTime: 15000 });
   const { data: empData } = useApiQuery<EmployeeListResponse>('/api/admin/employees', { staleTime: 60000 });
   const all = data?.advances || [];
   const rows = filter === 'ALL' ? all : all.filter((a) => a.status === filter);
@@ -98,6 +99,7 @@ export default function KasbonPage() {
           {canManage && <button onClick={() => openModal({ kind: 'create' })} className="h-8 px-3 ao-gradient-primary text-white text-xs font-medium rounded-xl flex items-center gap-1.5"><Plus className="w-3.5 h-3.5" /> Ajukan kasbon</button>}
         </div>
       </div>
+      <LoadError error={loadError} onRetry={() => refetch()} />
 
       <div className="flex flex-wrap items-center gap-2">
         {FILTERS.map((f) => (

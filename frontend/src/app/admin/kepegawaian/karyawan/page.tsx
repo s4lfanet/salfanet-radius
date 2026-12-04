@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { UserCheck, Search, RefreshCw, Loader2, Plus, X, Pencil } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
+import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
@@ -37,7 +38,7 @@ export default function KaryawanPage() {
   const { hasPermission } = usePermissions();
   const canManage = hasPermission(PERMISSIONS.ATTENDANCE_MANAGE);
 
-  const { data, isLoading: loading } = useApiQuery<EmployeeListResponse>('/api/admin/employees', { staleTime: 30000 });
+  const { data, isLoading: loading, error: loadError, refetch } = useApiQuery<EmployeeListResponse>('/api/admin/employees', { staleTime: 30000 });
   const { data: shiftData } = useApiQuery<{ shifts?: WorkShift[] }>('/api/admin/shifts', { staleTime: 30000 });
   const employees = data?.employees || [];
   const candidates = data?.candidates;
@@ -191,6 +192,7 @@ export default function KaryawanPage() {
           )}
         </div>
       </div>
+      <LoadError error={loadError} onRetry={() => refetch()} />
 
       <div className="flex flex-col sm:flex-row gap-2">
         <div className="relative flex-1">
