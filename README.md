@@ -1128,6 +1128,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Perbaikan: auto-on setelah pembayaran di NAS mode lokal
+
+- Persetujuan bukti bayar manual: pada router mode lokal, secret PPP / user hotspot kini diaktifkan kembali dengan profil pelanggan dan sesi lama di-kick. Sebelumnya hanya RADIUS + CoA, sehingga pelanggan isolir tetap di profil isolir.
+- Tagihan (admin): pelanggan berstatus stop/blocked ikut diaktifkan kembali saat dilunaskan, sama dengan gateway dan kolektor.
+- Tandai lunas di daftar PPPoE: restore dan kick sesi hanya bila pelanggan sedang terputus atau ganti paket, agar pelanggan yang online tidak terputus saat tagihannya dilunaskan.
+
 ### vBelum dirilis — Perbaikan: update dari web gagal "EACCES ... corepack"
 
 - Skrip update web memaksa `HOME=/root`. Pada server yang berjalan sebagai user lain, `pnpm` (shim corepack) gagal membuka `/root/.cache/node/corepack` (EACCES) dan build backend berhenti. Kini memakai HOME user yang menjalankan server, dan bila HOME tidak bisa ditulis, cache corepack dialihkan ke folder sementara yang bisa ditulis.
@@ -1151,10 +1157,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - **[FIX]** Penghapusan hanya untuk secret berkomentar `Salfanet-` dan yang username-nya tidak ada di database (dicek ulang di server). Secret buatan manual hanya ditampilkan, tidak bisa dihapus dari audit
 - **[NEW]** Parameter `dryRun` pada `POST /api/pppoe/users/sync-audit` untuk melihat hasil tanpa mengubah MikroTik
 - **[FIX]** Hapus pelanggan yang tidak punya router: perintah hapus ke semua router kini hanya menghapus secret berkomentar `Salfanet-`
-
-### vBelum dirilis — Sinkron secret PPP tidak menimpa data manual
-
-- **[FIX]** Sinkron/buat secret PPP pada secret yang sudah ada tidak lagi memaksa `service=pppoe` dan tidak menimpa komentar yang ditulis manual. Komentar kosong atau berawalan `Salfanet-` tetap diperbarui. Secret baru tetap dibuat dengan `service=pppoe`
 
 <!-- AUTO-CHANGELOG:END -->
 
