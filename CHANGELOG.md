@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Panduan: tagihan awal dan biaya pemasangan
+
+- Panduan Pelanggan dan Pendaftaran Online diperbarui: biaya pemasangan, tagihan awal pascabayar, tanpa notifikasi tagihan ke pelanggan, dan info akun setelah lunas. Istilah Tagihan awal ditambahkan.
+
 ## [Belum dirilis] - Tagihan awal pelanggan baru dan biaya pemasangan
 
 - Tambah Pelanggan: kolom biaya pemasangan (boleh 0). Pascabayar: tagihan awal hanya biaya pemasangan (tipe INSTALLATION); tanpa biaya pemasangan tidak ada tagihan awal, dan tagihan layanan pertama dibuat otomatis oleh cron bulan depan. Masa aktif tidak berubah. Prabayar tidak berubah.
