@@ -247,7 +247,11 @@ export async function POST(
     // Restore RADIUS tables so the user reconnects with correct profile.
     // Critical when user was isolated (radusergroup = 'isolir') — without this
     // they would still get restricted isolir access even after paying.
-    if (userRecord.profile) {
+    // Restore RADIUS/MikroTik and kick the session only when the customer was cut off or changed
+    // package; paying on time must not disconnect a customer who is online.
+    const wasCutOff = ['isolated', 'suspended', 'blocked', 'stop', 'expired'].includes((userRecord.status || '').toLowerCase());
+    const packageChanged = !!userRecord.profile && targetGroupName !== '' && targetGroupName !== userRecord.profile.groupName;
+    if (userRecord.profile && (wasCutOff || packageChanged)) {
       const groupName = targetGroupName || userRecord.profile.groupName;
       const nasIdentifier = userRecord.router?.id || null;
       try {

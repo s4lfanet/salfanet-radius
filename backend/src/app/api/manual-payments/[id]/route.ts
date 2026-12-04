@@ -5,6 +5,7 @@ import { WhatsAppService } from '@/server/services/notifications/whatsapp.servic
 import { EmailService } from '@/server/services/notifications/email.service';
 import { generateTransactionId } from '@/server/services/billing/invoice.service';
 import { disconnectPPPoEUser } from '@/server/services/radius/coa-handler.service';
+import { managePppSecret, shouldManagePppSecretForSuspend, kickPppoeSession } from '@/server/services/mikrotik/ppp-secret.service';
 import { sendPushToUser } from '@/server/services/notifications/push-templates.service';
 import { toUTC, nowWIB, getCurrentTimezone } from '@/lib/timezone';
 import { createAdminNotification } from '@/server/services/notifications/admin-notification.service';
@@ -305,6 +306,31 @@ export async function PATCH(
           await prisma.radreply.deleteMany({
             where: { username: manualPayment.user.username, attribute: 'Reply-Message', ...(nasIdentifier ? { nas_identifier: nasIdentifier } : {}) }
           });
+          // Local-auth NAS: MikroTik is the auth source, so the PPP secret / hotspot user must be
+          // re-enabled with the customer's profile (it was on 'isolir' or disabled) and the old
+          // session kicked. CoA does not reach sessions authenticated locally.
+          try {
+            const mk = await prisma.pppoeUser.findUnique({
+              where: { id: manualPayment.userId },
+              select: { connectionType: true, router: { select: { id: true, authMode: true } } },
+            });
+            if (mk?.router?.id && shouldManagePppSecretForSuspend(mk.router.authMode)) {
+              if (mk.connectionType === 'HOTSPOT') {
+                const { manageHotspotUser, kickHotspotSession } = await import('@/server/services/mikrotik/arp-hotspot.service');
+                await manageHotspotUser(mk.router.id, 'update', { username: manualPayment.user.username, password: manualPayment.user.password, disabled: false });
+                await kickHotspotSession(mk.router.id, manualPayment.user.username);
+              } else {
+                await managePppSecret(mk.router.id, 'enable', {
+                  username: manualPayment.user.username,
+                  password: manualPayment.user.password,
+                  profile: (activeProfile as { groupName: string }).groupName,
+                });
+                await kickPppoeSession(mk.router.id, manualPayment.user.username);
+              }
+            }
+          } catch (mkErr) {
+            console.error('[Manual Payment APPROVE] MikroTik restore error:', mkErr);
+          }
           // CoA disconnect to force re-auth
           const coaResult = await disconnectPPPoEUser(manualPayment.user.username);
           console.log(`[Manual Payment APPROVE] CoA: ${coaResult.success ? 'disconnected for re-auth' : coaResult.error}`);

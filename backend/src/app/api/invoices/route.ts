@@ -406,7 +406,8 @@ export async function PUT(request: NextRequest) {
         const finalExpiry = isPackageChange ? (user.expiredAt || now) : await expiryForInvoicePayment(prisma, user, existingInvoice.id, existingInvoice.dueDate, profile, now);
 
         // Update user expiredAt, activate if isolated/suspended/expired, and update profileId if package changed
-        const shouldActivate = ['isolated', 'suspended', 'expired'].includes(user.status);
+        // Same statuses as the gateway and collector: a customer auto-stopped or blocked is restored too.
+        const shouldActivate = ['isolated', 'suspended', 'expired', 'blocked', 'stop'].includes(user.status);
 
         await prisma.pppoeUser.update({
           where: { id: user.id },
