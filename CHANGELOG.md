@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - APK: isi pesan dan form sesuai web app
+
+- APK Agent: pesan voucher (bagikan dan kirim WhatsApp) memakai format yang sama dengan portal web agen: judul, kode, paket, status, total, penutup. Password hanya ditambahkan bila berbeda dari kode. Tombol Salin tetap menyalin daftar kode saja.
+- APK Admin: form Tambah Pelanggan punya kolom Biaya pemasangan (boleh 0) dengan penjelasan alur tagihan awal; teks persetujuan pendaftaran menjelaskan tagihan awal hanya terlihat di admin dan info akun dikirim setelah lunas.
+- Hasil audit: pengiriman tagihan, pengingat, kode voucher (admin), dan pesan WhatsApp kolektor di APK sudah memakai backend/templat yang sama dengan web.
+
 ## [Belum dirilis] - Panduan: tagihan awal dan biaya pemasangan
 
 - Panduan Pelanggan dan Pendaftaran Online diperbarui: biaya pemasangan, tagihan awal pascabayar, tanpa notifikasi tagihan ke pelanggan, dan info akun setelah lunas. Istilah Tagihan awal ditambahkan.

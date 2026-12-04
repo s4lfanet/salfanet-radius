@@ -193,7 +193,7 @@ class _VouchersScreenState extends State<VouchersScreen> {
   void _detail(Map<String, dynamic> v) {
     final code = str(v, 'code') ?? '-';
     final status = str(v, 'status') ?? '-';
-    final text = 'Voucher WiFi\nKode: $code\nPaket: ${str(v, 'profileName') ?? '-'}';
+    final text = voucherShareText([v]);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -651,15 +651,17 @@ class GeneratedVouchersScreen extends StatelessWidget {
   final Map<String, dynamic> profileInfo;
   final String? batchCode;
 
-  String get _text {
-    final lines = <String>[];
-    for (final v in vouchers) {
-      final code = str(v, 'code') ?? '';
-      final pass = str(v, 'password');
-      lines.add(pass != null && pass != code ? '$code / $pass' : code);
-    }
-    return 'Voucher WiFi${profileName.isEmpty ? '' : ' $profileName'}\n${lines.join('\n')}';
-  }
+  String get _text => voucherShareText(vouchers, profileName: profileName);
+
+  /// Salin: daftar kode saja, satu per baris (kode / password bila berbeda).
+  String get _codes => [
+        for (final v in vouchers)
+          () {
+            final code = str(v, 'code') ?? '';
+            final pass = str(v, 'password');
+            return pass != null && pass.isNotEmpty && pass != code ? '$code / $pass' : code;
+          }(),
+      ].join('\n');
 
   Widget _row(BuildContext context, String k, String? v, {bool bold = false}) {
     if (v == null || v.isEmpty) return const SizedBox.shrink();
@@ -721,7 +723,7 @@ class GeneratedVouchersScreen extends StatelessWidget {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: _text));
+                    Clipboard.setData(ClipboardData(text: _codes));
                     showToast(context, 'Daftar kode disalin');
                   },
                   icon: const Icon(Icons.copy_rounded, size: 18),
@@ -777,6 +779,23 @@ class GeneratedVouchersScreen extends StatelessWidget {
   }
 }
 
+
+/// Pesan voucher yang sama dengan portal web agen: judul, daftar kode dengan paket dan status,
+/// total, lalu penutup. Password hanya ditambahkan bila berbeda dari kode.
+String voucherShareText(List<Map<String, dynamic>> vouchers, {String profileName = ''}) {
+  final b = StringBuffer('*Voucher Internet Anda*\n\n');
+  for (var i = 0; i < vouchers.length; i++) {
+    final v = vouchers[i];
+    final code = str(v, 'code') ?? '';
+    final pass = str(v, 'password');
+    b.write('${i + 1}. Kode: *$code*\n');
+    if (pass != null && pass.isNotEmpty && pass != code) b.write('   Password: $pass\n');
+    b.write('   Paket: ${str(v, 'profileName') ?? (profileName.isEmpty ? '-' : profileName)}\n');
+    b.write('   Status: ${str(v, 'status') ?? 'WAITING'}\n\n');
+  }
+  b.write('Total: ${vouchers.length} voucher\n\nTerima kasih!');
+  return b.toString();
+}
 
 /// Minta nomor pembeli lalu buka WhatsApp dengan pesan voucher terisi.
 Future<void> sendVoucherWhatsApp(BuildContext context, String message) async {
