@@ -7,6 +7,7 @@ import '../../core/api/api_client.dart';
 import '../../core/media/photos.dart';
 import '../../core/ui/helpers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/azure.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
 
@@ -111,26 +112,38 @@ class _TicketsScreenState extends State<TicketsScreen> {
             child: RefreshIndicator(
               onRefresh: _load,
               child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: Gap.page),
+                padding: const EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, Gap.page),
                 itemCount: _rows.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
                 itemBuilder: (context, i) {
                   final t = _rows[i];
                   final who = [t['customerName'], t['customerPhone']].where((e) => e != null && '$e'.isNotEmpty).join(' · ');
-                  return ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text('#${t['ticketNumber']}${t['areaName'] != null && '${t['areaName']}'.isNotEmpty ? ' · Area ${t['areaName']}' : ''}${who.isEmpty ? '' : '\n$who'}'),
-                    isThreeLine: who.isNotEmpty,
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(_statusLabel['${t['status']}'] ?? '${t['status']}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                        Text(_priorityLabel['${t['priority']}'] ?? '${t['priority']}', style: Theme.of(context).textTheme.bodySmall),
-                      ],
+                  final sub = '#${t['ticketNumber']}${t['areaName'] != null && '${t['areaName']}'.isNotEmpty ? ' · Area ${t['areaName']}' : ''}';
+                  final muted = TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant);
+                  return Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => _open(t),
+                      child: Padding(
+                        padding: const EdgeInsets.all(Gap.md),
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 2),
+                              Text(sub, style: muted),
+                              if (who.isNotEmpty) Text(who, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+                            ]),
+                          ),
+                          const SizedBox(width: Gap.sm),
+                          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                            StatusBadge('${t['status']}', label: _statusLabel['${t['status']}']),
+                            const SizedBox(height: 4),
+                            Text(_priorityLabel['${t['priority']}'] ?? '${t['priority']}', style: muted),
+                          ]),
+                        ]),
+                      ),
                     ),
-                    onTap: () => _open(t),
                   );
                 },
               ),
