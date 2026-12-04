@@ -1128,6 +1128,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Tiket: kirim ke teknisi tertentu dan area gangguan
+
+- Kirim Tiket ke Teknisi: admin memilih area gangguan dan penerima (semua teknisi, teknisi di area itu, atau pilih manual). Tiket yang ditujukan ke teknisi tertentu hanya terlihat oleh mereka sampai diklaim.
+- Kelola Teknisi: area tugas perbaikan per teknisi.
+- Database: tabel baru `technician_areas`; kolom baru `areaId`, `areaName`, `targetTechnicianIds` (opsional) di `tickets`. Dibuat otomatis oleh updater (`prisma db push`).
+
 ### vBelum dirilis — Perbaikan keamanan: Sync Audit tidak lagi menghapus secret sembarangan
 
 ### Backend dan web admin
@@ -1172,18 +1178,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### Hal yang perlu diketahui
 Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terpisah dari APK WebView teknisi lama (`net.salfanet.technician`).
-
-### vBelum dirilis — Kepegawaian: Kasbon (Fase 6)
-
-### Web admin
-- **[NEW]** Halaman **Kasbon**: ajukan, setujui atau tolak (alasan wajib), tandai sudah diserahkan, catat bayar tunai, batalkan, dan lihat riwayat cicilan
-
-### Backend
-- **[NEW]** Tabel `cash_advances` dan `cash_advance_repayments`; kolom `ref_id` pada `payslip_lines` (tabel Fase 5 yang belum dirilis)
-- Cicilan kasbon dipotong otomatis di slip saat gaji dihitung, tidak pernah membuat gaji bersih di bawah nol (sisanya dicicil bulan berikutnya), dan dicatat sebagai pembayaran saat periode disetujui, dalam satu transaksi
-- Bila kasbon berubah sejak gaji dihitung, persetujuan periode ditolak sampai dihitung ulang. Satu karyawan satu kasbon berjalan
-- API untuk aplikasi karyawan: `GET` dan `POST /api/cash-advance/me`
-- Hanya mencatat; tidak ada uang yang bergerak
 
 <!-- AUTO-CHANGELOG:END -->
 
