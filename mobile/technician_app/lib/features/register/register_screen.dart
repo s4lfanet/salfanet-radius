@@ -83,12 +83,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (mounted) showToast(context, e.message);
       return;
     }
-    if (path == null || !mounted) return;
+    final shot = path;
+    if (shot == null || !mounted) return;
     setState(() {
       if (ktp) {
-        _ktpPath = path;
+        _ktpPath = shot;
       } else {
-        _installPaths.add(path);
+        _installPaths.add(shot);
       }
     });
   }
