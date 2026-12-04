@@ -327,6 +327,13 @@ export async function POST(
       },
     });
 
+    // The customer hears from us once the service is on: with a bill that is when it is paid,
+    // without one (postpaid, no installation fee) the account is on now.
+    if (!invoice) {
+      const { sendAccountInfoToCustomer } = await import('@/server/services/notifications/first-activation.service');
+      await sendAccountInfoToCustomer(pppoeUser.id);
+    }
+
     return NextResponse.json({
       success: true,
       message: 'Registration approved and PPPoE user created',

@@ -355,6 +355,8 @@ export async function PATCH(
         });
         const { notifyCollectorsCustomerPaid } = await import('@/server/services/collector-notification.service');
         await notifyCollectorsCustomerPaid({ userId: manualPayment.userId, invoiceNumber: manualPayment.invoice.invoiceNumber, amount: manualPayment.invoice.amount });
+        // First bill of a new customer: the service is on now, so they get their account info.
+        await (await import('@/server/services/notifications/first-activation.service')).notifyFirstActivation(manualPayment.invoice.id);
       } catch (pushErr) {
         console.error('[Manual Payment APPROVE] FCM push error:', pushErr);
       }

@@ -343,6 +343,9 @@ export async function handleInvoicePayment(
         const { notifyCollectorsCustomerPaid } = await import('@/server/services/collector-notification.service');
         await notifyCollectorsCustomerPaid({ userId: user.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount });
 
+        // First bill of a new customer: the service is on now, so they get their account info.
+        await (await import('@/server/services/notifications/first-activation.service')).notifyFirstActivation(invoice.id);
+
         // ============================================
         // SEND EMAIL NOTIFICATION FOR PAYMENT SUCCESS
         // ============================================

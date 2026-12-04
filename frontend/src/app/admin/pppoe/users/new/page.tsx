@@ -191,7 +191,7 @@ export default function NewPppoeUserPage() {
         password: hasPppoeAccount ? formData.password : '',
         noPppoeAccount: !hasPppoeAccount,
         firstInvoice,
-        installationFee: firstInvoice !== 'none' ? Math.max(0, parseInt(installationFee) || 0) : 0,
+        installationFee: feeApplies ? Math.max(0, parseInt(installationFee) || 0) : 0,
         createPppSecret: hasPppoeAccount && createPppSecret,
         discount: formData.discount ? parseInt(formData.discount) : 0,
         ...(formData.expiredAt && {
@@ -214,6 +214,8 @@ export default function NewPppoeUserPage() {
     finally { setSaving(false); }
   };
 
+  // The fee is billed with a first invoice, and for postpaid also without one (service starts next month).
+  const feeApplies = firstInvoice !== 'none' || formData.subscriptionType === 'POSTPAID';
   const field = (key: keyof typeof formData, val: string | boolean) => {
     setFormData(prev => {
       const next = { ...prev, [key]: val };
@@ -490,7 +492,7 @@ export default function NewPppoeUserPage() {
                     </button>
                   </div>
                 </div>
-                {firstInvoice !== 'none' && (
+                {feeApplies && (
                   <label className="block space-y-1">
                     <span className="text-[11px] font-semibold text-muted-foreground">Biaya pemasangan (opsional)</span>
                     <input type="number" inputMode="numeric" min={0} value={installationFee}

@@ -383,6 +383,9 @@ export async function createPppoeUser(
   const userDiscount = typeof data.discount === 'number' ? data.discount : (parseInt(String(data.discount)) || 0);
   // A prepaid expiry typed in by hand is kept, and then the first invoice is one whole package.
   const handPickedPrepaidExpiry = quoteType === 'PREPAID' && !!expiredAt;
+  // The installation fee is billed with a first invoice, and for postpaid also on its own (the service
+  // starts next month). A prepaid customer without a first invoice has nothing to carry it.
+  const feeBilled = invoiceFollows && (firstInvoice !== 'none' || quoteType === 'POSTPAID');
   const quoteFrom = (activation: Date) => quoteSignup({
     subscriptionType: quoteType,
     prorate: firstInvoice === 'prorate' && !handPickedPrepaidExpiry,
@@ -392,7 +395,7 @@ export async function createPppoeUser(
     discount: userDiscount,
     validity: profile,
     ppnRate: profile.ppnActive ? Number(profile.ppnRate) : null,
-    installationFee: firstInvoice !== 'none' ? Math.max(0, Math.round(Number(data.installationFee) || 0)) : 0,
+    installationFee: feeBilled ? Math.max(0, Math.round(Number(data.installationFee) || 0)) : 0,
     // Postpaid: the first invoice is the installation fee only; service is billed from next month.
     deferService: true,
   });
@@ -401,6 +404,8 @@ export async function createPppoeUser(
   const startsOn = firstInvoice !== 'none' && registeredOn && !Number.isNaN(registeredOn.getTime()) ? registeredOn : now;
   const firstPeriod = quoteFrom(startsOn);
   const finalExpiredAt: Date = handPickedPrepaidExpiry ? new Date(expiredAt as string) : firstPeriod.expiredAt;
+  // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
+  const initialInvoiceFollows = feeBilled && firstPeriod.totalAmount > 0;
 
   // Verify router
   if (routerId) {
@@ -566,8 +571,7 @@ export async function createPppoeUser(
         await enqueueTask(tx, 'pppoe_user', user.id, 'reload_radius', {});
 
         // First invoice (if requested), inside the transaction
-        // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
-        if (firstInvoice !== 'none' && firstPeriod.totalAmount > 0) {
+        if (initialInvoiceFollows) {
           const invoiceId = crypto.randomUUID();
           const invoiceNumber = generateInvoiceNumber();
           const company = await tx.company.findFirst({ select: { baseUrl: true } });
@@ -600,8 +604,10 @@ export async function createPppoeUser(
           });
         }
 
+        // The customer hears from us once the service is on. With a first invoice (for the admin only)
+        // that is when it is paid; without one the account is on now.
         // WhatsApp notification
-        await enqueueTask(tx, 'pppoe_user', user.id, 'send_wa', {
+        if (!initialInvoiceFollows) await enqueueTask(tx, 'pppoe_user', user.id, 'send_wa', {
           template: 'admin_create_user',
           data: {
             customerName: resolvedName,
@@ -617,7 +623,7 @@ export async function createPppoeUser(
         });
 
         // Email notification
-        if (email) {
+        if (email && !initialInvoiceFollows) {
           await enqueueTask(tx, 'pppoe_user', user.id, 'send_email', {
             template: 'admin_create_user',
             data: {

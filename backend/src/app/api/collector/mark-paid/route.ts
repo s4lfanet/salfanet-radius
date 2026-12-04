@@ -227,6 +227,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // First bill of a new customer: the service is on now, so they get their account info.
+    await (await import('@/server/services/notifications/first-activation.service')).notifyFirstActivation(invoice.id);
+
     try {
       const { sendPushToUser } = await import('@/server/services/notifications/push-templates.service');
       await sendPushToUser(user.id, 'payment-success', {
