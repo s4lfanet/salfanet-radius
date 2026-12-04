@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Tagihan awal pelanggan baru dan biaya pemasangan
+
+- Tambah Pelanggan: kolom biaya pemasangan (boleh 0). Pascabayar: tagihan awal hanya biaya pemasangan (tipe INSTALLATION); tanpa biaya pemasangan tidak ada tagihan awal, dan tagihan layanan pertama dibuat otomatis oleh cron bulan depan. Masa aktif tidak berubah. Prabayar tidak berubah.
+- Persetujuan pendaftaran mengikuti aturan yang sama dan tidak lagi mengirim WhatsApp/email berisi tagihan ke pelanggan. Username dan password ditampilkan ke admin untuk disampaikan sendiri.
+- Pengingat jatuh tempo otomatis (WhatsApp, email, push) melewati tagihan awal pelanggan baru: hanya admin yang melihatnya.
+
 ## [Belum dirilis] - Perbaikan: auto-on setelah pembayaran di NAS mode lokal
 
 - Persetujuan bukti bayar manual: pada router mode lokal, secret PPP / user hotspot kini diaktifkan kembali dengan profil pelanggan dan sesi lama di-kick. Sebelumnya hanya RADIUS + CoA, sehingga pelanggan isolir tetap di profil isolir.

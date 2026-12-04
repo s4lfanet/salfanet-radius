@@ -78,3 +78,16 @@ export async function hasFirstPeriodInvoice(db: Db, user: { id: string; createdA
   });
   return count > 0;
 }
+
+/**
+ * A customer's first bill, raised together with the account (or an installation bill). It is for the
+ * admin only: the customer is not sent reminders about it.
+ */
+export function isInitialInvoice(
+  invoice: { invoiceType: string; createdAt: Date },
+  user: { createdAt: Date } | null | undefined,
+): boolean {
+  if (invoice.invoiceType === 'INSTALLATION') return true;
+  if (!user) return false;
+  return Math.abs(invoice.createdAt.getTime() - user.createdAt.getTime()) <= DAY_MS;
+}

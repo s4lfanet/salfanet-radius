@@ -35,6 +35,7 @@ export default function NewPppoeUserPage() {
   const [uploadingInstallation, setUploadingInstallation] = useState(false);
   const [hasPppoeAccount, setHasPppoeAccount] = useState(true);
   const [firstInvoice, setFirstInvoice] = useState<'none' | 'prorate' | 'full'>('none');
+  const [installationFee, setInstallationFee] = useState('');
   const [formWarnings, setFormWarnings] = useState<{ nik: string; phone: string }>({ nik: '', phone: '' });
   const [createPppSecret, setCreatePppSecret] = useState(false);
 
@@ -190,6 +191,7 @@ export default function NewPppoeUserPage() {
         password: hasPppoeAccount ? formData.password : '',
         noPppoeAccount: !hasPppoeAccount,
         firstInvoice,
+        installationFee: firstInvoice !== 'none' ? Math.max(0, parseInt(installationFee) || 0) : 0,
         createPppSecret: hasPppoeAccount && createPppSecret,
         discount: formData.discount ? parseInt(formData.discount) : 0,
         ...(formData.expiredAt && {
@@ -489,6 +491,15 @@ export default function NewPppoeUserPage() {
                   </div>
                 </div>
                 {firstInvoice !== 'none' && (
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-muted-foreground">Biaya pemasangan (opsional)</span>
+                    <input type="number" inputMode="numeric" min={0} value={installationFee}
+                      onChange={(e) => setInstallationFee(e.target.value)}
+                      placeholder="0 jika gratis"
+                      className="min-h-11 w-full rounded-xl border border-border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
+                  </label>
+                )}
+                {firstInvoice !== 'none' && (
                   <FirstInvoicePanel
                     profileId={formData.profileId}
                     subscriptionType={formData.subscriptionType}
@@ -496,6 +507,7 @@ export default function NewPppoeUserPage() {
                     prorate={firstInvoice === 'prorate'}
                     onProrateChange={(on) => setFirstInvoice(on ? 'prorate' : 'full')}
                     discount={formData.discount ? parseInt(formData.discount) : 0}
+                    installationFee={parseInt(installationFee) || 0}
                     activationDate={formData.registeredAt}
                     manualExpiry={formData.subscriptionType === 'PREPAID' && !!formData.expiredAt}
                   />

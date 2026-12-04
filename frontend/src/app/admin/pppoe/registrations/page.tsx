@@ -87,12 +87,12 @@ interface RegistrationsListResponse {
 
 interface ApproveResponse {
   pppoeUser: { username: string; password: string };
-  invoice: { invoiceNumber: string; amount: number };
+  invoice: { invoiceNumber: string; amount: number } | null;
   prorata?: { applied: boolean; notice: string | null };
 }
 
 interface MarkInstalledResponse {
-  invoice: { invoiceNumber: string };
+  invoice: { invoiceNumber: string } | null;
 }
 
 interface AreasListResponse {
@@ -196,9 +196,10 @@ export default function RegistrationsPage() {
         `Approved!\n` +
         `Username: ${data.pppoeUser.username}\n` +
         `Password: ${data.pppoeUser.password}\n\n` +
-        `Tagihan dibuat:\n` +
-        `${data.invoice.invoiceNumber}\n` +
-        `Total: Rp ${data.invoice.amount.toLocaleString('id-ID')}` +
+        (data.invoice
+          ? `Tagihan dibuat (hanya terlihat di admin):\n${data.invoice.invoiceNumber}\nTotal: Rp ${data.invoice.amount.toLocaleString('id-ID')}`
+          : 'Tidak ada tagihan awal. Tagihan layanan pertama dibuat otomatis bulan depan.') +
+        `\n\nInfo akun tidak dikirim ke pelanggan. Sampaikan username dan password di atas.` +
         (data.prorata?.applied ? '\nTagihan dihitung prorata.' : '') +
         (data.prorata?.notice ? `\n\n${data.prorata.notice}` : '')
       );
@@ -241,7 +242,7 @@ export default function RegistrationsPage() {
       const data = await apiAdmin<MarkInstalledResponse>(`/api/admin/registrations/${registration.id}/mark-installed`, {
         method: 'POST',
       });
-      await showSuccess(t('pppoe.installedWithInvoice').replace('{invoice}', data.invoice.invoiceNumber));
+      await showSuccess(data.invoice ? t('pppoe.installedWithInvoice').replace('{invoice}', data.invoice.invoiceNumber) : 'Pemasangan ditandai selesai.');
       queryClient.invalidateQueries({ queryKey: registrationsQueryKey });
     } catch (error: unknown) {
       await showError((error instanceof Error ? error.message : String(error)) || t('pppoe.failedMarkInstalled'));
