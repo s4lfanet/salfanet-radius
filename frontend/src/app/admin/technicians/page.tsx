@@ -18,7 +18,10 @@ interface Technician {
   isActive: boolean;
   lastLoginAt: string | null;
   createdAt: string;
+  areas?: { id: string; name: string }[];
 }
+
+interface AreaOption { id: string; name: string; isActive?: boolean }
 
 const emptyForm = { name: '', username: '', password: '', phoneNumber: '', email: '' };
 
@@ -26,6 +29,10 @@ export default function AdminTechniciansPage() {
   const queryClient = useQueryClient();
   const { data, isLoading: loading } = useApiQuery<{ technicians?: Technician[] }>('/api/admin/technicians', { staleTime: 30000 });
   const technicians = data?.technicians || [];
+  const { data: areasData } = useApiQuery<{ areas?: AreaOption[] } | AreaOption[]>('/api/pppoe/areas', { staleTime: 5 * 60 * 1000 });
+  const allAreas: AreaOption[] = (Array.isArray(areasData) ? areasData : areasData?.areas || []).filter((a) => a.isActive !== false);
+  const [areaIds, setAreaIds] = useState<string[]>([]);
+  const toggleArea = (id: string) => setAreaIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
 
   const [search, setSearch] = useState('');
   const [showCreate, setShowCreate] = useState(false);
@@ -44,14 +51,23 @@ export default function AdminTechniciansPage() {
   const openCreate = () => {
     setEditing(null);
     setForm(emptyForm);
+    setAreaIds([]);
     setShowCreate(true);
   };
 
   const openEdit = (t: Technician) => {
     setEditing(t);
     setForm({ name: t.name, username: t.username || '', password: '', phoneNumber: t.phoneNumber, email: t.email || '' });
+    setAreaIds((t.areas || []).map((a) => a.id));
     setShowCreate(true);
   };
+
+  const saveAreas = (id: string) =>
+    apiAdmin(`/api/admin/technicians/${id}/areas`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ areaIds }),
+    });
 
   const submit = async () => {
     if (!form.name.trim() || !form.username.trim() || (!editing && !form.phoneNumber.trim())) {
@@ -80,9 +96,10 @@ export default function AdminTechniciansPage() {
             ...(form.password ? { password: form.password } : {}),
           }),
         });
+        await saveAreas(editing.id);
         showSuccess('Data teknisi berhasil diperbarui');
       } else {
-        await apiAdmin('/api/admin/technicians', {
+        const created = await apiAdmin<{ technician?: { id: string } }>('/api/admin/technicians', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -93,6 +110,7 @@ export default function AdminTechniciansPage() {
             password: form.password,
           }),
         });
+        if (created?.technician?.id && areaIds.length > 0) await saveAreas(created.technician.id);
         showSuccess('Teknisi berhasil didaftarkan');
       }
       setShowCreate(false);
@@ -194,6 +212,13 @@ export default function AdminTechniciansPage() {
                     ) : (
                       <p className="text-xs text-amber-600 dark:text-amber-400 font-normal">Belum bisa login: isi username dan password lewat Edit</p>
                     )}
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {(t.areas || []).length === 0 ? (
+                        <span className="text-[11px] text-muted-foreground font-normal">Belum ada area tugas</span>
+                      ) : (
+                        (t.areas || []).map((a) => <span key={a.id} className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[11px] font-medium">{a.name}</span>)
+                      )}
+                    </div>
                   </td>
                   <td className="hidden md:table-cell px-4 py-3 text-muted-foreground text-xs">
                     <p className="flex items-center gap-1"><Phone className="w-3 h-3" /> {t.phoneNumber}</p>
@@ -272,6 +297,22 @@ export default function AdminTechniciansPage() {
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   className="w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground"
                 />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-muted-foreground mb-1 block">Area tugas perbaikan</label>
+                {allAreas.length === 0 ? (
+                  <p className="text-[11px] text-muted-foreground">Belum ada area. Tambahkan di menu Area, lalu pilih di sini.</p>
+                ) : (
+                  <div className="max-h-36 overflow-y-auto rounded-lg border border-border bg-muted/30 p-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
+                    {allAreas.map((a) => (
+                      <label key={a.id} className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
+                        <input type="checkbox" checked={areaIds.includes(a.id)} onChange={() => toggleArea(a.id)} />
+                        <span className="truncate">{a.name}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+                <p className="text-[11px] text-muted-foreground mt-1">Wilayah yang menjadi bagian perbaikan teknisi ini. Dipakai untuk memilih penerima saat mengirim tiket.</p>
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">

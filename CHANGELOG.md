@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Tiket: kirim ke teknisi tertentu dan area gangguan
+
+- Kirim Tiket ke Teknisi: admin memilih area gangguan dan penerima (semua teknisi, teknisi di area itu, atau pilih manual). Tiket yang ditujukan ke teknisi tertentu hanya terlihat oleh mereka sampai diklaim.
+- Kelola Teknisi: area tugas perbaikan per teknisi.
+- Database: tabel baru `technician_areas`; kolom baru `areaId`, `areaName`, `targetTechnicianIds` (opsional) di `tickets`. Dibuat otomatis oleh updater (`prisma db push`).
+
 ## [Belum dirilis] - Perbaikan keamanan: Sync Audit tidak lagi menghapus secret sembarangan
 
 ### Backend dan web admin

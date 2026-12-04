@@ -18,6 +18,8 @@ type TicketPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
 interface TicketItem {
   id: string;
   ticketNumber: string;
+  areaName?: string | null;
+  targetTechnicianIds?: string | null;
   subject: string;
   customerName: string;
   status: TicketStatus;
@@ -73,7 +75,8 @@ interface DispatchFormData {
 }
 
 interface DispatchDataResult {
-  technicians: { id: string; name: string; phoneNumber: string }[];
+  technicians: { id: string; name: string; phoneNumber: string; areas?: { id: string; name: string }[] }[];
+  areas?: { id: string; name: string }[];
   categories: { id: string; name: string; color: string | null }[];
   routers: { id: string; name: string; nasname: string | null }[];
   olts: { id: string; name: string; ipAddress: string }[];
@@ -96,6 +99,11 @@ export default function AdminTicketsPage() {
   // Dispatch modal state
   const [showDispatch, setShowDispatch] = useState(false);
   const [dispatchLoading, setDispatchLoading] = useState(false);
+  // Siapa yang menerima tiket: semua teknisi, teknisi di area gangguan, atau pilihan manual.
+  const [areaId, setAreaId] = useState('');
+  const [recipientMode, setRecipientMode] = useState<'ALL' | 'AREA' | 'PICK'>('ALL');
+  const [pickedIds, setPickedIds] = useState<string[]>([]);
+  const [techSearch, setTechSearch] = useState('');
   const [dispatchData, setDispatchData] = useState<DispatchDataResult | null>(null);
   const [dispatchDataLoading, setDispatchDataLoading] = useState(false);
   const [customerSearch, setCustomerSearch] = useState('');
@@ -242,10 +250,23 @@ export default function AdminTicketsPage() {
       showError('Lengkapi data', 'Nama pelanggan, telepon, subjek, dan deskripsi wajib diisi');
       return;
     }
+    const allTechs = dispatchData?.technicians ?? [];
+    const areaTechIds = areaId ? allTechs.filter(t => (t.areas ?? []).some(a => a.id === areaId)).map(t => t.id) : [];
+    const technicianIds = recipientMode === 'PICK' ? pickedIds : recipientMode === 'AREA' ? areaTechIds : [];
+    if (recipientMode === 'AREA' && !areaId) {
+      showError('Pilih area', 'Pilih area gangguan dulu, atau ganti penerima ke semua teknisi');
+      return;
+    }
+    if (recipientMode !== 'ALL' && technicianIds.length === 0) {
+      showError('Tidak ada penerima', recipientMode === 'AREA' ? 'Belum ada teknisi yang bertugas di area ini. Atur area tugas di Kelola Teknisi atau pilih teknisi manual' : 'Pilih minimal satu teknisi');
+      return;
+    }
     setDispatchLoading(true);
     try {
       const payload = {
         ...form,
+        areaId: areaId || undefined,
+        technicianIds: recipientMode === 'ALL' ? undefined : technicianIds,
         attachments: uploadedFiles.length > 0 ? uploadedFiles.map(f => f.url) : undefined,
       };
       const data = await apiAdmin<DispatchResponse>('/api/tickets/dispatch', {
@@ -256,6 +277,10 @@ export default function AdminTicketsPage() {
       setShowDispatch(false);
       setForm({ customerId: null, customerName: '', customerPhone: '', customerAddress: '', subject: '', description: '', categoryId: '', priority: 'MEDIUM', routerId: '', oltId: '', odcId: '', odpId: '', latitude: '', longitude: '' });
       setUploadedFiles([]);
+      setAreaId('');
+      setRecipientMode('ALL');
+      setPickedIds([]);
+      setTechSearch('');
       setCustomerSearch('');
       setCustomerLockedIn(false);
       setCustomerSearchLoading(false);
@@ -395,6 +420,7 @@ export default function AdminTicketsPage() {
                       </Link>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <span className="font-mono">#{ticket.ticketNumber}</span>
+                        {ticket.areaName && <span className="rounded bg-primary/10 px-1.5 py-0.5 text-primary font-medium">Area {ticket.areaName}</span>}
                         {ticket.category && <CategoryBadge name={ticket.category.name} color={ticket.category.color} />}
                       </div>
                     </td>
@@ -429,6 +455,7 @@ export default function AdminTicketsPage() {
                       <span className="font-mono">#{ticket.ticketNumber}</span>
                       <span className="mx-1.5" aria-hidden="true">·</span>
                       {ticket.customerName}
+                      {ticket.areaName && <span className="ml-1.5 rounded bg-primary/10 px-1.5 py-0.5 text-primary font-medium">Area {ticket.areaName}</span>}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <PriorityBadge priority={ticket.priority} label={t(`ticket.priority_${ticket.priority}`)} />
@@ -453,10 +480,10 @@ export default function AdminTicketsPage() {
               <div>
                 <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                   <Send className="w-4 h-4 text-primary" />
-                  Kirim Tiket ke Semua Teknisi
+                  Kirim Tiket ke Teknisi
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Tiket akan dikirim ke {dispatchData?.technicians.length ?? 0} teknisi aktif via WA & notifikasi
+                  Pilih penerima dan area gangguan. Tiket dikirim lewat WhatsApp dan notifikasi aplikasi
                 </p>
               </div>
               <button onClick={() => !dispatchLoading && setShowDispatch(false)} className="p-1.5 hover:bg-muted rounded-lg transition">
@@ -714,17 +741,62 @@ export default function AdminTicketsPage() {
                   </div>
                 </div>
 
-                {/* Technician List */}
-                {dispatchData && dispatchData.technicians.length > 0 && (
-                  <div className="bg-muted/30 rounded-xl p-3">
-                    <p className="text-xs font-medium text-muted-foreground mb-2">Akan dikirim ke {dispatchData.technicians.length} teknisi aktif:</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {dispatchData.technicians.map(t => (
-                        <span key={t.id} className="px-2 py-0.5 text-[11px] bg-primary/10 text-primary border border-border rounded-full">{t.name}</span>
-                      ))}
+                {/* Area gangguan + penerima */}
+                {dispatchData && (() => {
+                  const techs = dispatchData.technicians;
+                  const areaTechs = areaId ? techs.filter(t => (t.areas ?? []).some(a => a.id === areaId)) : [];
+                  const shown = techs.filter(t => t.name.toLowerCase().includes(techSearch.toLowerCase()));
+                  const count = recipientMode === 'ALL' ? techs.length : recipientMode === 'AREA' ? areaTechs.length : pickedIds.length;
+                  const modeBtn = (m: 'ALL' | 'AREA' | 'PICK', label: string) => (
+                    <button type="button" onClick={() => {
+                      setRecipientMode(m);
+                      if (m === 'PICK' && pickedIds.length === 0 && areaId) setPickedIds(areaTechs.map(t => t.id));
+                    }} className={`px-3 py-1.5 text-xs rounded-lg border transition ${recipientMode === m ? 'border-primary bg-primary/10 text-primary font-semibold' : 'border-border text-muted-foreground hover:bg-muted'}`}>{label}</button>
+                  );
+                  return (
+                    <div className="bg-muted/40 rounded-xl p-4 space-y-3">
+                      <p className="text-xs font-semibold text-foreground">Area dan Penerima</p>
+                      <div>
+                        <label className="text-xs text-muted-foreground mb-1 block">Area gangguan</label>
+                        <div className="relative">
+                          <select value={areaId} onChange={e => { setAreaId(e.target.value); setPickedIds([]); }} className="w-full appearance-none px-3 py-2 text-xs bg-background border border-border rounded-lg text-foreground focus:ring-1 focus:ring-primary/40 outline-none pr-8">
+                            <option value="">- Tidak ditentukan -</option>
+                            {(dispatchData.areas ?? []).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
+                          </select>
+                          <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground pointer-events-none" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-xs text-muted-foreground mb-1 block">Kirim ke</label>
+                        <div className="flex flex-wrap gap-2">
+                          {modeBtn('ALL', 'Semua teknisi')}
+                          {modeBtn('AREA', 'Teknisi di area ini')}
+                          {modeBtn('PICK', 'Pilih teknisi')}
+                        </div>
+                      </div>
+                      {recipientMode === 'AREA' && (
+                        <p className="text-[11px] text-muted-foreground">
+                          {!areaId ? 'Pilih area gangguan di atas.' : areaTechs.length === 0 ? 'Belum ada teknisi yang bertugas di area ini. Atur area tugas di Kelola Teknisi.' : `Penerima: ${areaTechs.map(t => t.name).join(', ')}`}
+                        </p>
+                      )}
+                      {recipientMode === 'PICK' && (
+                        <div className="space-y-2">
+                          <input value={techSearch} onChange={e => setTechSearch(e.target.value)} placeholder="Cari teknisi..." className="w-full px-3 py-2 text-xs bg-background border border-border rounded-lg text-foreground focus:ring-1 focus:ring-primary/40 outline-none" />
+                          <div className="max-h-40 overflow-y-auto rounded-lg border border-border bg-background divide-y divide-border/50">
+                            {shown.length === 0 ? <p className="p-3 text-xs text-muted-foreground">Teknisi tidak ditemukan.</p> : shown.map(t => (
+                              <label key={t.id} className="flex items-center gap-2 px-3 py-2 text-xs text-foreground cursor-pointer">
+                                <input type="checkbox" checked={pickedIds.includes(t.id)} onChange={() => setPickedIds(cur => cur.includes(t.id) ? cur.filter(x => x !== t.id) : [...cur, t.id])} />
+                                <span className="font-medium">{t.name}</span>
+                                <span className="text-muted-foreground truncate">{(t.areas ?? []).map(a => a.name).join(', ') || 'tanpa area'}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      <p className="text-[11px] text-muted-foreground">Akan dikirim ke <strong className="text-foreground">{count}</strong> teknisi{recipientMode === 'ALL' ? ' aktif' : ''}.{recipientMode !== 'ALL' && ' Hanya mereka yang melihat tiket ini sampai ada yang mengklaim.'}</p>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {/* Footer buttons */}
                 <div className="flex gap-3 pt-1">

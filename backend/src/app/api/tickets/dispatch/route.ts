@@ -36,11 +36,41 @@ export async function POST(req: NextRequest) {
       latitude,
       longitude,
       attachments,
+      areaId,
+      technicianIds,
     } = body;
 
     if (!customerName?.trim() || !customerPhone?.trim() || !subject?.trim() || !description?.trim()) {
       return NextResponse.json({ error: 'customerName, customerPhone, subject, description wajib diisi' }, { status: 400 });
     }
+
+    // Recipients: every active technician, or only the ones the admin picked.
+    const [adminTechnicians, fieldTechnicians, areaRow] = await Promise.all([
+      prisma.adminUser.findMany({ where: { role: 'TECHNICIAN', isActive: true }, select: { id: true, name: true, phone: true } }),
+      prisma.technician.findMany({ where: { isActive: true }, select: { id: true, name: true, phoneNumber: true } }),
+      areaId ? prisma.pppoeArea.findUnique({ where: { id: String(areaId) }, select: { id: true, name: true } }) : Promise.resolve(null),
+    ]);
+    if (areaId && !areaRow) {
+      return NextResponse.json({ error: 'Area tidak ditemukan' }, { status: 400 });
+    }
+
+    // Merge, deduplicate by phone
+    const seenPhones = new Set<string>();
+    const allTechnicians = [
+      ...adminTechnicians
+        .filter((u) => u.phone)
+        .map((u) => { seenPhones.add(u.phone!); return { id: u.id, name: u.name, phoneNumber: u.phone! }; }),
+      ...fieldTechnicians
+        .filter((t) => t.phoneNumber && !seenPhones.has(t.phoneNumber))
+        .map((t) => ({ id: t.id, name: t.name, phoneNumber: t.phoneNumber })),
+    ];
+    const pickedIds: string[] = Array.isArray(technicianIds) ? technicianIds.filter((x: unknown) => typeof x === 'string' && x) : [];
+    const targeted = pickedIds.length > 0;
+    const technicians = targeted ? allTechnicians.filter((t) => pickedIds.includes(t.id)) : allTechnicians;
+    if (targeted && technicians.length === 0) {
+      return NextResponse.json({ error: 'Teknisi yang dipilih tidak ditemukan atau tidak aktif' }, { status: 400 });
+    }
+    const recipientLabel = targeted ? `${technicians.length} teknisi terpilih` : 'semua teknisi';
 
     // Generate unique ticket number
     let ticketNumber = generateTicketNumber();
@@ -70,6 +100,7 @@ export async function POST(req: NextRequest) {
       const odp = await prisma.networkODP.findUnique({ where: { id: odpId }, select: { name: true } });
       if (odp) enrichParts.push(`📦 ODP: ${odp.name}`);
     }
+    if (areaRow) enrichParts.push(`🗺️ Area gangguan: ${areaRow.name}`);
     if (customerAddress) enrichParts.push(`📍 Alamat: ${customerAddress}`);
 
     if (enrichParts.length > 0) {
@@ -106,6 +137,9 @@ export async function POST(req: NextRequest) {
         longitude: lng,
         locationTag: customerAddress || null,
         attachments: attachmentJson,
+        areaId: areaRow?.id ?? null,
+        areaName: areaRow?.name ?? null,
+        targetTechnicianIds: targeted ? JSON.stringify(technicians.map((t) => t.id)) : null,
       },
       include: {
         category: { select: { id: true, name: true, color: true } },
@@ -118,7 +152,7 @@ export async function POST(req: NextRequest) {
         ticketId: ticket.id,
         senderType: 'SYSTEM',
         senderName: 'System',
-        message: `Tiket #${ticketNumber} telah dibuat dan dikirim ke semua teknisi.`,
+        message: `Tiket #${ticketNumber} telah dibuat dan dikirim ke ${recipientLabel}${areaRow ? ` (area ${areaRow.name})` : ''}.`,
         isInternal: true,
       },
     });
@@ -128,33 +162,10 @@ export async function POST(req: NextRequest) {
       data: {
         type: 'new_ticket',
         title: 'Tiket Baru — Dispatch ke Teknisi',
-        message: `${customerName}: "${subject}" (#${ticketNumber}) dikirim ke semua teknisi`,
+        message: `${customerName}: "${subject}" (#${ticketNumber}) dikirim ke ${recipientLabel}${areaRow ? ` (area ${areaRow.name})` : ''}`,
         link: `/admin/tickets/${ticket.id}`,
       },
     });
-
-    // Get all active technicians from BOTH sources
-    const [adminTechnicians, fieldTechnicians] = await Promise.all([
-      prisma.adminUser.findMany({
-        where: { role: 'TECHNICIAN', isActive: true },
-        select: { id: true, name: true, phone: true },
-      }),
-      prisma.technician.findMany({
-        where: { isActive: true },
-        select: { id: true, name: true, phoneNumber: true },
-      }),
-    ]);
-
-    // Merge, deduplicate by phone
-    const seenPhones = new Set<string>();
-    const technicians = [
-      ...adminTechnicians
-        .filter((u) => u.phone)
-        .map((u) => { seenPhones.add(u.phone!); return { name: u.name, phoneNumber: u.phone! }; }),
-      ...fieldTechnicians
-        .filter((t) => t.phoneNumber && !seenPhones.has(t.phoneNumber))
-        .map((t) => ({ name: t.name, phoneNumber: t.phoneNumber })),
-    ];
 
     // Send WA to all technicians via WhatsAppService (handles all provider types + failover)
     const priorityLabel: Record<string, string> = {
@@ -162,11 +173,12 @@ export async function POST(req: NextRequest) {
     };
 
     const waMessage = [
-      `🎫 *TIKET BARU - DISPATCH SEMUA TEKNISI*`,
+      `🎫 *TIKET BARU${targeted ? '' : ' - DISPATCH SEMUA TEKNISI'}*`,
       `📋 No. Tiket: *#${ticketNumber}*`,
       `👤 Pelanggan: *${customerName}*`,
       `📞 Telepon: ${customerPhone}`,
       customerAddress ? `📍 Alamat: ${customerAddress}` : null,
+      areaRow ? `🗺️ Area gangguan: *${areaRow.name}*` : null,
       ``,
       `📝 Subjek: *${subject}*`,
       `⚠️ Prioritas: ${priorityLabel[priority || 'MEDIUM'] || priority}`,
@@ -187,15 +199,20 @@ export async function POST(req: NextRequest) {
       )
     );
 
-    // Send web push to all technicians
+    // Send web push (and FCM for the Android app) to the recipients
     try {
-      const { sendWebPushToAllTechnicians } = await import('@/server/services/push-notification.service');
-      await sendWebPushToAllTechnicians({
+      const { sendWebPushToAllTechnicians, sendWebPushToTechnician } = await import('@/server/services/push-notification.service');
+      const payload = {
         title: '🎫 Tiket Baru — Perlu Ditangani',
-        body: `${customerName}: "${subject}" • ${priorityLabel[priority || 'MEDIUM'] || priority}`,
+        body: `${customerName}: "${subject}"${areaRow ? ` • Area ${areaRow.name}` : ''} • ${priorityLabel[priority || 'MEDIUM'] || priority}`,
         url: '/technician/tickets',
         tag: `ticket-${ticket.id}`,
-      });
+      };
+      if (targeted) {
+        await Promise.allSettled(technicians.map((t) => sendWebPushToTechnician(t.id, payload)));
+      } else {
+        await sendWebPushToAllTechnicians(payload);
+      }
     } catch (pushErr) {
       console.error('[Dispatch] Push notification error:', pushErr);
     }

@@ -1065,12 +1065,19 @@ export const GUIDES: PageGuide[] = [
     summary: 'Keluhan dan gangguan dari pelanggan, beserta prioritas, status, dan teknisi yang menangani.',
     steps: [
       'Angka di atas daftar menghitung tiket per status. Klik salah satunya untuk menyaring daftar.',
-      'Klik Kirim ke Teknisi untuk menugaskan.',
+      'Klik Kirim ke Teknisi untuk membuat dan mengirim tiket. Isi data pelanggan, subjek, dan deskripsi.',
+      'Di bagian Area dan Penerima, pilih Area gangguan bila gangguannya terpusat di satu wilayah. Area ini tampil sebagai label di tiket.',
+      'Pilih penerima: Semua teknisi, Teknisi di area ini (teknisi yang area tugasnya cocok), atau Pilih teknisi untuk memilih satu per satu. Jumlah penerima tampil sebelum dikirim.',
+      'Tiket yang dikirim ke teknisi tertentu hanya terlihat oleh mereka di aplikasi dan portal teknisi sampai ada yang mengklaim. Penerima mendapat WhatsApp dan notifikasi aplikasi.',
       'Di detail tiket, ubah status, prioritas, dan perkiraan perbaikan lewat panel Kelola tiket, lalu klik Simpan perubahan. Di aplikasi, pakai tombol Ubah status.',
       'Laporan awal pelanggan tampil sebagai pesan pertama di Percakapan. Foto dan PDF (maksimal 5 per balasan, 10 MB) dilampirkan lewat tombol Foto.',
       'Pilih Catatan internal di atas kotak balasan untuk pesan yang hanya dibaca admin dan teknisi. Pelanggan tidak melihatnya dan tidak diberi tahu.',
     ],
-    related: [{ label: 'Kategori Tiket', href: '/admin/tickets/categories' }],
+    notes: [
+      'Pilihan "Teknisi di area ini" butuh area tugas yang diisi di Kelola Teknisi. Bila belum ada teknisi di area itu, pilih teknisi manual.',
+      'Tiket untuk semua teknisi bisa diklaim siapa saja. Setelah satu teknisi mengklaim, teknisi lain tidak bisa mengambilnya.',
+    ],
+    related: [{ label: 'Kategori Tiket', href: '/admin/tickets/categories' }, { label: 'Kelola Teknisi', href: '/admin/technicians' }],
   },
   {
     path: '/admin/tickets/categories',
@@ -1110,9 +1117,12 @@ export const GUIDES: PageGuide[] = [
     steps: [
       'Klik Tambah Teknisi, isi nama, nomor HP, username, dan password (minimal 6 karakter).',
       'Bagikan alamat login teknisi yang tampil di atas daftar, beserta username dan passwordnya.',
+      'Di Edit atau saat menambah, centang Area tugas perbaikan: wilayah yang menjadi bagian teknisi ini. Area diambil dari menu Area. Satu teknisi bisa punya banyak area.',
       'Pakai Edit untuk mengganti nama, email, atau password, dan Hapus untuk menghapus akun.',
     ],
     notes: [
+      'Area tugas dipakai saat mengirim tiket: admin bisa memilih "Teknisi di area ini" sehingga tiket hanya sampai ke teknisi wilayah itu.',
+      'Teknisi tanpa area tetap menerima tiket yang dikirim ke semua teknisi atau yang dipilih manual.',
       'Nomor HP dan username tidak bisa diubah setelah dibuat.',
       'Teknisi bertanda "Belum bisa login" dibuat sebelum login memakai username. Buka Edit, isi username dan password.',
       'Teknisi yang dinonaktifkan langsung tidak bisa membuka portal.',

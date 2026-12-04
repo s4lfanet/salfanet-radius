@@ -3,6 +3,7 @@ import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
 import bcrypt from 'bcryptjs';
 import { logActivity } from '@/server/services/activity-log.service';
+import { areasByTechnician } from '@/server/services/technician-area.service';
 import { TECHNICIAN_PUBLIC_SELECT, toPublicTechnician, checkUsername, checkPassword, usernameTaken } from '@/server/services/technician-account.service';
 
 function normalizePhone(phoneNumber: string): string {
@@ -23,7 +24,8 @@ export async function GET() {
       orderBy: { createdAt: 'desc' },
       select: TECHNICIAN_PUBLIC_SELECT,
     });
-    const technicians = rows.map(toPublicTechnician);
+    const areaMap = await areasByTechnician(rows.map((r) => r.id));
+    const technicians = rows.map((r) => ({ ...toPublicTechnician(r), areas: areaMap.get(r.id) || [] }));
 
     return NextResponse.json({ technicians });
   } catch (error) {
