@@ -518,6 +518,8 @@ export async function PUT(request: NextRequest) {
             console.error(`  - Email: Failed to send payment confirmation:`, emailErr);
           }
         }
+        // First bill of a new customer: the service is on now, so they get their account info.
+        await (await import('@/server/services/notifications/first-activation.service')).notifyFirstActivation(existingInvoice.id);
 
         // ============================================
         // SEND FCM PUSH NOTIFICATION TO CUSTOMER APP

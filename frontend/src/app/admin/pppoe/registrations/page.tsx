@@ -199,7 +199,9 @@ export default function RegistrationsPage() {
         (data.invoice
           ? `Tagihan dibuat (hanya terlihat di admin):\n${data.invoice.invoiceNumber}\nTotal: Rp ${data.invoice.amount.toLocaleString('id-ID')}`
           : 'Tidak ada tagihan awal. Tagihan layanan pertama dibuat otomatis bulan depan.') +
-        `\n\nInfo akun tidak dikirim ke pelanggan. Sampaikan username dan password di atas.` +
+        (data.invoice
+          ? `\n\nInfo akun dikirim ke pelanggan otomatis setelah tagihan ini dilunasi.`
+          : `\n\nInfo akun sudah dikirim ke pelanggan.`) +
         (data.prorata?.applied ? '\nTagihan dihitung prorata.' : '') +
         (data.prorata?.notice ? `\n\n${data.prorata.notice}` : '')
       );

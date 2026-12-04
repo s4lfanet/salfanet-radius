@@ -11,6 +11,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Tambah Pelanggan: kolom biaya pemasangan (boleh 0). Pascabayar: tagihan awal hanya biaya pemasangan (tipe INSTALLATION); tanpa biaya pemasangan tidak ada tagihan awal, dan tagihan layanan pertama dibuat otomatis oleh cron bulan depan. Masa aktif tidak berubah. Prabayar tidak berubah.
 - Persetujuan pendaftaran mengikuti aturan yang sama dan tidak lagi mengirim WhatsApp/email berisi tagihan ke pelanggan. Username dan password ditampilkan ke admin untuk disampaikan sendiri.
 - Pengingat jatuh tempo otomatis (WhatsApp, email, push) melewati tagihan awal pelanggan baru: hanya admin yang melihatnya.
+- Pelanggan baru hanya dihubungi setelah layanan aktif: info akun (username, password, paket) dikirim lewat WhatsApp dan email saat tagihan awal dilunasi (admin, kolektor, gateway, bukti bayar manual), atau langsung bila tidak ada tagihan awal.
 
 ## [Belum dirilis] - Perbaikan: auto-on setelah pembayaran di NAS mode lokal
 

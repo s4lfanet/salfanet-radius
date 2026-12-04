@@ -401,6 +401,8 @@ export async function createPppoeUser(
   const startsOn = firstInvoice !== 'none' && registeredOn && !Number.isNaN(registeredOn.getTime()) ? registeredOn : now;
   const firstPeriod = quoteFrom(startsOn);
   const finalExpiredAt: Date = handPickedPrepaidExpiry ? new Date(expiredAt as string) : firstPeriod.expiredAt;
+  // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
+  const initialInvoiceFollows = firstInvoice !== 'none' && firstPeriod.totalAmount > 0;
 
   // Verify router
   if (routerId) {
@@ -566,8 +568,7 @@ export async function createPppoeUser(
         await enqueueTask(tx, 'pppoe_user', user.id, 'reload_radius', {});
 
         // First invoice (if requested), inside the transaction
-        // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
-        if (firstInvoice !== 'none' && firstPeriod.totalAmount > 0) {
+        if (initialInvoiceFollows) {
           const invoiceId = crypto.randomUUID();
           const invoiceNumber = generateInvoiceNumber();
           const company = await tx.company.findFirst({ select: { baseUrl: true } });
@@ -600,8 +601,10 @@ export async function createPppoeUser(
           });
         }
 
+        // The customer hears from us once the service is on. With a first invoice (for the admin only)
+        // that is when it is paid; without one the account is on now.
         // WhatsApp notification
-        await enqueueTask(tx, 'pppoe_user', user.id, 'send_wa', {
+        if (!initialInvoiceFollows) await enqueueTask(tx, 'pppoe_user', user.id, 'send_wa', {
           template: 'admin_create_user',
           data: {
             customerName: resolvedName,
@@ -617,7 +620,7 @@ export async function createPppoeUser(
         });
 
         // Email notification
-        if (email) {
+        if (email && !initialInvoiceFollows) {
           await enqueueTask(tx, 'pppoe_user', user.id, 'send_email', {
             template: 'admin_create_user',
             data: {

@@ -125,8 +125,10 @@ export async function POST(
       let targetProfileName = userRecord.profile?.name || '';
       let targetGroupName = userRecord.profile?.groupName || '';
       const paidNumbers: string[] = [];
+      const paidIds: string[] = [];
       for (const invoice of markedInvoices) {
         paidNumbers.push(invoice.invoiceNumber);
+        paidIds.push(invoice.id);
         const fees = invoice.additionalFees as { items?: Array<{ metadata?: { type?: string; newPackageId?: string } }> } | null;
         const pkgItem = fees?.items?.find((item) => (item.metadata?.type === 'package_change' || item.metadata?.type === 'package_upgrade') && item.metadata?.newPackageId);
         if (pkgItem?.metadata?.newPackageId) {
@@ -167,6 +169,7 @@ export async function POST(
         alreadyProcessed: false as const,
         newExpiredAt: runningExpiry,
         paidNumbers,
+        paidIds,
         targetProfileName,
         targetGroupName,
       };
@@ -179,7 +182,7 @@ export async function POST(
       );
     }
 
-    const { markedCount, totalAmount, newExpiredAt, paidNumbers, targetProfileName, targetGroupName } = result;
+    const { markedCount, totalAmount, newExpiredAt, paidNumbers, paidIds, targetProfileName, targetGroupName } = result;
 
     // Admin notification feed — this button settles an invoice directly
     // (e.g. cash at the counter) with no customer-submitted proof and no
@@ -240,6 +243,8 @@ export async function POST(
       }).catch((e: unknown) => console.error('[MarkPaid] Push error:', e instanceof Error ? e.message : e));
       const { notifyCollectorsCustomerPaid } = await import('@/server/services/collector-notification.service');
       await notifyCollectorsCustomerPaid({ userId: id, invoiceNumber: invoiceNumbers, amount: totalAmount });
+      // First bill of a new customer: the service is on now, so they get their account info.
+      for (const paidId of paidIds) await (await import('@/server/services/notifications/first-activation.service')).notifyFirstActivation(paidId);
     } catch (e: unknown) {
       console.error('[MarkPaid] Customer notification error:', e instanceof Error ? e.message : e);
     }
