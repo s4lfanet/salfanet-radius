@@ -16,7 +16,19 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
-  int _index = 0;
+  // Screens stay alive in the IndexedStack; they listen to this to reload when reopened.
+  final ValueNotifier<int> _tab = ValueNotifier(0);
+  int get _index => _tab.value;
+
+  void _select(int i) {
+    setState(() => _tab.value = i);
+  }
+
+  @override
+  void dispose() {
+    _tab.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -33,8 +45,8 @@ class _MainShellState extends State<MainShell> {
         child: IndexedStack(
           index: _index,
           children: [
-            HomeScreen(onOpenTab: (i) => setState(() => _index = i)),
-            const AttendanceScreen(),
+            HomeScreen(onOpenTab: _select, selectedTab: _tab),
+            AttendanceScreen(selectedTab: _tab),
             const TicketsScreen(),
             const CustomersScreen(),
             const MenuScreen(),
@@ -43,7 +55,7 @@ class _MainShellState extends State<MainShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: _select,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.dashboard_outlined), label: 'Beranda'),
           NavigationDestination(icon: Icon(Icons.fingerprint), label: 'Absen'),

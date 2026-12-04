@@ -1,13 +1,15 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/location/gps.dart';
 import '../../core/location/tracking_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/dialogs.dart';
@@ -22,7 +24,12 @@ String _clock(dynamic iso) {
 
 /// Today's shift: check in with a selfie and position, rest breaks, check out.
 class AttendanceScreen extends StatefulWidget {
-  const AttendanceScreen({super.key});
+  const AttendanceScreen({super.key, this.selectedTab, this.tabIndex = 1});
+
+  /// The shell's current tab. The screen stays alive in an IndexedStack, so it reloads
+  /// when its tab is opened again instead of showing a state from hours ago.
+  final ValueListenable<int>? selectedTab;
+  final int tabIndex;
 
   @override
   State<AttendanceScreen> createState() => _AttendanceScreenState();
@@ -38,13 +45,24 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.selectedTab?.addListener(_onTab);
     _load();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.selectedTab?.removeListener(_onTab);
     super.dispose();
+  }
+
+  DateTime? _loadedAt;
+
+  void _onTab() {
+    if (widget.selectedTab?.value != widget.tabIndex || _busy) return;
+    // Skip when it was loaded a moment ago (switching tabs back and forth).
+    if (_loadedAt != null && DateTime.now().difference(_loadedAt!) < const Duration(seconds: 15)) return;
+    _load();
   }
 
   @override
@@ -56,6 +74,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
     try {
       final res = await ApiClient.instance.get('/api/attendance/me');
       if (!mounted) return;
+      _loadedAt = DateTime.now();
       setState(() {
         _data = Map<String, dynamic>.from(res as Map);
         _error = null;
@@ -71,24 +90,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
     }
   }
 
-  Future<Position> _currentPosition() async {
-    if (!await Geolocator.isLocationServiceEnabled()) {
-      throw ApiException('GPS mati. Aktifkan lokasi lalu coba lagi.');
-    }
-    var perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-    if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-      throw ApiException('Izin lokasi ditolak. Aktifkan di pengaturan aplikasi.');
-    }
-    try {
-      return await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 25)),
-      );
-    } on TimeoutException {
-      throw ApiException('Lokasi belum terbaca. Coba di tempat terbuka.');
-    }
-  }
-
   Future<void> _punch(bool checkIn) async {
     final data = _data;
     if (data == null || _busy) return;
@@ -96,16 +97,28 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
     final needPhoto = rules?['requirePhoto'] == true;
     setState(() => _busy = true);
     try {
-      final pos = await _currentPosition();
+      final pos = await readPosition();
       String? photoPath;
       if (needPhoto) {
-        final shot = await ImagePicker().pickImage(
-          source: ImageSource.camera,
-          preferredCameraDevice: CameraDevice.front,
-          imageQuality: 70,
-          maxWidth: 1280,
-        );
-        if (shot == null) return;
+        final XFile? shot;
+        try {
+          shot = await ImagePicker().pickImage(
+            source: ImageSource.camera,
+            preferredCameraDevice: CameraDevice.front,
+            imageQuality: 70,
+            maxWidth: 1280,
+          );
+        } on PlatformException catch (e) {
+          throw ApiException(switch (e.code) {
+            'camera_access_denied' => 'Izin kamera diperlukan untuk foto selfie. Izinkan kamera di Pengaturan HP lalu coba lagi.',
+            'no_available_camera' => 'Kamera tidak tersedia di HP ini.',
+            _ => 'Kamera tidak dapat dibuka. Coba lagi.',
+          });
+        }
+        if (shot == null) {
+          if (mounted) showToast(context, 'Foto selfie dibatalkan. Absen belum tercatat.');
+          return;
+        }
         photoPath = shot.path;
       }
       await ApiClient.instance.postForm(
@@ -123,6 +136,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       await _load();
     } on ApiException catch (e) {
       if (mounted) showToast(context, e.message);
+      // The server may have recorded it after all (409: already checked in); show its state.
+      if (e.statusCode == 409) await _load();
+    } catch (e) {
+      debugPrint('Attendance punch failed: ${e.runtimeType}');
+      if (mounted) showToast(context, 'Absen gagal diproses. Coba lagi.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -134,7 +152,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       final ok = await confirmAction(
         context,
         title: 'Mulai istirahat?',
-        message: 'Pelacakan lokasi berhenti selama istirahat dan lanjut lagi saat Anda mengakhirinya.',
+        message: 'Absen pulang bisa dilakukan setelah istirahat diakhiri. Bila pelacakan lokasi aktif, pelacakan berhenti selama istirahat dan lanjut lagi saat Anda mengakhirinya.',
         confirmLabel: 'Mulai istirahat',
       );
       if (!ok || !mounted) return;
@@ -235,15 +253,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       widgets.add(const SizedBox(height: Gap.md));
       widgets.add(_TrackingLine(tracking: tracking, trackingEnabled: trackingEnabled));
       widgets.add(const SizedBox(height: Gap.lg));
-      if (trackingEnabled) {
-        widgets.add(OutlinedButton.icon(
-          onPressed: _busy ? null : () => _toggleBreak(!onBreak),
-          icon: Icon(onBreak ? Icons.play_arrow : Icons.free_breakfast_outlined),
-          label: Text(onBreak ? 'Akhiri istirahat' : 'Mulai istirahat'),
-          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-        ));
-        widgets.add(const SizedBox(height: Gap.md));
-      }
+      // Breaks are part of attendance; they do not depend on tracking.
+      widgets.add(OutlinedButton.icon(
+        onPressed: _busy ? null : () => _toggleBreak(!onBreak),
+        icon: Icon(onBreak ? Icons.play_arrow : Icons.free_breakfast_outlined),
+        label: Text(onBreak ? 'Akhiri istirahat' : 'Mulai istirahat'),
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+      ));
+      widgets.add(const SizedBox(height: Gap.md));
       widgets.add(_BigButton(
         label: 'Absen pulang',
         icon: Icons.logout,

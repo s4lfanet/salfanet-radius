@@ -120,7 +120,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text('#${t['ticketNumber']}${who.isEmpty ? '' : '\n$who'}'),
+                    subtitle: Text('#${t['ticketNumber']}${t['areaName'] != null && '${t['areaName']}'.isNotEmpty ? ' · Area ${t['areaName']}' : ''}${who.isEmpty ? '' : '\n$who'}'),
                     isThreeLine: who.isNotEmpty,
                     trailing: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -247,8 +247,12 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
 
   Future<void> _addPhoto() async {
     if (_photos.length >= 5) return showToast(context, 'Maksimal 5 foto per pesan.');
-    final path = await pickPhoto();
-    if (path != null && mounted) setState(() => _photos.add(path));
+    try {
+      final path = await pickPhoto();
+      if (path != null && mounted) setState(() => _photos.add(path));
+    } on ApiException catch (e) {
+      if (mounted) showToast(context, e.message);
+    }
   }
 
   Future<void> _send() async {

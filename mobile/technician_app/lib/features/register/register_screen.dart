@@ -76,13 +76,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _shoot(bool ktp) async {
-    final path = await pickPhoto();
-    if (path == null || !mounted) return;
+    final String? path;
+    try {
+      path = await pickPhoto();
+    } on ApiException catch (e) {
+      if (mounted) showToast(context, e.message);
+      return;
+    }
+    final shot = path;
+    if (shot == null || !mounted) return;
     setState(() {
       if (ktp) {
-        _ktpPath = path;
+        _ktpPath = shot;
       } else {
-        _installPaths.add(path);
+        _installPaths.add(shot);
       }
     });
   }
