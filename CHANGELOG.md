@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Perbaikan: auto-on setelah pembayaran di NAS mode lokal
+
+- Persetujuan bukti bayar manual: pada router mode lokal, secret PPP / user hotspot kini diaktifkan kembali dengan profil pelanggan dan sesi lama di-kick. Sebelumnya hanya RADIUS + CoA, sehingga pelanggan isolir tetap di profil isolir.
+- Tagihan (admin): pelanggan berstatus stop/blocked ikut diaktifkan kembali saat dilunaskan, sama dengan gateway dan kolektor.
+- Tandai lunas di daftar PPPoE: restore dan kick sesi hanya bila pelanggan sedang terputus atau ganti paket, agar pelanggan yang online tidak terputus saat tagihannya dilunaskan.
+
 ## [Belum dirilis] - Perbaikan: update dari web gagal "EACCES ... corepack"
 
 - Skrip update web memaksa `HOME=/root`. Pada server yang berjalan sebagai user lain, `pnpm` (shim corepack) gagal membuka `/root/.cache/node/corepack` (EACCES) dan build backend berhenti. Kini memakai HOME user yang menjalankan server, dan bila HOME tidak bisa ditulis, cache corepack dialihkan ke folder sementara yang bisa ditulis.
