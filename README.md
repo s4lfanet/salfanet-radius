@@ -1128,6 +1128,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Perbaikan: "Tandai lunas" di daftar PPPoE kini memperpanjang masa berlaku
+
+- Tombol Tandai lunas di daftar pelanggan PPPoE (web dan aplikasi admin) hanya mengubah tagihan menjadi lunas: masa berlaku tidak bertambah dan pelanggan tidak menerima konfirmasi. Kini memakai aturan yang sama dengan halaman Tagihan, kolektor, dan gateway: prabayar bertambah sesuai masa paket, pascabayar mengikuti tanggal tagih berikutnya atau tanggal bayar, tagihan ganti paket mengubah paket dan menjaga masa berlaku.
+- Konfirmasi lunas dikirim ke pelanggan (WhatsApp, email, notifikasi aplikasi) dan ke kolektor pelanggan itu.
+
 ### vBelum dirilis — Tiket: kirim ke teknisi tertentu dan area gangguan
 
 - Kirim Tiket ke Teknisi: admin memilih area gangguan dan penerima (semua teknisi, teknisi di area itu, atau pilih manual). Tiket yang ditujukan ke teknisi tertentu hanya terlihat oleh mereka sampai diklaim.
@@ -1164,20 +1169,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Ganti password belum ada di aplikasi teknisi (endpoint profil hanya mengubah password akun admin-teknisi)
 - Detail dan aksi GenieACS untuk akun teknisi biasa meminta routerId/areaId di server (perilaku lama, sama dengan portal web)
 - Kode Flutter hanya diverifikasi lewat build CI, belum diuji di HP
-
-### vBelum dirilis — Kepegawaian: Aplikasi Teknisi (Fase 3)
-
-### Aplikasi Android
-- **[NEW]** Aplikasi native **Salfanet Teknisi** (`mobile/technician_app`, paket `id.my.salfa.technician_app`), versi 1.0.0+1: absen masuk dan pulang dengan selfie dan lokasi, istirahat, riwayat absen, kasbon (lihat dan ajukan), dan akun
-- **[NEW]** Pelacakan lokasi selama shift lewat layanan latar depan dengan notifikasi tetap. Berjalan hanya bila server mengizinkan (persetujuan, absen masuk terbuka, tidak istirahat). Titik yang belum terkirim disimpan lokal dan dikirim ulang
-- Tiket, pelanggan, dan ONT masih di portal web teknisi (tahap 2). Push notification belum ada di versi ini
-
-### Server dan CI
-- **[NEW]** Target `technician` pada layanan rilis APK (Download APK), dan artifact `salfanet-technician` di workflow build
-- `GET /api/attendance/me` kini juga memberi aturan shift yang sedang berjalan dan status istirahat
-
-### Hal yang perlu diketahui
-Target `technician` di Download APK memakai berkas dan nomor versi sendiri, terpisah dari APK WebView teknisi lama (`net.salfanet.technician`).
 
 <!-- AUTO-CHANGELOG:END -->
 
