@@ -26,9 +26,9 @@ void main() {
   });
 
   for (final theme in [AppTheme.light, AppTheme.dark]) {
-    testWidgets('StatCard fits a 320dp card with 2x text (${theme.brightness.name})', (tester) async {
+    testWidgets('StatCard fits the Beranda grid cell (320dp screen) with 2x text (${theme.brightness.name})', (tester) async {
       await tester.pumpWidget(_host(
-        SizedBox(height: 160, width: 150, child: StatCard(label: 'Tiket belum diambil', value: '12', icon: Icons.inbox_outlined, onTap: () {})),
+        SizedBox(height: 221, width: 138, child: StatCard(label: 'Tiket belum diambil', value: '12', icon: Icons.inbox_outlined, onTap: () {})),
         theme: theme,
         scale: 2,
       ));
