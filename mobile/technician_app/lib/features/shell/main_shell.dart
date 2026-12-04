@@ -57,11 +57,11 @@ class _MainShellState extends State<MainShell> {
         selectedIndex: _index,
         onDestinationSelected: _select,
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.dashboard_outlined), label: 'Beranda'),
-          NavigationDestination(icon: Icon(Icons.fingerprint), label: 'Absen'),
-          NavigationDestination(icon: Icon(Icons.confirmation_number_outlined), label: 'Tiket'),
-          NavigationDestination(icon: Icon(Icons.people_outline), label: 'Pelanggan'),
-          NavigationDestination(icon: Icon(Icons.menu), label: 'Menu'),
+          NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard_rounded), label: 'Beranda'),
+          NavigationDestination(icon: Icon(Icons.fingerprint), selectedIcon: Icon(Icons.fingerprint), label: 'Absen'),
+          NavigationDestination(icon: Icon(Icons.confirmation_number_outlined), selectedIcon: Icon(Icons.confirmation_number), label: 'Tiket'),
+          NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people_alt), label: 'Pelanggan'),
+          NavigationDestination(icon: Icon(Icons.menu), selectedIcon: Icon(Icons.menu_open), label: 'Menu'),
         ],
       ),
     );
