@@ -45,6 +45,10 @@ class TrackingController extends ChangeNotifier {
       }
     } on ApiException {
       // Keep the current state; the next sync retries.
+    } catch (_) {
+      // Geolocator or platform error while starting: report it instead of an unhandled error.
+      active = false;
+      reason = 'NO_PERMISSION';
     }
     notifyListeners();
   }
@@ -157,8 +161,13 @@ class TrackingController extends ChangeNotifier {
           break;
         }
       }
-    } on ApiException {
-      // Offline or server error: the points stay buffered for the next flush.
+    } on ApiException catch (e) {
+      // Offline or server error: the points stay buffered for the next flush. A 400/422 means the
+      // server will never accept this batch, so it is dropped instead of retried forever.
+      final code = e.statusCode;
+      if (code == 400 || code == 422) {
+        _buffer.removeRange(0, _buffer.length < _batchSize ? _buffer.length : _batchSize);
+      }
     } finally {
       pending = _buffer.length;
       _flushing = false;

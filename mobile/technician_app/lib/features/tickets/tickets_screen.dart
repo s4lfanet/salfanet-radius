@@ -120,7 +120,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text('#${t['ticketNumber']}${who.isEmpty ? '' : '\n$who'}'),
+                    subtitle: Text('#${t['ticketNumber']}${t['areaName'] != null && '${t['areaName']}'.isNotEmpty ? ' · Area ${t['areaName']}' : ''}${who.isEmpty ? '' : '\n$who'}'),
                     isThreeLine: who.isNotEmpty,
                     trailing: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
