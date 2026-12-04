@@ -44,7 +44,7 @@ class _RegistrationDetailScreenState extends State<RegistrationDetailScreen> {
       title: 'Setujui Registrasi',
       submitLabel: 'Setujui',
       fields: [
-        FieldSpec.note('Akun pelanggan dan invoice pemasangan untuk ${reg.name} akan dibuat.'),
+        FieldSpec.note('Akun pelanggan untuk ${reg.name} akan dibuat. Pascabayar: tagihan awal hanya biaya pemasangan (kosong atau 0 berarti tanpa tagihan awal). Tagihan awal tidak dikirim ke pelanggan; info akun dikirim setelah tagihan lunas.'),
         const FieldSpec(
           'subscriptionType',
           'Jenis langganan',
@@ -109,7 +109,9 @@ class _RegistrationDetailScreenState extends State<RegistrationDetailScreen> {
     final username = (res['pppoeUser'] as Map?)?['username']?.toString();
     final amount = (res['invoice'] as Map?)?['amount'];
     final notice = (res['prorata'] as Map?)?['notice']?.toString();
-    final billed = amount is num ? ' Tagihan ${formatCurrency(amount)}.' : '';
+    final billed = amount is num
+        ? ' Tagihan ${formatCurrency(amount)} (hanya terlihat di admin). Info akun dikirim setelah lunas.'
+        : ' Tanpa tagihan awal; info akun sudah dikirim ke pelanggan.';
     showToast(
       context,
       '${username != null ? 'Disetujui. Akun dibuat: $username.' : 'Registrasi disetujui.'}$billed${notice != null ? ' $notice' : ''}',
