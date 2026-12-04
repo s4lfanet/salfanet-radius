@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../core/api/api_client.dart';
 import '../../core/location/gps.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/azure.dart';
 import '../../core/ui/helpers.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
@@ -132,7 +133,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: Gap.page),
                 itemCount: _rows.length + (_page < _pages ? 1 : 0),
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
                 itemBuilder: (context, i) {
                   if (i == _rows.length) {
                     return Padding(
@@ -172,20 +173,37 @@ class CustomerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pay = str(c['paymentStatus'], '');
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(str(c['name'], str(c['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
-      subtitle: Text('${str(c['username'])} · ${str((c['profile'] as Map?)?['name'])}\n${str(c['address'])}', maxLines: 2, overflow: TextOverflow.ellipsis),
-      isThreeLine: true,
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(_statusLabel[str(c['status'], '')] ?? str(c['status']), style: Theme.of(context).textTheme.bodySmall),
-          if (pay.isNotEmpty) Pill(_payLabel(pay), color: _payColor(pay)),
-        ],
+    final name = str(c['name'], str(c['username']));
+    final status = str(c['status'], '');
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CustomerDetailScreen(customer: c))),
+        child: Padding(
+          padding: const EdgeInsets.all(Gap.md),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            CircleAvatar(
+              radius: 22,
+              backgroundColor: context.tone(Tone.primary).withValues(alpha: 0.12),
+              child: Text(name.isEmpty ? '?' : name.substring(0, 1).toUpperCase(), style: TextStyle(fontWeight: FontWeight.w800, color: context.tone(Tone.primary))),
+            ),
+            const SizedBox(width: Gap.md),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 2),
+                Text('${str(c['username'])} · ${str((c['profile'] as Map?)?['name'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                Text(str(c['address']), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+              ]),
+            ),
+            const SizedBox(width: Gap.sm),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              StatusBadge(status, label: _statusLabel[status] ?? str(c['status'])),
+              if (pay.isNotEmpty) ...[const SizedBox(height: 4), Pill(_payLabel(pay), color: _payColor(pay))],
+            ]),
+          ]),
+        ),
       ),
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CustomerDetailScreen(customer: c))),
     );
   }
 }
@@ -248,6 +266,7 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
               if (_hasPoint) OutlinedButton.icon(onPressed: () => openLink(context, Uri.parse('https://www.google.com/maps/dir/?api=1&destination=$_lat,$_lng')), icon: const Icon(Icons.navigation_outlined), label: const Text('Navigasi')),
             ]),
             const SizedBox(height: Gap.md),
+            Card(child: Padding(padding: const EdgeInsets.all(Gap.md), child: Column(children: [
             row('ID pelanggan', str(_c['customerId'])),
             row('Username', str(_c['username'])),
             row('Status', _statusLabel[str(_c['status'], '')] ?? str(_c['status'])),
@@ -259,6 +278,7 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
             row('Router', str((_c['router'] as Map?)?['name'])),
             row('Jatuh tempo', exp == null ? '-' : DateFormat('d MMM yyyy', 'id_ID').format(exp.toLocal())),
             row('Koordinat', _hasPoint ? '$_lat, $_lng' : 'Belum ada'),
+            ]))),
             const SizedBox(height: Gap.md),
             OutlinedButton.icon(onPressed: _saveLocation, icon: const Icon(Icons.my_location), label: Text(_hasPoint ? 'Perbarui lokasi dari GPS' : 'Simpan lokasi dari GPS')),
           ],
