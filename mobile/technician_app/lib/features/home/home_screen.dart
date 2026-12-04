@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,8 +10,11 @@ import '../network/network_screen.dart';
 
 /// Beranda: network counts and the tickets waiting for this technician, with shortcuts.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.onOpenTab});
+  const HomeScreen({super.key, required this.onOpenTab, this.selectedTab});
   final void Function(int index) onOpenTab;
+
+  /// The shell's current tab: Beranda reloads when it is opened again.
+  final ValueListenable<int>? selectedTab;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -23,9 +27,24 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _error;
   bool _loading = true;
 
+  DateTime? _loadedAt;
+
   @override
   void initState() {
     super.initState();
+    widget.selectedTab?.addListener(_onTab);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    widget.selectedTab?.removeListener(_onTab);
+    super.dispose();
+  }
+
+  void _onTab() {
+    if (widget.selectedTab?.value != 0) return;
+    if (_loadedAt != null && DateTime.now().difference(_loadedAt!) < const Duration(seconds: 30)) return;
     _load();
   }
 
@@ -38,6 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final mon = results[0];
       final tickets = maps(results[1] is Map ? (results[1] as Map)['tickets'] : null);
       if (!mounted) return;
+      _loadedAt = DateTime.now();
       final me = context.read<AuthProvider>().user;
       bool open(Map<String, dynamic> t) => t['status'] != 'RESOLVED' && t['status'] != 'CLOSED';
       setState(() {

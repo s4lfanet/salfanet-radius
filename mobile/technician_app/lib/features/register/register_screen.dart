@@ -76,7 +76,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _shoot(bool ktp) async {
-    final path = await pickPhoto();
+    final String? path;
+    try {
+      path = await pickPhoto();
+    } on ApiException catch (e) {
+      if (mounted) showToast(context, e.message);
+      return;
+    }
     if (path == null || !mounted) return;
     setState(() {
       if (ktp) {

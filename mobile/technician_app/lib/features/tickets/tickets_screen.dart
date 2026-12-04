@@ -247,8 +247,12 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
 
   Future<void> _addPhoto() async {
     if (_photos.length >= 5) return showToast(context, 'Maksimal 5 foto per pesan.');
-    final path = await pickPhoto();
-    if (path != null && mounted) setState(() => _photos.add(path));
+    try {
+      final path = await pickPhoto();
+      if (path != null && mounted) setState(() => _photos.add(path));
+    } on ApiException catch (e) {
+      if (mounted) showToast(context, e.message);
+    }
   }
 
   Future<void> _send() async {
