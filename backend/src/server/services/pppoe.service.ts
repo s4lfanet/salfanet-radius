@@ -383,6 +383,9 @@ export async function createPppoeUser(
   const userDiscount = typeof data.discount === 'number' ? data.discount : (parseInt(String(data.discount)) || 0);
   // A prepaid expiry typed in by hand is kept, and then the first invoice is one whole package.
   const handPickedPrepaidExpiry = quoteType === 'PREPAID' && !!expiredAt;
+  // The installation fee is billed with a first invoice, and for postpaid also on its own (the service
+  // starts next month). A prepaid customer without a first invoice has nothing to carry it.
+  const feeBilled = invoiceFollows && (firstInvoice !== 'none' || quoteType === 'POSTPAID');
   const quoteFrom = (activation: Date) => quoteSignup({
     subscriptionType: quoteType,
     prorate: firstInvoice === 'prorate' && !handPickedPrepaidExpiry,
@@ -392,7 +395,7 @@ export async function createPppoeUser(
     discount: userDiscount,
     validity: profile,
     ppnRate: profile.ppnActive ? Number(profile.ppnRate) : null,
-    installationFee: firstInvoice !== 'none' ? Math.max(0, Math.round(Number(data.installationFee) || 0)) : 0,
+    installationFee: feeBilled ? Math.max(0, Math.round(Number(data.installationFee) || 0)) : 0,
     // Postpaid: the first invoice is the installation fee only; service is billed from next month.
     deferService: true,
   });
@@ -402,7 +405,7 @@ export async function createPppoeUser(
   const firstPeriod = quoteFrom(startsOn);
   const finalExpiredAt: Date = handPickedPrepaidExpiry ? new Date(expiredAt as string) : firstPeriod.expiredAt;
   // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
-  const initialInvoiceFollows = firstInvoice !== 'none' && firstPeriod.totalAmount > 0;
+  const initialInvoiceFollows = feeBilled && firstPeriod.totalAmount > 0;
 
   // Verify router
   if (routerId) {

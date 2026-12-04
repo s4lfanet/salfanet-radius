@@ -12,6 +12,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Persetujuan pendaftaran mengikuti aturan yang sama dan tidak lagi mengirim WhatsApp/email berisi tagihan ke pelanggan. Username dan password ditampilkan ke admin untuk disampaikan sendiri.
 - Pengingat jatuh tempo otomatis (WhatsApp, email, push) melewati tagihan awal pelanggan baru: hanya admin yang melihatnya.
 - Pelanggan baru hanya dihubungi setelah layanan aktif: info akun (username, password, paket) dikirim lewat WhatsApp dan email saat tagihan awal dilunasi (admin, kolektor, gateway, bukti bayar manual), atau langsung bila tidak ada tagihan awal.
+- Tambah Pelanggan: kolom biaya pemasangan selalu tampil untuk pascabayar (juga pada pilihan "Bayar setelah pemakaian"), boleh dikosongkan, 0, atau nominal berapa pun.
 
 ## [Belum dirilis] - Perbaikan: auto-on setelah pembayaran di NAS mode lokal
 
