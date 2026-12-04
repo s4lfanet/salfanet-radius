@@ -6,6 +6,7 @@ import '../../core/api/api_client.dart';
 import '../../core/location/tracking_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
+import '../../core/widgets/azure.dart';
 import '../auth/auth_provider.dart';
 import '../network/network_screen.dart';
 
@@ -81,21 +82,17 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Widget _card(String label, String value, {Color? color, VoidCallback? onTap}) => Expanded(
-        child: Card(
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(12),
-            child: Padding(
-              padding: const EdgeInsets.all(Gap.md),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(value, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, color: color)),
-                Text(label, style: Theme.of(context).textTheme.bodySmall),
-              ]),
-            ),
-          ),
-        ),
-      );
+  void _openNetwork() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NetworkScreen()));
+
+  /// Grid 2 kolom dengan tinggi sama; tinggi mengikuti isi sehingga tidak overflow pada font besar.
+  Widget _grid(List<Widget> items, {double aspect = 1.25}) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    return LayoutBuilder(builder: (context, c) {
+      final w = (c.maxWidth - Gap.md) / 2;
+      final h = (w / aspect) * (scale > 1 ? scale : 1);
+      return Wrap(spacing: Gap.md, runSpacing: Gap.md, children: [for (final i in items) SizedBox(width: w, height: h, child: i)]);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,30 +102,41 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListView(
         padding: const EdgeInsets.all(Gap.page),
         children: [
-          Text('Halo, ${user?.name ?? ''}', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: Gap.md),
+          WelcomeHeader(name: user?.name ?? '', subtitle: 'Portal Teknisi'),
+          const SizedBox(height: Gap.lg),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
-          if (_loading) const LinearProgressIndicator(),
+          if (_loading) const Padding(padding: EdgeInsets.only(bottom: Gap.md), child: LinearProgressIndicator()),
           _AttendanceCard(data: _attendance, loading: _loading, onOpen: () => widget.onOpenTab(1)),
-          const SizedBox(height: Gap.sm),
-          Row(children: [
-            _card('Tiket saya', '$_myOpen', onTap: () => widget.onOpenTab(2)),
-            _card('Tiket belum diambil', '$_free', color: _free > 0 ? Colors.orange : null, onTap: () => widget.onOpenTab(2)),
+          const SizedBox(height: Gap.lg),
+          const _Title('Ringkasan'),
+          _grid([
+            StatCard(label: 'Tiket saya', value: '$_myOpen', icon: Icons.assignment_ind_outlined, onTap: () => widget.onOpenTab(2)),
+            StatCard(label: 'Tiket belum diambil', value: '$_free', icon: Icons.inbox_outlined, tone: _free > 0 ? Tone.warning : Tone.neutral, onTap: () => widget.onOpenTab(2)),
+            StatCard(label: 'Online', value: str(_stats['online'], '0'), icon: Icons.wifi_rounded, tone: Tone.success, onTap: _openNetwork),
+            StatCard(label: 'Offline', value: str(_stats['offline'], '0'), icon: Icons.wifi_off_rounded, tone: Tone.danger, onTap: _openNetwork),
+            StatCard(label: 'Terisolir', value: str(_stats['isolated'], '0'), icon: Icons.block_rounded, tone: Tone.warning),
+            StatCard(label: 'Total pelanggan', value: str(_stats['total'], '0'), icon: Icons.people_alt_outlined, tone: Tone.accent, onTap: () => widget.onOpenTab(3)),
           ]),
-          Row(children: [
-            _card('Online', str(_stats['online'], '0'), color: Colors.green, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NetworkScreen()))),
-            _card('Offline', str(_stats['offline'], '0'), color: Colors.red, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NetworkScreen()))),
-          ]),
-          Row(children: [
-            _card('Terisolir', str(_stats['isolated'], '0'), color: Colors.orange),
-            _card('Total pelanggan', str(_stats['total'], '0')),
-          ]),
-          const SizedBox(height: Gap.md),
-          FilledButton.icon(onPressed: () => widget.onOpenTab(1), icon: const Icon(Icons.fingerprint), label: const Text('Absen'), style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48))),
+          const SizedBox(height: Gap.lg),
+          const _Title('Aksi cepat'),
+          _grid([
+            QuickActionCard(icon: Icons.fingerprint, label: 'Absen', onTap: () => widget.onOpenTab(1)),
+            QuickActionCard(icon: Icons.confirmation_number_outlined, label: 'Tiket', tone: Tone.accent, onTap: () => widget.onOpenTab(2)),
+          ], aspect: 2.6),
         ],
       ),
     );
   }
+}
+
+class _Title extends StatelessWidget {
+  const _Title(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.md, left: 2),
+        child: Text(text, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+      );
 }
 
 String _hm(dynamic iso) {
@@ -160,8 +168,8 @@ class _AttendanceCard extends StatelessWidget {
       null => loading
           ? ('Memuat absensi', '', t.colorScheme.outline, Icons.schedule)
           : ('Absensi belum tersedia', 'Profil karyawan belum dibuat. Hubungi admin.', t.colorScheme.outline, Icons.badge_outlined),
-      'READY' => ('Belum absen masuk', '${shift['name'] ?? 'Shift'} · ${_hm(shift['start'])} - ${_hm(shift['end'])}', Colors.orange, Icons.login),
-      'IN' => (onBreak ? 'Sedang istirahat' : 'Sedang bertugas', 'Masuk ${_hm(cur['checkInAt'])}', onBreak ? Colors.orange : Colors.green, onBreak ? Icons.free_breakfast_outlined : Icons.work_outline),
+      'READY' => ('Belum absen masuk', '${shift['name'] ?? 'Shift'} · ${_hm(shift['start'])} - ${_hm(shift['end'])}', context.tone(Tone.warning), Icons.login),
+      'IN' => (onBreak ? 'Sedang istirahat' : 'Sedang bertugas', 'Masuk ${_hm(cur['checkInAt'])}', onBreak ? context.tone(Tone.warning) : context.tone(Tone.success), onBreak ? Icons.free_breakfast_outlined : Icons.work_outline),
       'DONE' => ('Absen hari ini selesai', 'Masuk ${_hm(cur['checkInAt'])} · Pulang ${_hm(cur['checkOutAt'])}', t.colorScheme.primary, Icons.check_circle_outline),
       _ => ('Tidak ada jadwal hari ini', 'Hubungi admin untuk mengatur shift.', t.colorScheme.outline, Icons.event_busy),
     };
@@ -181,7 +189,7 @@ class _AttendanceCard extends StatelessWidget {
                 if (sub.isNotEmpty) Text(sub, style: t.textTheme.bodySmall),
                 if (phase == 'IN' && trackingEnabled)
                   Text(tracking.active ? 'Pelacakan lokasi aktif' : 'Pelacakan lokasi tidak aktif',
-                      style: t.textTheme.bodySmall?.copyWith(color: tracking.active ? Colors.green : t.colorScheme.error)),
+                      style: t.textTheme.bodySmall?.copyWith(color: tracking.active ? context.tone(Tone.success) : t.colorScheme.error)),
               ]),
             ),
             const Icon(Icons.chevron_right),

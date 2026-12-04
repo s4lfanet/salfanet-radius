@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../theme/app_theme.dart';
+
 /// Text for a JSON value, or [fallback] when it is missing or blank.
 String str(dynamic v, [String fallback = '-']) {
   final t = v?.toString();
@@ -38,7 +40,8 @@ Future<void> openLink(BuildContext context, Uri uri) async {
   }
 }
 
-/// A small coloured label, e.g. a status.
+/// A small coloured label, e.g. a status. Legacy Material colours are mapped
+/// to the theme's semantic tones so dark mode keeps enough contrast.
 class Pill extends StatelessWidget {
   const Pill(this.text, {super.key, this.color});
   final String text;
@@ -46,10 +49,22 @@ class Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = color ?? Theme.of(context).colorScheme.primary;
+    final raw = color;
+    final c = raw == null
+        ? context.tone(Tone.primary)
+        : raw == Colors.green
+            ? context.tone(Tone.success)
+            : raw == Colors.red
+                ? context.tone(Tone.danger)
+                : raw == Colors.orange
+                    ? context.tone(Tone.warning)
+                    : raw == Colors.grey
+                        ? context.tone(Tone.neutral)
+                        : raw;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(99)),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
       child: Text(text, style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }

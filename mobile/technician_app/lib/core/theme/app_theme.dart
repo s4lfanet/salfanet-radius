@@ -14,11 +14,13 @@ class AppTheme {
 
   /// Brand fill used on fixed-color surfaces (dashboard hero, login mark).
   /// Not theme-dependent on purpose: white text on it is 5.3:1.
-  static const brand = Color(0xFFB45309);
-  static const brandDeep = Color(0xFF78350F);
+  static const brand = Color(0xFF465FFF);
+  static const brandDeep = Color(0xFF3730A3);
+  static const secondary = Color(0xFF0EA5E9);
+  static const indigo = Color(0xFF6366F1);
 
   static const radiusBrand = 20.0; // login brand mark only
-  static const radiusCard = 16.0; // cards, sheets, list rows
+  static const radiusCard = 18.0; // cards, sheets, list rows
   static const radiusControl = 12.0; // buttons, inputs, chips, small panels
   static const radiusPill = 999.0; // status pills only
 
@@ -59,14 +61,14 @@ class AppTheme {
 
     final text = ThemeData(brightness: p.brightness, fontFamily: 'PlusJakartaSans').textTheme.apply(bodyColor: p.text, displayColor: p.text).copyWith(
       displayMedium: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
-      headlineMedium: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
-      headlineSmall: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+      headlineMedium: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+      headlineSmall: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
       titleLarge: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-      titleMedium: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+      titleMedium: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       titleSmall: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       bodyLarge: const TextStyle(fontSize: 14),
-      bodyMedium: const TextStyle(fontSize: 13),
-      bodySmall: const TextStyle(fontSize: 12),
+      bodyMedium: const TextStyle(fontSize: 14),
+      bodySmall: const TextStyle(fontSize: 12.5),
       labelLarge: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       labelMedium: const TextStyle(fontSize: 12),
       labelSmall: const TextStyle(fontSize: 11),
@@ -97,6 +99,7 @@ class AppTheme {
       // would make every row float (DESIGN.md "Bentuk").
       cardTheme: CardThemeData(
         elevation: 0,
+        shadowColor: const Color(0x1A465FFF),
         margin: EdgeInsets.zero,
         color: p.surface,
         surfaceTintColor: Colors.transparent,
@@ -132,8 +135,8 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: p.primary,
           foregroundColor: onColor(p.primary),
-          minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          minimumSize: const Size(0, 52),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           shape: controlShape,
           textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 13),
         ),
@@ -181,8 +184,9 @@ class AppTheme {
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        height: 64,
-        indicatorColor: p.primary.withValues(alpha: 0.14),
+        height: 68,
+        indicatorColor: p.primary.withValues(alpha: 0.16),
+        indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(size: 22, color: s.contains(WidgetState.selected) ? p.primary : p.textMuted)),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => TextStyle(
@@ -268,28 +272,28 @@ class _Palette {
 
   static const light = _Palette(
     brightness: Brightness.light,
-    background: Color(0xFFF3F5F9),
+    background: Color(0xFFF1F4FC),
     surface: Colors.white,
-    surfaceMuted: Color(0xFFF1F4F8),
-    border: Color(0xFFB8C2D1),
-    borderStrong: Color(0xFF7D8799),
+    surfaceMuted: Color(0xFFF8FAFC),
+    border: Color(0xFFE2E8F0),
+    borderStrong: Color(0xFF8A97AB),
     text: Color(0xFF0F172A),
-    textMuted: Color(0xFF5B6678),
-    primary: Color(0xFFB45309),
-    danger: Color(0xFFB91C1C),
+    textMuted: Color(0xFF475569),
+    primary: Color(0xFF465FFF),
+    danger: Color(0xFFDC2626),
     tones: AppTones.light,
   );
 
   static const dark = _Palette(
     brightness: Brightness.dark,
-    background: Color(0xFF0B1120),
-    surface: Color(0xFF131B2C),
-    surfaceMuted: Color(0xFF1B2537),
-    border: Color(0xFF3E4A66),
+    background: Color(0xFF0B1220),
+    surface: Color(0xFF141E30),
+    surfaceMuted: Color(0xFF1B2940),
+    border: Color(0xFF29364D),
     borderStrong: Color(0xFF6B7894),
-    text: Color(0xFFE6EAF2),
-    textMuted: Color(0xFF9AA6BA),
-    primary: Color(0xFFF59E0B),
+    text: Color(0xFFF8FAFC),
+    textMuted: Color(0xFFCBD5E1),
+    primary: Color(0xFF7C8FFF),
     danger: Color(0xFFF87171),
     tones: AppTones.dark,
   );
@@ -306,25 +310,25 @@ class AppTones extends ThemeExtension<AppTones> {
   final Map<Tone, Color> colors;
 
   static const light = AppTones({
-    Tone.primary: Color(0xFFB45309),
-    Tone.accent: Color(0xFF4F46E5),
-    Tone.success: Color(0xFF15803D),
+    Tone.primary: Color(0xFF465FFF),
+    Tone.accent: Color(0xFF0369A1),
+    Tone.success: Color(0xFF047857),
     Tone.warning: Color(0xFFB45309),
     // red-700: red-600 is 4.8:1 on white and drops below 4.5:1 once it
     // sits on its own pill tint.
     Tone.danger: Color(0xFFB91C1C),
-    Tone.neutral: Color(0xFF5B6678),
-    Tone.violet: Color(0xFF7E22CE),
+    Tone.neutral: Color(0xFF475569),
+    Tone.violet: Color(0xFF7C3AED),
   });
 
   static const dark = AppTones({
-    Tone.primary: Color(0xFFF59E0B),
-    Tone.accent: Color(0xFF8B93F8),
-    Tone.success: Color(0xFF4ADE80),
+    Tone.primary: Color(0xFF7C8FFF),
+    Tone.accent: Color(0xFF38BDF8),
+    Tone.success: Color(0xFF34D399),
     Tone.warning: Color(0xFFFBBF24),
     Tone.danger: Color(0xFFF87171),
-    Tone.neutral: Color(0xFF9AA6BA),
-    Tone.violet: Color(0xFFC084FC),
+    Tone.neutral: Color(0xFFCBD5E1),
+    Tone.violet: Color(0xFFA78BFA),
   });
 
   @override

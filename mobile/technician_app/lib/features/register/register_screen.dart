@@ -205,7 +205,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 _field('idCardNumber', 'NIK KTP'),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(_ktpPath == null ? Icons.badge_outlined : Icons.check_circle, color: _ktpPath == null ? null : Colors.green),
+                  leading: Icon(_ktpPath == null ? Icons.badge_outlined : Icons.check_circle, color: _ktpPath == null ? null : context.tone(Tone.success)),
                   title: const Text('Foto KTP *'),
                   subtitle: Text(_ktpPath == null ? 'Belum diambil' : 'Sudah diambil'),
                   trailing: TextButton(onPressed: () => _shoot(true), child: Text(_ktpPath == null ? 'Ambil foto' : 'Ulangi')),

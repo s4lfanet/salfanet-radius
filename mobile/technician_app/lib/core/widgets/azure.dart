@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
+
+/// Kartu angka ringkas (KPI) dengan ikon berwarna. Simetris: tinggi sama
+/// di semua kartu dan teks tidak pernah meluap pada layar sempit.
+class StatCard extends StatelessWidget {
+  const StatCard({super.key, required this.label, required this.value, required this.icon, this.tone = Tone.primary, this.onTap});
+  final String label;
+  final String value;
+  final IconData icon;
+  final Tone tone;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tone(tone);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Semantics(
+      label: '$label: $value',
+      button: onTap != null,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(Gap.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(12)),
+                  child: Icon(icon, size: 20, color: c),
+                ),
+                const SizedBox(height: Gap.md),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(value, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1.1, color: c)),
+                ),
+                const SizedBox(height: 2),
+                Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Lencana status berwarna dari nilai status backend.
+class StatusBadge extends StatelessWidget {
+  const StatusBadge(this.status, {super.key, this.label});
+  final String status;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tone(statusTone(status));
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
+      child: Text(label ?? statusLabel(status), style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w700)),
+    );
+  }
+}
+
+/// Kartu tindakan cepat: ikon besar + judul, target sentuh penuh.
+class QuickActionCard extends StatelessWidget {
+  const QuickActionCard({super.key, required this.icon, required this.label, required this.onTap, this.tone = Tone.primary});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tone(tone);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 72),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.md),
+            child: Row(children: [
+              Icon(icon, color: c, size: 24),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700))),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Header sambutan bergradien biru-indigo di Beranda.
+class WelcomeHeader extends StatelessWidget {
+  const WelcomeHeader({super.key, required this.name, required this.subtitle});
+  final String name;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(Gap.lg + 4),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.indigo], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        borderRadius: BorderRadius.circular(AppTheme.radiusCard + 2),
+        boxShadow: [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 10))],
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 4),
+        Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800, height: 1.2)),
+      ]),
+    );
+  }
+}
