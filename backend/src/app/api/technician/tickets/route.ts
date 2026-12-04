@@ -3,6 +3,7 @@ import { jwtVerify } from 'jose';
 import { prisma } from '@/server/db/client';
 import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
 import { createAdminNotification } from '@/server/services/notifications/admin-notification.service';
+import { ticketTargetsTechnician } from '@/server/services/technician-area.service';
 import { encodeAttachments, messageText, parseAttachmentInput } from '@/lib/ticket-attachments';
 
 async function verifyTechnician(req: NextRequest) {
@@ -42,9 +43,9 @@ export async function GET(req: NextRequest) {
   if (ticketId) {
     const ticket = await prisma.ticket.findUnique({
       where: { id: ticketId },
-      select: { assignedToId: true, assignedToType: true },
+      select: { assignedToId: true, assignedToType: true, targetTechnicianIds: true },
     });
-    const visible = ticket && (ticket.assignedToId === null || (ticket.assignedToId === tech.id && ticket.assignedToType === 'TECHNICIAN'));
+    const visible = ticket && ((ticket.assignedToId === null && ticketTargetsTechnician(ticket.targetTechnicianIds, tech.id)) || (ticket.assignedToId === tech.id && ticket.assignedToType === 'TECHNICIAN'));
     if (!visible) return NextResponse.json({ error: 'Tiket tidak ditemukan' }, { status: 404 });
     // Internal notes are part of the thread for a technician: they are how admin and technicians
     // talk about a ticket without the customer reading it. The customer routes still leave them out.
@@ -66,7 +67,8 @@ export async function GET(req: NextRequest) {
   if (mine) {
     scopeConditions.push({ assignedToId: tech.id, assignedToType: 'TECHNICIAN' });
   } else {
-    scopeConditions.push({ assignedToId: null });
+    // Unassigned tickets: dispatched to everyone (no target list) or to this technician.
+    scopeConditions.push({ assignedToId: null, OR: [{ targetTechnicianIds: null }, { targetTechnicianIds: { contains: `"${tech.id}"` } }] });
     scopeConditions.push({ assignedToId: tech.id, assignedToType: 'TECHNICIAN' });
   }
   const andConditions: Record<string, unknown>[] = [{ OR: scopeConditions }];
@@ -122,6 +124,9 @@ export async function PATCH(req: NextRequest) {
   if (!ticket) return NextResponse.json({ error: 'Tiket tidak ditemukan' }, { status: 404 });
 
   if (action === 'claim') {
+    if (!ticket.assignedToId && !ticketTargetsTechnician(ticket.targetTechnicianIds, tech.id)) {
+      return NextResponse.json({ error: 'Tiket ini tidak dikirim ke Anda' }, { status: 403 });
+    }
     if (ticket.assignedToId && ticket.assignedToId !== tech.id) {
       return NextResponse.json({ error: 'Tiket sudah diklaim teknisi lain' }, { status: 409 });
     }

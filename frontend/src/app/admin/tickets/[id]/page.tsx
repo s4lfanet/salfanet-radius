@@ -27,6 +27,7 @@ import {
 interface TicketDetail {
   id: string;
   ticketNumber: string;
+  areaName?: string | null;
   subject: string;
   description: string;
   attachments?: string | null;
@@ -167,6 +168,7 @@ export default function AdminTicketDetailPage() {
           <span className="font-mono font-medium text-foreground">#{ticket.ticketNumber}</span>
           <span className="mx-2" aria-hidden="true">·</span>
           Dibuat {formatWIB(ticket.createdAt, 'd MMM yyyy, HH:mm')}
+          {ticket.areaName && <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">Area {ticket.areaName}</span>}
         </p>
         <h1 className="text-[1.375rem] sm:text-2xl font-bold leading-snug text-foreground tracking-tight">{ticket.subject}</h1>
         <div className="flex flex-wrap items-center gap-2">

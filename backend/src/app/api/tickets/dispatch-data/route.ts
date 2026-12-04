@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { areasByTechnician } from '@/server/services/technician-area.service';
 
 export async function GET(req: NextRequest) {
   try {
@@ -136,7 +137,13 @@ export async function GET(req: NextRequest) {
         .map((t: any) => ({ ...t, _source: 'field' })),
     ];
 
-    return NextResponse.json({ technicians, categories, routers, olts, odcs, odps, customers });
+    const [areaMap, areas] = await Promise.all([
+      areasByTechnician(technicians.map((t: { id: string }) => t.id)),
+      prisma.pppoeArea.findMany({ where: { isActive: true }, select: { id: true, name: true }, orderBy: { name: 'asc' } }),
+    ]);
+    const techniciansWithAreas = technicians.map((t: { id: string }) => ({ ...t, areas: areaMap.get(t.id) || [] }));
+
+    return NextResponse.json({ technicians: techniciansWithAreas, areas, categories, routers, olts, odcs, odps, customers });
   } catch (error) {
     console.error('[Dispatch Data] Error:', error);
     return NextResponse.json({ error: 'Failed to fetch dispatch data' }, { status: 500 });

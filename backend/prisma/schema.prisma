@@ -556,6 +556,7 @@ model pppoeArea {
   customers     pppoeCustomer[]
   registrations registrationRequest[]
   adminUsers    adminUser[]
+  technicianAreas technicianArea[]
 
   @@map("pppoe_areas")
 }
@@ -2514,6 +2515,11 @@ model ticket {
   longitude      Float?
   locationTag    String?         @db.VarChar(500)
   attachments    String?         @db.Text // JSON array of file paths
+  /// Area gangguan yang dipilih admin saat dispatch (nama disimpan agar riwayat tetap terbaca).
+  areaId         String?
+  areaName       String?         @db.VarChar(100)
+  /// JSON array id teknisi yang dituju dispatch. Null = semua teknisi.
+  targetTechnicianIds String?    @db.Text
   customer       pppoeUser?      @relation(fields: [customerId], references: [id], onDelete: SetNull)
   category       ticketCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   messages       ticketMessage[]
@@ -3240,6 +3246,21 @@ model workLocation {
 
   @@index([isActive])
   @@map("work_locations")
+}
+
+// Area tugas teknisi: wilayah mana saja yang menjadi bagian perbaikannya.
+// technicianId menunjuk technicians.id atau admin_users.id (teknisi dari Admin & Role), jadi tanpa relasi.
+model technicianArea {
+  id           String    @id @default(cuid())
+  technicianId String
+  areaId       String
+  area         pppoeArea @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+
+  @@unique([technicianId, areaId])
+  @@index([technicianId])
+  @@index([areaId])
+  @@map("technician_areas")
 }
 
 // Master shift. Jam dalam format HH:mm (zona Asia/Jakarta).
