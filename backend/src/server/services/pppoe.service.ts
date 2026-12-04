@@ -79,6 +79,8 @@ export interface CreatePppoeUserInput {
   registeredAt?: string;
   autoIsolationEnabled?: boolean;
   firstInvoice?: 'none' | 'prorate' | 'full';
+  /** One-off installation fee, billed on the first invoice. Postpaid: the first invoice is this fee only. */
+  installationFee?: number | string;
   // PSB wizard fields
   odp?: string;
   discount?: number | string;
@@ -390,6 +392,9 @@ export async function createPppoeUser(
     discount: userDiscount,
     validity: profile,
     ppnRate: profile.ppnActive ? Number(profile.ppnRate) : null,
+    installationFee: firstInvoice !== 'none' ? Math.max(0, Math.round(Number(data.installationFee) || 0)) : 0,
+    // Postpaid: the first invoice is the installation fee only; service is billed from next month.
+    deferService: true,
   });
   // A past registration date bills from that day while the service then still runs (see quoteSignup).
   const registeredOn = registeredAt ? new Date(`${String(registeredAt).slice(0, 10)}T12:00:00+07:00`) : null;
@@ -561,7 +566,8 @@ export async function createPppoeUser(
         await enqueueTask(tx, 'pppoe_user', user.id, 'reload_radius', {});
 
         // First invoice (if requested), inside the transaction
-        if (firstInvoice !== 'none') {
+        // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
+        if (firstInvoice !== 'none' && firstPeriod.totalAmount > 0) {
           const invoiceId = crypto.randomUUID();
           const invoiceNumber = generateInvoiceNumber();
           const company = await tx.company.findFirst({ select: { baseUrl: true } });
@@ -576,16 +582,18 @@ export async function createPppoeUser(
               amount: firstPeriod.totalAmount,
               baseAmount: firstPeriod.baseAmount,
               ...(firstPeriod.taxRate !== null && { taxRate: firstPeriod.taxRate }),
-              dueDate: finalExpiredAt,
+              // Installation-only invoice (postpaid): due in a week, like an approved registration.
+              dueDate: firstPeriod.serviceDeferred ? new Date(now.getTime() + 7 * 86_400_000) : finalExpiredAt,
               status: 'PENDING',
-              invoiceType: 'MONTHLY',
+              invoiceType: firstPeriod.serviceDeferred ? 'INSTALLATION' : 'MONTHLY',
               customerName: resolvedName,
               customerPhone: resolvedPhone,
               customerUsername: username,
               paymentToken,
               paymentLink,
               createdAt: new Date(),
-              ...(firstPeriod.prorated && {
+              ...(firstPeriod.serviceDeferred && { notes: 'Biaya instalasi. Tagihan layanan pertama dibuat otomatis bulan depan.' }),
+              ...(firstPeriod.prorated && !firstPeriod.serviceDeferred && {
                 notes: `Prorata ${formatYMD(firstPeriod.activationDate)} s/d ${formatYMD(firstPeriod.periodEndDate)}: ${firstPeriod.days} dari ${firstPeriod.cycleDays} hari${firstPeriod.bundledNextCycle ? ', ditambah 1 siklus penuh' : ''}`,
               }),
             },

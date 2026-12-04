@@ -22,6 +22,7 @@ interface Preview {
   taxRate: number | null;
   taxAmount: number;
   totalAmount: number;
+  serviceDeferred?: boolean;
 }
 
 interface Props {
@@ -154,7 +155,9 @@ export default function FirstInvoicePanel({
           {preview ? (
             <>
               <dl className="space-y-1.5">
-                {preview.prorated ? (
+                {preview.serviceDeferred ? (
+                  <Row label="Tagihan layanan" value="Mulai bulan depan" />
+                ) : preview.prorated ? (
                   <>
                     <Row label="Paket per bulan" value={rupiah(preview.monthlyPrice)} />
                     <Row label={`Prorata ${preview.days} dari ${preview.cycleDays} hari`} value={rupiah(preview.proratedAmount)} />
@@ -165,13 +168,20 @@ export default function FirstInvoicePanel({
                 )}
                 {preview.installationFee > 0 && <Row label="Biaya pemasangan" value={rupiah(preview.installationFee)} />}
                 {preview.taxRate !== null && <Row label={`PPN ${preview.taxRate}%`} value={rupiah(preview.taxAmount)} />}
-                <Row label="Total tagihan pertama" value={rupiah(preview.totalAmount)} strong />
+                <Row label={preview.serviceDeferred ? 'Total tagihan awal' : 'Total tagihan pertama'} value={rupiah(preview.totalAmount)} strong />
               </dl>
               <p className="mt-3 text-xs text-muted-foreground">
                 Masa aktif sampai <span className="font-medium text-foreground">{longDate(preview.periodEndDate)}</span>
                 {preview.prorated ? `. Tagihan berikutnya jatuh tempo tanggal ${dueDay}.` : '.'}
               </p>
-              {preview.bundledNextCycle && (
+              {preview.serviceDeferred && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {preview.totalAmount > 0
+                    ? 'Tagihan awal hanya biaya pemasangan dan hanya terlihat di admin. Pelanggan tidak dikirimi pesan atau pengingat.'
+                    : 'Tanpa biaya pemasangan, tidak ada tagihan awal. Tagihan layanan pertama dibuat otomatis bulan depan.'}
+                </p>
+              )}
+              {preview.bundledNextCycle && !preview.serviceDeferred && (
                 <p className="mt-1 text-xs text-muted-foreground">
                   Sisa hari sebelum tanggal {dueDay} kurang dari {preview.minDays}, jadi tagihan pertama sekaligus mencakup satu bulan berikutnya agar tidak ada tagihan berjumlah kecil.
                 </p>

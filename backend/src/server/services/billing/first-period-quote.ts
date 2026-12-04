@@ -40,6 +40,11 @@ export interface FirstPeriodInput {
   /** Percent. Null or 0 means no tax. */
   ppnRate?: number | null;
   installationFee?: number | null;
+  /**
+   * Postpaid sign-up: the first invoice carries only the installation fee. The service is billed by the
+   * monthly cron from the next cycle. The expiry (and so the days shown) stay as they were.
+   */
+  deferService?: boolean;
 }
 
 export interface FirstPeriodQuote {
@@ -70,6 +75,8 @@ export interface FirstPeriodQuote {
   taxAmount: number;
   /** invoice.amount */
   totalAmount: number;
+  /** The service charge was left off this invoice (postpaid): only the installation fee is billed. */
+  serviceDeferred: boolean;
 }
 
 function clampBillingDay(day: number | null | undefined): number {
@@ -142,6 +149,11 @@ export function quoteFirstPeriod(input: FirstPeriodInput): FirstPeriodQuote {
     periodEndDate = companyDate(expiredAt);
   }
 
+  const deferred = input.deferService === true && input.subscriptionType === 'POSTPAID';
+  if (deferred) {
+    serviceAmount = 0;
+    proratedAmount = 0;
+  }
   const baseAmount = serviceAmount + installationFee;
   const taxAmount = taxRate ? Math.round((baseAmount * taxRate) / 100) : 0;
 
@@ -162,6 +174,7 @@ export function quoteFirstPeriod(input: FirstPeriodInput): FirstPeriodQuote {
     taxRate,
     taxAmount,
     totalAmount: baseAmount + taxAmount,
+    serviceDeferred: deferred,
   };
 }
 

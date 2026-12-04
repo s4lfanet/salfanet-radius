@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
       validity: profile,
       ppnRate: profile.ppnActive ? Number(profile.ppnRate) : null,
       installationFee: Number(body.installationFee) || 0,
+      deferService: true,
     });
 
     return NextResponse.json({
@@ -58,6 +59,7 @@ export async function POST(request: NextRequest) {
       taxRate: quote.taxRate,
       taxAmount: quote.taxAmount,
       totalAmount: quote.totalAmount,
+      serviceDeferred: quote.serviceDeferred,
     });
   } catch (error) {
     console.error('First invoice preview error:', error);

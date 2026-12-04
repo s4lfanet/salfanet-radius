@@ -1,7 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { genCustomerId } from '@/lib/utils';
-import { sendRegistrationApproval } from '@/server/services/notifications/whatsapp-templates.service';
 import crypto from 'crypto';
 import { generateUniqueReferralCode } from '@/server/services/referral.service';
 import { nowWIB } from '@/lib/timezone';
@@ -136,6 +135,7 @@ export async function POST(
       validity: registration.profile,
       ppnRate: registration.profile.ppnActive ? registration.profile.ppnRate : null,
       installationFee: Math.round(Number(fee)),
+      deferService: true,
     });
     const expiredAt = quote.expiredAt;
 
@@ -289,28 +289,32 @@ export async function POST(
     const paymentToken = crypto.randomBytes(32).toString('hex');
     const paymentLink = `${baseUrl}/pay/${paymentToken}`;
 
-    // Create invoice
-    const invoice = await prisma.invoice.create({
-      data: {
-        id: crypto.randomUUID(),
-        invoiceNumber,
-        userId: pppoeUser.id,
-        amount: invoiceAmount,
-        baseAmount: baseAmount,
-        ...(taxRate !== null && { taxRate }),
-        status: 'PENDING',
-        dueDate: new Date(nowWIB().getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days
-        customerName: registration.name,
-        customerPhone: registration.phone,
-        customerUsername: pppoeUser.username,
-        paymentToken,
-        paymentLink,
-        invoiceType,
-        ...(quote.prorated && {
-          notes: `Prorata ${formatYMD(quote.activationDate)} s/d ${formatYMD(quote.periodEndDate)}: ${quote.days} dari ${quote.cycleDays} hari${quote.bundledNextCycle ? ', ditambah 1 siklus penuh' : ''}`,
-        }),
-      },
-    });
+    // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
+    // The first bill is for the admin only; the customer is not sent it (no WhatsApp, email or reminder).
+    const invoice = quote.totalAmount > 0
+      ? await prisma.invoice.create({
+          data: {
+            id: crypto.randomUUID(),
+            invoiceNumber,
+            userId: pppoeUser.id,
+            amount: invoiceAmount,
+            baseAmount: baseAmount,
+            ...(taxRate !== null && { taxRate }),
+            status: 'PENDING',
+            dueDate: new Date(nowWIB().getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days
+            customerName: registration.name,
+            customerPhone: registration.phone,
+            customerUsername: pppoeUser.username,
+            paymentToken,
+            paymentLink,
+            invoiceType,
+            ...(quote.serviceDeferred && { notes: 'Biaya instalasi. Tagihan layanan pertama dibuat otomatis bulan depan.' }),
+            ...(quote.prorated && !quote.serviceDeferred && {
+              notes: `Prorata ${formatYMD(quote.activationDate)} s/d ${formatYMD(quote.periodEndDate)}: ${quote.days} dari ${quote.cycleDays} hari${quote.bundledNextCycle ? ', ditambah 1 siklus penuh' : ''}`,
+            }),
+          },
+        })
+      : null;
 
     // Update registration
     await prisma.registrationRequest.update({
@@ -319,50 +323,9 @@ export async function POST(
         status: 'APPROVED',
         installationFee: fee,
         pppoeUserId: pppoeUser.id,
-        invoiceId: invoice.id,
+        ...(invoice && { invoiceId: invoice.id }),
       },
     });
-
-    // Send WhatsApp notification
-    await sendRegistrationApproval({
-      customerName: registration.name,
-      customerPhone: registration.phone,
-      customerId: (pppoeUser as any).customerId || undefined,
-      username: pppoeUser.username,
-      password: pppoeUser.password,
-      profileName: registration.profile.name,
-      installationFee: Math.round(Number(fee)),
-      invoiceNumber: invoice.invoiceNumber,
-      subscriptionType: subscriptionType as string,
-      dueDate: invoice.dueDate,
-      paymentLink: paymentLink,
-      totalAmount: invoiceAmount,
-    });
-
-    // Send Email notification
-    if (registration.email) {
-      try {
-        const { EmailService } = await import('@/server/services/notifications/email.service');
-        await EmailService.sendRegistrationApprovalEmail({
-          toEmail: registration.email,
-          toName: registration.name,
-          username: pppoeUser.username,
-          password: pppoeUser.password,
-          profile: registration.profile.name,
-          installationFee: Math.round(Number(fee)),
-          invoiceNumber: invoice.invoiceNumber,
-          totalAmount: invoiceAmount,
-          dueDate: invoice.dueDate,
-          paymentLink: paymentLink,
-          paymentToken: paymentToken,
-          subscriptionType: subscriptionType as 'POSTPAID' | 'PREPAID',
-        });
-        console.log('[Email] Registration approval sent to:', registration.email);
-      } catch (emailError) {
-        console.error('[Email] Failed to send registration approval:', emailError);
-        // Don't fail the whole approval if email fails
-      }
-    }
 
     return NextResponse.json({
       success: true,
@@ -374,12 +337,9 @@ export async function POST(
         status: pppoeUser.status,
         subscriptionType: subscriptionType,
       },
-      invoice: {
-        id: invoice.id,
-        invoiceNumber: invoice.invoiceNumber,
-        amount: invoiceAmount,
-        paymentLink,
-      },
+      invoice: invoice
+        ? { id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoiceAmount, paymentLink }
+        : null,
       prorata: {
         applied: quote.prorated,
         notice: quote.unavailableReason,

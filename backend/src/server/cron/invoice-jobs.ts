@@ -16,7 +16,7 @@ import {
   extendedExpiry,
   isPostpaidGenerateDay,
 } from '@/server/services/billing/invoice-schedule';
-import { dueBeforeSignup, hasFirstPeriodInvoice } from '@/server/services/billing/first-period';
+import { dueBeforeSignup, hasFirstPeriodInvoice, isInitialInvoice } from '@/server/services/billing/first-period';
 
 /**
  * Invoice Generate — runs daily.
@@ -514,9 +514,10 @@ export async function runInvoiceReminder(opts: { manual?: boolean } = {}): Promi
     select: {
       id: true, invoiceNumber: true, amount: true, dueDate: true, status: true,
       customerName: true, customerPhone: true, customerUsername: true, customerEmail: true,
-      paymentLink: true, userId: true,
+      paymentLink: true, userId: true, invoiceType: true, createdAt: true,
       user: {
         select: {
+          createdAt: true,
           address: true, customerId: true, email: true,
           profile: { select: { name: true } },
           area: { select: { name: true } },
@@ -534,6 +535,8 @@ export async function runInvoiceReminder(opts: { manual?: boolean } = {}): Promi
   const emailAvailable = !!emailSettings?.enabled && !!emailSettings?.notifyInvoice;
 
   const due = candidates
+    // A new customer's first bill is for the admin only: no reminders to the customer.
+    .filter((inv) => !isInitialInvoice(inv, inv.user))
     .map((inv) => ({ inv, day: daysUntilDueLocal(inv.dueDate, now) }))
     .filter(({ day }) => schedule.days.includes(-day));
   if (schedule.randomize) {
