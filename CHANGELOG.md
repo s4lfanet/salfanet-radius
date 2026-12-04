@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Perbaikan: update dari web gagal "EACCES ... corepack"
+
+- Skrip update web memaksa `HOME=/root`. Pada server yang berjalan sebagai user lain, `pnpm` (shim corepack) gagal membuka `/root/.cache/node/corepack` (EACCES) dan build backend berhenti. Kini memakai HOME user yang menjalankan server, dan bila HOME tidak bisa ditulis, cache corepack dialihkan ke folder sementara yang bisa ditulis.
+
 ## [Belum dirilis] - Perbaikan: "Tandai lunas" di daftar PPPoE kini memperpanjang masa berlaku
 
 - Tombol Tandai lunas di daftar pelanggan PPPoE (web dan aplikasi admin) hanya mengubah tagihan menjadi lunas: masa berlaku tidak bertambah dan pelanggan tidak menerima konfirmasi. Kini memakai aturan yang sama dengan halaman Tagihan, kolektor, dan gateway: prabayar bertambah sesuai masa paket, pascabayar mengikuti tanggal tagih berikutnya atau tanggal bayar, tagihan ganti paket mengubah paket dan menjaga masa berlaku.

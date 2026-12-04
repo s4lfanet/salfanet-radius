@@ -3,6 +3,7 @@ import { requirePermission } from '@/server/middleware/api-auth';
 import { exec, spawn } from 'child_process';
 import { promisify } from 'util';
 import { existsSync, readFileSync, writeFileSync, unlinkSync, mkdirSync } from 'fs';
+import { homedir } from 'os';
 import { getAppDir } from '@/server/app-version';
 
 const execAsync = promisify(exec);
@@ -28,6 +29,12 @@ const EXEC_ENV: Record<string, string | undefined> = {
   DATABASE_URL: process.env.DATABASE_URL,
   SHADOW_DATABASE_URL: process.env.SHADOW_DATABASE_URL,
 };
+
+// Home of the user this server really runs as. The update script used to force
+// HOME=/root, so a server running as another user (pnpm is a corepack shim whose
+// cache lives under HOME) failed with EACCES on /root/.cache/node/corepack, and
+// pm2 looked for its daemon in the wrong home.
+const RUN_HOME = process.env.HOME || homedir() || '/root';
 
 // Run a command via bash and capture full stdout+stderr
 async function runCmd(cmd: string, cwd: string, timeout: number): Promise<string> {
@@ -196,7 +203,14 @@ export async function POST(req: NextRequest) {
     const script = `#!/bin/bash
 source /etc/profile 2>/dev/null
 export PATH=$PATH:/usr/local/bin:/usr/bin:/bin
-export HOME=/root
+export HOME="${RUN_HOME}"
+# pnpm is usually a corepack shim that keeps its cache under HOME. When HOME is not
+# writable for this user, use a folder this script can always write to.
+if [ ! -w "$HOME" ] || { [ -d "$HOME/.cache/node/corepack" ] && [ ! -r "$HOME/.cache/node/corepack" ]; }; then
+  export COREPACK_HOME="${STATUS_DIR}/corepack"
+  mkdir -p "$COREPACK_HOME"
+fi
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 cd "${appDir}"
 
 STATUS_FILE="${STATUS_FILE}"
