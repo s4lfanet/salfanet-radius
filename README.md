@@ -1128,6 +1128,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Panduan: tagihan awal dan biaya pemasangan
+
+- Panduan Pelanggan dan Pendaftaran Online diperbarui: biaya pemasangan, tagihan awal pascabayar, tanpa notifikasi tagihan ke pelanggan, dan info akun setelah lunas. Istilah Tagihan awal ditambahkan.
+
 ### vBelum dirilis — Tagihan awal pelanggan baru dan biaya pemasangan
 
 - Tambah Pelanggan: kolom biaya pemasangan (boleh 0). Pascabayar: tagihan awal hanya biaya pemasangan (tipe INSTALLATION); tanpa biaya pemasangan tidak ada tagihan awal, dan tagihan layanan pertama dibuat otomatis oleh cron bulan depan. Masa aktif tidak berubah. Prabayar tidak berubah.
@@ -1150,12 +1154,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Tombol Tandai lunas di daftar pelanggan PPPoE (web dan aplikasi admin) hanya mengubah tagihan menjadi lunas: masa berlaku tidak bertambah dan pelanggan tidak menerima konfirmasi. Kini memakai aturan yang sama dengan halaman Tagihan, kolektor, dan gateway: prabayar bertambah sesuai masa paket, pascabayar mengikuti tanggal tagih berikutnya atau tanggal bayar, tagihan ganti paket mengubah paket dan menjaga masa berlaku.
 - Konfirmasi lunas dikirim ke pelanggan (WhatsApp, email, notifikasi aplikasi) dan ke kolektor pelanggan itu.
-
-### vBelum dirilis — Tiket: kirim ke teknisi tertentu dan area gangguan
-
-- Kirim Tiket ke Teknisi: admin memilih area gangguan dan penerima (semua teknisi, teknisi di area itu, atau pilih manual). Tiket yang ditujukan ke teknisi tertentu hanya terlihat oleh mereka sampai diklaim.
-- Kelola Teknisi: area tugas perbaikan per teknisi.
-- Database: tabel baru `technician_areas`; kolom baru `areaId`, `areaName`, `targetTechnicianIds` (opsional) di `tickets`. Dibuat otomatis oleh updater (`prisma db push`).
 
 <!-- AUTO-CHANGELOG:END -->
 
