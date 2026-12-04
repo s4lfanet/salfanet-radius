@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { FileText, Download, Loader2 } from 'lucide-react';
+import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery } from '@/lib/api/hooks';
 import { EMPLOYEE_TYPE_LABEL, type AttendanceReportResponse, type EmployeeType } from '@/types/api/kepegawaian';
 
@@ -19,7 +20,7 @@ const cell = (v: string | number) => {
 export default function LaporanAbsensiPage() {
   const [month, setMonth] = useState(currentMonth());
   const [type, setType] = useState<'' | EmployeeType>('');
-  const { data, isLoading } = useApiQuery<AttendanceReportResponse>('/api/admin/attendance/report', {
+  const { data, isLoading, error: loadError, refetch } = useApiQuery<AttendanceReportResponse>('/api/admin/attendance/report', {
     params: { month, ...(type ? { type } : {}) },
     staleTime: 15000,
   });
@@ -38,11 +39,13 @@ export default function LaporanAbsensiPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <FileText className="w-5 h-5 text-primary" />
-          <h1 className="text-lg font-bold text-foreground">Laporan Absensi</h1>
+    <div className="max-w-7xl mx-auto space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><FileText className="h-5 w-5" /></span> Laporan Absensi
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Rekap kehadiran per karyawan dalam satu bulan: hadir, terlambat, izin, sakit, alpa.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className={inputCls} aria-label="Bulan" />
@@ -55,6 +58,8 @@ export default function LaporanAbsensiPage() {
           </button>
         </div>
       </div>
+
+      <LoadError error={loadError} onRetry={() => refetch()} />
 
       <div className="bg-card border border-border rounded-xl overflow-x-auto">
         {isLoading ? (

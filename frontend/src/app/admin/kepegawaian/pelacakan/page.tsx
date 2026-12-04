@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LocateFixed, MapPinned, RefreshCw, Loader2, BatteryLow, Coffee, WifiOff, Wifi } from 'lucide-react';
+import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery } from '@/lib/api/hooks';
 import {
   EMPLOYEE_TYPE_LABEL,
@@ -31,7 +32,7 @@ const STATUS_UI = {
 const inputCls = 'px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-foreground';
 
 export default function PelacakanPage() {
-  const { data, isLoading: loading, refetch, isFetching } = useApiQuery<{ people: LivePerson[]; staleMinutes: number }>(
+  const { data, isLoading: loading, error: loadError, refetch, isFetching } = useApiQuery<{ people: LivePerson[]; staleMinutes: number }>(
     '/api/admin/tracking/live',
     { refetchInterval: 30000, staleTime: 10000 },
   );
@@ -94,6 +95,7 @@ export default function PelacakanPage() {
           <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
         </button>
       </div>
+      <LoadError error={loadError} onRetry={() => refetch()} />
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 font-semibold">{counts.online} online</span>
