@@ -2435,3 +2435,9 @@ body {
  outline: 2px solid var(--ring);
  outline-offset: 2px;
 }
+
+/* Label terang di dalam latar brand solid (header login mobile, banner) harus tetap terang
+   di mode terang; aturan .text-blue-* di atas menggelapkannya demi latar putih. */
+:root:not(.dark) :is(.bg-primary, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-blue-600) :is(.text-blue-100, .text-blue-200, .text-blue-300) {
+ color: #dbeafe !important;
+}

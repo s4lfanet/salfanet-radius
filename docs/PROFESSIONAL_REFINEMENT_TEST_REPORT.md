@@ -25,3 +25,10 @@ Artinya perbaikan aturan di `globals.css` memang diperlukan, dan hasilnya benar.
 
 ## Build rilis
 Run 47582584640 (setelah PR #150): `shared_ui` dan kelima APK sukses, termasuk `flutter analyze`/test pada CI.
+
+## Uji visual halaman publik (Chrome headless, `next dev`)
+8 halaman publik (`/admin/login`, `/customer/login`, `/technician/login`, `/agent`, `/daftar`, `/isolated`, `/payment/success`, `/payment/pending`) di mode terang dan gelap, viewport 390x844: tanpa overflow horizontal dan tanpa error JS.
+
+Temuan dan perbaikan: label "Panel Admin" dan "Portal Teknisi" pada header brand mobile hampir tak terbaca di mode terang (aturan lama `.text-blue-200` di `globals.css` menggelapkannya menjadi `#2563eb` di atas latar biru). Ditambahkan aturan yang mempertahankan warna terang di dalam latar brand solid. Masalah ini sudah ada sebelum tahap 1.
+
+Belum diuji: halaman setelah login (admin, agen, teknisi, kolektor, pelanggan), karena butuh backend dan data.
