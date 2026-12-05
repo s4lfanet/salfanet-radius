@@ -150,7 +150,7 @@ class InfoRow extends StatelessWidget {
                 child: IconButton(
                   tooltip: 'Salin $label',
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints.tightFor(width: 44, height: 44),
+                  constraints: const BoxConstraints.tightFor(width: 48, height: 48),
                   iconSize: 16,
                   color: context.colors.onSurfaceVariant,
                   icon: const Icon(Icons.copy_rounded),

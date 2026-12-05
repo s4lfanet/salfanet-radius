@@ -20,3 +20,14 @@ Lihat `PROFESSIONAL_REFINEMENT_PLAN.md`. Hasil uji ada di `PROFESSIONAL_REFINEME
 
 ## Kesiapan merge
 Menunggu CI dan tinjauan visual Anda di mode terang dan gelap.
+
+## Tahap 2 sampai 4 (PR #148, #149, dan PR ini)
+- Komentar yang mengulang kode: 1107 dihapus. Teks UI: 9 diringkas. File tak terpakai: 10 dihapus.
+- Aksesibilitas web: 103 tombol hanya-ikon diberi `aria-label` (Bahasa Indonesia, dari jenis ikon); fokus keyboard default untuk tombol, tautan, dan elemen `tabindex` (`:where()`, specificity nol). Reduced motion sudah ada di `globals.css`.
+- Aksesibilitas APK: target sentuh tombol ikon pada `detail.dart` 44 menjadi 48dp (admin, agen, kolektor); satu `IconButton` compact di agen dikembalikan ke ukuran standar. Versi: admin 1.0.63, agen 1.4.13, kolektor 1.5.4.
+
+## Belum dikerjakan dan alasannya
+- Token warna (±490 hex): sebagian besar ada di konfigurasi chart, peta, dan style inline. `globals.css` punya override mode terang per kelas palet, jadi penggantian otomatis bisa mengubah tampilan. Perlu dilihat per halaman.
+- Kartu bersarang, stat card tidak simetris, header tinggi: tidak bisa dideteksi dari kode secara andal; perlu tinjauan visual.
+- Hapus 8 dependency frontend: menunggu `pnpm remove` di lingkungan dengan akses CDN. `cross-env` dipakai script build, jangan dihapus.
+- Flutter analyze/test/build: berjalan di CI saat build rilis.
