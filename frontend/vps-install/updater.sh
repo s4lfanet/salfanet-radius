@@ -397,6 +397,8 @@ if [ -n "$USE_BRANCH" ]; then
     fi
     # Add any permission keys that are new in this release (never removes or resets).
     (cd "$APP_DIR/backend" && npx --yes tsx prisma/seeds/sync-permissions.ts) || echo "Permission sync failed (continuing)"
+    # Add/upgrade the built-in isolation templates (admin-edited ones are kept).
+    (cd "$APP_DIR/backend" && npx --yes tsx prisma/seeds/sync-isolation-templates.ts) || echo "Isolation template sync failed (continuing)"
     restore_genieacs_data
     apply_sql_migrations || true
     # Migrate legacy admin_user -> admin_users if needed and ensure
