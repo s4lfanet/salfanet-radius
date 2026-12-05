@@ -4,7 +4,8 @@
 |---|---|---|---|
 | 1 | #130 | Palet Azure Ocean, tema, Beranda, komponen bersama | Merge, build 1.4.0 |
 | 2 | #131 | Menu, Pelanggan, Tiket berbasis kartu | Merge, build 1.5.0 |
-| 3 | (PR ini) | Kasbon, Riwayat, Notifikasi, Akun, GenieACS, Jaringan, ONT sebagai kartu; widget test; dokumen | Menunggu review |
+| 3 | #132 | Kartu di semua daftar, widget test, dokumen | Merge, build 1.6.0 |
+| 4 | (PR ini) | Absen (panel ikon, status pelacakan), Profil | Menunggu review |
 
 ## Belum dikerjakan
 - Penataan ulang tata letak layar Absen, detail tiket, Daftar Pelanggan Baru, Profil, dan Login (sudah ikut tema baru).
