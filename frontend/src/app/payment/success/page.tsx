@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { CheckCircle2, Download, ArrowRight, Loader2, Calendar, User, CreditCard, Wallet } from 'lucide-react';
+import { CheckCircle2, Download, ArrowRight, Loader2, Calendar, User, CreditCard, Wallet, AlertCircle } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatWIB } from '@/lib/timezone';
@@ -165,9 +165,9 @@ function PaymentSuccessContent() {
     <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
       <div className="relative z-10 max-w-sm w-full bg-muted/80 rounded-2xl border border-red-500/50 p-6 text-center ">
         <div className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-3 border border-red-500/50">
-          <span className="text-xl"></span>
+          <AlertCircle className="w-6 h-6 text-red-500" aria-hidden="true" />
         </div>
-        <h1 className="text-base font-bold text-white mb-1">Oops!</h1>
+        <h1 className="text-base font-bold text-white mb-1">Pembayaran tidak dapat dimuat</h1>
         <p className="text-xs text-muted-foreground/70 mb-4">{error || t('payment.dataNotFound')}</p>
         <button onClick={() => router.push('/')} className="px-6 py-2.5 text-xs font-bold bg-primary text-white rounded-xl ">{t('common.back')}</button>
       </div>
@@ -182,7 +182,6 @@ function PaymentSuccessContent() {
         <div className="max-w-md mx-auto space-y-4 relative z-10">
           <div className="text-center">
             <div className="inline-block relative mb-4">
-              <div className="absolute inset-0 bg-green-500/30 rounded-full animate-ping"></div>
               <div className="relative w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto ">
                 <CheckCircle2 className="w-10 h-10 text-white " />
               </div>
@@ -260,7 +259,6 @@ function PaymentSuccessContent() {
       <div className="max-w-md mx-auto space-y-4 relative z-10">
         <div className="text-center">
           <div className="inline-block relative mb-4">
-            <div className="absolute inset-0 bg-green-500/30 rounded-full animate-ping"></div>
             <div className="relative w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto ">
               <CheckCircle2 className="w-10 h-10 text-white " />
             </div>

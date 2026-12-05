@@ -356,8 +356,6 @@ export default function CustomerLoginPage() {
 
       {/* ── Right Panel: Brand Info ── */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-cyan-100/60 dark:bg-cyan-900/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-56 h-56 bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">
