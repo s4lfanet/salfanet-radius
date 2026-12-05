@@ -78,7 +78,6 @@ export function usePushNotification(role: PushRole = 'customer', extraBody?: Rec
   const extraBodyKey = extraBody ? JSON.stringify(extraBody) : '';
   const config = useMemo(
     () => ({ ...ROLE_CONFIGS[role], extraBody: { ...ROLE_CONFIGS[role].extraBody, ...(extraBodyKey ? JSON.parse(extraBodyKey) : {}) } }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [role, extraBodyKey]
   );
 

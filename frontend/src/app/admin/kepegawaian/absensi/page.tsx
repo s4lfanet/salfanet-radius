@@ -14,7 +14,6 @@ import {
   type AttendanceListResponse,
   type AttendanceRow,
   type AttendanceStatus,
-  type EmployeeListResponse,
   type EmployeeType,
   type MissingAttendance,
 } from '@/types/api/kepegawaian';
@@ -69,7 +68,6 @@ export default function AbsensiPage() {
 
   const qs = `from=${from}&to=${to}${type !== 'ALL' ? `&type=${type}` : ''}`;
   const { data, isLoading: loading, error } = useApiQuery<AttendanceListResponse>(`/api/admin/attendance?${qs}`, { staleTime: 15000 });
-  const { data: empData } = useApiQuery<EmployeeListResponse>('/api/admin/employees', { staleTime: 60000 });
   const rows = useMemo(
     () => (data?.attendance || []).filter((r) => !onlyFlagged || (r.flags && r.flags.length > 0)),
     [data, onlyFlagged],

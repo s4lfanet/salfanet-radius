@@ -267,9 +267,8 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
             <option value="access">Set as PVID</option>
           </select>
           <button onClick={() => {
-              vlanMode === 'access'
-                ? doAction('setPvid', { vlanId: newVlanId })
-                : doAction('addVlan', { vlanId: newVlanId, mode: 'tag' });
+              if (vlanMode === 'access') doAction('setPvid', { vlanId: newVlanId });
+              else doAction('addVlan', { vlanId: newVlanId, mode: 'tag' });
               setNewVlanId('');
             }}
             disabled={!newVlanId || actionLoading}
