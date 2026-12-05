@@ -49,7 +49,7 @@ function PaymentFailedContent() {
         <div className="text-center">
           <div className="inline-block relative mb-4">
             <div className="absolute inset-0 bg-red-500/30 rounded-full animate-pulse"></div>
-            <div className="relative w-20 h-20 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto ">
+            <div className="relative w-20 h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto ">
               <XCircle className="w-10 h-10 text-white " />
             </div>
           </div>
@@ -101,7 +101,7 @@ function PaymentFailedContent() {
             <Home className="w-4 h-4 text-cyber-pink" />{t('common.back')}
           </button>
           {token && (
-            <button onClick={() => router.push(`/pay/${token}`)} className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold text-white bg-gradient-to-r from-red-500 to-pink-500 rounded-xl ">
+            <button onClick={() => router.push(`/pay/${token}`)} className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold text-white bg-red-500 rounded-xl ">
               <RefreshCw className="w-4 h-4" />{t('payment.tryAgain')}
             </button>
           )}

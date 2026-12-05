@@ -380,7 +380,7 @@ export default function EmailSettingsPage() {
         {/* Header */}
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Mail className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Mail className="h-5 w-5" /></span>
             {t('emailSettings.title')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -428,7 +428,7 @@ export default function EmailSettingsPage() {
         {activeTab === 'settings' ? (
           <>
             {/* Tutorial Section */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg border border-primary/30">
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-primary/30">
               <button
                 onClick={() => setShowTutorial(!showTutorial)}
                 className="w-full px-4 py-3 flex items-center justify-between text-left"
@@ -976,7 +976,7 @@ function TemplatesTab({
       {/* Preview Modal */}
       {showPreview && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" onClick={() => setShowPreview(false)}>
-          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-[calc(100%-2rem)] sm:max-w-4xl w-full max-h-[90vh] flex flex-col border border-border" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-4xl w-full max-h-[90vh] flex flex-col border border-border" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
               <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 <Eye className="w-5 h-5" />
@@ -1424,7 +1424,7 @@ function HistoryTab() {
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setViewingEmail(null)}>
         <div className="bg-card border border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-3xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
-            <h2 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 truncate pr-4">{viewingEmail.subject}</h2>
+            <h2 className="text-lg font-bold text-foreground truncate pr-4">{viewingEmail.subject}</h2>
             <button onClick={() => setViewingEmail(null)} className="text-muted-foreground hover:text-foreground transition-colors"><X className="w-5 h-5" /></button>
           </div>
           <div className="min-h-0 p-5 overflow-y-auto overscroll-contain flex-1 space-y-3 text-sm">

@@ -159,7 +159,7 @@ export default function OLTMonitoringPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Activity className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Activity className="h-5 w-5" /></span>
             OLT Monitoring
           </h1>
           <p className="text-xs text-muted-foreground">
@@ -370,7 +370,7 @@ export default function OLTMonitoringPage() {
                     {olt.unresolvedAlerts > 0 && (
                       <Link href="/admin/olt/alerts">
                         <span className="px-1.5 py-0.5 text-[11px] bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 rounded font-bold cursor-pointer hover:bg-red-200">
-                          {olt.unresolvedAlerts}⚠
+                          {olt.unresolvedAlerts}
                         </span>
                       </Link>
                     )}

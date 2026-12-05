@@ -576,8 +576,8 @@ export default function RouterPage() {
 
           {/* Router List */}
           {routers.length === 0 ? (
-            <div className="ao-card rounded-3xl border-2 border-dashed border-border p-16 text-center">
-              <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-brand-500/20 rounded-2xl flex items-center justify-center">
+            <div className="ao-card rounded-2xl border-2 border-dashed border-border p-16 text-center">
+              <div className="w-20 h-20 mx-auto mb-6 bg-primary/20 rounded-2xl flex items-center justify-center">
                 <Server className="w-10 h-10 text-primary" />
               </div>
               <h3 className="text-lg sm:text-2xl font-bold text-foreground mb-3">{t('network.noRoutersYet')}</h3>
@@ -586,7 +586,7 @@ export default function RouterPage() {
               </p>
               <button
                 onClick={() => { setEditingRouter(null); resetForm(); setShowModal(true) }}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-brand-500 text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstRouter')}
@@ -605,7 +605,7 @@ export default function RouterPage() {
                     <div className="p-6 border-b border-border">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
-                          <div className="p-3 bg-gradient-to-br from-primary/30 to-brand-500/30 rounded-xl group-hover:from-primary/40 group-hover:to-brand-500/40 transition-colors flex items-center justify-center">
+                          <div className="p-3 bg-primary/30 rounded-xl group-hover:bg-primary/40 transition-colors flex items-center justify-center">
                             <Server className="w-7 h-7 text-brand-500" />
                           </div>
                           <div>
@@ -759,7 +759,7 @@ export default function RouterPage() {
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
+                <div className="p-2 bg-brand-500 rounded-lg flex items-center justify-center">
                   <Server className="w-5 h-5 text-white" />
                 </div>
                 <h2 className="text-xl font-bold text-foreground">
@@ -999,7 +999,7 @@ export default function RouterPage() {
                         type="button"
                         onClick={handleTestConnection}
                         disabled={testing}
-                        className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-lg transition disabled:opacity-50 text-sm"
+                        className="flex items-center gap-2 px-4 py-2 bg-brand-500 text-black font-bold rounded-lg transition disabled:opacity-50 text-sm"
                       >
                         {testing ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
                         {testing ? t('network.testing') : t('common.test')}
@@ -1033,7 +1033,7 @@ export default function RouterPage() {
                   <button
                     type="submit"
                     disabled={creating}
-                    className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition disabled:opacity-50"
+                    className="flex-1 px-4 py-3 bg-brand-500 text-black font-bold rounded-xl transition disabled:opacity-50"
                   >
                     {creating ? t('common.saving') : (editingRouter ? t('network.updateRouter') : t('network.addRouter'))}
                   </button>

@@ -265,7 +265,7 @@ export default function TicketCategoriesPage() {
           </div>
           <div className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-red-400/50 transition">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.networkConnection')}</p>
-            <p className="text-lg sm:text-2xl font-bold text-red-500 dark:text-red-400 dark:drop-shadow-md shadow-red-500/40">{stats.network}</p>
+            <p className="text-lg sm:text-2xl font-bold text-red-500 dark:text-red-400 dark:drop-shadow-md ">{stats.network}</p>
           </div>
           <div className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-green-500/50 transition">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.installationTechnical')}</p>

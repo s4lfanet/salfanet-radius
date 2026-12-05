@@ -135,7 +135,7 @@ export function SimpleModal({
                     // Border with glow
                     'border border-border',
                     // Shadow glow effect
-                    'shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]',
+                    'shadow-lg',
                     className
                 )}
                 onClick={(e) => e.stopPropagation()}
@@ -296,7 +296,7 @@ export function ModalButton({
     ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'success' }) {
     const variants = {
-        primary: 'ao-gradient-primary text-white font-semibold shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] hover:brightness-110',
+        primary: 'ao-gradient-primary text-white font-semibold shadow-sm hover:brightness-110',
         secondary: 'bg-card border border-border text-foreground hover:border-primary/40 hover:text-primary',
         danger: 'bg-destructive text-white font-semibold hover:bg-destructive/90',
         success: 'bg-emerald-600 text-white font-semibold hover:bg-emerald-700',

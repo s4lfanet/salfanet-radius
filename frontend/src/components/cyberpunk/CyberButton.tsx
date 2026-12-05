@@ -16,7 +16,7 @@ const cyberButtonVariants = cva(
           'bg-primary text-primary-foreground',
           'border border-primary',
           'shadow-sm',
-          'hover:bg-primary/90 hover:border-primary/90 hover:shadow-md hover:shadow-primary/20',
+          'hover:bg-primary/90 hover:border-primary/90 hover:shadow-md ',
           'active:scale-[0.98]',
         ].join(' '),
 
@@ -25,7 +25,7 @@ const cyberButtonVariants = cva(
           'bg-primary text-primary-foreground',
           'border border-primary',
           'shadow-sm',
-          'hover:bg-primary/90 hover:border-primary/90 hover:shadow-md hover:shadow-primary/20',
+          'hover:bg-primary/90 hover:border-primary/90 hover:shadow-md ',
           'active:scale-[0.98]',
         ].join(' '),
 
@@ -34,7 +34,7 @@ const cyberButtonVariants = cva(
           'bg-primary text-primary-foreground',
           'border border-primary',
           'shadow-sm',
-          'hover:bg-primary/90 hover:border-primary/90 hover:shadow-md hover:shadow-primary/20',
+          'hover:bg-primary/90 hover:border-primary/90 hover:shadow-md ',
           'active:scale-[0.98]',
         ].join(' '),
 
@@ -43,7 +43,7 @@ const cyberButtonVariants = cva(
           'bg-primary text-primary-foreground',
           'border border-primary',
           'shadow-sm',
-          'hover:bg-primary/90 hover:shadow-md hover:shadow-primary/20',
+          'hover:bg-primary/90 hover:shadow-md ',
           'active:scale-[0.98]',
         ].join(' '),
 

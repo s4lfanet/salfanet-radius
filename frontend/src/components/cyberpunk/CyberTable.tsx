@@ -13,12 +13,12 @@ const CyberTable = React.forwardRef<HTMLDivElement, CyberTableProps>(
     const variantStyles = {
       default: cn(
         'border border-border rounded-2xl overflow-hidden shadow-[var(--ao-shadow-sm)]',
-        'shadow-md shadow-brand-500/10',
+        'shadow-md ',
         'bg-card ao-table'
       ),
       neon: cn(
         'border border-border rounded-2xl overflow-hidden shadow-[var(--ao-shadow-sm)]',
-        'shadow-lg shadow-brand-500/15',
+        'shadow-lg ',
         'bg-card ao-table'
       ),
       glass: cn(

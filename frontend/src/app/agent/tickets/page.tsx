@@ -271,7 +271,7 @@ export default function AgentTicketsPage() {
           </button>
           <button
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-primary to-cyan-600 text-white shadow-sm hover:shadow-md transition"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-primary text-white shadow-sm hover:shadow-md transition"
           >
             <Plus className="w-3.5 h-3.5" />
             Buat Tiket
@@ -395,7 +395,7 @@ export default function AgentTicketsPage() {
             <button
               onClick={handleCreate}
               disabled={creating}
-              className="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-primary to-cyan-600 text-white disabled:opacity-60 shadow-sm transition"
+              className="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-xl bg-primary text-white disabled:opacity-60 shadow-sm transition"
             >
               {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
               {creating ? 'Mengirim...' : 'Kirim Tiket'}
@@ -493,7 +493,7 @@ export default function AgentTicketsPage() {
                         <div key={msg.id} className={`flex gap-2.5 ${isAgent ? 'flex-row-reverse' : 'flex-row'}`}>
                           <div className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold ${
                             isAgent
-                              ? 'bg-gradient-to-br from-primary to-cyan-600 text-white'
+                              ? 'bg-primary text-white'
                               : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-white'
                           }`}>
                             {msg.senderName.charAt(0).toUpperCase()}
@@ -528,7 +528,7 @@ export default function AgentTicketsPage() {
                       <button
                         onClick={() => handleReply(ticket.id)}
                         disabled={sendingReply === ticket.id || !replyText[ticket.id]?.trim()}
-                        className="flex items-center gap-1 px-3 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-primary to-cyan-600 text-white disabled:opacity-50 transition"
+                        className="flex items-center gap-1 px-3 py-2 text-xs font-bold rounded-xl bg-primary text-white disabled:opacity-50 transition"
                       >
                         {sendingReply === ticket.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                       </button>

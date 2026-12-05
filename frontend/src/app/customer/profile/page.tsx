@@ -130,7 +130,7 @@ export default function CustomerProfilePage() {
   return (
     <div className="p-3 lg:p-6 space-y-3 w-full">
       {/* Profile Header */}
-      <CyberCard className="p-6 bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/40 dark: shadow-sm">
+      <CyberCard className="p-6 bg-primary/20 border border-primary/40 dark: shadow-sm">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-full bg-primary/30 border border-primary flex items-center justify-center ">
             <User size={32} className="text-primary" />

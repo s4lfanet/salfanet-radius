@@ -63,13 +63,13 @@ export default function EVoucherPaymentPage() {
   };
 
   if (loading) return (
-    <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
+    <div className="min-h-dvh bg-gray-50 flex items-center justify-center">
       <div className="text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-teal-600 mb-2" /><p className="text-xs text-muted-foreground">Loading...</p></div>
     </div>
   );
 
   if (error || !order) return (
-    <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-gray-50 flex items-center justify-center p-4">
       <div className="bg-card rounded-xl shadow-lg p-6 max-w-sm w-full text-center">
         <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-3" />
         <h2 className="text-base font-bold text-foreground mb-1">Order Tidak Ditemukan</h2>
@@ -79,7 +79,7 @@ export default function EVoucherPaymentPage() {
   );
 
   if (order.status === 'EXPIRED' || order.status === 'CANCELLED') return (
-    <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-gray-50 flex items-center justify-center p-4">
       <div className="bg-card rounded-xl shadow-lg p-6 max-w-sm w-full text-center">
         <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-3" />
         <h2 className="text-base font-bold text-foreground mb-1">
@@ -96,7 +96,7 @@ export default function EVoucherPaymentPage() {
   );
 
   if (order.status === 'PAID' && order.vouchers.length > 0) return (
-    <div className="min-h-dvh bg-gradient-to-br from-green-50 to-teal-50 dark:from-gray-900 dark:to-gray-800 p-4">
+    <div className="min-h-dvh bg-green-50 p-4">
       <div className="max-w-md mx-auto py-6">
         <div className="bg-card rounded-xl shadow-lg p-5">
           <div className="text-center mb-5">
@@ -106,7 +106,7 @@ export default function EVoucherPaymentPage() {
           </div>
           <div className="space-y-2 mb-4">
             {order.vouchers.map((voucher, idx) => (
-              <div key={idx} className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-3 text-center">
+              <div key={idx} className="bg-teal-50 dark:bg-teal-900/20 rounded-lg p-3 text-center">
                 <p className="text-[11px] text-gray-500 mb-1">Kode Voucher #{idx + 1}</p>
                 <p className="text-xl font-bold font-mono text-teal-600 dark:text-teal-400 tracking-wider">{voucher.code}</p>
               </div>
@@ -120,17 +120,17 @@ export default function EVoucherPaymentPage() {
               <div className="flex items-center gap-1.5"><CheckCircle className="w-3 h-3 text-green-500 flex-shrink-0" /><span>Klik login dan nikmati internet!</span></div>
             </div>
           </div>
-          <button onClick={() => router.push('/evoucher')} className="w-full px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 rounded-lg">Beli Voucher Lagi</button>
+          <button onClick={() => router.push('/evoucher')} className="w-full px-4 py-2 text-xs font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg">Beli Voucher Lagi</button>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 py-6 px-4">
+    <div className="min-h-dvh bg-gray-50 py-6 px-4">
       <div className="max-w-md mx-auto space-y-4">
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-teal-600 to-cyan-600 rounded-full mb-2"><Wifi className="w-4 h-4 text-white" /><span className="text-xs font-medium text-white">Pembayaran Voucher</span></div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-teal-600 rounded-full mb-2"><Wifi className="w-4 h-4 text-white" /><span className="text-xs font-medium text-white">Pembayaran Voucher</span></div>
         </div>
         <div className="bg-card rounded-xl shadow-lg p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3">Detail Pesanan</h2>
@@ -147,7 +147,7 @@ export default function EVoucherPaymentPage() {
             {paymentGateways.length === 0 ? <div className="text-center py-6"><Wifi className="w-10 h-10 text-gray-400 mx-auto mb-2" /><p className="text-xs text-gray-500">Tidak tersedia</p></div> : (
               <div className="space-y-2">{paymentGateways.map((gateway) => (
                 <button key={gateway.id} onClick={() => handlePayment(gateway.provider)} disabled={processing} className="w-full flex items-center justify-between p-3 border border-border rounded-lg hover:border-teal-500 dark:hover:border-teal-500 hover:bg-muted transition disabled:opacity-50">
-                  <div className="flex items-center gap-2.5"><div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-lg flex items-center justify-center"><CreditCard className="w-4 h-4 text-white" /></div><span className="text-xs font-semibold text-foreground">{gateway.name}</span></div>
+                  <div className="flex items-center gap-2.5"><div className="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center"><CreditCard className="w-4 h-4 text-white" /></div><span className="text-xs font-semibold text-foreground">{gateway.name}</span></div>
                   {processing ? <Loader2 className="w-4 h-4 animate-spin text-gray-400" /> : <span className="text-[11px] text-gray-500">Bayar →</span>}
                 </button>
               ))}</div>

@@ -5,7 +5,7 @@ import { ScopeFilter, scopeQuery, type ScopeValue } from '@/components/collector
 import { PageHeader, StatusPill, LoadingState, ErrorState, EmptyState, chipClass, ui, fmtRp, toneText } from '@/components/collector/ui';
 import { apiAdmin, ApiError } from '@/lib/api/client';
 import { formatWIB } from '@/lib/timezone';
-import { showError, showSuccess, showWarning } from '@/lib/sweetalert';
+import { showError, showWarning } from '@/lib/sweetalert';
 import { cn } from '@/lib/utils';
 import { Search, ChevronDown, X, Loader2, Wallet, Upload, Phone, CheckCircle } from 'lucide-react';
 

@@ -379,7 +379,7 @@ ${firewallNatScript}
         {/* Header */}
         <div className="mb-4">
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-1.5 tracking-tight flex items-center gap-3">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Server className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
             {t('isolation.mikrotikTitle')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
@@ -402,7 +402,7 @@ ${firewallNatScript}
 
         {/* IMPORTANT WARNING BOX - only shown when server IP is not explicitly configured */}
         {!settings.isolationServerIp && (
-        <div className="bg-gradient-to-r from-red-500/10 to-pink-500/10 border border-red-500/50 rounded-lg p-4 mb-4">
+        <div className="bg-red-500/10 border border-red-500/50 rounded-lg p-4 mb-4">
           <div className="flex items-start gap-3">
             <AlertCircle className="w-6 h-6 text-cyber-pink flex-shrink-0 mt-0.5" />
             <div className="flex-1">

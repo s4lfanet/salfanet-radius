@@ -308,7 +308,7 @@ export default function SessionsPage() {
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowDateRangeModal(false)}>
         <div className="bg-card border border-border rounded-lg w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-4 border-b border-border">
-            <h2 className="text-base font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">{t('sessions.exportHistory')}</h2>
+            <h2 className="text-base font-bold text-foreground">{t('sessions.exportHistory')}</h2>
             <button onClick={() => setShowDateRangeModal(false)} className="text-muted-foreground hover:text-foreground text-xl">&times;</button>
           </div>
           <div className="p-4 space-y-3">
@@ -335,7 +335,7 @@ export default function SessionsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Activity className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Activity className="h-5 w-5" /></span>
             {t('sessions.title')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('sessions.subtitle')}</p>
@@ -400,7 +400,7 @@ export default function SessionsPage() {
 
       {/* All-Time Stats */}
       {allTimeStats && (
-        <div className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 p-3 rounded-lg border border-teal-200 dark:border-teal-800">
+        <div className="bg-teal-50 dark:bg-teal-900/20 p-3 rounded-lg border border-teal-200 dark:border-teal-800">
           <h2 className="text-xs font-semibold text-foreground mb-2 flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 text-primary" />
             {t('sessions.allTimeStatistics')}

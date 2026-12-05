@@ -74,7 +74,7 @@ function TwoFactorForm() {
       <div className="w-full max-w-sm relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-primary to-brand-500 rounded-2xl mb-5  border border-border">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-primary rounded-2xl mb-5 border border-border">
             <Smartphone className="w-10 h-10 text-foreground" />
           </div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
@@ -86,7 +86,7 @@ function TwoFactorForm() {
         </div>
 
         {/* 2FA Form */}
-        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/80 dark:to-slate-900/80 rounded-3xl border border-border dark:border-border shadow-xl dark: p-8">
+        <div className="bg-card dark:bg-slate-900/60 rounded-2xl border border-border dark:border-border shadow-lg dark: p-8">
           {/* Info box */}
           <div className="mb-6 p-4 bg-primary/10 dark:bg-brand-500/10 border border-primary/30 dark:border-brand-500/30 rounded-xl">
             <div className="flex items-start gap-3">

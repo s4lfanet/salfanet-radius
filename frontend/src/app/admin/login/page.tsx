@@ -207,7 +207,7 @@ function LoginForm() {
         </div>
       </div>
       {/* ── Left Panel: Login Form ── */}
-      <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-xl px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0">
+      <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-lg px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0">
         <div className="w-full max-w-[320px]">
 
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={step === 'twoFactor' ? Smartphone : Shield} />
@@ -368,8 +368,6 @@ function LoginForm() {
       {/* ── Right Panel: Brand Info ── */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8 relative overflow-hidden">
         {/* Decorative blobs */}
-        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-56 h-56 bg-indigo-100/50 dark:bg-indigo-900/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           {/* Portal label */}
@@ -380,7 +378,7 @@ function LoginForm() {
           <h1 className="text-[1.375rem] sm:text-2xl font-extrabold leading-tight mb-2 text-foreground tracking-tight">
             {companyName}
           </h1>
-          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-[#465fff] to-[#6366f1]" />
+          <div className="mb-4 h-1.5 w-28 rounded-full bg-primary" />
           <p className="text-base text-muted-foreground mb-6 leading-relaxed">
             Solusi manajemen Billing ISP terlengkap. Kelola ribuan pelanggan MikroTik secara otomatis, aman, dan efisien dalam satu dashboard.
           </p>

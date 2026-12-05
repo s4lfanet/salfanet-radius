@@ -125,7 +125,7 @@ export function JointClosureDiagram({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="border border-border rounded bg-gradient-to-b from-gray-50 to-white dark:from-gray-700 dark:to-gray-800"
+        className="border border-border rounded bg-gray-50 dark:bg-gray-800"
       >
         <defs>
           {/* Gradient for JC box */}

@@ -162,7 +162,7 @@ export default function AdminOntRemovalTasksPage() {
     <div className="p-4 lg:p-6 space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Unplug className="h-5 w-5" /></span>
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Unplug className="h-5 w-5" /></span>
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Tugas Cabut ONT</h1>
             <p className="text-xs text-muted-foreground">{filtered.length} tugas</p>

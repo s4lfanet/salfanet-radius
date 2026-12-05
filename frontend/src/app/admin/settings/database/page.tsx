@@ -150,7 +150,8 @@ export default function DatabaseSettingsPage() {
   const toggleSelect = (id: string) => {
     setSelectedIds(prev => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
@@ -225,7 +226,7 @@ export default function DatabaseSettingsPage() {
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
         <div className="relative z-10 text-center">
           <Shield className="w-16 h-16 text-red-600 dark:text-red-400 mx-auto mb-4" />
-          <h2 className="text-xl sm:text-2xl font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500 mb-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
             Access Denied
           </h2>
           <p className="text-muted-foreground">
@@ -250,7 +251,7 @@ export default function DatabaseSettingsPage() {
         {/* Header */}
       <div>
         <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Database className="h-5 w-5" /></span>
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Database className="h-5 w-5" /></span>
           Database Management
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1">

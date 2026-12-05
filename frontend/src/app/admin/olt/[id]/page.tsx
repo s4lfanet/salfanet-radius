@@ -267,9 +267,8 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
             <option value="access">Set as PVID</option>
           </select>
           <button onClick={() => {
-              vlanMode === 'access'
-                ? doAction('setPvid', { vlanId: newVlanId })
-                : doAction('addVlan', { vlanId: newVlanId, mode: 'tag' });
+              if (vlanMode === 'access') doAction('setPvid', { vlanId: newVlanId });
+              else doAction('addVlan', { vlanId: newVlanId, mode: 'tag' });
               setNewVlanId('');
             }}
             disabled={!newVlanId || actionLoading}
@@ -331,7 +330,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
   const TABS = ['status', 'vlan', 'config', 'optical'] as const;
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4" style={{ background: 'rgba(2,6,23,0.72)' }}>
-      <div className="w-full max-w-2xl rounded-xl shadow-2xl bg-white dark:bg-slate-950 border border-border max-h-[92vh] overflow-hidden">
+      <div className="w-full max-w-2xl rounded-xl shadow-lg bg-white dark:bg-slate-950 border border-border max-h-[92vh] overflow-hidden">
         <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-border">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
@@ -690,7 +689,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
         )}
 
         {/* ── Main rack panel ── */}
-        <div className="rounded-xl overflow-hidden shadow-xl bg-white dark:bg-slate-950 border border-border">
+        <div className="rounded-xl overflow-hidden shadow-lg bg-white dark:bg-slate-950 border border-border">
 
           {/* Header */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 sm:px-5 py-3 border-b border-border">
@@ -1135,7 +1134,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-md mx-4 overflow-hidden max-h-[90dvh] flex flex-col border border-border">
+      <div className="bg-card rounded-[20px] shadow-lg w-full max-w-md mx-4 overflow-hidden max-h-[90dvh] flex flex-col border border-border">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border bg-green-50 dark:bg-green-950 flex-shrink-0">
           <div>
@@ -1709,7 +1708,7 @@ function ONUDetailModal({ oltId, onu, vendor, onClose }: { oltId: string; onu: O
         aria-modal="true"
         aria-labelledby="onu-detail-title"
         onClick={(e) => e.stopPropagation()}
-        className="bg-card text-foreground w-full sm:max-w-3xl max-h-[92dvh] sm:max-h-[90vh] sm:rounded-xl rounded-t-xl border border-border shadow-xl flex flex-col overflow-hidden"
+        className="bg-card text-foreground w-full sm:max-w-3xl max-h-[92dvh] sm:max-h-[90vh] sm:rounded-xl rounded-t-xl border border-border shadow-lg flex flex-col overflow-hidden"
       >
         <header className="flex shrink-0 items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-border">
           <div className="min-w-0">
@@ -1948,7 +1947,7 @@ function ONUAssignModal({ oltId, onu, onClose, onSuccess }: { oltId: string; onu
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-lg overflow-hidden border border-border">
+      <div className="bg-card rounded-[20px] shadow-lg w-full max-w-lg overflow-hidden border border-border">
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border">
           <div>
             <h2 className="font-semibold text-foreground flex items-center gap-2"><UserPlus className="h-4 w-4 text-indigo-500" /> Assign Customer</h2>
@@ -3319,7 +3318,7 @@ function ONUConfigEditModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(2,6,23,0.72)' }}>
-      <div className="w-full max-w-md rounded-xl shadow-2xl bg-white dark:bg-slate-950 border border-border max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-md rounded-xl shadow-lg bg-white dark:bg-slate-950 border border-border max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
           <div className="flex items-center gap-2">
             <Settings className="h-4 w-4 text-cyan-500" />
@@ -3330,7 +3329,7 @@ function ONUConfigEditModal({
         <div className="p-5 space-y-4">
           {!isZTE && (
             <div className="text-xs p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-400">
-              ⚠ Edit config ONU saat ini hanya didukung untuk OLT ZTE. Vendor terdeteksi: {vendor ?? 'unknown'}.
+              Edit config ONU saat ini hanya didukung untuk OLT ZTE. Vendor terdeteksi: {vendor ?? 'unknown'}.
             </div>
           )}
           <div className="space-y-1.5">

@@ -234,7 +234,7 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
       >
         <Bell className="h-5 w-5 text-foreground dark:text-cyber-lavender" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 bg-gradient-to-r from-cyber-red to-[#ff44cc] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center ">
+          <span className="absolute -top-1 -right-1 bg-brand-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center ">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -242,7 +242,7 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
 
       {isOpen && (
         <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 md:w-96 bg-card border border-purple-200 dark:border-cyber-cyan/50 rounded-2xl  z-[9999] overflow-hidden">
-          <div className="px-4 py-3 bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-cyber-purple/20 dark:to-cyber-cyan/20 border-b border-purple-200 dark:border-cyber-cyan/30 flex items-center justify-between">
+          <div className="px-4 py-3 bg-cyan-50 dark:bg-brand-500 border-b border-purple-200 dark:border-cyber-cyan/30 flex items-center justify-between">
             <h3 className="text-base font-bold text-foreground">Notifikasi</h3>
             {notifications.length > 0 && (
               <button
@@ -267,7 +267,7 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
                   <div
                     key={notification.id}
                     className={`p-4 hover:bg-purple-50 dark:hover:bg-cyber-purple/10 transition ${
-                      !notification.isRead ? 'bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-cyber-purple/15 dark:to-cyber-cyan/15 border-l-4 border-purple-400 dark:border-cyber-cyan' : 'bg-card'
+                      !notification.isRead ? 'bg-cyan-50 dark:bg-brand-500 border-l-4 border-purple-400 dark:border-cyber-cyan' : 'bg-card'
                     }`}
                   >
                     <div className="flex gap-3">

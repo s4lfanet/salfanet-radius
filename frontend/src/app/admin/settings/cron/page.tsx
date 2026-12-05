@@ -121,7 +121,7 @@ function ScheduleEditor({ config, onSave, onClose }: {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card border border-border rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
+      <div className="bg-card border border-border rounded-[20px] shadow-lg w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-foreground flex items-center gap-2">
@@ -302,9 +302,9 @@ export default function CronSettingsPage() {
   const getHealthBadge = (health: string, enabled: boolean) => {
     if (!enabled) return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-muted text-muted-foreground rounded">{t('settings.disabled')}</span>;
     switch (health) {
-      case 'healthy': return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-success/10 text-success rounded">🟢 Active</span>;
-      case 'degraded': return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-warning/20 text-warning rounded">🟡 Degraded</span>;
-      case 'error': return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-destructive/10 text-destructive rounded">🔴 Error</span>;
+      case 'healthy': return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-success/10 text-success rounded">Active</span>;
+      case 'degraded': return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-warning/20 text-warning rounded">Degraded</span>;
+      case 'error': return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-destructive/10 text-destructive rounded">Error</span>;
       default: return <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-muted text-muted-foreground rounded">-</span>;
     }
   };
@@ -339,7 +339,7 @@ export default function CronSettingsPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Clock className="h-5 w-5" /></span>
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Clock className="h-5 w-5" /></span>
               {t('settings.cronTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('settings.cronSubtitle')}</p>
@@ -435,7 +435,7 @@ export default function CronSettingsPage() {
 
             <div className="p-2 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800 text-xs text-amber-700 dark:text-amber-400 flex items-center justify-between gap-2 min-w-0 px-6 py-2.5">
               <div className="flex items-center gap-2">
-                <span className="font-semibold">⚠ Catatan:</span>
+                <span className="font-semibold">Catatan:</span>
                 Perubahan jadwal disimpan ke database. Cron runner membaca jadwal saat startup.
               </div>
               <button
@@ -482,7 +482,7 @@ export default function CronSettingsPage() {
                       </td>
                       <td className="px-6 py-3">
                         {s.enabled
-                          ? <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-success/10 text-success rounded">🟢 Enabled</span>
+                          ? <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-success/10 text-success rounded">Enabled</span>
                           : <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-muted text-muted-foreground rounded">⏸ Disabled</span>
                         }
                       </td>
@@ -522,7 +522,7 @@ export default function CronSettingsPage() {
                       <div className="text-xs text-muted-foreground">{s.jobType}</div>
                     </div>
                     {s.enabled
-                      ? <span className="text-xs bg-success/10 text-success px-2 py-0.5 rounded">🟢 On</span>
+                      ? <span className="text-xs bg-success/10 text-success px-2 py-0.5 rounded">On</span>
                       : <span className="text-xs bg-muted text-muted-foreground px-2 py-0.5 rounded">⏸ Off</span>
                     }
                   </div>

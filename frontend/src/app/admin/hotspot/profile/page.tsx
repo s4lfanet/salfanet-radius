@@ -357,7 +357,7 @@ export default function HotspotProfilePage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Ticket className="h-5 w-5" /></span>
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Ticket className="h-5 w-5" /></span>
               {t('hotspot.profiles')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('hotspot.profilesSubtitle')}</p>
@@ -742,7 +742,7 @@ export default function HotspotProfilePage() {
                     </div>
                   </div>
                   <div className="border border-border rounded-lg p-3 space-y-2 bg-primary/10">
-                    <div className="text-[11px] font-medium text-primary mb-2">🔐 Access Control</div>
+                    <div className="text-[11px] font-medium text-primary mb-2">Access Control</div>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={formData.agentAccess} onChange={(e) => setFormData({ ...formData, agentAccess: e.target.checked })} className="rounded border-border bg-background dark:bg-card accent-brand-500 dark:accent-brand-500" />
                       <span className="text-xs text-foreground">{t('hotspot.agentAccess')}</span>

@@ -256,7 +256,7 @@ export default function NotificationsPage() {
       <div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Bell className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bell className="h-5 w-5" /></span>
             <div>
               <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('notifications.title')}</h1>
               <p className="text-sm text-muted-foreground mt-1">{t('notifications.manageAll')}</p>
@@ -293,7 +293,7 @@ export default function NotificationsPage() {
                 onClick={() => setCategoryFilter(category.type)}
                 className={`p-2.5 rounded-lg border-2 transition ${
                   isActive 
-                    ? 'bg-gradient-to-br from-primary/20 to-pink-500/20 border-violet-500 ' 
+                    ? 'bg-primary/20 border-violet-500 ' 
                     : 'bg-card border-border hover:border-border hover:bg-card'
                 }`}
               >
@@ -318,7 +318,7 @@ export default function NotificationsPage() {
           <div className="mt-4 pt-4 border-t border-border">
             <button
               onClick={markAllAsRead}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-green-500 to-brand-500 hover:from-green-500/90 hover:to-brand-500/90 text-[#0a0118] text-sm font-bold rounded-lg transition "
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-500 hover:bg-green-500/90 text-[#0a0118] text-sm font-bold rounded-lg transition "
             >
               <CheckCheck className="w-5 h-5" />
               {t('notifications.markAllRead')} ({unreadCount})
@@ -329,7 +329,7 @@ export default function NotificationsPage() {
 
       {/* Bulk Actions Bar */}
       {selectedIds.length > 0 && (
-        <div className="bg-gradient-to-r from-primary/20 to-info/20 rounded-lg border border-primary/30 p-3">
+        <div className="bg-primary/20 rounded-lg border border-primary/30 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="px-2 py-1 bg-primary/20 text-primary text-xs font-semibold rounded">

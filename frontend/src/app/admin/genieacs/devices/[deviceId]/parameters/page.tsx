@@ -370,7 +370,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
       {/* Script Modal */}
       {modal.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4">
-          <div className="w-full max-w-2xl rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900 flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-2xl rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-900 flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 className="text-base font-semibold text-foreground">{modal.title}</h2>
               <button onClick={() => setModal((m) => ({ ...m, open: false }))} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">

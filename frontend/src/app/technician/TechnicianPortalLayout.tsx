@@ -171,7 +171,7 @@ function NotificationBell() {
       >
         <Bell className="w-4 h-4 text-muted-foreground" />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/20 animate-bounce">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md animate-bounce">
             {count > 9 ? '9+' : count}
           </span>
         )}
@@ -179,7 +179,7 @@ function NotificationBell() {
       {open && (
         <>
           <div className="fixed inset-0 z-40 touch-none" onClick={() => setOpen(false)} />
-          <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden">
+          <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card border border-border rounded-xl shadow-lg z-50 overflow-hidden">
             <div className="px-3 py-2 border-b border-border flex items-center justify-between">
               <p className="text-xs font-bold text-foreground">Notifikasi</p>
               {notifications.length > 0 && (
@@ -268,12 +268,12 @@ function TechSidebar({
                   />
                 </div>
               ) : (
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center border border-brand-400/40">
+                <div className="w-12 h-12 rounded-lg bg-brand-500 flex items-center justify-center border border-brand-400/40">
                   <Wrench className="w-6 h-6 text-white" />
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
                   {company.name || t('techPortal.title')}
                 </h1>
                 <p className="text-xs text-muted-foreground">{t('techPortal.subtitle')}</p>
@@ -294,7 +294,7 @@ function TechSidebar({
           <div className="p-4 flex-shrink-0">
             <div className="bg-sidebar-primary/15 rounded-xl p-3 border border-sidebar-primary/30">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex-shrink-0 flex items-center justify-center">
+                <div className="p-1.5 bg-brand-500 rounded-lg flex-shrink-0 flex items-center justify-center">
                   <User className="w-3 h-3 text-white" />
                 </div>
                 <div className="min-w-0">
@@ -446,7 +446,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
     return (
       <div data-role="technician" className="min-h-dvh bg-background flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="p-3 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl flex items-center justify-center">
+          <div className="p-3 bg-brand-500 rounded-2xl flex items-center justify-center">
             <Wrench className="w-8 h-8 text-white" />
           </div>
           <Loader2 className="w-6 h-6 animate-spin text-brand-500" />

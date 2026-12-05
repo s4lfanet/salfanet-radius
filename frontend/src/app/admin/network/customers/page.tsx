@@ -264,7 +264,7 @@ export default function CustomerAssignmentPage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Link2 className="h-5 w-5" /></span>
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Link2 className="h-5 w-5" /></span>
               Customer - ODP Assignment
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2">
@@ -549,7 +549,7 @@ export default function CustomerAssignmentPage() {
                         <MapPin className="h-2.5 w-2.5" /> GPS: {selectedCustomer.latitude.toFixed(6)}, {selectedCustomer.longitude.toFixed(6)}
                       </div>
                     ) : (
-                      <div className="mt-1 text-[11px] text-warn-orange">⚠ {t('network.noGpsCoordinates')}</div>
+                      <div className="mt-1 text-[11px] text-warn-orange">{t('network.noGpsCoordinates')}</div>
                     )}
                   </div>
                 ) : (

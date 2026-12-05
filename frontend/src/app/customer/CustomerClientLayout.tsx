@@ -313,12 +313,12 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   <Image unoptimized src={companyLogo} alt={companyName} width={48} height={48} className="max-w-full max-h-full w-auto h-auto object-contain" decoding="async" />
                 </div>
               ) : (
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center border border-brand-400/40">
+                <div className="w-12 h-12 rounded-lg bg-brand-500 flex items-center justify-center border border-brand-400/40">
                   <Shield className="w-6 h-6 text-white" />
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
                   {companyName}
                 </h1>
                 <p className="text-xs text-muted-foreground">Panel Pelanggan</p>
@@ -414,7 +414,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
               >
                 <Bell className="w-4 h-4 text-primary" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/40">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md ">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
@@ -517,7 +517,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 >
                   <Bell className="w-4 h-4 text-primary" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md shadow-red-500/40">
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md ">
                       {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                   )}

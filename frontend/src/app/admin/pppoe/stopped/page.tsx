@@ -303,7 +303,7 @@ export default function StoppedSubscriptionsPage() {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><UserX className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><UserX className="h-5 w-5" /></span>
             Pelanggan berhenti
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5 max-w-xl">
@@ -609,7 +609,7 @@ export default function StoppedSubscriptionsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-title"
-            className="bg-card border border-border rounded-[20px] p-5 max-w-sm w-full shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]"
+            className="bg-card border border-border rounded-[20px] p-5 max-w-sm w-full shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 id="delete-title" className="text-base font-semibold text-foreground flex items-center gap-2">

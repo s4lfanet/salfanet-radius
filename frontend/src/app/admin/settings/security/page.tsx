@@ -142,7 +142,7 @@ export default function SecuritySettingsPage() {
     <div className="max-w-2xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Shield className="h-5 w-5" /></span>Security Settings
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Shield className="h-5 w-5" /></span>Security Settings
         </h1>
         <p className="text-sm text-muted-foreground mt-1">Manage your account security - Two-Factor Authentication</p>
       </div>
@@ -157,7 +157,7 @@ export default function SecuritySettingsPage() {
 
       {/* ────────── STATUS PHASE ────────── */}
       {phase === 'status' && (
-        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/60 dark:to-slate-900/60 border border-border rounded-2xl p-6">
+        <div className="bg-card dark:bg-slate-900/60 border border-border rounded-2xl p-6">
           <div className="flex items-start gap-4">
             <div className={`p-3 rounded-xl ${enabled ? 'bg-green-500/20 border border-green-500/30' : 'bg-muted dark:bg-slate-700/50 border border-border dark:border-slate-600/50'}`}>
               <Shield className={`w-7 h-7 ${enabled ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground dark:text-slate-400'}`} />
@@ -213,7 +213,7 @@ export default function SecuritySettingsPage() {
 
       {/* ────────── SETUP QR PHASE ────────── */}
       {phase === 'setup-qr' && (
-        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/60 dark:to-slate-900/60 border border-border dark:border-border rounded-2xl p-6 space-y-5">
+        <div className="bg-card dark:bg-slate-900/60 border border-border dark:border-border rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-foreground">Step 1 - Scan QR Code</h2>
             <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white"><X className="w-5 h-5" /></button>
@@ -255,7 +255,7 @@ export default function SecuritySettingsPage() {
 
       {/* ────────── SETUP VERIFY PHASE ────────── */}
       {phase === 'setup-verify' && (
-        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/60 dark:to-slate-900/60 border border-border dark:border-border rounded-2xl p-6 space-y-5">
+        <div className="bg-card dark:bg-slate-900/60 border border-border dark:border-border rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-foreground">Step 2 - Verify Code</h2>
             <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white"><X className="w-5 h-5" /></button>
@@ -309,7 +309,7 @@ export default function SecuritySettingsPage() {
 
       {/* ────────── DISABLE CONFIRM PHASE ────────── */}
       {phase === 'disable-confirm' && (
-        <div className="bg-card dark:bg-gradient-to-br dark:from-slate-800/60 dark:to-slate-900/60 border border-destructive/30 dark:border-red-500/30 rounded-2xl p-6 space-y-5">
+        <div className="bg-card dark:bg-slate-900/60 border border-destructive/30 dark:border-red-500/30 rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />

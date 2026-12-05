@@ -1103,7 +1103,7 @@ function AdminLayoutContent({
           'fixed top-0 left-0 z-50 h-dvh w-[264px] bg-sidebar border-r border-sidebar-border',
           'transition-[transform,width] duration-200 ease-out safe-area-inset-left',
           isCollapsed && 'lg:w-[76px]',
-          sidebarOpen ? 'translate-x-0 shadow-2xl lg:shadow-none' : '-translate-x-full lg:translate-x-0'
+          sidebarOpen ? 'translate-x-0 shadow-lg lg:shadow-none' : '-translate-x-full lg:translate-x-0'
         )}
       >
         <div className="flex h-full flex-col">
@@ -1114,7 +1114,7 @@ function AdminLayoutContent({
                 <Image unoptimized src={company.logo} alt={company.name || 'Logo perusahaan'} width={44} height={44} className="max-h-full max-w-full h-auto w-auto object-contain" />
               </div>
             ) : (
-              <div className="ao-gradient-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)]">
+              <div className="ao-gradient-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white shadow-sm">
                 {company.name?.charAt(0) || 'S'}
               </div>
             )}
@@ -1264,7 +1264,7 @@ function AdminLayoutContent({
               {showUserMenu && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowUserMenu(false)} aria-hidden />
-                  <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)] animate-in fade-in-0 zoom-in-95 duration-150">
+                  <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-150">
                     <div className="border-b border-border p-4">
                       <p className="text-xs text-muted-foreground">{t('auth.signedInAs')}</p>
                       <p className="mt-0.5 truncate text-sm font-semibold text-foreground">{session?.user?.username}</p>

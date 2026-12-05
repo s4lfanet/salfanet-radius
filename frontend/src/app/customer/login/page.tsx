@@ -166,7 +166,7 @@ export default function CustomerLoginPage() {
         </div>
       </div>
       {/* ── Left Panel: Login Form ── */}
-      <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-xl px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0 relative">
+      <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-lg px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0 relative">
 
         {/* Theme Toggle: di pojok kanan atas agar tidak menggeser formulir,
             dan menunya terbuka ke kiri di dalam layar */}
@@ -356,8 +356,6 @@ export default function CustomerLoginPage() {
 
       {/* ── Right Panel: Brand Info ── */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-cyan-100/60 dark:bg-cyan-900/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-56 h-56 bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">
@@ -366,7 +364,7 @@ export default function CustomerLoginPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
             {companyName}
           </h1>
-          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600" />
+          <div className="mb-4 h-1.5 w-28 rounded-full bg-cyan-500" />
               <p className="text-base text-muted-foreground mb-8 leading-relaxed">
             Portal layanan mandiri pelanggan ISP. Cek tagihan, bayar online, dan pantau status langganan internet Anda kapan saja.
           </p>

@@ -186,7 +186,7 @@ export default function UnifiedMapPage() {
           'bg-muted border-r border-border overflow-y-auto p-4',
           'lg:w-72 lg:shrink-0 lg:relative lg:z-auto lg:translate-x-0',
           'absolute inset-y-0 left-0 w-72 z-[550] transition-transform duration-300',
-          showPanel ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0',
+          showPanel ? 'translate-x-0 shadow-lg' : '-translate-x-full lg:translate-x-0',
         )}>
           <div className="flex items-center justify-between lg:hidden mb-3 pb-3 border-b border-border">
             <span className="font-semibold text-foreground text-sm">

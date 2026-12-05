@@ -140,7 +140,7 @@ function CyberToastItem({ toast, onClose }: CyberToastItemProps) {
         'pointer-events-auto relative overflow-hidden',
         'bg-card text-card-foreground rounded-2xl',
         'border border-border',
-        'shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)]',
+        'shadow-lg',
         'animate-in slide-in-from-right-full fade-in duration-200'
       )}
     >
@@ -223,7 +223,7 @@ function CyberConfirmModal({ options, onClose }: CyberConfirmModalProps) {
       <div
         className={cn(
           'relative z-10 w-full max-w-sm rounded-[20px] border border-border p-6',
-          'bg-card text-card-foreground shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]',
+          'bg-card text-card-foreground shadow-lg',
           'animate-in fade-in zoom-in-95 duration-200'
         )}
       >

@@ -14,7 +14,6 @@ import {
   type AttendanceListResponse,
   type AttendanceRow,
   type AttendanceStatus,
-  type EmployeeListResponse,
   type EmployeeType,
   type MissingAttendance,
 } from '@/types/api/kepegawaian';
@@ -69,7 +68,6 @@ export default function AbsensiPage() {
 
   const qs = `from=${from}&to=${to}${type !== 'ALL' ? `&type=${type}` : ''}`;
   const { data, isLoading: loading, error } = useApiQuery<AttendanceListResponse>(`/api/admin/attendance?${qs}`, { staleTime: 15000 });
-  const { data: empData } = useApiQuery<EmployeeListResponse>('/api/admin/employees', { staleTime: 60000 });
   const rows = useMemo(
     () => (data?.attendance || []).filter((r) => !onlyFlagged || (r.flags && r.flags.length > 0)),
     [data, onlyFlagged],
@@ -138,7 +136,7 @@ export default function AbsensiPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><CalendarCheck className="h-5 w-5" /></span> Absensi
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><CalendarCheck className="h-5 w-5" /></span> Absensi
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">Rekap absen masuk dan pulang. Penanda hanya untuk ditinjau; tidak ada potongan otomatis.</p>
         </div>

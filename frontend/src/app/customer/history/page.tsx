@@ -651,7 +651,7 @@ export default function PaymentHistoryPage() {
 
               return (
                 <CyberCard key={payment.id} className="bg-card border border-success/20  overflow-hidden">
-                  <div className="h-1 w-full bg-gradient-to-r from-success/50 to-success/10" />
+                  <div className="h-1 w-full bg-success/50" />
                   <div className="p-4 pt-4">
                     {/* Header */}
                     <div className="flex items-start justify-between mb-3 min-w-0">
@@ -774,7 +774,7 @@ export default function PaymentHistoryPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
-                <div className="h-1 w-full bg-gradient-to-r from-cyan-400 to-primary" />
+                <div className="h-1 w-full bg-cyan-400" />
                 <div className="p-5">
                   <div className="flex items-center justify-between mb-4">
                     <div>
@@ -823,7 +823,7 @@ export default function PaymentHistoryPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
-                <div className="h-1 w-full bg-gradient-to-r from-cyan-400 to-primary" />
+                <div className="h-1 w-full bg-cyan-400" />
                 <div className="p-5">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-sm font-bold text-foreground">Pilih Payment Gateway</h3>
@@ -871,7 +871,7 @@ export default function PaymentHistoryPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-md max-h-[90vh] flex flex-col">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-border overflow-hidden flex flex-col max-h-[90vh]">
-                <div className="h-1 w-full bg-gradient-to-r from-primary to-primary flex-shrink-0" />
+                <div className="h-1 w-full bg-primary flex-shrink-0" />
                 <div className="p-5 border-b border-border flex items-center justify-between flex-shrink-0">
                   <div>
                     <h3 className="text-sm font-bold text-foreground">Pembayaran Offline</h3>
@@ -1008,9 +1008,9 @@ export default function PaymentHistoryPage() {
                 'border-warning/40 '
               }`}>
                 <div className={`h-1 w-full ${
-                  selectedDetail.status === 'PAID' ? 'bg-gradient-to-r from-success to-success/30' :
-                  selectedDetail.status === 'OVERDUE' ? 'bg-gradient-to-r from-destructive to-destructive/30' :
-                  'bg-gradient-to-r from-warning to-warning/30'
+                  selectedDetail.status === 'PAID' ? 'bg-success' :
+                  selectedDetail.status === 'OVERDUE' ? 'bg-destructive' :
+                  'bg-warning'
                 }`} />
                 <div className="p-5">
                   {/* Modal Header */}

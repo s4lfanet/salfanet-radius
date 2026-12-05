@@ -284,7 +284,7 @@ export default function EVoucherPage() {
                   <button
                     type="submit"
                     disabled={!selectedProfile || purchasing}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-500 hover:bg-brand-500/90 disabled:bg-primary/10 disabled:cursor-not-allowed disabled:shadow-none disabled:text-muted-foreground/40 text-black font-bold rounded-lg transition  text-sm"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-500 hover:bg-brand-500/90 disabled:bg-primary/10 disabled:cursor-not-allowed disabled:shadow-none disabled:text-muted-foreground/40 text-black font-bold rounded-lg transition text-sm"
                   >
                     {purchasing ? (
                       <><Loader2 className="w-5 h-5 animate-spin" />Memproses...</>

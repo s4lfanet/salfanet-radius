@@ -92,7 +92,7 @@ export function PageGuideButton() {
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-[9998] bg-slate-950/45 dark:bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
-          className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col border-l border-border bg-background shadow-xl outline-none sm:max-w-md data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
+          className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col border-l border-border bg-background shadow-lg outline-none sm:max-w-md data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
           aria-describedby={undefined}
         >
           <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">

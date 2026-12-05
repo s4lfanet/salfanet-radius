@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { Clock, RefreshCw, ExternalLink, Loader2, Info } from 'lucide-react';
+import { Clock, RefreshCw, ExternalLink, Loader2, Info, AlertCircle } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 
 interface Invoice { id: string; invoiceNumber: string; amount: number; status: string; paymentLink: string | null; }
@@ -80,11 +80,11 @@ function PaymentPendingContent() {
     <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
       <div className="relative z-10 max-w-sm w-full bg-muted/80 rounded-2xl border border-red-500/50 p-6 text-center ">
         <div className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-3 border border-red-500/50">
-          <span className="text-xl"></span>
+          <AlertCircle className="w-6 h-6 text-red-500" aria-hidden="true" />
         </div>
-        <h1 className="text-base font-bold text-white mb-1">Oops!</h1>
+        <h1 className="text-base font-bold text-white mb-1">Pembayaran tidak dapat dimuat</h1>
         <p className="text-xs text-muted-foreground/70 mb-4">{error}</p>
-        <button onClick={() => router.push('/')} className="px-6 py-2.5 text-xs font-bold bg-gradient-to-r from-primary to-brand-500 text-white rounded-xl">Kembali</button>
+        <button onClick={() => router.push('/')} className="px-6 py-2.5 text-xs font-bold bg-primary text-white rounded-xl">Kembali</button>
       </div>
     </div>
   );
@@ -95,8 +95,8 @@ function PaymentPendingContent() {
         <div className="text-center">
           <div className="inline-block relative mb-4">
             <div className="absolute inset-0 bg-pink-500/30 rounded-full animate-pulse"></div>
-            <div className="relative w-20 h-20 bg-gradient-to-br from-pink-500 to-primary rounded-full flex items-center justify-center mx-auto ">
-              <Clock className="w-10 h-10 text-white animate-bounce " />
+            <div className="relative w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto ">
+              <Clock className="w-10 h-10 text-white " />
             </div>
           </div>
           <h1 className="text-xl font-bold text-pink-500 mb-1">Menunggu Pembayaran</h1>
@@ -104,7 +104,7 @@ function PaymentPendingContent() {
         </div>
 
         <div className="bg-muted/80 rounded-2xl border border-pink-500/50 overflow-hidden ">
-          <div className="bg-gradient-to-r from-pink-500 to-primary px-4 py-3">
+          <div className="bg-primary px-4 py-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] text-white/80">Invoice</span>
               <span className="px-2 py-0.5 bg-white/20 rounded-full text-[11px] font-bold text-white">PENDING</span>
@@ -112,7 +112,7 @@ function PaymentPendingContent() {
             <p className="text-sm font-bold text-white">#{invoice.invoiceNumber}</p>
           </div>
           <div className="p-5 space-y-4">
-            <div className="text-center py-5 bg-gradient-to-br from-pink-500/10 to-primary/10 rounded-xl border border-pink-500/20">
+            <div className="text-center py-5 bg-primary/10 rounded-xl border border-pink-500/20">
               <p className="text-[11px] text-muted-foreground/60 mb-1">Total Pembayaran</p>
               <p className="text-3xl font-bold text-brand-500">{formatCurrency(invoice.amount)}</p>
             </div>
@@ -137,7 +137,7 @@ function PaymentPendingContent() {
             </div>
 
             {invoice.paymentLink && (
-              <a href={invoice.paymentLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-primary to-brand-500 rounded-xl  transition">
+              <a href={invoice.paymentLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-bold text-white bg-primary rounded-xl transition">
                 <ExternalLink className="w-4 h-4" />Buka Halaman Pembayaran
               </a>
             )}

@@ -94,7 +94,7 @@ export default function AddonTypesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Package className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Package className="h-5 w-5" /></span>
             Layanan Tambahan
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Kelola jenis layanan add-on (STB, IPTV, dll.) untuk pelanggan</p>
@@ -172,7 +172,7 @@ export default function AddonTypesPage() {
       {/* Modal Create/Edit */}
       {showModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowModal(false)}>
-          <div className="bg-background dark:bg-card border border-border dark:border-border rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
+          <div className="bg-background dark:bg-card border border-border dark:border-border rounded-xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-foreground dark:text-muted-foreground flex items-center gap-2">
                 <Package className="h-5 w-5" />

@@ -306,7 +306,7 @@ export default function UserDetailModal({
   return createPortal(
     <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
       <div
-        className="bg-card rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-4xl h-[94vh] sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col border border-border animate-in fade-in-0 slide-in-from-bottom-6 sm:zoom-in-95 duration-250"
+        className="bg-card rounded-t-2xl sm:rounded-2xl shadow-lg w-full max-w-4xl h-[94vh] sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col border border-border animate-in fade-in-0 slide-in-from-bottom-6 sm:zoom-in-95 duration-250"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header — identity strip */}
@@ -1072,7 +1072,7 @@ export default function UserDetailModal({
               <img
                 src={lightboxUrl}
                 alt="Preview"
-                className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                className="max-w-full max-h-full object-contain rounded-lg shadow-lg"
                 onClick={(e) => e.stopPropagation()}
                 loading="lazy"
               />
@@ -1244,7 +1244,7 @@ function CustomerAddonsTab({ userId }: { userId: string }) {
       {/* Assign Modal */}
       {showModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowModal(false)}>
-          <div className="bg-background border border-border rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
+          <div className="bg-background border border-border rounded-xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-foreground mb-4">Tambah Layanan Tambahan</h3>
             <div className="space-y-3">
               <div>
@@ -1476,7 +1476,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
       {/* Create Promise Modal */}
       {showModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setShowModal(false)}>
-          <div className="bg-background border border-border rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
+          <div className="bg-background border border-border rounded-xl shadow-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-foreground mb-4">Buat Janji Bayar</h3>
             <p className="text-xs text-muted-foreground mb-4">
               Pelanggan berjanji membayar tagihan pada tanggal tertentu. Akses internet akan dibuka hingga tanggal janji. Jika tidak dibayar hingga tanggal janji, pelanggan akan diisolir otomatis.

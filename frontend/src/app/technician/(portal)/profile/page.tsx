@@ -96,7 +96,7 @@ export default function TechnicianProfilePage() {
       {/* Profile Card */}
       <div className="bg-card border border-border rounded-2xl p-5 space-y-4">
         <div className="flex items-center gap-4 pb-4 border-b border-border">
-          <div className="w-14 h-14 bg-gradient-to-br from-primary to-brand-500 rounded-xl flex items-center justify-center ">
+          <div className="w-14 h-14 bg-primary rounded-xl flex items-center justify-center ">
             <User className="w-7 h-7 text-white" />
           </div>
           <div>
@@ -132,7 +132,7 @@ export default function TechnicianProfilePage() {
           </div>
         </div>
 
-        <button onClick={handleSaveProfile} disabled={saving} className="w-full flex items-center justify-center gap-2 py-2.5 bg-gradient-to-r from-brand-500 to-cyber-teal hover:brightness-110 disabled:opacity-50 text-black text-sm font-bold rounded-xl transition">
+        <button onClick={handleSaveProfile} disabled={saving} className="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-500 hover:brightness-110 disabled:opacity-50 text-black text-sm font-bold rounded-xl transition">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {t('techPortal.save')}
         </button>
@@ -172,7 +172,7 @@ export default function TechnicianProfilePage() {
               <button onClick={() => { setShowPwForm(false); setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' }); }} className="flex-1 py-2.5 border border-border text-foreground text-sm font-bold rounded-xl hover:bg-accent transition">
                 {t('techPortal.cancel')}
               </button>
-              <button onClick={handleChangePassword} disabled={changingPw} className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-gradient-to-r from-primary to-pink-500 hover:brightness-110 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition">
+              <button onClick={handleChangePassword} disabled={changingPw} className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition">
                 {changingPw ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
                 {t('techPortal.save')}
               </button>
