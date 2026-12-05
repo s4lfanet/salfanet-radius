@@ -92,7 +92,7 @@ class _GenieacsScreenState extends State<GenieacsScreen> {
                             const SizedBox(width: Gap.md),
                             Expanded(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+                                Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text('${str(d['model'])} · SSID ${str(d['ssid'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                                 const SizedBox(height: 6),
@@ -287,7 +287,7 @@ class _DeviceHeader extends StatelessWidget {
           Row(children: [
             RoleIconTile(icon: Icons.router_rounded, color: context.tone(online ? Tone.success : Tone.danger), size: 48),
             const SizedBox(width: Gap.md),
-            Expanded(child: Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+            Expanded(child: Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
             StatusBadge(online ? 'online' : 'offline', label: online ? 'Online' : 'Offline'),
           ]),
           const SizedBox(height: Gap.lg),

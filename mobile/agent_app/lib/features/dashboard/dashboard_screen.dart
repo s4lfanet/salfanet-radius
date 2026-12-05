@@ -75,7 +75,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: [
           Text(
             '${v.toInt()}',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: context.colors.onSurface, height: 1.1),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.colors.onSurface, height: 1.1),
           ),
           const SizedBox(height: 2),
           Text(label, style: TextStyle(fontSize: 12, color: soft)),
@@ -123,7 +123,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             alignment: Alignment.centerLeft,
             child: Text(
               formatCurrency(balance),
-              style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700, color: primary, height: 1.15),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: primary, height: 1.15),
             ),
           ),
           if (low)

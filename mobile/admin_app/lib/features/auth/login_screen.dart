@@ -105,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           _companyName ?? 'Panel Admin',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: onBrand, fontSize: 19, fontWeight: FontWeight.w800, height: 1.2),
+                          style: const TextStyle(color: onBrand, fontSize: 20, fontWeight: FontWeight.w800, height: 1.2),
                         ),
                         const SizedBox(height: 2),
                         Text('Aplikasi Admin', style: TextStyle(color: onBrand.withValues(alpha: 0.9), fontSize: 13)),
@@ -127,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Masuk', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                      const Text('Masuk', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 6),
                       Text('Masuk dengan akun staf Anda.', style: TextStyle(color: muted, fontSize: 14)),
                       const SizedBox(height: Gap.xl),

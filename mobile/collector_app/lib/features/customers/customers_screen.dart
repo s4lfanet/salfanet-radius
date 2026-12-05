@@ -382,7 +382,7 @@ class _CustomerCard extends StatelessWidget {
                     Text.rich(
                       TextSpan(
                         text: formatCurrency(unpaid),
-                        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: context.tone(Tone.danger)),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: context.tone(Tone.danger)),
                         children: [TextSpan(text: ' · ${unpaidCount.toInt()} tagihan', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12, color: muted))],
                       ),
                     )
@@ -461,7 +461,7 @@ List<Widget> _customerSections(BuildContext context, Map<String, dynamic> user) 
               ListTile(
                 dense: true,
                 leading: Icon(Icons.receipt_long_outlined, size: 20, color: context.tone('${inv['status']}'.toUpperCase() == 'OVERDUE' ? Tone.danger : Tone.warning)),
-                title: Text('${inv['number'] ?? inv['invoiceNumber'] ?? 'Tagihan'}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
+                title: Text('${inv['number'] ?? inv['invoiceNumber'] ?? 'Tagihan'}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
                 subtitle: Text('${inv['period'] ?? inv['dueDate'] ?? ''}'.toString(), style: const TextStyle(fontSize: 11.5)),
                 trailing: Text(formatCurrency(num.tryParse('${inv['amount']}') ?? 0), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               ),

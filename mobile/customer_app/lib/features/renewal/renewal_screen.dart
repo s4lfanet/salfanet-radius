@@ -72,7 +72,7 @@ class _RenewalScreenState extends State<RenewalScreen> {
                       children: [
                         Text('Paket Saat Ini', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
                         const SizedBox(height: 4),
-                        Text(customer?.profile?.name ?? '-', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                        Text(customer?.profile?.name ?? '-', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
                         const SizedBox(height: 8),
                         if (customer?.profile?.price != null) Text(formatCurrency(customer!.profile!.price!)),
                         const SizedBox(height: 8),

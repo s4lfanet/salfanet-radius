@@ -75,7 +75,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
-                          child: Text(formatCurrency(total), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                          child: Text(formatCurrency(total), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                         ),
                       ],
                     ),
@@ -93,7 +93,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                 tone: Tone.primary,
                 title: '${m['month'] ?? '-'}',
                 subtitle: '${m['total_count'] ?? 0} transaksi · tunai ${formatCurrency(num.tryParse('${m['cash_amount']}') ?? 0)}',
-                trailing: Text(formatCurrency(num.tryParse('${m['total_amount']}') ?? 0), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                trailing: Text(formatCurrency(num.tryParse('${m['total_amount']}') ?? 0), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
               );
             }
             final ri = i - monthly.length - (monthly.isNotEmpty ? 1 : 0);
@@ -121,7 +121,7 @@ class _CollectionsScreenState extends State<CollectionsScreen> {
                   profileName: r['profileName']?.toString(),
                 ),
               ),
-              trailing: Text(formatCurrency(num.tryParse('${r['amount']}') ?? 0), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+              trailing: Text(formatCurrency(num.tryParse('${r['amount']}') ?? 0), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
             );
           },
         ),

@@ -536,7 +536,7 @@ class _CustomerHero extends StatelessWidget {
               children: [
                 Text(
                   '$v',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: c, height: 1.15),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c, height: 1.15),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -570,7 +570,7 @@ class _CustomerHero extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Total Pelanggan', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                        Text('$total', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700, height: 1.15)),
+                        Text('$total', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.15)),
                       ],
                     ),
                   ),
@@ -731,7 +731,7 @@ class _RevenueHero extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   stats.invoiceRevenueFormatted,
-                  style: TextStyle(color: onBrand, fontSize: 23, fontWeight: FontWeight.w700, height: 1.15),
+                  style: TextStyle(color: onBrand, fontSize: 20, fontWeight: FontWeight.w700, height: 1.15),
                 ),
               ),
               const SizedBox(height: Gap.md),
@@ -789,7 +789,7 @@ class _HeroStat extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             value,
-            style: TextStyle(color: context.colors.onSurface, fontSize: 13.5, fontWeight: FontWeight.w700),
+            style: TextStyle(color: context.colors.onSurface, fontSize: 13, fontWeight: FontWeight.w700),
           ),
         ),
       ],
@@ -958,7 +958,7 @@ class _PlainRow extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 ),
                 if (subtitle.isNotEmpty) ...[
                   const SizedBox(height: 2),
@@ -1029,7 +1029,7 @@ class _MetricCard extends StatelessWidget {
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1),
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.1),
               ),
               const SizedBox(height: 2),
               Text(

@@ -627,7 +627,7 @@ class _OptionSheetState extends State<_OptionSheet> {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(widget.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  child: Text(widget.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 ),
                 if (widget.allowClear) TextButton(onPressed: () => Navigator.pop(context, const _Cleared()), child: const Text('Kosongkan')),
                 if (widget.multi) FilledButton(onPressed: () => Navigator.pop(context, _picked.toList()), child: Text('Pilih (${_picked.length})')),

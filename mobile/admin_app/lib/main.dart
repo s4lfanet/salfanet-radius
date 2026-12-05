@@ -55,7 +55,7 @@ class AdminApp extends StatelessWidget {
           builder: (context, child) {
             final mq = MediaQuery.of(context);
             final s = mq.textScaler.scale(14) / 14;
-            return MediaQuery(data: mq.copyWith(textScaler: TextScaler.linear(s.clamp(0.9, 1.3))), child: child!);
+            return MediaQuery(data: mq.copyWith(textScaler: TextScaler.linear(s.clamp(0.85, 1.0))), child: child!);
           },
           home: const _AuthGate(),
         ),

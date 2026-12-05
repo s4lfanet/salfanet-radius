@@ -56,7 +56,7 @@ class EntityTile extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                     ),
                     if (subtitle != null && subtitle!.isNotEmpty) ...[
                       const SizedBox(height: 2),
@@ -146,7 +146,7 @@ class AmountTrailing extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(amount, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+        Text(amount, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
         if (pill != null) ...[const SizedBox(height: 6), pill!],
       ],
     );

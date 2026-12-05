@@ -305,7 +305,7 @@ class _LaporanScreenState extends State<LaporanScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                if (amount != null) Text(amount, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                if (amount != null) Text(amount, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
                 if (amount != null && pill != null) const SizedBox(height: 4),
                 if (pill != null) pill,
               ],
@@ -513,7 +513,7 @@ class _RekapVoucherScreenState extends State<RekapVoucherScreen> {
       title: title,
       subtitle: subtitle,
       meta: period ? '$sold terjual' : '$sold dari ${numOf(r, 'totalQty')} terjual · stok ${numOf(r, 'stock')}',
-      trailing: Text(formatCurrency(numOf(r, 'totalRevenue')), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+      trailing: Text(formatCurrency(numOf(r, 'totalRevenue')), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
       onTap: () => showDetailSheet(
         context,
         header: DetailHeader(
@@ -708,7 +708,7 @@ class _AgentReportScreenState extends State<AgentReportScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(formatCurrency(numOf(a, 'totalRevenue')), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+          Text(formatCurrency(numOf(a, 'totalRevenue')), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
           if (inactive) ...[const SizedBox(height: 4), const StatusPill(label: 'Nonaktif', tone: Tone.neutral)],
         ],
       ),

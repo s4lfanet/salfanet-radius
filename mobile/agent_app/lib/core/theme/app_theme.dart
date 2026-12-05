@@ -57,14 +57,17 @@ class AppTheme {
     );
 
     final text = ThemeData(brightness: p.brightness, fontFamily: 'PlusJakartaSans').textTheme.apply(bodyColor: p.text, displayColor: p.text).copyWith(
-      titleLarge: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      displayMedium: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+      headlineMedium: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+      headlineSmall: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+      titleLarge: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
       titleMedium: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-      titleSmall: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-      bodyLarge: const TextStyle(fontSize: 14),
+      titleSmall: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+      bodyLarge: const TextStyle(fontSize: 13),
       bodyMedium: const TextStyle(fontSize: 13),
       bodySmall: const TextStyle(fontSize: 12),
-      labelLarge: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-      labelMedium: const TextStyle(fontSize: 12),
+      labelLarge: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+      labelMedium: const TextStyle(fontSize: 11.5),
       labelSmall: const TextStyle(fontSize: 11),
     );
 
@@ -86,7 +89,7 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 16, fontWeight: FontWeight.w700, color: p.text),
+        titleTextStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 15, fontWeight: FontWeight.w700, color: p.text),
       ),
       // A 1px border instead of a shadow: on a near-white background an
       // un-bordered white card has no visible edge, and shadows everywhere
@@ -131,7 +134,7 @@ class AppTheme {
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 14),
           shape: controlShape,
-          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 13),
+          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 12.5),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -141,7 +144,7 @@ class AppTheme {
           elevation: 0,
           minimumSize: const Size(0, 48),
           shape: controlShape,
-          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 13),
+          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 12.5),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -151,13 +154,13 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           side: BorderSide(color: p.borderStrong),
           shape: controlShape,
-          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 13),
+          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w600, fontSize: 12.5),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: p.primary,
-          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w700, fontSize: 13),
+          textStyle: const TextStyle(fontFamily: 'PlusJakartaSans', fontWeight: FontWeight.w700, fontSize: 12.5),
         ),
       ),
       chipTheme: ChipThemeData(
@@ -168,8 +171,8 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusPill)),
         showCheckmark: false,
         padding: const EdgeInsets.symmetric(horizontal: 4),
-        labelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12.5, fontWeight: FontWeight.w600, color: p.text),
-        secondaryLabelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12.5, fontWeight: FontWeight.w700, color: onColor(p.primary)),
+        labelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12, fontWeight: FontWeight.w600, color: p.text),
+        secondaryLabelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12, fontWeight: FontWeight.w700, color: onColor(p.primary)),
       ),
       // The bar is white on a near-white page; without a top rule it had no
       // edge, so content and navigation ran together.
@@ -204,15 +207,15 @@ class AppTheme {
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusCard)),
-        titleTextStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 16, fontWeight: FontWeight.w700, color: p.text),
-        contentTextStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 14, height: 1.45, color: p.textMuted),
+        titleTextStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 15, fontWeight: FontWeight.w700, color: p.text),
+        contentTextStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 13, height: 1.45, color: p.textMuted),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: p.brightness == Brightness.light ? const Color(0xFF0F172A) : const Color(0xFFE2E8F0),
         contentTextStyle: TextStyle(
           fontFamily: 'PlusJakartaSans',
-          fontSize: 13,
+          fontSize: 12.5,
           color: p.brightness == Brightness.light ? Colors.white : const Color(0xFF0F172A),
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusControl)),

@@ -38,7 +38,7 @@ class UnderlineTabs extends StatelessWidget {
                   child: FittedBox(fit: BoxFit.scaleDown, child: Text(
                     o.$2,
                     style: TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 13,
                       fontWeight: selected == o.$1 ? FontWeight.w800 : FontWeight.w600,
                       color: selected == o.$1 ? c.primary : c.onSurfaceVariant,
                     ),

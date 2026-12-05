@@ -107,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           _companyName ?? 'Portal Teknisi',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: onBrand, fontSize: 18, fontWeight: FontWeight.w800, height: 1.2),
+                          style: const TextStyle(color: onBrand, fontSize: 17, fontWeight: FontWeight.w800, height: 1.2),
                         ),
                         const SizedBox(height: 2),
                         Text('Aplikasi Teknisi', style: TextStyle(color: onBrand.withValues(alpha: 0.9), fontSize: 12.5)),

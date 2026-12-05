@@ -83,7 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(width: Gap.md),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(str(_p['name'], str(_p['username'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                      Text(str(_p['name'], str(_p['username'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                       Text(str(_p['username'], str(_p['phone'])), style: TextStyle(color: context.colors.onSurfaceVariant)),
                     ]),
                   ),
