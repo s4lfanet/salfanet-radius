@@ -5,6 +5,7 @@ import '../../core/widgets/azure.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/state_views.dart';
+import 'notification_bell.dart';
 
 /// Recent things sent to this technician: tickets assigned to them and ONT removal tasks.
 /// The same list as the web portal's bell, over the last 7 days.
@@ -23,6 +24,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   void initState() {
     super.initState();
+    markNotificationsSeen();
     _load();
   }
 

@@ -54,4 +54,13 @@ void main() {
     await tester.pumpWidget(_host(QuickActionCard(icon: Icons.fingerprint, label: 'Absen', onTap: () {})));
     expect(tester.getSize(find.byType(QuickActionCard)).height, greaterThanOrEqualTo(48));
   });
+
+  testWidgets('WelcomeHeader shows trailing action and long name without overflow', (tester) async {
+    await tester.pumpWidget(_host(
+      const WelcomeHeader(name: 'Nama Teknisi Yang Sangat Panjang Sekali Untuk Uji', subtitle: 'Portal Teknisi', trailing: Icon(Icons.notifications_outlined)),
+      scale: 2,
+    ));
+    expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

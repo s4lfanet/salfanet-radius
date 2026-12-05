@@ -9,6 +9,7 @@ import '../../core/ui/helpers.dart';
 import '../../core/widgets/azure.dart';
 import '../auth/auth_provider.dart';
 import '../network/network_screen.dart';
+import '../notifications/notification_bell.dart';
 
 /// Beranda: network counts and the tickets waiting for this technician, with shortcuts.
 class HomeScreen extends StatefulWidget {
@@ -102,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListView(
         padding: const EdgeInsets.all(Gap.page),
         children: [
-          WelcomeHeader(name: user?.name ?? '', subtitle: 'Portal Teknisi'),
+          WelcomeHeader(name: user?.name ?? '', subtitle: 'Portal Teknisi', trailing: const NotificationBell()),
           const SizedBox(height: Gap.lg),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
           if (_loading) const Padding(padding: EdgeInsets.only(bottom: Gap.md), child: LinearProgressIndicator()),
