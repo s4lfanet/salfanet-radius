@@ -278,3 +278,16 @@ Commit prefixes:
 - `docs:` — Documentation
 - `test:` — Tests
 - `deploy:` — Deployment config
+
+## Standar kualitas UI dan kode
+
+- Hindari pola desain generik hasil AI: gradient, glow, blob, dan emoji tanpa fungsi.
+- Gunakan warna solid, shadow ringan, radius konsisten, dan token tema (`--ao-*`), bukan hex hardcoded.
+- Ikon memakai `lucide-react` (web) dan ikon Material (Flutter). Emoji hanya di template WhatsApp, Telegram, email, dan push.
+- Tombol hanya-ikon wajib punya `aria-label` (web) atau `tooltip` (Flutter). Target sentuh APK minimal 48dp.
+- Teks UI: Bahasa Indonesia natural, singkat, istilah ISP. Error menjelaskan masalah dan tindakan berikutnya.
+- Jangan tambah abstraksi, wrapper, atau helper tanpa kebutuhan nyata.
+- Komentar hanya untuk alasan teknis (aturan bisnis, keamanan, MikroTik, FreeRADIUS, workaround). Jangan mengulang isi kode.
+- Warna teks putih di mode terang diatur oleh aturan di `globals.css`; saat mengganti kelas latar, uji ikon putih di mode terang.
+- Jangan ubah logika bisnis, kontrak API, auth/RBAC, tenant, atau billing tanpa persetujuan.
+- Setiap rilis APK menaikkan versi di `pubspec.yaml`.
