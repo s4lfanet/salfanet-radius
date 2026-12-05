@@ -2428,3 +2428,10 @@ body {
 :root:not(.dark) :is(.ao-gradient-primary, .ao-gradient-ocean, .ao-hero, .bg-brand-500, .bg-brand-600, .bg-brand-700).text-white {
   color: #ffffff !important;
 }
+
+/* Fokus keyboard default untuk kontrol interaktif. :where() menjaga specificity nol,
+   sehingga gaya fokus per komponen tetap menang. Input memakai ring bawaan komponen. */
+:where(a, button, [role="button"], summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+ outline: 2px solid var(--ring);
+ outline-offset: 2px;
+}

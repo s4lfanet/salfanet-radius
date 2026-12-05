@@ -211,7 +211,7 @@ export default function AreasPage() {
               <button
                 onClick={() => setSearchQuery('')}
                 className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-muted-foreground"
-              >
+               aria-label="Tutup">
                 <X className="h-3 w-3" />
               </button>
             )}

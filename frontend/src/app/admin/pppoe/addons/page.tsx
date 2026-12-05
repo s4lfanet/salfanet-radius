@@ -178,7 +178,7 @@ export default function AddonTypesPage() {
                 <Package className="h-5 w-5" />
                 {editing ? 'Edit Layanan Tambahan' : 'Tambah Layanan Tambahan'}
               </h2>
-              <button onClick={() => setShowModal(false)} className="p-1 hover:bg-muted rounded"><X className="h-5 w-5" /></button>
+              <button onClick={() => setShowModal(false)} className="p-1 hover:bg-muted rounded" aria-label="Tutup"><X className="h-5 w-5" /></button>
             </div>
 
             <div className="space-y-4">

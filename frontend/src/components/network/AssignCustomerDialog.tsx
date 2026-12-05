@@ -183,7 +183,7 @@ export default function AssignCustomerDialog({
           <button
             onClick={handleClose}
             className="p-2 hover:bg-muted rounded-lg transition-colors"
-          >
+           aria-label="Tutup">
             <X className="w-5 h-5" />
           </button>
         </div>

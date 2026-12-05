@@ -1041,7 +1041,7 @@ export default function OLTsPage() {
               <button
                 onClick={() => { setIsDialogOpen(false); setEditingOlt(null); resetForm(); }}
                 className="p-1 hover:bg-accent rounded"
-              >
+               aria-label="Tutup">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -1446,7 +1446,7 @@ export default function OLTsPage() {
               <button
                 onClick={() => setIsImportDialogOpen(false)}
                 className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-              >
+               aria-label="Tutup">
                 <X className="h-4 w-4" />
               </button>
             </div>

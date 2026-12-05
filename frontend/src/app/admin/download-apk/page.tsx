@@ -155,7 +155,7 @@ echo 'Selesai!'`;
           <span className="font-semibold">Build environment siap.</span>{' '}
           <span className="text-emerald-200/70">Java {env.javaVersion} · Android SDK di {env.androidHome}</span>
         </div>
-        <button onClick={onRecheck} className="text-emerald-400 hover:text-emerald-300">
+        <button onClick={onRecheck} className="text-emerald-400 hover:text-emerald-300" aria-label="Muat ulang">
           <RefreshCw className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -179,7 +179,7 @@ echo 'Selesai!'`;
         >
           Cara install <ChevronDown className={`w-3 h-3 transition-transform ${showSetup ? 'rotate-180' : ''}`} />
         </button>
-        <button onClick={onRecheck} className="text-amber-400 hover:text-amber-300 ml-1">
+        <button onClick={onRecheck} className="text-amber-400 hover:text-amber-300 ml-1" aria-label="Muat ulang">
           <RefreshCw className="w-3.5 h-3.5" />
         </button>
       </div>

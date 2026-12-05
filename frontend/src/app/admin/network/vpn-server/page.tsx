@@ -783,7 +783,7 @@ export default function VpnServerPage() {
           <div className="bg-card border border-border rounded-xl w-full max-w-sm max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">{t('network.enterPassword')}</h2>
-              <button onClick={() => setShowTestPasswordModal(false)}><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
+              <button onClick={() => setShowTestPasswordModal(false)} aria-label="Tutup"><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
             </div>
             <div className="p-4">
               <p className="text-sm text-muted-foreground mb-3">{t('network.mikrotikPassword')} - {testPasswordServer?.name}</p>
@@ -803,7 +803,7 @@ export default function VpnServerPage() {
           <div className="bg-card border border-border rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">Auto-Setup VPN Server?</h2>
-              <button onClick={() => setShowSetupPasswordModal(false)}><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
+              <button onClick={() => setShowSetupPasswordModal(false)} aria-label="Tutup"><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
             </div>
             <div className="p-4">
               <p className="text-sm text-muted-foreground mb-3">This will configure: L2TP, SSTP (port 992), PPTP, IP Pool ({setupPasswordServer?.subnet}), PPP Profile, NAT.</p>
@@ -824,7 +824,7 @@ export default function VpnServerPage() {
           <div className="bg-card border border-border rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className={`font-bold ${setupResultModal.success === false ? 'text-red-600 dark:text-red-400' : 'text-brand-500'}`}>{setupResultModal.title}</h2>
-              <button onClick={() => setupResultModal.success !== null && setSetupResultModal(null)} disabled={setupResultModal.success === null}>
+              <button onClick={() => setupResultModal.success !== null && setSetupResultModal(null)} disabled={setupResultModal.success === null} aria-label="Tutup">
                 <X className={`w-5 h-5 ${setupResultModal.success === null ? 'text-muted-foreground/30' : 'text-muted-foreground hover:text-foreground'}`} />
               </button>
             </div>
@@ -845,7 +845,7 @@ export default function VpnServerPage() {
           <div className="bg-card border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">Manual Setup Script</h2>
-              <button onClick={() => setShowVpnScriptModal(false)}><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
+              <button onClick={() => setShowVpnScriptModal(false)} aria-label="Tutup"><X className="w-5 h-5 text-muted-foreground hover:text-foreground" /></button>
             </div>
             <div className="p-4 overflow-y-auto flex-1">
               <p className="text-xs text-muted-foreground mb-3">Copy & paste script ke Terminal/Winbox MikroTik.</p>
@@ -1345,7 +1345,7 @@ export default function VpnServerPage() {
                   </div>
                   <h2 className="text-xl font-bold text-foreground">WireGuard VPN Server - {wgPanelServer.name}</h2>
                 </div>
-                <button onClick={() => setShowWgPanel(false)} className="p-2 text-muted-foreground hover:text-foreground transition-colors">
+                <button onClick={() => setShowWgPanel(false)} className="p-2 text-muted-foreground hover:text-foreground transition-colors" aria-label="Tutup">
                   <XCircle className="w-6 h-6" />
                 </button>
               </div>
@@ -1464,7 +1464,7 @@ export default function VpnServerPage() {
                 <button
                   onClick={() => setShowL2tpControl(false)}
                   className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-                >
+                 aria-label="Tutup">
                   <XCircle className="w-6 h-6" />
                 </button>
               </div>

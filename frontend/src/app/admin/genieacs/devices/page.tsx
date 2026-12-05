@@ -1007,7 +1007,7 @@ export default function GenieACSDevicesPage() {
                         </span>
                       </>
                     )}
-                    <button onClick={closeDetailModal} className="p-1 hover:bg-white/10 rounded">
+                    <button onClick={closeDetailModal} className="p-1 hover:bg-white/10 rounded" aria-label="Tutup">
                       <X className="w-4 h-4" />
                     </button>
                   </div>
@@ -1615,7 +1615,7 @@ export default function GenieACSDevicesPage() {
                     </button>
                   </>
                 )}
-                <button onClick={() => { setShowParamBrowser(false); setParamSelected(new Set()); }} className="p-1 hover:bg-white/10 rounded">
+                <button onClick={() => { setShowParamBrowser(false); setParamSelected(new Set()); }} className="p-1 hover:bg-white/10 rounded" aria-label="Tutup">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -1785,7 +1785,7 @@ export default function GenieACSDevicesPage() {
                   Script akan disimpan ke Prisma dan otomatis sync ke GenieACS
                 </p>
               </div>
-              <button onClick={() => setShowGenModal(false)} className="p-1 hover:bg-muted rounded text-muted-foreground">
+              <button onClick={() => setShowGenModal(false)} className="p-1 hover:bg-muted rounded text-muted-foreground" aria-label="Tutup">
                 <X className="w-4 h-4" />
               </button>
             </div>

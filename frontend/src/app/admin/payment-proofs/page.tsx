@@ -143,7 +143,7 @@ export default function AdminPaymentProofsPage() {
         />
         {search && (
           <button onClick={() => { setSearch(''); setVisibleCount(STEP); }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label="Tutup">
             <X className="w-4 h-4" />
           </button>
         )}
@@ -226,7 +226,7 @@ export default function AdminPaymentProofsPage() {
                                 onClick={() => { setRejectModal(proof); setRejectReason(''); }}
                                 disabled={actionLoading === proof.id}
                                 className="inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-red-500 text-white rounded-lg hover:bg-red-600 disabled:opacity-50 transition"
-                              >
+                               aria-label="Tutup">
                                 <X className="w-3.5 h-3.5" />
                               </button>
                             </>
@@ -258,7 +258,7 @@ export default function AdminPaymentProofsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => setViewImage(null)}>
           <div className="relative max-w-[calc(100%-2rem)] sm:max-w-2xl w-full">
             <button onClick={() => setViewImage(null)}
-              className="absolute -top-10 right-0 text-white hover:text-gray-300">
+              className="absolute -top-10 right-0 text-white hover:text-gray-300" aria-label="Tutup">
               <X className="w-6 h-6" />
             </button>
             <img src={viewImage} alt="Bukti Transfer" className="w-full rounded-lg" />

@@ -546,7 +546,7 @@ export default function NetworkNodePanel({ entity, onClose, onDeleted, onUpdated
             Save Changes
           </button>
           <button onClick={() => { setMode('view'); setFormData(detail ?? {}); }}
-            className="px-4 py-2 border border-border hover:bg-muted text-muted-foreground rounded-lg text-sm font-medium transition-colors">
+            className="px-4 py-2 border border-border hover:bg-muted text-muted-foreground rounded-lg text-sm font-medium transition-colors" aria-label="Tutup">
             <XCircle className="w-4 h-4" />
           </button>
         </div>

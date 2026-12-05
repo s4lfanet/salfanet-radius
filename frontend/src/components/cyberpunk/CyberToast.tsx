@@ -162,7 +162,7 @@ function CyberToastItem({ toast, onClose }: CyberToastItemProps) {
             'text-muted-foreground hover:text-foreground',
             'hover:bg-muted/50 transition-colors'
           )}
-        >
+         aria-label="Tutup">
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -306,7 +306,7 @@ function CyberAlert({ type, title, description, onClose, className }: CyberAlert
           <button
             onClick={onClose}
             className="flex-shrink-0 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-          >
+           aria-label="Tutup">
             <X className="w-4 h-4" />
           </button>
         )}

@@ -403,7 +403,7 @@ export default function FiberJointClosuresPage() {
                 <Link2 className="h-4 w-4 text-blue-600" />
                 Splice {spliceDetailJC.name}
               </h2>
-              <button onClick={() => setSpliceDetailJC(null)} className="p-1 hover:bg-muted rounded">
+              <button onClick={() => setSpliceDetailJC(null)} className="p-1 hover:bg-muted rounded" aria-label="Tambah">
                 <Plus className="h-4 w-4 rotate-45" />
               </button>
             </div>

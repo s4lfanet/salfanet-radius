@@ -235,7 +235,7 @@ export default function CustomerReferralPage() {
                       <button
                         onClick={() => copyCode(referral.shareUrl!)}
                         className="text-cyan-500 hover:text-cyan-600 flex-shrink-0"
-                      >
+                       aria-label="Salin">
                         <Copy className="w-3.5 h-3.5" />
                       </button>
                     </div>

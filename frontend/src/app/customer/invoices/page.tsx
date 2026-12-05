@@ -260,7 +260,7 @@ export default function CustomerInvoicesPage() {
           onClick={() => { setRefreshing(true); fetchInvoices(currentPage.current, statusFilter); }}
           disabled={refreshing || loading}
           className="p-2 rounded-xl border border-cyan-500/30 hover:bg-cyan-500/10 transition disabled:opacity-50"
-        >
+         aria-label="Muat ulang">
           <RefreshCw className={`w-4 h-4 text-cyan-600 dark:text-cyan-400 ${refreshing ? 'animate-spin' : ''}`} />
         </button>
       </div>

@@ -248,7 +248,7 @@ function OTBForm({ lat, lng, olts, cables, onSubmit, loading }: { lat: number; l
                       Feeder {idx + 1}
                     </span>
                     <button type="button" onClick={() => removeFeeder(idx)}
-                      className="p-0.5 text-gray-400 hover:text-red-500 transition-colors">
+                      className="p-0.5 text-gray-400 hover:text-red-500 transition-colors" aria-label="Hapus">
                       <Trash2 className="w-3 h-3" />
                     </button>
                   </div>

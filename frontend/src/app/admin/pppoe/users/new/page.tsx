@@ -239,7 +239,7 @@ export default function NewPppoeUserPage() {
       {/* Header */}
       <div className="flex items-center gap-3 flex-shrink-0">
         <button onClick={() => router.push('/admin/pppoe/users')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded hover:bg-muted text-muted-foreground">
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded hover:bg-muted text-muted-foreground" aria-label="Kembali">
           <ArrowLeft className="h-3.5 w-3.5" />
         </button>
         <div>
@@ -311,7 +311,7 @@ export default function NewPppoeUserPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={formData.idCardPhoto} alt="KTP" className="w-full max-w-xs h-32 object-cover rounded-lg border border-emerald-500" loading="lazy" />
                     <button type="button" onClick={() => field('idCardPhoto', '')}
-                      className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600">
+                      className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600" aria-label="Tutup">
                       <X className="w-3 h-3" />
                     </button>
                     <p className="text-[11px] text-emerald-500 mt-1">✓ Foto KTP siap</p>
@@ -375,7 +375,7 @@ export default function NewPppoeUserPage() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={photo} alt={`Instalasi ${i + 1}`} className="w-full h-16 object-cover rounded border" loading="lazy" />
                         <button type="button" onClick={() => setFormData(prev => ({ ...prev, installationPhotos: prev.installationPhotos.filter((_, idx) => idx !== i) }))}
-                          className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center">
+                          className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center" aria-label="Tutup">
                           <X className="h-2.5 w-2.5" />
                         </button>
                       </div>

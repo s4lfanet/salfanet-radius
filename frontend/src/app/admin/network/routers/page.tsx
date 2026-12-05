@@ -443,7 +443,7 @@ export default function RouterPage() {
           <div className="bg-card border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">{t('network.radiusScriptGenerated')}</h2>
-              <button onClick={() => setShowScriptModal(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowScriptModal(false)} className="text-muted-foreground hover:text-foreground" aria-label="Tutup"><X className="w-5 h-5" /></button>
             </div>
             <div className="p-4 overflow-y-auto flex-1">
               <p className="text-sm text-muted-foreground mb-3">{t('network.copyScriptBelow')}</p>
@@ -685,7 +685,7 @@ export default function RouterPage() {
                             <button
                               onClick={() => copyToClipboard(routerData.nasname, 'NAS Name')}
                               className="text-muted-foreground/40 hover:text-brand-500 transition-colors"
-                            >
+                             aria-label="Salin">
                               <Copy className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -717,7 +717,7 @@ export default function RouterPage() {
                             <button
                               onClick={() => copyToClipboard(routerData.secret, 'RADIUS Secret')}
                               className="text-muted-foreground/40 hover:text-brand-500 transition-colors"
-                            >
+                             aria-label="Salin">
                               <Copy className="w-3.5 h-3.5" />
                             </button>
                           </div>

@@ -282,7 +282,7 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
                           <button
                             onClick={() => deleteNotification(notification.id)}
                             className="p-1.5 hover:bg-cyber-red/30 rounded-lg transition flex-shrink-0 border border-cyber-red/30"
-                          >
+                           aria-label="Hapus">
                             <Trash2 className="h-3.5 w-3.5 text-cyber-pink" />
                           </button>
                         </div>

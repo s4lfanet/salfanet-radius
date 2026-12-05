@@ -161,7 +161,7 @@ export default function NotificationDropdown() {
               <button
                 onClick={() => setIsOpen(false)}
                 className="p-1 hover:bg-muted rounded"
-              >
+               aria-label="Tutup">
                 <X className="w-4 h-4 text-muted-foreground" />
               </button>
             </div>

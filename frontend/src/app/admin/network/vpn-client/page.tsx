@@ -1671,7 +1671,7 @@ ${vpnCmd}
                               <div className="flex items-center gap-2">
                                 <span className="text-xs text-muted-foreground w-20 shrink-0">Private Key:</span>
                                 <code className="text-xs font-mono text-green-600 dark:text-green-400 truncate">{credentials.clientPrivateKey.substring(0, 20)}...</code>
-                                <button onClick={() => copyToClipboard(credentials.clientPrivateKey!)} className="text-xs text-brand-500 hover:underline shrink-0"><Copy className="w-3 h-3" /></button>
+                                <button onClick={() => copyToClipboard(credentials.clientPrivateKey!)} className="text-xs text-brand-500 hover:underline shrink-0" aria-label="Salin"><Copy className="w-3 h-3" /></button>
                               </div>
                               {credentials.serverPublicKey && (
                                 <div className="flex items-center gap-2">
@@ -1755,7 +1755,7 @@ ${vpnCmd}
                   </div>
                   <h2 className="text-xl font-bold text-foreground">Apply VPS Routing</h2>
                 </div>
-                <button onClick={() => setShowApplyRoutingModal(false)} className="p-2 text-muted-foreground hover:text-foreground transition-colors">
+                <button onClick={() => setShowApplyRoutingModal(false)} className="p-2 text-muted-foreground hover:text-foreground transition-colors" aria-label="Tutup">
                   <XCircle className="w-6 h-6" />
                 </button>
               </div>

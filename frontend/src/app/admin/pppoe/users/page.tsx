@@ -389,7 +389,7 @@ function AddPppoeUserModal({ isOpen, onClose, onSuccess, profiles, routers, area
                     <div key={index} className="relative">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={photo} alt={`Instalasi ${index + 1}`} className="w-full h-20 object-cover rounded border border-border dark:border-brand-500/20" loading="lazy" />
-                      <button type="button" onClick={() => handleRemoveInstallationPhoto(index)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[11px] hover:bg-red-600"><X className="w-2.5 h-2.5" /></button>
+                      <button type="button" onClick={() => handleRemoveInstallationPhoto(index)} className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[11px] hover:bg-red-600" aria-label="Tutup"><X className="w-2.5 h-2.5" /></button>
                     </div>
                   ))}
                 </div>

@@ -575,7 +575,7 @@ export default function FiberCoresPage() {
               <button
                 onClick={() => setIsActionDialogOpen(false)}
                 className="p-1 hover:bg-accent rounded"
-              >
+               aria-label="Tutup">
                 <X className="h-4 w-4" />
               </button>
             </div>

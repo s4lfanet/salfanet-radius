@@ -462,7 +462,7 @@ export default function ODCsPage() {
                   <Activity className="h-4 w-4 text-cyan-600" />
                   Fiber ODC {fiberDetailOdc.name}
                 </h2>
-                <button onClick={() => setFiberDetailOdc(null)} className="p-1 hover:bg-muted rounded">
+                <button onClick={() => setFiberDetailOdc(null)} className="p-1 hover:bg-muted rounded" aria-label="Tambah">
                   <Plus className="h-4 w-4 rotate-45" />
                 </button>
               </div>

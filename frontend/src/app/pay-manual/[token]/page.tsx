@@ -391,7 +391,7 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
                       type="button"
                       onClick={() => setProofImageUrl('')}
                       className="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
-                    >
+                     aria-label="Tutup">
                       <XCircle className="w-4 h-4" />
                     </button>
                   </div>

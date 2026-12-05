@@ -274,7 +274,7 @@ export function CameraPhotoInput({
             type="button"
             onClick={handleRemove}
             className="absolute top-1.5 right-1.5 bg-red-500/90 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 z-10 backdrop-blur-sm"
-          >
+           aria-label="Tutup">
             <X className="w-3 h-3" />
           </button>
           {/* Bottom action bar */}

@@ -361,7 +361,7 @@ function IsolatedContent() {
                         <div style={{ marginBottom: 8, background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: 8, padding: '8px 10px', display: 'flex', alignItems: 'flex-start', gap: 6 }}>
                           <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#10b981', marginTop: 1 }} />
                           <p style={{ color: '#a7f3d0', fontSize: 11, flex: 1, lineHeight: 1.5, margin: 0 }}>{notice}</p>
-                          <button onClick={() => setPaidNotice(prev => ({ ...prev, [invoice.id]: null }))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: 0, display: 'flex' }}>
+                          <button onClick={() => setPaidNotice(prev => ({ ...prev, [invoice.id]: null }))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: 0, display: 'flex' }} aria-label="Tutup">
                             <X className="w-3 h-3" />
                           </button>
                         </div>

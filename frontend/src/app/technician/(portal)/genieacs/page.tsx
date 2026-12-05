@@ -419,7 +419,7 @@ export default function TechnicianGenieACSPage() {
                     <h2 className="text-base font-bold text-foreground">{detailDevice.model}</h2>
                     <p className="text-xs text-muted-foreground">{detailDevice.serialNumber}</p>
                   </div>
-                  <button onClick={() => { setDetailDevice(null); setWifiEdit(null); }} className="p-1.5 hover:bg-slate-100 dark:hover:bg-primary/10 rounded-lg transition">
+                  <button onClick={() => { setDetailDevice(null); setWifiEdit(null); }} className="p-1.5 hover:bg-slate-100 dark:hover:bg-primary/10 rounded-lg transition" aria-label="Tutup">
                     <X className="w-5 h-5 text-slate-500" />
                   </button>
                 </div>

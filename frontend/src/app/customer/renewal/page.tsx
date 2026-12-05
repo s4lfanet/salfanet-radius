@@ -268,7 +268,7 @@ export default function RenewalPage() {
     <div className="p-3 lg:p-6 space-y-4 w-full">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <button onClick={() => step === 'select' ? router.push('/customer') : setStep('select')} className="p-2 rounded-xl hover:bg-muted/20 border border-border/40 transition">
+        <button onClick={() => step === 'select' ? router.push('/customer') : setStep('select')} className="p-2 rounded-xl hover:bg-muted/20 border border-border/40 transition" aria-label="Sebelumnya">
           <ChevronLeft className="w-4 h-4" />
         </button>
         <div>
@@ -491,7 +491,7 @@ export default function RenewalPage() {
       {step === 'online-pay' && createdInvoice && (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <button onClick={() => setStep('payment-choice')} className="p-1.5 rounded-lg border border-border/40 hover:bg-muted/20 transition">
+            <button onClick={() => setStep('payment-choice')} className="p-1.5 rounded-lg border border-border/40 hover:bg-muted/20 transition" aria-label="Sebelumnya">
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
             <span className="text-sm font-bold text-foreground">Pilih Payment Gateway</span>
@@ -527,7 +527,7 @@ export default function RenewalPage() {
       {step === 'offline-pay' && createdInvoice && (
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <button onClick={() => setStep('payment-choice')} className="p-1.5 rounded-lg border border-border/40 hover:bg-muted/20 transition">
+            <button onClick={() => setStep('payment-choice')} className="p-1.5 rounded-lg border border-border/40 hover:bg-muted/20 transition" aria-label="Sebelumnya">
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
             <span className="text-sm font-bold text-foreground">Upload Bukti Transfer</span>
@@ -601,7 +601,7 @@ export default function RenewalPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={proofPreviewUrl} alt="Proof" className="w-full max-h-48 object-contain rounded-lg border border-border" loading="lazy" />
                   <button onClick={() => { setProofFile(null); if (proofPreviewUrl) URL.revokeObjectURL(proofPreviewUrl); setProofPreviewUrl(null); }}
-                    className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full hover:bg-red-500">
+                    className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full hover:bg-red-500" aria-label="Tutup">
                     <X className="w-3 h-3 text-white" />
                   </button>
                 </div>

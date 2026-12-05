@@ -201,7 +201,7 @@ export default function GenieACSFaultsPage() {
                         <button
                           onClick={() => remove(id)}
                           className="px-2 py-1 text-xs border rounded text-red-600 hover:bg-red-50"
-                        >
+                         aria-label="Hapus">
                           <Trash2 className="w-3 h-3 inline" />
                         </button>
                       )}

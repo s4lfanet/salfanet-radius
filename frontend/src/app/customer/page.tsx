@@ -711,7 +711,7 @@ export default function CustomerDashboard() {
                   <h3 className="text-sm font-bold text-foreground">Kirim Bukti Transfer</h3>
                   <p className="text-[11px] text-muted-foreground mt-0.5">{manualPayModal.invoiceNumber} - {formatCurrency(manualPayModal.amount)}</p>
                 </div>
-                <button onClick={() => setManualPayModal(null)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50">
+                <button onClick={() => setManualPayModal(null)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50" aria-label="Tutup">
                   <X className="w-4 h-4 text-muted-foreground" />
                 </button>
               </div>
