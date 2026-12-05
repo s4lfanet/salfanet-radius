@@ -296,27 +296,39 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(Gap.page),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${t['subject']}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                  const SizedBox(height: Gap.xs),
-                  Text('${_statusLabel[_status] ?? _status} · ${_priorityLabel['${t['priority']}'] ?? t['priority']}'),
-                  if (t['customerName'] != null) Text('${t['customerName']}${t['customerPhone'] != null ? ' · ${t['customerPhone']}' : ''}'),
-                  if (t['description'] != null && '${t['description']}'.isNotEmpty) ...[
-                    const SizedBox(height: Gap.sm),
-                    Text('${t['description']}'),
-                  ],
-                  const SizedBox(height: Gap.sm),
-                  Wrap(spacing: Gap.sm, children: [
-                    if (!_taken) FilledButton.icon(onPressed: _claim, icon: const Icon(Icons.assignment_ind_outlined), label: const Text('Ambil tiket')),
-                    if (canWork) OutlinedButton.icon(onPressed: _setStatus, icon: const Icon(Icons.swap_horiz), label: const Text('Ubah status')),
-                  ]),
-                ],
+              padding: const EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, Gap.sm),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(Gap.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${t['subject']}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: Gap.sm),
+                      Wrap(spacing: Gap.sm, runSpacing: Gap.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        StatusBadge(_status, label: _statusLabel[_status]),
+                        Text('${_priorityLabel['${t['priority']}'] ?? t['priority']}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
+                      ]),
+                      if (t['customerName'] != null) ...[
+                        const SizedBox(height: Gap.sm),
+                        Text('${t['customerName']}${t['customerPhone'] != null ? ' · ${t['customerPhone']}' : ''}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                      ],
+                      if (t['description'] != null && '${t['description']}'.isNotEmpty) ...[
+                        const SizedBox(height: Gap.xs),
+                        Text('${t['description']}', style: TextStyle(color: context.colors.onSurfaceVariant)),
+                      ],
+                      if (!_taken || canWork) ...[
+                        const SizedBox(height: Gap.md),
+                        Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
+                          if (!_taken) FilledButton.icon(onPressed: _claim, icon: const Icon(Icons.assignment_ind_outlined), label: const Text('Ambil tiket')),
+                          if (canWork) OutlinedButton.icon(onPressed: _setStatus, icon: const Icon(Icons.swap_horiz), label: const Text('Ubah status')),
+                        ]),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
-            const Divider(height: 1),
             Expanded(
               child: DataStateView(
                 loading: _loading,
@@ -334,23 +346,44 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                       final m = _messages[i];
                       final system = '${m['senderType']}' == 'SYSTEM';
                       final internal = m['isInternal'] == true;
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: Gap.md),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${m['senderName'] ?? ''} · ${_stamp(m['createdAt'])}${internal ? ' · catatan internal' : ''}',
-                              style: Theme.of(context).textTheme.bodySmall,
+                      final staff = '${m['senderType']}' != 'CUSTOMER' && !system;
+                      final bg = system
+                          ? context.colors.surfaceContainerHighest
+                          : internal
+                              ? context.tone(Tone.warning).withValues(alpha: 0.12)
+                              : staff
+                                  ? context.tone(Tone.primary).withValues(alpha: 0.12)
+                                  : context.colors.surface;
+                      return Align(
+                        alignment: staff ? Alignment.centerRight : Alignment.centerLeft,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.86),
+                          child: Container(
+                            margin: const EdgeInsets.only(bottom: Gap.md),
+                            padding: const EdgeInsets.all(Gap.md),
+                            decoration: BoxDecoration(
+                              color: bg,
+                              borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+                              border: Border.all(color: context.colors.outlineVariant),
                             ),
-                            Text('${m['message']}', style: system ? const TextStyle(fontStyle: FontStyle.italic) : null),
-                            for (final url in _attachments(m['attachments']))
-                              TextButton.icon(
-                                onPressed: () => openLink(context, Uri.parse('${ApiClient.instance.baseUrl}$url')),
-                                icon: const Icon(Icons.image_outlined, size: 18),
-                                label: const Text('Lihat foto'),
-                              ),
-                          ],
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${m['senderName'] ?? ''} · ${_stamp(m['createdAt'])}${internal ? ' · catatan internal' : ''}',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                const SizedBox(height: 2),
+                                Text('${m['message']}', style: system ? const TextStyle(fontStyle: FontStyle.italic) : null),
+                                for (final url in _attachments(m['attachments']))
+                                  TextButton.icon(
+                                    onPressed: () => openLink(context, Uri.parse('${ApiClient.instance.baseUrl}$url')),
+                                    icon: const Icon(Icons.image_outlined, size: 18),
+                                    label: const Text('Lihat foto'),
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
                       );
                     },
@@ -359,7 +392,8 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
               ),
             ),
             if (canWork && _status != 'CLOSED')
-              Padding(
+              Container(
+                decoration: BoxDecoration(color: context.colors.surface, border: Border(top: BorderSide(color: context.colors.outlineVariant))),
                 padding: const EdgeInsets.fromLTRB(Gap.page, Gap.xs, Gap.page, Gap.sm),
                 child: Column(
                   children: [
