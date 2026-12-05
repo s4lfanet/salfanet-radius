@@ -165,25 +165,23 @@ export async function GET(
     const { searchParams } = new URL(req.url);
     const routerId = searchParams.get('routerId') || undefined;
     const areaId = searchParams.get('areaId') || undefined;
-    if (!routerId && !areaId) {
-      return NextResponse.json(
-        { error: 'routerId or areaId parameter is required' },
-        { status: 400 },
-      );
-    }
-    const matchingUser = await prisma.pppoeUser.findFirst({
-      where: {
-        username: deviceId,
-        ...(routerId ? { routerId } : {}),
-        ...(areaId ? { areaId } : {}),
-      },
-      select: { id: true },
-    });
-    if (!matchingUser) {
-      return NextResponse.json(
-        { error: 'Device not found in your assigned area' },
-        { status: 403 },
-      );
+    // Technicians have no assigned area (the device list is unfiltered too),
+    // so the scope check only applies when a router/area is given.
+    if (routerId || areaId) {
+      const matchingUser = await prisma.pppoeUser.findFirst({
+        where: {
+          username: deviceId,
+          ...(routerId ? { routerId } : {}),
+          ...(areaId ? { areaId } : {}),
+        },
+        select: { id: true },
+      });
+      if (!matchingUser) {
+        return NextResponse.json(
+          { error: 'Device not found in your assigned area' },
+          { status: 403 },
+        );
+      }
     }
   }
 
@@ -275,25 +273,23 @@ export async function POST(
     const { searchParams } = new URL(req.url);
     const routerId = searchParams.get('routerId') || undefined;
     const areaId = searchParams.get('areaId') || undefined;
-    if (!routerId && !areaId) {
-      return NextResponse.json(
-        { error: 'routerId or areaId parameter is required' },
-        { status: 400 },
-      );
-    }
-    const matchingUser = await prisma.pppoeUser.findFirst({
-      where: {
-        username: deviceId,
-        ...(routerId ? { routerId } : {}),
-        ...(areaId ? { areaId } : {}),
-      },
-      select: { id: true },
-    });
-    if (!matchingUser) {
-      return NextResponse.json(
-        { error: 'Device not found in your assigned area' },
-        { status: 403 },
-      );
+    // Technicians have no assigned area (the device list is unfiltered too),
+    // so the scope check only applies when a router/area is given.
+    if (routerId || areaId) {
+      const matchingUser = await prisma.pppoeUser.findFirst({
+        where: {
+          username: deviceId,
+          ...(routerId ? { routerId } : {}),
+          ...(areaId ? { areaId } : {}),
+        },
+        select: { id: true },
+      });
+      if (!matchingUser) {
+        return NextResponse.json(
+          { error: 'Device not found in your assigned area' },
+          { status: 403 },
+        );
+      }
     }
   }
 

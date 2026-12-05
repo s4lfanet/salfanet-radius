@@ -287,10 +287,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         ],
       ));
     } else {
-      widgets.add(const EmptyState(
-        icon: Icons.event_busy,
-        message: 'Belum ada jadwal shift untuk Anda hari ini.',
-        hint: 'Hubungi admin untuk mengatur jadwal.',
+      widgets.add(const _Panel(
+        title: 'Belum ada jadwal shift',
+        subtitle: 'Belum ada jadwal shift untuk Anda hari ini.',
+        icon: Icons.event_busy_rounded,
+        tone: Tone.neutral,
+        lines: ['Hubungi admin untuk mengatur jadwal.'],
       ));
     }
     return widgets;
