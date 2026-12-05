@@ -9,9 +9,9 @@ Cakupan: `frontend/src` (321 file tsx), `backend/src` (755 file), `mobile/*` (5 
 | # | Temuan | Lokasi | Sebelum | Prioritas | Status |
 |---|--------|--------|---------|-----------|--------|
 | 1 | Gradient pada ikon, tombol, kartu, header | 53 file tsx, terbanyak `admin/network/vpn-client`, `payment/success`, `evoucher/pay`, `daftar` | 172 | Tinggi | Dikerjakan. Sisa 18 (scrim gambar, latar login gelap, aksen dinamis) |
-| 2 | Shadow glow berwarna dan shadow berat | 84x `shadow-[0_6px_16px_-6px_rgb(70_95_255/…)]`, 35x `shadow-[0_24px_60px…]`, 98x `shadow-lg/xl/2xl`, 33x shadow berwarna | ±250 | Tinggi | Dikerjakan |
+| 2 | Shadow glow berwarna dan shadow berat | 84x `shadow-[0_6px_16px_-6px_rgb(70_95_255/…)]`, 35x `shadow-[0_24px_60px…]`, 98x `shadow-lg/xl/2xl`, 33x shadow berwarna | ±250 (129 glow, 25 xl/2xl, sisanya berwarna/lg) | Tinggi | Dikerjakan |
 | 3 | Gradient teks (`bg-clip-text`) pada judul | 9 file | 9 | Sedang | Dikerjakan |
-| 4 | Blob blur dekoratif di halaman login | customer, admin, agen, teknisi | 7 | Sedang | Dikerjakan |
+| 4 | Blob blur dekoratif di halaman login | customer, admin, agen, teknisi | 8 | Sedang | Dikerjakan |
 | 5 | `animate-ping`/`animate-bounce` dekoratif | `payment/success`, `payment/pending` | 3 | Rendah | Dikerjakan. `animate-pulse` indikator live dan skeleton dipertahankan |
 | 6 | Emoji dekoratif pada label UI | 40 file, 124 baris | 124 | Sedang | Dikerjakan untuk label UI (44 baris). Sisa: template pesan, marker peta, ikon tab di `pppoe/users/new` |
 | 7 | `rounded-3xl` | 2 file | beberapa | Rendah | Dikerjakan |
