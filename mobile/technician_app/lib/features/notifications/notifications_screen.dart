@@ -69,7 +69,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 final d = DateTime.tryParse('${n['createdAt']}');
                 final ont = '${n['type']}' == 'ont_task';
                 return CardTile(
-                  leading: Icon(ont ? Icons.router_outlined : Icons.confirmation_number_outlined),
+                  leading: RoleIconTile(icon: ont ? Icons.router_outlined : Icons.confirmation_number_outlined, color: context.tone(ont ? Tone.accent : Tone.primary), size: 40),
                   title: Text('${n['title']}', style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text('${n['message']}${d == null ? '' : '\n${DateFormat('d MMM, HH:mm', 'id_ID').format(d.toLocal())}'}'),
                   isThreeLine: d != null,

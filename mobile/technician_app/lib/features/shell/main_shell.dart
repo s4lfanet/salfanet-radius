@@ -53,7 +53,10 @@ class _MainShellState extends State<MainShell> {
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: MediaQuery(
+        // Label bar bawah tetap muat 5 tab pada font sistem besar.
+        data: MediaQuery.of(context).copyWith(textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15)),
+        child: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _select,
         destinations: const [
@@ -63,6 +66,7 @@ class _MainShellState extends State<MainShell> {
           NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people_alt), label: 'Pelanggan'),
           NavigationDestination(icon: Icon(Icons.menu), selectedIcon: Icon(Icons.menu_open), label: 'Menu'),
         ],
+      ),
       ),
     );
   }

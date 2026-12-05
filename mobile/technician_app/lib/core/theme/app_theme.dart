@@ -61,9 +61,9 @@ class AppTheme {
 
     final text = ThemeData(brightness: p.brightness, fontFamily: 'PlusJakartaSans').textTheme.apply(bodyColor: p.text, displayColor: p.text).copyWith(
       displayMedium: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
-      headlineMedium: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+      headlineMedium: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
       headlineSmall: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-      titleLarge: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      titleLarge: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
       titleMedium: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       titleSmall: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       bodyLarge: const TextStyle(fontSize: 14),

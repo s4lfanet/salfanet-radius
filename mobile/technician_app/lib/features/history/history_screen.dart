@@ -84,6 +84,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             final date = DateTime.tryParse('${r['workDate']}');
             final late = (r['lateMinutes'] as num?)?.toInt() ?? 0;
             return CardTile(
+              leading: RoleIconTile(icon: r['checkOutAt'] != null ? Icons.event_available_rounded : Icons.event_note_rounded, color: context.tone(r['checkOutAt'] != null ? Tone.success : Tone.warning), size: 40),
               title: Text(date == null ? '${r['workDate']}' : DateFormat('EEE, d MMM yyyy', 'id_ID').format(date)),
               subtitle: Text(
                 'Masuk ${_clock(r['checkInAt'])}, pulang ${_clock(r['checkOutAt'])}${late > 0 ? ', telat $late menit' : ''}'
