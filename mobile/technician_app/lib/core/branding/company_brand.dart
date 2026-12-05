@@ -73,7 +73,7 @@ class CompanyMark extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.brandDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
             borderRadius: BorderRadius.circular(r),
-            boxShadow: size >= 60 ? [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.35), blurRadius: 28, offset: const Offset(0, 10))] : null,
+            boxShadow: size >= 60 ? [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.18), blurRadius: 12, offset: const Offset(0, 4))] : null,
           ),
           child: Icon(icon, color: Colors.white, size: size * 0.48),
         );
@@ -86,7 +86,7 @@ class CompanyMark extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(r),
             border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-            boxShadow: size >= 60 ? [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 24, offset: const Offset(0, 8))] : null,
+            boxShadow: size >= 60 ? [BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 12, offset: const Offset(0, 8))] : null,
           ),
           child: CachedNetworkImage(
             imageUrl: url,
