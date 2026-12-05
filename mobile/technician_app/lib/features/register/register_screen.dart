@@ -212,6 +212,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 _drop('Router', _routerId, _routers, (v) => setState(() => _routerId = v)),
                 _drop('Area', _areaId, _areas, (v) => setState(() => _areaId = v)),
                 SegmentedButton<String>(
+                  showSelectedIcon: false,
                   segments: const [ButtonSegment(value: 'POSTPAID', label: Text('Pascabayar')), ButtonSegment(value: 'PREPAID', label: Text('Prabayar'))],
                   selected: {_type},
                   onSelectionChanged: (s) => setState(() => _type = s.first),
