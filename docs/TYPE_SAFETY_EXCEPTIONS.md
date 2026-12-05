@@ -33,12 +33,11 @@ notification(notificationJson: any): Promise<TransactionStatus>;
 
 ## 2. `as unknown as` — 24 documented casts
 
-All 24 `as unknown as` usages have inline comments explaining the reason. They fall into 4 categories:
+Setiap `as unknown as` memiliki komentar alasan. Kategori:
 
-### Category A: Leaflet internal property (4 usages)
+### Category A: Leaflet internal property (3 usages)
 
 **Files:**
-- `src/components/network/NetworkTopologyMap.tsx:16`
 - `src/components/network/UnifiedNetworkMap.tsx:17`
 - `src/components/MapPicker.tsx:62`
 - `src/app/admin/network/map/page.tsx:192`
@@ -95,10 +94,9 @@ All 24 `as unknown as` usages have inline comments explaining the reason. They f
 
 ---
 
-### Category D: SplitterNode dynamic data (6 usages)
+### Category D: SplitterNode dynamic data (1 usage)
 
 **Files:**
-- `src/components/network/NetworkTopologyMap.tsx:311, 320, 329, 338, 347` — `Record<string, unknown>` → `SplitterNode`
 - `src/app/admin/network/diagrams/page.tsx:615` — Object with extra fields vs `SplitterNode['incomingCable']`
 
 **Reason:** Network topology nodes are stored as `Record<string, unknown>` in the API response (dynamic entity data), but diagram components require the `SplitterNode` interface. The data shape is known at runtime but not at compile time.
