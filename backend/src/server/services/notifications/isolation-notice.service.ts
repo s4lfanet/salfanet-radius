@@ -3,19 +3,9 @@ import { prisma } from '@/server/db/client';
 import { WhatsAppService } from '@/server/services/notifications/whatsapp.service';
 import { EmailService } from '@/server/services/notifications/email.service';
 import { sendPushToUser } from '@/server/services/notifications/push-templates.service';
+import { buildIsolationVars, pickIsolationTemplate, renderIsolationTemplate } from '@/server/services/notifications/isolation-template.service';
 
 type ChannelResult = 'sent' | 'failed' | 'skipped';
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
-/** 0812-3456 7890 / +62 812... -> 6281234567890, for wa.me links. */
-function phoneForWaLink(phone: string): string {
-  const digits = phone.replace(/\D/g, '');
-  if (digits.startsWith('0')) return '62' + digits.slice(1);
-  return digits;
-}
 
 /**
  * Tells a customer their connection was isolated: WhatsApp and email from
@@ -41,6 +31,7 @@ export async function sendIsolationNotice(userId: string): Promise<{ whatsapp: C
         select: {
           name: true, phone: true, email: true, baseUrl: true,
           isolationRateLimit: true, isolationNotifyWhatsapp: true, isolationNotifyEmail: true,
+          isolationWhatsappTemplateId: true, isolationEmailTemplateId: true,
         },
       }),
     ]);
@@ -53,42 +44,24 @@ export async function sendIsolationNotice(userId: string): Promise<{ whatsapp: C
       companyPhone: company?.phone || '',
     }).catch((e) => console.error(`[ISOLATION_NOTICE] Push failed for ${user.username}:`, e?.message || e));
 
-    const latestInvoice = await prisma.invoice.findFirst({
+    const unpaid = await prisma.invoice.findMany({
       where: { userId: user.id, status: { in: ['PENDING', 'OVERDUE'] } },
       orderBy: { dueDate: 'desc' },
-      select: { paymentLink: true },
+      select: { paymentLink: true, amount: true },
     });
+    const latestInvoice = unpaid[0];
     const baseUrl = (company?.baseUrl || '').replace(/\/+$/, '');
     const paymentLink = latestInvoice?.paymentLink || `${baseUrl}/customer`;
-    const vars: Record<string, string> = {
-      customerName: user.name || user.username,
-      customerId: user.customerId || '-',
-      username: user.username,
-      profileName: user.profile?.name || '-',
-      area: user.area?.name || '-',
-      address: user.address || '-',
-      expiredDate: user.expiredAt
-        ? new Date(user.expiredAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })
-        : '-',
-      rateLimit: company?.isolationRateLimit || '-',
+    const vars = buildIsolationVars({
+      user: { ...user, profileName: user.profile?.name, areaName: user.area?.name },
+      company: company ?? null,
       paymentLink,
-      qrCode: paymentLink,
-      // Same QR source as the template preview in the admin panel.
-      qrCodeImage: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(paymentLink)}`,
-      companyName: company?.name || '',
-      companyPhone: company?.phone || '',
-      companyPhoneClean: phoneForWaLink(company?.phone || ''),
-      companyEmail: company?.email || '',
-    };
-    // Unknown placeholders are dropped rather than sent as raw {{name}}.
-    const render = (tpl: string, escape: boolean) =>
-      tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, (_m, k: string) => {
-        const v = vars[k] ?? '';
-        return escape && k !== 'qrCodeImage' && k !== 'paymentLink' ? escapeHtml(v) : v;
-      });
+      totalUnpaid: unpaid.reduce((sum, i) => sum + Number(i.amount || 0), 0),
+    });
+    const render = (tpl: string, escape: boolean) => renderIsolationTemplate(tpl, vars, escape);
 
     if (company?.isolationNotifyWhatsapp && user.phone) {
-      const tpl = await prisma.isolationTemplate.findFirst({ where: { type: 'whatsapp', isActive: true } });
+      const tpl = await pickIsolationTemplate('whatsapp', company.isolationWhatsappTemplateId);
       if (tpl) {
         try {
           await WhatsAppService.sendMessage({ phone: user.phone, message: render(tpl.message, false) });
@@ -103,7 +76,7 @@ export async function sendIsolationNotice(userId: string): Promise<{ whatsapp: C
     }
 
     if (company?.isolationNotifyEmail && user.email) {
-      const tpl = await prisma.isolationTemplate.findFirst({ where: { type: 'email', isActive: true } });
+      const tpl = await pickIsolationTemplate('email', company.isolationEmailTemplateId);
       const settings = await EmailService.getSettings();
       if (tpl && settings?.enabled) {
         const sent = await EmailService.send({

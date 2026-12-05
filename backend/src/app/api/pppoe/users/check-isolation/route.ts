@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { buildIsolationVars, pickIsolationTemplate, renderIsolationTemplate } from '@/server/services/notifications/isolation-template.service';
 
 // PUBLIC endpoint — called from /isolated page by isolated customers (no admin session)
 export async function GET(request: NextRequest) {
@@ -141,9 +142,36 @@ export async function GET(request: NextRequest) {
       orderBy: { createdAt: 'asc' },
     });
 
+    // The landing page template chosen in Settings > Isolir > Template. When
+    // there is none, the page falls back to its built-in layout.
+    let htmlPage: string | null = null;
+    try {
+      const company = await prisma.company.findFirst({
+        select: {
+          name: true, phone: true, email: true, baseUrl: true,
+          isolationRateLimit: true, isolationHtmlTemplateId: true,
+        },
+      });
+      const tpl = await pickIsolationTemplate('html_page', company?.isolationHtmlTemplateId);
+      if (tpl) {
+        const baseUrl = (company?.baseUrl || '').replace(/\/+$/, '');
+        const paymentLink = unpaidInvoices.find((i) => i.paymentLink)?.paymentLink || `${baseUrl}/customer`;
+        const vars = buildIsolationVars({
+          user: { ...user, profileName: user.profile?.name, areaName: (user as any).area?.name ?? null },
+          company: company ?? null,
+          paymentLink,
+          totalUnpaid: unpaidInvoices.reduce((sum, i) => sum + Number(i.amount || 0), 0),
+        });
+        htmlPage = renderIsolationTemplate(tpl.message, vars, true);
+      }
+    } catch (e) {
+      console.error('[CHECK-ISOLATION] Failed to render landing page template:', e);
+    }
+
     return NextResponse.json({
       success: true,
       isolated: true,
+      htmlPage,
       availableGateways: activeGateways,
       data: {
         username: user.username,
