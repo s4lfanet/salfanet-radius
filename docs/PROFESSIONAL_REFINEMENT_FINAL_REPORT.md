@@ -34,3 +34,6 @@ Menunggu CI dan tinjauan visual Anda di mode terang dan gelap.
 
 ## Audit rujukan dokumen
 42 rujukan file di `docs/*.md` menunjuk path yang sudah tidak ada: 36 di `ROADMAP_RESTRUCTURING.md` dan 6 di dokumen roadmap lain. Semuanya catatan riwayat (file yang dipindah atau dihapus pada restrukturisasi), jadi dibiarkan. Satu rujukan di dokumen aktif (`ISOLATION_SYSTEM.md`, lokasi pengaturan isolasi) diperbaiki ke `backend/src/server/services/isolation.service.ts`.
+
+## Koreksi
+Pedoman pengembangan awalnya ditulis ke `AGENTS.md`, tetapi file itu ada di `.gitignore` sehingga tidak pernah ter-commit. Isinya dipindahkan ke bagian "Standar kualitas UI dan kode" di `docs/DEVELOPMENT.md`.
