@@ -1128,6 +1128,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — Jaringan FTTH: dampak gangguan dan kualitas data
+
+- Menu baru Jaringan > Dampak & Kualitas Data. Tab Dampak gangguan: pilih OLT, OTB, JC, ODC, atau ODP untuk melihat ODC, ODP, dan pelanggan di bawahnya yang ikut terputus, lengkap dengan status pelanggan (aktif/isolir), status dan redaman ONU, serta tautan WhatsApp untuk memberi info ke pelanggan.
+- Tab Kualitas data: pemeriksaan otomatis ODP tanpa jalur hulu atau berputar, core yang dipakai lebih dari satu node, port ganda atau melebihi jumlah port, ODC kelebihan ODP, koordinat kosong/0,0, ODP penuh, dan pelanggan di ODP tanpa GPS.
+- API baru baca-saja: `GET /api/network/impact` dan `GET /api/network/quality` (izin network.view). Tanpa perubahan skema database.
+
 ### vBelum dirilis — 5 Des 2026: APK teknisi baru, notifikasi lengkap, panduan izin
 
 **Versi APK:** Teknisi 1.10.3, Admin 1.0.60, Agen 1.4.10, Kolektor 1.5.1, Customer 1.2.9.
@@ -1169,14 +1175,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 ### vBelum dirilis — Panduan: tagihan awal dan biaya pemasangan
 
 - Panduan Pelanggan dan Pendaftaran Online diperbarui: biaya pemasangan, tagihan awal pascabayar, tanpa notifikasi tagihan ke pelanggan, dan info akun setelah lunas. Istilah Tagihan awal ditambahkan.
-
-### vBelum dirilis — Tagihan awal pelanggan baru dan biaya pemasangan
-
-- Tambah Pelanggan: kolom biaya pemasangan (boleh 0). Pascabayar: tagihan awal hanya biaya pemasangan (tipe INSTALLATION); tanpa biaya pemasangan tidak ada tagihan awal, dan tagihan layanan pertama dibuat otomatis oleh cron bulan depan. Masa aktif tidak berubah. Prabayar tidak berubah.
-- Persetujuan pendaftaran mengikuti aturan yang sama dan tidak lagi mengirim WhatsApp/email berisi tagihan ke pelanggan. Username dan password ditampilkan ke admin untuk disampaikan sendiri.
-- Pengingat jatuh tempo otomatis (WhatsApp, email, push) melewati tagihan awal pelanggan baru: hanya admin yang melihatnya.
-- Pelanggan baru hanya dihubungi setelah layanan aktif: info akun (username, password, paket) dikirim lewat WhatsApp dan email saat tagihan awal dilunasi (admin, kolektor, gateway, bukti bayar manual), atau langsung bila tidak ada tagihan awal.
-- Tambah Pelanggan: kolom biaya pemasangan selalu tampil untuk pascabayar (juga pada pilihan "Bayar setelah pemakaian"), boleh dikosongkan, 0, atau nominal berapa pun.
 
 <!-- AUTO-CHANGELOG:END -->
 
