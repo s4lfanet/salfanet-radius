@@ -70,10 +70,11 @@ class _OntScreenState extends State<OntScreen> {
           Padding(
             padding: const EdgeInsets.all(Gap.page),
             child: SegmentedButton<String>(
+              showSelectedIcon: false,
               segments: const [
-                ButtonSegment(value: 'PENDING', label: Text('Menunggu')),
-                ButtonSegment(value: 'COMPLETED', label: Text('Selesai')),
-                ButtonSegment(value: 'CANCELLED', label: Text('Batal')),
+                ButtonSegment(value: 'PENDING', label: Text('Menunggu', maxLines: 1, softWrap: false)),
+                ButtonSegment(value: 'COMPLETED', label: Text('Selesai', maxLines: 1, softWrap: false)),
+                ButtonSegment(value: 'CANCELLED', label: Text('Batal', maxLines: 1, softWrap: false)),
               ],
               selected: {_status},
               onSelectionChanged: (s) {
