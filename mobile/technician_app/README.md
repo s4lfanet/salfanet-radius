@@ -10,7 +10,7 @@ Aplikasi Android native untuk teknisi lapangan. Paket `id.my.salfa.technician_ap
 - **Kasbon:** riwayat, sisa cicilan, dan pengajuan kasbon.
 - **Akun:** profil, tema, izin latar belakang, cabut persetujuan pelacakan, cek pembaruan, keluar.
 
-Tiket, pelanggan, dan ONT masih lewat portal web teknisi. Itu masuk tahap 2.
+Aplikasi juga memuat Tiket, Pelanggan, Jaringan (filter router/sumber), GenieACS, tugas cabut ONT, Daftar pelanggan baru, dan Notifikasi. Desain: `docs/technician/DESIGN_SYSTEM.md`.
 
 ## Pelacakan lokasi
 
