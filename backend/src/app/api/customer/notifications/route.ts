@@ -243,6 +243,28 @@ export async function GET(request: NextRequest) {
     });
   }
 
+  // 6. Pushes the server stored for this customer (customerAppNotice): new
+  // invoice, payment reminder / overdue, isolation, auto-renewal, package
+  // change invoice, announcements. These were only shown as a system push, so
+  // the bell never listed them. Payment results and ticket updates are skipped
+  // because sections 1-5 already list them.
+  const notices = await prisma.customerAppNotice.findMany({
+    where: { userId: user.id, createdAt: { gte: since } },
+    orderBy: { createdAt: 'desc' },
+    take: 30,
+  });
+  const derivedTitle = /Pembayaran Berhasil|Pembayaran Ditolak|Tiket Diselesaikan|Tiket Ditutup|Balasan Baru di Tiket/i;
+  for (const n of notices) {
+    if (derivedTitle.test(n.title) || (n.url ?? '').includes('/tickets')) continue;
+    events.push({
+      id: `notice-${n.id}`,
+      type: /Ganti Paket/i.test(n.title) ? 'package_invoice' : 'notice',
+      title: n.title.replace(/^[^\p{L}\p{N}]+/u, '').trim() || n.title,
+      message: n.body,
+      timestamp: n.createdAt.toISOString(),
+    });
+  }
+
   // Sort by timestamp descending
   events.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 

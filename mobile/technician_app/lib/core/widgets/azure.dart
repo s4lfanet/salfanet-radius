@@ -103,9 +103,12 @@ class QuickActionCard extends StatelessWidget {
 
 /// Header sambutan bergradien biru-indigo di Beranda.
 class WelcomeHeader extends StatelessWidget {
-  const WelcomeHeader({super.key, required this.name, required this.subtitle});
+  const WelcomeHeader({super.key, required this.name, required this.subtitle, this.trailing});
   final String name;
   final String subtitle;
+
+  /// Aksi di pojok kanan atas header (mis. lonceng notifikasi).
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -116,10 +119,15 @@ class WelcomeHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.radiusCard + 2),
         boxShadow: [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 10))],
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 12.5, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 4),
-        Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 19.5, fontWeight: FontWeight.w800, height: 1.2)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 12.5, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 19.5, fontWeight: FontWeight.w800, height: 1.2)),
+          ]),
+        ),
+        if (trailing != null) trailing!,
       ]),
     );
   }
