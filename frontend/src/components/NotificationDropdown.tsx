@@ -135,7 +135,7 @@ export default function NotificationDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-96 bg-card rounded-lg shadow-xl border border-border z-50">
+        <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 max-h-[min(34rem,calc(100dvh-5rem))] overflow-y-auto bg-card rounded-lg shadow-xl border border-border z-50">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-border">
             <div>
