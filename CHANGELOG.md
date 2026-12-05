@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - Jaringan FTTH: dampak gangguan dan kualitas data
+
+- Menu baru Jaringan > Dampak & Kualitas Data. Tab Dampak gangguan: pilih OLT, OTB, JC, ODC, atau ODP untuk melihat ODC, ODP, dan pelanggan di bawahnya yang ikut terputus, lengkap dengan status pelanggan (aktif/isolir), status dan redaman ONU, serta tautan WhatsApp untuk memberi info ke pelanggan.
+- Tab Kualitas data: pemeriksaan otomatis ODP tanpa jalur hulu atau berputar, core yang dipakai lebih dari satu node, port ganda atau melebihi jumlah port, ODC kelebihan ODP, koordinat kosong/0,0, ODP penuh, dan pelanggan di ODP tanpa GPS.
+- API baru baca-saja: `GET /api/network/impact` dan `GET /api/network/quality` (izin network.view). Tanpa perubahan skema database.
+
 ## [Belum dirilis] - 5 Des 2026: APK teknisi baru, notifikasi lengkap, panduan izin
 
 **Versi APK:** Teknisi 1.10.3, Admin 1.0.60, Agen 1.4.10, Kolektor 1.5.1, Customer 1.2.9.
