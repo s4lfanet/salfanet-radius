@@ -179,7 +179,7 @@ function NotificationBell() {
       {open && (
         <>
           <div className="fixed inset-0 z-40 touch-none" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-12 w-80 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden">
+          <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden">
             <div className="px-3 py-2 border-b border-border flex items-center justify-between">
               <p className="text-xs font-bold text-foreground">Notifikasi</p>
               {notifications.length > 0 && (
