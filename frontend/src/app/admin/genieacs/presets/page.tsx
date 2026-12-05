@@ -184,7 +184,7 @@ export default function GenieACSPresetsPage() {
                   <button onClick={() => startEdit(p)}
                     className="px-2 py-1 text-xs border rounded hover:bg-accent dark:border-slate-600">Edit</button>
                   <button onClick={() => remove(p._id)}
-                    className="ml-2 p-1.5 rounded text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30">
+                    className="ml-2 p-1.5 rounded text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30" aria-label="Hapus">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </td>

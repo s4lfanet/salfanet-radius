@@ -172,7 +172,7 @@ export default function AgentReportPage() {
               <button
                 onClick={() => reportType === 'daily' ? shiftDate(-1) : shiftMonth(-1)}
                 className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
+               aria-label="Sebelumnya">
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
               <span className="text-xs font-medium text-foreground min-w-[145px] text-center">
@@ -181,7 +181,7 @@ export default function AgentReportPage() {
               <button
                 onClick={() => reportType === 'daily' ? shiftDate(1) : shiftMonth(1)}
                 className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
+               aria-label="Berikutnya">
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>

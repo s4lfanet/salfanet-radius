@@ -486,7 +486,7 @@ export default function AdminTicketsPage() {
                   Pilih penerima dan area gangguan. Tiket dikirim lewat WhatsApp dan notifikasi aplikasi
                 </p>
               </div>
-              <button onClick={() => !dispatchLoading && setShowDispatch(false)} className="p-1.5 hover:bg-muted rounded-lg transition">
+              <button onClick={() => !dispatchLoading && setShowDispatch(false)} className="p-1.5 hover:bg-muted rounded-lg transition" aria-label="Tutup">
                 <X className="w-5 h-5 text-muted-foreground" />
               </button>
             </div>
@@ -648,7 +648,7 @@ export default function AdminTicketsPage() {
                             <img src={file.url} alt={file.name} className="w-8 h-8 object-cover rounded border border-border flex-shrink-0" />
                           )}
                           <span className="text-xs text-foreground truncate flex-1">{file.name}</span>
-                          <button type="button" onClick={() => handleRemoveFile(index)} className="p-1 hover:bg-destructive/10 rounded text-muted-foreground hover:text-destructive flex-shrink-0">
+                          <button type="button" onClick={() => handleRemoveFile(index)} className="p-1 hover:bg-destructive/10 rounded text-muted-foreground hover:text-destructive flex-shrink-0" aria-label="Tutup">
                             <X className="w-3 h-3" />
                           </button>
                         </div>

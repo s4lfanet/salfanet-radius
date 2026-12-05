@@ -130,7 +130,7 @@ function ScheduleEditor({ config, onSave, onClose }: {
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">{config.name}</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground"><X className="w-4 h-4" /></button>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground" aria-label="Tutup"><X className="w-4 h-4" /></button>
         </div>
 
         <div className="space-y-3">

@@ -229,7 +229,7 @@ export default function TopUpDirectPage() {
         <button
           onClick={() => router.push('/customer')}
           className="p-2 bg-card/60 border border-border text-brand-500 rounded-xl hover:bg-primary/10 transition flex items-center justify-center"
-        >
+         aria-label="Kembali">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>

@@ -200,7 +200,7 @@ export default function MapPicker({
           <button
             onClick={onClose}
             className="p-1.5 sm:p-2 hover:bg-cyber-purple/20 rounded-lg transition group flex-shrink-0"
-          >
+           aria-label="Tutup">
             <X className="h-4 w-4 sm:h-5 sm:w-5 text-cyber-lavender group-hover:text-violet-600 dark:text-violet-300" />
           </button>
         </div>

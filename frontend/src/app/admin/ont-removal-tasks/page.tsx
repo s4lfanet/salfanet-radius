@@ -169,7 +169,7 @@ export default function AdminOntRemovalTasksPage() {
           </div>
         </div>
         <div className="flex gap-2">
-          <button onClick={fetchTasks} className="p-2 bg-muted border border-border rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <button onClick={fetchTasks} className="p-2 bg-muted border border-border rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Muat ulang">
             <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
           </button>
           <button
@@ -273,7 +273,7 @@ export default function AdminOntRemovalTasksPage() {
           <div className="bg-card rounded-2xl p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-foreground">Buat Tugas Cabut ONT</h2>
-              <button onClick={() => setShowCreate(false)}><X className="w-5 h-5 text-slate-400" /></button>
+              <button onClick={() => setShowCreate(false)} aria-label="Tutup"><X className="w-5 h-5 text-slate-400" /></button>
             </div>
             <div className="space-y-3">
               <div className="relative">

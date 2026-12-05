@@ -566,7 +566,7 @@ export default function TechnicianRegisterPage() {
                                 type="button"
                                 onClick={() => setForm((f) => ({ ...f, installationPhotos: f.installationPhotos.filter((_, i) => i !== index) }))}
                                 className="absolute top-0.5 right-0.5 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600"
-                              >
+                               aria-label="Tutup">
                                 <X className="w-3 h-3" />
                               </button>
                             </div>

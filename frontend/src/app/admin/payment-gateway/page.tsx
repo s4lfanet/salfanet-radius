@@ -416,7 +416,7 @@ export default function PaymentGatewayPage() {
                   onClick={() => refetchLogs()}
                   disabled={logsLoading}
                   className="flex items-center gap-1 px-2 py-1 text-xs text-primary border border-primary rounded hover:bg-primary/10"
-                >
+                 aria-label="Muat ulang">
                   <RefreshCw className={`w-3 h-3 ${logsLoading ? 'animate-spin' : ''}`} />
                 </button>
               </div>
@@ -942,7 +942,7 @@ export default function PaymentGatewayPage() {
           <div className="bg-card rounded-lg border border-border max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[85vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-3 border-b border-border">
               <h3 className="text-sm font-semibold">{t('paymentGateway.logDetail')}</h3>
-              <button onClick={() => setSelectedLog(null)} className="p-1 hover:bg-muted rounded">
+              <button onClick={() => setSelectedLog(null)} className="p-1 hover:bg-muted rounded" aria-label="Tutup">
                 <X className="w-4 h-4" />
               </button>
             </div>

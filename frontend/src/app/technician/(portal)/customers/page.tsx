@@ -242,7 +242,7 @@ export default function TechnicianCustomersPage() {
             className="w-full pl-9 pr-8 py-2.5 text-sm bg-card border border-border rounded-xl text-foreground placeholder-slate-400 focus:outline-none focus:border-border focus:ring-1 focus:ring-primary/20 transition"
           />
           {search && (
-            <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 hover:bg-slate-100 dark:hover:bg-white/10 rounded-full transition">
+            <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 hover:bg-slate-100 dark:hover:bg-white/10 rounded-full transition" aria-label="Tutup">
               <X className="w-3 h-3 text-slate-400" />
             </button>
           )}

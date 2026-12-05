@@ -433,7 +433,7 @@ export default function FiberCablesPage() {
               <button
                 onClick={() => { setIsDialogOpen(false); resetForm(); }}
                 className="p-1 hover:bg-accent rounded"
-              >
+               aria-label="Tutup">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -601,7 +601,7 @@ export default function FiberCablesPage() {
               <button
                 onClick={() => setIsDetailDialogOpen(false)}
                 className="p-1 hover:bg-accent rounded"
-              >
+               aria-label="Tutup">
                 <X className="h-4 w-4" />
               </button>
             </div>

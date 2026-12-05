@@ -450,7 +450,7 @@ export default function SplicePointsSection({
                               <button
                                 onClick={() => handleDeleteSplice(splice)}
                                 className="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
-                              >
+                               aria-label="Hapus">
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
                             </div>
@@ -481,7 +481,7 @@ export default function SplicePointsSection({
               <button
                 onClick={() => { setIsCreateDialogOpen(false); resetForm(); }}
                 className="p-1 hover:bg-accent rounded"
-              >
+               aria-label="Tutup">
                 <X className="h-4 w-4" />
               </button>
             </div>

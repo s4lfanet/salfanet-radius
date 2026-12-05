@@ -267,7 +267,7 @@ export default function TopUpRequestsPage() {
             <button
               onClick={() => setSelectedImage(null)}
               className="absolute top-2 right-2 p-2 bg-destructive text-white rounded-full hover:bg-destructive/90 z-10"
-            >
+             aria-label="Tutup">
               <X className="w-5 h-5" />
             </button>
             {/* eslint-disable-next-line @next/next/no-img-element */}

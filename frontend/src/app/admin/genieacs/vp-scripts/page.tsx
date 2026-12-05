@@ -376,7 +376,7 @@ export default function VpScriptsPage() {
                       <button
                         onClick={() => remove(vp._id)}
                         className="p-1.5 rounded hover:bg-red-100 dark:hover:bg-red-900/30 text-red-600"
-                      >
+                       aria-label="Hapus">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -417,7 +417,7 @@ export default function VpScriptsPage() {
                   Script JavaScript yang dijalankan oleh GenieACS untuk menghitung nilai virtual parameter
                 </p>
               </div>
-              <button onClick={() => setEditing(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+              <button onClick={() => setEditing(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" aria-label="Tutup">
                 <X className="w-5 h-5" />
               </button>
             </div>

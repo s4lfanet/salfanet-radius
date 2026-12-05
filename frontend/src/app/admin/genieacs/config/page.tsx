@@ -115,13 +115,13 @@ export default function GenieACSConfigPage() {
                     <button
                       onClick={() => saveOne(c._id, draft[c._id] ?? '')}
                       className="px-2 py-1 text-xs border rounded hover:bg-accent"
-                    >
+                     aria-label="Simpan">
                       <Save className="w-3 h-3 inline" />
                     </button>
                     <button
                       onClick={() => remove(c._id)}
                       className="ml-2 px-2 py-1 text-xs border rounded text-red-600 hover:bg-red-50"
-                    >
+                     aria-label="Hapus">
                       <Trash2 className="w-3 h-3 inline" />
                     </button>
                   </td>

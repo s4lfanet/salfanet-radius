@@ -216,7 +216,7 @@ export default function SecuritySettingsPage() {
         <div className="bg-card dark:bg-slate-900/60 border border-border dark:border-border rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-foreground">Step 1 - Scan QR Code</h2>
-            <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white"><X className="w-5 h-5" /></button>
+            <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white" aria-label="Tutup"><X className="w-5 h-5" /></button>
           </div>
 
           <p className="text-sm text-muted-foreground">
@@ -258,7 +258,7 @@ export default function SecuritySettingsPage() {
         <div className="bg-card dark:bg-slate-900/60 border border-border dark:border-border rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-foreground">Step 2 - Verify Code</h2>
-            <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white"><X className="w-5 h-5" /></button>
+            <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white" aria-label="Tutup"><X className="w-5 h-5" /></button>
           </div>
 
           <p className="text-sm text-muted-foreground">
@@ -315,7 +315,7 @@ export default function SecuritySettingsPage() {
               <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
               <h2 className="text-lg font-semibold text-foreground">Disable Two-Factor Authentication</h2>
             </div>
-            <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white"><X className="w-5 h-5" /></button>
+            <button onClick={cancelPhase} className="text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white" aria-label="Tutup"><X className="w-5 h-5" /></button>
           </div>
 
           <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg">

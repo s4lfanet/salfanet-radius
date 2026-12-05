@@ -212,7 +212,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
 
       {/* ── Header ──────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-3">
-        <button onClick={() => router.back()} className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
+        <button onClick={() => router.back()} className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground" aria-label="Kembali">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>

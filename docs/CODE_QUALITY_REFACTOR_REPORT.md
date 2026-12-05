@@ -15,6 +15,12 @@ Pada tahap ini perubahan terbatas pada kelas Tailwind, CSS, dan teks UI. Tidak a
 - `console.log` backend (528): hampir semuanya berprefiks operasional (`[CoA]`, `[Webhook]`, `[AUTHORIZE]`, `[Disconnect]`, dsb.), jadi dipertahankan.
 - IconButton APK: sudah punya tooltip hampir seluruhnya, tidak diubah.
 
+- File tak terpakai (hasil `knip` + grep seluruh repo, tanpa importer, tanpa referensi dinamis) dihapus:
+  - frontend: `app/customer/head.tsx` (konvensi `head.tsx` tidak didukung App Router; metadata PWA ada di `layout.tsx`), `components/genieacs/ParameterTree.tsx`, `components/network/FreeRadiusStatusCard.tsx`, `components/network/NetworkTopologyMap.tsx`, `lib/utils/validation.ts` (442 baris), dan tiga barrel `index.ts` yang tidak diimpor (`data-display`, `genieacs`, `layout`).
+  - backend: `services/company.service.ts`, `services/session-monitor.service.ts`.
+  - Dipertahankan walau dilaporkan knip: `components/ui/popover.tsx` (primitif shadcn), `server/db/repositories/*` (dipakai `features/*/queries.ts`), `wa-service.js` dan `tests/*` (entry point), `public/sw.js`, `production/ecosystem.config.js`.
+- `docs/TYPE_SAFETY_EXCEPTIONS.md` disesuaikan dengan file yang dihapus.
+
 ## Dependency frontend tak terpakai (terverifikasi grep di `src`, config, dan script)
 `@ducanh2912/next-pwa`, `@radix-ui/react-avatar`, `@radix-ui/react-dropdown-menu`, `@salfanet/shared-types`, `cross-env`, `next-intl`, `next-themes`, `zod`. `tw-animate-css` dipakai di `globals.css`.
 Belum dihapus: `pnpm-lock.yaml` harus ikut diperbarui, dan itu tidak bisa dilakukan di sesi ini (paket `xlsx` dari cdn.sheetjs.com diblokir). Hapus bersama lockfile di lingkungan dengan akses penuh.

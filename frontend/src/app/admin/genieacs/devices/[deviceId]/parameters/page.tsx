@@ -278,7 +278,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
             className="block w-full rounded-md border border-gray-300 py-1.5 pl-8 pr-3 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white"
           />
           {search && (
-            <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+            <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600" aria-label="Tutup">
               <X className="h-4 w-4" />
             </button>
           )}
@@ -373,7 +373,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
           <div className="w-full max-w-2xl rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-900 flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <h2 className="text-base font-semibold text-foreground">{modal.title}</h2>
-              <button onClick={() => setModal((m) => ({ ...m, open: false }))} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <button onClick={() => setModal((m) => ({ ...m, open: false }))} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" aria-label="Tutup">
                 <X className="h-5 w-5" />
               </button>
             </div>

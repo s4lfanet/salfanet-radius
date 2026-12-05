@@ -1145,7 +1145,7 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
               PON {onu.frame}/{onu.slot}/{ponPort} · ONU ID {onuId}
             </p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" aria-label="Tutup">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -1952,7 +1952,7 @@ function ONUAssignModal({ oltId, onu, onClose, onSuccess }: { oltId: string; onu
             <h2 className="font-semibold text-foreground flex items-center gap-2"><UserPlus className="h-4 w-4 text-indigo-500" /> Assign Customer</h2>
             <p className="text-xs text-gray-500 font-mono mt-0.5">{onu.serialNumber ?? `${onu.frame}/${onu.slot}/${onu.port}:${onu.onuId}`}</p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"><X className="h-5 w-5" /></button>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" aria-label="Tutup"><X className="h-5 w-5" /></button>
         </div>
         <div className="p-5 space-y-4">
           <div>

@@ -328,7 +328,7 @@ export default function CustomerAssignmentPage() {
             <button
               onClick={() => setFilterSearch('')}
               className="text-muted-foreground hover:text-muted-foreground"
-            >
+             aria-label="Tutup">
               <X className="h-3 w-3" />
             </button>
           )}

@@ -257,9 +257,9 @@ export default function RekapVoucherPage() {
           </div>
           {periodMode !== 'all' && (
             <div className="flex items-center gap-1">
-              <button onClick={() => shiftPeriod(-1)} className="p-1 rounded hover:bg-muted"><ChevronLeft className="w-4 h-4 text-muted-foreground" /></button>
+              <button onClick={() => shiftPeriod(-1)} className="p-1 rounded hover:bg-muted" aria-label="Sebelumnya"><ChevronLeft className="w-4 h-4 text-muted-foreground" /></button>
               <span className="text-xs font-medium text-foreground min-w-[140px] text-center">{getPeriodLabel()}</span>
-              <button onClick={() => shiftPeriod(1)} className="p-1 rounded hover:bg-muted"><ChevronRight className="w-4 h-4 text-muted-foreground" /></button>
+              <button onClick={() => shiftPeriod(1)} className="p-1 rounded hover:bg-muted" aria-label="Berikutnya"><ChevronRight className="w-4 h-4 text-muted-foreground" /></button>
             </div>
           )}
         </div>
@@ -514,7 +514,7 @@ export default function RekapVoucherPage() {
                     {f === '' ? 'Semua' : f === 'WAITING' ? 'Stok' : f === 'SOLD' ? 'Terjual' : f === 'ACTIVE' ? 'Aktif' : 'Expired'}
                   </button>
                 ))}
-                <button onClick={() => setVoucherModal(prev => ({ ...prev, open: false }))} className="p-1 hover:bg-muted rounded"><X className="w-4 h-4" /></button>
+                <button onClick={() => setVoucherModal(prev => ({ ...prev, open: false }))} className="p-1 hover:bg-muted rounded" aria-label="Tutup"><X className="w-4 h-4" /></button>
               </div>
             </div>
             <div className="overflow-y-auto flex-1 p-3">

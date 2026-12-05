@@ -747,7 +747,7 @@ export default function ODPsPage() {
                     {assignments.length} penempatan · port {assignmentsOdp.portCount}
                   </p>
                 </div>
-                <button onClick={() => setAssignmentsOdp(null)} className="p-1 hover:bg-muted rounded">
+                <button onClick={() => setAssignmentsOdp(null)} className="p-1 hover:bg-muted rounded" aria-label="Tambah">
                   <Plus className="h-4 w-4 rotate-45" />
                 </button>
               </div>
@@ -809,7 +809,7 @@ export default function ODPsPage() {
                   <Activity className="h-4 w-4 text-cyan-600" />
                   Fiber ODP {fiberDetailOdp.name}
                 </h2>
-                <button onClick={() => setFiberDetailOdp(null)} className="p-1 hover:bg-muted rounded">
+                <button onClick={() => setFiberDetailOdp(null)} className="p-1 hover:bg-muted rounded" aria-label="Tambah">
                   <Plus className="h-4 w-4 rotate-45" />
                 </button>
               </div>

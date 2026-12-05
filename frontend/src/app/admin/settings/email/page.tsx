@@ -985,7 +985,7 @@ function TemplatesTab({
               <button
                 onClick={() => setShowPreview(false)}
                 className="text-muted-foreground hover:text-foreground"
-              >
+               aria-label="Tutup">
                 <XCircle className="w-6 h-6" />
               </button>
             </div>
@@ -1425,7 +1425,7 @@ function HistoryTab() {
         <div className="bg-card border border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-3xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
             <h2 className="text-lg font-bold text-foreground truncate pr-4">{viewingEmail.subject}</h2>
-            <button onClick={() => setViewingEmail(null)} className="text-muted-foreground hover:text-foreground transition-colors"><X className="w-5 h-5" /></button>
+            <button onClick={() => setViewingEmail(null)} className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Tutup"><X className="w-5 h-5" /></button>
           </div>
           <div className="min-h-0 p-5 overflow-y-auto overscroll-contain flex-1 space-y-3 text-sm">
             <div className="flex gap-2"><span className="font-semibold text-gray-400 min-w-[60px]">To:</span><span className="text-gray-200">{viewingEmail.toEmail}{viewingEmail.toName && <span className="text-primary"> ({viewingEmail.toName})</span>}</span></div>

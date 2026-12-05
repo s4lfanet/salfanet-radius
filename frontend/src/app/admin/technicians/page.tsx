@@ -160,7 +160,7 @@ export default function AdminTechniciansPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <button onClick={invalidate} className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md transition-colors flex items-center gap-1.5">
+          <button onClick={invalidate} className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md transition-colors flex items-center gap-1.5" aria-label="Muat ulang">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
           <button onClick={openCreate} className="h-8 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5">
@@ -257,7 +257,7 @@ export default function AdminTechniciansPage() {
           <div className="bg-card rounded-2xl p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-foreground">{editing ? 'Edit Teknisi' : 'Tambah Teknisi'}</h2>
-              <button onClick={() => setShowCreate(false)}><X className="w-5 h-5 text-muted-foreground" /></button>
+              <button onClick={() => setShowCreate(false)} aria-label="Tutup"><X className="w-5 h-5 text-muted-foreground" /></button>
             </div>
             <div className="space-y-3">
               <div>

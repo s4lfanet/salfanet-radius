@@ -955,7 +955,7 @@ export default function PaymentHistoryPage() {
                         <button
                           onClick={() => { setProofFile(null); if (proofPreviewUrl) URL.revokeObjectURL(proofPreviewUrl); setProofPreviewUrl(null); if (fileInputRef.current) fileInputRef.current.value = ''; }}
                           className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full hover:bg-red-500"
-                        >
+                         aria-label="Tutup">
                           <X className="w-3 h-3 text-white" />
                         </button>
                       </div>
