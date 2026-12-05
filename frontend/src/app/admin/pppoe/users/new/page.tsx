@@ -306,7 +306,7 @@ export default function NewPppoeUserPage() {
 
               {/* Foto KTP - dengan kamera HP */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">🪪 Foto KTP <span className="text-destructive">*</span></p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Foto KTP <span className="text-destructive">*</span></p>
                 {formData.idCardPhoto ? (
                   <div className="relative">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -363,10 +363,10 @@ export default function NewPppoeUserPage() {
 
               {/* Foto Instalasi (opsional) */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">📸 Foto Instalasi (opsional)</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Foto Instalasi (opsional)</p>
                 <input type="file" accept="image/*" capture="environment" onChange={handleUploadInstallation} disabled={uploadingInstallation || formData.installationPhotos.length >= 5} className="hidden" id="installUpload" />
                 <label htmlFor="installUpload" className={`w-full block px-3 py-3 text-xs text-center border-2 border-dashed border-border rounded-lg cursor-pointer hover:bg-muted text-muted-foreground ${uploadingInstallation ? 'opacity-50 cursor-not-allowed' : ''}`}>
-                  {uploadingInstallation ? <span className="flex items-center justify-center gap-1"><Loader2 className="h-3 w-3 animate-spin" />Mengupload...</span> : '📸 Tambah Foto Instalasi'}
+                  {uploadingInstallation ? <span className="flex items-center justify-center gap-1"><Loader2 className="h-3 w-3 animate-spin" />Mengupload...</span> : 'Tambah Foto Instalasi'}
                 </label>
                 <p className="text-[11px] text-muted-foreground">Maks. 5 foto ({formData.installationPhotos.length}/5)</p>
                 {formData.installationPhotos.length > 0 && (
@@ -411,7 +411,7 @@ export default function NewPppoeUserPage() {
                             <span className="text-primary font-semibold ml-2">→ Rp {net.toLocaleString('id-ID')}/bln</span>
                           </div>
                         ) : (
-                          <span className="text-primary font-semibold">💰 Rp {p.price.toLocaleString('id-ID')}/bulan</span>
+                          <span className="text-primary font-semibold">Rp {p.price.toLocaleString('id-ID')}/bulan</span>
                         )}
                       </div>
                     );
@@ -424,7 +424,7 @@ export default function NewPppoeUserPage() {
                   </label>
                   <label className={`flex items-center gap-2 p-2.5 border-2 rounded-lg cursor-pointer transition ${formData.subscriptionType === 'PREPAID' ? 'border-purple-500 bg-primary/10' : 'border-border hover:border-border'}`}>
                     <input type="radio" name="subscriptionType" value="PREPAID" checked={formData.subscriptionType === 'PREPAID'} onChange={() => field('subscriptionType', 'PREPAID')} className="w-3 h-3 accent-purple-500" />
-                    <div><p className="text-[11px] font-semibold">🎫 Prepaid</p><p className="text-[11px] text-muted-foreground">Bayar dulu, langsung aktif</p></div>
+                    <div><p className="text-[11px] font-semibold">Prepaid</p><p className="text-[11px] text-muted-foreground">Bayar dulu, langsung aktif</p></div>
                   </label>
                 </div>
                 {(formData.subscriptionType === 'POSTPAID' || firstInvoice === 'prorate') && (
@@ -457,7 +457,7 @@ export default function NewPppoeUserPage() {
 
               {/* Diskon */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">💰 Diskon (opsional)</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">Diskon (opsional)</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <ModalLabel>Nominal Diskon</ModalLabel>

@@ -407,7 +407,7 @@ export default function PaymentPage() {
             <h3 className="text-sm font-bold text-white">{company.name}</h3>
             {company.address && <p className="text-[11px] text-muted-foreground/60 mt-1">{company.address}</p>}
             <div className="flex flex-wrap justify-center gap-3 text-[11px] text-muted-foreground/60 mt-2">
-              {company.phone && <span>📞 {company.phone}</span>}
+              {company.phone && <span>{company.phone}</span>}
               {company.email && <span>✉️ {company.email}</span>}
             </div>
           </div>

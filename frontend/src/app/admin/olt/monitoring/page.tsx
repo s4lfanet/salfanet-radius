@@ -370,7 +370,7 @@ export default function OLTMonitoringPage() {
                     {olt.unresolvedAlerts > 0 && (
                       <Link href="/admin/olt/alerts">
                         <span className="px-1.5 py-0.5 text-[11px] bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 rounded font-bold cursor-pointer hover:bg-red-200">
-                          {olt.unresolvedAlerts}⚠
+                          {olt.unresolvedAlerts}
                         </span>
                       </Link>
                     )}

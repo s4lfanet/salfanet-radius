@@ -742,7 +742,7 @@ export default function HotspotProfilePage() {
                     </div>
                   </div>
                   <div className="border border-border rounded-lg p-3 space-y-2 bg-primary/10">
-                    <div className="text-[11px] font-medium text-primary mb-2">🔐 Access Control</div>
+                    <div className="text-[11px] font-medium text-primary mb-2">Access Control</div>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={formData.agentAccess} onChange={(e) => setFormData({ ...formData, agentAccess: e.target.checked })} className="rounded border-border bg-background dark:bg-card accent-brand-500 dark:accent-brand-500" />
                       <span className="text-xs text-foreground">{t('hotspot.agentAccess')}</span>

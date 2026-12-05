@@ -484,7 +484,7 @@ export default function CompanySettingsPage() {
               {/* Timezone */}
               <div>
                 <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
-                  🌍 Timezone
+                  Timezone
                 </label>
                 <select
                   value={settings.timezone}

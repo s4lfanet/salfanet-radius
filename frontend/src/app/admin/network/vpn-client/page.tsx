@@ -1408,7 +1408,7 @@ ${vpnCmd}
                     )}
                     {formData.vpnType === 'wireguard' && wgServerInfo?.installed && (
                       <option value="__vps_wg__" className="bg-slate-800">
-                        🖥️ VPS WireGuard Server ({wgServerInfo.publicIp || 'VPS'} :{wgServerInfo.listenPort || 51820})
+                        VPS WireGuard Server ({wgServerInfo.publicIp || 'VPS'} :{wgServerInfo.listenPort || 51820})
                       </option>
                     )}
                     {/* VPS L2TP option */}
@@ -1417,7 +1417,7 @@ ${vpnCmd}
                     )}
                     {formData.vpnType === 'l2tp' && l2tpServerInfo?.installed && (
                       <option value="__vps_l2tp__" className="bg-slate-800">
-                        🖥️ VPS L2TP/IPsec Server ({l2tpServerInfo.publicIp || 'VPS'})
+                        VPS L2TP/IPsec Server ({l2tpServerInfo.publicIp || 'VPS'})
                       </option>
                     )}
                     {/* CHR servers */}
@@ -1431,7 +1431,7 @@ ${vpnCmd}
                       })
                       .map((server) => (
                         <option key={server.id} value={server.id} className="bg-slate-800">
-                          🔷 CHR: {server.name} ({server.host})
+                          CHR: {server.name} ({server.host})
                         </option>
                       ))}
                   </select>

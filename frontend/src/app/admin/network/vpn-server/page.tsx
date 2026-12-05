@@ -918,11 +918,11 @@ export default function VpnServerPage() {
                   </div>
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-3 rounded-xl border border-border bg-primary/10">
-                      <p className="text-xs font-bold text-primary mb-1">🔷 WireGuard (RouterOS 7+)</p>
+                      <p className="text-xs font-bold text-primary mb-1">WireGuard (RouterOS 7+)</p>
                       <p className="text-xs text-muted-foreground">Arsitektur baru: VPS sebagai WG server, setiap NAS connect langsung ke VPS. Lebih cepat, lebih aman, tidak perlu CHR.</p>
                     </div>
                     <div className="p-3 rounded-xl border border-brand-500/20 bg-brand-500/5">
-                      <p className="text-xs font-bold text-brand-500 mb-1">🔶 L2TP/SSTP (RouterOS 6+)</p>
+                      <p className="text-xs font-bold text-brand-500 mb-1">L2TP/SSTP (RouterOS 6+)</p>
                       <p className="text-xs text-muted-foreground">Arsitektur legacy: VPS connect ke MikroTik CHR via L2TP/SSTP. NAS kemudian connect ke CHR. Gunakan jika RouterOS belum di-upgrade.</p>
                     </div>
                   </div>
@@ -1482,7 +1482,7 @@ export default function VpnServerPage() {
                   </div>
                   <input className="w-full px-3 py-2 bg-input border border-border rounded-lg text-foreground text-sm mb-3" placeholder="SSH Password" type="password" value={l2tpSshForm.password} onChange={(e) => setL2tpSshForm(p => ({...p, password: e.target.value}))} />
                   <div className="border-t border-border pt-3">
-                    <p className="text-xs font-bold text-brand-500 mb-2">🔗 L2TP Connection Details</p>
+                    <p className="text-xs font-bold text-brand-500 mb-2">L2TP Connection Details</p>
                     {(() => {
                       const radiusClients = vpnClients.filter(c => c.vpnType === 'l2tp' && c.isRadiusServer);
                       const allL2tp = vpnClients.filter(c => c.vpnType === 'l2tp');
@@ -1510,7 +1510,7 @@ export default function VpnServerPage() {
                               <option value="" disabled>Pilih akun VPN Client (RADIUS Server)...</option>
                               {radiusClients.map(c => (
                                 <option key={c.id} value={c.id}>
-                                  🔐 {c.name} - {c.username} ({c.vpnServerHost || 'no host'})
+                                  {c.name} - {c.username} ({c.vpnServerHost || 'no host'})
                                 </option>
                               ))}
                             </select>
@@ -1525,7 +1525,7 @@ export default function VpnServerPage() {
                     </div>
                   </div>
                   <button onClick={handleConnectL2tp} disabled={l2tpLoading} className="w-full px-4 py-2.5 text-sm font-bold bg-brand-500 text-muted rounded-lg hover:bg-cyber-teal transition-colors disabled:opacity-50">
-                    {l2tpLoading ? 'Menghubungkan...' : '🔌 Connect & Cek Status'}
+                    {l2tpLoading ? 'Menghubungkan...' : 'Connect & Cek Status'}
                   </button>
                 </div>
               ) : (

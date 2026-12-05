@@ -2,7 +2,7 @@ import { FileText } from 'lucide-react';
 import { parseTicketAttachments } from './TicketAttachments';
 
 /** Text the server stores for a message that carries only photos (old rows lack the camera mark). */
-const PHOTO_ONLY = /^(?:📷\s*)?Foto dikirim$/i;
+const PHOTO_ONLY = /^(?:\s*)?Foto dikirim$/i;
 
 /** False for a photo-only message: the photos say it, the placeholder text would only repeat it. */
 export function hasVisibleText(message: string, attachments?: string | null): boolean {

@@ -629,11 +629,11 @@ export default function OLTsPage() {
                         <div className="flex flex-col gap-1">
                           {status.online ? (
                             <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 inline-flex items-center gap-1">
-                              🟢 Online
+                              Online
                             </span>
                           ) : (
                             <span className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 inline-flex items-center gap-1">
-                              🔴 Offline
+                              Offline
                             </span>
                           )}
                           {status.details && (
@@ -731,7 +731,7 @@ export default function OLTsPage() {
                                 className="text-[11px] px-1.5 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View online ONUs"
                               >
-                                🟢 {olt.onu_stats.online} Online
+                                {olt.onu_stats.online} Online
                               </Link>
                             )}
                             {olt.onu_stats.dying_gasp > 0 && (
@@ -767,7 +767,7 @@ export default function OLTsPage() {
                                 className="text-[11px] px-1.5 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded font-medium hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors cursor-pointer inline-flex items-center gap-0.5"
                                 title="View offline ONUs"
                               >
-                                🔴 {olt.onu_stats.offline} Offline
+                                {olt.onu_stats.offline} Offline
                               </Link>
                             )}
                           </div>
@@ -936,7 +936,7 @@ export default function OLTsPage() {
                         className="text-[11px] px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded font-medium hover:bg-green-200 dark:hover:bg-green-900/50 transition-colors cursor-pointer"
                         title="View online ONUs"
                       >
-                        🟢 {olt.onu_stats.online} Online
+                        {olt.onu_stats.online} Online
                       </Link>
                     )}
                     {olt.onu_stats.dying_gasp > 0 && (
@@ -972,7 +972,7 @@ export default function OLTsPage() {
                         className="text-[11px] px-2 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded font-medium hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors cursor-pointer"
                         title="View all ONUs"
                       >
-                        🔴 {olt.onu_stats.offline} Offline
+                        {olt.onu_stats.offline} Offline
                       </Link>
                     )}
                   </div>

@@ -2208,7 +2208,7 @@ export default function PppoeUsersPage() {
                                     {!isValid ? (
                                       <span className="text-red-500 font-semibold">✗ Dilewati</span>
                                     ) : !hasProfile ? (
-                                      <span className="text-amber-500 font-semibold">⚠ Tanpa paket</span>
+                                      <span className="text-amber-500 font-semibold">Tanpa paket</span>
                                     ) : (
                                       <span className="text-green-600 dark:text-green-400">✓ OK</span>
                                     )}

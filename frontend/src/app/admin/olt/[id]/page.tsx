@@ -3330,7 +3330,7 @@ function ONUConfigEditModal({
         <div className="p-5 space-y-4">
           {!isZTE && (
             <div className="text-xs p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-400">
-              ⚠ Edit config ONU saat ini hanya didukung untuk OLT ZTE. Vendor terdeteksi: {vendor ?? 'unknown'}.
+              Edit config ONU saat ini hanya didukung untuk OLT ZTE. Vendor terdeteksi: {vendor ?? 'unknown'}.
             </div>
           )}
           <div className="space-y-1.5">
