@@ -20,10 +20,10 @@ Cakupan: `frontend/src` (321 file tsx), `backend/src` (755 file), `mobile/*` (5 
 | 10 | Aturan `!important` di `globals.css` yang bergantung pada kelas gradient dan `text-white` | `globals.css` baris 521–617, 889–915 | n/a | Tinggi | Disesuaikan agar teks putih tetap terbaca pada kelas solid baru |
 | 11 | Shadow glow dan gradient di APK | `company_brand.dart` (4 app), `azure.dart` teknisi | 5 | Rendah | Dikerjakan (blur 24–28 menjadi 12) |
 | 12 | Gradient splash/login/saldo APK | splash 5 app, login teknisi, saldo agen | 11 | Rendah | Dipertahankan: area branding dan welcome |
-| 13 | `console.log` di backend | `backend/src` | 528 | Sedang | Belum. Perlu dipilah: log operasional (cron, RADIUS, webhook) tidak boleh dihapus |
+| 13 | `console.log` di backend | `backend/src` | 528 | Sedang | Dipertahankan: berprefiks operasional (CoA, webhook, authorize, disconnect) |
 | 14 | Kartu bersarang, stat card tak simetris, header tinggi | belum diukur | — | Sedang | Belum |
 | 15 | Dependency dan kode tak terpakai | `depcheck` frontend: 8 paket tak terpakai; ESLint: 1 query ganda, 1 impor | 8 paket | Sedang | Kode dibersihkan. Paket dicatat, belum dihapus (perlu update lockfile) |
-| 16 | Komentar yang hanya mengulang kode | belum diaudit | — | Rendah | Belum |
+| 16 | Komentar yang hanya mengulang kode | 344 file | 1107 | Rendah | Dikerjakan |
 
 ## Bukan slop (sengaja dipertahankan)
 
