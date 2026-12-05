@@ -119,7 +119,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
                   final t = _rows[i];
                   final who = [t['customerName'], t['customerPhone']].where((e) => e != null && '$e'.isNotEmpty).join(' · ');
                   final sub = '#${t['ticketNumber']}${t['areaName'] != null && '${t['areaName']}'.isNotEmpty ? ' · Area ${t['areaName']}' : ''}';
-                  final muted = TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant);
+                  final muted = TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant);
                   return Card(
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
@@ -129,7 +129,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                              Text('${t['subject']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                               const SizedBox(height: 2),
                               Text(sub, style: muted),
                               if (who.isNotEmpty) Text(who, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
@@ -307,7 +307,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                       const SizedBox(height: Gap.sm),
                       Wrap(spacing: Gap.sm, runSpacing: Gap.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
                         StatusBadge(_status, label: _statusLabel[_status]),
-                        Text('${_priorityLabel['${t['priority']}'] ?? t['priority']}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
+                        Text('${_priorityLabel['${t['priority']}'] ?? t['priority']}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
                       ]),
                       if (t['customerName'] != null) ...[
                         const SizedBox(height: Gap.sm),

@@ -43,9 +43,9 @@ class MenuScreen extends StatelessWidget {
                     const SizedBox(width: Gap.md),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(title, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                        Text(title, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
-                        Text(hint, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                        Text(hint, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                       ]),
                     ),
                     Icon(Icons.chevron_right_rounded, color: context.colors.onSurfaceVariant),
@@ -57,7 +57,7 @@ class MenuScreen extends StatelessWidget {
         );
     Widget heading(String t) => Padding(
           padding: const EdgeInsets.only(top: Gap.lg, bottom: Gap.sm, left: 2),
-          child: Text(t, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+          child: Text(t, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
         );
     return ListView(
       padding: const EdgeInsets.all(Gap.page),

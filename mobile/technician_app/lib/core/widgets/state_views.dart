@@ -23,14 +23,14 @@ class EmptyState extends StatelessWidget {
         Text(
           message,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
         if (hint != null) ...[
           const SizedBox(height: Gap.xs),
           Text(
             hint!,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, height: 1.4, color: context.colors.onSurfaceVariant),
+            style: TextStyle(fontSize: 12.5, height: 1.4, color: context.colors.onSurfaceVariant),
           ),
         ],
         if (action != null) ...[const SizedBox(height: Gap.lg), action!],
@@ -52,12 +52,12 @@ class ErrorView extends StatelessWidget {
       children: [
         RoleIconTile(icon: forbidden ? Icons.lock_outline_rounded : Icons.cloud_off_rounded, color: context.tone(Tone.danger), size: 56),
         const SizedBox(height: Gap.lg),
-        Text(forbidden ? 'Akses ditolak' : 'Gagal memuat data', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+        Text(forbidden ? 'Akses ditolak' : 'Gagal memuat data', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
         const SizedBox(height: Gap.xs),
         Text(
           forbidden ? 'Akun Anda tidak punya izin untuk membuka menu ini. Minta Super Admin menambahkan izinnya.' : message,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 13, height: 1.4, color: context.colors.onSurfaceVariant),
+          style: TextStyle(fontSize: 12.5, height: 1.4, color: context.colors.onSurfaceVariant),
         ),
         if (onRetry != null && !forbidden) ...[
           const SizedBox(height: Gap.lg),

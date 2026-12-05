@@ -167,7 +167,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Padding(
             padding: const EdgeInsets.all(Gap.lg),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+              Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
               ...children,
             ]),
           ),

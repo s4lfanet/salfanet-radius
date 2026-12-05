@@ -20,3 +20,6 @@ Beranda, Absen, Riwayat, Kasbon, Tiket (ambil, status, balas, foto), Pelanggan (
 
 ## Aksesibilitas dan responsif
 - Target sentuh minimal 48dp, kartu KPI mengikuti skala teks, widget test menjaga tidak overflow. Kontras palet mengikuti token Azure Ocean. Belum diuji dengan TalkBack.
+
+## Pembaruan: lokasi GPS pelanggan
+Teknisi tidak boleh mengubah koordinat pelanggan. `PATCH /api/technician/customers/[id]/location` sekarang mengembalikan 403; tombol di APK dan portal web teknisi dihapus. Koordinat tetap bisa dilihat dan dipakai untuk navigasi, dan diisi saat mendaftarkan pelanggan baru. Perubahan lokasi pelanggan hanya oleh admin.

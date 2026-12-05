@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/api/api_client.dart';
-import '../../core/location/gps.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/azure.dart';
 import '../../core/ui/helpers.dart';
-import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
 
 const _statusLabel = {
@@ -190,10 +188,10 @@ class CustomerTile extends StatelessWidget {
             const SizedBox(width: Gap.md),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
-                Text('${str(c['username'])} · ${str((c['profile'] as Map?)?['name'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
-                Text(str(c['address']), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                Text('${str(c['username'])} · ${str((c['profile'] as Map?)?['name'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                Text(str(c['address']), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
               ]),
             ),
             const SizedBox(width: Gap.sm),
@@ -223,25 +221,6 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
   double? get _lng => double.tryParse('${_c['longitude']}');
   bool get _hasPoint => _lat != null && _lng != null && !(_lat == 0 && _lng == 0);
 
-  Future<void> _saveLocation() async {
-    final id = _c['id'];
-    if (id == null) return;
-    final ok = await confirmAction(
-      context,
-      title: 'Perbarui lokasi pelanggan?',
-      message: 'Titik pelanggan diganti dengan posisi GPS Anda sekarang. Pastikan Anda berada di rumah pelanggan.',
-      confirmLabel: 'Pakai lokasi saya',
-    );
-    if (!ok || !mounted) return;
-    await runAction(context, () async {
-      final pos = await readPosition();
-      final res = await ApiClient.instance.patch('/api/technician/customers/$id/location', data: {'latitude': pos.latitude, 'longitude': pos.longitude});
-      if (res is Map) {
-        setState(() => _c = {..._c, 'latitude': res['latitude'], 'longitude': res['longitude']});
-      }
-    }, success: 'Lokasi pelanggan diperbarui');
-  }
-
   @override
   Widget build(BuildContext context) {
     final phone = str(_c['phone'], '');
@@ -253,10 +232,12 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
         child: ListView(
           padding: const EdgeInsets.all(Gap.page),
           children: [
-            Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
-              if (phone.isNotEmpty) FilledButton.icon(onPressed: () => openLink(context, Uri(scheme: 'tel', path: phone)), icon: const Icon(Icons.call), label: const Text('Telepon')),
-              if (phone.isNotEmpty) OutlinedButton.icon(onPressed: () => openLink(context, Uri.parse('https://wa.me/${waNumber(phone)}')), icon: const Icon(Icons.chat_outlined), label: const Text('WhatsApp')),
-              if (_hasPoint) OutlinedButton.icon(onPressed: () => openLink(context, Uri.parse('https://www.google.com/maps/dir/?api=1&destination=$_lat,$_lng')), icon: const Icon(Icons.navigation_outlined), label: const Text('Navigasi')),
+            Row(children: [
+              Expanded(child: _ContactAction(icon: Icons.call_rounded, label: 'Telepon', enabled: phone.isNotEmpty, onTap: () => openLink(context, Uri(scheme: 'tel', path: phone)))),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: _ContactAction(icon: Icons.chat_rounded, label: 'WhatsApp', tone: Tone.success, enabled: phone.isNotEmpty, onTap: () => openLink(context, Uri.parse('https://wa.me/${waNumber(phone)}')))),
+              const SizedBox(width: Gap.sm),
+              Expanded(child: _ContactAction(icon: Icons.navigation_rounded, label: 'Navigasi', tone: Tone.accent, enabled: _hasPoint, onTap: () => openLink(context, Uri.parse('https://www.google.com/maps/dir/?api=1&destination=$_lat,$_lng')))),
             ]),
             const SizedBox(height: Gap.md),
             if (str(_c['status'], '') == 'blocked') ...[
@@ -284,11 +265,38 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
               InfoRow('Area', str((_c['area'] as Map?)?['name'])),
               InfoRow('Router', str((_c['router'] as Map?)?['name'])),
               InfoRow('Jatuh tempo', exp == null ? '-' : DateFormat('d MMM yyyy', 'id_ID').format(exp.toLocal())),
-              InfoRow('Koordinat', _hasPoint ? '$_lat, $_lng' : 'Belum ada'),
+              InfoRow('Koordinat', _hasPoint ? '${_lat!.toStringAsFixed(6)}, ${_lng!.toStringAsFixed(6)}' : 'Belum ada'),
             ]),
-            const SizedBox(height: Gap.md),
-            OutlinedButton.icon(onPressed: _saveLocation, icon: const Icon(Icons.my_location), label: Text(_hasPoint ? 'Perbarui lokasi dari GPS' : 'Simpan lokasi dari GPS')),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tombol aksi kontak: ikon di atas label, lebar sama untuk ketiganya.
+class _ContactAction extends StatelessWidget {
+  const _ContactAction({required this.icon, required this.label, required this.onTap, this.enabled = true, this.tone = Tone.primary});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool enabled;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = enabled ? context.tone(tone) : context.colors.onSurface.withValues(alpha: 0.38);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: enabled ? onTap : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: Gap.md),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, color: c, size: 22),
+            const SizedBox(height: 4),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c)),
+          ]),
         ),
       ),
     );

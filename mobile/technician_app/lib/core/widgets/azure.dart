@@ -39,10 +39,10 @@ class StatCard extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1, color: c)),
+                  child: Text(value, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.1, color: c)),
                 ),
                 const SizedBox(height: 2),
-                Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
+                Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
               ],
             ),
           ),
@@ -65,7 +65,7 @@ class StatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
-      child: Text(label ?? statusLabel(status), style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(label ?? statusLabel(status), style: TextStyle(color: c, fontSize: 11.5, fontWeight: FontWeight.w700)),
     );
   }
 }
@@ -92,7 +92,7 @@ class QuickActionCard extends StatelessWidget {
             child: Row(children: [
               Icon(icon, color: c, size: 24),
               const SizedBox(width: Gap.sm),
-              Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700))),
+              Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
             ]),
           ),
         ),
@@ -117,9 +117,9 @@ class WelcomeHeader extends StatelessWidget {
         boxShadow: [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 10))],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600)),
+        Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 12.5, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
-        Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w800, height: 1.2)),
+        Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 19.5, fontWeight: FontWeight.w800, height: 1.2)),
       ]),
     );
   }
@@ -172,9 +172,10 @@ class InfoRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Flexible(flex: 4, child: Text(label, style: TextStyle(fontSize: 12.5, color: muted))),
-        const SizedBox(width: Gap.md),
-        Flexible(flex: 6, child: Text(value, textAlign: TextAlign.end, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: valueColor))),
+        // Label selalu satu baris; nilai memakai sisa lebar dan boleh membungkus.
+        Text(label, maxLines: 1, style: TextStyle(fontSize: 12, color: muted)),
+        const SizedBox(width: Gap.lg),
+        Expanded(child: Text(value, textAlign: TextAlign.end, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: valueColor))),
       ]),
     );
   }
@@ -194,7 +195,7 @@ class SectionCard extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.md),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Expanded(child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+            Expanded(child: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800))),
             if (trailing != null) trailing!,
           ]),
           const SizedBox(height: Gap.xs),
@@ -221,7 +222,7 @@ class NoticeBox extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(icon, size: 20, color: c),
         const SizedBox(width: Gap.sm),
-        Expanded(child: Text(message, style: const TextStyle(fontSize: 13, height: 1.35, fontWeight: FontWeight.w600))),
+        Expanded(child: Text(message, style: const TextStyle(fontSize: 12.5, height: 1.35, fontWeight: FontWeight.w600))),
       ]),
     );
   }
@@ -229,14 +230,17 @@ class NoticeBox extends StatelessWidget {
 
 /// Nilai RX ONT dalam dBm dengan warna kualitas (ikon + teks, bukan warna saja).
 class SignalChip extends StatelessWidget {
-  const SignalChip(this.rx, {super.key});
+  const SignalChip(this.rx, {super.key, this.graded = true});
   final String rx;
+
+  /// false untuk nilai tanpa ambang kualitas (TX): tampil netral.
+  final bool graded;
 
   @override
   Widget build(BuildContext context) {
     final v = double.tryParse(rx.replaceAll(RegExp(r'[^0-9.\-]'), ''));
-    final (tone, icon) = v == null
-        ? (Tone.neutral, Icons.signal_cellular_off_rounded)
+    final (tone, icon) = v == null || !graded
+        ? (Tone.neutral, v == null ? Icons.signal_cellular_off_rounded : Icons.sensors_rounded)
         : v >= -25
             ? (Tone.success, Icons.signal_cellular_alt_rounded)
             : v >= -27
@@ -246,7 +250,7 @@ class SignalChip extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Icon(icon, size: 16, color: c),
       const SizedBox(width: 4),
-      Text(v == null ? '-' : '${v.toStringAsFixed(1)} dBm', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c)),
+      Text(v == null ? '-' : '${v.toStringAsFixed(1)} dBm', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c)),
     ]);
   }
 }

@@ -135,7 +135,7 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: Gap.md, left: 2),
-        child: Text(text, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+        child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
       );
 }
 
