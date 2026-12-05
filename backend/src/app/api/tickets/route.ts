@@ -14,7 +14,6 @@ function generateTicketNumber(): string {
   return `TKT${year}${month}${random}`;
 }
 
-// Send WhatsApp notification
 async function sendTicketNotification(
   phoneNumber: string,
   ticketNumber: string,
@@ -229,7 +228,6 @@ export async function POST(req: NextRequest) {
     const lat = latitude != null && latitude !== '' ? parseFloat(latitude) : null;
     const lng = longitude != null && longitude !== '' ? parseFloat(longitude) : null;
 
-    // Validate required fields
     if (!customerName || !customerPhone || !subject || !description) {
       return NextResponse.json(
         { error: 'Missing required fields' },
@@ -249,7 +247,6 @@ export async function POST(req: NextRequest) {
       attempts++;
     }
 
-    // Create ticket
     const ticket = await prisma.ticket.create({
       data: {
         ticketNumber,
@@ -279,7 +276,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Create initial system message
     await prisma.ticketMessage.create({
       data: {
         id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
@@ -291,7 +287,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Send WhatsApp notification
     await sendTicketNotification(customerPhone, ticketNumber, subject, true);
 
     // Create admin notification (for real-time toast in admin panel)
@@ -304,7 +299,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Send web push to all technicians
     try {
       const { sendWebPushToAllTechnicians } = await import('@/server/services/push-notification.service');
       await sendWebPushToAllTechnicians({

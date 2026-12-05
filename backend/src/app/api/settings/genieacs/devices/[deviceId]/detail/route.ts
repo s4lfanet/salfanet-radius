@@ -130,7 +130,6 @@ function extractWANConnections(device: Record<string, unknown>): WANConnection[]
       const connDev = wanConnDev[wanConnDevKey] as Record<string, unknown>;
       if (!connDev || typeof connDev !== 'object') continue;
 
-      // Check PPP connections
       const pppConns = connDev['WANPPPConnection'] as Record<string, unknown>;
       if (pppConns && typeof pppConns === 'object') {
         for (const connKey of Object.keys(pppConns)) {
@@ -164,7 +163,6 @@ function extractWANConnections(device: Record<string, unknown>): WANConnection[]
         }
       }
 
-      // Check IP connections
       const ipConns = connDev['WANIPConnection'] as Record<string, unknown>;
       if (ipConns && typeof ipConns === 'object') {
         for (const connKey of Object.keys(ipConns)) {
@@ -301,7 +299,6 @@ function extractWLANConfigs(device: Record<string, unknown>): WLANConfig[] {
   // Try InternetGatewayDevice.LANDevice.1.WLANConfiguration
   const lanDevice = getNestedValue(device, 'InternetGatewayDevice.LANDevice.1') as Record<string, unknown>;
   if (lanDevice && typeof lanDevice === 'object') {
-    // Get WLANConfiguration object
     const wlanConfigObj = lanDevice['WLANConfiguration'] as Record<string, unknown>;
     if (wlanConfigObj && typeof wlanConfigObj === 'object') {
       // Iterate through all WLANConfiguration entries
@@ -371,7 +368,6 @@ function extractWLANConfigs(device: Record<string, unknown>): WLANConfig[] {
                 security = safeString(wlan['IEEE11iEncryptionModes']);
               }
               
-              // Get BSSID
               const bssid = safeString(wlan['BSSID']);
 
               const entry: WLANConfig = {
@@ -572,9 +568,7 @@ function extractAssociatedDevices(device: Record<string, unknown>, wlanConfigs: 
           const wlanIdx = parseInt(wlanKey);
           const wlan = wlanConfigObj[wlanKey] as Record<string, unknown>;
           if (wlan && typeof wlan === 'object') {
-            // Get SSID name for this WLAN
             const ssidName = wlanConfigs.find(w => w.index === wlanIdx)?.ssid || `SSID${wlanIdx}`;
-            // Get WLAN standard for mode info
             const wlanStandard = safeString(wlan['Standard']);
             
             const assocDevices = wlan['AssociatedDevice'] as Record<string, unknown>;
@@ -609,11 +603,9 @@ function extractAssociatedDevices(device: Record<string, unknown>, wlanConfigs: 
                     if (hostName === '-') hostName = safeString(assocDev['HostName']);
                     if (hostName === '-') hostName = safeString(assocDev['X_CMCC_HostName']);
                     
-                    // Get IP address
                     let ipAddress = safeString(assocDev['AssociatedDeviceIPAddress']);
                     if (ipAddress === '-') ipAddress = safeString(assocDev['IPAddress']);
                     
-                    // Get operating mode/standard
                     let mode = safeString(assocDev['X_HW_OperatingStandard']);
                     if (mode === '-') mode = safeString(assocDev['OperatingStandard']);
                     if (mode === '-') mode = wlanStandard;
@@ -855,10 +847,8 @@ export async function GET(
     // Note: We do NOT add inactive hosts anymore - they are just history
     // Only AssociatedDevice contains real-time connected WiFi clients
 
-    // Calculate total connected from active devices
     const totalConnected = allConnectedDevices.length; // All are active since they come from AssociatedDevice
     
-    // Check if device is truly dual band
     const has5GHz = wlanConfigs.some(w => w.band === '5GHz');
     const has24GHz = wlanConfigs.some(w => w.band === '2.4GHz');
     const isDualBand = has5GHz && has24GHz;

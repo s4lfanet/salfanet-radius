@@ -71,7 +71,6 @@ export function generatePushContent(
 
   const dataPayload: Record<string, string> = { type };
 
-  // Add structured data for mobile app rendering
   if (data.invoiceNumber) dataPayload.invoiceNumber = data.invoiceNumber;
   if (data.amount) dataPayload.amount = String(data.amount);
   if (data.dueDate) dataPayload.dueDate = new Date(data.dueDate).toISOString();

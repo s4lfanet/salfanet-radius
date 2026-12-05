@@ -129,7 +129,6 @@ export class BluetoothPrinter {
    * In browser: uses Web Bluetooth device picker.
    */
   async connect(): Promise<boolean> {
-    // Check for native Android bridge first
     this.nativeBridge = getNativeBridge();
     if (this.nativeBridge) {
       return this.connectNative();
@@ -176,7 +175,6 @@ export class BluetoothPrinter {
         const services = await server.getPrimaryServices();
         for (const service of services) {
           const chars = await service.getCharacteristics();
-          // Find a writable characteristic
           const writableChar = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
           if (writableChar) {
             this.characteristic = writableChar;
@@ -288,7 +286,6 @@ export class BluetoothPrinter {
     const encoder = new TextEncoder();
     const commands: number[] = [];
 
-    // Initialize printer
     commands.push(ESC, 0x40); // ESC @ - init
     commands.push(ESC, 0x21, 0x00); // ESC ! - normal font
 

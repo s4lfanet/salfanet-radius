@@ -86,7 +86,6 @@ export default function GenieACSTasksPage() {
   };
 
   const getStatusBadge = (task: GenieACSTask) => {
-    // Check for fault first
     if (task.fault) {
       return (
         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium bg-destructive/20 text-destructive dark:bg-red-900/30 dark:text-destructive rounded">

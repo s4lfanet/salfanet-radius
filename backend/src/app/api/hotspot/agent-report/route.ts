@@ -31,7 +31,6 @@ export async function GET(req: NextRequest) {
     const monthParam = searchParams.get('month');
     const agentId = searchParams.get('agentId');
 
-    // Build date range
     let dateStart: Date;
     let dateEnd: Date;
     let periodLabel: string;
@@ -97,7 +96,6 @@ export async function GET(req: NextRequest) {
       },
     });
 
-    // Get agent sales in date range
     const salesInRange = await prisma.agentSale.findMany({
       where: {
         createdAt: { gte: dateStart, lte: dateEnd },
@@ -253,7 +251,6 @@ export async function GET(req: NextRequest) {
       totalUnpaidAmount: reportData.reduce((s, r) => s + r.unpaidAmount, 0),
     };
 
-    // Get all agents for filter dropdown
     const allAgents = await prisma.agent.findMany({
       select: { id: true, name: true },
       orderBy: { name: 'asc' },

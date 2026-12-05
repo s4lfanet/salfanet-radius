@@ -30,7 +30,6 @@ export async function POST(request: NextRequest) {
     }
 
     if (type === 'test') {
-      // Create test notifications
       await NotificationService.create({
         type: 'system_alert',
         title: 'Test Notification',

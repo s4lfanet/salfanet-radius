@@ -101,7 +101,6 @@ export async function DELETE(request: NextRequest) {
     const id = searchParams.get('id');
     if (!id) return badRequest('User ID is required');
 
-    // Parse body for password confirmation
     let body: any = {};
     try {
       body = await request.json();

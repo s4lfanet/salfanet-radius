@@ -137,14 +137,12 @@ export default function RenewalPage() {
   const canRenew = renewData ? renewData.success !== false : null;
   const cantRenewReason = renewData?.error || '';
 
-  // Set default selected package from current profile
   useEffect(() => {
     if (user?.profile?.id && !selectedPackageId) {
       setSelectedPackageId(user.profile.id);
     }
   }, [user, selectedPackageId]);
 
-  // Set default gateway selection once gateways load
   useEffect(() => {
     if (paymentGateways.length > 0 && !selectedGateway) {
       setSelectedGateway(paymentGateways[0].provider);

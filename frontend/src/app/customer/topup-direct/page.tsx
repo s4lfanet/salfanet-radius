@@ -63,14 +63,12 @@ export default function TopUpDirectPage() {
 
     try {
 
-      // Load user info
       const userData = await apiCustomer<{ success: boolean; user: User }>('/api/customer/me');
 
       if (userData.success && userData.user) {
         setUser(userData.user);
       }
 
-      // Load payment gateways
       const gatewaysRes = await fetch('/api/public/payment-gateways');
 
       const gatewaysData = await gatewaysRes.json();

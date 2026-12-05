@@ -16,7 +16,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Voucher IDs array is required' }, { status: 400 });
     }
 
-    // Get voucher codes untuk hapus dari radcheck
     const vouchers = await prisma.hotspotVoucher.findMany({
       where: { id: { in: voucherIds } },
       select: { id: true, code: true, agentId: true, routerId: true, profile: { select: { name: true } } },

@@ -12,7 +12,6 @@ export async function GET() {
     const company = await prisma.company.findFirst();
     
     if (!company) {
-      // Return default if no company exists
       return NextResponse.json({
         name: 'SALFANET RADIUS',
         email: 'admin@salfanet.com',
@@ -57,10 +56,8 @@ export async function POST(request: Request) {
 
     const data = await request.json();
     
-    // Check if company already exists
     const existingCompany = await prisma.company.findFirst();
     
-    // Parse bank accounts if provided
     let bankAccounts = data.bankAccounts;
     if (bankAccounts && typeof bankAccounts === 'string') {
       try {
@@ -79,7 +76,6 @@ export async function POST(request: Request) {
 
     let company;
     if (existingCompany) {
-      // Update existing
       company = await prisma.company.update({
         where: { id: existingCompany.id },
         data: {
@@ -108,7 +104,6 @@ export async function POST(request: Request) {
         },
       });
     } else {
-      // Create new
       company = await prisma.company.create({
         data: {
           id: crypto.randomUUID(),

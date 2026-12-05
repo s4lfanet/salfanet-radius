@@ -73,12 +73,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Phone number is required' }, { status: 400 })
     }
 
-    // Get company info
     const company = await prisma.company.findFirst()
     const companyName = company?.name || 'SALFANET'
     const companyPhone = company?.phone || ''
 
-    // Build voucher message
     let message = '🎟️ *Voucher Hotspot Internet*\n\n'
     message += `Halo! Berikut adalah voucher internet Anda:\n\n`
     message += `━━━━━━━━━━━━━━━━━━\n\n`
@@ -104,7 +102,6 @@ export async function POST(request: Request) {
     message += `📞 Butuh bantuan? Hubungi: ${companyPhone}\n\n`
     message += `Terima kasih! 🙏\n${companyName}`
 
-    // Send WhatsApp
     await WhatsAppService.sendMessage({
       phone,
       message

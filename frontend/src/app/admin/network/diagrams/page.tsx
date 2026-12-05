@@ -175,7 +175,6 @@ export default function NetworkDiagramsPage() {
     : null;
   const jcDetailLoading = jcDetailQuery.isLoading;
 
-  // Save a tube→JC assignment
   const handleAssignTube = async () => {
     if (!assignTube || !assignJc || !selectedOTB) return;
     setAssignSaving(true);
@@ -196,7 +195,6 @@ export default function NetworkDiagramsPage() {
     }
   };
 
-  // Remove a tube→JC assignment
   const handleRemoveSegment = async (segmentId: string) => {
     if (!(await showConfirm('Hapus penugasan tabung ini?'))) return;
     try {
@@ -790,7 +788,6 @@ export default function NetworkDiagramsPage() {
                             }
                           }
                           const cables = [...inputCableMap.values(), ...outputCableMap.values()];
-                          // Build splices[] for JointClosureDiagramV2
                           const splices = (jcDetail.splicePoints ?? []).map((sp) => ({
                             id: sp.id,
                             fromTube: sp.incomingCore?.tube?.tubeNumber ?? 1,

@@ -158,7 +158,6 @@ export default function ManagementPage() {
   const handleEdit = async (user: User) => {
     setEditingUser(user);
 
-    // Load user's actual permissions from API
     try {
       const data = await apiAdmin<{ permissions: string[] }>(`/api/admin/users/${user.id}/permissions`);
       const userPermissionIds = data.permissions || [];

@@ -196,7 +196,6 @@ export default function WhatsAppTemplatesPage() {
   const { data: templatesData, isLoading: loading } = useApiQuery<TemplatesResponse>('/api/whatsapp/templates', { staleTime: 30000 });
   const [templates, setTemplates] = useState<Record<string, Template>>({});
 
-  // Build templates map from query data
   useEffect(() => {
     if (templatesData?.success) {
       const templatesMap: Record<string, Template> = {};

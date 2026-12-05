@@ -164,7 +164,6 @@ export async function POST(request: NextRequest) {
           },
         });
 
-        // Update tube usage count
         await prisma.fiber_tubes.update({
           where: { id: core.tubeId },
           data: {

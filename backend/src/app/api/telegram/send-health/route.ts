@@ -9,7 +9,6 @@ export async function POST(_request: NextRequest) {
     const authCheck = await requirePermission('settings.edit');
     if (!authCheck.authorized) return authCheck.response;
 
-    // Get Telegram settings
     const settings = await prisma.telegramBackupSettings.findFirst({
       where: { enabled: true },
       orderBy: { createdAt: 'desc' },
@@ -25,7 +24,6 @@ export async function POST(_request: NextRequest) {
     // Get database health (simplified version)
     const health = await getDatabaseHealth();
 
-    // Send to Telegram
     const result = await sendHealthReport(
       {
         botToken: settings.botToken,
@@ -57,7 +55,6 @@ export async function POST(_request: NextRequest) {
 
 async function getDatabaseHealth() {
   try {
-    // Get database size
     const sizeResult: any = await prisma.$queryRawUnsafe(`
       SELECT 
         ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) as size_mb
@@ -65,19 +62,16 @@ async function getDatabaseHealth() {
       WHERE table_schema = DATABASE()
     `);
 
-    // Get table count
     const tableResult: any = await prisma.$queryRawUnsafe(`
       SELECT COUNT(*) as count 
       FROM information_schema.TABLES 
       WHERE table_schema = DATABASE()
     `);
 
-    // Get connection count
     const connectionResult: any = await prisma.$queryRawUnsafe(`
       SHOW STATUS LIKE 'Threads_connected'
     `);
 
-    // Get uptime
     const uptimeResult: any = await prisma.$queryRawUnsafe(`
       SHOW STATUS LIKE 'Uptime'
     `);

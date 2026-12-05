@@ -16,7 +16,6 @@ export async function GET(
       );
     }
 
-    // Find invoice by payment token
     const invoice = await prisma.invoice.findUnique({
       where: {
         paymentToken: token,
@@ -62,7 +61,6 @@ export async function GET(
       );
     }
 
-    // Get active payment gateways
     const paymentGateways = await prisma.paymentGateway.findMany({
       where: {
         isActive: true,
@@ -75,7 +73,6 @@ export async function GET(
       },
     });
 
-    // Get company settings
     const company = await prisma.company.findFirst({
       select: {
         name: true,

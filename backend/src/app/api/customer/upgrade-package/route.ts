@@ -17,7 +17,6 @@ async function verifyCustomerToken(request: NextRequest) {
       return null;
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -67,7 +66,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get package details
     const package_data = await prisma.pppoeProfile.findUnique({
       where: { id: packageId }
     });
@@ -79,7 +77,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if user already on this package
     if (user.profileId === packageId) {
       return NextResponse.json(
         { success: false, error: 'Anda sudah menggunakan paket ini' },
@@ -90,7 +87,6 @@ export async function POST(request: NextRequest) {
     const isUpgrade = package_data.price > (user.profile?.price || 0);
     const actionLabel = isUpgrade ? 'Upgrade Paket' : 'Ganti Paket';
 
-    // Get company settings for payment gateway
     const company = await prisma.company.findFirst();
 
     // Generate invoice number
@@ -104,7 +100,6 @@ export async function POST(request: NextRequest) {
     const paymentTokenString = `${invoiceNumber}-${Date.now()}`;
     const paymentToken = crypto.createHash('sha256').update(paymentTokenString).digest('hex');
 
-    // Calculate PPN if enabled on package profile
     const pkgBaseAmount = package_data.price;
     let pkgAmount = pkgBaseAmount;
     let pkgTaxRate: number | null = null;
@@ -113,7 +108,6 @@ export async function POST(request: NextRequest) {
       pkgAmount = Math.round(pkgBaseAmount + (pkgBaseAmount * pkgTaxRate / 100));
     }
 
-    // Create invoice with package upgrade metadata
     const invoice = await prisma.invoice.create({
       data: {
         id: nanoid(),
@@ -154,7 +148,6 @@ export async function POST(request: NextRequest) {
     const baseUrl = company?.baseUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
     const paymentLink = `${baseUrl}/pay/${paymentToken}`;
 
-    // Update invoice with payment link
     await prisma.invoice.update({
       where: { id: invoice.id },
       data: { paymentLink }

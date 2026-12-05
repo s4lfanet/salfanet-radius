@@ -17,7 +17,6 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => ({}));
     const { routerId } = body as { routerId?: string };
 
-    // Get all active routers with local auth mode
     const routers = await prisma.router.findMany({
       where: {
         isActive: true,

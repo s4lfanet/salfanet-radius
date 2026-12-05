@@ -353,14 +353,12 @@ export async function POST(request: Request) {
       }
     }
 
-    // Find existing log for this order or create new
     const existingLog = await prisma.webhookLog.findFirst({
       where: { orderId },
       orderBy: { createdAt: 'desc' }
     });
 
     if (existingLog) {
-      // Update existing log
       const webhookLog = await prisma.webhookLog.update({
         where: { id: existingLog.id },
         data: {
@@ -375,7 +373,6 @@ export async function POST(request: Request) {
       webhookLogId = webhookLog.id;
       console.log(`✅ Updated existing webhook log for ${orderId}`);
     } else {
-      // Create new log
       const webhookLog = await prisma.webhookLog.create({
         data: {
           id: crypto.randomUUID(),
@@ -400,7 +397,6 @@ export async function POST(request: Request) {
 
     await settleOrder(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
 
-    // Update webhook log with success response
     if (webhookLogId) {
       await prisma.webhookLog.update({
         where: { id: webhookLogId },

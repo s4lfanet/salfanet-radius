@@ -250,7 +250,6 @@ async function updateActiveVoucherSessionTimeout(): Promise<{ updated: number; e
   let updated = 0;
 
   try {
-    // Get all ACTIVE vouchers with expiresAt
     const activeVouchers = await prisma.hotspotVoucher.findMany({
       where: {
         status: 'ACTIVE',
@@ -270,7 +269,6 @@ async function updateActiveVoucherSessionTimeout(): Promise<{ updated: number; e
 
     for (const voucher of activeVouchers) {
       try {
-        // Calculate remaining timeleft in seconds
         const remainingMs = (voucher.expiresAt as Date).getTime() - now.getTime();
         const remainingSec = Math.max(0, Math.floor(remainingMs / 1000));
 

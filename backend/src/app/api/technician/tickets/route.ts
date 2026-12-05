@@ -231,7 +231,6 @@ export async function PATCH(req: NextRequest) {
       where: { id: ticketId },
       data: { lastResponseAt: new Date() },
     });
-    // Send web push to customer
     if (ticket.customerId && !internal) {
       try {
         const { sendWebPushToUser } = await import('@/server/services/push-notification.service');

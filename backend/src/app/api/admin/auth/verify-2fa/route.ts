@@ -100,7 +100,6 @@ export async function POST(req: NextRequest) {
       where: { token: tfaToken },
     });
 
-    // Update last login
     await prisma.adminUser.update({
       where: { id: user.id },
       data: { lastLogin: nowWIB() },
@@ -122,7 +121,6 @@ export async function POST(req: NextRequest) {
       console.error('[AUTH/VERIFY-2FA] Activity log error:', logError);
     }
 
-    // Return user info
     return NextResponse.json({
       id: user.id,
       username: user.username,

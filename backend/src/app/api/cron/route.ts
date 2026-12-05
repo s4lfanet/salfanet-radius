@@ -52,7 +52,6 @@ export async function GET(_request: NextRequest) {
     const session = await getServerSession(authOptions)
     if (!session) return unauthorized()
 
-    // Return recent cron history
     const history = await prisma.cronHistory.findMany({
       orderBy: { startedAt: 'desc' },
       take: 50,
@@ -147,7 +146,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Create history record
     const jobId = `cron_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`
     const startedAt = nowWIB()
     if (recordHistory) {

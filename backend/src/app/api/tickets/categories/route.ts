@@ -39,7 +39,6 @@ export async function GET(req: NextRequest) {
       where.isActive = isActiveParam === 'true';
     }
 
-    // Check if prisma client has ticketCategory model
     if (!prisma.ticketCategory) {
       console.error('Prisma ticketCategory model not found');
       return NextResponse.json([], { status: 200 }); // Return empty array instead of error
@@ -86,7 +85,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check if name already exists
     const existing = await prisma.ticketCategory.findUnique({
       where: { name },
     });
@@ -134,7 +132,6 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    // Check if prisma client has ticketCategory model
     if (!prisma.ticketCategory) {
       console.error('Prisma ticketCategory model not found');
       return NextResponse.json(
@@ -143,7 +140,6 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    // Check if category exists in database
     const existingCategory = await prisma.ticketCategory.findUnique({
       where: { id },
     }).catch(() => null);
@@ -163,7 +159,6 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json(category);
     }
 
-    // Check if new name conflicts with existing
     if (name && name !== existingCategory.name) {
       const existing = await prisma.ticketCategory.findFirst({
         where: {
@@ -225,7 +220,6 @@ export async function DELETE(req: NextRequest) {
       );
     }
 
-    // Check if category has tickets
     const ticketCount = await prisma.ticket.count({
       where: { categoryId: id },
     });

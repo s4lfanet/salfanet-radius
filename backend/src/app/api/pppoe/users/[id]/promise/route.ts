@@ -94,7 +94,6 @@ export async function POST(
       return NextResponse.json({ error: 'promiseDate must be in the future' }, { status: 400 });
     }
 
-    // Check no existing active promise
     const existingActive = await prisma.paymentPromise.findFirst({
       where: { pppoeUserId: id, status: 'active' },
     });
@@ -105,7 +104,6 @@ export async function POST(
       );
     }
 
-    // Validate invoiceId if provided
     if (invoiceId) {
       const invoice = await prisma.invoice.findUnique({ where: { id: invoiceId } });
       if (!invoice || invoice.userId !== id) {
@@ -113,7 +111,6 @@ export async function POST(
       }
     }
 
-    // Create the promise
     const promise = await prisma.paymentPromise.create({
       data: {
         pppoeUserId: id,
@@ -246,7 +243,6 @@ export async function DELETE(
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    // Find active promise
     const activePromise = await prisma.paymentPromise.findFirst({
       where: { pppoeUserId: id, status: 'active' },
     });
@@ -254,7 +250,6 @@ export async function DELETE(
       return NextResponse.json({ error: 'No active payment promise found' }, { status: 404 });
     }
 
-    // Set status to 'broken'
     await prisma.paymentPromise.update({
       where: { id: activePromise.id },
       data: { status: 'broken' },

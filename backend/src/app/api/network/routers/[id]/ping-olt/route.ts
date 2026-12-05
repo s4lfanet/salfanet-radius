@@ -30,7 +30,6 @@ export async function POST(
     const body = await request.json();
     const { oltId, count = 4, size = 56, timeout = 1000 } = body;
 
-    // Get router info
     const router = await prisma.router.findUnique({
       where: { id: routerId },
       include: {
@@ -80,7 +79,6 @@ export async function POST(
       const olt = oltRouter.olt;
       
       try {
-        // Build ping command with optional interface
         const pingParams: string[] = [
           `=address=${olt.ipAddress}`,
           `=count=${count}`,
@@ -96,7 +94,6 @@ export async function POST(
         // Execute ping on Mikrotik
         const pingResult = await conn.write('/ping', pingParams);
 
-        // Parse results
         let totalTime = 0;
         let minTime = Infinity;
         let maxTime = 0;
@@ -177,7 +174,6 @@ export async function GET(
   try {
     const { id: routerId } = await params;
 
-    // Get router with OLT connections
     const router = await prisma.router.findUnique({
       where: { id: routerId },
       include: {

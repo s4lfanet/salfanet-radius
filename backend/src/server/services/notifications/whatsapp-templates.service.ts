@@ -183,7 +183,6 @@ export async function sendRegistrationApproval(data: {
     const companyPhone = company?.phone || '';
     const bankAccountsText = formatBankAccountsForWA(company?.bankAccounts);
 
-    // Get template from database
     const templateContent = await getTemplate('registration-approval');
 
     if (!templateContent) {
@@ -256,7 +255,6 @@ export async function sendInstallationInvoice(data: {
       timeZone: getCurrentTimezone(),
     });
 
-    // Get template from database
     const templateContent = await getTemplate('installation-invoice');
 
     if (!templateContent) {
@@ -312,7 +310,6 @@ export async function sendAdminCreateUser(data: {
     const companyName = company?.name || 'SALFANET RADIUS';
     const companyPhone = company?.phone || '';
 
-    // Get template from database
     const templateContent = await getTemplate('admin-create-user');
 
     if (!templateContent) {
@@ -492,7 +489,6 @@ export async function sendPaymentSuccess(data: {
     const companyName = company?.name || 'SALFANET RADIUS';
     const companyPhone = company?.phone || '';
 
-    // Get template from database
     const templateContent = await getTemplate('payment-success');
 
     if (!templateContent) {
@@ -568,7 +564,6 @@ export async function sendAutoRenewalSuccess(data: {
       timeZone: getCurrentTimezone(),
     });
 
-    // Get template from database
     const templateContent = await getTemplate('auto-renewal-success');
 
     if (!templateContent) {

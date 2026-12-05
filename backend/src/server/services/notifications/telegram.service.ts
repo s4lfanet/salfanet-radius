@@ -55,7 +55,6 @@ export async function sendTelegramMessage(
       parse_mode: 'HTML',
     };
     
-    // Add message_thread_id for topic support
     if (topicId) {
       body.message_thread_id = parseInt(topicId);
     }
@@ -109,11 +108,9 @@ export async function sendTelegramFile(
     // Determine MIME type based on extension
     const mimeType = filename.endsWith('.gz') ? 'application/gzip' : 'application/sql';
     
-    // Create FormData using native FormData API
     const formData = new FormData();
     formData.append('chat_id', chatId);
     
-    // Create blob from buffer
     const blob = new Blob([fileBuffer], { type: mimeType });
     formData.append('document', blob, filename);
     
@@ -122,7 +119,6 @@ export async function sendTelegramFile(
       formData.append('parse_mode', 'HTML');
     }
     
-    // Add message_thread_id for topic support
     if (topicId) {
       formData.append('message_thread_id', topicId);
     }

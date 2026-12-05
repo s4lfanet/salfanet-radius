@@ -114,7 +114,6 @@ export async function pollOLTWithOptions(
       }
     }
 
-    // Get performance metrics
     if (!ownPoll && snmpConfig && isOnline) {
       [temperature, cpuUsage, memoryUsage] = await Promise.all([
         vendor.getTemperature(snmpConfig),
@@ -166,7 +165,6 @@ export async function pollOLTWithOptions(
       prisma.oltOnuStatus.count({ where: { oltId, status: { in: ['offline', 'los', 'dying_gasp'] } } }),
     ]);
 
-    // Update OLT record
     await prisma.networkOLT.update({
       where: { id: oltId },
       data: {
@@ -186,7 +184,6 @@ export async function pollOLTWithOptions(
       },
     });
 
-    // Save performance metric snapshot
     await prisma.oltPerformanceMetric.create({
       data: {
         id: crypto.randomUUID(),
@@ -206,7 +203,6 @@ export async function pollOLTWithOptions(
     const onus = await prisma.oltOnuStatus.findMany({ where: { oltId } });
     await checkAlerts(olt, onus, temperature, cpuUsage, memoryUsage);
 
-    // Save success log
     await prisma.oltMonitoringLog.create({
       data: {
         id: crypto.randomUUID(),
@@ -222,13 +218,11 @@ export async function pollOLTWithOptions(
   } catch (err: any) {
     console.error(`[OLT Poller] Error polling OLT ${oltId}:`, err);
 
-    // Update OLT as offline on error
     await prisma.networkOLT.update({
       where: { id: oltId },
       data: { isOnline: false, lastPollAt: now, updatedAt: now },
     }).catch(() => {});
 
-    // Save error log
     await prisma.oltMonitoringLog.create({
       data: {
         id: crypto.randomUUID(),
@@ -502,7 +496,6 @@ async function checkAlerts(
     );
 
     for (const t of triggered) {
-      // Update lastTriggeredAt
       await prisma.oltCustomAlertRule.update({
         where: { id: t.ruleId },
         data: { lastTriggeredAt: new Date(), triggerCount: { increment: 1 } },

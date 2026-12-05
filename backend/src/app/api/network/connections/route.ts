@@ -32,7 +32,6 @@ export async function GET(_request: NextRequest) {
   if (!authCheck.authorized) return authCheck.response;
   try {
 
-    // Fetch all active cable_segments with their cable info
     const segments = await prisma.cable_segments.findMany({
       where: { status: 'ACTIVE' },
       select: {
@@ -111,7 +110,6 @@ export async function GET(_request: NextRequest) {
       if (seg.fromPort) group.tubeNumbers.push(seg.fromPort);
     }
 
-    // Build connection lines with coordinates
     const connections = [];
     for (const [key, group] of groupMap) {
       const fromNode = nodeMap.get(group.fromDeviceId);
@@ -243,7 +241,6 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'No connection found between these devices' }, { status: 404 });
     }
 
-    // Delete all segments
     const ids = segments.map((s: any) => s.id);
     await prisma.cable_segments.deleteMany({ where: { id: { in: ids } } });
 
@@ -252,7 +249,6 @@ export async function DELETE(request: NextRequest) {
     for (const cableId of cableIds) {
       const remaining = await prisma.cable_segments.count({ where: { cableId } });
       if (remaining === 0) {
-        // Delete orphaned tubes and cable
         await prisma.fiber_tubes.deleteMany({ where: { cableId } });
         await prisma.fiber_cables.delete({ where: { id: String(cableId) } }).catch(() => {});
       }

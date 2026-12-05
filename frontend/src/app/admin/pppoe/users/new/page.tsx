@@ -83,7 +83,6 @@ export default function NewPppoeUserPage() {
     }).catch(console.error);
   }, []);
 
-  // Check duplicate NIK/phone against existing users
   useEffect(() => {
     if (!formData.idCardNumber || formData.idCardNumber.length < 16) {
       setFormWarnings(w => ({ ...w, nik: '' }));

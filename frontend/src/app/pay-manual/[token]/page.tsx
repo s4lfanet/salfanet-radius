@@ -82,7 +82,6 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
         const tokenValue = resolvedParams.token;
         setToken(tokenValue);
         
-        // Fetch data immediately
         await Promise.all([
           fetchInvoice(tokenValue),
           fetchBankAccounts()
@@ -99,7 +98,6 @@ export default function PayManualPage({ params }: { params: Promise<{ token: str
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate file type
     const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
       showError('Hanya file JPG, PNG, dan WebP yang diperbolehkan', 'Format File Tidak Valid');

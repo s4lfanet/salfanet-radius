@@ -63,13 +63,11 @@ export async function POST(req: Request) {
         const duration = Date.now() - startTime;
         const rawOutput = stdout + stderr;
 
-        // Parse output
         const isAccessAccept = rawOutput.includes('Access-Accept');
         const isAccessReject = rawOutput.includes('Access-Reject');
         const responseType = isAccessAccept ? 'Access-Accept' : (isAccessReject ? 'Access-Reject' : 'Unknown');
         const responseCode = isAccessAccept ? '200' : '401'; // Simplified code
 
-        // Parse attributes
         const attributes: { name: string; value: string }[] = [];
         const lines = rawOutput.split('\n');
         let parsingAttributes = false;

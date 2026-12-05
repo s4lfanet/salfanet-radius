@@ -66,7 +66,6 @@ export async function GET(request: NextRequest) {
       prisma.fiber_cables.count({ where }),
     ]);
 
-    // Calculate usage statistics for each cable
     const cablesWithStats = await Promise.all(cables.map(async (cable) => {
       const usageStats = await prisma.fiber_cores.aggregate({
         where: {
@@ -148,7 +147,6 @@ export async function POST(request: NextRequest) {
       notes,
     } = body;
 
-    // Validate required fields
     if (!code || !name || !tubeCount || !coresPerTube) {
       return NextResponse.json(
         { error: 'Missing required fields: code, name, tubeCount, coresPerTube' },
@@ -156,7 +154,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if code already exists
     const existingCable = await prisma.fiber_cables.findUnique({
       where: { code },
     });
@@ -168,7 +165,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create cable with tubes and cores in a transaction
     const cable = await prisma.$transaction(async (tx) => {
       // Create the cable (totalCores is a generated column in DB, don't include it)
       const newCable = await tx.fiber_cables.create({
@@ -188,7 +184,6 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      // Create tubes with cores
       for (let t = 1; t <= tubeCount; t++) {
         const tubeColor = FIBER_COLORS[(t - 1) % 12];
         
@@ -204,7 +199,6 @@ export async function POST(request: NextRequest) {
           },
         });
 
-        // Create cores for this tube
         const coreData: Array<{
           id: string;
           tubeId: string;
@@ -233,7 +227,6 @@ export async function POST(request: NextRequest) {
       return newCable;
     });
 
-    // Fetch the created cable with all relations
     const createdCable = await prisma.fiber_cables.findUnique({
       where: { id: cable.id },
       include: {

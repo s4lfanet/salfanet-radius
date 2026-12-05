@@ -331,7 +331,6 @@ ip route show | grep ppp || echo "No PPP routes"`;
         shell: '/bin/bash'
       });
 
-      // Parse status output if it's a status check
       let parsedResult: any = {
         output: stdout || stderr || 'Command executed successfully',
         rawOutput: stdout,
@@ -374,7 +373,6 @@ ip route show | grep ppp || echo "No PPP routes"`;
     } catch (execError: any) {
       console.error('SSH Command Error:', execError);
       
-      // Check if it's a connection error
       if (execError.message.includes('Connection refused') || execError.message.includes('Connection timed out')) {
         return NextResponse.json({
           success: false,
@@ -383,7 +381,6 @@ ip route show | grep ppp || echo "No PPP routes"`;
         }, { status: 500 });
       }
 
-      // Check if it's authentication error
       if (execError.message.includes('Permission denied') || execError.message.includes('Authentication failed')) {
         return NextResponse.json({
           success: false,

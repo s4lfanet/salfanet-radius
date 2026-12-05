@@ -58,7 +58,6 @@ export async function POST(request: Request) {
       )
     }
 
-    // Calculate selling price
     const sellingPrice = parseInt(costPrice) + (parseInt(resellerFee) || 0)
 
     const profile = await prisma.hotspotProfile.create({
@@ -140,7 +139,6 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: 'Profile ID required' }, { status: 400 })
     }
 
-    // Calculate selling price
     const sellingPrice = parseInt(costPrice) + (parseInt(resellerFee) || 0)
 
     const profile = await prisma.hotspotProfile.update({
@@ -209,7 +207,6 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: 'Profile ID required' }, { status: 400 })
     }
 
-    // Check if profile has vouchers
     const voucherCount = await prisma.hotspotVoucher.count({
       where: { profileId: id }
     })

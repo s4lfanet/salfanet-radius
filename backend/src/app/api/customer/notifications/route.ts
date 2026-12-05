@@ -268,7 +268,6 @@ export async function GET(request: NextRequest) {
   // Sort by timestamp descending
   events.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
-  // Fetch read state for these events
   const eventKeys = events.map(e => e.id);
   const readRecords = await prisma.customerNotificationRead.findMany({
     where: {

@@ -44,7 +44,6 @@ export async function PUT(request: Request) {
       );
     }
 
-    // Validate billingDay
     if (hasBillingDayChange) {
       const bd = parseInt(String(billingDay), 10);
       if (isNaN(bd) || bd < 1 || bd > 31) {
@@ -55,7 +54,6 @@ export async function PUT(request: Request) {
       }
     }
 
-    // Validate routerId if provided
     if (hasRouterChange && routerId) {
       const router = await prisma.router.findUnique({ where: { id: routerId } });
       if (!router) {
@@ -94,7 +92,6 @@ export async function PUT(request: Request) {
       updateData.autoIsolationEnabled = !!autoIsolationEnabled;
     }
 
-    // Update all users in bulk
     if (Object.keys(updateData).length > 0) {
       await prisma.pppoeUser.updateMany({
         where: { id: { in: userIds } },
@@ -114,7 +111,6 @@ export async function PUT(request: Request) {
         // Only sync if router actually changed
         if (oldNasIdentifier === newNasIdentifier) continue;
 
-        // Remove old RADIUS entries from previous NAS
         await prisma.$executeRaw`
           DELETE FROM radcheck WHERE username = ${user.username} AND (${oldNasIdentifier} IS NULL OR nas_identifier = ${oldNasIdentifier})
         `;
@@ -215,7 +211,6 @@ export async function PUT(request: Request) {
         }
       }
 
-      // Send CoA disconnect to all affected users
       const usernames = users.map(u => u.username);
       try {
         const coaResult = await disconnectMultiplePPPoEUsers(usernames);

@@ -29,7 +29,6 @@ async function resolveTicketCaller(req: NextRequest, permission: string): Promis
   return null;
 }
 
-// Send WhatsApp notification for new reply
 async function sendReplyNotification(
   phoneNumber: string,
   ticketNumber: string,
@@ -166,7 +165,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Get ticket details
     const ticket = await prisma.ticket.findUnique({
       where: { id: ticketId },
     });
@@ -190,7 +188,6 @@ export async function POST(req: NextRequest) {
       isInternal = false;
     }
 
-    // Create message
     const ticketMessage = await prisma.ticketMessage.create({
       data: {
         id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
@@ -204,7 +201,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Update ticket's lastResponseAt
     await prisma.ticket.update({
       where: { id: ticketId },
       data: {

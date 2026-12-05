@@ -74,7 +74,6 @@ async function getNextAvailableIP(vpnServerId: string, subnet: string, poolStart
   })
   const usedIPs = new Set(clients.map((c: { vpnIp: string }) => c.vpnIp))
 
-  // Find first available IP within pool range
   for (let i = poolStart; i <= poolEnd; i++) {
     const ip = `${baseNetwork}.${i}`
     if (!usedIPs.has(ip)) {
@@ -97,7 +96,6 @@ async function getNextWinboxPort(vpnServerId: string): Promise<number> {
 
   const usedPorts = new Set(clients.map((c: { winboxPort: number | null }) => c.winboxPort).filter((p: number | null) => p !== null) as number[])
   
-  // Find first available port in range
   for (let port = MIN_PORT; port <= MAX_PORT; port++) {
     if (!usedPorts.has(port)) {
       return port
@@ -185,7 +183,6 @@ export async function POST(request: Request) {
     const vpnType: 'l2tp' | 'pptp' | 'sstp' | 'wireguard' =
       normalizedType === 'pptp' || normalizedType === 'sstp' || normalizedType === 'wireguard' ? normalizedType as any : 'l2tp'
 
-    // Validate VPN server ID
     if (!vpnServerId) {
       return NextResponse.json(
         { error: 'VPN Server selection is required' },
@@ -193,7 +190,6 @@ export async function POST(request: Request) {
       )
     }
 
-    // Get VPN server config
     const vpnServer = await prisma.vpnServer.findUnique({
       where: { id: vpnServerId },
     })
@@ -214,7 +210,6 @@ export async function POST(request: Request) {
     // Resolve VPN IP: use customVpnIp if provided, else auto-assign
     let vpnIp: string
     if (customVpnIp && customVpnIp.trim()) {
-      // Validate format
       const ipRegex = /^(\d{1,3}\.){3}\d{1,3}$/
       if (!ipRegex.test(customVpnIp.trim())) {
         return NextResponse.json({ error: 'Format IP tidak valid' }, { status: 400 })
@@ -253,7 +248,6 @@ export async function POST(request: Request) {
       clientPublicKey = wgKeys.publicKey
       clientPrivateKey = wgKeys.privateKey
 
-      // Add WireGuard peer on CHR
       const peerAdded = await mtik.addWireGuardPeer(clientPublicKey, vpnIp, name)
       if (!peerAdded) {
         await mtik.disconnect()
@@ -292,7 +286,6 @@ export async function POST(request: Request) {
 
     await mtik.disconnect()
 
-    // Save to database
     const client = await prisma.vpnClient.create({
       data: {
         name,
@@ -328,7 +321,6 @@ export async function POST(request: Request) {
     // This registers the NAS device in FreeRADIUS so auth requests are accepted
     let nasSecret = generatePassword(16)
     try {
-      // Check if NAS entry already exists for this VPN IP
       const existingNas = await prisma.router.findFirst({
         where: { nasname: vpnIp },
         select: { id: true, secret: true },
@@ -341,7 +333,6 @@ export async function POST(request: Request) {
           data: { vpnClientId: client.id },
         })
       } else {
-        // Create new NAS entry
         await prisma.router.create({
           data: {
             id: randomUUID(),
@@ -384,7 +375,6 @@ export async function POST(request: Request) {
 # kemudian setup RADIUS manual:
 # /radius add address=<RADIUS_VPN_IP> secret=${nasSecret} service=ppp,hotspot src-address=${vpnIp}`
 
-    // Get server public key for WireGuard
     const serverWgPublicKey = (vpnServer as any).wgPublicKey || ''
     const wgPort = (vpnServer as any).wgPort || 51820
 
@@ -517,7 +507,6 @@ export async function PATCH(request: Request) {
     const { id, vpnIp } = await request.json()
     if (!id || !vpnIp) return NextResponse.json({ error: 'id dan vpnIp wajib diisi' }, { status: 400 })
 
-    // Validate IP format
     if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(vpnIp.trim())) {
       return NextResponse.json({ error: 'Format IP tidak valid' }, { status: 400 })
     }
@@ -549,7 +538,6 @@ export async function PATCH(request: Request) {
         if (secrets && secrets.length > 0) {
           await mtik.execute('/ppp/secret/set', [`=.id=${secrets[0]['.id']}`, `=remote-address=${newIp}`])
         }
-        // Update IP pool / nat rule if exists
         const nats = await mtik.execute('/ip/firewall/nat/print', [`?comment=SALFANET-VPN-${client.username}`])
         for (const nat of (nats || [])) {
           await mtik.execute('/ip/firewall/nat/set', [`=.id=${nat['.id']}`, `=to-addresses=${newIp}`])
@@ -561,7 +549,6 @@ export async function PATCH(request: Request) {
       }
     }
 
-    // Update DB
     const updated = await prisma.vpnClient.update({ where: { id }, data: { vpnIp: newIp } })
     return NextResponse.json({ success: true, client: updated, newIp })
   } catch (error: any) {
@@ -590,7 +577,6 @@ export async function PUT(request: Request) {
       })
     }
 
-    // Update client
     const client = await prisma.vpnClient.update({
       where: { id },
       data: { isRadiusServer },
@@ -619,7 +605,6 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: 'Client ID required' }, { status: 400 })
     }
 
-    // Get client info
     const client = await prisma.vpnClient.findUnique({ where: { id } })
     if (!client) {
       return NextResponse.json({ error: 'Client not found' }, { status: 404 })
@@ -662,7 +647,6 @@ export async function DELETE(request: Request) {
         await mtik.connect()
 
         if (client.vpnType?.toUpperCase() === 'WIREGUARD') {
-          // Remove WireGuard peer
           await mtik.removeWireGuardPeer(client.name)
           console.log('WireGuard peer removed')
         } else {
@@ -701,7 +685,6 @@ export async function DELETE(request: Request) {
       }
     }
 
-    // Delete from database
     await prisma.vpnClient.delete({ where: { id } })
 
     return NextResponse.json({ success: true })

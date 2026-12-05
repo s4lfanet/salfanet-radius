@@ -83,7 +83,6 @@ export function JointClosureDiagram({
   const boxHeight = 80;
   const portRadius = 7;
 
-  // Calculate port positions around the JC box
   const upstreamY = centerY - boxHeight / 2 - 40;
   const downstreamY = centerY + boxHeight / 2 + 40;
 

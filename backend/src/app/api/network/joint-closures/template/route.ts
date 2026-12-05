@@ -7,7 +7,6 @@ export async function GET(_request: NextRequest) {
     const authCheck = await requirePermission('network.view');
     if (!authCheck.authorized) return authCheck.response;
 
-    // Create template data
     const templateData = [
       {
         code: 'JC-001',
@@ -35,12 +34,10 @@ export async function GET(_request: NextRequest) {
       },
     ];
 
-    // Create workbook
     const worksheet = XLSX.utils.json_to_sheet(templateData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'JointClosures');
 
-    // Set column widths
     worksheet['!cols'] = [
       { wch: 10 }, // code
       { wch: 20 }, // name
@@ -57,7 +54,6 @@ export async function GET(_request: NextRequest) {
     // Generate Excel buffer
     const excelBuffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' });
 
-    // Return file
     return new NextResponse(excelBuffer, {
       headers: {
         'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

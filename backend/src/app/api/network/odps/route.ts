@@ -76,7 +76,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create ODP
     const odp = await prisma.networkODP.create({
       data: {
         id: nanoid(),
@@ -123,7 +122,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Check if ODP exists
     const existingOdp = await prisma.networkODP.findUnique({
       where: { id },
     });
@@ -135,7 +133,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Update ODP
     const odp = await prisma.networkODP.update({
       where: { id },
       data: {
@@ -197,7 +194,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Check if ODP exists
     const existingOdp = await prisma.networkODP.findUnique({
       where: { id },
       include: {
@@ -232,7 +228,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Delete ODP
     await prisma.networkODP.delete({
       where: { id },
     });

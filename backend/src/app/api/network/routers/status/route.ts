@@ -17,14 +17,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get routers from database
     const routers = await prisma.router.findMany({
       where: {
         id: { in: routerIds },
       },
     });
 
-    // Check status for each router
     const statusMap: Record<string, { online: boolean; identity?: string; uptime?: string }> = {};
 
     await Promise.all(
@@ -46,7 +44,6 @@ export async function POST(request: NextRequest) {
 
           await conn.connect();
 
-          // Get router identity and uptime
           let identity = null;
           let resource = null;
           

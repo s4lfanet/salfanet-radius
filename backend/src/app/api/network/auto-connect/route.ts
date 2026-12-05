@@ -131,7 +131,6 @@ async function handleOtbToJc(
   prisma: any, otbId: string, jcId: string,
   sourceNode: any, targetNode: any, distMeters: number,
 ) {
-  // Get OTB with incomingCableId
   const otb = await prisma.network_otbs.findUnique({
     where: { id: otbId },
     select: { id: true, name: true, code: true, incomingCableId: true },
@@ -141,7 +140,6 @@ async function handleOtbToJc(
     return NextResponse.json({ error: 'OTB has no incoming (feeder) cable. Please assign a feeder cable to the OTB first.' }, { status: 400 });
   }
 
-  // Get the feeder cable specs
   const cable = await prisma.fiber_cables.findUnique({
     where: { id: otb.incomingCableId },
     select: { id: true, code: true, name: true, tubeCount: true, coresPerTube: true, totalCores: true },
@@ -172,7 +170,6 @@ async function handleOtbToJc(
     return NextResponse.json({ error: 'All tubes from the feeder cable are already assigned. No tubes available.' }, { status: 400 });
   }
 
-  // Create one cable_segment per available tube
   const results = await Promise.allSettled(
     availableTubes.map(tubeNum =>
       prisma.cable_segments.create({
@@ -261,7 +258,6 @@ async function handleGenericConnection(
   const cableName = cableSpec?.name ?? `${sourceNode.code} → ${targetNode.code}`;
   const cableCode = `cable_${nanoid(8)}`;
 
-  // Create fiber_cable
   const cable = await prisma.fiber_cables.create({
     data: {
       id: nanoid(),
@@ -291,7 +287,6 @@ async function handleGenericConnection(
     { code: 'AQUA', hex: '#00FFFF' },
   ];
 
-  // Create tubes
   await Promise.allSettled(
     Array.from({ length: tubeCount }, (_, i) => {
       const color = FIBER_COLORS[i % FIBER_COLORS.length];
@@ -309,7 +304,6 @@ async function handleGenericConnection(
     })
   );
 
-  // Create cable_segment
   const segment = await prisma.cable_segments.create({
     data: {
       id: nanoid(),

@@ -72,7 +72,6 @@ export async function GET(request: NextRequest) {
         });
       }
     } else if (username) {
-      // Find user by username
       user = await prisma.pppoeUser.findUnique({
         where: { username },
         select: {
@@ -105,7 +104,6 @@ export async function GET(request: NextRequest) {
       }, { status: 404 });
     }
 
-    // Check if user is isolated
     if (user.status !== 'isolated') {
       return NextResponse.json({
         success: true,
@@ -114,7 +112,6 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Get unpaid invoices
     const unpaidInvoices = await prisma.invoice.findMany({
       where: {
         userId: user.id,

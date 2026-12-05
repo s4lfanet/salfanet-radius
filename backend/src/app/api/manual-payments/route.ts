@@ -92,7 +92,6 @@ export async function POST(request: NextRequest) {
       notes,
     } = body;
     
-    // Validate required fields
     if (!invoiceId || !userId || !amount || !bankName || !accountName || !paymentDate || !receiptImage) {
       return NextResponse.json(
         { success: false, error: 'Missing required fields' },
@@ -100,7 +99,6 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    // Check if invoice exists and is pending
     const invoice = await prisma.invoice.findUnique({
       where: { id: invoiceId },
     });
@@ -134,7 +132,6 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    // Create manual payment record
     const manualPayment = await prisma.manualPayment.create({
       data: {
         userId,
@@ -164,7 +161,6 @@ export async function POST(request: NextRequest) {
       },
     });
     
-    // Create notification for admin
     await createAdminNotification({
       data: {
         type: 'manual_payment_submitted',

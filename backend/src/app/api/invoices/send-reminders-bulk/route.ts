@@ -21,7 +21,6 @@ export async function POST(request: NextRequest) {
     const now = new Date();
     const remindBefore = new Date(now.getTime() + daysBefore * 24 * 60 * 60 * 1000);
 
-    // Find invoices needing reminders
     const invoices = await prisma.invoice.findMany({
       where: {
         status: { in: ['PENDING', 'OVERDUE'] },
@@ -43,7 +42,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Check WA provider
     const waProviders = await prisma.whatsapp_providers.findMany({ where: { isActive: true } });
     if (waProviders.length === 0) {
       return NextResponse.json({
@@ -61,7 +59,6 @@ export async function POST(request: NextRequest) {
       try {
         if (!inv.customerPhone) { skipped++; continue; }
 
-        // Parse sentReminders to avoid duplicates
         let sentDays: number[] = [];
         try { sentDays = inv.sentReminders ? JSON.parse(inv.sentReminders) : []; } catch {}
         const daysUntilDue = Math.ceil((inv.dueDate.getTime() - now.getTime()) / (24 * 60 * 60 * 1000));

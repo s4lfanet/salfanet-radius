@@ -49,7 +49,6 @@ function makeApi(router: { ipAddress?: string | null; nasname: string; port?: nu
   });
 }
 
-// Get live hotspot sessions from MikroTik API
 async function getHotspotSessionsFromMikrotik(router: any): Promise<any[]> {
   const api = makeApi(router);
   try {
@@ -78,7 +77,6 @@ async function getHotspotSessionsFromMikrotik(router: any): Promise<any[]> {
   }
 }
 
-// Get live PPPoE sessions from MikroTik API
 async function getPPPoESessionsFromMikrotik(router: any): Promise<any[]> {
   const api = makeApi(router);
   try {
@@ -177,7 +175,6 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Fetch from each router in parallel
     const allSessions: any[] = [];
     await Promise.all(routers.map(async (router) => {
       const fetchHotspot = !typeFilter || typeFilter === 'hotspot';

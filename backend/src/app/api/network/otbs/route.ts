@@ -119,7 +119,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if code already exists
     const existing = await prisma.network_otbs.findUnique({
       where: { code },
     });
@@ -160,7 +159,6 @@ export async function POST(request: NextRequest) {
     }
     const finalPortCount: number = resolvedPortCount || 24;
 
-    // Create OTB
     const otb = await prisma.network_otbs.create({
       data: {
         id: nanoid(),

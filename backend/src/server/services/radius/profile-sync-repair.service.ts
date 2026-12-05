@@ -57,7 +57,6 @@ export async function runProfileSyncRepair(): Promise<ProfileSyncRepairReport> {
     return { scanned: 0, repaired: 0, errors, repairedUsers }
   }
 
-  // Fetch all radusergroup entries for these users
   const usernames = activeUsers.map(u => u.username)
   const radUserGroups = await prisma.$queryRaw<Array<{ username: string; groupname: string }>>`
     SELECT username, groupname FROM radusergroup
@@ -107,10 +106,8 @@ export async function runProfileSyncRepair(): Promise<ProfileSyncRepairReport> {
       const actualGroup = groupMap.get(user.username) || null
       const mtProfile = mtSecretProfileMap.get(user.username) || null
 
-      // Check if RADIUS group is wrong
       const isWrongGroup = actualGroup === 'isolir' || (actualGroup && actualGroup !== expectedGroup)
 
-      // Check if MikroTik PPP secret profile is wrong
       const isWrongMtProfile = mtProfile === 'isolir' || (mtProfile && mtProfile !== expectedGroup)
 
       if (!isWrongGroup && !isWrongMtProfile) continue // everything is correct

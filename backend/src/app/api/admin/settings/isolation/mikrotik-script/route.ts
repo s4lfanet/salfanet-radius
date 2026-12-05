@@ -11,7 +11,6 @@ export async function GET(request: NextRequest) {
     if (!authCheck.authorized) return authCheck.response;
     const _session = authCheck.session;
 
-    // Get current isolation settings
     const settings = await getIsolationSettings();
     
     if (!settings.isolationEnabled) {
@@ -21,7 +20,6 @@ export async function GET(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Parse IP pool settings
     const ipRange = getCidrRange(settings.isolationIpPool);
     
     // Extract rate limit values

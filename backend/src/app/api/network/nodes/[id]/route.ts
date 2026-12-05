@@ -73,7 +73,6 @@ export async function PUT(
       metadata,
     } = body;
 
-    // Check if node exists
     const existing = await prisma.network_nodes.findUnique({
       where: { id },
     });
@@ -85,7 +84,6 @@ export async function PUT(
     // Note: capacity, usedPorts, availablePorts should be stored in metadata JSON
     // Calculate from metadata if needed
 
-    // Update node
     const updated = await prisma.network_nodes.update({
       where: { id },
       data: {
@@ -140,7 +138,6 @@ export async function DELETE(
   try {
 
     const { id } = await params;
-    // Check if node exists
     const existing = await prisma.network_nodes.findUnique({
       where: { id },
     });
@@ -149,7 +146,6 @@ export async function DELETE(
       return NextResponse.json({ error: 'Node not found' }, { status: 404 });
     }
 
-    // Check for downstream dependencies
     const hasDownstream = await prisma.network_nodes.count({
       where: { upstreamId: id },
     });
@@ -163,7 +159,6 @@ export async function DELETE(
       );
     }
 
-    // Delete node
     await prisma.network_nodes.delete({
       where: { id },
     });

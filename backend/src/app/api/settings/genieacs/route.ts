@@ -82,7 +82,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate host URL
     try {
       new URL(host);
     } catch {
@@ -106,7 +105,6 @@ export async function POST(request: NextRequest) {
         },
       });
     } else {
-      // Create new
       settings = await prisma.genieacsSettings.create({
         data: {
           id: nanoid(),

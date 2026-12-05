@@ -92,7 +92,6 @@ export async function POST(
       if (!cable) return NextResponse.json({ error: 'Fiber cable not found' }, { status: 400 });
     }
 
-    // Check for duplicate tube assignment
     const duplicate = await prisma.cable_segments.findFirst({
       where: { fromDeviceType: 'OTB', fromDeviceId: id, fromPort: parseInt(tubeNumber) },
     });

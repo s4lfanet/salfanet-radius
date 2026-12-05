@@ -233,13 +233,11 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
     });
   }, [router, pathname, queryClient]);
 
-  // Check if on login page
   const isLoginPage = pathname === '/agent';
 
   useEffect(() => {
     setMounted(true);
     
-    // Set sidebar open by default on desktop
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         setSidebarOpen(true);
@@ -260,7 +258,6 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
         const localAgent = JSON.parse(agentDataStr);
         const token = localStorage.getItem('agentToken');
         setAgent(localAgent);
-        // Fetch fresh balance from API
         if (token) {
           apiAgent<{ agent?: { balance: number } }>('/api/agent/dashboard?limit=1')
             .then(data => {
@@ -276,7 +273,6 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
     }
   }, [isLoginPage, pathname]);
 
-  // Load company info for sidebar logo
   useEffect(() => {
     fetch('/api/public/company')
       .then(res => res.ok ? res.json() : null)

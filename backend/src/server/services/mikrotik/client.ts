@@ -107,7 +107,6 @@ export class MikroTikConnection {
     try {
       await this.connect()
       
-      // Get router identity
       const identity = await this.conn!.write('/system/identity/print')
       const identityName = identity[0]?.name || 'Unknown'
 
@@ -131,7 +130,6 @@ export class MikroTikConnection {
     try {
       if (!this.conn) await this.connect()
 
-      // Parse subnet to get IP range
       const [network] = subnet.split('/')
       const parts = network.split('.')
       const baseNetwork = `${parts[0]}.${parts[1]}.${parts[2]}`
@@ -140,7 +138,6 @@ export class MikroTikConnection {
 
       console.log('Setting up L2TP with:', { poolRange, localAddress, subnet })
 
-      // Create or update IP Pool
       try {
         await this.conn!.write('/ip/pool/add', [
           '=name=vpn-pool',
@@ -162,7 +159,6 @@ export class MikroTikConnection {
         }
       }
 
-      // Create or update PPP Profile
       try {
         await this.conn!.write('/ppp/profile/add', [
           '=name=vpn-profile',
@@ -261,7 +257,6 @@ export class MikroTikConnection {
           ])
           console.log('WireGuard interface wg0 created')
         } else {
-          // Update listen port if changed
           await this.conn!.write('/interface/wireguard/set', [
             `=.id=${existing[0]['.id']}`,
             `=listen-port=${wgPort}`,
@@ -338,7 +333,6 @@ export class MikroTikConnection {
     try {
       if (!this.conn) await this.connect()
 
-      // Remove existing peer with same IP if present
       try {
         const existing = await this.conn!.write('/interface/wireguard/peers/print', [
           `?comment=SALFANET-${peerName}`,
@@ -430,7 +424,6 @@ export class MikroTikConnection {
 
       const comment = 'SALFANET-VPN-Forward'
 
-      // Check if forwarding rules already exist
       try {
         const existing = await this.conn!.write('/ip/firewall/filter/print', [
           `?comment=${comment}`,
@@ -443,7 +436,6 @@ export class MikroTikConnection {
         // Ignore errors, will try to add rules
       }
 
-      // Parse subnet
       const [network] = subnet.split('/')
       const parts = network.split('.')
       const vpnSubnet = `${parts[0]}.${parts[1]}.${parts[2]}.0/24`

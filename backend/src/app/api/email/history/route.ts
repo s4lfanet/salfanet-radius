@@ -17,16 +17,13 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit;
 
-    // Build where clause
     const where: any = {};
     if (status && status !== 'all') {
       where.status = status;
     }
 
-    // Get total count
     const total = await prisma.emailHistory.count({ where });
 
-    // Get email history
     const history = await prisma.emailHistory.findMany({
       where,
       orderBy: {

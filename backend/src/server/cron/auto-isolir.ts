@@ -22,7 +22,6 @@ export async function runAutoIsolir(): Promise<{ isolated: number; total: number
   // Refresh timezone from DB — company might have changed it
   const now = await nowWIBAsync();
 
-  // Check company settings
   const company = await prisma.company.findFirst({
     select: {
       isolationEnabled: true, gracePeriodDays: true, name: true, phone: true, email: true,
@@ -311,7 +310,6 @@ export async function runAutoStop(): Promise<{ stopped: number; total: number; e
         continue;
       }
 
-      // Remove from all RADIUS tables
       await prisma.$executeRaw`
         DELETE FROM radcheck WHERE username = ${user.username} AND (${nasIdentifier} IS NULL OR nas_identifier = ${nasIdentifier})
       `;

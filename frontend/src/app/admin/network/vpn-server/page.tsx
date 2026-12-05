@@ -500,7 +500,6 @@ export default function VpnServerPage() {
       });
       if (!data.success) throw new Error(data.error || 'Gagal tambah peer');
 
-      // Build RouterOS 7 WireGuard setup script
       const _parts = data.vpnIp.split('.');
       const script = `# WireGuard NAS Setup - ${wgNewPeerName}
 # Generated: ${new Date().toISOString().split('T')[0]}

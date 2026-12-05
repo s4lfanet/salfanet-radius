@@ -8,7 +8,6 @@ import { requireAnyPermission } from '@/server/middleware/api-auth';
 // Check if CoA is available (radclient installed)
 let coaAvailable: boolean | null = null;
 
-// Get router secret by NAS IP
 async function getRouterSecret(nasIpAddress: string): Promise<string | null> {
   const router = await prisma.router.findFirst({
     where: {
@@ -35,7 +34,6 @@ async function disconnectPPPoEViaCoA(
       };
     }
 
-    // Get router secret from database
     const nasSecret = await getRouterSecret(session.nasIpAddress);
     
     console.log(`[Disconnect CoA] Sending to NAS ${session.nasIpAddress} for user ${username}`);
@@ -167,7 +165,6 @@ async function disconnectPPPoEUser(router: any, username: string): Promise<{ suc
           try {
             await api.connect();
             
-            // Find active PPPoE session
             const activeSessions = await api.write('/ppp/active/print', [
               `?name=${username}`,
             ]);
@@ -218,12 +215,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if CoA is available
     if (coaAvailable === null) {
       coaAvailable = await isRadclientAvailable();
     }
 
-    // Get all active routers
     const routers = await prisma.router.findMany({
       where: { isActive: true },
       select: {
@@ -365,7 +360,6 @@ export async function POST(request: NextRequest) {
           });
           const sessionType = pppoeUser ? 'pppoe' : 'hotspot';
 
-          // Get active session info for CoA
           const activeSession = await prisma.radacct.findFirst({
             where: {
               username,
@@ -412,7 +406,6 @@ export async function POST(request: NextRequest) {
               success: true,
             });
 
-            // Update radacct if session exists
             if (activeSession) {
               await prisma.radacct.update({
                 where: { radacctid: activeSession.radacctid },
@@ -441,7 +434,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Calculate summary
     const successful = results.filter(r => r.success).length;
     const failed = results.filter(r => !r.success).length;
 

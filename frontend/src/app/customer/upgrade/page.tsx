@@ -68,7 +68,6 @@ export default function UpgradePackagePage() {
     if (!token) return;
 
     try {
-      // Load current user info
       const userData = await apiCustomer<{ success: boolean; user: { expiredAt: string; profile?: { name: string; downloadSpeed: number; uploadSpeed: number; price?: number } } }>('/api/customer/me');
       if (userData.success && userData.user) {
         setCurrentPackage({
@@ -80,14 +79,12 @@ export default function UpgradePackagePage() {
         });
       }
 
-      // Load available packages
       const packagesRes = await fetch('/api/public/profiles');
       const packagesData = await packagesRes.json();
       if (packagesData.success) {
         setPackages(packagesData.profiles || []);
       }
 
-      // Load payment gateways
       const gatewaysRes = await fetch('/api/public/payment-gateways');
       const gatewaysData = await gatewaysRes.json();
       if (gatewaysData.success) {

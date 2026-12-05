@@ -116,7 +116,6 @@ export async function sendCoADisconnect(
       await writeFile(tmpFile, coaPacket)
     } catch (fsError: any) {
       console.error(`[CoA] Failed to write temp file:`, fsError.message)
-      // Return success if DB update worked
       return { 
         success: dbSuccess, 
         message: dbSuccess ? 'Session marked in database' : 'Failed',
@@ -152,7 +151,6 @@ export async function sendCoADisconnect(
       console.log(`[CoA] ⚠ No ACK from Mikrotik (session already marked in DB)`)
     }
     
-    // Return success if EITHER DB or CoA worked
     return { 
       success: dbSuccess || coaSuccess, 
       message: coaSuccess 
@@ -253,7 +251,6 @@ export async function disconnectExpiredSessions() {
           ? nas.ipAddress 
           : nas.nasname
         
-        // Send CoA Disconnect with session ID and IP
         const result = await sendCoADisconnect(
           session.username, 
           coaTargetIp, 
@@ -318,7 +315,6 @@ export async function disconnectPPPoEUser(username: string) {
   try {
     console.log(`[CoA] Disconnecting PPPoE user: ${username}`)
 
-    // Find active session for this user
     const activeSession = await prisma.radacct.findFirst({
       where: { username, acctstoptime: null },
       orderBy: { acctstarttime: 'desc' },
@@ -517,7 +513,6 @@ export async function addToMikrotikAddressList(
 ): Promise<boolean> {
   if (!framedIp || framedIp === '0.0.0.0') return false
 
-  // Find router with API credentials
   let nas = await prisma.router.findFirst({ where: { nasname: nasIpAddress } })
   if (!nas) {
     nas = await prisma.router.findFirst({
@@ -548,7 +543,6 @@ export async function addToMikrotikAddressList(
           api.on('error', (e: any) => console.error(`[CoA] RouterOSAPI socket error for ${targetIp}:`, e?.message || e))
           await api.connect()
 
-          // Check if already in list
           const existing = await api.write('/ip/firewall/address-list/print', [
             `?list=${listName}`,
             `?address=${framedIp}`,

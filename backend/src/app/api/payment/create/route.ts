@@ -69,7 +69,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse and validate body with Zod
     let body;
     try {
       const raw = await request.json();
@@ -217,7 +216,6 @@ export async function POST(request: NextRequest) {
 
     // ── Offline payment methods (manual, cash, transfer) — no gateway needed ──
     if (gateway === 'manual' || gateway === 'cash' || gateway === 'transfer') {
-      // Create payment record
       try {
         await prisma.payment.create({
           data: {
@@ -267,7 +265,6 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Check if payment gateway is active
     const gatewayConfig = await prisma.paymentGateway.findUnique({
       where: { provider: gateway }
     });
@@ -493,7 +490,6 @@ export async function POST(request: NextRequest) {
 
     console.log(`✅ Payment attempt created: ${orderId} via ${gateway.toUpperCase()}`);
 
-    // Create webhook log for pending payment
     try {
       await prisma.webhookLog.create({
         data: {
@@ -533,9 +529,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Create payment for voucher order
 async function createVoucherPayment(order: any, gateway: string) {
-  // Check if payment gateway is active
   const gatewayConfig = await prisma.paymentGateway.findUnique({
     where: { provider: gateway }
   });
@@ -556,7 +550,6 @@ async function createVoucherPayment(order: any, gateway: string) {
   let snapToken = '';
   let qrString = ''; // For Duitku QRIS
 
-  // Get base URL for return redirect
   const company = await prisma.company.findFirst();
   const baseUrl = company?.baseUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
   
@@ -723,7 +716,6 @@ async function createVoucherPayment(order: any, gateway: string) {
 
   console.log(`✅ Voucher payment created: ${orderId} via ${gateway.toUpperCase()}`);
   
-  // Create webhook log for pending payment
   try {
     await prisma.webhookLog.create({
       data: {

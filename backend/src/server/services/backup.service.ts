@@ -11,7 +11,6 @@ import { formatWIB, nowWIB } from '@/lib/timezone';
 
 const execAsync = promisify(exec);
 
-// Parse DATABASE_URL to get credentials
 function parseDbUrl(url: string) {
   // Format: mysql://user:pass@host:port/dbname
   // Password can be empty: mysql://user:@host:port/dbname
@@ -92,13 +91,11 @@ export async function createBackup(type: 'auto' | 'manual' = 'manual') {
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer for stderr output
     });
     
-    // Get file size
     const stats = await fs.stat(filepath);
     const filesize = stats.size;
     
     console.log('[Backup] Backup created successfully:', filename, `(${filesize} bytes)`);
     
-    // Save to database
     const history = await prisma.backupHistory.create({
       data: {
         id: crypto.randomUUID(),
@@ -220,7 +217,6 @@ export async function deleteBackup(id: string) {
       throw new Error('Backup not found');
     }
     
-    // Delete file if exists
     if (backup.filepath) {
       try {
         await fs.unlink(backup.filepath);
@@ -230,7 +226,6 @@ export async function deleteBackup(id: string) {
       }
     }
     
-    // Delete from database
     await prisma.backupHistory.delete({
       where: { id },
     });
@@ -269,7 +264,6 @@ export async function getDatabaseHealth() {
   const { user: _user, password: _password, host: _host, database } = parseDbUrl(dbUrl);
 
   try {
-    // Get database size
     const sizeResult = await prisma.$queryRaw<any[]>`
       SELECT 
         ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) as size_mb
@@ -278,7 +272,6 @@ export async function getDatabaseHealth() {
     `;
     const sizeMB = sizeResult[0]?.size_mb || 0;
     
-    // Get table count
     const tableResult = await prisma.$queryRaw<any[]>`
       SELECT COUNT(*) as count
       FROM information_schema.tables 
@@ -286,19 +279,16 @@ export async function getDatabaseHealth() {
     `;
     const tableCount = Number(tableResult[0]?.count || 0);
     
-    // Get connection count
     const connResult = await prisma.$queryRaw<any[]>`
       SHOW STATUS LIKE 'Threads_connected'
     `;
     const connections = connResult[0]?.Value || '0';
     
-    // Get max connections
     const maxConnResult = await prisma.$queryRaw<any[]>`
       SHOW VARIABLES LIKE 'max_connections'
     `;
     const maxConnections = maxConnResult[0]?.Value || '100';
     
-    // Get uptime
     const uptimeResult = await prisma.$queryRaw<any[]>`
       SHOW STATUS LIKE 'Uptime'
     `;
@@ -307,7 +297,6 @@ export async function getDatabaseHealth() {
     const uptimeHours = Math.floor((uptimeSeconds % 86400) / 3600);
     const uptime = `${uptimeDays}d ${uptimeHours}h`;
     
-    // Get last backup
     const lastBackup = await prisma.backupHistory.findFirst({
       where: { status: 'success' },
       orderBy: { createdAt: 'desc' },
@@ -358,7 +347,6 @@ export async function getDatabaseHealth() {
  */
 export async function cleanupOldBackups(keepLast: number = 7) {
   try {
-    // Get all backups ordered by date
     const allBackups = await prisma.backupHistory.findMany({
       where: { status: 'success' },
       orderBy: { createdAt: 'desc' },

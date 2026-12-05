@@ -60,7 +60,6 @@ export default function AssignCustomerDialog({
   const [loadingODPs, setLoadingODPs] = useState(false);
   const [error, setError] = useState('');
 
-  // Fetch unassigned customers with GPS coordinates
   useEffect(() => {
     if (isOpen && step === 'customer') {
       fetchUnassignedCustomers();
@@ -70,11 +69,9 @@ export default function AssignCustomerDialog({
   const fetchUnassignedCustomers = async () => {
     try {
       setLoading(true);
-      // Get all customers
       const customersData = await apiAdmin<{ users?: Customer[] }>('/api/pppoe/users');
       const allCustomers = customersData.users || [];
 
-      // Get all assignments
       const assignments = await apiAdmin<{ customerId: string }[]>('/api/network/customers/assign');
 
       // Filter out assigned customers and those without GPS

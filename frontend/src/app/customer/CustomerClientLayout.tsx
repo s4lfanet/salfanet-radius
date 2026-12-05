@@ -136,7 +136,6 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
         method: 'PATCH',
         body: JSON.stringify({ eventKeys: unreadIds }),
       });
-      // Update local state
       setNotifHistory(prev => prev.map(n => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch (_e) {

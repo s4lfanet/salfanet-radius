@@ -21,7 +21,6 @@ export async function POST(
       );
     }
 
-    // Get registration
     const registration = await prisma.registrationRequest.findUnique({
       where: { id },
     });
@@ -40,7 +39,6 @@ export async function POST(
       );
     }
 
-    // Update registration to rejected
     await prisma.registrationRequest.update({
       where: { id },
       data: {

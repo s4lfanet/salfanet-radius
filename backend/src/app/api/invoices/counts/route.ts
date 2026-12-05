@@ -16,7 +16,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get unpaid invoice counts for each user
     const invoiceCounts = await prisma.invoice.groupBy({
       by: ['userId'],
       where: {

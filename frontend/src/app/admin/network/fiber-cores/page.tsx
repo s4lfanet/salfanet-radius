@@ -245,7 +245,6 @@ export default function FiberCoresPage() {
     );
   });
 
-  // Calculate statistics
   const stats = coresQuery.data?.stats ?? {
     total: cores.length,
     available: cores.filter(c => c.status === 'AVAILABLE').length,

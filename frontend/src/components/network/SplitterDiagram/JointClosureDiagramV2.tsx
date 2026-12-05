@@ -117,7 +117,6 @@ export function JointClosureDiagramV2({
     }
   };
 
-  // Calculate totals
   const totalSplices = splices.length;
   const activeSplices = splices.filter(s => s.status === 'ACTIVE').length;
   const _totalCables = cables.length;

@@ -54,7 +54,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get invoice
     const invoice = await prisma.invoice.findFirst({
       where: {
         id: invoiceId,
@@ -70,7 +69,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get payment gateway config
     const gatewayConfig = await prisma.paymentGateway.findFirst({
       where: {
         provider: gateway,
@@ -85,7 +83,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create payment
     let paymentUrl: string | null = null;
     const orderId = `${invoice.invoiceNumber}-${Date.now()}`;
     const customerEmail = pppoeUser.email || `${pppoeUser.username}@customer.com`;
@@ -191,7 +188,6 @@ export async function POST(request: NextRequest) {
         throw new Error('Payment URL tidak di-generate oleh payment gateway');
       }
 
-      // Update invoice with payment link
       await prisma.invoice.update({
         where: { id: invoice.id },
         data: { paymentLink: paymentUrl }

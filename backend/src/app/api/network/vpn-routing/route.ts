@@ -86,7 +86,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Return partial output plus error if available
     const partialOutput = error.stdout ? `\n--- Partial Output ---\n${error.stdout}` : '';
     return NextResponse.json(
       {

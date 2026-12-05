@@ -18,7 +18,6 @@ export async function POST(
     const { id } = await context.params;
     const { profileId } = await request.json();
 
-    // Get user data
     const user = await prisma.pppoeUser.findUnique({
       where: { id },
       include: { profile: true, area: true, router: { select: { id: true, authMode: true } } },
@@ -28,7 +27,6 @@ export async function POST(
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    // Get new profile
     const newProfile = await prisma.pppoeProfile.findUnique({
       where: { id: profileId },
     });
@@ -44,7 +42,6 @@ export async function POST(
     const newExpiredAt = expiryAfterPayment(user, { validityUnit: 'MONTHS', validityValue: 1 }, null, now);
     const finalExpiredAt = newExpiredAt;
 
-    // Update user
     const updatedUser = await prisma.pppoeUser.update({
       where: { id },
       data: {
@@ -203,7 +200,6 @@ export async function POST(
       },
     });
 
-    // Find or create transaction category for subscription
     let category = await prisma.transactionCategory.findFirst({
       where: { name: 'Subscription', type: 'INCOME' },
     });
@@ -218,7 +214,6 @@ export async function POST(
       });
     }
 
-    // Create transaction record
     await prisma.transaction.create({
       data: {
         id: await generateTransactionId(),
@@ -242,7 +237,6 @@ export async function POST(
     
     const formattedAmount = new Intl.NumberFormat('id-ID').format(extendAmount);
 
-    // Send WhatsApp notification if phone available
     if (user.phone) {
       try {
         const { WhatsAppService } = await import('@/server/services/notifications/whatsapp.service');
@@ -267,7 +261,6 @@ export async function POST(
           message = message.replace(/\{\{companyName\}\}/g, company?.name || 'Billing System');
           message = message.replace(/\{\{companyPhone\}\}/g, company?.phone || '');
           
-          // Handle conditional profileChanged
           if (profileChanged) {
             message = message.replace(/\{\{#profileChanged\}\}([\s\S]*?)\{\{\/profileChanged\}\}/g, '$1');
           } else {
@@ -283,7 +276,6 @@ export async function POST(
       }
     }
 
-    // Send Email notification if email available
     if (user.email) {
       try {
         const { EmailService } = await import('@/server/services/notifications/email.service');
@@ -308,7 +300,6 @@ export async function POST(
           htmlContent = htmlContent.replace(/\{\{companyName\}\}/g, company?.name || 'Billing System');
           htmlContent = htmlContent.replace(/\{\{companyPhone\}\}/g, company?.phone || '');
           
-          // Handle conditional profileChanged
           if (profileChanged) {
             htmlContent = htmlContent.replace(/\{\{#profileChanged\}\}([\s\S]*?)\{\{\/profileChanged\}\}/g, '$1');
           } else {

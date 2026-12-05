@@ -28,14 +28,12 @@ export async function generateExcelBuffer(
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet(sheetName);
 
-  // Add headers
   worksheet.columns = columns.map(col => ({
     header: col.header,
     key: col.key,
     width: col.width || 15
   }));
 
-  // Add data rows
   data.forEach(item => {
     const row: Record<string, unknown> = {};
     columns.forEach(col => {
@@ -260,7 +258,6 @@ export function generatePDFBuffer(
     }
   });
 
-  // Return as Uint8Array buffer
   const output = doc.output('arraybuffer');
   return new Uint8Array(output);
 }

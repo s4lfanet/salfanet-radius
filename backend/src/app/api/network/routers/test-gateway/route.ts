@@ -22,7 +22,6 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Validate IP address format
     const ipRegex = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/
     if (!ipRegex.test(ipAddress)) {
       return NextResponse.json(
@@ -40,7 +39,6 @@ export async function POST(request: NextRequest) {
 
       const { stdout, stderr } = await execAsync(pingCommand)
 
-      // Check if ping was successful
       const success = isWindows
         ? !stdout.includes('Request timed out') && !stdout.includes('unreachable')
         : stdout.includes('3 received') || stdout.includes('3 packets received')

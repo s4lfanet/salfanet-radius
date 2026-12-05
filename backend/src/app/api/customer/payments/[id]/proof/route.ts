@@ -63,7 +63,6 @@ export async function POST(
       );
     }
 
-    // Get form data
     const formData = await request.formData();
     const file = formData.get('file') as File;
 
@@ -74,7 +73,6 @@ export async function POST(
       );
     }
 
-    // Validate file type
     const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
       return NextResponse.json(
@@ -98,12 +96,10 @@ export async function POST(
     const uploadDir = getUploadDir('payments');
     const filepath = path.join(uploadDir, filename);
 
-    // Save file
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
     await writeFile(filepath, buffer);
 
-    // Update payment with proof URL
     const proofUrl = `/uploads/payments/${filename}`;
     const updatedPayment = await prisma.manualPayment.update({
       where: { id: paymentId },

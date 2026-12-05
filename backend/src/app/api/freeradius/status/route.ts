@@ -10,7 +10,6 @@ export async function GET() {
     const authCheck = await requirePermission('settings.view');
     if (!authCheck.authorized) return authCheck.response;
     try {
-        // Check if FreeRADIUS is running
         let running = false;
         let pid: number | null = null;
         let uptime = '';
@@ -22,12 +21,10 @@ export async function GET() {
 
         // Try to get FreeRADIUS process info
         try {
-            // Check systemctl status
             const { stdout: statusOutput } = await execAsync('systemctl is-active freeradius 2>/dev/null || echo inactive');
             running = statusOutput.trim() === 'active';
 
             if (running) {
-                // Get PID
                 try {
                     const { stdout: pidOutput } = await execAsync('pgrep -x freeradius 2>/dev/null || pgrep radiusd 2>/dev/null');
                     pid = parseInt(pidOutput.trim().split('\n')[0], 10) || null;
@@ -39,7 +36,6 @@ export async function GET() {
                     } catch { }
                 }
 
-                // Get process stats if we have PID
                 if (pid) {
                     try {
                         const { stdout: psOutput } = await execAsync(`ps -p ${pid} -o %cpu,%mem --no-headers 2>/dev/null`);
@@ -50,13 +46,11 @@ export async function GET() {
                         }
                     } catch { }
 
-                    // Get memory in MB
                     try {
                         const { stdout: memOutput } = await execAsync(`ps -p ${pid} -o rss --no-headers 2>/dev/null`);
                         memoryMB = (parseInt(memOutput.trim(), 10) || 0) / 1024;
                     } catch { }
 
-                    // Get start time and calculate uptime from systemctl
                     try {
                         const { stdout: activeTimeOutput } = await execAsync('systemctl show freeradius -p ActiveEnterTimestamp --value 2>/dev/null');
                         const activeTime = activeTimeOutput.trim();
@@ -92,7 +86,6 @@ export async function GET() {
                                 }
                             }
                             
-                            // Calculate uptime from the correct start time
                             const startMs = new Date(startTime).getTime();
                             const nowMs = Date.now();
                             const uptimeSeconds = Math.max(0, Math.floor((nowMs - startMs) / 1000));
@@ -139,7 +132,6 @@ export async function GET() {
                 }
             }
 
-            // Get FreeRADIUS version
             try {
                 const { stdout: versionOutput } = await execAsync('freeradius -v 2>/dev/null || radiusd -v 2>/dev/null');
                 const versionMatch = versionOutput.match(/FreeRADIUS Version\s+([\d.]+)/i) ||

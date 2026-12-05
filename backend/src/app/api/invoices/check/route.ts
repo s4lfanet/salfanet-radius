@@ -14,7 +14,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find invoice by payment token
     const invoice = await prisma.invoice.findUnique({
       where: {
         paymentToken: token,

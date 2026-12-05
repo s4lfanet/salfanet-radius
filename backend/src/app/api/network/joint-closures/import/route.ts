@@ -21,7 +21,6 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Parse Excel file
     const workbook = XLSX.read(buffer, { type: 'buffer' });
     const sheetName = workbook.SheetNames[0];
     const worksheet = workbook.Sheets[sheetName];
@@ -37,7 +36,6 @@ export async function POST(request: NextRequest) {
     const errors: string[] = [];
     const imported: any[] = [];
 
-    // Validate JC types
     const validTypes = ['CORE', 'DISTRIBUTION', 'FEEDER'];
     const validCableTypes = ['SM-12C', 'SM-24C', 'SM-48C', 'SM-96C'];
 
@@ -108,7 +106,6 @@ export async function POST(request: NextRequest) {
           longitude = parsedLng;
         }
 
-        // Check for duplicates
         const existing = await prisma.network_joint_closures.findFirst({
           where: { code },
         });
@@ -118,7 +115,6 @@ export async function POST(request: NextRequest) {
           continue;
         }
 
-        // Get other fields with flexible column names
         const address = row.Address || row.address || null;
         const splitterRatio = row['Splitter Ratio'] || row.splitterRatio || row.SplitterRatio || null;
         const status = row.Status || row.status || 'active';

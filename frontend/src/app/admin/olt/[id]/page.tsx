@@ -1024,7 +1024,6 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
     }
   };
 
-  // Build command preview per vendor
   const zteTemplatePreview = serviceTemplate === 'zte_full' ? [
     `interface gpon-onu_${onu.frame}/${onu.slot}/${ponPort}:${onuId}`,
     ...(description ? [`  name ${description}`, `  description ${description}`] : []),
@@ -2084,7 +2083,6 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
     if (urlFilter) setOnuStatusFilter(urlFilter);
   }, [urlFilter]);
 
-  // Fetch available routers for assignment
   useEffect(() => {
     fetch('/api/network/routers')
       .then((r) => r.json())

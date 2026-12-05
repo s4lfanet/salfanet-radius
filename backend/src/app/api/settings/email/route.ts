@@ -81,7 +81,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if settings exist
     const existing = await prisma.emailSettings.findFirst();
 
     const data = {

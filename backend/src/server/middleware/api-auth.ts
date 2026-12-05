@@ -68,7 +68,6 @@ export async function checkPermission(userId: string, permissionKey: string): Pr
     return { authorized: true };
   }
 
-  // Check specific permission
   const hasAccess = await hasPermission(userId, permissionKey);
   
   if (!hasAccess) {

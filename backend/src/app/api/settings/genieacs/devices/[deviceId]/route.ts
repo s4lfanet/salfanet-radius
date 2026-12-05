@@ -32,7 +32,6 @@ export async function DELETE(
     const { host, username, password } = credentials;
     const authHeader = 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64');
 
-    // Delete device from GenieACS
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
     let response: Response;

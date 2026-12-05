@@ -12,7 +12,6 @@ export async function POST(
     if (!auth.authorized) return auth.response;
     const { id } = await params;
 
-    // Get order with vouchers
     const order = await prisma.voucherOrder.findUnique({
       where: { id },
       include: {

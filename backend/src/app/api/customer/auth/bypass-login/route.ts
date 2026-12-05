@@ -46,7 +46,6 @@ export async function POST(request: NextRequest) {
       cleanPhone = '62' + cleanPhone;
     }
 
-    // Find user by phone
     const user = await prisma.pppoeUser.findFirst({
       where: {
         OR: [
@@ -84,7 +83,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create verified session without OTP
     const token = nanoid(64);
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
 

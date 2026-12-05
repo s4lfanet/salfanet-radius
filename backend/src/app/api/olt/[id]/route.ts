@@ -121,7 +121,6 @@ export async function PUT(
       },
     });
 
-    // Update router assignments if provided
     if (routerIds !== undefined && Array.isArray(routerIds)) {
       await prisma.networkOLTRouter.deleteMany({ where: { oltId: id } });
       if (routerIds.length > 0) {

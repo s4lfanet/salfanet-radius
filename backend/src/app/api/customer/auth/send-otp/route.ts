@@ -17,7 +17,6 @@ export async function POST(request: NextRequest) {
     if (error) return error;
     const { phone } = data;
 
-    // Check if OTP is enabled
     const settings = await prisma.whatsapp_reminder_settings.findFirst();
     if (settings && !settings.otpEnabled) {
       return NextResponse.json(
@@ -35,7 +34,6 @@ export async function POST(request: NextRequest) {
       cleanPhone = '62' + cleanPhone;
     }
 
-    // Find user by phone
     const user = await prisma.pppoeUser.findFirst({
       where: {
         OR: [
@@ -77,7 +75,6 @@ export async function POST(request: NextRequest) {
     // OTP expiry (default 5 minutes)
     const otpExpiry = new Date(Date.now() + (settings?.otpExpiry || 5) * 60 * 1000);
 
-    // Save OTP to database
     await prisma.customerSession.create({
       data: {
         userId: user.id,
@@ -103,7 +100,6 @@ export async function POST(request: NextRequest) {
     } catch (whatsappError: any) {
       console.error('WhatsApp send error:', whatsappError);
       
-      // Delete the OTP session if WhatsApp failed
       await prisma.customerSession.deleteMany({
         where: {
           phone: cleanPhone,

@@ -15,7 +15,6 @@ export async function POST() {
         // Wait a moment for service to stop
         await new Promise(resolve => setTimeout(resolve, 1000));
 
-        // Check if it's stopped
         const { stdout: statusOutput } = await execAsync('systemctl is-active freeradius 2>/dev/null || echo inactive');
         const running = statusOutput.trim() === 'active';
 

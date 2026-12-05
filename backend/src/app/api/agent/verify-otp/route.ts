@@ -30,7 +30,6 @@ export async function POST(request: NextRequest) {
       cleanPhone = '62' + cleanPhone;
     }
 
-    // Find OTP session
     const session = await prisma.customerSession.findFirst({
       where: {
         phone: cleanPhone,
@@ -49,7 +48,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if OTP expired
     if (session.otpExpiry && new Date() > session.otpExpiry) {
       return NextResponse.json(
         { error: 'Kode OTP telah kedaluwarsa' },
@@ -87,7 +85,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Update last login timestamp
     await prisma.agent.update({
       where: { id: agent.id },
       data: { lastLogin: new Date() },

@@ -55,7 +55,6 @@ export async function GET() {
           orderBy: { createdAt: 'desc' },
         });
 
-        // Load VPN clients
         const vpnClients = await prisma.vpnClient.findMany({
           select: {
             id: true,
@@ -148,7 +147,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse integers
     const portInt = parseInt(port) || 8728;
 
     // Auto-generate secret if not provided
@@ -195,7 +193,6 @@ export async function POST(request: NextRequest) {
 
         await conn.connect();
       
-        // Get router identity
         const _identity = await conn.write('/system/identity/print');
         
         conn.close();
@@ -207,7 +204,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Save to database
     const router = await prisma.router.create({
       data: {
         id: crypto.randomUUID(),
@@ -471,7 +467,6 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Router ID is required' }, { status: 400 });
     }
 
-    // Get router details before deletion
     const router = await prisma.router.findUnique({
       where: { id },
       select: { id: true, name: true, ipAddress: true },

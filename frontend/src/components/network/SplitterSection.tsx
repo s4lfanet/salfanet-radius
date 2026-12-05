@@ -75,7 +75,6 @@ export default function SplitterSection({
     if (currentConfig) {
       setConfig(currentConfig);
     } else {
-      // Initialize with default ports based on ratio
       const ratioInfo = SPLITTER_RATIOS.find(r => r.value === splitterRatio) || SPLITTER_RATIOS[2];
       const defaultPorts: SplitterPort[] = Array.from({ length: ratioInfo.ports }, (_, i) => ({
         portNumber: i + 1,
@@ -122,7 +121,6 @@ export default function SplitterSection({
   const handleSave = async () => {
     setSaving(true);
     try {
-      // Save to database via API
       const endpoint = deviceType === 'ODC' 
         ? `/api/network/odcs/${deviceId}` 
         : `/api/network/odps/${deviceId}`;

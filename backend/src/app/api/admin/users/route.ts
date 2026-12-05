@@ -9,7 +9,6 @@ import { isSuperAdmin } from '@/server/auth/permissions';
  * GET /api/admin/users - Get all admin users
  */
 export async function GET(_request: NextRequest) {
-  // Check permission
   const authCheck = await requirePermission('users.view');
   if (!authCheck.authorized) return authCheck.response;
 
@@ -65,7 +64,6 @@ export async function GET(_request: NextRequest) {
  * POST /api/admin/users - Create new admin user
  */
 export async function POST(request: NextRequest) {
-  // Check permission
   const authCheck = await requirePermission('users.create');
   if (!authCheck.authorized) return authCheck.response;
 
@@ -73,7 +71,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { username, email, password, name, role, phone, isActive, permissions, areaId, collectorRouterIds } = body;
 
-    // Validate required fields
     if (!username || !password) {
       return NextResponse.json(
         { success: false, error: 'Missing required fields' },
@@ -119,7 +116,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Check if username already exists
     const existing = await prisma.adminUser.findUnique({
       where: { username },
     });
@@ -140,7 +136,6 @@ export async function POST(request: NextRequest) {
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create user with permissions
     const user = await prisma.adminUser.create({
       data: {
         username,
@@ -166,7 +161,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Add custom permissions if provided
     if (permissions && Array.isArray(permissions) && permissions.length > 0) {
       const permissionRecords = await prisma.permission.findMany({
         where: { key: { in: permissions } },

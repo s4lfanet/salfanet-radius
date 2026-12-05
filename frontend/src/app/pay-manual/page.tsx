@@ -97,7 +97,6 @@ function PayManualPageContent() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate file type
     if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
       showError('Format file tidak didukung. Gunakan JPG, PNG, atau WebP');
       return;
@@ -111,7 +110,6 @@ function PayManualPageContent() {
 
     setReceiptImage(file);
 
-    // Create preview
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreview(reader.result as string);

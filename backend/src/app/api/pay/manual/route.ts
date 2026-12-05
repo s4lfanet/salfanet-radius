@@ -32,7 +32,6 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    // Check if invoice is already paid
     if (invoice.status === 'PAID') {
       return NextResponse.json(
         { success: false, error: 'Invoice already paid', isPaid: true },
@@ -40,7 +39,6 @@ export async function GET(request: NextRequest) {
       );
     }
     
-    // Get company bank accounts
     const company = await prisma.company.findFirst();
     let bankAccounts = [];
     
@@ -54,7 +52,6 @@ export async function GET(request: NextRequest) {
       }
     }
     
-    // Check if there's already a pending manual payment
     const pendingPayment = await prisma.manualPayment.findFirst({
       where: {
         invoiceId: invoice.id,

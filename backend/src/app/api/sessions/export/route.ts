@@ -35,7 +35,6 @@ export async function GET(req: NextRequest) {
         orderBy: { acctstarttime: 'desc' }
       });
 
-      // Get router info
       const routers = await prisma.router.findMany();
       const routerMap = new Map(routers.map(r => [r.nasname, r.name]));
 
@@ -61,7 +60,6 @@ export async function GET(req: NextRequest) {
       };
 
     } else {
-      // Fetch session history from radacct
       const where: any = {};
       
       if (username) {
@@ -85,7 +83,6 @@ export async function GET(req: NextRequest) {
         take: 10000 // Limit for performance
       });
 
-      // Get router info
       const routers = await prisma.router.findMany();
       const routerMap = new Map(routers.map(r => [r.nasname, r.name]));
 

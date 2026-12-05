@@ -12,7 +12,6 @@ export async function POST(
   try {
     const { id } = await params;
 
-    // Get router + VPN client info
     const router = await prisma.router.findUnique({
       where: { id },
       include: { vpnClient: { include: { vpnServer: true } } },

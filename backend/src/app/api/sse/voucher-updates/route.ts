@@ -16,10 +16,8 @@ export async function GET(req: NextRequest) {
 
   const stream = new ReadableStream({
     start(controller) {
-      // Add client to SSE manager
       sseManager.addClient('voucher-updates', controller)
 
-      // Send initial connection event
       const connectMessage = encoder.encode(
         `event: connected\ndata: ${JSON.stringify({ 
           timestamp: new Date().toISOString(),
@@ -28,7 +26,6 @@ export async function GET(req: NextRequest) {
       )
       controller.enqueue(connectMessage)
 
-      // Handle client disconnect
       req.signal.addEventListener('abort', () => {
         sseManager.removeClient('voucher-updates', controller)
         try {

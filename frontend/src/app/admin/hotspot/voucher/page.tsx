@@ -155,7 +155,6 @@ export default function HotspotVoucherPage() {
     }
   }, [voucherData])
 
-  // Set default template when templates load
   useEffect(() => {
     if (templatesData) {
       const def = templatesData.find((t: VoucherTemplate) => t.isDefault)
@@ -216,7 +215,6 @@ export default function HotspotVoucherPage() {
     }
   }
 
-  // Calculate time left in UTC
   const timeLeft = (expiresAt: Date | string | null) => {
     if (!expiresAt) return '-'
     try {

@@ -45,7 +45,6 @@ export async function GET(request: NextRequest) {
         );
       }
 
-      // Get all ODPs with their assignments
       const odps = await prisma.networkODP.findMany({
         include: {
           odc: true,
@@ -55,7 +54,6 @@ export async function GET(request: NextRequest) {
         },
       });
 
-      // Calculate distance and sort by nearest
       const odpsWithDistance = odps
         .map((odp) => {
           const distance = calculateDistance(
@@ -65,7 +63,6 @@ export async function GET(request: NextRequest) {
             odp.longitude
           );
 
-          // Get available ports
           const assignedPorts = odp.customers.map((c) => c.portNumber);
           const availablePorts = Array.from(
             { length: odp.portCount },
@@ -156,7 +153,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if customer exists and has GPS coordinates
     const customer = await prisma.pppoeUser.findUnique({
       where: { id: customerId },
       select: { latitude: true, longitude: true },
@@ -169,7 +165,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if ODP exists
     const odp = await prisma.networkODP.findUnique({
       where: { id: odpId },
       include: { customers: true },
@@ -179,7 +174,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'ODP not found' }, { status: 404 });
     }
 
-    // Check if port is available
     const portUsed = odp.customers.some((c) => c.portNumber === portNumber);
     if (portUsed) {
       return NextResponse.json(
@@ -188,7 +182,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if port number is valid
     if (portNumber < 1 || portNumber > odp.portCount) {
       return NextResponse.json(
         { error: `Port number must be between 1 and ${odp.portCount}` },
@@ -196,7 +189,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if customer is already assigned
     const existingAssignment = await prisma.odpCustomerAssignment.findUnique({
       where: { customerId },
     });
@@ -208,7 +200,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Calculate distance
     let distance = null;
     if (customer.latitude && customer.longitude) {
       distance = calculateDistance(
@@ -219,7 +210,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create assignment
     const assignment = await prisma.odpCustomerAssignment.create({
       data: {
         id: nanoid(),
@@ -276,7 +266,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Get existing assignment
     const existingAssignment = await prisma.odpCustomerAssignment.findUnique({
       where: { id },
       include: { customer: true, odp: true },
@@ -314,7 +303,6 @@ export async function PUT(request: NextRequest) {
         );
       }
 
-      // Validate port number
       if (targetPort < 1 || targetPort > odp.portCount) {
         return NextResponse.json(
           { error: `Port number must be between 1 and ${odp.portCount}` },
@@ -323,7 +311,6 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    // Calculate new distance if ODP changed
     let distance = existingAssignment.distance;
     if (odpId && odpId !== existingAssignment.odpId) {
       const odp = await prisma.networkODP.findUnique({
@@ -344,7 +331,6 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    // Update assignment
     const updatedAssignment = await prisma.odpCustomerAssignment.update({
       where: { id },
       data: {

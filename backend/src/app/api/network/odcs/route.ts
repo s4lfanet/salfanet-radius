@@ -56,7 +56,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if OLT exists
     const olt = await prisma.networkOLT.findUnique({
       where: { id: oltId },
     });
@@ -68,7 +67,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create ODC
     const odc = await prisma.networkODC.create({
       data: {
         id: nanoid(),
@@ -117,7 +115,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Check if ODC exists
     const existingOdc = await prisma.networkODC.findUnique({
       where: { id },
     });
@@ -129,7 +126,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Update ODC
     const odc = await prisma.networkODC.update({
       where: { id },
       data: {
@@ -191,7 +187,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Check if ODC exists
     const existingOdc = await prisma.networkODC.findUnique({
       where: { id },
       include: {
@@ -210,7 +205,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Check if ODC has ODPs
     if (existingOdc._count.odps > 0) {
       return NextResponse.json(
         {
@@ -221,7 +215,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Delete ODC
     await prisma.networkODC.delete({
       where: { id },
     });

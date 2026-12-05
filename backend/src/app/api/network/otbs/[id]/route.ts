@@ -133,7 +133,6 @@ export async function PUT(
       totalSpliceCapacity,
     } = body;
 
-    // Check if OTB exists
     const existing = await prisma.network_otbs.findUnique({
       where: { id },
     });
@@ -142,7 +141,6 @@ export async function PUT(
       return NextResponse.json({ error: 'OTB not found' }, { status: 404 });
     }
 
-    // Check if code is being changed and already exists
     if (code && code !== existing.code) {
       const codeExists = await prisma.network_otbs.findUnique({
         where: { code },
@@ -155,7 +153,6 @@ export async function PUT(
       }
     }
 
-    // Validate portCount if provided
     if (portCount) {
       const validPortCounts = [12, 24, 48, 96, 144, 288, 576];
       if (!validPortCounts.includes(portCount)) {
@@ -226,7 +223,6 @@ export async function DELETE(
     if (!authCheck.authorized) return authCheck.response;
 
     const { id } = await params;
-    // Check if OTB exists
     const otb = await prisma.network_otbs.findUnique({
       where: { id },
       include: {
@@ -240,7 +236,6 @@ export async function DELETE(
       return NextResponse.json({ message: 'OTB deleted successfully' });
     }
 
-    // Check if OTB has connected ODCs
     if (otb.odcs && otb.odcs.length > 0) {
       return NextResponse.json(
         {

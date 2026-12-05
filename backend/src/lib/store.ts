@@ -37,7 +37,6 @@ export const useAppStore = create<AppState>()(
       },
       setLocale: () => {},
       setCompany: (company) => {
-        // Update timezone lib when company timezone changes
         if (company.timezone) {
           setCurrentTimezone(company.timezone);
         }

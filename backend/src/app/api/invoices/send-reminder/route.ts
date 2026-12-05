@@ -26,7 +26,6 @@ export async function POST(request: NextRequest) {
       }, { status: 400 })
     }
 
-    // Get invoice with user details
     const invoice = await prisma.invoice.findUnique({
       where: { id: invoiceId },
       include: {
@@ -46,7 +45,6 @@ export async function POST(request: NextRequest) {
       }, { status: 404 })
     }
 
-    // Get company info
     const company = await prisma.company.findFirst()
 
     if (!company) {
@@ -70,7 +68,6 @@ export async function POST(request: NextRequest) {
     const now = new Date()
     const isOverdue = invoice.status === 'OVERDUE' || dueDate < now
 
-    // Calculate days overdue if applicable
     let daysOverdue = 0
     if (isOverdue) {
       const diffTime = now.getTime() - dueDate.getTime()
@@ -111,11 +108,9 @@ export async function POST(request: NextRequest) {
     let hasSuccess = false
     const errors: string[] = []
 
-    // Send WhatsApp reminder
     if (channel === 'whatsapp' || channel === 'both') {
       if (invoice.customerPhone) {
         try {
-          // Check if WhatsApp provider is available
           const activeProviders = await prisma.whatsapp_providers.findMany({
             where: { isActive: true },
           })
@@ -148,7 +143,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Send Email reminder
     if (channel === 'email' || channel === 'both') {
       const customerEmail = invoice.customerEmail || invoice.user?.email
 

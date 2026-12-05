@@ -39,7 +39,6 @@ export async function GET() {
       orderBy: { createdAt: 'desc' },
     });
 
-    // Calculate statistics for each agent based on vouchers
     const agentsWithStats = agents.map((agent) => {
       // Use company timezone for month calculation (UTC stored in DB)
       const now = nowWIB();
@@ -127,7 +126,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if phone already exists
     const existing = await prisma.agent.findUnique({
       where: { phone },
     });
@@ -150,7 +148,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Send WhatsApp notification with agent portal link
     try {
       const company = await prisma.company.findFirst();
       const baseUrl = company?.baseUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
@@ -210,7 +207,6 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Agent ID is required' }, { status: 400 });
     }
 
-    // Check if agent exists
     const existing = await prisma.agent.findUnique({
       where: { id },
     });

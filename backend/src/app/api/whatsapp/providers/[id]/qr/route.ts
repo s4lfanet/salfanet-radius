@@ -43,7 +43,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
           const mpwaData = mpwaRes.data;
           
-          // Check if MPWA returned an error
           if (mpwaData.status === false || mpwaData.error) {
             const errorMsg = mpwaData.msg || mpwaData.message || mpwaData.error || 'Unknown MPWA error';
             return NextResponse.json(
@@ -52,7 +51,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
             );
           }
 
-          // Return the full response so UI can check status
           return NextResponse.json(mpwaData);
 
         case 'waha':
@@ -67,14 +65,12 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
               responseType: 'arraybuffer',
             });
 
-            // Return image
             return new NextResponse(wahaRes.data, {
               headers: {
                 'Content-Type': 'image/png',
               },
             });
           } catch (wahaError: any) {
-            // Handle WAHA specific errors
             if (wahaError.response?.status === 422) {
               const errorData = wahaError.response?.data;
               let message = 'Session tidak dalam status SCAN_QR_CODE.';
@@ -112,13 +108,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
           
           // GOWA response format: { code: "SUCCESS", message: "...", results: { qr_link: "..." } }
           if (gowaData.code === 'SUCCESS' && gowaData.results?.qr_link) {
-            // Fetch the actual QR image from the link
             const qrImageRes = await axios.get(gowaData.results.qr_link, {
               headers: gowaHeaders,
               responseType: 'arraybuffer'
             });
             
-            // Return image like WAHA
             return new NextResponse(qrImageRes.data, {
               headers: {
                 'Content-Type': 'image/png',

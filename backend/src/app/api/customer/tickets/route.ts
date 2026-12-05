@@ -33,7 +33,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get customer info so we can match tickets
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
       select: {
@@ -129,7 +128,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse coordinates
     const lat = latitude ? parseFloat(latitude) : null;
     const lng = longitude ? parseFloat(longitude) : null;
 

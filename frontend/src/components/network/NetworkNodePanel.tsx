@@ -339,7 +339,6 @@ export default function NetworkNodePanel({ entity, onClose, onDeleted, onUpdated
   const [olts, setOlts] = useState<DropdownEntity[]>([]);
   const [odcs, setOdcs] = useState<DropdownEntity[]>([]);
 
-  // Load detail when entity changes
   useEffect(() => {
     if (!entity || entity.type === 'CUSTOMER') {
       setDetail(null);
@@ -366,7 +365,6 @@ export default function NetworkNodePanel({ entity, onClose, onDeleted, onUpdated
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entity?.id, entity?.type]);
 
-  // Load OLTs and ODCs for dropdowns
   useEffect(() => {
     if (!entity || entity.type === 'CUSTOMER') return;
     if (entity.type === 'ODC' || entity.type === 'ODP') {

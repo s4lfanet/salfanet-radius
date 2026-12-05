@@ -308,7 +308,6 @@ export default function SplicePointsSection({
     return acc;
   }, {} as Record<number, SplicePoint[]>);
 
-  // Calculate stats
   const stats = {
     total: splicePoints.length,
     avgLoss: splicePoints.filter(s => s.insertionLoss != null).length > 0

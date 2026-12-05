@@ -20,7 +20,6 @@ export async function GET() {
 
     const company = await prisma.company.findFirst();
 
-    // Check cloudflared installed
     let cloudflaredInstalled = false;
     let cloudflaredVersion = '';
     try {
@@ -31,7 +30,6 @@ export async function GET() {
       cloudflaredInstalled = false;
     }
 
-    // Check service status
     let serviceStatus: 'active' | 'inactive' | 'failed' | 'not-installed' = 'not-installed';
     let serviceEnabled = false;
     let connections = 0;
@@ -87,7 +85,6 @@ export async function GET() {
       }
     }
 
-    // Check nginx port
     let nginxPort = '';
     try {
       const { stdout } = await execAsync("grep -m1 'listen ' /etc/nginx/sites-available/salfanet 2>/dev/null || grep -m1 'listen ' /etc/nginx/sites-enabled/default 2>/dev/null");
@@ -179,7 +176,6 @@ export async function POST(req: NextRequest) {
           }
         }
 
-        // Save tunnel token if provided
         if (tunnelToken && typeof tunnelToken === 'string' && tunnelToken.trim()) {
           try {
             await mkdir('/etc/cloudflared', { recursive: true });

@@ -12,7 +12,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,

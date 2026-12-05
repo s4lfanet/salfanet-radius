@@ -14,7 +14,6 @@ export async function GET(
 
     const { id } = await params;
 
-    // Get backup info from database
     const backup = await prisma.backupHistory.findUnique({
       where: { id },
     });
@@ -28,7 +27,6 @@ export async function GET(
     // Read file
     const fileBuffer = await readFile(backup.filepath);
 
-    // Return file as download
     return new NextResponse(fileBuffer, {
       headers: {
         'Content-Type': 'application/sql',

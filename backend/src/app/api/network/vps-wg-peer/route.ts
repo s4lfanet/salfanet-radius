@@ -310,7 +310,6 @@ export async function GET() {
   // NOTE: syncPeersToDB dihapus — vpnClient hanya dibuat via tombol Tambah VPN Client,
   // bukan otomatis saat page load.
 
-  // Parse live peers from `wg show`
   let peers: Array<{ publicKey: string; name?: string; endpoint?: string; allowedIps?: string; lastHandshake?: string; transfer?: string }> = []
   try {
     const { stdout } = await exec(`wg show ${WG_IFACE} dump`)
@@ -531,7 +530,6 @@ export async function PATCH(req: NextRequest) {
   if (newGateway && IP_RE.test(newGateway)) {
     const newBase = newGateway.split('.').slice(0, 3).join('.')
     const newSubnet = `${newBase}.0/24`
-    // Update subnet in info file
     info.subnet = newSubnet
     // Update [Interface] Address in wg0.conf + ensure PostUp/PostDown include RADIUS INPUT rules
     try {

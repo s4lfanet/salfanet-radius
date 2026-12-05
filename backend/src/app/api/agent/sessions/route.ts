@@ -56,7 +56,6 @@ export async function GET(request: NextRequest) {
 
     const { searchParams: _searchParams } = new URL(request.url);
 
-    // Get all vouchers for this agent
     const vouchers = await prisma.hotspotVoucher.findMany({
       where: {
         agentId,
@@ -89,7 +88,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ sessions: [] });
     }
 
-    // Get active sessions for these vouchers from radacct
     const sessions = await prisma.radacct.findMany({
       where: {
         username: { in: voucherCodes },

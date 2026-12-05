@@ -115,7 +115,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Update all configs in transaction
     await prisma.$transaction(
       configs.map((config: any) => {
         const updateData: any = {};
@@ -157,7 +156,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Delete all configs for this type
     await prisma.parameterDisplayConfig.deleteMany({
       where: { configType: configType as any }
     });

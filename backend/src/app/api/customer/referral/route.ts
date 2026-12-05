@@ -26,7 +26,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid or expired token' }, { status: 401 });
     }
 
-    // Get user with referral data
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
       select: {
@@ -44,7 +43,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 });
     }
 
-    // Get referral settings
     const company = await prisma.company.findFirst({
       select: {
         referralEnabled: true,
@@ -57,7 +55,6 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    // Get referral stats
     const [totalReferred, totalRewards, pendingRewards] = await Promise.all([
       prisma.pppoeUser.count({ where: { referredById: user.id } }),
       prisma.referralReward.aggregate({
@@ -72,7 +69,6 @@ export async function GET(request: NextRequest) {
       }),
     ]);
 
-    // Get recent referrals
     const recentReferrals = await prisma.pppoeUser.findMany({
       where: { referredById: user.id },
       select: {
@@ -131,7 +127,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid or expired token' }, { status: 401 });
     }
 
-    // Check if referral system is enabled
     const company = await prisma.company.findFirst({
       select: { referralEnabled: true, baseUrl: true },
     });
@@ -171,7 +166,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Gagal membuat kode Ajak Teman' }, { status: 500 });
     }
 
-    // Update user with referral code
     const updated = await prisma.pppoeUser.update({
       where: { id: session.userId },
       data: { referralCode: code },

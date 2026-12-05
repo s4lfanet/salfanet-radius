@@ -68,7 +68,6 @@ export async function GET(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Get router info
     const router = await prisma.router.findUnique({
       where: { id: routerId },
     });
@@ -88,12 +87,10 @@ export async function GET(request: NextRequest) {
     api = new RouterOSAPI({ host: apiHost, port: apiPort, user: router.username || '', password: router.password || '', timeout: 10 });
     await api.connect();
 
-    // Get PPPoE secrets
     const secrets = await api.write('/ppp/secret/print') as MikrotikPPPoESecret[];
 
     await api.close();
 
-    // Get existing users from database
     const existingUsers = await prisma.pppoeUser.findMany({
       select: { username: true },
     });
@@ -163,7 +160,6 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Get router info
     const router = await prisma.router.findUnique({
       where: { id: routerId },
     });
@@ -175,7 +171,6 @@ export async function POST(request: NextRequest) {
       }, { status: 404 });
     }
 
-    // Get profile info
     const profile = await prisma.pppoeProfile.findUnique({
       where: { id: profileId },
     });
@@ -195,7 +190,6 @@ export async function POST(request: NextRequest) {
     api = new RouterOSAPI({ host: apiHost2, port: apiPort2, user: router.username || '', password: router.password || '', timeout: 10 });
     await api.connect();
 
-    // Get PPPoE secrets
     const secrets = await api.write('/ppp/secret/print') as MikrotikPPPoESecret[];
 
     await api.close();
@@ -205,7 +199,6 @@ export async function POST(request: NextRequest) {
       ? secrets.filter(s => selectedUsernames.includes(s.name))
       : secrets;
 
-    // Get existing users from database
     const existingUsers = await prisma.pppoeUser.findMany({
       select: { username: true },
     });
@@ -225,7 +218,6 @@ export async function POST(request: NextRequest) {
       errors: [],
     };
 
-    // Calculate expiry date based on profile validity
     const calculateExpiry = () => {
       const now = nowWIB();
       if (profile.validityUnit === 'MONTHS') {
@@ -259,7 +251,6 @@ export async function POST(request: NextRequest) {
       }
 
       try {
-        // Create user in database
         const userId = crypto.randomUUID();
         const expiredAt = calculateExpiry();
         const customerId = await generateCustomerId();
@@ -336,7 +327,6 @@ export async function POST(request: NextRequest) {
               });
             }
 
-            // Update syncedToRadius flag + lastSyncAt
             await prisma.pppoeUser.update({
               where: { id: userId },
               data: { syncedToRadius: true, lastSyncAt: new Date() },

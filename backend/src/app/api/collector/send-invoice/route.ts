@@ -88,7 +88,6 @@ Terima kasih atas pembayaran Anda.
 ${companyName}
 Telp: ${companyPhone}`;
 
-    // Check if WhatsApp provider is available
     const activeProviders = await prisma.whatsapp_providers.findMany({
       where: { isActive: true },
     });

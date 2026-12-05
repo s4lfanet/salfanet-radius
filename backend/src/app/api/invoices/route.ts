@@ -43,7 +43,6 @@ export async function DELETE(request: NextRequest) {
         await prisma.invoice.findMany({ where: { id: { in: idList } }, select: { invoiceNumber: true } })
       ).map((i) => i.invoiceNumber);
 
-      // Delete related records first
       await prisma.payment.deleteMany({ where: { invoiceId: { in: idList } } });
       await prisma.manualPayment.deleteMany({ where: { invoiceId: { in: idList } } });
       await prisma.paymentProof.deleteMany({ where: { invoiceId: { in: idList } } });
@@ -67,7 +66,6 @@ export async function DELETE(request: NextRequest) {
     const existingInvoice = await prisma.invoice.findUnique({ where: { id } });
     if (!existingInvoice) return notFound('Invoice');
 
-    // Delete related records first
     await prisma.payment.deleteMany({ where: { invoiceId: id } });
     await prisma.manualPayment.deleteMany({ where: { invoiceId: id } });
     await prisma.paymentProof.deleteMany({ where: { invoiceId: id } });
@@ -279,7 +277,6 @@ export async function PUT(request: NextRequest) {
       return badRequest('Metode bayar harus cash atau transfer');
     }
 
-    // Get existing invoice with user and profile
     const existingInvoice = await prisma.invoice.findUnique({
       where: { id },
       include: {
@@ -451,7 +448,6 @@ export async function PUT(request: NextRequest) {
           });
 
           if (pppoeCategory) {
-            // Check if transaction already exists
             const existingTransaction = await prisma.transaction.findFirst({
               where: { reference: `INV-${existingInvoice.invoiceNumber}` },
             });

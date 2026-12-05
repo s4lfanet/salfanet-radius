@@ -149,7 +149,6 @@ export default function CustomerInvoicesPage() {
     if (!token) { router.push('/customer/login'); return; }
     currentPage.current = 1;
     fetchInvoices(1, statusFilter);
-    // Load admin bank accounts for manual payment
     fetch('/api/company/info')
       .then(r => r.json())
       .then(d => { if (d.success && Array.isArray(d.data?.bankAccounts)) setAdminBankAccounts(d.data.bankAccounts); })

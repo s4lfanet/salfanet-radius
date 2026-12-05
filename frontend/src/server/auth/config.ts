@@ -102,7 +102,6 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, user }) {
-      // Add user data to token on sign in
       if (user) {
         token.id = user.id;
         token.username = user.username;
@@ -111,7 +110,6 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      // Add user data to session
       if (token && session.user) {
         session.user.id = token.id;
         session.user.username = token.username;
@@ -147,7 +145,6 @@ export async function verifyAuth(request: NextRequest | Request) {
   try {
     const nextRequest = request as NextRequest;
 
-    // Check NextAuth JWT token from cookies
     const token = await getToken({
       req: nextRequest,
       secret: NEXTAUTH_SECRET

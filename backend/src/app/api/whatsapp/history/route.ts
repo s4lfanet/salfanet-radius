@@ -16,7 +16,6 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit;
 
-    // Build where clause
     const where: any = {};
 
     if (status !== 'all') {
@@ -30,10 +29,8 @@ export async function GET(request: NextRequest) {
       ];
     }
 
-    // Get total count
     const total = await prisma.whatsapp_history.count({ where });
 
-    // Get history records
     const history = await prisma.whatsapp_history.findMany({
       where,
       orderBy: { sentAt: 'desc' },

@@ -62,7 +62,6 @@ export class WhatsAppService {
     // Clean phone number - ensure it starts with country code (62 for Indonesia)
     let cleanPhone = phone.replace(/[^0-9]/g, '');
     
-    // Add 62 prefix if starts with 0
     if (cleanPhone.startsWith('0')) {
       cleanPhone = '62' + cleanPhone.substring(1);
     }
@@ -405,7 +404,6 @@ export class WhatsAppService {
         }
       }
 
-      // Send message
       const response = await fetch(`${provider.apiUrl}/api/sendText`, {
         method: 'POST',
         headers: {

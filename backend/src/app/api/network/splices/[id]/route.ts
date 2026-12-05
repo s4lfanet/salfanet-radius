@@ -75,7 +75,6 @@ export async function DELETE(
 
     const { id } = await params;
 
-    // Get the splice point first
     const splice = await prisma.splice_points.findUnique({
       where: { id },
       include: {
@@ -90,7 +89,6 @@ export async function DELETE(
 
     // Use transaction to delete splice and release cores
     await prisma.$transaction(async (tx) => {
-      // Delete the splice point
       await tx.splice_points.delete({
         where: { id },
       });
@@ -108,7 +106,6 @@ export async function DELETE(
           },
         });
 
-        // Add history record
         await tx.core_assignment_history.create({
           data: {
             id: `cah-${Date.now()}-${Math.random().toString(36).substring(7)}`,
@@ -135,7 +132,6 @@ export async function DELETE(
           },
         });
 
-        // Add history record
         await tx.core_assignment_history.create({
           data: {
             id: `cah-${Date.now()}-${Math.random().toString(36).substring(7)}`,

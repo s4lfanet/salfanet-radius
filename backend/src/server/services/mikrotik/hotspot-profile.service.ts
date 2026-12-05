@@ -210,7 +210,6 @@ export async function manageHotspotProfile(
     const macCookieTimeout = sessionTimeout
     const onLoginScript = generateOnLoginScript(validity, params.costPrice, params.sellingPrice)
 
-    // Get existing profiles
     const allProfiles = await safeWrite('/ip/hotspot/user/profile/print')
     const existing = allProfiles.find((p) => p.name === params.name)
 
@@ -254,7 +253,6 @@ export async function manageHotspotProfile(
               await menu('/ip/hotspot/cookie/remove', [`=.id=${cookie['.id']}`])
             }
           } catch { /* ignore */ }
-          // Remove user
           await menu('/ip/hotspot/user/remove', [`=.id=${uid}`])
           // Remove scheduler — fetch all and filter in JS
           try {
@@ -267,7 +265,6 @@ export async function manageHotspotProfile(
         }
       }
 
-      // Remove the profile
       await menu('/ip/hotspot/user/profile/remove', [`=.id=${id}`])
       return {
         success: true,
@@ -279,7 +276,6 @@ export async function manageHotspotProfile(
       }
     }
 
-    // Build profile data
     const profileData: string[] = [
       `=name=${params.name}`,
       `=rate-limit=${params.speed}`,
@@ -296,7 +292,6 @@ export async function manageHotspotProfile(
 
     if (action === 'create' || action === 'sync') {
       if (existing) {
-        // Update existing profile
         const id = existing['.id'] || existing.id
         // Clear on-login first to avoid script conflicts
         try {
@@ -327,7 +322,6 @@ export async function manageHotspotProfile(
           message: 'Updated existing profile',
         }
       } else {
-        // Create new profile
         await menu('/ip/hotspot/user/profile/add', profileData)
         return {
           success: true,

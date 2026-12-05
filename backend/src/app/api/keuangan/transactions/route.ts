@@ -149,7 +149,6 @@ export async function POST(request: NextRequest) {
     }
     const actor = authCheck.session?.user as { username?: string; name?: string } | undefined;
 
-    // Create transaction
     const transaction = await prisma.transaction.create({
       data: {
         id: nanoid(),

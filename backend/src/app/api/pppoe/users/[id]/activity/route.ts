@@ -15,7 +15,6 @@ export async function GET(
     const type = searchParams.get('type') || 'sessions';
     const limit = parseInt(searchParams.get('limit') || '20');
 
-    // Get user to verify and get username
     const user = await prisma.pppoeUser.findUnique({
       where: { id },
       select: { username: true },
@@ -29,7 +28,6 @@ export async function GET(
     }
 
     if (type === 'sessions') {
-      // Get session history from radacct
       const sessions = await prisma.radacct.findMany({
         where: {
           username: user.username,
@@ -95,7 +93,6 @@ export async function GET(
         data: formattedSessions,
       });
     } else if (type === 'auth') {
-      // Get auth logs from radpostauth
       const authLogs = await prisma.radpostauth.findMany({
         where: {
           username: user.username,
@@ -123,7 +120,6 @@ export async function GET(
         })),
       });
     } else if (type === 'invoices') {
-      // Get user invoices
       const invoices = await prisma.invoice.findMany({
         where: {
           userId: id,

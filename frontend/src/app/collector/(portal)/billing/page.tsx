@@ -171,7 +171,6 @@ export default function CollectorBillingPage() {
         setBtPrinter(printer);
         setBtConnected(true);
 
-        // Fetch invoice data and print
         const res = await fetch(`/api/invoices/${invoiceId}/pdf`, { credentials: 'include' });
         const data = await res.json();
         if (!data.success || !data.data) {

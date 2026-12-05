@@ -10,7 +10,6 @@ export async function GET(_request: NextRequest) {
   const authCheck = await requirePermission('settings.view');
   if (!authCheck.authorized) return authCheck.response;
   try {
-    // Get FreeRADIUS service status
     const { stdout } = await execAsync('systemctl status freeradius');
     
     // Parse uptime from output
@@ -20,7 +19,6 @@ export async function GET(_request: NextRequest) {
     
     let uptime = 'Unknown';
     if (uptimeMatch && uptimeMatch[2]) {
-      // Parse the "ago" part directly
       const agoText = uptimeMatch[2].trim();
       
       // Could be "43s", "5min 43s", "2h 30min", "3 days 2h", etc.

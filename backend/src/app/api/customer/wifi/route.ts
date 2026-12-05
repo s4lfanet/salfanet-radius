@@ -13,7 +13,6 @@ async function verifyCustomerToken(request: NextRequest) {
       return null;
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -77,7 +76,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -140,7 +138,6 @@ export async function GET(request: NextRequest) {
           }
         }
         if (value !== undefined && value !== null) {
-          // Handle GenieACS _value structure
           if (typeof value === 'object' && '_value' in value) {
             value = value._value;
           }
@@ -325,7 +322,6 @@ function extractDeviceInfo(device: any) {
             let ipAddress = safeString(dev.AssociatedDeviceIPAddress);
             if (ipAddress === '-') ipAddress = safeString(dev.IPAddress);
             
-            // Check if already added
             const existing = connectedHosts.find(h => h.macAddress.toLowerCase() === macAddress.toLowerCase());
             if (!existing) {
               connectedHosts.push({
@@ -578,7 +574,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -591,7 +586,6 @@ export async function POST(request: NextRequest) {
     const authHeader = Buffer.from(`${gusername}:${gpassword}`).toString('base64');
 
     // STEP 1: Verify device exists and belongs to this customer
-    // Fetch device by _id to get full device object
     const deviceQuery = encodeURIComponent(JSON.stringify({ _id: deviceId }));
     const deviceUrl = `${host}/devices?query=${deviceQuery}`;
     
@@ -670,7 +664,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Build parameter path
     const isTr181 = !device?.InternetGatewayDevice && !!device?.Device?.WiFi;
     const basePath = isTr181 ? `Device.WiFi.SSID.${wlanIndex}` : `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
     const accessPoint = isTr181 ? tr181AccessPointOf(device, Number(wlanIndex)) : null;
@@ -756,7 +749,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Send refresh task
     try {
       const refreshTask = {
         name: 'refreshObject',

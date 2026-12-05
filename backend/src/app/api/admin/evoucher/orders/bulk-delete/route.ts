@@ -17,7 +17,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Delete vouchers associated with orders first
     await prisma.hotspotVoucher.deleteMany({
       where: {
         orderId: {
@@ -26,7 +25,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Delete orders
     const result = await prisma.voucherOrder.deleteMany({
       where: {
         id: {

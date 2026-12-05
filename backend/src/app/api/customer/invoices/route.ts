@@ -12,7 +12,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -28,14 +27,12 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get query parameters
     const { searchParams } = new URL(request.url);
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '10');
     const status = searchParams.get('status'); // paid, unpaid, overdue
     const skip = (page - 1) * limit;
 
-    // Build where clause
     const where: any = {
       userId: session.userId,
     };
@@ -51,7 +48,6 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // Get user invoices
     const invoices = await prisma.invoice.findMany({
       where,
       orderBy: {

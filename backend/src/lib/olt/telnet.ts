@@ -119,7 +119,6 @@ export async function executeMultipleCommands(
   const scriptPath = join('/tmp', `telnet-multi-${Date.now()}-${Math.random().toString(36).slice(2)}.exp`);
   const sendEnd = options.sendEnd ?? true;
 
-  // Build the commands section of the expect script
   const cmdLines = commands.map((cmd, index) => {
     const escaped = escapeExpectString(cmd);
     const confirm = options.answerConfirm ? '\n  -re {[Cc]onfirm.*[Yy]es} { send "yes\\r"; exp_continue }' : '';

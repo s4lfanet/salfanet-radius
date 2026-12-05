@@ -16,7 +16,6 @@ export async function syncProfileToRadius(profileId: string) {
 
     const groupName = profile.groupProfile || `hs-${profile.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`
 
-    // Delete existing entries for this group
     await prisma.radgroupreply.deleteMany({
       where: { groupname: groupName }
     })
@@ -136,7 +135,6 @@ export async function syncVoucherToRadius(
     }
 
     // 3. Create radgroupreply entries for this unique group
-    // Delete old entries first
     await prisma.radgroupreply.deleteMany({
       where: { groupname: uniqueGroupName }
     })
@@ -212,7 +210,6 @@ export async function syncVoucherToRadius(
  */
 export async function removeVoucherFromRadius(code: string) {
   try {
-    // Get voucher to find group name
     const voucher = await prisma.hotspotVoucher.findUnique({
       where: { code },
       include: { profile: true }
@@ -222,18 +219,15 @@ export async function removeVoucherFromRadius(code: string) {
       const profileName = voucher.profile.name.toLowerCase().replace(/[^a-z0-9]/g, '')
       const uniqueGroupName = `hotspot-${profileName}-${code}`
       
-      // Remove from radgroupreply
       await prisma.radgroupreply.deleteMany({
         where: { groupname: uniqueGroupName }
       })
     }
 
-    // Remove from radcheck
     await prisma.radcheck.deleteMany({
       where: { username: code }
     })
 
-    // Remove from radusergroup
     await prisma.radusergroup.deleteMany({
       where: { username: code }
     })
@@ -324,7 +318,6 @@ export async function syncVoucherStatusFromRadius(): Promise<{
       if (!voucher.firstLoginAt) {
         updateData.firstLoginAt = sessionStart;
 
-        // Calculate expiresAt based on profile validity
         if (!voucher.expiresAt) {
           const { validityValue, validityUnit } = voucher.profile;
           let intervalMs = 0;
@@ -340,7 +333,6 @@ export async function syncVoucherStatusFromRadius(): Promise<{
         }
       }
 
-      // Set status to ACTIVE
       if (voucher.status !== 'ACTIVE') {
         updateData.status = 'ACTIVE';
         activated++;

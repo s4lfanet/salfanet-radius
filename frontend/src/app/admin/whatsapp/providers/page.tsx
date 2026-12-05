@@ -330,7 +330,6 @@ export default function WhatsAppProvidersPage() {
           stopQrPolling();
           setQrConnected(true);
           setQrImage(null);
-          // Update the status in the list immediately
           setProviderStatuses(prev => ({ ...prev, [provider.id]: data }));
         }
       } catch {

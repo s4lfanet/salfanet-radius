@@ -22,7 +22,6 @@ export async function GET(request: Request) {
     
     const skip = (page - 1) * limit;
     
-    // Build where clause
     const where: any = {};
     if (gateway) where.gateway = gateway;
     if (orderId) where.orderId = { contains: orderId };

@@ -73,7 +73,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Pelanggan ini bukan di area atau router Anda' }, { status: 403 });
     }
 
-    // Check no existing active promise
     const existingActive = await prisma.paymentPromise.findFirst({
       where: { pppoeUserId: userId, status: 'active' },
     });
@@ -84,7 +83,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Validate invoiceId if provided
     if (invoiceId) {
       const invoice = await prisma.invoice.findUnique({ where: { id: invoiceId } });
       if (!invoice || invoice.userId !== userId) {

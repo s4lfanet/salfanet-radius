@@ -48,7 +48,6 @@ export async function GET(req: NextRequest) {
       else if (inv.paymentMethod !== 'discount') byDate[d].transfer_amount += inv.amount;
     }
 
-    // Get confirmations for the range
     const confirmations = await prisma.collectorSettlementConfirmation.findMany({
       where: {
         collectorId: collector.id,

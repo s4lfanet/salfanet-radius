@@ -11,7 +11,6 @@ export async function POST(
     if (!auth.authorized) return auth.response;
     const { id } = await params;
 
-    // Get registration
     const registration = await prisma.registrationRequest.findUnique({
       where: { id },
       include: {

@@ -21,7 +21,6 @@ export async function POST(request: NextRequest) {
     const agentId = auth.agentId;
     const { amount, gateway, paymentMethod: selectedPaymentMethod } = parsed.data;
 
-    // Check agent exists
     const agent = await prisma.agent.findUnique({
       where: { id: agentId },
     });
@@ -33,7 +32,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if agent is active
     if (!agent.isActive) {
       return NextResponse.json(
         { error: 'Agent account is inactive' },
@@ -41,7 +39,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get payment gateway config
     const gatewayConfig = await prisma.paymentGateway.findUnique({
       where: { provider: gateway },
     });
@@ -55,10 +52,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create unique token
     const token = `DEP-${Date.now()}-${Math.random().toString(36).substring(7).toUpperCase()}`;
     
-    // Create deposit record
     const deposit = await prisma.agentDeposit.create({
       data: {
         id: crypto.randomUUID(),
@@ -71,7 +66,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Create payment link based on gateway
     let paymentResult;
     const orderDetails = {
       orderId: deposit.id,
@@ -254,7 +248,6 @@ export async function POST(request: NextRequest) {
           throw new Error('Invalid payment gateway');
       }
 
-      // Update deposit with payment URL
       await prisma.agentDeposit.update({
         where: { id: deposit.id },
         data: {
@@ -274,7 +267,6 @@ export async function POST(request: NextRequest) {
         },
       });
     } catch (paymentError: any) {
-      // Update deposit status to FAILED
       await prisma.agentDeposit.update({
         where: { id: deposit.id },
         data: { status: 'FAILED' },

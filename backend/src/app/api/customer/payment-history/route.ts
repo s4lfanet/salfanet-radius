@@ -38,7 +38,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get all invoices for this user
     const invoices = await prisma.invoice.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },

@@ -53,7 +53,6 @@ export async function POST(request: NextRequest) {
       keepLastN,
     } = body;
 
-    // Validate required fields if enabled
     if (enabled) {
       if (!botToken || !chatId) {
         return NextResponse.json(
@@ -63,7 +62,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Delete old settings and create new one
     await prisma.telegramBackupSettings.deleteMany({});
     
     const settings = await prisma.telegramBackupSettings.create({

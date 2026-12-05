@@ -206,7 +206,6 @@ export async function POST(request: NextRequest) {
       errors: [] as any[],
     };
 
-    // Fetch company prefix once for all rows
     const co = await prisma.company.findFirst({ select: { customerIdPrefix: true } });
     const idPrefix = (co as any)?.customerIdPrefix?.trim() || '';
 
@@ -219,14 +218,12 @@ export async function POST(request: NextRequest) {
           continue;
         }
 
-        // Validate KTP if provided
         if (row.idcardnumber && !/^\d{16}$/.test(row.idcardnumber)) {
           results.failed++;
           results.errors.push({ line: i + 2, error: 'No. KTP harus 16 digit angka' });
           continue;
         }
 
-        // Check duplicate phone
         const existing = await (prisma as any).pppoeCustomer.findFirst({
           where: { phone: row.phone },
         });

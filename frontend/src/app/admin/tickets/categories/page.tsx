@@ -64,7 +64,6 @@ export default function TicketCategoriesPage() {
     ? defaultCategories
     : categoriesData;
 
-  // Calculate real stats from categories state
   const calculateStats = () => {
     const total = categories.length;
     // Count by category name patterns

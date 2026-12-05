@@ -8,11 +8,9 @@ export const revalidate = 0;
 
 export async function GET(_request: NextRequest) {
   try {
-    // Check authentication
     const authCheck = await requirePermission('dashboard.view');
     if (!authCheck.authorized) return authCheck.response;
 
-    // Get all active routers
     const routers = await prisma.router.findMany({
       where: { isActive: true },
       select: {

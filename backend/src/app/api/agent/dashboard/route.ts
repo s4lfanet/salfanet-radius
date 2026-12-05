@@ -21,7 +21,6 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get('search') || '';
     const profileId = searchParams.get('profileId') || '';
 
-    // Get agent and update lastLogin
     const agent = await prisma.agent.update({
       where: { id: agentId },
       data: { lastLogin: nowWIB() },
@@ -31,7 +30,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Agent not found' }, { status: 404 });
     }
 
-    // Build voucher filter
     const voucherWhere: Prisma.hotspotVoucherWhereInput = {
       agentId: agentId,
     };
@@ -48,12 +46,10 @@ export async function GET(request: NextRequest) {
       voucherWhere.profileId = profileId;
     }
 
-    // Get total count for pagination
     const totalVouchers = await prisma.hotspotVoucher.count({
       where: voucherWhere,
     });
 
-    // Get paginated vouchers
     const allVouchers = await prisma.hotspotVoucher.findMany({
       where: voucherWhere,
       include: {
@@ -81,7 +77,6 @@ export async function GET(request: NextRequest) {
     const _currentMonth = parseInt(currentMonthStr.substring(5, 7)) - 1;
     const todayStr = formatInTimeZone(now, WIB_TIMEZONE, 'yyyy-MM-dd');
 
-    // Calculate voucher statistics based on status
     const soldVouchers = allVouchersForStats.filter((v) => v.status === 'SOLD' || v.status === 'ACTIVE' || v.status === 'EXPIRED');
     const usedVouchers = allVouchersForStats.filter((v) => v.status === 'ACTIVE' || v.status === 'EXPIRED');
     
@@ -132,7 +127,6 @@ export async function GET(request: NextRequest) {
       used: usedVouchers.length,
     };
 
-    // Get profiles with agentAccess enabled
     const profiles = await prisma.hotspotProfile.findMany({
       where: {
         agentAccess: true,
@@ -141,14 +135,12 @@ export async function GET(request: NextRequest) {
       orderBy: { name: 'asc' },
     });
 
-    // Get recent deposits
     const deposits = await prisma.agentDeposit.findMany({
       where: { agentId },
       orderBy: { createdAt: 'desc' },
       take: 10,
     });
 
-    // Get active payment gateways for deposit
     const qris = await qrisOwnOption();
     const paymentGateways = await prisma.paymentGateway.findMany({
       where: { isActive: true },

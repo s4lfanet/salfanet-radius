@@ -44,7 +44,6 @@ export async function POST(request: NextRequest) {
 
     const text = await file.text();
 
-    // Parse CSV
     const parsed = Papa.parse<Record<string, string>>(text, {
       header: true,
       skipEmptyLines: true,
@@ -63,7 +62,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'CSV file is empty' }, { status: 400 });
     }
 
-    // Validate required headers
     const firstRow = rows[0];
     if (!('username' in firstRow) || !('amount' in firstRow)) {
       return NextResponse.json(
@@ -72,7 +70,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get company info for payment links
     const company = await prisma.company.findFirst();
     const baseUrl = company?.baseUrl || 'http://localhost:3000';
 
@@ -95,7 +92,6 @@ export async function POST(request: NextRequest) {
       const dueDateRaw = (row['duedate'] || row['due_date'] || row['dueDate'] || '').trim();
       const notes = (row['notes'] || row['note'] || row['keterangan'] || '').trim();
 
-      // Validate required fields
       if (!username) {
         results.push({ row: rowNum, username: '', status: 'error', reason: 'username kosong' });
         continue;
@@ -107,7 +103,6 @@ export async function POST(request: NextRequest) {
 
       const amount = Math.round(Number(amountRaw));
 
-      // Calculate due date
       let dueDate: Date;
       if (dueDateRaw) {
         dueDate = new Date(dueDateRaw);

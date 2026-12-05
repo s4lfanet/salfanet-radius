@@ -193,7 +193,6 @@ export async function runInvoiceGenerate(opts: { manual?: boolean } = {}): Promi
               paymentToken,
               paymentLink,
               createdAt: now,
-              // Create invoiceAddon records for each recurring addon
               invoiceAddons: addonCharges.length > 0
                 ? {
                     create: addonCharges.map((a) => ({
@@ -785,7 +784,6 @@ export async function runAutoRenewal(): Promise<{ renewed: number; skipped: numb
             INSERT INTO radusergroup (username, groupname, priority, nas_identifier)
             VALUES (${user.username}, ${groupName}, 1, ${nasIdentifier})
           `;
-          // Remove isolir reply message
           await prisma.radreply.deleteMany({
             where: {
               username: user.username,

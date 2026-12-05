@@ -69,7 +69,6 @@ export const NotificationService = {
       });
 
       for (const invoice of overdueInvoices) {
-        // Check if notification already exists for this invoice
         const existing = await prisma.notification.findFirst({
           where: {
             type: 'invoice_overdue',
@@ -129,7 +128,6 @@ export const NotificationService = {
       });
 
       for (const user of expiredUsers) {
-        // Check if notification already exists
         const existing = await prisma.notification.findFirst({
           where: {
             type: 'user_expired',
@@ -374,7 +372,6 @@ export const NotificationService = {
     const startedAt = new Date();
     const historyId = Math.random().toString(36).substring(2, 15);
 
-    // Create history record
     const _history = await prisma.cronHistory.create({
       data: {
         id: historyId,

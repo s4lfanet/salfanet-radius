@@ -235,7 +235,6 @@ export async function PATCH(
           });
 
           // ── Step 4: Create payment record (only if invoice wasn't already paid) ──
-          // Check if payment record already exists for this invoice
           const existingPayment = await tx.payment.findUnique({
             where: { invoiceId: manualPayment.invoiceId },
           });
@@ -361,7 +360,6 @@ export async function PATCH(
         console.error('[Manual Payment APPROVE] FCM push error:', pushErr);
       }
       
-      // Send notifications
       const customerName = manualPayment.user.name;
       const invoiceNumber = manualPayment.invoice.invoiceNumber;
       const amount = new Intl.NumberFormat('id-ID', {
@@ -439,7 +437,6 @@ export async function PATCH(
         }
       }
       
-      // Create notification
       const pkgChangeMsg = newProfileId !== manualPayment.user.profileId
         ? ` | Paket diubah ke ${(newProfileData as any)?.name || newProfileId}`
         : '';
@@ -473,7 +470,6 @@ export async function PATCH(
         },
       });
       
-      // Send rejection notifications
       const customerName = manualPayment.user.name;
       const invoiceNumber = manualPayment.invoice.invoiceNumber;
       const amount = new Intl.NumberFormat('id-ID', {
@@ -551,7 +547,6 @@ export async function PATCH(
         }
       }
       
-      // Create notification
       await createAdminNotification({
         data: {
           type: 'manual_payment_rejected',

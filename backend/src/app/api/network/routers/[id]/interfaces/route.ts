@@ -23,7 +23,6 @@ export async function GET(
   try {
     const { id: routerId } = await params;
 
-    // Get router info
     const router = await prisma.router.findUnique({
       where: { id: routerId },
     });
@@ -59,7 +58,6 @@ export async function GET(
     }
 
     try {
-      // Get all interfaces
       const interfaces = await conn.write('/interface/print');
       
       const result: MikrotikInterface[] = interfaces.map((iface: any) => ({

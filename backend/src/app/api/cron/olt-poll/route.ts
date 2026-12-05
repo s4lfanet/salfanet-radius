@@ -3,7 +3,6 @@ import { pollAllOLTs } from '@/lib/olt/poller';
 
 // POST - Trigger OLT polling from cron service
 export async function POST(request: NextRequest) {
-  // Validate cron secret
   const secret = request.headers.get('x-cron-secret');
   const expectedSecret = process.env.CRON_SECRET;
 

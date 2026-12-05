@@ -82,7 +82,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Update last login
     await prisma.adminUser.update({
       where: { id: user.id },
       data: { lastLogin: nowWIB() },

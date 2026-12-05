@@ -31,7 +31,6 @@ export async function POST(request: NextRequest) {
       return new NextResponse(null, { status: 204 });
     }
 
-    // Find voucher
     const voucher = await prisma.hotspotVoucher.findUnique({
       where: { code: username },
       include: { profile: true },
@@ -70,7 +69,6 @@ export async function POST(request: NextRequest) {
     if (!voucher.firstLoginAt) {
       const { validityValue, validityUnit } = voucher.profile;
 
-      // Calculate interval in milliseconds
       let intervalMs = 0;
       switch (validityUnit) {
         case "MINUTES":
@@ -116,14 +114,12 @@ export async function POST(request: NextRequest) {
             });
 
             if (!existingTransaction) {
-              // Check if this is an agent voucher
               const isAgentVoucher = voucher.agentId !== null;
               const hasResellerFee = voucher.profile.resellerFee > 0;
               
               // Income = sellingPrice (harga jual ke customer)
               const incomeAmount = voucher.profile.sellingPrice;
               
-              // Create income transaction with selling price
               await prisma.transaction.create({
                 data: {
                   id: nanoid(),
@@ -148,7 +144,6 @@ export async function POST(request: NextRequest) {
                 });
 
                 if (agentCategory) {
-                  // Get agent name if available
                   const agent = await prisma.agent.findUnique({
                     where: { id: voucher.agentId! },
                     select: { name: true },

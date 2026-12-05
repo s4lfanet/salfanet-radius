@@ -128,7 +128,6 @@ export async function listVouchers(params: ListVouchersParams) {
 
   const skip = (page - 1) * limit;
 
-  // Build WHERE clauses safely with parameterized values
   const conditions: string[] = [];
   const sqlArgs: any[] = [];
   if (params.profileId && params.profileId !== 'all') { conditions.push('v.profileId = ?'); sqlArgs.push(params.profileId); }

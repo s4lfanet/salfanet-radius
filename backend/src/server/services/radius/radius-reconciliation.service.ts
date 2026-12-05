@@ -96,7 +96,6 @@ export async function runReconciliation(batchSize = 500): Promise<Reconciliation
     userCursor = batch.length > 0 ? batch[batch.length - 1].id : undefined;
   } while (userCursor);
 
-  // Build lookup maps for SalfaNet users
   const salfaNetUsernames = new Set(salfaNetUsers.map(u => u.username));
   const _salfaNetUserMap = new Map(salfaNetUsers.map(u => [u.username, u]));
 
@@ -186,7 +185,6 @@ export async function runReconciliation(batchSize = 500): Promise<Reconciliation
         reason: 'User exists in SalfaNet but has no RADIUS entries',
       });
     } else {
-      // Check password mismatch
       if (radiusPassword !== user.password) {
         mismatchPassword.push({
           pppoeUserId: user.id,
@@ -194,7 +192,6 @@ export async function runReconciliation(batchSize = 500): Promise<Reconciliation
         });
       }
 
-      // Check profile/group mismatch
       const expectedGroup = user.profile?.groupName || null;
       if (expectedGroup && radiusGroup !== expectedGroup) {
         mismatchProfile.push({

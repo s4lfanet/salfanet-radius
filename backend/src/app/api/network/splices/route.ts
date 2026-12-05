@@ -128,7 +128,6 @@ export async function POST(request: NextRequest) {
           notes,
         } = body;
 
-        // Validate required fields
         if (!deviceType || !deviceId || !incomingCoreId) {
           return NextResponse.json(
             { error: 'Missing required fields: deviceType, deviceId, incomingCoreId' },
@@ -149,7 +148,6 @@ export async function POST(request: NextRequest) {
           }
         }
 
-        // Check for duplicate splice
         const existingSplice = await prisma.splice_points.findFirst({
           where: {
             deviceType,
@@ -166,7 +164,6 @@ export async function POST(request: NextRequest) {
           );
         }
 
-        // Create the splice point
         const splice = await prisma.splice_points.create({
           data: {
             id: nanoid(),
@@ -239,7 +236,6 @@ export async function POST(request: NextRequest) {
               continue;
             }
 
-            // Check for existing splice
             const existing = await tx.splice_points.findFirst({
               where: {
                 deviceType,

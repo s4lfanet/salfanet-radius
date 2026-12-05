@@ -41,7 +41,6 @@ export async function POST(request: NextRequest) {
         continue;
       }
 
-      // Check if sale already recorded
       const existingSale = await prisma.agentSale.findFirst({
         where: {
           voucherCode: voucher.code,

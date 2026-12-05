@@ -68,7 +68,6 @@ export async function GET(req: NextRequest) {
       orderBy: { name: 'asc' },
     });
 
-    // Get recent tickets
     const recentTickets = await prisma.ticket.findMany({
       where,
       orderBy: { createdAt: 'desc' },

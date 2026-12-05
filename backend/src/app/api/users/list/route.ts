@@ -3,7 +3,6 @@ import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
 
 export async function GET(request: NextRequest) {
-  // Check authentication
   const authCheck = await requirePermission('customers.view');
   if (!authCheck.authorized) return authCheck.response;
 
@@ -17,7 +16,6 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get('search'); // generic search (name/username/address)
     const odpIds = searchParams.get('odpIds'); // comma-separated ODP IDs
 
-    // Build where clause
     const where: any = {};
 
     if (status) {
@@ -74,7 +72,6 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // Fetch users with filters
     const users = await prisma.pppoeUser.findMany({
       where,
       select: {
@@ -127,7 +124,6 @@ export async function GET(request: NextRequest) {
       odpAssignment: assignmentMap.get(user.id) || null,
     }));
 
-    // Get profiles and routers for filter options
     const profiles = await prisma.pppoeProfile.findMany({
       where: { isActive: true },
       select: {
@@ -146,7 +142,6 @@ export async function GET(request: NextRequest) {
       orderBy: { name: 'asc' },
     });
 
-    // Get ODPs for filter options
     const odps = await prisma.networkODP.findMany({
       where: { status: 'active' },
       select: {

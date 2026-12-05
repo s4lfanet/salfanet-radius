@@ -47,7 +47,6 @@ function LoginForm() {
   const [tfaCode, setTfaCode] = useState('');
   const tfaInputRef = useRef<HTMLInputElement>(null);
 
-  // Check idle logout
   useEffect(() => {
     const reason = searchParams.get('reason');
     if (reason === 'idle') {
@@ -58,7 +57,6 @@ function LoginForm() {
     }
   }, [searchParams]);
 
-  // Load company branding
   useEffect(() => {
     apiAdmin<{ success: boolean; company: { name?: string; logo?: string; footerAdmin?: string; poweredBy?: string } }>('/api/public/company')
       .then(data => {

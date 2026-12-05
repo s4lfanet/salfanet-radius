@@ -358,7 +358,6 @@ async function fetchAndCacheDevices(host: string, username: string, password: st
         };
       });
 
-      // Calculate statistics
       const onlineCount = devices.filter((d: any) => d.status === 'Online').length;
       const offlineCount = devices.filter((d: any) => d.status === 'Offline').length;
       const statistics = { total: devices.length, online: onlineCount, offline: offlineCount };
