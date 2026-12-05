@@ -7,7 +7,8 @@
 | 3 | #132 | Kartu di semua daftar, widget test, dokumen | Merge, build 1.6.0 |
 | 4 | #133 | Absen, Profil | Merge, build 1.6.1 |
 | 5 | #134 | Perbaikan Absen kosong dan detail GenieACS | Merge, build 1.6.2 |
-| 6 | (PR ini) | Detail tiket (bubble), form pelanggan baru (seksi), Login gradien, detail GenieACS | Menunggu review |
+| 6 | #135 | Detail tiket (bubble), form pelanggan baru (seksi), Login gradien, detail GenieACS | Merge, build 1.7.0 |
+| 7 | (PR ini) | Filter router, sumber, dan pencarian di tab Online; FULL_AUDIT, BUG_INVENTORY, IMPLEMENTATION_PLAN, FINAL_REPORT | Menunggu review |
 
 ## Belum dikerjakan
 - Penataan ulang tata letak layar Absen, detail tiket, Daftar Pelanggan Baru, Profil, dan Login (sudah ikut tema baru).

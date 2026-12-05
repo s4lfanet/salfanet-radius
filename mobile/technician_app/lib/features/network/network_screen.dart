@@ -63,6 +63,9 @@ abstract class _ListTabState<T extends StatefulWidget> extends State<T> {
   }
 
   Widget header() => const SizedBox.shrink();
+
+  /// Rows after any client-side filter; tabs override this.
+  List<Map<String, dynamic>> get visible => rows;
   Widget tile(Map<String, dynamic> r);
   String get emptyText;
 
@@ -79,9 +82,9 @@ abstract class _ListTabState<T extends StatefulWidget> extends State<T> {
         onRefresh: load,
         child: ListView.separated(
           padding: const EdgeInsets.all(Gap.page),
-          itemCount: rows.length + 1,
+          itemCount: visible.length + 1,
           separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
-          itemBuilder: (context, i) => i == 0 ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: header()) : tile(rows[i - 1]),
+          itemBuilder: (context, i) => i == 0 ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: header()) : tile(visible[i - 1]),
         ),
       ),
     );
@@ -95,6 +98,36 @@ class _OnlineTab extends StatefulWidget {
 }
 
 class _OnlineTabState extends _ListTabState<_OnlineTab> {
+  String _router = '';
+  String _source = '';
+  String _search = '';
+
+  List<String> _distinct(String key) => ({for (final r in rows) str(r[key], '')}..remove('')).toList()..sort();
+
+  @override
+  List<Map<String, dynamic>> get visible {
+    final q = _search.trim().toLowerCase();
+    return rows.where((r) {
+      if (_router.isNotEmpty && str(r['routerName'], '') != _router) return false;
+      if (_source.isNotEmpty && str(r['source'], '') != _source) return false;
+      if (q.isEmpty) return true;
+      return [r['customerName'], r['username'], r['framedIp']].any((v) => '${v ?? ''}'.toLowerCase().contains(q));
+    }).toList();
+  }
+
+  Widget _chips(String all, List<String> values, String current, void Function(String) set) {
+    if (values.length < 2) return const SizedBox.shrink();
+    return SizedBox(
+      height: 40,
+      child: ListView(scrollDirection: Axis.horizontal, children: [
+        for (final v in ['', ...values])
+          Padding(
+            padding: const EdgeInsets.only(right: Gap.sm),
+            child: ChoiceChip(label: Text(v.isEmpty ? all : v), selected: current == v, onSelected: (_) => setState(() => set(v))),
+          ),
+      ]),
+    );
+  }
   @override
   String get path => '/api/technician/monitor';
   @override
@@ -102,8 +135,7 @@ class _OnlineTabState extends _ListTabState<_OnlineTab> {
   @override
   String get emptyText => 'Tidak ada pelanggan online.';
 
-  @override
-  Widget header() {
+  Widget _stats() {
     final s = (extra['stats'] as Map?) ?? const {};
     return Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
       Pill('Online ${str(s['online'], '0')}', color: Colors.green),
@@ -113,6 +145,21 @@ class _OnlineTabState extends _ListTabState<_OnlineTab> {
       Pill('Total ${str(s['total'], '0')}'),
     ]);
   }
+
+  @override
+  Widget header() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _stats(),
+        const SizedBox(height: Gap.md),
+        TextField(
+          onChanged: (v) => setState(() => _search = v),
+          decoration: const InputDecoration(hintText: 'Cari nama, username, atau IP', prefixIcon: Icon(Icons.search_rounded)),
+        ),
+        const SizedBox(height: Gap.sm),
+        _chips('Semua router', _distinct('routerName'), _router, (v) => _router = v),
+        _chips('Semua sumber', _distinct('source'), _source, (v) => _source = v),
+        if (visible.isEmpty && rows.isNotEmpty)
+          Padding(padding: const EdgeInsets.only(top: Gap.lg), child: Center(child: Text('Tidak ada yang cocok dengan filter.', style: TextStyle(color: context.colors.onSurfaceVariant)))),
+      ]);
 
   @override
   Widget tile(Map<String, dynamic> r) => CardTile(
