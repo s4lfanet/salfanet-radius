@@ -69,7 +69,7 @@ class CustomerApp extends StatelessWidget {
             final s = mq.textScaler.scale(14) / 14;
             return MediaQuery(
               data: mq.copyWith(
-                textScaler: TextScaler.linear(s.clamp(0.9, 1.3)),
+                textScaler: TextScaler.linear(s.clamp(0.85, 1.0)),
               ),
               child: child!,
             );

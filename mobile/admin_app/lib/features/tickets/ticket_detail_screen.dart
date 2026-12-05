@@ -200,7 +200,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
           children: [
             const Padding(
               padding: EdgeInsets.fromLTRB(Gap.page, 0, Gap.page, Gap.sm),
-              child: Text('Ubah status tiket', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              child: Text('Ubah status tiket', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             ),
             for (final (value, label) in ticketStatusOptions)
               ListTile(
@@ -271,7 +271,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                                 ],
                               ),
                               const SizedBox(height: Gap.md),
-                              Text(t.subject, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, height: 1.3)),
+                              Text(t.subject, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, height: 1.3)),
                               const SizedBox(height: 4),
                               Text('Dibuka ${formatDateTime(t.createdAt)}${t.categoryName != null ? ' · ${t.categoryName}' : ''}', style: muted),
                               const SizedBox(height: Gap.md),

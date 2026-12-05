@@ -39,7 +39,7 @@ class StatCard extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(value, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.1, color: c)),
+                  child: Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.1, color: c)),
                 ),
                 const SizedBox(height: 2),
                 Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
@@ -124,7 +124,7 @@ class WelcomeHeader extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 12.5, fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
-            Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 19.5, fontWeight: FontWeight.w800, height: 1.2)),
+            Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
           ]),
         ),
         if (trailing != null) trailing!,

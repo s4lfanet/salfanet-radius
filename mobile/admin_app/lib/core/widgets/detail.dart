@@ -136,7 +136,7 @@ class InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               value ?? '-',
-              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: valueColor ?? (onTap != null ? context.colors.primary : null)),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: valueColor ?? (onTap != null ? context.colors.primary : null)),
             ),
           ),
           if (trailing != null) trailing!,

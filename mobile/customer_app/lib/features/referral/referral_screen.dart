@@ -82,7 +82,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
                                           child: Text(
                                             provider.info!.code!,
                                             style: TextStyle(
-                                              fontSize: 22,
+                                              fontSize: 20,
                                               fontWeight: FontWeight.w800,
                                               letterSpacing: 3,
                                               color: scheme.onSurface,
@@ -158,7 +158,7 @@ class _StatCard extends StatelessWidget {
           children: [
             Text(label, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
             const SizedBox(height: 4),
-            Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
           ],
         ),
       ),

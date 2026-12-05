@@ -369,7 +369,7 @@ class _TicketHeader extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Text(ticket.subject, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, height: 1.3)),
+            Text(ticket.subject, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, height: 1.3)),
             const SizedBox(height: 6),
             Text(_statusHint(ticket.status), style: muted),
             const SizedBox(height: 12),
@@ -382,7 +382,7 @@ class _TicketHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(width: 132, child: Text(label, style: muted)),
-                    Expanded(child: Text(value, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600))),
+                    Expanded(child: Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
                   ],
                 ),
               ),

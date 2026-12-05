@@ -94,7 +94,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                           company?.name ?? 'Salfanet',
                           key: ValueKey(company?.name),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800, height: 1.2),
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2),
                         ),
                       ),
                     ),

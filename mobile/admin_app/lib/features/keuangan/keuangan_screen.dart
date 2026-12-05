@@ -298,7 +298,7 @@ class _KeuanganScreenState extends State<KeuanganScreen> {
                     meta: formatDateOrNull(dateOf(t, 'date')),
                     trailing: Text(
                       '${income ? '+' : '−'}${formatCurrency(numOf(t, 'amount'))}',
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5, color: context.tone(income ? Tone.success : Tone.danger)),
+                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: context.tone(income ? Tone.success : Tone.danger)),
                     ),
                     onTap: () => _open(t),
                   );

@@ -205,7 +205,7 @@ class GuideBody extends StatelessWidget {
                 for (final n in guide.notes)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Text('•  $n', style: const TextStyle(fontSize: 13.5, height: 1.45)),
+                    child: Text('•  $n', style: const TextStyle(fontSize: 13, height: 1.45)),
                   ),
               ],
             ),
@@ -215,7 +215,7 @@ class GuideBody extends StatelessWidget {
           const SizedBox(height: Gap.lg),
           Text('Halaman terkait', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: muted)),
           const SizedBox(height: Gap.xs),
-          Text(guide.related.join(' · '), style: const TextStyle(fontSize: 13.5, height: 1.45)),
+          Text(guide.related.join(' · '), style: const TextStyle(fontSize: 13, height: 1.45)),
         ],
       ],
     );
@@ -349,7 +349,7 @@ class _GuideHubScreenState extends State<GuideHubScreen> {
                           key: PageStorageKey(guides[i].path),
                           initiallyExpanded: q.isNotEmpty && guides.length <= 2,
                           shape: const Border(),
-                          title: Text(guides[i].title, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                          title: Text(guides[i].title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                           subtitle: Text(guides[i].summary, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: muted)),
                           childrenPadding: const EdgeInsets.fromLTRB(Gap.lg, 0, Gap.lg, Gap.lg),
                           children: [GuideBody(guide: guides[i])],

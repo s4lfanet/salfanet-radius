@@ -158,7 +158,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: Center(
                         child: Text(
                           _monthLabel,
-                          style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -342,7 +342,7 @@ class _CollectHero extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               formatCurrency(collected),
-              style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700, height: 1.15, color: base),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.15, color: base),
             ),
           ),
           const SizedBox(height: Gap.md),
@@ -396,7 +396,7 @@ class _StatTile extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: Text(value, maxLines: 1, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              child: Text(value, maxLines: 1, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             ),
             if (sub != null) ...[
               const SizedBox(height: 2),

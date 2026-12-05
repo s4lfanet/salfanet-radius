@@ -93,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     opacity: _titleIn,
                     child: SlideTransition(
                       position: Tween<Offset>(begin: const Offset(0, 0.4), end: Offset.zero).animate(_titleIn),
-                      child: const Text('Salfanet Admin', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, height: 1.2)),
+                      child: const Text('Salfanet Admin', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
                     ),
                   ),
                   const SizedBox(height: Gap.xs),

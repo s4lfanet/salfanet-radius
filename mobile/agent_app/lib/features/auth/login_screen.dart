@@ -143,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(_otpStep ? 'Kode OTP' : 'Masuk', style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+                      Text(_otpStep ? 'Kode OTP' : 'Masuk', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 6),
                       Text(_otpStep ? 'Kode 6 digit dikirim ke WhatsApp $_otpPhone.' : 'Masuk dengan nomor HP yang didaftarkan admin sebagai agen.', style: TextStyle(color: muted, fontSize: 14)),
                       const SizedBox(height: Gap.xl),

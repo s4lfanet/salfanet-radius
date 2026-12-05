@@ -275,7 +275,7 @@ class _QrisListenerCardState extends State<_QrisListenerCard> {
                 const SizedBox(height: 2),
                 Text(
                   value == null ? 'Belum ada' : (hidden ? '•' * 16 : value),
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, fontFamily: value == null ? null : 'monospace'),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, fontFamily: value == null ? null : 'monospace'),
                 ),
               ],
             ),

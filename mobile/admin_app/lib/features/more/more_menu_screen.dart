@@ -389,7 +389,7 @@ class _CategoryCard extends StatelessWidget {
                 children: [
                   RoleIconTile(icon: category.icon, color: context.tone(category.tone), size: 36),
                   const SizedBox(width: Gap.md),
-                  Expanded(child: Text(category.title, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800))),
+                  Expanded(child: Text(category.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
                   Text('${entries.length}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: context.colors.onSurfaceVariant)),
                   const SizedBox(width: Gap.xs),
                   Icon(open ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: context.colors.onSurfaceVariant),
@@ -655,7 +655,7 @@ class _Row extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(entry.label, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                  Text(entry.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 1),
                   Text(
                     trail == null ? entry.hint : '${entry.hint}\n$trail',

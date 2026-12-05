@@ -91,7 +91,7 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
         headlineMedium: base.textTheme.headlineMedium?.copyWith(
-          fontSize: 21,
+          fontSize: 20,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.4,
         ),
@@ -101,7 +101,7 @@ class AppTheme {
           letterSpacing: -0.3,
         ),
         titleLarge: base.textTheme.titleLarge?.copyWith(
-          fontSize: 16,
+          fontSize: 14.5,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
         ),
@@ -110,11 +110,11 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
         titleSmall: base.textTheme.titleSmall?.copyWith(
-          fontSize: 13,
+          fontSize: 12.5,
           fontWeight: FontWeight.w600,
         ),
         bodyLarge: base.textTheme.bodyLarge?.copyWith(
-          fontSize: 14,
+          fontSize: 13,
           height: 1.4,
         ),
         bodyMedium: base.textTheme.bodyMedium?.copyWith(
@@ -123,10 +123,10 @@ class AppTheme {
         ),
         bodySmall: base.textTheme.bodySmall?.copyWith(fontSize: 12),
         labelLarge: base.textTheme.labelLarge?.copyWith(
-          fontSize: 13,
+          fontSize: 12.5,
           fontWeight: FontWeight.w700,
         ),
-        labelMedium: base.textTheme.labelMedium?.copyWith(fontSize: 12),
+        labelMedium: base.textTheme.labelMedium?.copyWith(fontSize: 11.5),
         labelSmall: base.textTheme.labelSmall?.copyWith(
           fontSize: 11,
           fontWeight: FontWeight.w500,
@@ -142,7 +142,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 16,
+          fontSize: 15,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
           color: scheme.onSurface,
@@ -170,7 +170,7 @@ class AppTheme {
           ),
           textStyle: const TextStyle(
             fontFamily: kFontFamily,
-            fontSize: 14,
+            fontSize: 12.5,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -186,7 +186,7 @@ class AppTheme {
           side: BorderSide(color: scheme.outline),
           textStyle: const TextStyle(
             fontFamily: kFontFamily,
-            fontSize: 14,
+            fontSize: 12.5,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -287,7 +287,7 @@ class AppTheme {
         ),
         titleTextStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
         ),
@@ -316,7 +316,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titleTextStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 17,
+          fontSize: 15,
           fontWeight: FontWeight.w700,
           color: scheme.onSurface,
         ),
@@ -341,13 +341,13 @@ class AppTheme {
         selectedColor: scheme.primaryContainer,
         labelStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 12.5,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
         ),
         secondaryLabelStyle: TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 12.5,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           color: scheme.onPrimaryContainer,
         ),
@@ -364,12 +364,12 @@ class AppTheme {
         dividerColor: scheme.outlineVariant.withValues(alpha: 0.5),
         labelStyle: const TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
         unselectedLabelStyle: const TextStyle(
           fontFamily: kFontFamily,
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
       ),

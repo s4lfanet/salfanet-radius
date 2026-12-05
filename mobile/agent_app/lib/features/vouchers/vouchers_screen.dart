@@ -282,7 +282,7 @@ class _VouchersScreenState extends State<VouchersScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(width: 120, child: Text(k, style: TextStyle(color: context.colors.onSurfaceVariant, fontSize: 13))),
-          Expanded(child: Text(v, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600))),
+          Expanded(child: Text(v, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
         ],
       ),
     );
@@ -350,9 +350,9 @@ class _VouchersScreenState extends State<VouchersScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(str(v, 'code') ?? '-', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 1, fontFeatures: [FontFeature.tabularFigures()])),
+                                Text(str(v, 'code') ?? '-', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, letterSpacing: 1, fontFeatures: [FontFeature.tabularFigures()])),
                                 const SizedBox(height: 2),
-                                Text(str(v, 'profileName') ?? '-', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: c.onSurface)),
+                                Text(str(v, 'profileName') ?? '-', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: c.onSurface)),
                                 const SizedBox(height: 6),
                                 Text(
                                   [if (created != null) created, if (shortBatch != null) 'batch $shortBatch'].join(', '),
@@ -367,7 +367,7 @@ class _VouchersScreenState extends State<VouchersScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(formatCurrency(numOf(v, 'sellingPrice')), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                              Text(formatCurrency(numOf(v, 'sellingPrice')), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                               const SizedBox(height: 6),
                               Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -546,7 +546,7 @@ class _GenerateSheetState extends State<_GenerateSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Buat Voucher', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            const Text('Buat Voucher', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
             Text('Saldo ${formatCurrency(widget.balance)} — dipotong sesuai paket dan jumlah.', style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
             const SizedBox(height: Gap.lg),
@@ -610,7 +610,7 @@ class _GenerateSheetState extends State<_GenerateSheet> {
                 child: Row(
                   children: [
                     Expanded(child: Text('Total biaya', style: TextStyle(color: context.colors.onSurfaceVariant))),
-                    Text(formatCurrency(_total), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: _total > widget.balance ? context.tone(Tone.danger) : null)),
+                    Text(formatCurrency(_total), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: _total > widget.balance ? context.tone(Tone.danger) : null)),
                   ],
                 ),
               ),
@@ -671,7 +671,7 @@ class GeneratedVouchersScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(width: 110, child: Text(k, style: TextStyle(color: context.colors.onSurfaceVariant, fontSize: 13))),
-          Expanded(child: Text(v, style: TextStyle(fontSize: 13.5, fontWeight: bold ? FontWeight.w800 : FontWeight.w600))),
+          Expanded(child: Text(v, style: TextStyle(fontSize: 13, fontWeight: bold ? FontWeight.w800 : FontWeight.w600))),
         ],
       ),
     );
@@ -694,7 +694,7 @@ class GeneratedVouchersScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${vouchers.length} voucher berhasil dibuat', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                Text('${vouchers.length} voucher berhasil dibuat', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 const SizedBox(height: Gap.sm),
                 _row(context, 'Paket', profileName),
                 _row(context, 'Batch', batchCode),

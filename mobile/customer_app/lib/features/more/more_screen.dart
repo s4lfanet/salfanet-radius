@@ -44,7 +44,7 @@ class MoreScreen extends StatelessWidget {
                         child: Text(
                           customer.name.isNotEmpty ? customer.name[0].toUpperCase() : '?',
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: scheme.onPrimaryContainer,
                           ),

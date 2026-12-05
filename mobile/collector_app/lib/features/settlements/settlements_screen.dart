@@ -204,7 +204,7 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
           children: [
             Text(label, style: TextStyle(fontSize: 11, color: context.colors.onSurfaceVariant)),
             const SizedBox(height: 4),
-            Text(value, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800), maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800), maxLines: 1, overflow: TextOverflow.ellipsis),
           ],
         ),
       ),

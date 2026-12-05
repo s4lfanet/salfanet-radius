@@ -456,7 +456,7 @@ class _CustomerAddonsSheetState extends State<CustomerAddonsSheet> {
           Row(
             children: [
               const Expanded(
-                child: Text('Add-on Pelanggan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                child: Text('Add-on Pelanggan', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
               ),
               FilledButton.icon(onPressed: _add, icon: const Icon(Icons.add_rounded, size: 18), label: const Text('Tambah')),
             ],
