@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/permissions/permission_guide.dart';
 import '../../core/update/app_updater.dart';
 import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -29,8 +30,10 @@ class _MainShellState extends State<MainShell> {
       const HelpHubScreen(),
       const MoreScreen(),
     ];
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppUpdater.checkOnLaunch(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await AppUpdater.checkOnLaunch(context);
+      // Setelah cek pembaruan: jelaskan izin yang belum diberikan.
+      if (mounted) await maybeShowPermissionGuide(context);
     });
   }
 
