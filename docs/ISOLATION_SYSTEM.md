@@ -92,7 +92,7 @@ Setelah user melakukan pembayaran dan invoice terverifikasi, status kembali ke `
 | **Settings API** | `src/app/api/settings/isolation/route.ts` | GET/PUT isolation settings |
 | **Check API** | `src/app/api/pppoe/users/check-isolation/route.ts` | Cek status isolasi by username/IP |
 | **Middleware** | `src/proxy.ts` | Deteksi IP isolasi & redirect |
-| **Isolation Settings** | `src/lib/isolation-settings.ts` | Cache settings dari DB |
+| **Isolation Settings** | `backend/src/server/services/isolation.service.ts` | Cache settings dari DB |
 | **Isolated Page** | `src/app/isolated/page.tsx` | Halaman customer-facing |
 | **Admin Settings** | `src/app/admin/settings/isolation/page.tsx` | Halaman konfigurasi admin |
 | **MikroTik Scripts** | `src/app/admin/settings/isolation/mikrotik/page.tsx` | Generator script MikroTik |

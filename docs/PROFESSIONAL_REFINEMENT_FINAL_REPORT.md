@@ -31,3 +31,6 @@ Menunggu CI dan tinjauan visual Anda di mode terang dan gelap.
 - Kartu bersarang, stat card tidak simetris, header tinggi: tidak bisa dideteksi dari kode secara andal; perlu tinjauan visual.
 - Hapus 8 dependency frontend: menunggu `pnpm remove` di lingkungan dengan akses CDN. `cross-env` dipakai script build, jangan dihapus.
 - Flutter analyze/test/build: berjalan di CI saat build rilis.
+
+## Audit rujukan dokumen
+42 rujukan file di `docs/*.md` menunjuk path yang sudah tidak ada: 36 di `ROADMAP_RESTRUCTURING.md` dan 6 di dokumen roadmap lain. Semuanya catatan riwayat (file yang dipindah atau dihapus pada restrukturisasi), jadi dibiarkan. Satu rujukan di dokumen aktif (`ISOLATION_SYSTEM.md`, lokasi pengaturan isolasi) diperbaiki ke `backend/src/server/services/isolation.service.ts`.
