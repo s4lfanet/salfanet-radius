@@ -89,6 +89,10 @@ echo "[>] Updating database schema..."
 echo "[>] Syncing new permissions..."
 ( cd backend && pnpm exec tsx prisma/seeds/sync-permissions.ts ) || echo "[!] Permission sync failed (continuing)"
 
+# Add/upgrade the built-in isolation templates (WhatsApp, email, landing page); admin-edited ones are kept.
+echo "[>] Syncing isolation templates..."
+( cd backend && pnpm exec tsx prisma/seeds/sync-isolation-templates.ts ) || echo "[!] Isolation template sync failed (continuing)"
+
 # Clean build output + Next.js's own incremental cache before rebuilding —
 # an incremental build normally invalidates correctly on its own, but a
 # clean build removes any doubt (and disk is cheap compared to a confusing

@@ -150,6 +150,13 @@ export default function TemplatesPage() {
       companyName: companyName,
       customerName: 'John Doe',
       username: 'user001',
+      customerId: 'CUST-001',
+      profileName: 'Paket 10 Mbps',
+      area: 'Area Pusat',
+      address: 'Jl. Contoh No. 1',
+      rateLimit: '64k/64k',
+      qrCode: `${companyBaseUrl}/pay/xxx`,
+      companyPhoneClean: '6281234567890',
       phoneNumber: '081234567890',
       expiredDate: '15 Desember 2024',
       gracePeriodEnd: '20 Desember 2024',
@@ -242,6 +249,13 @@ export default function TemplatesPage() {
     { key: 'companyEmail', desc: 'Email perusahaan' },
     { key: 'companyWebsite', desc: 'Website perusahaan' },
     { key: 'qrCodeImage', desc: 'URL QR Code image' },
+    { key: 'customerId', desc: 'ID pelanggan' },
+    { key: 'profileName', desc: 'Nama paket' },
+    { key: 'area', desc: 'Area pelanggan' },
+    { key: 'address', desc: 'Alamat pelanggan' },
+    { key: 'rateLimit', desc: 'Batas kecepatan saat isolir' },
+    { key: 'qrCode', desc: 'Link pembayaran untuk QR' },
+    { key: 'companyPhoneClean', desc: 'Telepon perusahaan format 62... (untuk wa.me)' },
   ];
 
   if (loading) {

@@ -87,6 +87,8 @@ function IsolatedContent() {
   // true = user isolation has been lifted (payment processed)
   const [alreadyActive, setAlreadyActive] = useState(false);
   const [gateways,      setGateways]      = useState<Gateway[]>([]);
+  // Landing page rendered from the template chosen in Settings > Isolir > Template
+  const [htmlPage,       setHtmlPage]      = useState<string | null>(null);
   // per-invoice state
   const [openInvoiceId, setOpenInvoiceId] = useState<string | null>(null);
   const [payingState,   setPayingState]   = useState<Record<string, boolean>>({});
@@ -114,6 +116,7 @@ function IsolatedContent() {
             setTimeout(() => { window.location.href = '/'; }, 3000);
             return;
           }
+          setHtmlPage(typeof userData.htmlPage === 'string' && userData.htmlPage.trim() ? userData.htmlPage : null);
           if (userData.data)                     setUserInfo(userData.data);
           if (userData.availableGateways?.length) setGateways(userData.availableGateways);
         }
@@ -215,6 +218,21 @@ function IsolatedContent() {
           </div>
         </div>
       </div>
+    );
+  }
+
+  /* ─── template from Settings > Isolir > Template ───────────────────────────── */
+  // Same HTML the admin edits and previews. Shown in a sandboxed frame so the
+  // template cannot touch this app; links open in the top window / new tab.
+  if (htmlPage) {
+    return (
+      <iframe
+        title="Halaman isolir"
+        srcDoc={htmlPage}
+        sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+        className="block w-full min-h-dvh border-0"
+        style={{ height: '100dvh' }}
+      />
     );
   }
 
