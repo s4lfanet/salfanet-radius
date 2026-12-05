@@ -6,6 +6,35 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - 5 Des 2026: APK teknisi baru, notifikasi lengkap, panduan izin
+
+**Versi APK:** Teknisi 1.10.3, Admin 1.0.60, Agen 1.4.10, Kolektor 1.5.1, Customer 1.2.9.
+
+### APK Teknisi
+- Tampilan baru bertema Azure Ocean di seluruh halaman: Beranda, Absensi, Pelanggan, Tiket, Menu, GenieACS, Jaringan, ONT, Registrasi, Profil, Riwayat, Kasbon, Notifikasi, Akun, dan Login. Ada komponen bersama, tampilan loading/kosong/galat yang seragam, dan mode gelap.
+- Ukuran huruf diperkecil dan skala teks dibatasi agar tidak membesar berlebihan di HP.
+- Detail ONT GenieACS dan halaman pelanggan dirapikan; filter "Menunggu" di Tugas Lepas ONT tampil satu baris.
+- Perbaikan: halaman Absensi kosong; detail perangkat GenieACS galat "routerId or areaId parameter is required" (teknisi tanpa area kini bisa membuka perangkat).
+- Teknisi tidak bisa mengubah koordinat GPS pelanggan (APK dan server menolak, 403).
+- Pelanggan berstatus diblokir tidak bisa dilunasi teknisi; APK menampilkan keterangan bahwa pelunasan oleh admin.
+- Ikon lonceng di Beranda dengan angka notifikasi yang belum dilihat; ketuk untuk membuka daftar notifikasi.
+- Notifikasi FCM teknisi diperiksa: pendaftaran token, channel, dan buka layar saat notifikasi diketuk sudah sesuai.
+
+### Notifikasi (backend, otomatis lewat update web)
+- Lonceng APK Customer kini juga memuat tagihan baru, pengingat, jatuh tempo, isolir, perpanjangan otomatis, invoice ganti paket, dan pengumuman. Sebelumnya hanya terkirim sebagai push sehingga tidak tampil di lonceng. Pembayaran dan tiket tidak dobel.
+- Audit alur notifikasi admin, teknisi, customer, kolektor, dan agen: pengiriman push (FCM dan web push) ke tiap role sudah terhubung.
+
+### Semua APK
+- Pop-up panduan izin setelah cek pembaruan: notifikasi, lokasi, kamera, Bluetooth printer (Admin, Agen, Kolektor), dan abaikan penghemat baterai (Admin, Kolektor, Teknisi), sesuai fitur tiap aplikasi. Ada tombol Izinkan sekarang, Buka Pengaturan (bila ditolak permanen), dan Nanti saja; muncul paling sering sekali sehari.
+- APK Customer menambah paket `permission_handler`.
+- Tidak ada perubahan skema database, API kontrak, atau perhitungan tagihan.
+
+### Catatan
+- Package Firebase APK Teknisi: `id.my.salfa.technician_app`.
+- Belum diuji di perangkat nyata; mohon uji alur izin, lonceng, dan notifikasi di HP.
+
+---
+
 ## [Belum dirilis] - APK Teknisi 1.3.0: pembaruan otomatis
 
 - Versi APK Teknisi dinaikkan ke 1.3.0 (build 4). Versi sebelumnya tidak naik di rilis terbaru, jadi HP yang sudah memasangnya tidak ditawari pembaruan. Setelah APK ini terpasang, pembaruan berikutnya muncul otomatis seperti APK lain.
