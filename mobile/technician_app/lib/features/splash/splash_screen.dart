@@ -93,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     opacity: _titleIn,
                     child: SlideTransition(
                       position: Tween<Offset>(begin: const Offset(0, 0.4), end: Offset.zero).animate(_titleIn),
-                      child: const Text('Salfanet Teknisi', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, height: 1.2)),
+                      child: const Text('Salfanet Teknisi', style: TextStyle(fontSize: 19.5, fontWeight: FontWeight.w800, height: 1.2)),
                     ),
                   ),
                   const SizedBox(height: Gap.xs),
@@ -101,7 +101,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     opacity: _subIn,
                     child: SlideTransition(
                       position: Tween<Offset>(begin: const Offset(0, 0.35), end: Offset.zero).animate(_subIn),
-                      child: Text('Alat kerja penagih lapangan', style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+                      child: Text('Alat kerja penagih lapangan', style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
                     ),
                   ),
                   const SizedBox(height: Gap.xl + Gap.sm),

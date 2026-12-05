@@ -92,16 +92,16 @@ class _GenieacsScreenState extends State<GenieacsScreen> {
                             const SizedBox(width: Gap.md),
                             Expanded(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                                Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
                                 const SizedBox(height: 2),
-                                Text('${str(d['model'])} · SSID ${str(d['ssid'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                                Text('${str(d['model'])} · SSID ${str(d['ssid'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                                 const SizedBox(height: 6),
                                 Wrap(spacing: Gap.md, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                                   SignalChip(str(d['rxPower'], '')),
                                   Row(mainAxisSize: MainAxisSize.min, children: [
                                     Icon(Icons.devices_other_rounded, size: 15, color: context.colors.onSurfaceVariant),
                                     const SizedBox(width: 4),
-                                    Text('${str(d['userConnected'], '0')} perangkat', style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                                    Text('${str(d['userConnected'], '0')} perangkat', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                                   ]),
                                 ]),
                               ]),
@@ -227,9 +227,10 @@ class _DeviceScreenState extends State<DeviceScreen> {
                     SectionCard(title: 'Informasi perangkat', children: [
                       InfoRow('Username PPPoE', str(d['pppoeUsername'])),
                       InfoRow('Serial', str(d['serialNumber'])),
-                      InfoRow('Model', '${str(d['manufacturer'])} ${str(d['model'])}'),
+                      InfoRow('Produsen', str(d['manufacturer'])),
+                      InfoRow('Model', str(d['model'])),
                       InfoRow('Firmware', str(d['softwareVersion'])),
-                      InfoRow('Uptime', str(d['uptime'])),
+                      InfoRow('Uptime', _uptime(d['uptime'])),
                     ]),
                     const SizedBox(height: Gap.md),
                     SectionCard(title: 'Jaringan', children: [
@@ -247,7 +248,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
                             Expanded(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 Text(str(w['ssid']), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
-                                Text('Indeks ${str(w['index'] ?? w['wifiIndex'], '1')}${w['totalAssociations'] != null ? ' · ${str(w['totalAssociations'], '0')} klien' : ''}', style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                                Text('Indeks ${str(w['index'] ?? w['wifiIndex'], '1')}${w['totalAssociations'] != null ? ' · ${str(w['totalAssociations'], '0')} klien' : ''}', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                               ]),
                             ),
                             TextButton.icon(onPressed: () => _wifi(w), icon: const Icon(Icons.edit_outlined, size: 18), label: const Text('Ubah')),
@@ -274,7 +275,7 @@ class _DeviceHeader extends StatelessWidget {
     final muted = context.colors.onSurfaceVariant;
     Widget kpi(String label, Widget value) => Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: TextStyle(fontSize: 12, color: muted)),
+            Text(label, style: TextStyle(fontSize: 11.5, color: muted)),
             const SizedBox(height: 4),
             value,
           ]),
@@ -286,13 +287,13 @@ class _DeviceHeader extends StatelessWidget {
           Row(children: [
             RoleIconTile(icon: Icons.router_rounded, color: context.tone(online ? Tone.success : Tone.danger), size: 48),
             const SizedBox(width: Gap.md),
-            Expanded(child: Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
+            Expanded(child: Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
             StatusBadge(online ? 'online' : 'offline', label: online ? 'Online' : 'Offline'),
           ]),
           const SizedBox(height: Gap.lg),
           Row(children: [
-            kpi('Sinyal RX', SignalChip(str(d['rxPower'], ''))),
-            kpi('Sinyal TX', SignalChip(str(d['txPower'], ''))),
+            kpi('Daya RX', SignalChip(str(d['rxPower'], ''))),
+            kpi('Daya TX', SignalChip(str(d['txPower'], ''), graded: false)),
           ]),
           const SizedBox(height: Gap.lg),
           SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: onReboot, icon: const Icon(Icons.restart_alt_rounded), label: const Text('Reboot perangkat'))),
@@ -300,4 +301,14 @@ class _DeviceHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+/// GenieACS mengirim uptime dalam detik; tampilkan sebagai hari/jam/menit.
+String _uptime(dynamic v) {
+  final sec = int.tryParse('$v');
+  if (sec == null) return str(v);
+  final d = sec ~/ 86400, h = (sec % 86400) ~/ 3600, m = (sec % 3600) ~/ 60;
+  if (d > 0) return '$d hari $h jam';
+  if (h > 0) return '$h jam $m menit';
+  return '$m menit';
 }

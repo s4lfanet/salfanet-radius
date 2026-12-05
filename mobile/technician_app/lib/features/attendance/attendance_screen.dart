@@ -355,7 +355,7 @@ class _BigButton extends StatelessWidget {
           ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
           : Icon(icon),
       label: Text(label),
-      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
     );
   }
 }

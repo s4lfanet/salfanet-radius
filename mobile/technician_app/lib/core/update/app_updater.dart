@@ -323,7 +323,7 @@ class _AppVersionFooterState extends State<AppVersionFooter> {
     return Column(
       children: [
         if (v != null)
-          Text('${widget.appName} ${v.name} (${v.code})', style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text('${widget.appName} ${v.name} (${v.code})', style: TextStyle(fontSize: 11.5, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         TextButton(onPressed: _checking ? null : _check, child: Text(_checking ? 'Memeriksa...' : 'Cek pembaruan')),
       ],
     );
