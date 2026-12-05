@@ -100,6 +100,7 @@ class _AdvanceScreenState extends State<AdvanceScreen> {
                 final status = '${r['status']}';
                 final date = DateTime.tryParse('${r['requestedAt']}');
                 return CardTile(
+                  leading: RoleIconTile(icon: Icons.payments_outlined, color: context.tone(status == 'DISBURSED' ? Tone.warning : status == 'SETTLED' ? Tone.success : Tone.primary), size: 40),
                   title: Text(formatCurrency(amount)),
                   subtitle: Text(
                     '${date == null ? '' : DateFormat('d MMM yyyy', 'id_ID').format(date.toLocal())}, '

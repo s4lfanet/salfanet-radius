@@ -163,6 +163,7 @@ class _OnlineTabState extends _ListTabState<_OnlineTab> {
 
   @override
   Widget tile(Map<String, dynamic> r) => CardTile(
+        leading: RoleIconTile(icon: Icons.wifi_rounded, color: context.tone(Tone.success), size: 40),
         title: Text(str(r['customerName'], str(r['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle: Text('${str(r['username'])} · ${str(r['framedIp'])}\n${str(r['profileName'])} · ${str(r['routerName'])}'),
         isThreeLine: true,
@@ -226,6 +227,7 @@ class _IsolatedTabState extends _ListTabState<_IsolatedTab> {
   Widget tile(Map<String, dynamic> r) {
     final customer = r['customer'];
     return CardTile(
+      leading: RoleIconTile(icon: Icons.block_rounded, color: context.tone(Tone.warning), size: 40),
       title: Text(str(r['name'], str(r['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text('${str(r['username'])} · ${str(r['profileName'])}\n${str(r['unpaidInvoicesCount'], '0')} tagihan · ${rupiah(num.tryParse('${r['totalUnpaid']}') ?? 0)}'),
       isThreeLine: true,

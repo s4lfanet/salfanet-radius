@@ -80,12 +80,37 @@ class _GenieacsScreenState extends State<GenieacsScreen> {
                   itemBuilder: (context, i) {
                     final d = rows[i];
                     final online = str(d['status'], '').toLowerCase() == 'online';
-                    return CardTile(
-                      title: Text(str(d['pppoeUsername'], str(d['serialNumber'])), style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Text('${str(d['model'])} · SSID ${str(d['ssid'])}\nRX ${str(d['rxPower'])} dBm · ${str(d['userConnected'], '0')} perangkat'),
-                      isThreeLine: true,
-                      trailing: Pill(online ? 'Online' : 'Offline', color: online ? Colors.green : Colors.red),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DeviceScreen(deviceId: str(d['_id'], '')))),
+                    final c = context.tone(online ? Tone.success : Tone.danger);
+                    return Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DeviceScreen(deviceId: str(d['_id'], '')))),
+                        child: Padding(
+                          padding: const EdgeInsets.all(Gap.md),
+                          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            RoleIconTile(icon: online ? Icons.router_rounded : Icons.router_outlined, color: c, size: 44),
+                            const SizedBox(width: Gap.md),
+                            Expanded(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 2),
+                                Text('${str(d['model'])} · SSID ${str(d['ssid'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                                const SizedBox(height: 6),
+                                Wrap(spacing: Gap.md, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                                  SignalChip(str(d['rxPower'], '')),
+                                  Row(mainAxisSize: MainAxisSize.min, children: [
+                                    Icon(Icons.devices_other_rounded, size: 15, color: context.colors.onSurfaceVariant),
+                                    const SizedBox(width: 4),
+                                    Text('${str(d['userConnected'], '0')} perangkat', style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                                  ]),
+                                ]),
+                              ]),
+                            ),
+                            const SizedBox(width: Gap.sm),
+                            StatusBadge(online ? 'online' : 'offline', label: online ? 'Online' : 'Offline'),
+                          ]),
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -182,13 +207,6 @@ class _DeviceScreenState extends State<DeviceScreen> {
   @override
   Widget build(BuildContext context) {
     final d = _d;
-    Widget row(String k, dynamic v) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 130, child: Text(k, style: Theme.of(context).textTheme.bodySmall)),
-            Expanded(child: Text(str(v))),
-          ]),
-        );
     return Scaffold(
       appBar: AppBar(title: const Text('Detail perangkat')),
       body: SafeArea(
@@ -204,32 +222,81 @@ class _DeviceScreenState extends State<DeviceScreen> {
               : RefreshIndicator(
                   onRefresh: _load,
                   child: ListView(padding: const EdgeInsets.all(Gap.page), children: [
-                    Wrap(spacing: Gap.sm, children: [FilledButton.icon(onPressed: _reboot, icon: const Icon(Icons.restart_alt), label: const Text('Reboot'))]),
+                    _DeviceHeader(d: d, onReboot: _reboot),
                     const SizedBox(height: Gap.md),
-                    Card(child: Padding(padding: const EdgeInsets.all(Gap.md), child: Column(children: [
-                    row('Status', d['status']),
-                    row('Username PPPoE', d['pppoeUsername']),
-                    row('Serial', d['serialNumber']),
-                    row('Model', '${str(d['manufacturer'])} ${str(d['model'])}'),
-                    row('IP PPPoE', d['pppoeIP']),
-                    row('IP TR-069', d['tr069IP']),
-                    row('RX / TX', '${str(d['rxPower'])} / ${str(d['txPower'])} dBm'),
-                    row('Uptime', d['uptime']),
-                    row('Firmware', d['softwareVersion']),
-                    row('Perangkat tersambung', d['totalConnected']),
-                    ]))),
+                    SectionCard(title: 'Informasi perangkat', children: [
+                      InfoRow('Username PPPoE', str(d['pppoeUsername'])),
+                      InfoRow('Serial', str(d['serialNumber'])),
+                      InfoRow('Model', '${str(d['manufacturer'])} ${str(d['model'])}'),
+                      InfoRow('Firmware', str(d['softwareVersion'])),
+                      InfoRow('Uptime', str(d['uptime'])),
+                    ]),
                     const SizedBox(height: Gap.md),
-                    Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: Text('Wi-Fi', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
-                    for (final w in maps(d['wlanConfigs']))
-                      CardTile(
-                        spaced: true,
-                        title: Text(str(w['ssid'])),
-                        subtitle: Text('Indeks ${str(w['index'] ?? w['wifiIndex'], '1')}'),
-                        trailing: TextButton(onPressed: () => _wifi(w), child: const Text('Ubah')),
-                      ),
+                    SectionCard(title: 'Jaringan', children: [
+                      InfoRow('IP PPPoE', str(d['pppoeIP'])),
+                      InfoRow('IP TR-069', str(d['tr069IP'])),
+                      InfoRow('Perangkat tersambung', str(d['totalConnected'])),
+                    ]),
+                    const SizedBox(height: Gap.md),
+                    SectionCard(title: 'Wi-Fi', children: [
+                      if (maps(d['wlanConfigs']).isEmpty) const InfoRow('Wi-Fi', 'Tidak ada data'),
+                      for (final w in maps(d['wlanConfigs']))
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 2),
+                          child: Row(children: [
+                            Expanded(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(str(w['ssid']), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                Text('Indeks ${str(w['index'] ?? w['wifiIndex'], '1')}${w['totalAssociations'] != null ? ' · ${str(w['totalAssociations'], '0')} klien' : ''}', style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant)),
+                              ]),
+                            ),
+                            TextButton.icon(onPressed: () => _wifi(w), icon: const Icon(Icons.edit_outlined, size: 18), label: const Text('Ubah')),
+                          ]),
+                        ),
+                    ]),
                   ]),
                 ),
         ),
+      ),
+    );
+  }
+}
+
+/// Ringkasan perangkat: status, sinyal RX/TX, dan tombol reboot.
+class _DeviceHeader extends StatelessWidget {
+  const _DeviceHeader({required this.d, required this.onReboot});
+  final Map<String, dynamic> d;
+  final VoidCallback onReboot;
+
+  @override
+  Widget build(BuildContext context) {
+    final online = str(d['status'], '').toLowerCase() == 'online';
+    final muted = context.colors.onSurfaceVariant;
+    Widget kpi(String label, Widget value) => Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: TextStyle(fontSize: 12, color: muted)),
+            const SizedBox(height: 4),
+            value,
+          ]),
+        );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.lg),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            RoleIconTile(icon: Icons.router_rounded, color: context.tone(online ? Tone.success : Tone.danger), size: 48),
+            const SizedBox(width: Gap.md),
+            Expanded(child: Text(str(d['pppoeUsername'], str(d['serialNumber'])), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
+            StatusBadge(online ? 'online' : 'offline', label: online ? 'Online' : 'Offline'),
+          ]),
+          const SizedBox(height: Gap.lg),
+          Row(children: [
+            kpi('Sinyal RX', SignalChip(str(d['rxPower'], ''))),
+            kpi('Sinyal TX', SignalChip(str(d['txPower'], ''))),
+          ]),
+          const SizedBox(height: Gap.lg),
+          SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: onReboot, icon: const Icon(Icons.restart_alt_rounded), label: const Text('Reboot perangkat'))),
+        ]),
       ),
     );
   }

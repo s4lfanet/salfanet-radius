@@ -247,13 +247,6 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
     final phone = str(_c['phone'], '');
     final profile = _c['profile'] as Map?;
     final exp = DateTime.tryParse('${_c['expiredAt']}');
-    Widget row(String k, String v) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 110, child: Text(k, style: Theme.of(context).textTheme.bodySmall)),
-            Expanded(child: Text(v)),
-          ]),
-        );
     return Scaffold(
       appBar: AppBar(title: Text(str(_c['name'], str(_c['username'])))),
       body: SafeArea(
@@ -266,19 +259,33 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
               if (_hasPoint) OutlinedButton.icon(onPressed: () => openLink(context, Uri.parse('https://www.google.com/maps/dir/?api=1&destination=$_lat,$_lng')), icon: const Icon(Icons.navigation_outlined), label: const Text('Navigasi')),
             ]),
             const SizedBox(height: Gap.md),
-            Card(child: Padding(padding: const EdgeInsets.all(Gap.md), child: Column(children: [
-            row('ID pelanggan', str(_c['customerId'])),
-            row('Username', str(_c['username'])),
-            row('Status', _statusLabel[str(_c['status'], '')] ?? str(_c['status'])),
-            if (str(_c['paymentStatus'], '').isNotEmpty) row('Pembayaran', _payLabel(str(_c['paymentStatus']))),
-            row('Paket', profile == null ? '-' : '${str(profile['name'])} (${str(profile['downloadSpeed'])}/${str(profile['uploadSpeed'])})'),
-            row('HP', str(_c['phone'])),
-            row('Alamat', str(_c['address'])),
-            row('Area', str((_c['area'] as Map?)?['name'])),
-            row('Router', str((_c['router'] as Map?)?['name'])),
-            row('Jatuh tempo', exp == null ? '-' : DateFormat('d MMM yyyy', 'id_ID').format(exp.toLocal())),
-            row('Koordinat', _hasPoint ? '$_lat, $_lng' : 'Belum ada'),
-            ]))),
+            if (str(_c['status'], '') == 'blocked') ...[
+              const NoticeBox(
+                icon: Icons.lock_outline_rounded,
+                tone: Tone.danger,
+                message: 'Pelanggan ini diblokir. Pelunasan dan pengaktifan kembali hanya bisa dilakukan oleh admin.',
+              ),
+              const SizedBox(height: Gap.md),
+            ],
+            SectionCard(
+              title: 'Pelanggan',
+              trailing: StatusBadge(str(_c['status'], ''), label: _statusLabel[str(_c['status'], '')] ?? str(_c['status'])),
+              children: [
+                InfoRow('ID pelanggan', str(_c['customerId'])),
+                InfoRow('Username', str(_c['username'])),
+                if (str(_c['paymentStatus'], '').isNotEmpty) InfoRow('Pembayaran', _payLabel(str(_c['paymentStatus']))),
+                InfoRow('HP', str(_c['phone'])),
+                InfoRow('Alamat', str(_c['address'])),
+              ],
+            ),
+            const SizedBox(height: Gap.md),
+            SectionCard(title: 'Layanan', children: [
+              InfoRow('Paket', profile == null ? '-' : '${str(profile['name'])} (${str(profile['downloadSpeed'])}/${str(profile['uploadSpeed'])})'),
+              InfoRow('Area', str((_c['area'] as Map?)?['name'])),
+              InfoRow('Router', str((_c['router'] as Map?)?['name'])),
+              InfoRow('Jatuh tempo', exp == null ? '-' : DateFormat('d MMM yyyy', 'id_ID').format(exp.toLocal())),
+              InfoRow('Koordinat', _hasPoint ? '$_lat, $_lng' : 'Belum ada'),
+            ]),
             const SizedBox(height: Gap.md),
             OutlinedButton.icon(onPressed: _saveLocation, icon: const Icon(Icons.my_location), label: Text(_hasPoint ? 'Perbarui lokasi dari GPS' : 'Simpan lokasi dari GPS')),
           ],

@@ -39,7 +39,7 @@ class StatCard extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(value, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, height: 1.1, color: c)),
+                  child: Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1, color: c)),
                 ),
                 const SizedBox(height: 2),
                 Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
@@ -110,7 +110,7 @@ class WelcomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(Gap.lg + 4),
+      padding: const EdgeInsets.all(Gap.lg),
       decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.indigo], begin: Alignment.topLeft, end: Alignment.bottomRight),
         borderRadius: BorderRadius.circular(AppTheme.radiusCard + 2),
@@ -119,7 +119,7 @@ class WelcomeHeader extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
-        Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800, height: 1.2)),
+        Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w800, height: 1.2)),
       ]),
     );
   }
@@ -155,5 +155,98 @@ class CardTile extends StatelessWidget {
       ),
     );
     return spaced ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: card) : card;
+  }
+}
+
+/// Baris "label: nilai" untuk kartu detail. Label tetap di sisi kiri, nilai
+/// membungkus ke bawah bila panjang, sehingga aman di layar sempit.
+class InfoRow extends StatelessWidget {
+  const InfoRow(this.label, this.value, {super.key, this.valueColor});
+  final String label;
+  final String value;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = context.colors.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Flexible(flex: 4, child: Text(label, style: TextStyle(fontSize: 12.5, color: muted))),
+        const SizedBox(width: Gap.md),
+        Flexible(flex: 6, child: Text(value, textAlign: TextAlign.end, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: valueColor))),
+      ]),
+    );
+  }
+}
+
+/// Kartu bagian dengan judul dan daftar baris di dalamnya.
+class SectionCard extends StatelessWidget {
+  const SectionCard({super.key, required this.title, required this.children, this.trailing});
+  final String title;
+  final List<Widget> children;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.md),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+            if (trailing != null) trailing!,
+          ]),
+          const SizedBox(height: Gap.xs),
+          ...children,
+        ]),
+      ),
+    );
+  }
+}
+
+/// Kotak informasi berwarna (peringatan, catatan) dengan ikon dan teks.
+class NoticeBox extends StatelessWidget {
+  const NoticeBox({super.key, required this.message, this.icon = Icons.info_outline_rounded, this.tone = Tone.warning});
+  final String message;
+  final IconData icon;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tone(tone);
+    return Container(
+      padding: const EdgeInsets.all(Gap.md),
+      decoration: BoxDecoration(color: c.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusControl), border: Border.all(color: c.withValues(alpha: 0.35))),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, size: 20, color: c),
+        const SizedBox(width: Gap.sm),
+        Expanded(child: Text(message, style: const TextStyle(fontSize: 13, height: 1.35, fontWeight: FontWeight.w600))),
+      ]),
+    );
+  }
+}
+
+/// Nilai RX ONT dalam dBm dengan warna kualitas (ikon + teks, bukan warna saja).
+class SignalChip extends StatelessWidget {
+  const SignalChip(this.rx, {super.key});
+  final String rx;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = double.tryParse(rx.replaceAll(RegExp(r'[^0-9.\-]'), ''));
+    final (tone, icon) = v == null
+        ? (Tone.neutral, Icons.signal_cellular_off_rounded)
+        : v >= -25
+            ? (Tone.success, Icons.signal_cellular_alt_rounded)
+            : v >= -27
+                ? (Tone.warning, Icons.signal_cellular_alt_2_bar_rounded)
+                : (Tone.danger, Icons.signal_cellular_alt_1_bar_rounded);
+    final c = context.tone(tone);
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      Icon(icon, size: 16, color: c),
+      const SizedBox(width: 4),
+      Text(v == null ? '-' : '${v.toStringAsFixed(1)} dBm', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c)),
+    ]);
   }
 }
