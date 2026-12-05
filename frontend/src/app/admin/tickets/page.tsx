@@ -474,7 +474,7 @@ export default function AdminTicketsPage() {
       {/* Dispatch Modal */}
       {showDispatch && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
-          <div className="bg-card border border-border rounded-[20px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]" onClick={e => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-[20px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div>
@@ -803,7 +803,7 @@ export default function AdminTicketsPage() {
                   <button onClick={() => !dispatchLoading && setShowDispatch(false)} disabled={dispatchLoading} className="flex-1 py-2.5 text-sm font-semibold bg-muted text-foreground border border-border rounded-xl hover:bg-muted/80 transition disabled:opacity-50">
                     Batal
                   </button>
-                  <button onClick={handleDispatch} disabled={dispatchLoading} className="flex-[2] py-2.5 text-sm font-semibold bg-gradient-to-r from-primary to-[#9b10d6] text-white rounded-xl  transition disabled:opacity-50 flex items-center justify-center gap-2">
+                  <button onClick={handleDispatch} disabled={dispatchLoading} className="flex-[2] py-2.5 text-sm font-semibold bg-primary text-white rounded-xl transition disabled:opacity-50 flex items-center justify-center gap-2">
                     {dispatchLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                     {dispatchLoading ? 'Mengirim...' : `Kirim ke ${dispatchData?.technicians.length ?? 0} Teknisi`}
                   </button>

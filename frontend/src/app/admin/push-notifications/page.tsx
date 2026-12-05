@@ -110,40 +110,40 @@ type RecipientRole = 'customer' | 'agent' | 'technician' | 'admin' | 'all';
 
 const NOTIFICATION_TYPES_BY_ROLE: Record<RecipientRole, Array<{ value: string; label: string; icon: React.ComponentType<{ className?: string }>; color: string; activeColor: string }>> = {
   customer: [
-    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg shadow-blue-500/25' },
-    { value: 'tagihan', label: 'Tagihan', icon: ReceiptText, color: 'bg-primary/10 text-orange-600 border-orange-500/30', activeColor: 'bg-primary text-primary-foreground border-orange-500 shadow-lg shadow-orange-500/25' },
-    { value: 'gangguan', label: 'Gangguan', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg shadow-red-500/25' },
-    { value: 'promo', label: 'Promo', icon: Gift, color: 'bg-pink-500/10 text-pink-600 border-pink-500/30', activeColor: 'bg-pink-500 text-white border-pink-500 shadow-lg shadow-pink-500/25' },
-    { value: 'info', label: 'Info', icon: Info, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg shadow-emerald-500/25' },
-    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg shadow-purple-500/25' },
+    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg ' },
+    { value: 'tagihan', label: 'Tagihan', icon: ReceiptText, color: 'bg-primary/10 text-orange-600 border-orange-500/30', activeColor: 'bg-primary text-primary-foreground border-orange-500 shadow-lg ' },
+    { value: 'gangguan', label: 'Gangguan', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg ' },
+    { value: 'promo', label: 'Promo', icon: Gift, color: 'bg-pink-500/10 text-pink-600 border-pink-500/30', activeColor: 'bg-pink-500 text-white border-pink-500 shadow-lg ' },
+    { value: 'info', label: 'Info', icon: Info, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg ' },
+    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg ' },
   ],
   technician: [
-    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg shadow-blue-500/25' },
-    { value: 'tugas_baru', label: 'Tugas Baru', icon: Wrench, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30', activeColor: 'bg-amber-500 text-white border-amber-500 shadow-lg shadow-amber-500/25' },
-    { value: 'jadwal', label: 'Jadwal', icon: Zap, color: 'bg-primary/10 text-cyan-600 border-cyan-500/30', activeColor: 'bg-primary text-primary-foreground border-cyan-500 shadow-lg shadow-cyan-500/25' },
-    { value: 'info_teknis', label: 'Info Teknis', icon: Info, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg shadow-emerald-500/25' },
-    { value: 'darurat', label: 'Darurat', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg shadow-red-500/25' },
-    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg shadow-purple-500/25' },
+    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg ' },
+    { value: 'tugas_baru', label: 'Tugas Baru', icon: Wrench, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30', activeColor: 'bg-amber-500 text-white border-amber-500 shadow-lg ' },
+    { value: 'jadwal', label: 'Jadwal', icon: Zap, color: 'bg-primary/10 text-cyan-600 border-cyan-500/30', activeColor: 'bg-primary text-primary-foreground border-cyan-500 shadow-lg ' },
+    { value: 'info_teknis', label: 'Info Teknis', icon: Info, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg ' },
+    { value: 'darurat', label: 'Darurat', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg ' },
+    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg ' },
   ],
   agent: [
-    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg shadow-blue-500/25' },
-    { value: 'komisi', label: 'Komisi', icon: ReceiptText, color: 'bg-primary/10 text-orange-600 border-orange-500/30', activeColor: 'bg-primary text-primary-foreground border-orange-500 shadow-lg shadow-orange-500/25' },
-    { value: 'registrasi_baru', label: 'Registrasi Baru', icon: Users, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg shadow-emerald-500/25' },
-    { value: 'target', label: 'Target', icon: Zap, color: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/30', activeColor: 'bg-yellow-500 text-white border-yellow-500 shadow-lg shadow-yellow-500/25' },
-    { value: 'promo_agen', label: 'Promo Agen', icon: Gift, color: 'bg-pink-500/10 text-pink-600 border-pink-500/30', activeColor: 'bg-pink-500 text-white border-pink-500 shadow-lg shadow-pink-500/25' },
-    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg shadow-purple-500/25' },
+    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg ' },
+    { value: 'komisi', label: 'Komisi', icon: ReceiptText, color: 'bg-primary/10 text-orange-600 border-orange-500/30', activeColor: 'bg-primary text-primary-foreground border-orange-500 shadow-lg ' },
+    { value: 'registrasi_baru', label: 'Registrasi Baru', icon: Users, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg ' },
+    { value: 'target', label: 'Target', icon: Zap, color: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/30', activeColor: 'bg-yellow-500 text-white border-yellow-500 shadow-lg ' },
+    { value: 'promo_agen', label: 'Promo Agen', icon: Gift, color: 'bg-pink-500/10 text-pink-600 border-pink-500/30', activeColor: 'bg-pink-500 text-white border-pink-500 shadow-lg ' },
+    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg ' },
   ],
   admin: [
-    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg shadow-blue-500/25' },
-    { value: 'alert', label: 'Alert Sistem', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg shadow-red-500/25' },
-    { value: 'info', label: 'Info', icon: Info, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg shadow-emerald-500/25' },
-    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg shadow-purple-500/25' },
+    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg ' },
+    { value: 'alert', label: 'Alert Sistem', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg ' },
+    { value: 'info', label: 'Info', icon: Info, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg ' },
+    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg ' },
   ],
   all: [
-    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg shadow-blue-500/25' },
-    { value: 'gangguan', label: 'Gangguan Jaringan', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg shadow-red-500/25' },
-    { value: 'maintenance', label: 'Maintenance', icon: Wrench, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30', activeColor: 'bg-amber-500 text-white border-amber-500 shadow-lg shadow-amber-500/25' },
-    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg shadow-purple-500/25' },
+    { value: 'broadcast', label: 'Pengumuman', icon: RadioTower, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg ' },
+    { value: 'gangguan', label: 'Gangguan Jaringan', icon: AlertTriangle, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg ' },
+    { value: 'maintenance', label: 'Maintenance', icon: Wrench, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30', activeColor: 'bg-amber-500 text-white border-amber-500 shadow-lg ' },
+    { value: 'custom', label: 'Kustom', icon: MessageSquare, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg ' },
   ],
 };
 
@@ -375,7 +375,7 @@ export default function PushNotificationsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Bell className="h-5 w-5" /></span>
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bell className="h-5 w-5" /></span>
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold tracking-tight text-foreground">
               {t('pushNotif.title')}
@@ -393,7 +393,7 @@ export default function PushNotificationsPage() {
 
       {/* Stats Overview */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="border-blue-200/50 bg-gradient-to-br from-blue-50 to-white dark:from-blue-950/20 dark:to-background">
+        <Card className="border-blue-200/50 bg-blue-50 dark:bg-blue-950/20">
           <CardContent className="p-5">
             <div className="flex items-center justify-between mb-3 min-w-0">
               <div className="p-2 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -406,7 +406,7 @@ export default function PushNotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-emerald-200/50 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/20 dark:to-background">
+        <Card className="border-emerald-200/50 bg-emerald-50 dark:bg-emerald-950/20">
           <CardContent className="p-5">
             <div className="flex items-center justify-between mb-3 min-w-0">
               <div className="p-2 bg-emerald-500/10 rounded-lg flex items-center justify-center">
@@ -419,7 +419,7 @@ export default function PushNotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-orange-200/50 bg-gradient-to-br from-orange-50 to-white dark:from-orange-950/20 dark:to-background">
+        <Card className="border-orange-200/50 bg-orange-50 dark:bg-orange-950/20">
           <CardContent className="p-5">
             <div className="flex items-center justify-between mb-3 min-w-0">
               <div className="p-2 bg-orange-500/10 rounded-lg flex items-center justify-center">
@@ -432,7 +432,7 @@ export default function PushNotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-purple-200/50 bg-gradient-to-br from-purple-50 to-white dark:from-purple-950/20 dark:to-background">
+        <Card className="border-purple-200/50 bg-purple-50 dark:bg-purple-950/20">
           <CardContent className="p-5">
             <div className="flex items-center justify-between mb-3 min-w-0">
               <div className="p-2 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -479,11 +479,11 @@ export default function PushNotificationsPage() {
             <CardContent className="px-5 pt-0 pb-5">
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {([
-                  { value: 'customer' as RecipientRole, label: 'Pelanggan', icon: Users, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg shadow-blue-500/25', count: stats?.customersReachable ?? stats?.usersWithTokens ?? 0, unit: 'push' },
-                  { value: 'technician' as RecipientRole, label: 'Teknisi', icon: Wrench, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30', activeColor: 'bg-amber-500 text-white border-amber-500 shadow-lg shadow-amber-500/25', count: stats?.technicianSubscribers ?? 0, unit: 'terdaftar' },
-                  { value: 'agent' as RecipientRole, label: 'Agen', icon: Megaphone, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg shadow-emerald-500/25', count: stats?.agentSubscribers ?? 0, unit: 'terdaftar' },
-                  { value: 'admin' as RecipientRole, label: 'Admin', icon: Shield, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg shadow-red-500/25', count: stats?.adminSubscribers ?? 0, unit: 'terdaftar' },
-                  { value: 'all' as RecipientRole, label: 'Semua', icon: RadioTower, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg shadow-purple-500/25', count: (stats?.customersReachable ?? stats?.usersWithTokens ?? 0) + (stats?.agentSubscribers ?? 0) + (stats?.technicianSubscribers ?? 0) + (stats?.adminSubscribers ?? 0), unit: 'total' },
+                  { value: 'customer' as RecipientRole, label: 'Pelanggan', icon: Users, color: 'bg-primary/10 text-blue-600 border-blue-500/30', activeColor: 'bg-primary text-primary-foreground border-blue-500 shadow-lg ', count: stats?.customersReachable ?? stats?.usersWithTokens ?? 0, unit: 'push' },
+                  { value: 'technician' as RecipientRole, label: 'Teknisi', icon: Wrench, color: 'bg-amber-500/10 text-amber-600 border-amber-500/30', activeColor: 'bg-amber-500 text-white border-amber-500 shadow-lg ', count: stats?.technicianSubscribers ?? 0, unit: 'terdaftar' },
+                  { value: 'agent' as RecipientRole, label: 'Agen', icon: Megaphone, color: 'bg-success/10 text-emerald-600 border-emerald-500/30', activeColor: 'bg-success text-success-foreground border-emerald-500 shadow-lg ', count: stats?.agentSubscribers ?? 0, unit: 'terdaftar' },
+                  { value: 'admin' as RecipientRole, label: 'Admin', icon: Shield, color: 'bg-red-500/10 text-red-600 border-red-500/30', activeColor: 'bg-red-500 text-white border-red-500 shadow-lg ', count: stats?.adminSubscribers ?? 0, unit: 'terdaftar' },
+                  { value: 'all' as RecipientRole, label: 'Semua', icon: RadioTower, color: 'bg-primary/10 text-purple-600 border-border', activeColor: 'bg-primary text-primary-foreground border-purple-500 shadow-lg ', count: (stats?.customersReachable ?? stats?.usersWithTokens ?? 0) + (stats?.agentSubscribers ?? 0) + (stats?.technicianSubscribers ?? 0) + (stats?.adminSubscribers ?? 0), unit: 'total' },
                 ] as Array<{ value: RecipientRole; label: string; icon: React.ComponentType<{ className?: string }>; color: string; activeColor: string; count: number; unit: string }>).map((role) => {
                   const RoleIcon = role.icon;
                   const active = recipientRole === role.value;
@@ -671,7 +671,7 @@ export default function PushNotificationsPage() {
                   )}
 
                   {/* Subscriber info */}
-                  <div className="rounded-xl bg-gradient-to-br from-muted/80 to-muted/40 p-4 space-y-2">
+                  <div className="rounded-xl bg-muted/60 p-4 space-y-2">
                     {recipientRole === 'customer' && (
                       <>
                         <div className="flex items-center justify-between text-xs">
@@ -692,7 +692,7 @@ export default function PushNotificationsPage() {
                           <div className="pt-1.5">
                             <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                               <div
-                                className="bg-gradient-to-r from-emerald-400 to-emerald-500 h-2 rounded-full transition"
+                                className="bg-emerald-400 h-2 rounded-full transition"
                                 style={{ width: `${coveragePct}%` }}
                               />
                             </div>
@@ -761,7 +761,7 @@ export default function PushNotificationsPage() {
                   <CardContent className="px-5 pb-5">
                     {/* Phone mockup */}
                     <div className="mx-auto max-w-[280px]">
-                      <div className="bg-gradient-to-b from-gray-800 to-gray-900 rounded-2xl p-1 shadow-xl">
+                      <div className="bg-gray-900 rounded-2xl p-1 shadow-lg">
                         {/* Phone notch */}
                         <div className="flex justify-center py-1">
                           <div className="w-20 h-1 bg-gray-700 rounded-full" />
@@ -769,7 +769,7 @@ export default function PushNotificationsPage() {
                         {/* Notification card */}
                         <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 mx-1 mb-2">
                           <div className="flex items-start gap-2.5">
-                            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                            <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                               <Bell className="w-4 h-4 text-white" />
                             </div>
                             <div className="flex-1 min-w-0">

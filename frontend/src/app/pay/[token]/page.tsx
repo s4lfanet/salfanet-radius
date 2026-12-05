@@ -145,7 +145,7 @@ export default function PaymentPage() {
       <div className="max-w-lg mx-auto space-y-4 relative z-10">
         {/* Header */}
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-brand-500 rounded-full mb-3">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary rounded-full mb-3">
             <Wifi className="w-4 h-4 text-white" />
             <span className="text-xs font-bold text-white">Tagihan Pembayaran</span>
           </div>
@@ -154,7 +154,7 @@ export default function PaymentPage() {
 
         {/* Invoice Card */}
         <div className="bg-muted/80 rounded-2xl border border-border overflow-hidden">
-          <div className="bg-gradient-to-r from-primary to-brand-500 px-4 py-3">
+          <div className="bg-primary px-4 py-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-white">Detail Tagihan</span>
               {getStatusBadge(invoice.status)}
@@ -306,7 +306,7 @@ export default function PaymentPage() {
                 className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card transition disabled:opacity-50 mb-2"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-primary rounded-xl flex items-center justify-center ">
+                  <div className="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center ">
                     <QrCode className="w-5 h-5 text-white" />
                   </div>
                   <div className="text-left">
@@ -351,7 +351,7 @@ export default function PaymentPage() {
                               className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card transition disabled:opacity-50"
                             >
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 bg-gradient-to-br from-primary to-brand-500 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                                   <CreditCard className="w-5 h-5 text-white" />
                                 </div>
                                 <div className="text-left">
@@ -380,7 +380,7 @@ export default function PaymentPage() {
                       className="w-full flex items-center justify-between p-4 bg-card/50 border border-border rounded-xl hover:border-brand-500/50 hover:bg-card transition disabled:opacity-50"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-primary to-brand-500 rounded-xl flex items-center justify-center">
+                        <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                           <CreditCard className="w-5 h-5 text-white" />
                         </div>
                         <div className="text-left">

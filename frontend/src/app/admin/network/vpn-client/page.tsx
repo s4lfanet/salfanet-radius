@@ -1170,8 +1170,8 @@ ${vpnCmd}
 
           {/* Clients List */}
           {clients.length === 0 ? (
-            <div className="ao-card rounded-3xl border-2 border-dashed border-border p-16 text-center">
-              <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-brand-500/20 rounded-2xl flex items-center justify-center">
+            <div className="ao-card rounded-2xl border-2 border-dashed border-border p-16 text-center">
+              <div className="w-20 h-20 mx-auto mb-6 bg-primary/20 rounded-2xl flex items-center justify-center">
                 <Shield className="w-10 h-10 text-primary" />
               </div>
               <h3 className="text-lg sm:text-2xl font-bold text-foreground mb-3">{t('network.noVpnClientsYet')}</h3>
@@ -1183,7 +1183,7 @@ ${vpnCmd}
                   setFormData({ name: '', description: '', vpnServerId: '', vpnType: 'l2tp', customVpnIp: '', localNetworks: '' })
                   setShowModal(true)
                 }}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-brand-500 text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstVpnClient')}
@@ -1200,7 +1200,7 @@ ${vpnCmd}
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="p-2 bg-gradient-to-br from-brand-500/30 to-primary/30 rounded-lg flex items-center justify-center">
+                          <div className="p-2 bg-brand-500/30 rounded-lg flex items-center justify-center">
                             <Shield className="w-5 h-5 text-brand-500" />
                           </div>
                           <h3 className="font-bold text-lg text-foreground group-hover:text-brand-500 transition-colors">{client.name}</h3>
@@ -1316,7 +1316,7 @@ ${vpnCmd}
                             {expandedRoutingPanels.has(client.id) && (
                               <div className="mt-3 rounded-xl overflow-hidden border border-brand-500/20">
                                 {/* Panel header */}
-                                <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-brand-500/10 to-primary/10 border-b border-brand-500/20">
+                                <div className="flex items-center justify-between px-4 py-3 bg-brand-500/10 border-b border-brand-500/20">
                                   <div>
                                     <p className="text-xs font-bold text-brand-500">{t('network.vpsRoutingSetup')}</p>
                                     <p className="text-xs text-muted-foreground mt-0.5">{t('network.vpsRoutingSetupDesc')}</p>
@@ -1384,7 +1384,7 @@ ${vpnCmd}
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6 ">
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
+                <div className="p-2 bg-brand-500 rounded-lg flex items-center justify-center">
                   <Plus className="w-5 h-5 text-white" />
                 </div>
                 <h2 className="text-xl font-bold text-foreground">{t('network.addVpnClient')}</h2>
@@ -1470,7 +1470,7 @@ ${vpnCmd}
                         type="button"
                         onClick={() => { setFormData({ ...formData, vpnType: type, vpnServerId: '' }); if (type === 'wireguard') queryClient.invalidateQueries({ queryKey: buildQueryKey('/api/network/vps-wg-peer') }); if (type === 'l2tp') queryClient.invalidateQueries({ queryKey: buildQueryKey('/api/network/vps-l2tp-info') }); }}
                         className={`px-3 py-2.5 rounded-xl text-sm font-bold transition ${formData.vpnType === type
-                          ? 'bg-gradient-to-r from-brand-500 to-cyber-teal text-black '
+                          ? 'bg-brand-500 text-black '
                           : 'bg-muted/60 dark:bg-slate-800/60 border border-border text-foreground hover:bg-primary/10'
                         }`}
                       >
@@ -1566,7 +1566,7 @@ ${vpnCmd}
                   <button
                     type="submit"
                     disabled={creating}
-                    className="flex-1 px-4 py-3 bg-gradient-to-r from-brand-500 to-cyber-teal text-black font-bold rounded-xl transition disabled:opacity-50"
+                    className="flex-1 px-4 py-3 bg-brand-500 text-black font-bold rounded-xl transition disabled:opacity-50"
                   >
                     {creating ? t('common.creating') : t('network.createClient')}
                   </button>
@@ -1581,7 +1581,7 @@ ${vpnCmd}
           <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-4xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
+                <div className="p-2 bg-brand-500 rounded-lg flex items-center justify-center">
                   <Shield className="w-5 h-5 text-white" />
                 </div>
                 <h2 className="text-xl font-bold text-foreground">{t('network.vpnClientCredentials')}</h2>
@@ -1589,7 +1589,7 @@ ${vpnCmd}
 
               <div className="space-y-6">
                 {/* Credentials Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-5 bg-gradient-to-br from-primary/10 to-brand-500/10 border border-border rounded-xl">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-5 bg-primary/10 border border-border rounded-xl">
                   <div>
                     <p className="text-[13px] font-medium text-muted-foreground mb-1">{t('network.vpnServer')}</p>
                     <p className="font-mono text-sm text-foreground">{credentials.server}</p>
@@ -1652,7 +1652,7 @@ ${vpnCmd}
                         key={type}
                         onClick={() => setSelectedVpnType(type)}
                         className={`flex-1 min-w-[80px] px-4 py-2.5 rounded-xl text-sm font-bold transition ${selectedVpnType === type
-                          ? 'bg-gradient-to-r from-brand-500 to-cyber-teal text-black '
+                          ? 'bg-brand-500 text-black '
                           : 'bg-muted/60 dark:bg-slate-800/60 border border-border text-foreground hover:bg-primary/10'
                           }`}
                       >
@@ -1697,7 +1697,7 @@ ${vpnCmd}
                     </p>
                     <button
                       onClick={() => copyToClipboard(generateMikroTikScript())}
-                      className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-pink-500 text-white font-bold rounded-lg transition text-sm"
+                      className="flex items-center gap-2 px-4 py-2 bg-primary text-white font-bold rounded-lg transition text-sm"
                     >
                       <Copy className="w-4 h-4" />
                       {t('network.copyScript')}
@@ -1736,7 +1736,7 @@ ${vpnCmd}
 
               <button
                 onClick={() => { setShowCredentials(false); queryClient.invalidateQueries({ queryKey: buildQueryKey('/api/network/vpn-client') }); }}
-                className="w-full mt-6 px-4 py-4 bg-gradient-to-r from-primary to-pink-500 hover:from-primary/90 hover:to-pink-500/90 rounded-xl transition font-bold text-white "
+                className="w-full mt-6 px-4 py-4 bg-primary hover:bg-primary/90 rounded-xl transition font-bold text-white "
               >
                 {t('common.close')}
               </button>
@@ -1750,7 +1750,7 @@ ${vpnCmd}
             <div className="ao-card border border-brand-500/50 rounded-2xl max-w-xl w-full p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-gradient-to-br from-brand-500 to-primary rounded-lg flex items-center justify-center">
+                  <div className="p-2 bg-brand-500 rounded-lg flex items-center justify-center">
                     <Route className="w-5 h-5 text-white" />
                   </div>
                   <h2 className="text-xl font-bold text-foreground">Apply VPS Routing</h2>
@@ -1812,7 +1812,7 @@ ${vpnCmd}
                 <button
                   onClick={executeApplyRouting}
                   disabled={applyRoutingRunning}
-                  className="flex-1 px-4 py-2.5 text-sm font-bold bg-gradient-to-r from-brand-500 to-cyber-teal text-black rounded-xl transition disabled:opacity-50"
+                  className="flex-1 px-4 py-2.5 text-sm font-bold bg-brand-500 text-black rounded-xl transition disabled:opacity-50"
                 >
                   {applyRoutingRunning ? 'Menjalankan...' : 'Apply Routing'}
                 </button>

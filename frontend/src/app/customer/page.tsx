@@ -455,7 +455,7 @@ export default function CustomerDashboard() {
         <div className="mt-4 flex gap-2">
           <button
             onClick={() => router.push('/customer/renewal')}
-            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] transition hover:brightness-110"
+            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
           >
             <RefreshCw className="h-4 w-4" />
             Perpanjang

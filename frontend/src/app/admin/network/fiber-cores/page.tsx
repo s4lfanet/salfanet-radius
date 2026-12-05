@@ -286,7 +286,7 @@ export default function FiberCoresPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Circle className="h-5 w-5" /></span>
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Circle className="h-5 w-5" /></span>
             {t('fiberCore.title')}
           </h1>
           <p className="text-xs text-gray-500">{t('fiberCore.subtitle')}</p>
@@ -561,7 +561,7 @@ export default function FiberCoresPage() {
       {/* Action Dialog */}
       {isActionDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-md w-full border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-md w-full border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 {actionType === 'assign' && <Tag className="h-4 w-4 text-blue-500" />}

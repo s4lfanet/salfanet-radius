@@ -624,7 +624,7 @@ export default function AgentDashboardPage() {
       <section className="ao-hero ao-card p-5 lg:p-6 [&>*]:relative">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-4">
-            <span className="ao-gradient-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)]">
+            <span className="ao-gradient-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm">
               <Wallet className="h-6 w-6" />
             </span>
             <div className="min-w-0">
@@ -638,7 +638,7 @@ export default function AgentDashboardPage() {
           <div className="flex gap-2">
             <button
               onClick={() => setShowDepositModal(true)}
-              className="ao-focus ao-gradient-primary flex h-11 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] transition hover:brightness-110"
+              className="ao-focus ao-gradient-primary flex h-11 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
             >
               <Plus className="h-4 w-4" />
               {t('agent.portal.deposit')}
@@ -788,7 +788,7 @@ export default function AgentDashboardPage() {
       {/* Generated Vouchers Modal */}
       {showVouchersModal && generatedVouchers.length > 0 && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-card border border-border rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] max-w-md w-full max-h-[80vh] flex flex-col">
+          <div className="bg-card border border-border rounded-[20px] shadow-lg max-w-md w-full max-h-[80vh] flex flex-col">
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <Zap className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
@@ -838,7 +838,7 @@ export default function AgentDashboardPage() {
               </button>
               <button
                 onClick={() => setShowVouchersModal(false)}
-                className="px-4 py-2 text-sm font-bold bg-gradient-to-r from-primary to-cyan-600 text-white rounded-xl transition"
+                className="px-4 py-2 text-sm font-bold bg-primary text-white rounded-xl transition"
               >
                 {t('agent.portal.cancel')}
               </button>
@@ -850,7 +850,7 @@ export default function AgentDashboardPage() {
       {/* Deposit Modal */}
       {showDepositModal && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto overscroll-contain">
-          <div className="bg-card border border-border rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-sm sm:max-w-lg max-h-[92vh] flex flex-col">
+          <div className="bg-card border border-border rounded-[20px] shadow-lg w-full max-w-sm sm:max-w-lg max-h-[92vh] flex flex-col">
             <div className="px-4 sm:px-5 py-4 border-b border-border shrink-0">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <Wallet className="h-5 w-5 text-violet-600 dark:text-primary" />

@@ -100,13 +100,13 @@ export default function TopUpRequestPage() {
           {t('nav.backToDashboard')}
         </button>
 
-        <CyberCard className="p-5 bg-gradient-to-r from-primary/20 to-brand-500/20">
+        <CyberCard className="p-5 bg-primary/20">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-primary/10 rounded-xl border border-border  shrink-0 flex items-center justify-center">
               <DollarSign className="w-7 h-7 text-primary" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-white">
+              <h1 className="text-xl font-bold text-foreground">
                 {t('customer.topupRequest')}
               </h1>
               <p className="text-muted-foreground/70 text-sm mt-0.5">

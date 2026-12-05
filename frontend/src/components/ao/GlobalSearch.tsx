@@ -122,7 +122,7 @@ export const GlobalSearch = React.forwardRef<HTMLInputElement, { menu: MenuEntry
       </label>
 
       {open && term && (
-        <div id={listId} role="listbox" className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[min(70vh,28rem)] overflow-y-auto rounded-2xl border border-border bg-popover p-1.5 text-popover-foreground shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)]">
+        <div id={listId} role="listbox" className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[min(70vh,28rem)] overflow-y-auto rounded-2xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg">
           {results.length === 0 ? (
             <p className="px-3 py-6 text-center text-sm text-muted-foreground">
               {term.length < 2 || loading ? 'Ketik minimal 2 huruf…' : 'Tidak ada hasil'}

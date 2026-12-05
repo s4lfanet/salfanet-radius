@@ -90,7 +90,7 @@ export default function WhatsAppHistoryPage() {
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setViewingItem(null)}>
         <div className="bg-card border border-border dark:border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
-            <h2 className="text-lg font-bold text-foreground dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-500 dark:via-white dark:to-pink-500">{t('whatsapp.messageDetail')}</h2>
+            <h2 className="text-lg font-bold text-foreground">{t('whatsapp.messageDetail')}</h2>
             <button onClick={() => setViewingItem(null)} className="text-muted-foreground hover:text-foreground transition-colors text-xl leading-none">&times;</button>
           </div>
           <div className="min-h-0 p-5 overflow-y-auto overscroll-contain flex-1 space-y-3 text-sm">

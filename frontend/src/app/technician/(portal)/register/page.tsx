@@ -185,7 +185,7 @@ export default function TechnicianRegisterPage() {
             </p>
             <button
               onClick={handleReset}
-              className="w-full py-3 px-4 bg-gradient-to-r from-primary to-brand-500 text-white font-bold text-sm rounded-xl hover:opacity-90 transition"
+              className="w-full py-3 px-4 bg-primary text-white font-bold text-sm rounded-xl hover:opacity-90 transition"
             >
               Daftar Pelanggan Baru
             </button>
@@ -646,7 +646,7 @@ export default function TechnicianRegisterPage() {
                     <button
                       type="submit"
                       disabled={submitting || !canSubmit}
-                      className="w-full py-3.5 px-4 bg-gradient-to-r from-primary to-brand-500 text-white font-bold text-sm rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 bg-primary text-white font-bold text-sm rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
                     >
                       {submitting ? (
                         <>

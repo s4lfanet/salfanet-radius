@@ -407,7 +407,7 @@ export default function VpScriptsPage() {
       {/* Edit Modal */}
       {editing && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-3xl flex flex-col max-h-[90vh] border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-3xl flex flex-col max-h-[90vh] border border-border">
             <div className="p-4 border-b dark:border-slate-700 flex items-center justify-between">
               <div>
                 <h2 className="font-semibold text-foreground">

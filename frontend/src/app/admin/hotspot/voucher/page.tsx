@@ -553,7 +553,7 @@ export default function HotspotVoucherPage() {
       {/* ─── Delete Progress Overlay ─── */}
       {deleteOverlay.open && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-          <div className="bg-card border border-red-500/60 rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 shadow-md shadow-red-500/40">
+          <div className="bg-card border border-red-500/60 rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 shadow-md ">
             <div className="flex justify-center mb-5">
               {deleteOverlay.phase === 'done' ? (
                 <div className="w-16 h-16 rounded-full bg-green-500/20 border border-green-400 flex items-center justify-center">
@@ -635,7 +635,7 @@ export default function HotspotVoucherPage() {
                 </div>
                 <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
                   <div
-                    className="h-3 rounded-full transition duration-500 bg-gradient-to-r from-primary via-pink-500 to-brand-500"
+                    className="h-3 rounded-full transition duration-500 bg-primary"
                     style={{ width: `${genOverlay.total > 0 ? Math.round((genOverlay.current / genOverlay.total) * 100) : 0}%` }}
                   />
                 </div>
@@ -728,7 +728,7 @@ export default function HotspotVoucherPage() {
 
                 {/* Total Price Display */}
                 {selectedProfile && formData.quantity && (
-                  <div className="p-4 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-lg text-white">
+                  <div className="p-4 bg-teal-500 rounded-lg text-white">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-xs opacity-90">{t('hotspot.totalValue')}</p>
@@ -899,7 +899,7 @@ export default function HotspotVoucherPage() {
           <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.active')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.active}</p></div><Ticket className="h-6 w-6 text-green-600 dark:text-green-400" /></div>
         </div>
         <div className="ao-card p-3">
-          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.expired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.expired}</p></div><Ticket className="h-6 w-6 text-red-600 dark:text-red-400 drop-shadow-md shadow-red-500/40" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.expired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.expired}</p></div><Ticket className="h-6 w-6 text-red-600 dark:text-red-400 drop-shadow-md " /></div>
         </div>
         <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition col-span-2 sm:col-span-1">
           <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')} {t('common.price')}</p><p className="text-xl font-bold text-foreground drop-shadow-none mt-1">{formatCurrency(stats.totalValue)}</p></div><Ticket className="h-6 w-6 text-pink-500" /></div>

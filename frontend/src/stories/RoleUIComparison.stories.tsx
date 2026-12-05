@@ -136,10 +136,10 @@ export const ButtonComparison: Story = {
       <div>
         <h2 className="text-lg font-bold text-foreground mb-3">Current - Hardcoded neon gradients (to be replaced)</h2>
         <div className="flex flex-wrap gap-3">
-          <button className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-brand-500 to-brand-400 text-white text-xs font-bold rounded-xl hover:shadow-md shadow-brand-500/20 transition">
+          <button className="flex items-center gap-1.5 px-3 py-2 bg-brand-500 text-white text-xs font-bold rounded-xl hover:shadow-md transition">
             <CheckCircle2 className="w-3.5 h-3.5" /> Take Task
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white text-xs font-bold rounded-xl hover:shadow-md transition">
+          <button className="flex items-center gap-1.5 px-3 py-2 bg-emerald-500 text-white text-xs font-bold rounded-xl hover:shadow-md transition">
             <CheckCircle2 className="w-3.5 h-3.5" /> Resolve
           </button>
           <button className="flex items-center gap-1.5 px-3 py-2 bg-muted text-muted-foreground text-xs font-bold rounded-xl hover:bg-accent transition">
@@ -226,7 +226,7 @@ export const SidebarPattern: Story = {
       <aside className="w-60 bg-sidebar border-r border-sidebar-border flex flex-col">
         <div className="p-4 border-b border-sidebar-border">
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl">
+            <div className="p-2 bg-brand-500 rounded-xl">
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div>

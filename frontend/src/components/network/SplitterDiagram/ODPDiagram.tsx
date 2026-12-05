@@ -118,7 +118,7 @@ export function ODPDiagram({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="border border-gray-200 rounded bg-gradient-to-b from-emerald-50 to-white"
+        className="border border-gray-200 rounded bg-emerald-50"
       >
         <defs>
           {/* Gradient for ODP box */}

@@ -227,7 +227,7 @@ function PayManualPageContent() {
 
   if (submitted) {
     return (
-      <div className="min-h-dvh flex items-center justify-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50">
+      <div className="min-h-dvh flex items-center justify-center p-4 bg-blue-50">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6">
             <div className="text-center">
@@ -280,7 +280,7 @@ function PayManualPageContent() {
   }
 
   return (
-    <div className="min-h-dvh py-12 px-4 bg-gradient-to-br from-blue-50 to-indigo-50">
+    <div className="min-h-dvh py-12 px-4 bg-blue-50">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold mb-2">Pembayaran Manual</h1>

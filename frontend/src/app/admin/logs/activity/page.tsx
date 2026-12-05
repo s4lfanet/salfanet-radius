@@ -99,7 +99,7 @@ export default function ActivityLogsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Activity className="h-5 w-5" /></span>
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Activity className="h-5 w-5" /></span>
           <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             {t('nav.activityLogs') || 'Log Aktivitas'}
           </h1>

@@ -407,7 +407,7 @@ export default function TechnicianGenieACSPage() {
       {/* Detail Modal */}
       {(detailDevice || loadingDetail) && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => { setDetailDevice(null); setLoadingDetail(false); setWifiEdit(null); }}>
-          <div className="bg-card border border-border rounded-[20px] w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]" onClick={e => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-[20px] w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
             {loadingDetail ? (
               <div className="flex items-center justify-center py-20">
                 <Loader2 className="w-8 h-8 animate-spin text-brand-500" />

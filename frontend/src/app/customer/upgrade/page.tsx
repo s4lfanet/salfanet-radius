@@ -225,7 +225,7 @@ export default function UpgradePackagePage() {
           {/* Current Package Card */}
           {currentPackage && (
             <CyberCard className="bg-card border border-border overflow-hidden">
-              <div className="h-1 w-full bg-gradient-to-r from-primary via-pink-500 to-brand-500" />
+              <div className="h-1 w-full bg-primary" />
               <div className="p-5">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2.5 bg-primary/10 rounded-xl border border-border  flex items-center justify-center">

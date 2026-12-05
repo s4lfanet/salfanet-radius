@@ -167,7 +167,7 @@ function DaftarPageInner() {
               setFormData({ name: '', phone: '', email: '', address: '', areaId: '', profileId: '', notes: '', referralCode: '', idCardNumber: '', latitude: null, longitude: null });
               setIdCardPhoto('');
             }}
-            className="w-full px-4 py-3 bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 text-white text-sm font-bold rounded-xl transition duration-300 "
+            className="w-full px-4 py-3 bg-primary hover:bg-primary text-white text-sm font-bold rounded-xl transition duration-300 "
           >
             Daftar Lagi
           </button>
@@ -181,7 +181,7 @@ function DaftarPageInner() {
       <div className="max-w-lg mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary to-brand-500 rounded-2xl  mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-2xl mb-4">
             <Wifi className="w-8 h-8 text-white " />
           </div>
           <h1 className="salfanet-page-title">
@@ -336,7 +336,7 @@ function DaftarPageInner() {
                         );
                       }}
                       disabled={submitting}
-                      className="flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 disabled:from-gray-600 disabled:to-gray-600 text-white rounded-xl transition "
+                      className="flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold bg-primary hover:bg-primary disabled:from-gray-600 disabled:to-gray-600 text-white rounded-xl transition "
                     >
                       {submitting ? (
                         <><Loader2 className="w-3.5 h-3.5 animate-spin" />Mengambil...</>
@@ -402,7 +402,7 @@ function DaftarPageInner() {
               </div>
 
               {selectedProfile && (
-                <div className="bg-gradient-to-br from-primary/20 to-brand-500/20 p-4 rounded-xl border border-border">
+                <div className="bg-primary/20 p-4 rounded-xl border border-border">
                   <h4 className="text-xs font-bold text-brand-500 mb-2">Detail Paket</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
@@ -523,7 +523,7 @@ function DaftarPageInner() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-brand-500 hover:from-primary hover:to-brand-600 disabled:from-gray-600 disabled:to-gray-600 text-white text-sm font-bold rounded-xl transition duration-300  disabled:shadow-none"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-primary hover:bg-primary disabled:from-gray-600 disabled:to-gray-600 text-white text-sm font-bold rounded-xl transition duration-300 disabled:shadow-none"
             >
               {submitting ? (
                 <><Loader2 className="w-4 h-4 animate-spin" />Mengirim...</>

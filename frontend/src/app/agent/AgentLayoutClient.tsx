@@ -112,12 +112,12 @@ function AgentSidebar({
                   <Image unoptimized src={company.logo} alt={company.name || 'Logo'} width={48} height={48} className="max-w-full max-h-full w-auto h-auto object-contain" />
                 </div>
               ) : (
-                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center border border-brand-400/40">
+                <div className="w-12 h-12 rounded-lg bg-brand-500 flex items-center justify-center border border-brand-400/40">
                   <Ticket className="w-6 h-6 text-white" />
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold tracking-wider text-gray-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-brand-400 dark:via-brand-300 dark:to-blue-400 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
                   {company.name || t('agent.portal.title')}
                 </h1>
                 <p className="text-xs text-muted-foreground">{t('agent.portal.subtitle')}</p>
@@ -182,7 +182,7 @@ function AgentSidebar({
           {agent && (
             <div className="mb-3">
               <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sidebar-accent border border-sidebar-border">
-                <div className="p-2 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex items-center justify-center">
+                <div className="p-2 bg-brand-500 rounded-lg flex items-center justify-center">
                   <User className="w-4 h-4 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">

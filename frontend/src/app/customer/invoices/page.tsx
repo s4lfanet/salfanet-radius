@@ -478,7 +478,7 @@ export default function CustomerInvoicesPage() {
       {/* Manual Payment Proof Modal */}
       {manualPayModal && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
-          <div className="bg-card dark:bg-slate-900 border border-border rounded-[20px] w-full max-w-md max-h-[80vh] overflow-y-auto shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]">
+          <div className="bg-card dark:bg-slate-900 border border-border rounded-[20px] w-full max-w-md max-h-[80vh] overflow-y-auto shadow-lg">
             <div className="p-5 border-b border-border/50 dark:border-slate-700/50 sticky top-0 bg-card dark:bg-slate-900 z-10">
               <div className="flex items-center justify-between">
                 <div>

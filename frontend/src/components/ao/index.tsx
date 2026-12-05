@@ -43,7 +43,7 @@ export function PageHeader({
     <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="flex min-w-0 items-start gap-3">
         {icon && (
-          <span className="ao-gradient-primary mt-0.5 hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:flex">
+          <span className="ao-gradient-primary mt-0.5 hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:flex">
             {React.cloneElement(icon, { className: 'h-5 w-5' })}
           </span>
         )}
@@ -375,7 +375,7 @@ export function ThemeSwitcher({ compact }: { compact?: boolean }) {
         {React.cloneElement(current, { className: 'h-[18px] w-[18px]' })}
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)]">
+        <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg">
           {MODES.map((m) => (
             <button
               key={m.mode}

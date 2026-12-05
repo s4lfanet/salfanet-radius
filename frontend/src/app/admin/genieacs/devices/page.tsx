@@ -653,7 +653,7 @@ export default function GenieACSDevicesPage() {
             {/* Header */}
             <div>
               <h1 className="salfanet-page-title flex items-center gap-3 text-foreground tracking-tight">
-                <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Server className="h-5 w-5" /></span>
+                <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
                 <div>
                   <span>{t('genieacs.devicesTitle')}</span>
                 </div>
@@ -691,7 +691,7 @@ export default function GenieACSDevicesPage() {
           {/* Header */}
           <div>
             <h1 className="salfanet-page-title flex items-center gap-3 text-foreground tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_16px_-6px_rgb(70_95_255/0.55)] sm:inline-flex"><Server className="h-5 w-5" /></span>
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
               <div>
                 <span>{t('genieacs.devicesTitle')}</span>
               </div>
@@ -983,9 +983,9 @@ export default function GenieACSDevicesPage() {
           {/* Device Detail Modal */}
           {showDetailModal && createPortal(
             <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-              <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4 border border-border">
+              <div className="bg-card rounded-[20px] shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4 border border-border">
                 {/* Modal Header */}
-                <div className="bg-gradient-to-r from-primary to-primary p-3 text-white flex items-center justify-between">
+                <div className="bg-primary p-3 text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Server className="w-4 h-4" />
                     <div>
@@ -1553,9 +1553,9 @@ export default function GenieACSDevicesPage() {
       {/* Parameter Browser Modal */}
       {showParamBrowser && createPortal(
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-5xl max-h-[92vh] overflow-hidden mx-4 flex flex-col border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-5xl max-h-[92vh] overflow-hidden mx-4 flex flex-col border border-border">
             {/* Header */}
-            <div className="bg-gradient-to-r from-teal-600 to-teal-400 p-3 text-white flex items-center justify-between shrink-0">
+            <div className="bg-teal-600 p-3 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <List className="w-4 h-4" />
                 <div>
@@ -1776,7 +1776,7 @@ export default function GenieACSDevicesPage() {
       {/* Generate Script Modal */}
       {showGenModal && createPortal(
         <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
-          <div className="bg-card rounded-[20px] shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] w-full max-w-2xl mx-4 flex flex-col max-h-[85vh] border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-2xl mx-4 flex flex-col max-h-[85vh] border border-border">
             <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
               <div>
                 <h3 className="font-semibold text-sm">

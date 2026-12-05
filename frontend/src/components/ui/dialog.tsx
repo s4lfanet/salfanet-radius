@@ -68,7 +68,7 @@ function DialogContent({
             "grid gap-0 p-0 rounded-[20px] flex-col flex",
             "bg-card text-card-foreground",
             "border border-border",
-            "shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)]",
+            "shadow-lg",
             // Animation
             "duration-200",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",

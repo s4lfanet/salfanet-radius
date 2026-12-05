@@ -169,7 +169,7 @@ function PaymentSuccessContent() {
         </div>
         <h1 className="text-base font-bold text-white mb-1">Oops!</h1>
         <p className="text-xs text-muted-foreground/70 mb-4">{error || t('payment.dataNotFound')}</p>
-        <button onClick={() => router.push('/')} className="px-6 py-2.5 text-xs font-bold bg-gradient-to-r from-primary to-brand-500 text-white rounded-xl ">{t('common.back')}</button>
+        <button onClick={() => router.push('/')} className="px-6 py-2.5 text-xs font-bold bg-primary text-white rounded-xl ">{t('common.back')}</button>
       </div>
     </div>
   );
@@ -183,7 +183,7 @@ function PaymentSuccessContent() {
           <div className="text-center">
             <div className="inline-block relative mb-4">
               <div className="absolute inset-0 bg-green-500/30 rounded-full animate-ping"></div>
-              <div className="relative w-20 h-20 bg-gradient-to-br from-green-500 to-brand-500 rounded-full flex items-center justify-center mx-auto ">
+              <div className="relative w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto ">
                 <CheckCircle2 className="w-10 h-10 text-white " />
               </div>
             </div>
@@ -192,7 +192,7 @@ function PaymentSuccessContent() {
           </div>
 
           <div className="bg-muted/80 rounded-2xl border border-green-500/50 overflow-hidden ">
-            <div className="bg-gradient-to-r from-green-500 to-brand-500 px-4 py-3">
+            <div className="bg-green-500 px-4 py-3">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[11px] text-white/80">{t('payment.agentDepositBalance')}</span>
                 {isPaid && <span className="px-2 py-0.5 bg-white/20 rounded-full text-[11px] font-bold text-white">{t('payment.depositSuccessStatus')}</span>}
@@ -200,7 +200,7 @@ function PaymentSuccessContent() {
               <p className="text-sm font-bold text-white">{deposit.agentName}</p>
             </div>
             <div className="p-5 space-y-4">
-              <div className="text-center py-5 bg-gradient-to-br from-green-500/10 to-brand-500/10 rounded-xl border border-green-500/20">
+              <div className="text-center py-5 bg-green-500/10 rounded-xl border border-green-500/20">
                 <p className="text-[11px] text-muted-foreground/60 mb-1">{t('payment.depositAmount')}</p>
                 <p className="text-3xl font-bold text-green-500">{formatCurrency(deposit.amount)}</p>
               </div>
@@ -239,7 +239,7 @@ function PaymentSuccessContent() {
             </div>
           </div>
 
-          <button onClick={() => router.push('/agent/dashboard')} className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-gradient-to-r from-primary to-brand-500 rounded-xl ">
+          <button onClick={() => router.push('/agent/dashboard')} className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-primary rounded-xl ">
             {t('payment.toDashboard')}<ArrowRight className="w-4 h-4" />
           </button>
 
@@ -261,7 +261,7 @@ function PaymentSuccessContent() {
         <div className="text-center">
           <div className="inline-block relative mb-4">
             <div className="absolute inset-0 bg-green-500/30 rounded-full animate-ping"></div>
-            <div className="relative w-20 h-20 bg-gradient-to-br from-green-500 to-brand-500 rounded-full flex items-center justify-center mx-auto ">
+            <div className="relative w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto ">
               <CheckCircle2 className="w-10 h-10 text-white " />
             </div>
           </div>
@@ -270,7 +270,7 @@ function PaymentSuccessContent() {
         </div>
 
         <div className="bg-muted/80 rounded-2xl border border-green-500/50 overflow-hidden ">
-          <div className="bg-gradient-to-r from-green-500 to-brand-500 px-4 py-3">
+          <div className="bg-green-500 px-4 py-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] text-white/80">{t('common.invoice')}</span>
               {isPaid && <span className="px-2 py-0.5 bg-white/20 rounded-full text-[11px] font-bold text-white">{t('customer.paid').toUpperCase()}</span>}
@@ -278,7 +278,7 @@ function PaymentSuccessContent() {
             <p className="text-sm font-bold text-white">#{invoice?.invoiceNumber}</p>
           </div>
           <div className="p-5 space-y-4">
-            <div className="text-center py-5 bg-gradient-to-br from-green-500/10 to-brand-500/10 rounded-xl border border-green-500/20">
+            <div className="text-center py-5 bg-green-500/10 rounded-xl border border-green-500/20">
               <p className="text-[11px] text-muted-foreground/60 mb-1">{t('payment.totalPayment')}</p>
               <p className="text-3xl font-bold text-green-500">{formatCurrency(invoice?.amount || 0)}</p>
             </div>
@@ -322,7 +322,7 @@ function PaymentSuccessContent() {
           <button onClick={() => router.push(`/pay/${token}`)} className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-medium bg-card text-white rounded-xl border border-border hover:border-green-500">
             <Download className="w-4 h-4 text-brand-500" />{t('payment.viewInvoice')}
           </button>
-          <button onClick={() => router.push('/')} className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold text-white bg-gradient-to-r from-green-500 to-brand-500 rounded-xl ">
+          <button onClick={() => router.push('/')} className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold text-white bg-green-500 rounded-xl ">
             {t('common.done')}<ArrowRight className="w-4 h-4" />
           </button>
         </div>

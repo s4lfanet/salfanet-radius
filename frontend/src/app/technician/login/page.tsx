@@ -88,7 +88,7 @@ export default function TechnicianLoginPage() {
         </div>
       </div>
       {/* -- Left Panel: Login Form -- */}
-      <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-xl px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0">
+      <div className="flex items-start justify-center w-full lg:w-[430px] lg:min-h-dvh bg-card border-r border-border shadow-lg px-4 pt-6 pb-6 sm:px-8 sm:pt-10 lg:pt-14 sm:pb-10 flex-shrink-0">
         <div className="w-full max-w-[320px]">
 
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={Wrench} />
@@ -167,7 +167,7 @@ export default function TechnicianLoginPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
             {companyName}
           </h1>
-          <div className="mb-4 h-1.5 w-28 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500" />
+          <div className="mb-4 h-1.5 w-28 rounded-full bg-blue-600" />
           <p className="text-base text-muted-foreground mb-8 leading-relaxed">
             Portal khusus teknisi lapangan untuk menerima tiket kerja, dokumentasi instalasi, dan pendaftaran pelanggan dari lokasi.
           </p>

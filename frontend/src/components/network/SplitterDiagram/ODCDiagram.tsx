@@ -117,7 +117,7 @@ export function ODCDiagram({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="border border-gray-200 rounded bg-gradient-to-br from-cyan-50 to-white"
+        className="border border-gray-200 rounded bg-cyan-50"
       >
         <defs>
           {/* Gradient for cabinet */}

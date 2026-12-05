@@ -196,9 +196,9 @@ export default function MapPicker({
 
   return createPortal(
     <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-2 md:p-4" style={{ zIndex: 10001 }}>
-      <div className="bg-gradient-to-br from-slate-900 to-[#1a0f35] rounded-none sm:rounded-xl md:rounded-2xl  border-0 sm:border-2 border-cyber-purple/30 w-full max-w-5xl h-dvh sm:h-auto sm:max-h-[95vh] md:max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-gradient-to-br from-slate-900 to-[#1a0f35] rounded-none sm:rounded-xl md:rounded-2xl border-0 sm:border-2 border-cyber-purple/30 w-full max-w-5xl h-dvh sm:h-auto sm:max-h-[95vh] md:max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4 border-b border-cyber-purple/20 bg-gradient-to-r from-cyber-purple/10 to-cyber-cyan/10 flex-shrink-0">
+        <div className="flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4 border-b border-cyber-purple/20 bg-brand-500 flex-shrink-0">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="p-1.5 sm:p-2 bg-cyber-cyan/20 rounded-lg border border-cyber-cyan/30">
               <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-cyber-cyan" />
@@ -226,7 +226,7 @@ export default function MapPicker({
                 <button
                   onClick={() => setBasemap('street')}
                   className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full ${basemap === 'street'
-                      ? 'bg-gradient-to-r from-cyber-cyan to-cyber-teal text-black '
+                      ? 'bg-brand-500 text-black '
                       : 'text-cyber-lavender hover:bg-cyber-purple/20'
                     }`}
                 >
@@ -237,7 +237,7 @@ export default function MapPicker({
                 <button
                   onClick={() => setBasemap('satellite')}
                   className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full border-t border-cyber-purple/20 ${basemap === 'satellite'
-                      ? 'bg-gradient-to-r from-cyber-cyan to-cyber-teal text-black '
+                      ? 'bg-brand-500 text-black '
                       : 'text-cyber-lavender hover:bg-cyber-purple/20'
                     }`}
                 >
@@ -280,7 +280,7 @@ export default function MapPicker({
           {/* Coordinates Display */}
           <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             {position ? (
-              <div className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-cyber-purple/20 to-cyber-cyan/20 border border-cyber-cyan/30 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg flex-1 min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 bg-brand-500 border border-cyber-cyan/30 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg flex-1 min-w-0">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-cyber-cyan flex-shrink-0" />
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] sm:text-xs text-cyber-lavender/70">Koordinat: </span>
@@ -299,7 +299,7 @@ export default function MapPicker({
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 border-t border-cyber-purple/20 bg-gradient-to-r from-cyber-purple/5 to-cyber-cyan/5 flex-shrink-0">
+        <div className="flex justify-end gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 border-t border-cyber-purple/20 bg-brand-500 flex-shrink-0">
           <button
             onClick={onClose}
             className="px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold border-2 border-cyber-purple/40 text-cyber-lavender rounded-lg sm:rounded-xl hover:bg-cyber-purple/10 hover:border-cyber-purple/60 transition"
@@ -309,7 +309,7 @@ export default function MapPicker({
           <button
             onClick={handleConfirm}
             disabled={!position}
-            className="px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold bg-gradient-to-r from-cyber-cyan to-cyber-teal text-black rounded-lg sm:rounded-xl hover: disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none transition"
+            className="px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold bg-brand-500 text-black rounded-lg sm:rounded-xl hover: disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none transition"
           >
             Pilih Lokasi Ini
           </button>
