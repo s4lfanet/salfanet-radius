@@ -161,6 +161,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       );
 
+  Widget _section(String title, List<Widget> children) => Padding(
+        padding: const EdgeInsets.only(bottom: Gap.lg),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(Gap.lg),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+              ...children,
+            ]),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -178,8 +191,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: ListView(
               padding: const EdgeInsets.all(Gap.page),
               children: [
+                _section('Akun', [
                 _field('username', 'Username PPPoE', req: true),
                 _field('password', 'Password (min. 6 karakter)', req: true),
+                ]),
+                _section('Data pelanggan', [
                 _field('name', 'Nama lengkap', req: true),
                 _field('phone', 'HP / WhatsApp', req: true, type: TextInputType.phone),
                 _field('email', 'Email', type: TextInputType.emailAddress),
@@ -190,7 +206,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Expanded(child: _field('longitude', 'Longitude *', req: true, type: const TextInputType.numberWithOptions(decimal: true, signed: true))),
                 ]),
                 Align(alignment: Alignment.centerLeft, child: OutlinedButton.icon(onPressed: _fillGps, icon: const Icon(Icons.my_location), label: const Text('Ambil lokasi GPS'))),
-                const SizedBox(height: Gap.lg),
+                ]),
+                _section('Layanan', [
                 _drop('Paket internet', _profileId, _profiles, (v) => setState(() => _profileId = v), req: true),
                 _drop('Router', _routerId, _routers, (v) => setState(() => _routerId = v)),
                 _drop('Area', _areaId, _areas, (v) => setState(() => _areaId = v)),
@@ -201,6 +218,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: Gap.md),
                 _field('billingDay', 'Tanggal tagihan', type: TextInputType.number),
+                ]),
+                _section('Dokumen dan foto', [
                 _field('referralCode', 'Kode referral'),
                 _field('idCardNumber', 'NIK KTP'),
                 ListTile(
@@ -217,11 +236,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   subtitle: Text('${_installPaths.length} foto'),
                   trailing: TextButton(onPressed: () => _shoot(false), child: const Text('Tambah foto')),
                 ),
+                ]),
+                _section('Lainnya', [
                 _field('ipAddress', 'IP statis'),
                 _field('macAddress', 'MAC address'),
                 _field('comment', 'Catatan', lines: 2),
-                const SizedBox(height: Gap.md),
-                FilledButton(onPressed: _busy ? null : _submit, style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)), child: Text(_busy ? 'Mengirim...' : 'Daftarkan')),
+                ]),
+                FilledButton(onPressed: _busy ? null : _submit, style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)), child: Text(_busy ? 'Mengirim...' : 'Daftarkan')),
               ],
             ),
           ),

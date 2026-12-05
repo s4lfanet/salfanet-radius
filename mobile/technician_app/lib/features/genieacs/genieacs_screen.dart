@@ -206,6 +206,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
                   child: ListView(padding: const EdgeInsets.all(Gap.page), children: [
                     Wrap(spacing: Gap.sm, children: [FilledButton.icon(onPressed: _reboot, icon: const Icon(Icons.restart_alt), label: const Text('Reboot'))]),
                     const SizedBox(height: Gap.md),
+                    Card(child: Padding(padding: const EdgeInsets.all(Gap.md), child: Column(children: [
                     row('Status', d['status']),
                     row('Username PPPoE', d['pppoeUsername']),
                     row('Serial', d['serialNumber']),
@@ -216,10 +217,12 @@ class _DeviceScreenState extends State<DeviceScreen> {
                     row('Uptime', d['uptime']),
                     row('Firmware', d['softwareVersion']),
                     row('Perangkat tersambung', d['totalConnected']),
+                    ]))),
                     const SizedBox(height: Gap.md),
-                    Text('Wi-Fi', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                    Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: Text('Wi-Fi', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
                     for (final w in maps(d['wlanConfigs']))
                       CardTile(
+                        spaced: true,
                         title: Text(str(w['ssid'])),
                         subtitle: Text('Indeks ${str(w['index'] ?? w['wifiIndex'], '1')}'),
                         trailing: TextButton(onPressed: () => _wifi(w), child: const Text('Ubah')),

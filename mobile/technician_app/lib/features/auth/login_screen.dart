@@ -79,7 +79,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       backgroundColor: AppTheme.brand,
-      body: SafeArea(
+      body: DecoratedBox(
+        decoration: const BoxDecoration(gradient: LinearGradient(colors: [AppTheme.brand, AppTheme.indigo], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+        child: SafeArea(
         bottom: false,
         child: Column(
           children: [
@@ -201,6 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
