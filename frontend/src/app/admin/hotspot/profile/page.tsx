@@ -149,7 +149,6 @@ export default function HotspotProfilePage() {
       }
     }
 
-    // Parse speed string back into builder fields
     let speedDownload = '5', speedUpload = '5', speedUnit: 'Mbps' | 'Kbps' = 'Mbps';
     let burstDl = '', burstUl = '', thDl = '', thUl = '', burstT = '8', prio = '8', laDl = '', laUl = '';
     let hasBurst = false;

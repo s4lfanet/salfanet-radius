@@ -23,7 +23,6 @@ export async function GET(
       if (!auth.authorized) return auth.response;
     }
     
-    // Validate ID
     if (!id || id === 'undefined' || id === 'null') {
       return NextResponse.json({
         success: false,

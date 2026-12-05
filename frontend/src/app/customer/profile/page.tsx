@@ -37,7 +37,6 @@ export default function CustomerProfilePage() {
   const [companyName, setCompanyName] = useState('Radius');
 
   useEffect(() => {
-    // Check authentication
     const token = localStorage.getItem('customer_token');
     
     if (!token) {

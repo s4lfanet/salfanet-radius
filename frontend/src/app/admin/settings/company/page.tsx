@@ -142,10 +142,8 @@ export default function CompanySettingsPage() {
     }
   };
 
-  // Check if timezone has changed
   const timezoneChanged = settings.timezone !== initialTimezone;
 
-  // Handle restart services
   const handleRestartServices = async () => {
     setRestarting(true);
     try {
@@ -191,7 +189,6 @@ export default function CompanySettingsPage() {
     }
   };
 
-  // Handle save and restart
   const handleSaveAndRestart = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -246,7 +243,6 @@ export default function CompanySettingsPage() {
         logo: settings.logo,
       });
 
-      // Update timezone library
       setCurrentTimezone(settings.timezone);
       setInitialTimezone(settings.timezone);
 

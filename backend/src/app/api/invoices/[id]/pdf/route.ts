@@ -5,7 +5,6 @@ import { requirePermission } from '@/server/middleware/api-auth';
 import { verifyCollector } from '@/server/auth/collector-auth';
 import { getCollectorScope, inScope } from '@/server/auth/collector-scope';
 
-// Get single invoice PDF data
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -42,7 +41,6 @@ export async function GET(
   try {
     const { id } = await params;
     
-    // Fetch invoice with relations
     const invoice = await prisma.invoice.findUnique({
       where: { id },
       include: {
@@ -80,10 +78,8 @@ export async function GET(
       return NextResponse.json({ success: false, error: 'Pelanggan ini bukan di area atau router Anda' }, { status: 403 });
     }
 
-    // Get company info
     const company = await prisma.company.findFirst();
 
-    // Parse bank accounts from company
     const bankAccounts = (() => {
       try {
         if (!company?.bankAccounts) return [];

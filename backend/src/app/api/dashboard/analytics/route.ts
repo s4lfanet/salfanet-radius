@@ -103,7 +103,6 @@ export async function GET(request: NextRequest) {
       const userGrowth = [];
       let cumulativeTotal = 0;
 
-      // Get total users before 12 months ago
       const twelveMonthsAgo = new Date(Date.UTC(currentYear, currentMonth - 11, 1));
       const usersBefore = await prisma.pppoeUser.count({
         where: { createdAt: { lt: twelveMonthsAgo } },

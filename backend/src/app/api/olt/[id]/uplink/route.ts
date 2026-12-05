@@ -372,7 +372,6 @@ async function getInterfaceStatusSNMP(
 
   if (!descrWalk.success || !descrWalk.results) return {};
 
-  // Build normalizedName → ifIndex map
   let idx: string | undefined;
   for (const [oid, name] of Object.entries(descrWalk.results)) {
     if (normalize(name) === normalize(ifaceName)) {

@@ -1496,7 +1496,6 @@ export default function PppoeUsersPage() {
     return matchesRouterGlobal && matchesSession && matchesPaymentStatus;
   });
 
-  // Calculate stats
   const now = nowWIB();
   const startOfMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   const registrationsThisMonth = usersWithOnline.filter((u) => new Date(u.createdAt) >= startOfMonth).length;

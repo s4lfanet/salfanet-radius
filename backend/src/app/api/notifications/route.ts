@@ -13,7 +13,6 @@ export async function GET(request: NextRequest) {
     const limit = parseInt(searchParams.get('limit') || '10');
     const sinceParam = searchParams.get('since');
 
-    // Build where clause
     const where: any = {};
     if (unreadOnly) where.isRead = false;
     if (type) where.type = type;
@@ -31,7 +30,6 @@ export async function GET(request: NextRequest) {
       where: { isRead: false },
     });
 
-    // Get category counts
     const allNotifications = await prisma.notification.groupBy({
       by: ['type'],
       _count: {

@@ -34,7 +34,6 @@ export async function GET(req: NextRequest) {
       orderBy: { paidAt: 'desc' },
     });
 
-    // Fetch user details for enrichment
     const userIds = [...new Set(invoices.map(i => i.userId).filter(Boolean))] as string[];
     const users = await prisma.pppoeUser.findMany({
       where: { id: { in: userIds } },

@@ -7,7 +7,6 @@ import { managePppSecret, shouldManagePppSecretForSuspend, kickPppoeSession } fr
 
 export async function PUT(request: Request) {
   try {
-    // Check authentication
     const authCheck = await requirePermission('customers.edit');
     if (!authCheck.authorized) return authCheck.response;
     const session = authCheck.session;
@@ -28,7 +27,6 @@ export async function PUT(request: Request) {
       );
     }
 
-    // Get current user data for comparison
     const currentUser = await prisma.pppoeUser.findUnique({
       where: { id: userId },
       select: { 
@@ -67,9 +65,7 @@ export async function PUT(request: Request) {
         data: { status },
       });
 
-      // Update RADIUS based on status
       if (status === 'active') {
-        // Remove suspension markers
         await tx.radcheck.deleteMany({
           where: {
             username: user.username,
@@ -125,7 +121,6 @@ export async function PUT(request: Request) {
         // Isolated users MUST still be able to login (to get isolir profile)
         // So we keep Cleartext-Password and just change the group.
 
-        // Remove any existing suspension markers
         await tx.radcheck.deleteMany({
           where: {
             username: user.username,

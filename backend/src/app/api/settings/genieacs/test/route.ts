@@ -19,7 +19,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate host URL format
     let validatedHost = host;
     try {
       const url = new URL(host);

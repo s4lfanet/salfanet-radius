@@ -80,7 +80,6 @@ export async function logActivity(params: LogActivityParams) {
 
     console.log(`[Activity] ${username} - ${action} (${module}) - ${status}`);
 
-    // Create notifications for various activities
     if (module === 'system' && status === 'error' && 
         ['health_check', 'auto_restart_failed', 'backup_failed', 'database_error'].includes(action)) {
       try {
@@ -98,7 +97,6 @@ export async function logActivity(params: LogActivityParams) {
       }
     }
 
-    // Create notification for suspicious activities
     if (status === 'warning' && module === 'auth' && 
         ['failed_login_attempts', 'concurrent_sessions', 'unusual_location'].includes(action)) {
       try {
@@ -196,7 +194,6 @@ export async function cleanOldActivities(daysToKeep: number = 30) {
   const startedAt = new Date();
   const { nanoid } = await import('nanoid');
   
-  // Create history record in database
   const history = await prisma.cronHistory.create({
     data: {
       id: nanoid(),
@@ -220,7 +217,6 @@ export async function cleanOldActivities(daysToKeep: number = 30) {
 
     console.log(`[Activity] Cleaned ${result.count} old activities`);
     
-    // Update history with success
     const completedAt = new Date();
     await prisma.cronHistory.update({
       where: { id: history.id },
@@ -240,7 +236,6 @@ export async function cleanOldActivities(daysToKeep: number = 30) {
   } catch (error: any) {
     console.error('[Clean Activities Error]', error);
     
-    // Update history with error
     const completedAt = new Date();
     await prisma.cronHistory.update({
       where: { id: history.id },

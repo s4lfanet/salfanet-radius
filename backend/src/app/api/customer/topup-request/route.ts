@@ -29,7 +29,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid or expired token' }, { status: 401 });
     }
 
-    // Get PPPoE user directly from session
     const pppoeUser = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
     });
@@ -51,7 +50,6 @@ export async function POST(request: NextRequest) {
 
     let proofPath: string | null = null;
 
-    // Handle file upload
     if (proofFile && paymentMethod !== 'CASH') {
       const bytes = await proofFile.arrayBuffer();
       const buffer = Buffer.from(bytes);
@@ -64,7 +62,6 @@ export async function POST(request: NextRequest) {
       proofPath = `/uploads/topup-proofs/${filename}`;
     }
 
-    // Get or create INCOME category for deposits
     let depositCategory = await prisma.transactionCategory.findFirst({
       where: { name: 'DEPOSIT_REQUEST', type: 'INCOME' }
     });
@@ -93,7 +90,6 @@ export async function POST(request: NextRequest) {
       requestedAt: new Date().toISOString(),
     };
 
-    // Create transaction request
     const transaction = await prisma.transaction.create({
       data: {
         id: `txn-${Date.now()}`,

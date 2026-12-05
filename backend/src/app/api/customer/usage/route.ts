@@ -16,7 +16,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -32,7 +31,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get user
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
       select: {
@@ -80,7 +78,6 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Get usage stats for current month
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     

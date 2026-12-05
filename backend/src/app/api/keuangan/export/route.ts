@@ -45,7 +45,6 @@ export async function GET(request: NextRequest) {
       transactions.sort((a, b) => rank(a).localeCompare(rank(b), 'id') || a.date.getTime() - b.date.getTime());
     }
 
-    // Calculate stats
     const totalIncome = transactions
       .filter((t) => t.type === "INCOME")
       .reduce((sum, t) => sum + Number(t.amount), 0);
@@ -146,7 +145,6 @@ async function exportToExcel(transactions: any[], stats: any) {
     Catatan: t.notes || "-",
   }));
 
-  // Add summary rows
   data.push({ Tanggal: "", Deskripsi: "", Kategori: "", Tipe: "", Jumlah: "", Referensi: "", Catatan: "" });
   data.push({
     Tanggal: "RINGKASAN",
@@ -212,11 +210,9 @@ async function exportToExcel(transactions: any[], stats: any) {
     Catatan: "",
   });
 
-  // Create workbook
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet("Transaksi Keuangan");
 
-  // Add headers
   const headers = Object.keys(data[0] || {});
   worksheet.columns = headers.map(header => ({
     header: header,
@@ -224,7 +220,6 @@ async function exportToExcel(transactions: any[], stats: any) {
     width: 15
   }));
 
-  // Add data
   data.forEach(row => {
     worksheet.addRow(row);
   });
@@ -232,7 +227,6 @@ async function exportToExcel(transactions: any[], stats: any) {
   // Generate buffer
   const buffer = await workbook.xlsx.writeBuffer();
 
-  // Return as downloadable file
   return new NextResponse(buffer, {
     headers: {
       "Content-Type":

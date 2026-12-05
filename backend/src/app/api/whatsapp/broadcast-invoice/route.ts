@@ -49,7 +49,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Fetch invoices with customer data
     const invoices = await prisma.invoice.findMany({
       where: {
         id: { in: invoiceIds },
@@ -71,7 +70,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get company info
     const company = await prisma.company.findFirst();
 
     if (!company) {
@@ -81,7 +79,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Fetch WA templates from DB once
     const [waReminderTemplate, waOverdueTemplate] = await Promise.all([
       prisma.whatsapp_templates.findFirst({ where: { type: 'invoice-reminder', isActive: true } }),
       prisma.whatsapp_templates.findFirst({ where: { type: 'invoice-overdue', isActive: true } }),
@@ -101,7 +98,6 @@ export async function POST(request: NextRequest) {
       }));
     }
 
-    // Calculate invoice data once
     const invoiceDataList = invoices.map(invoice => {
       const now = new Date();
       const dueDate = new Date(invoice.dueDate);
@@ -243,7 +239,6 @@ export async function POST(request: NextRequest) {
       if (emailsToSend.length > 0) {
         console.log(`[Invoice Broadcast] Sending Email to ${emailsToSend.length} customers`);
 
-        // Send emails with delay to avoid rate limiting
         for (const emailData of emailsToSend) {
           try {
             const emailResult = await EmailService.sendInvoiceReminder({
@@ -311,7 +306,6 @@ export async function POST(request: NextRequest) {
       console.error('Activity log error:', logError);
     }
 
-    // Build response message
     const messages: string[] = [];
     if (channel === 'whatsapp' || channel === 'both') {
       messages.push(`WhatsApp: ${results.whatsapp.sent} sent, ${results.whatsapp.failed} failed, ${results.whatsapp.skipped} skipped`);

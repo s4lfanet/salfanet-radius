@@ -104,7 +104,6 @@ export async function claimTask(
   tx: Prisma.TransactionClient | typeof prisma
 ): Promise<{ id: string; entityType: string; entityId: string; operation: string; payload: any; retryCount: number } | null> {
   const now = new Date();
-  // Find the oldest due PENDING task
   const dueTasks = await (tx as typeof prisma).externalTask.findMany({
     where: {
       status: 'PENDING',

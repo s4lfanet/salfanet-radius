@@ -310,7 +310,6 @@ export async function POST(request: NextRequest) {
     let headers: string[] = [];
 
     if (isExcel) {
-      // Parse XLSX using ExcelJS
       const arrayBuffer = await file.arrayBuffer();
       console.error('Bulk import: Excel file:', file.name, 'size:', file.size, 'bytes, arrayBuffer:', arrayBuffer.byteLength);
       const workbook = new ExcelJS.Workbook();
@@ -323,7 +322,6 @@ export async function POST(request: NextRequest) {
 
       console.error('Bulk import: Excel worksheet:', worksheet.name, 'rowCount:', worksheet.rowCount, 'actualRowCount:', worksheet.actualRowCount);
 
-      // Get headers from row 1 and normalize immediately
       const headerRow = worksheet.getRow(1);
       headerRow.eachCell((cell, colNumber) => {
         headers[colNumber - 1] = String(cell.value ?? '').trim().toLowerCase();
@@ -368,7 +366,6 @@ export async function POST(request: NextRequest) {
 
       console.error('Bulk import: Excel parsed rows:', rows.length, rows.length > 0 ? 'First row:' : '', rows.length > 0 ? JSON.stringify(rows[0]) : '');
     } else {
-      // Parse CSV
       const text = await file.text();
       const lines = text.split('\n').filter(line => line.trim());
 
@@ -427,7 +424,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Fetch company prefix once for all rows
     const co = await prisma.company.findFirst({ select: { customerIdPrefix: true } });
     const idPrefix = (co as any)?.customerIdPrefix?.trim() || '';
     const isolirMode = await defaultPostpaidIsolirMode();
@@ -445,7 +441,6 @@ export async function POST(request: NextRequest) {
         const rowData = rows[i];
 
         try {
-          // Validate required fields
           if (!rowData.username || !rowData.name || !rowData.phone) {
             results.failed++;
             results.errors.push({
@@ -566,7 +561,6 @@ export async function POST(request: NextRequest) {
             });
           }
 
-          // Create user
           const userData: any = {
             id: randomUUID(),
             username: rowData.username,
@@ -675,7 +669,6 @@ export async function POST(request: NextRequest) {
             `;
           };
 
-          // Add static IP if provided
           if (newUser.ipAddress) {
             await tx.$executeRaw`DELETE FROM radreply WHERE username = ${newUser.username} AND (nas_identifier = ${newNasId} OR (nas_identifier IS NULL AND ${newNasId} IS NULL))`;
             await tx.$executeRaw`

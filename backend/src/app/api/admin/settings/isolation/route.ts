@@ -11,7 +11,6 @@ export async function GET(_request: NextRequest) {
     if (!authCheck.authorized) return authCheck.response;
     const _session = authCheck.session;
 
-    // Get isolation settings
     const company = await prisma.company.findFirst({
       select: {
         isolationEnabled: true,
@@ -36,7 +35,6 @@ export async function GET(_request: NextRequest) {
       }, { status: 404 });
     }
 
-    // Get IP range info for display
     let ipRangeInfo = null;
     try {
       if (company.isolationIpPool) {
@@ -87,7 +85,6 @@ export async function PUT(request: NextRequest) {
       isolationHtmlTemplateId,
     } = body;
 
-    // Validate IP pool format
     if (isolationIpPool) {
       const cidrRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/(?:[0-9]|[1-2][0-9]|3[0-2])$/;
       if (!cidrRegex.test(isolationIpPool)) {
@@ -117,7 +114,6 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    // Update company settings
     const updatedCompany = await prisma.company.updateMany({
       data: {
         isolationEnabled,
@@ -163,7 +159,6 @@ export async function PUT(request: NextRequest) {
     // Clear cache so new settings take effect immediately
     clearIsolationSettingsCache();
 
-    // Get IP range info for response
     let ipRangeInfo = null;
     try {
       if (isolationIpPool) {

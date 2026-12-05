@@ -53,7 +53,6 @@ export async function GET() {
             const files: FileItem[] = [];
 
             try {
-                // Check if directory exists
                 await fs.access(fullPath);
                 const entries = await fs.readdir(fullPath, { withFileTypes: true });
 
@@ -94,7 +93,6 @@ export async function GET() {
             for (const dir of ALLOWED_DIRS) {
                 const group = groups.find(g => g.id === dir);
                 if (group && group.files.length === 0) {
-                    // Add mock files
                     if (mocks[dir]) {
                         group.files = mocks[dir].map(name => ({
                             name,

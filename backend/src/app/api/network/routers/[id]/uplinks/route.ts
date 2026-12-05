@@ -61,19 +61,16 @@ export async function POST(
       return NextResponse.json({ error: 'OLT ID is required' }, { status: 400 });
     }
 
-    // Check if router exists
     const router = await prisma.router.findUnique({ where: { id: routerId } });
     if (!router) {
       return NextResponse.json({ error: 'Router not found' }, { status: 404 });
     }
 
-    // Check if OLT exists
     const olt = await prisma.networkOLT.findUnique({ where: { id: oltId } });
     if (!olt) {
       return NextResponse.json({ error: 'OLT not found' }, { status: 404 });
     }
 
-    // Check if connection already exists
     const existing = await prisma.networkOLTRouter.findUnique({
       where: { oltId_routerId: { oltId, routerId } },
     });

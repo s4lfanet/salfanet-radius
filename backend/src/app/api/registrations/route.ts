@@ -7,7 +7,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, phone, email, address, profileId, notes, referralCode, latitude, longitude, idCardNumber, idCardPhoto, areaId } = body;
 
-    // Validate required fields
     if (!name || !phone || !address || !profileId) {
       return NextResponse.json(
         { error: 'Missing required fields' },
@@ -15,7 +14,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if phone already registered
     const existingRegistration = await prisma.registrationRequest.findUnique({
       where: { phone },
     });
@@ -27,7 +25,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if profile exists
     const profile = await prisma.pppoeProfile.findUnique({
       where: { id: profileId },
     });
@@ -39,7 +36,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate referral code if provided
     let validReferralCode: string | null = null;
     if (referralCode) {
       const referrer = await prisma.pppoeUser.findUnique({
@@ -51,7 +47,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Create registration request
     const registration = await prisma.registrationRequest.create({
       data: {
         id: crypto.randomUUID(),

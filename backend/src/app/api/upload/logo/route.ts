@@ -19,7 +19,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate file type
     const mimeToExtension: Record<string, string> = {
       'image/png': 'png',
       'image/jpeg': 'jpg',

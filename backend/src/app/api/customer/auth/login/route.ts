@@ -30,7 +30,6 @@ export async function POST(request: NextRequest) {
     // Accept either phone or identifier
     const input = identifier || phone || '';
 
-    // Check if OTP is enabled
     const settings = await prisma.whatsapp_reminder_settings.findFirst();
     const otpEnabled = settings?.otpEnabled ?? false;
 

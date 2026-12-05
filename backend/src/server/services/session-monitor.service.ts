@@ -12,7 +12,6 @@ export const SessionMonitor = {
    */
   async checkSuspiciousActivity(username: string, ipAddress: string) {
     try {
-      // Check for multiple failed login attempts in last hour
       const recentFailures = await prisma.radpostauth.count({
         where: {
           username: username,
@@ -55,7 +54,6 @@ export const SessionMonitor = {
         }
       }
 
-      // Check for login from unusual IP range
       if (ipAddress && !ipAddress.startsWith('192.168.')) {
         await NotificationService.notifySuspiciousActivity({
           username,
@@ -98,7 +96,6 @@ export const SessionMonitor = {
         return acc;
       }, {} as Record<string, number>);
 
-      // Create notifications for significant disconnects
       if (disconnectStats['Admin-Reset'] && disconnectStats['Admin-Reset'] > 10) {
         await NotificationService.notifySessionDisconnected({
           username: 'multiple users',

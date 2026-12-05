@@ -114,7 +114,6 @@ export async function GET(req: NextRequest) {
 
     const appDir = getAppDir();
 
-    // Fetch remote
     try {
       await runCmd('git fetch origin master --quiet', appDir, 15000);
     } catch {
@@ -184,7 +183,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unknown action' }, { status: 400 });
     }
 
-    // Check if update is already running
     const current = readStatus();
     if (current?.phase === 'running') {
       return NextResponse.json({

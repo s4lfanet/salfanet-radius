@@ -121,7 +121,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Router missing API credentials' }, { status: 400 });
     }
 
-    // Fetch DB users for this router
     const dbUsers = await prisma.pppoeUser.findMany({
       where: {
         routerId: router.id,
@@ -136,7 +135,6 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    // Fetch MikroTik secrets
     let mtSecrets: MtSecret[] = [];
     let fetchError: string | undefined;
     try {
@@ -151,7 +149,6 @@ export async function GET(request: NextRequest) {
     const differences: DiffEntry[] = [];
     let matched = 0;
 
-    // Check DB users against MikroTik
     for (const dbUser of dbUsers) {
       const mtSecret = mtMap.get(dbUser.username);
 
@@ -391,7 +388,6 @@ export async function POST(request: NextRequest) {
         const isIsolated = user.status === 'isolated' || user.status === 'blocked' || user.status === 'stop';
 
         if (fix.action === 'create_secret') {
-          // Create missing secret in MikroTik
           const r = await managePppSecret(routerId, 'create', {
             username: user.username,
             password: user.password,

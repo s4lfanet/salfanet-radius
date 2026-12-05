@@ -69,7 +69,6 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Validate pathNodes structure
     if (!Array.isArray(pathNodes) || pathNodes.length < 2) {
       return NextResponse.json({
         success: false,
@@ -77,7 +76,6 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Create Fiber Path
     const fiberPath = await prisma.network_fiber_paths.create({
       data: {
         id: `fp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,

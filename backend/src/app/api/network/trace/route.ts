@@ -77,7 +77,6 @@ async function traceCoreFromId(
     totalAttenuation += step.attenuation || 0;
   };
 
-  // Add starting point
   addStep({
     order: 0,
     type: 'CORE',
@@ -100,7 +99,6 @@ async function traceCoreFromId(
     while (currentCoreId && !visitedCores.has(currentCoreId)) {
       visitedCores.add(currentCoreId);
       
-      // Find splice where this core is the outgoing
       const incomingSplice = await prisma.splice_points.findFirst({
         where: {
           outgoingCoreId: currentCoreId,
@@ -129,7 +127,6 @@ async function traceCoreFromId(
       if (!visitedDevices.has(deviceKey)) {
         visitedDevices.add(deviceKey);
         
-        // Add device step
         addStep({
           order,
           type: 'DEVICE',
@@ -174,7 +171,6 @@ async function traceCoreFromId(
     while (currentCoreId && !visitedCores.has(currentCoreId)) {
       visitedCores.add(currentCoreId);
       
-      // Find splice where this core is the incoming
       const outgoingSplice = await prisma.splice_points.findFirst({
         where: {
           incomingCoreId: currentCoreId,
@@ -239,7 +235,6 @@ async function traceCoreFromId(
     }
   }
 
-  // Calculate signal budget
   const signalBudget = {
     oltTxPower: ATTENUATION_CONSTANTS.OLT_TX_POWER,
     totalAttenuation,
@@ -344,7 +339,6 @@ export async function GET(request: NextRequest) {
           );
         }
 
-        // Find the customer's ODP assignment
         const assignment = await prisma.odpCustomerAssignment.findFirst({
           where: {
             customerId: customerId,
@@ -395,7 +389,6 @@ export async function GET(request: NextRequest) {
           );
         }
 
-        // Get ODP info with hierarchy
         const odp = await prisma.networkODP.findUnique({
           where: { id: odpId },
           include: {
@@ -418,7 +411,6 @@ export async function GET(request: NextRequest) {
           return NextResponse.json({ error: 'ODP not found' }, { status: 404 });
         }
 
-        // Get customer assignments
         const assignments = await prisma.odpCustomerAssignment.findMany({
           where: {
             odpId: odpId,
@@ -482,7 +474,6 @@ export async function GET(request: NextRequest) {
           );
         }
 
-        // Get all splices at this device
         const splices = await prisma.splice_points.findMany({
           where: {
             deviceType: mappedDeviceType,

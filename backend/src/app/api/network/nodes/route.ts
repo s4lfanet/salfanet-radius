@@ -147,7 +147,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check for duplicate code
     const existing = await prisma.network_nodes.findFirst({
       where: { code },
     });
@@ -159,7 +158,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create node
     const node = await prisma.network_nodes.create({
       data: {
         id: `node_${Date.now()}_${Math.random().toString(36).substring(7)}`,

@@ -205,7 +205,6 @@ export async function syncVoucherToMikrotik(
     const existing = allUsers.find((u) => u.name === voucher.code)
 
     if (existing) {
-      // Update existing user
       const id = existing['.id'] || existing.id
       await menu('/ip/hotspot/user/set', [
         `=.id=${id}`,
@@ -222,7 +221,6 @@ export async function syncVoucherToMikrotik(
       }
     }
 
-    // Create new hotspot user
     const userData: string[] = [
       `=name=${voucher.code}`,
       `=password=${password}`,
@@ -380,7 +378,6 @@ export async function removeVoucherFromMikrotik(
       }
     } catch { /* ignore */ }
 
-    // Remove user
     await menu('/ip/hotspot/user/remove', [`=.id=${id}`])
 
     // Remove scheduler — fetch all and filter in JS
@@ -477,39 +474,30 @@ export async function removeBatchVouchersFromMikrotik(
     const { api: a, menu } = await connectMikrotik(router)
     api = a
 
-    // Fetch all users once
     const allUsers = await safeWrite(menu, '/ip/hotspot/user/print')
-    // Fetch all schedulers once
     const allSchedulers = await safeWrite(menu, '/system/scheduler/print')
-    // Fetch all active sessions once
     const allActive = await safeWrite(menu, '/ip/hotspot/active/print')
 
     const codeSet = new Set(voucherCodes)
 
-    // Find users to remove
     const usersToRemove = allUsers.filter((u) => codeSet.has(u.name))
-    // Find schedulers to remove
     const schedulersToRemove = allSchedulers.filter((s) => codeSet.has(s.name))
-    // Find active sessions to remove
     const activeToRemove = allActive.filter((s) => codeSet.has(s.user))
 
     console.log(`[MT_BATCH_REMOVE] Found ${usersToRemove.length} users, ${schedulersToRemove.length} schedulers, ${activeToRemove.length} active sessions`)
 
-    // Remove active sessions
     for (const session of activeToRemove) {
       try {
         await menu('/ip/hotspot/active/remove', [`=.id=${session['.id']}`])
       } catch { /* ignore */ }
     }
 
-    // Remove schedulers
     for (const sched of schedulersToRemove) {
       try {
         await menu('/system/scheduler/remove', [`=.id=${sched['.id']}`])
       } catch { /* ignore */ }
     }
 
-    // Remove users
     let removedCount = 0
     for (const user of usersToRemove) {
       try {
@@ -659,7 +647,6 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
         if (newStatus === 'ACTIVE' && !voucher.firstLoginAt) {
           const now = nowWIB()
           updateData.firstLoginAt = now
-          // Calculate expiresAt based on profile validity
           if (!voucher.expiresAt) {
             const { validityValue, validityUnit } = voucher.profile
             let intervalMs = 0
@@ -702,12 +689,10 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
         const scriptName = script.name || ''
         const scriptSource = script.source || ''
 
-        // Validate script name is a date
         if (!(/^\d{4}-\d{2}-\d{2}$/.test(scriptName) || /^([a-z]{3})\/(\d{1,2})\/(\d{4})$/i.test(scriptName))) {
           continue
         }
 
-        // Parse date
         let normalizedDate = scriptName
         if (/^([a-z]{3})\/(\d{1,2})\/(\d{4})$/i.test(scriptName)) {
           const match = scriptName.match(/^([a-z]{3})\/(\d{1,2})\/(\d{4})$/i)!
@@ -716,7 +701,6 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
           normalizedDate = `${match[3]}-${monthNum}-${day}`
         }
 
-        // Parse each line
         const lines = scriptSource.split('\n').filter((l: string) => l.trim())
         for (const line of lines) {
           const parts = line.split('/')
@@ -890,7 +874,6 @@ export async function cleanupOrphanedMikrotikUsers(
         const id = user['.id'] || user.id
         if (!id) continue
 
-        // Remove active sessions for this user
         try {
           const allActive = await safeWrite(menu, '/ip/hotspot/active/print')
           const activeSessions = allActive.filter((s) => s.user === user.name)
@@ -899,11 +882,9 @@ export async function cleanupOrphanedMikrotikUsers(
           }
         } catch { /* ignore */ }
 
-        // Remove user
         await menu('/ip/hotspot/user/remove', [`=.id=${id}`])
         removedCount++
 
-        // Remove scheduler if exists
         try {
           const allSchedulers = await safeWrite(menu, '/system/scheduler/print')
           const schedulers = allSchedulers.filter((s) => s.name === user.name)

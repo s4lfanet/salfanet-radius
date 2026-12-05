@@ -24,7 +24,6 @@ function formatBankAccountsForWA(bankAccounts: any): string {
 export async function POST(request: NextRequest) {
   try {
     console.log('🔄 Customer renewal request received');
-    // Get token from Authorization header
     const token = request.headers.get('authorization')?.replace('Bearer ', '');
     console.log('🔑 Token:', token ? 'Present' : 'Missing');
 
@@ -35,7 +34,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -51,11 +49,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get request body for optional profile change
     const body = await request.json().catch(() => ({}));
     const { newProfileId } = body;
 
-    // Get user data
     console.log('👤 Fetching user:', session.userId);
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
@@ -72,7 +68,6 @@ export async function POST(request: NextRequest) {
 
     console.log('✅ User found:', user.username, 'Profile:', user.profile?.name);
 
-    // Get company settings
     const company = await prisma.company.findFirst();
     console.log('🏢 Company settings loaded');
 
@@ -87,7 +82,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if user already has unpaid invoice
     console.log('💳 Checking existing unpaid invoice...');
     const existingInvoice = await prisma.invoice.findFirst({
       where: {
@@ -155,7 +149,6 @@ export async function POST(request: NextRequest) {
     // Create invoice for renewal (apply user discount to base price)
     const baseAmount = Math.max(0, targetProfile.price - (user.discount || 0));
     
-    // Calculate PPN if enabled on profile
     let amount = baseAmount;
     let renewTaxRate: number | null = null;
     if (targetProfile.ppnActive && targetProfile.ppnRate > 0) {
@@ -172,7 +165,6 @@ export async function POST(request: NextRequest) {
     const baseUrl = company?.baseUrl || 'http://localhost:3000';
     const paymentLink = `${baseUrl}/pay/${paymentToken}`;
 
-    // Create invoice with retry on duplicate
     console.log('📄 Creating invoice:', invoiceNumber);
     let invoice;
     let retries = 0;
@@ -217,7 +209,6 @@ export async function POST(request: NextRequest) {
 
     console.log(`✅ Created renewal invoice ${invoiceNumber} for ${user.username} - ${amount}`);
 
-    // Send WhatsApp notification
     console.log('📱 Attempting to send WhatsApp notification...');
     try {
       const whatsappTemplate = await prisma.whatsapp_templates.findFirst({
@@ -258,7 +249,6 @@ export async function POST(request: NextRequest) {
       // Don't fail the request if notification fails
     }
 
-    // Send Email notification
     console.log('📧 Attempting to send Email notification...');
     console.log('📧 User email:', user.email);
     if (user.email) {
@@ -370,7 +360,6 @@ export async function POST(request: NextRequest) {
 // GET - Check if user can renew
 export async function GET(request: NextRequest) {
   try {
-    // Get token from Authorization header
     const token = request.headers.get('authorization')?.replace('Bearer ', '');
 
     if (!token) {
@@ -380,7 +369,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -396,7 +384,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get user data
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
     });
@@ -419,7 +406,6 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Check if already has unpaid invoice
     const existingInvoice = await prisma.invoice.findFirst({
       where: {
         userId: user.id,

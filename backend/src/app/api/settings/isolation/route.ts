@@ -32,7 +32,6 @@ async function syncIsolationRouteOnVps(oldPool: string | null, newPool: string):
       await execAsync(`iptables -D INPUT -s ${oldPool} -p tcp --dport 80 -j ACCEPT 2>/dev/null || true`);
     }
 
-    // Add/replace route for new pool
     await execAsync(`ip route replace ${newPool} via ${peerIp} dev ppp0 metric 100`);
 
     // Ensure iptables allows port 80 from the new pool
@@ -145,7 +144,6 @@ export async function PUT(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Validate rate limit format
     if (isolationRateLimit && !isolationRateLimit.match(/^\d+[kmg]?\/\d+[kmg]?$/i)) {
       return NextResponse.json({
         success: false,

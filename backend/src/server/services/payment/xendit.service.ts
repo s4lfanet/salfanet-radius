@@ -21,7 +21,6 @@ export async function createXenditInvoice(params: {
       : process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
   }
 
-  // Get Xendit config
   const config = await prisma.paymentGateway.findUnique({
     where: { provider: 'xendit' }
   })
@@ -34,7 +33,6 @@ export async function createXenditInvoice(params: {
     throw new Error('Xendit API key is not configured')
   }
 
-  // Initialize Xendit
   const xendit = new Xendit({
     secretKey: config.xenditApiKey
   })

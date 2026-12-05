@@ -94,7 +94,6 @@ export async function PUT(request: NextRequest) {
       }, { status: 400 })
     }
     
-    // Get existing settings or create new
     let settings = await prisma.whatsapp_reminder_settings.findFirst()
     
     // Prepare update data
@@ -104,7 +103,6 @@ export async function PUT(request: NextRequest) {
       reminderTime
     }
     
-    // Add OTP fields if provided
     if (typeof otpEnabled === 'boolean') {
       updateData.otpEnabled = otpEnabled
     }
@@ -112,7 +110,6 @@ export async function PUT(request: NextRequest) {
       updateData.otpExpiry = otpExpiry
     }
     
-    // Add batch processing fields if provided
     if (typeof batchSize === 'number' && batchSize > 0) {
       updateData.batchSize = batchSize
     }
@@ -124,13 +121,11 @@ export async function PUT(request: NextRequest) {
     }
     
     if (settings) {
-      // Update existing
       settings = await prisma.whatsapp_reminder_settings.update({
         where: { id: settings.id },
         data: updateData
       })
     } else {
-      // Create new
       settings = await prisma.whatsapp_reminder_settings.create({
         data: {
           id: nanoid(),

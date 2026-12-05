@@ -44,7 +44,6 @@ export async function POST(
     // Installation fee is optional, default to 0
     const fee = installationFee || 0;
 
-    // Validate subscriptionType
     if (!['POSTPAID', 'PREPAID'].includes(subscriptionType)) {
       return NextResponse.json(
         { error: 'Invalid subscription type' },
@@ -52,7 +51,6 @@ export async function POST(
       );
     }
 
-    // Validate connectionType
     if (!['PPPOE', 'STATIC_IP', 'HOTSPOT'].includes(connectionType)) {
       return NextResponse.json(
         { error: 'Invalid connection type' },
@@ -63,7 +61,6 @@ export async function POST(
     // Validate billingDay (1-31)
     const validBillingDay = Math.min(Math.max(parseInt(billingDay) || 1, 1), 31);
 
-    // Get registration
     const registration = await prisma.registrationRequest.findUnique({
       where: { id },
       include: { profile: true, area: true },
@@ -91,7 +88,6 @@ export async function POST(
       ? customPassword.trim()
       : username;
 
-    // Check if username already exists
     const existingUser = await prisma.pppoeUser.findUnique({
       where: { username },
     });
@@ -151,7 +147,6 @@ export async function POST(
       }
     }
 
-    // Create PPPoE user
     const pppoeUser = await prisma.pppoeUser.create({
       data: {
         id: crypto.randomUUID(),
@@ -209,7 +204,6 @@ export async function POST(
           });
           console.log(`✅ Referral registration reward ${rewardAmount} recorded for ${referredById}`);
         } else if (companyRef?.referralEnabled && companyRef.referralRewardType === 'FIRST_PAYMENT') {
-          // Create PENDING reward to be credited on first payment
           await prisma.referralReward.create({
             data: {
               referrerId: referredById,
@@ -248,7 +242,6 @@ export async function POST(
         });
       }
 
-      // Add to group
       const existingRadusergroup = await prisma.radusergroup.findFirst({
         where: { username, groupname: registration.profile.groupName, nas_identifier: null },
       });
@@ -281,7 +274,6 @@ export async function POST(
     const invoiceAmount = quote.totalAmount;
     const taxRate = quote.taxRate;
 
-    // Get company baseUrl from database
     const company = await prisma.company.findFirst();
     const baseUrl = company?.baseUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
@@ -316,7 +308,6 @@ export async function POST(
         })
       : null;
 
-    // Update registration
     await prisma.registrationRequest.update({
       where: { id },
       data: {

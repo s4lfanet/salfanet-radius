@@ -100,7 +100,6 @@ export async function POST(request: NextRequest) {
 
     const oltId = crypto.randomUUID();
 
-    // Create OLT with all fields
     const olt = await prisma.networkOLT.create({
       data: {
         id: oltId,
@@ -132,7 +131,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Create router assignments if provided
     if (routerIds && Array.isArray(routerIds) && routerIds.length > 0) {
       await prisma.networkOLTRouter.createMany({
         data: routerIds.map((routerId: string, index: number) => ({
@@ -190,7 +188,6 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Update OLT with all fields
     const olt = await prisma.networkOLT.update({
       where: { id },
       data: {
@@ -216,14 +213,11 @@ export async function PUT(request: NextRequest) {
       },
     });
 
-    // Update router assignments if provided
     if (routerIds && Array.isArray(routerIds)) {
-      // Delete existing assignments
       await prisma.networkOLTRouter.deleteMany({
         where: { oltId: id },
       });
 
-      // Create new assignments
       if (routerIds.length > 0) {
         await prisma.networkOLTRouter.createMany({
           data: routerIds.map((routerId: string, index: number) => ({

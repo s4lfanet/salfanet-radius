@@ -65,7 +65,6 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { qrisEnabled, qrisStaticCode, qrisMerchantName, qrisDeviceKey, qrisUniqueMin, qrisUniqueMax, generateSecret } = body;
 
-    // Validate QRIS string if provided
     if (qrisStaticCode && qrisStaticCode.trim()) {
       if (!validateQris(qrisStaticCode.trim())) {
         return NextResponse.json(
@@ -95,7 +94,6 @@ export async function POST(request: Request) {
       body.qrisDeviceSecret !== undefined ? (String(body.qrisDeviceSecret || '').trim() || null) : company.qrisDeviceSecret;
     if (generateSecret || (qrisEnabled && !finalDeviceSecret)) finalDeviceSecret = newCredential();
 
-    // Validate unique amount range
     const minVal = qrisUniqueMin != null ? Math.max(1, Math.min(999, Number(qrisUniqueMin))) : undefined;
     const maxVal = qrisUniqueMax != null ? Math.max(1, Math.min(999, Number(qrisUniqueMax))) : undefined;
     if (minVal != null && maxVal != null && minVal > maxVal) {

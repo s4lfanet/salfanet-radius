@@ -11,7 +11,6 @@ export async function POST(
     if (!auth.authorized) return auth.response;
     const { id } = await params;
 
-    // Check if order exists and is PENDING
     const order = await prisma.voucherOrder.findUnique({
       where: { id },
     });
@@ -30,7 +29,6 @@ export async function POST(
       );
     }
 
-    // Update order status
     await prisma.voucherOrder.update({
       where: { id },
       data: {

@@ -122,7 +122,6 @@ export async function PUT(
       closureType,
     } = body;
 
-    // Check if exists
     const existing = await prisma.network_joint_closures.findUnique({
       where: { id: id }
     });
@@ -148,7 +147,6 @@ export async function PUT(
       }
     }
 
-    // Update Joint Closure
     const updated = await prisma.network_joint_closures.update({
       where: { id },
       data: {
@@ -221,7 +219,6 @@ export async function DELETE(
     if (!authCheck.authorized) return authCheck.response;
 
 
-    // Check if exists
     const existing = await prisma.network_joint_closures.findUnique({
       where: { id }
     });
@@ -233,7 +230,6 @@ export async function DELETE(
       }, { status: 404 });
     }
 
-    // Check if JC is referenced in fiber paths
     const referencedPaths = await prisma.network_fiber_paths.findMany({
       where: {
         pathNodes: {
@@ -250,7 +246,6 @@ export async function DELETE(
       }, { status: 409 });
     }
 
-    // Delete Joint Closure
     await prisma.network_joint_closures.delete({
       where: { id }
     });

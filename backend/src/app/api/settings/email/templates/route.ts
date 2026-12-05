@@ -477,14 +477,12 @@ export async function GET() {
         });
       }
       
-      // Fetch again after seeding
       templates = await prisma.emailTemplate.findMany({
         orderBy: { createdAt: 'asc' },
       });
       
       console.log(`[Email Templates] ✅ Created ${templates.length} default templates`);
     } else {
-      // Check for missing templates and add them
       const existingTypes = templates.map(t => t.type);
       const missingTemplates = defaultTemplates.filter(dt => !existingTypes.includes(dt.type));
       
@@ -503,7 +501,6 @@ export async function GET() {
           });
         }
         
-        // Fetch again after adding missing templates
         templates = await prisma.emailTemplate.findMany({
           orderBy: { createdAt: 'asc' },
         });

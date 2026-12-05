@@ -34,7 +34,6 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: 'desc' },
     });
 
-    // Fetch invoice details separately
     const invoiceIds = proofs.map(p => p.invoiceId);
     const invoices = await prisma.invoice.findMany({
       where: { id: { in: invoiceIds } },
@@ -42,7 +41,6 @@ export async function GET(req: NextRequest) {
     });
     const invoiceMap = new Map(invoices.map(i => [i.id, i]));
 
-    // Fetch user details
     const userIds = invoices.map(i => i.userId).filter(Boolean) as string[];
     const users = await prisma.pppoeUser.findMany({
       where: { id: { in: userIds } },
@@ -50,7 +48,6 @@ export async function GET(req: NextRequest) {
     });
     const userMap = new Map(users.map(u => [u.id, u]));
 
-    // Fetch collector details
     const collectorIds = proofs.map(p => p.collectorId).filter(Boolean) as string[];
     const collectors = await prisma.adminUser.findMany({
       where: { id: { in: collectorIds } },

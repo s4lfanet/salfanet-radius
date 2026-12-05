@@ -253,7 +253,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create manual payment
     const payment = await prisma.manualPayment.create({
       data: {
         userId: user.id,

@@ -21,7 +21,6 @@ export async function GET(req: NextRequest) {
   const voucherIds = searchParams.get('ids'); // comma-separated IDs for selected vouchers
 
   try {
-    // Build query filters
     const where: any = {};
     
     if (voucherIds) {
@@ -48,7 +47,6 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // Fetch vouchers with relations
     const vouchers = await prisma.hotspotVoucher.findMany({
       where,
       include: {
@@ -65,7 +63,6 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: 'desc' }
     });
 
-    // Calculate stats
     const stats = {
       total: vouchers.length,
       waiting: vouchers.filter(v => v.status === 'WAITING').length,
@@ -109,7 +106,6 @@ export async function GET(req: NextRequest) {
 
     // Voucher cards PDF for printing
     if (format === 'voucher-cards') {
-      // Get company name
       const company = await prisma.company.findFirst();
       
       const vouchersForPrint = vouchers

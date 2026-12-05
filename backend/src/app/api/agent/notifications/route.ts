@@ -15,7 +15,6 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const limit = parseInt(searchParams.get('limit') || '50');
 
-    // Get notifications for this agent
     const notifications = await prisma.agentNotification.findMany({
       where: {
         agentId,

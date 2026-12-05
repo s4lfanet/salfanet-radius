@@ -18,7 +18,6 @@ export const revalidate = 0;
 
 export async function GET(request: NextRequest) {
   try {
-    // Check authentication
     const authCheck = await requirePermission('dashboard.view');
     if (!authCheck.authorized) return authCheck.response;
 
@@ -165,7 +164,6 @@ export async function GET(request: NextRequest) {
       });
       if (activeCandidates.length > 0) {
         const candidateCodes = activeCandidates.map(v => v.code);
-        // Find the latest stopped session per voucher code
         const stoppedRows = await prisma.radacct.findMany({
           where: {
             username: { in: candidateCodes },
@@ -196,7 +194,6 @@ export async function GET(request: NextRequest) {
       }
 
       if (mtSessions.length > 0) {
-        // Get all registered usernames to classify sessions
         const mtUsernames = [...new Set(mtSessions.map((s: any) => s.username))];
         if (mtUsernames.length > 0) {
           const [mtPppoeUsers, mtVouchers] = await Promise.all([

@@ -53,7 +53,6 @@ export function SplitterDiagram({
     return '#9ca3af'; // gray-400
   };
 
-  // Calculate positions for input/output ports
   const inputPortY = 60;
   const outputStartY = 140;
   const portSpacing = Math.min(40, (width - 100) / Math.max(node.outputPorts, 8));

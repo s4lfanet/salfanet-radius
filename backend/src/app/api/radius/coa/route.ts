@@ -64,7 +64,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { action, username, attributes, fallbackToDisconnect } = body;
 
-    // Check if radclient is available
     const coaAvailable = await isRadclientAvailable();
     if (!coaAvailable) {
       return NextResponse.json({
@@ -94,7 +93,6 @@ export async function POST(request: NextRequest) {
           }, { status: 400 });
         }
         
-        // Get router secret
         const secret = await getRouterSecret(host);
         
         const result = await testCoAConnection({ 
@@ -114,7 +112,6 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: 'username is required' }, { status: 400 });
         }
 
-        // Find active session
         const session = await prisma.radacct.findFirst({
           where: {
             username,
@@ -136,7 +133,6 @@ export async function POST(request: NextRequest) {
           }, { status: 404 });
         }
 
-        // Get router secret for this NAS
         const secret = await getRouterSecret(session.nasipaddress);
 
         const result = await sendDisconnectRequest({
@@ -176,7 +172,6 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: 'attributes object is required' }, { status: 400 });
         }
 
-        // Find active session
         const session = await prisma.radacct.findFirst({
           where: {
             username,
@@ -197,7 +192,6 @@ export async function POST(request: NextRequest) {
           }, { status: 404 });
         }
 
-        // Get router secret
         const secret = await getRouterSecret(session.nasipaddress);
 
         const result = await applyProfileChangeToActiveSessions(
@@ -245,7 +239,6 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
         }
 
-        // Find all users using this profile
         const users = await prisma.pppoeUser.findMany({
           where: { profileId },
           select: { username: true },
@@ -267,7 +260,6 @@ export async function POST(request: NextRequest) {
           });
 
           if (session?.nasipaddress) {
-            // Get router secret
             const secret = await getRouterSecret(session.nasipaddress);
             
             const result = await applyProfileChangeToActiveSessions(
@@ -333,7 +325,6 @@ export async function GET() {
 
     const coaAvailable = await isRadclientAvailable();
     
-    // Get list of NAS/routers for testing
     const routers = await prisma.router.findMany({
       where: { isActive: true },
       select: { id: true, name: true, nasname: true, ipAddress: true },

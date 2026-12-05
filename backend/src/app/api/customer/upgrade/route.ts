@@ -51,7 +51,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Profile ID and gateway are required' }, { status: 400 });
     }
 
-    // Get new profile
     const newProfile = await prisma.pppoeProfile.findUnique({
       where: { id: newProfileId }
     });
@@ -60,12 +59,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
     }
 
-    // Check if same profile
     if (pppoeUser.profileId === newProfileId) {
       return NextResponse.json({ error: 'Paket yang dipilih sama dengan paket saat ini' }, { status: 400 });
     }
 
-    // Check payment gateway
     const gatewayConfig = await prisma.paymentGateway.findUnique({
       where: { provider: gateway }
     });
@@ -76,7 +73,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Payment gateway not available' }, { status: 400 });
     }
 
-    // Create invoice for upgrade with package metadata
     const invoiceNumber = generateInvoiceNumber();
     const paymentToken = `PAY-${Date.now()}-${crypto.randomBytes(16).toString('hex')}`;
 
@@ -84,7 +80,6 @@ export async function POST(request: NextRequest) {
     const dueDate = nowWIB();
     dueDate.setUTCDate(dueDate.getUTCDate() + 7);
 
-    // Calculate PPN if enabled on profile
     const upgradeBaseAmount = newProfile.price;
     let upgradeAmount = upgradeBaseAmount;
     let upgradeTaxRate: number | null = null;
@@ -130,7 +125,6 @@ export async function POST(request: NextRequest) {
       }
     });
 
-    // Create payment based on gateway
     let paymentUrl = null;
     // Use INV- prefix so webhook can detect it properly
     const orderId = `INV-${invoice.invoiceNumber}-${Date.now()}`;
@@ -241,7 +235,6 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Update invoice with payment URL
       if (paymentUrl) {
         await prisma.invoice.update({
           where: { id: invoice.id },

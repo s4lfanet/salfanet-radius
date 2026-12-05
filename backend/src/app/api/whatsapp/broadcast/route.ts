@@ -52,7 +52,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Fetch users
     const users = await prisma.pppoeUser.findMany({
       where: {
         id: { in: userIds },
@@ -96,7 +95,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get company info for variables
     const company = await prisma.company.findFirst();
 
     // Helper function to replace variables in message template
@@ -349,7 +347,6 @@ export async function POST(request: NextRequest) {
       console.error('Activity log error:', logError);
     }
 
-    // Build response message
     const messages: string[] = [];
     if (channel === 'whatsapp' || channel === 'both') {
       messages.push(`WhatsApp: ${results.whatsapp.sent} sent, ${results.whatsapp.failed} failed, ${results.whatsapp.skipped} skipped`);

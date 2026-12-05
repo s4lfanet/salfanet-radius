@@ -9,7 +9,6 @@ export async function GET(_request: NextRequest) {
     if (!authCheck.authorized) return authCheck.response;
     const _session = authCheck.session;
 
-    // Get isolated users
     const isolatedUsers = await prisma.pppoeUser.findMany({
       where: {
         status: {
@@ -35,7 +34,6 @@ export async function GET(_request: NextRequest) {
             price: true,
           }
         },
-        // Get unpaid invoices count
         invoices: {
           where: {
             status: {
@@ -59,7 +57,6 @@ export async function GET(_request: NextRequest) {
       }
     });
 
-    // Get active sessions for isolated users
     const usernames = isolatedUsers.map((u: any) => u.username);
     const activeSessions = await prisma.radacct.findMany({
       where: {

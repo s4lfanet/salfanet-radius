@@ -69,7 +69,6 @@ export function OLTDiagram({
     return 1.5;
   };
 
-  // Get all PON ports
   const ponPorts = node.ports.filter((p) => p.number > node.inputPorts);
   
   // Calculate PON cards layout (assume 16 ports per card)

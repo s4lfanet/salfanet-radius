@@ -38,7 +38,6 @@ export async function POST(request: NextRequest) {
       return new NextResponse(null, { status: 204 });
     }
 
-    // Check if this is a hotspot voucher
     const voucher = await prisma.hotspotVoucher.findUnique({
       where: { code: username },
       include: { profile: true },
@@ -133,7 +132,6 @@ export async function POST(request: NextRequest) {
       // Log rejection to radpostauth with descriptive reply
       await logRejection(username, 'Kode Voucher Kadaluarsa');
       
-      // Return with control attributes for FreeRADIUS
       return NextResponse.json({
         "control:Auth-Type": "Reject",
         "reply:Reply-Message": "Kode Voucher Kadaluarsa"
@@ -198,7 +196,6 @@ export async function POST(request: NextRequest) {
       "control:Cleartext-Password": username,
     };
 
-    // Calculate remaining timeleft for ACTIVE vouchers
     if (voucher.expiresAt) {
       const remainingMs = voucher.expiresAt.getTime() - now.getTime();
       const remainingSec = Math.max(0, Math.floor(remainingMs / 1000));

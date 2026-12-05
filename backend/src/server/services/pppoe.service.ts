@@ -360,13 +360,11 @@ export async function createPppoeUser(
   }
   if (!resolvedName) resolvedName = username;
 
-  // Check duplicate
   const existingUser = await prisma.pppoeUser.findUnique({ where: { username } });
   if (existingUser) {
     throw Object.assign(new Error(`Username "${username}" already exists`), { code: 'DUPLICATE_USERNAME' });
   }
 
-  // Load profile
   const profile = await prisma.pppoeProfile.findUnique({ where: { id: profileId } });
   if (!profile) throw Object.assign(new Error('Profile not found'), { code: 'NOT_FOUND' });
 
@@ -435,7 +433,6 @@ export async function createPppoeUser(
     }
   }
 
-  // Create user
   const user = await prisma.pppoeUser.create({
     data: {
       id: crypto.randomUUID(),
@@ -731,7 +728,6 @@ export async function approvePppoeUser(
     throw Object.assign(new Error('User is not pending approval'), { code: 'INVALID_STATE' });
   }
 
-  // Update status to active + approval
   await prisma.pppoeUser.update({
     where: { id: userId },
     data: {
@@ -954,7 +950,6 @@ export async function updatePppoeUser(
     if (installerError) throw Object.assign(new Error(installerError), { code: 'VALIDATION' });
   }
 
-  // Validate router if changed
   if (data.routerId) {
     const router = await prisma.router.findUnique({ where: { id: data.routerId } });
     if (!router) throw Object.assign(new Error('Router not found'), { code: 'NOT_FOUND' });
@@ -1308,7 +1303,6 @@ export async function deletePppoeUser(
         data: { acctstoptime: new Date() },
       });
 
-      // Delete user from SalfaNet DB
       await tx.pppoeUser.delete({ where: { id } });
 
       // â”€â”€â”€ Enqueue external tasks (same transaction) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

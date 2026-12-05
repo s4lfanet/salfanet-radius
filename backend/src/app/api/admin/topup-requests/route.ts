@@ -14,7 +14,6 @@ export async function GET() {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Get deposit category
     const depositCategory = await prisma.transactionCategory.findFirst({
       where: { name: 'DEPOSIT_REQUEST', type: 'INCOME' }
     });

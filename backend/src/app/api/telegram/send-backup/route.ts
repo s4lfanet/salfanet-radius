@@ -19,7 +19,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get Telegram settings
     const settings = await prisma.telegramBackupSettings.findFirst({
       where: { enabled: true },
       orderBy: { createdAt: 'desc' },
@@ -32,7 +31,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get backup info
     const backup = await prisma.backupHistory.findUnique({
       where: { id: backupId },
     });
@@ -44,7 +42,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if file exists
     try {
       if (!backup.filepath) {
         throw new Error('No filepath');
@@ -57,7 +54,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Send to Telegram
     const result = await sendBackupToTelegram(
       {
         botToken: settings.botToken,

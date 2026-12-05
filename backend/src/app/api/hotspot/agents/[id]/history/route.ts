@@ -43,7 +43,6 @@ export async function GET(
     }));
 
     if (month && year) {
-      // Get specific month sales
       const monthNum = parseInt(month);
       const yearNum = parseInt(year);
 
@@ -79,7 +78,6 @@ export async function GET(
       groupedByMonth[key].push(sale);
     });
 
-    // Calculate totals for each month
     const monthlyStats = Object.entries(groupedByMonth).map(([key, monthSales]) => {
       const [yearStr, monthStr] = key.split('-');
       const total = monthSales.reduce((sum, sale) => sum + sale.amount, 0);

@@ -51,7 +51,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Nama area wajib diisi' }, { status: 400 });
     }
 
-    // Check if area name already exists
     const existingArea = await prisma.pppoeArea.findUnique({
       where: { name },
     });
@@ -106,7 +105,6 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Nama area wajib diisi' }, { status: 400 });
     }
 
-    // Check if area exists
     const existingArea = await prisma.pppoeArea.findUnique({
       where: { id },
     });
@@ -115,7 +113,6 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Area tidak ditemukan' }, { status: 404 });
     }
 
-    // Check if new name conflicts with another area
     if (name !== existingArea.name) {
       const conflictArea = await prisma.pppoeArea.findUnique({
         where: { name },
@@ -167,7 +164,6 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'ID area wajib diisi' }, { status: 400 });
     }
 
-    // Check if area exists and has users
     const area = await prisma.pppoeArea.findUnique({
       where: { id },
       include: {

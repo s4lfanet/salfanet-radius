@@ -89,7 +89,6 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
-    // Check if code already exists
     const existing = await prisma.network_joint_closures.findUnique({
       where: { code }
     });
@@ -101,7 +100,6 @@ export async function POST(request: NextRequest) {
       }, { status: 409 });
     }
 
-    // Create Joint Closure
     const jointClosure = await prisma.network_joint_closures.create({
       data: {
         id: `jc_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,

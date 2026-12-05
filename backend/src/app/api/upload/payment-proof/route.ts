@@ -87,7 +87,6 @@ export async function POST(request: NextRequest) {
     const filepath = join(uploadDir, filename);
     await writeFile(filepath, buffer);
 
-    // Return public URL
     const publicUrl = `/uploads/payment-proofs/${filename}`;
 
     return NextResponse.json({

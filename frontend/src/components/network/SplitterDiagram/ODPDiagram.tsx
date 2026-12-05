@@ -54,7 +54,6 @@ export function ODPDiagram({
     return DEFAULT_COLORS[port.status.toLowerCase() as keyof typeof DEFAULT_COLORS] || DEFAULT_COLORS.available;
   };
 
-  // Handle missing ports data from database
   if (!node.ports || !Array.isArray(node.ports) || node.ports.length === 0) {
     return (
       <div className="odp-diagram-container border rounded-lg p-4 bg-white shadow-sm">

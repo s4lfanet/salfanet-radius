@@ -45,7 +45,6 @@ export async function GET(
       }>;
     };
     
-    // Calculate statistics
     if (includeDetails && (cable as CableWithDetails).tubes) {
       const cableWithTubes = cable as CableWithDetails;
       const stats = {
@@ -130,7 +129,6 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
 
-    // Check if cable exists
     const existingCable = await prisma.fiber_cables.findUnique({
       where: { id },
     });
@@ -202,7 +200,6 @@ export async function DELETE(
 
     const { id } = await params;
 
-    // Check if cable exists
     const existingCable = await prisma.fiber_cables.findUnique({
       where: { id },
       include: {
@@ -218,7 +215,6 @@ export async function DELETE(
       return NextResponse.json({ error: 'Cable not found' }, { status: 404 });
     }
 
-    // Check if any cores are assigned
     const hasAssignedCores = existingCable.tubes?.some((t) => 
       t.cores?.some((c) => c.status === 'ASSIGNED')
     );

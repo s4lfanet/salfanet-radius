@@ -45,7 +45,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Build a mock session for the service
     const mockSession = {
       user: { id: tech.id, name: tech.name, email: tech.email ?? '' },
       expires: new Date(Date.now() + 86400000).toISOString(),

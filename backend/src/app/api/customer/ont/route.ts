@@ -220,7 +220,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -236,7 +235,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get user with username for PPPoE
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
       select: {
@@ -251,7 +249,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -303,7 +300,6 @@ export async function GET(request: NextRequest) {
     const manufacturer = safeString(deviceIdObj._Manufacturer) || '-';
     const model = safeString(deviceIdObj._ProductClass) || '-';
     
-    // Get values using parameterPaths
     const pppUsername = getParameterValue(device, parameterPaths.pppUsername);
     const pppoeIP = getParameterValue(device, parameterPaths.pppoeIP);
     const rxPower = getParameterValue(device, parameterPaths.rxPower);

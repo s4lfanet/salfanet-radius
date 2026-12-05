@@ -17,7 +17,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { agentId, amount, type, note } = body;
 
-    // Validate input
     if (!agentId || !amount || !type) {
       return NextResponse.json(
         { error: 'Agent ID, amount, and type are required' },
@@ -32,7 +31,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get current agent
     const agent = await prisma.agent.findUnique({
       where: { id: agentId },
     });
@@ -72,7 +70,6 @@ export async function POST(request: NextRequest) {
         });
       }
 
-      // Create manual deposit record for tracking
       await tx.agentDeposit.create({
         data: {
           id: crypto.randomUUID(),
@@ -99,7 +96,6 @@ export async function POST(request: NextRequest) {
     const updatedAgent = result.updatedAgent!;
     const newBalance = updatedAgent.balance;
 
-    // Create notification for agent
     const notificationMessage = type === 'add' 
       ? `Saldo Anda ditambah Rp ${amount.toLocaleString('id-ID')} oleh admin. Saldo baru: Rp ${newBalance.toLocaleString('id-ID')}`
       : `Saldo Anda dikurangi Rp ${amount.toLocaleString('id-ID')} oleh admin. Saldo baru: Rp ${newBalance.toLocaleString('id-ID')}`;
@@ -112,7 +108,6 @@ export async function POST(request: NextRequest) {
       message: note ? `${notificationMessage}\n\nCatatan: ${note}` : notificationMessage,
     });
 
-    // Create notification for admin
     await createAdminNotification({
       data: {
         id: Math.random().toString(36).substring(2, 15),

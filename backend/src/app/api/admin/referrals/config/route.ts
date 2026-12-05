@@ -49,7 +49,6 @@ export async function PUT(request: NextRequest) {
     const body = await request.json();
     const { enabled, rewardAmount, rewardType, rewardBoth, referredAmount } = body;
 
-    // Validate
     if (rewardAmount !== undefined && (typeof rewardAmount !== 'number' || rewardAmount < 0)) {
       return NextResponse.json({ success: false, error: 'Jumlah reward tidak valid' }, { status: 400 });
     }

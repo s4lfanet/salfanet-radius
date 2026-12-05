@@ -69,7 +69,6 @@ export default function CreateTicketPage() {
       return;
     }
 
-    // Fetch full profile including coordinates from API
     try {
       const data = await apiCustomer<{ success: boolean; user: { address?: string; latitude?: number | null; longitude?: number | null } }>('/api/customer/me');
       if (data.success && data.user) {
@@ -209,7 +208,6 @@ export default function CreateTicketPage() {
 
     setLoading(true);
     try {
-      // Get customer ID from session
       const userData = localStorage.getItem('customer_user');
       let customerId = null;
       if (userData) {

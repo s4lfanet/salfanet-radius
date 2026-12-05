@@ -114,7 +114,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Nama dan No. HP wajib diisi' }, { status: 400 });
     }
 
-    // Check phone duplicate
     const existing = await (prisma as any).pppoeCustomer.findFirst({ where: { phone } });
     if (existing) {
       return NextResponse.json({ error: 'No. HP sudah terdaftar' }, { status: 409 });
@@ -202,7 +201,6 @@ export async function DELETE(request: NextRequest) {
     const id = searchParams.get('id');
     if (!id) return NextResponse.json({ error: 'Customer ID wajib diisi' }, { status: 400 });
 
-    // Check if customer has pppoe users
     const userCount = await (prisma as any).pppoeUser.count({ where: { pppoeCustomerId: id } });
     if (userCount > 0) {
       return NextResponse.json({

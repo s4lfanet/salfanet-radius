@@ -23,7 +23,6 @@ export async function POST(request: NextRequest) {
       additionalMessage,
     } = body;
     
-    // Validate
     if (!userIds || !Array.isArray(userIds) || userIds.length === 0) {
       return NextResponse.json(
         { error: 'User IDs are required' },
@@ -45,7 +44,6 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    // Validate fields based on notification type
     if (notificationType === 'outage') {
       if (!issueType || !description || !estimatedTime || !affectedArea) {
         return NextResponse.json(
@@ -55,10 +53,8 @@ export async function POST(request: NextRequest) {
       }
     }
     
-    // Get company info
     const company = await prisma.company.findFirst();
     
-    // Get users
     const users = await prisma.pppoeUser.findMany({
       where: {
         id: { in: userIds },
@@ -95,7 +91,6 @@ export async function POST(request: NextRequest) {
           baseUrl: company?.baseUrl || '',
         };
         
-        // Handle different notification types
         if (notificationType === 'outage') {
           // Outage notification
           whatsappTemplate = await prisma.whatsapp_templates.findFirst({
@@ -181,7 +176,6 @@ export async function POST(request: NextRequest) {
           };
         }
         
-        // Send WhatsApp
         if ((notificationMethod === 'whatsapp' || notificationMethod === 'both') && whatsappTemplate && whatsappTemplate.isActive) {
           let message = whatsappTemplate.message;
           
@@ -198,7 +192,6 @@ export async function POST(request: NextRequest) {
           }
         }
         
-        // Send Email
         if ((notificationMethod === 'email' || notificationMethod === 'both') && emailTemplate && emailTemplate.isActive && user.email) {
           try {
             let emailBody = emailTemplate.htmlBody;

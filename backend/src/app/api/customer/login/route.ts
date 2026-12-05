@@ -81,7 +81,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if user is suspended or blocked
     if (user.status === 'blocked') {
       return NextResponse.json(
         { success: false, message: 'Akun Anda telah diblokir. Silakan hubungi customer service.' },
@@ -89,7 +88,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create session token
     const token = nanoid(64);
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days
 

@@ -86,7 +86,6 @@ export async function enqueueFailedSync(
       }).catch(() => {});
     }
   } else {
-    // Create new entry
     const nextRetryAt = new Date(Date.now() + BACKOFF_SCHEDULE_MS[0]);
     await prisma.radiusSyncQueue.create({
       data: {
@@ -236,7 +235,6 @@ export async function syncSingleUserToRadius(pppoeUserId: string): Promise<void>
 
   // Use transaction for atomicity per user
   await prisma.$transaction(async (tx) => {
-    // Delete old entries scoped by nas_identifier
     await tx.radcheck.deleteMany({
       where: nasIdentifier
         ? { username, nas_identifier: nasIdentifier }
@@ -382,7 +380,6 @@ export async function processRetryQueue(batchSize = 50): Promise<{
       consecutiveFailures++;
       logRadiusSyncFailure(entry.username, errorMsg);
 
-      // Check if it became dead
       const updated = await prisma.radiusSyncQueue.findUnique({
         where: { id: entry.id },
         select: { status: true, retryCount: true },

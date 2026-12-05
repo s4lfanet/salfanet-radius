@@ -135,27 +135,22 @@ export function validateAmount(
     value = amount;
   }
 
-  // Check for NaN or infinity
   if (!Number.isFinite(value)) {
     throw new Error('Amount must be a finite number');
   }
 
-  // Check for negative values
   if (value < 0 && !allowNegative) {
     throw new Error('Amount cannot be negative');
   }
 
-  // Check for zero
   if (value === 0 && !allowZero) {
     throw new Error('Amount cannot be zero');
   }
 
-  // Check MAX_SAFE_INTEGER
   if (value > Number.MAX_SAFE_INTEGER) {
     throw new Error(`Amount exceeds maximum safe value (${Number.MAX_SAFE_INTEGER})`);
   }
 
-  // Check range
   if (value < minAmount || value > maxAmount) {
     throw new Error(`Amount must be between ${minAmount} and ${maxAmount}`);
   }
@@ -182,7 +177,6 @@ export function validateDateFormat(dateStr: string): Date {
 
   const date = new Date(dateStr + 'T00:00:00Z');
   
-  // Check if date is valid
   if (isNaN(date.getTime())) {
     throw new Error('Invalid date value');
   }

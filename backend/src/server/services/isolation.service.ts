@@ -21,13 +21,11 @@ const CACHE_TTL = 5 * 60 * 1000; // 5 minutes cache
  */
 export async function getIsolationSettings() {
   try {
-    // Check cache first
     if (isolationSettingsCache && 
         (Date.now() - isolationSettingsCache.lastFetched) < CACHE_TTL) {
       return isolationSettingsCache;
     }
 
-    // Fetch from database
     const company = await prisma.company.findFirst({
       select: {
         isolationEnabled: true,
@@ -75,7 +73,6 @@ export async function getIsolationSettings() {
   } catch (error) {
     console.error('[Isolation Settings] Error fetching settings:', error);
     
-    // Return default settings on error
     const defaultSettings = {
       isolationEnabled: true,
       isolationIpPool: '192.168.200.0/24',
@@ -121,10 +118,8 @@ export function isIpInIsolationPool(ipAddress: string, isolationPool: string): b
     const networkNumber = ipToNumber(networkAddr);
     const ipNumber = ipToNumber(ipAddress);
     
-    // Create subnet mask
     const subnetNumber = (0xFFFFFFFF << (32 - mask)) >>> 0;
     
-    // Check if IP is in the network
     return (ipNumber & subnetNumber) === (networkNumber & subnetNumber);
   } catch (error) {
     console.error('[Isolation] Error checking IP in pool:', error);

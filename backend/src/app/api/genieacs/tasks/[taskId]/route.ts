@@ -13,7 +13,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
   try {
     const { taskId } = await params;
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -34,7 +33,6 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
 
     const authHeader = Buffer.from(`${username}:${password}`).toString('base64');
 
-    // Delete task from GenieACS
     const response = await fetch(`${host}/tasks/${encodeURIComponent(taskId)}`, {
       method: 'DELETE',
       headers: {

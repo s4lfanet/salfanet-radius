@@ -62,7 +62,6 @@ export async function sendWithRateLimit(
   let sentCount = 0;
   let failedCount = 0;
 
-  // Calculate total batches
   const totalBatches = Math.ceil(messages.length / messagesPerBatch);
   
   console.log(`[RateLimiter] Starting batch send: ${messages.length} messages in ${totalBatches} batches`);
@@ -76,7 +75,6 @@ export async function sendWithRateLimit(
 
     console.log(`[RateLimiter] Batch ${batchIndex + 1}/${totalBatches}: Processing ${batch.length} messages`);
 
-    // Send messages in current batch
     for (let i = 0; i < batch.length; i++) {
       const message = batch[i];
       const currentIndex = startIdx + i;

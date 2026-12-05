@@ -127,7 +127,6 @@ function NotificationBell() {
       if (event.data?.type !== 'PUSH_RECEIVED') return;
       const { title, body, tag } = event.data;
       playNotifSound();
-      // Add to bell list
       setNotifications(prev => [{
         id: `push-${tag || Date.now()}`,
         title: title || 'Notifikasi Baru',

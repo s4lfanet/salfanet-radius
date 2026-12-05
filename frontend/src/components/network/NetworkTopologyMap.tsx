@@ -6,7 +6,6 @@ import { MapContainer, TileLayer, Marker, Popup, Polyline, LayersControl } from 
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-// Import diagram components
 import { OLTDiagram, JointClosureDiagram, OTBDiagram, ODCDiagram, ODPDiagram } from '@/components/network/SplitterDiagram';
 import type { SplitterNode } from '@/components/network/SplitterDiagram/types';
 
@@ -116,7 +115,6 @@ export function NetworkTopologyMap({
 
   // Filter nodes
   const filteredNodes = nodes.filter((node) => {
-    // Handle JOINT_CLOSURE as JC for filtering
     const nodeType = node.type === 'JOINT_CLOSURE' ? 'JC' : node.type;
     const matchesType = filterType === 'ALL' || nodeType === filterType;
     const matchesSearch =

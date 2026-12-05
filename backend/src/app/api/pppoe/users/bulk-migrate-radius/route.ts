@@ -95,7 +95,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Get router
     const router = await prisma.router.findUnique({
       where: { id: routerId },
       select: { id: true, name: true, authMode: true, nasname: true, ipAddress: true },
@@ -117,7 +116,6 @@ export async function POST(request: Request) {
       });
     }
 
-    // Get all PPPoE users on this router
     const users = await prisma.pppoeUser.findMany({
       where: { routerId: router.id },
       include: {

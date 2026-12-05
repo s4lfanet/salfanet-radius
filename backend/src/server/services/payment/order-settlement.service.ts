@@ -28,7 +28,6 @@ export async function settleOrder(
   transactionId: string = '',
   amount?: number,
 ) {
-  // Check order type by prefix or UUID format
   if (orderId.startsWith('EVC-')) {
     // Handle E-Voucher Order
     console.log(`[Webhook] Order type: E-Voucher`);
@@ -38,7 +37,6 @@ export async function settleOrder(
     console.log(`[Webhook] Order type: Customer Top-Up`);
     await handleCustomerTopUp(orderId, status, gateway, transactionId, paidAt, amount);
   } else if (orderId.startsWith('INV-')) {
-    // Handle PPPoE Invoice
     console.log(`[Webhook] Order type: Invoice`);
     await handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
   } else {
@@ -53,7 +51,6 @@ export async function settleOrder(
     console.log(`[Webhook] Agent Deposit lookup result:`, agentDeposit ? `Found (Agent: ${agentDeposit.agentId})` : 'Not found');
 
     if (agentDeposit) {
-      // Handle Agent Deposit
       console.log(`[Webhook] Order type: Agent Deposit`);
       await handleAgentDeposit(orderId, status, gateway, transactionId, paidAt, amount);
     } else {
@@ -149,7 +146,6 @@ async function handleVoucherOrder(
       logPaymentSettlementSuccess(order.orderNumber, order.totalAmount);
     } catch { /* monitoring is best-effort */ }
 
-    // Create notification using NotificationService
     try {
       const { NotificationService } = await import('@/server/services/notifications/dispatcher.service');
       await NotificationService.notifyPaymentReceived({
@@ -192,7 +188,6 @@ async function handleVoucherOrder(
           }
         }
 
-        // Create voucher
         const voucher = await prisma.hotspotVoucher.create({
           data: {
             id: crypto.randomUUID(),
@@ -639,7 +634,6 @@ async function handleCustomerTopUp(
     // Send notifications outside the transaction (best-effort)
     if (invoice.user) {
 
-      // Create notification using NotificationService
       try {
         const { NotificationService } = await import('@/server/services/notifications/dispatcher.service');
         await NotificationService.notifyPaymentReceived({
@@ -792,7 +786,6 @@ async function handleCustomerTopUp(
       }
     }
   } else if (['expire', 'cancel', 'deny', 'failed'].includes(status)) {
-    // Update invoice status to match payment status
     await prisma.invoice.update({
       where: { id: invoice.id },
       data: { status: 'CANCELLED' }

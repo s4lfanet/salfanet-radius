@@ -268,7 +268,6 @@ function buildUplinkStatesFromSNMP(
   const stateMap = new Map<string, UplinkPortState>();
   const normalizeIface = (s: string) => s.toLowerCase().replace(/[-_]/g, '_');
 
-  // Build normalizedName → ifIndex from the ifName walk
   const nameToIdx = new Map<string, string>();
   for (const [oid, name] of Object.entries(ifMib.descr)) {
     nameToIdx.set(normalizeIface(name), oid.split('.').pop() ?? '');
@@ -458,7 +457,6 @@ export async function GET(
     // Otherwise, reconstruct from SNMP + DB data.
 
     if (telnetCards && telnetCards.length > 0) {
-      // Build from real "show card" data
       const maxSlot = Math.max(...telnetCards.map(c => c.slot), 17);
       const chassis: any[] = [];
 

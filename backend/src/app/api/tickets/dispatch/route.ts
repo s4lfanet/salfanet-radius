@@ -80,7 +80,6 @@ export async function POST(req: NextRequest) {
       ticketNumber = generateTicketNumber();
     }
 
-    // Build enriched description with infra context
     let enrichedDesc = description.trim();
     const enrichParts: string[] = [];
 
@@ -107,7 +106,6 @@ export async function POST(req: NextRequest) {
       enrichedDesc = enrichedDesc + '\n\n--- Informasi Infrastruktur ---\n' + enrichParts.join('\n');
     }
 
-    // Parse coordinates
     const lat = latitude ? parseFloat(latitude) : null;
     const lng = longitude ? parseFloat(longitude) : null;
 
@@ -121,7 +119,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Create ticket
     const ticket = await prisma.ticket.create({
       data: {
         ticketNumber,
@@ -146,7 +143,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Create initial system message
     await prisma.ticketMessage.create({
       data: {
         ticketId: ticket.id,

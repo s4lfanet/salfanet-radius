@@ -39,7 +39,6 @@ export default function MapPicker({
     }
   }, [isOpen, initialLat, initialLng]);
 
-  // Initialize map when dialog opens
   useEffect(() => {
     if (!isOpen || !isMounted || !mapContainerRef.current) return;
 
@@ -68,18 +67,15 @@ export default function MapPicker({
 
       if (isCancelled || !mapContainerRef.current) return;
 
-      // Check if map already exists
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
       }
 
-      // Create map
       const center: [number, number] = position || [initialLat, initialLng];
       const map = L.map(mapContainerRef.current).setView(center, 15);
       mapRef.current = map;
 
-      // Add tile layer based on basemap selection
       const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       });
@@ -94,17 +90,14 @@ export default function MapPicker({
         satelliteLayer.addTo(map);
       }
 
-      // Add marker if position exists
       if (position) {
         markerRef.current = L.marker(position).addTo(map);
       }
 
-      // Handle map click
       map.on('click', (e: LeafletMouseEvent) => {
         const newPos: [number, number] = [e.latlng.lat, e.latlng.lng];
         setPosition(newPos);
 
-        // Update or create marker
         if (markerRef.current) {
           markerRef.current.setLatLng(newPos);
         } else {
@@ -129,21 +122,18 @@ export default function MapPicker({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, isMounted]);
 
-  // Handle basemap change
   useEffect(() => {
     if (!mapRef.current || !mapLoaded) return;
 
     const map = mapRef.current;
     const L = require('leaflet');
 
-    // Remove existing tile layers
     map.eachLayer((layer: LeafletLayer) => {
       if (layer instanceof L.TileLayer) {
         map.removeLayer(layer);
       }
     });
 
-    // Add new tile layer
     if (basemap === 'street') {
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -172,7 +162,6 @@ export default function MapPicker({
           if (mapRef.current) {
             mapRef.current.flyTo(newPos, 17);
 
-            // Update or create marker
             const L = require('leaflet');
             if (markerRef.current) {
               markerRef.current.setLatLng(newPos);

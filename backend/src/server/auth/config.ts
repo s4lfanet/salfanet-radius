@@ -84,7 +84,6 @@ export const authOptions: NextAuthOptions = {
           // Consume the pending token
           await prisma.adminTwoFactorPending.delete({ where: { token: credentials.tfaToken } });
 
-          // Update last login + log
           await prisma.adminUser.update({ where: { id: user.id }, data: { lastLogin: new Date() } });
           try {
             await logActivity({
@@ -102,7 +101,6 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Username and password are required');
         }
 
-        // Find user
         const user = await prisma.adminUser.findUnique({
           where: { username: credentials.username },
         });
@@ -111,7 +109,6 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Invalid username or password');
         }
 
-        // Check if user is active
         if (!user.isActive) {
           throw new Error('Account is inactive');
         }
@@ -131,7 +128,6 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
-        // Update last login
         await prisma.adminUser.update({
           where: { id: user.id },
           data: { lastLogin: new Date() },
@@ -165,7 +161,6 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async jwt({ token, user }) {
-      // Add user data to token on sign in
       if (user) {
         token.id = user.id;
         token.username = (user as any).username;
@@ -174,7 +169,6 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      // Add user data to session
       if (token && session.user) {
         (session.user as any).id = token.id;
         (session.user as any).username = token.username;

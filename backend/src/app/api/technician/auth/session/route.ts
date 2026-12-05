@@ -5,7 +5,6 @@ import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
 
 export async function GET(req: NextRequest) {
   try {
-    // Get token from cookie
     const token = req.cookies.get('technician-token')?.value;
 
     if (!token) {

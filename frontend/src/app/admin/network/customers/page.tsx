@@ -146,7 +146,6 @@ export default function CustomerAssignmentPage() {
     setCustomerSearch('');
     setSearchResults([]);
 
-    // Load nearest ODPs
     if (customer.latitude && customer.longitude) {
       loadNearestOdps(customer.id);
     } else {
@@ -180,7 +179,6 @@ export default function CustomerAssignmentPage() {
     setSelectedOdpId(assignment.odpId);
     setSelectedPort(assignment.portNumber.toString());
     setNotes(assignment.notes || '');
-    // Load nearest ODPs for editing
     loadNearestOdps(assignment.customerId);
     setIsDialogOpen(true);
   };

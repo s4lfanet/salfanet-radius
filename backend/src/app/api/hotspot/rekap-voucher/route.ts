@@ -18,7 +18,6 @@ export async function GET(req: NextRequest) {
     // Determine mode: "all" (by createdAt) vs "period" (by firstLoginAt/sale date)
     const hasPeriodFilter = !!(dateParam || weekParam || monthParam);
 
-    // Build date range
     let gte: Date | null = null;
     let lte: Date | null = null;
     if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
@@ -44,7 +43,6 @@ export async function GET(req: NextRequest) {
 
     if (hasPeriodFilter && gte && lte) {
       // ── PERIOD MODE: filter by firstLoginAt (sale date) ──
-      // Get all SOLD vouchers in the period
       const soldVouchers = await prisma.hotspotVoucher.findMany({
         where: {
           ...baseFilter,
@@ -122,7 +120,6 @@ export async function GET(req: NextRequest) {
         };
       }).sort((a, b) => (b.firstLoginAt ?? '').localeCompare(a.firstLoginAt ?? ''));
 
-      // Build daily breakdown
       const dailyBreakdown = Array.from(byDate.values())
         .map(d => ({
           date: d.date,
@@ -134,7 +131,6 @@ export async function GET(req: NextRequest) {
         }))
         .sort((a, b) => b.date.localeCompare(a.date));
 
-      // Get agents and profiles for filter
       const [agents, profiles] = await Promise.all([
         prisma.agent.findMany({ select: { id: true, name: true }, orderBy: { name: 'asc' } }),
         prisma.hotspotProfile.findMany({ select: { id: true, name: true }, orderBy: { name: 'asc' } }),

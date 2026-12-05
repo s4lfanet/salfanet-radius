@@ -6,7 +6,6 @@ export async function GET() {
   try {
     const authCheck = await requirePermission('settings.genieacs');
     if (!authCheck.authorized) return authCheck.response;
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -21,7 +20,6 @@ export async function GET() {
 
     const authHeader = Buffer.from(`${username}:${password}`).toString('base64');
 
-    // Fetch tasks from GenieACS
     const response = await fetch(`${host}/tasks`, {
       method: 'GET',
       headers: {

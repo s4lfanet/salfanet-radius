@@ -105,7 +105,6 @@ export async function POST(req: NextRequest) {
       const envPath = path.join(process.cwd(), '.env');
       let envContent = await fs.readFile(envPath, 'utf-8');
       
-      // Update or add TZ and NEXT_PUBLIC_TIMEZONE
       const tzRegex = /^TZ=.*$/m;
       const nextPublicTzRegex = /^NEXT_PUBLIC_TIMEZONE=.*$/m;
       
@@ -143,7 +142,6 @@ export async function POST(req: NextRequest) {
         `export const WIB_TIMEZONE = '${timezone}';`
       );
       
-      // Update LOCAL_TIMEZONE if exists
       const localTimezoneRegex = /export const LOCAL_TIMEZONE = ['"].*?['"];/;
       if (localTimezoneRegex.test(timezoneContent)) {
         timezoneContent = timezoneContent.replace(
@@ -163,7 +161,6 @@ export async function POST(req: NextRequest) {
       const ecosystemPath = path.join(process.cwd(), 'production', 'ecosystem.config.js');
       let ecosystemContent = await fs.readFile(ecosystemPath, 'utf-8');
       
-      // Update TZ in env object
       const tzEnvRegex = /TZ:\s*['"].*?['"]/g;
       ecosystemContent = ecosystemContent.replace(tzEnvRegex, `TZ: '${timezone}'`);
       
@@ -180,7 +177,6 @@ export async function POST(req: NextRequest) {
       try {
         const mysqlOffset = getMySQLOffset(timezone);
         
-        // Create persistent MySQL timezone config
         const mysqlConfigContent = `[mysqld]
 default-time-zone = '${mysqlOffset}'
 log_bin_trust_function_creators = 1
@@ -206,7 +202,6 @@ log_bin_trust_function_creators = 1
           dbPassword = process.env.DATABASE_PASSWORD || '';
         }
         
-        // Set timezone immediately without restart
         const mysqlArgs = [`-u${dbUser}`];
         if (dbPassword) mysqlArgs.push(`-p${dbPassword}`);
         await execFileAsync('mysql', [
@@ -227,7 +222,6 @@ log_bin_trust_function_creators = 1
     (results as any).systemTimezone = false;
     if (process.platform === 'linux') {
       try {
-        // Set system timezone using timedatectl
         await execFileAsync('sudo', ['timedatectl', 'set-timezone', timezone]);
         (results as any).systemTimezone = true;
       } catch (error: any) {

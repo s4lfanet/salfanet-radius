@@ -196,10 +196,8 @@ export async function evaluateCustomRules(
   const triggered: Array<{ ruleId: string; ruleName: string; actions: RuleAction[] }> = [];
 
   for (const rule of rules) {
-    // Check schedule
     if (!isScheduleActive(rule.schedule)) continue;
 
-    // Check cooldown
     if (isInCooldown(rule.lastTriggeredAt, rule.cooldownSeconds)) continue;
 
     // Evaluate conditions

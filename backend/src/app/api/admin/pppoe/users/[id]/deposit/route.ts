@@ -26,7 +26,6 @@ export async function POST(
     if (error) return error
     const { amount, paymentMethod, note } = data
 
-    // Get user
     const user = await prisma.pppoeUser.findUnique({
       where: { id },
       include: { profile: true }
@@ -40,7 +39,6 @@ export async function POST(
     // Both operations in a single $transaction to ensure consistency.
     // If either fails, both roll back — balance and ledger stay in sync.
     const result = await prisma.$transaction(async (tx) => {
-      // Get or create deposit transaction category
       let depositCategory = await tx.transactionCategory.findFirst({
         where: { name: 'Deposit Saldo' }
       })

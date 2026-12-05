@@ -48,7 +48,6 @@ export async function POST(request: NextRequest) {
       results.push({ location: 'Health Topic', success: healthResult.success, error: healthResult.error });
     }
 
-    // Check if all tests passed
     const allSuccess = results.every(r => r.success);
     const failedTests = results.filter(r => !r.success);
 

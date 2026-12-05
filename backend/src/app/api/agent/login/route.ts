@@ -22,7 +22,6 @@ export async function POST(request: NextRequest) {
     if (error) return error;
     const { phone } = data;
 
-    // Find agent by phone
     const agent = await prisma.agent.findUnique({
       where: { phone },
       select: {
@@ -49,7 +48,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if OTP is enabled
     const settings = await prisma.whatsapp_reminder_settings.findFirst();
     const otpEnabled = settings?.otpEnabled ?? true;
     const otpExpiryMin = settings?.otpExpiry ?? 5;
@@ -135,7 +133,6 @@ export async function POST(request: NextRequest) {
     } catch (whatsappError: any) {
       console.error('Agent login WhatsApp send error:', whatsappError);
 
-      // Delete the OTP session if WhatsApp failed
       await prisma.customerSession.deleteMany({
         where: {
           phone: cleanPhone,

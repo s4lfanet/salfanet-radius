@@ -700,7 +700,6 @@ async function writeProjectToDisk(
   const cfg = ROLES[role];
   const pkgPath = cfg.pkg.replace(/\./g, '/');
 
-  // Create directories
   for (const d of [
     'gradle/wrapper',
     `app/src/main/java/${pkgPath}`,

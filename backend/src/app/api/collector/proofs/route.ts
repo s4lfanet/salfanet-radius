@@ -58,7 +58,6 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: 'desc' },
     });
 
-    // Get invoice details separately
     const invoiceIds = proofs.map(p => p.invoiceId);
     const invoices = await prisma.invoice.findMany({
       where: { id: { in: invoiceIds } },

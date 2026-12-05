@@ -30,7 +30,6 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    // Build query filters
     const where: any = {};
     
     if (profileId) {

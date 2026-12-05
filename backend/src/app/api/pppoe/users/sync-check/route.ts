@@ -14,7 +14,6 @@ export async function GET(_request: Request) {
   if (!authCheck.authorized) return authCheck.response;
 
   try {
-    // Get all active routers with local auth mode
     const routers = await prisma.router.findMany({
       where: {
         isActive: true,
@@ -39,7 +38,6 @@ export async function GET(_request: Request) {
         select: { username: true, profileId: true, status: true, profile: { select: { groupName: true } } },
       });
 
-      // Get PPP secrets from MikroTik
       let mtSecrets: Array<{ name: string; disabled: string; profile: string }> = [];
       try {
         mtSecrets = await listPppSecrets(router.id);

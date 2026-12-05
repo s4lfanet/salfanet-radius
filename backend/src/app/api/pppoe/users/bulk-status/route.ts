@@ -24,7 +24,6 @@ export async function PUT(request: Request) {
       );
     }
 
-    // Get all users with router info
     const users = await prisma.pppoeUser.findMany({
       where: { id: { in: userIds } },
       include: {
@@ -40,17 +39,14 @@ export async function PUT(request: Request) {
       );
     }
 
-    // Update all users status
     await prisma.pppoeUser.updateMany({
       where: { id: { in: userIds } },
       data: { status },
     });
 
-    // Update RADIUS for each user based on status
     for (const user of users) {
       const nasIdentifier = user.router?.id || null;
       if (status === 'active') {
-        // Remove suspension markers
         await prisma.radcheck.deleteMany({
           where: {
             username: user.username,
@@ -217,7 +213,6 @@ export async function PUT(request: Request) {
       }
     }
 
-    // Send CoA disconnect to all affected users
     const usernames = users.map(u => u.username);
     const coaResult = await disconnectMultiplePPPoEUsers(usernames);
     console.log(`[Bulk Status Change] CoA disconnect result:`, coaResult);

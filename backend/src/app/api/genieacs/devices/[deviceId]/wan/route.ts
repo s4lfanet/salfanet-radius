@@ -199,7 +199,6 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       throw new Error(`addObject failed: ${addResult.text}`);
     }
 
-    // Parse new instance number from response
     let newIndex = 1;
     try {
       const parsed = JSON.parse(addResult.text);

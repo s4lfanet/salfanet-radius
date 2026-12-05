@@ -18,7 +18,6 @@ export async function GET() {
   const startTime = Date.now();
   
   try {
-    // Check database connection
     await prisma.$queryRaw`SELECT 1`;
     
     const responseTime = Date.now() - startTime;

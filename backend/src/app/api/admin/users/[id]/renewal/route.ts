@@ -32,7 +32,6 @@ export async function POST(
     if (!auth.authorized) return auth.response;
     const { id: userId } = await params;
 
-    // Get user data
     const user = await prisma.pppoeUser.findUnique({
       where: { id: userId },
       include: { profile: true, area: { select: { name: true } } },
@@ -48,7 +47,6 @@ export async function POST(
     // Admin can force renewal even with unpaid invoice
     // No validation needed - admin decision
 
-    // Get profile price
     if (!user.profile) {
       return NextResponse.json(
         { success: false, error: 'Profile not found' },
@@ -58,7 +56,6 @@ export async function POST(
 
     const basePrice = Math.max(0, user.profile.price - (user.discount || 0));
 
-    // Calculate PPN if enabled on profile
     let amount = basePrice;
     let renewalTaxRate: number | null = null;
     if (user.profile.ppnActive && user.profile.ppnRate > 0) {
@@ -81,7 +78,6 @@ export async function POST(
       newExpiredDate.setDate(newExpiredDate.getDate() + 30);
     }
 
-    // Create invoice for renewal
     const company = await prisma.company.findFirst();
     const baseUrl = company?.baseUrl || 'http://localhost:3000';
 
@@ -91,7 +87,6 @@ export async function POST(
     const paymentToken = generatePaymentToken();
     const paymentLink = `${baseUrl}/pay/${paymentToken}`;
 
-    // Create invoice with retry on duplicate
     let invoice;
     let retries = 0;
     const maxRetries = 5;
@@ -137,7 +132,6 @@ export async function POST(
 
     console.log(`✅ Admin created renewal invoice ${invoiceNumber} for ${user.username} - ${amount}`);
 
-    // Send WhatsApp notification
     try {
       const whatsappTemplate = await prisma.whatsapp_templates.findFirst({
         where: { type: 'invoice-created' },
@@ -174,7 +168,6 @@ export async function POST(
       // Don't fail the request if notification fails
     }
 
-    // Send Email notification
     if (user.email) {
       try {
         const { EmailService } = await import('@/server/services/notifications/email.service');

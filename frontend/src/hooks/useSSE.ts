@@ -42,12 +42,10 @@ export function useSSE<T = any>(
       const eventSource = new EventSource(url)
       eventSourceRef.current = eventSource
 
-      // Handle connection established
       eventSource.addEventListener('connected', () => {
         onConnectedRef.current?.()
       })
 
-      // Handle generic messages
       eventSource.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data)
@@ -57,7 +55,6 @@ export function useSSE<T = any>(
         }
       }
 
-      // Handle custom events
       eventSource.addEventListener('voucher-stats', (event: MessageEvent) => {
         try {
           const data = JSON.parse(event.data)
@@ -76,7 +73,6 @@ export function useSSE<T = any>(
         }
       })
 
-      // Handle errors
       eventSource.onerror = (error) => {
         console.error('[SSE] Connection error:', error)
         onErrorRef.current?.(error)

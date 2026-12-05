@@ -28,7 +28,6 @@ export async function GET(req: NextRequest) {
       : buildInvoiceListWhere(searchParams);
     const groupByInstaller = searchParams.get('groupBy') === 'installer';
 
-    // Fetch invoices with relations
     const invoices = await prisma.invoice.findMany({
       where,
       include: {
@@ -49,7 +48,6 @@ export async function GET(req: NextRequest) {
         : { createdAt: 'desc' }
     });
 
-    // Calculate stats
     const stats = {
       total: invoices.length,
       pending: invoices.filter(i => i.status === 'PENDING').length,
@@ -101,7 +99,6 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
       }
 
-      // Get company info
       const company = await prisma.company.findFirst();
 
       const pdfBuffer = generateInvoicePDF({

@@ -92,7 +92,6 @@ export async function manageArpEntry(
     const menu = api.write.bind(api)
 
     if (action === 'delete') {
-      // Find ARP entry by IP address and remove it
       const entries = await safePrint(menu, '/ip/arp/print', [`?address=${params.ipAddress}`])
       if (entries.length === 0) {
         return { success: true, action, message: `ARP entry for ${params.ipAddress} already absent` }
@@ -108,13 +107,11 @@ export async function manageArpEntry(
       if (!params.ipAddress) {
         return { success: false, action, message: 'IP address required for ARP create' }
       }
-      // Check if entry already exists for this IP
       const existing = await safePrint(menu, '/ip/arp/print', [`?address=${params.ipAddress}`])
       // Only set MAC if a real MAC is provided — don't use fake 00:00:00:00:00:00
       // MikroTik accepts ARP entries without MAC (for static IP assignment)
       const macVal = params.macAddress && params.macAddress.trim() !== '' ? params.macAddress : null
       if (existing.length > 0) {
-        // Update existing entry
         const id = existing[0]['.id'] || existing[0].id
         const upd: string[] = [`=.id=${id}`]
         if (macVal) upd.push(`=mac-address=${macVal}`)
@@ -122,7 +119,6 @@ export async function manageArpEntry(
         await menu('/ip/arp/set', upd)
         return { success: true, action, message: `ARP entry for ${params.ipAddress} updated (was existing)` }
       }
-      // Create new entry
       const entry: string[] = [`=address=${params.ipAddress}`]
       if (macVal) entry.push(`=mac-address=${macVal}`)
       if (params.comment !== undefined) entry.push(`=comment=${params.comment}`)
@@ -135,7 +131,6 @@ export async function manageArpEntry(
       const oldIp = params.oldIpAddress
       const newIp = params.ipAddress
       if (oldIp && oldIp !== newIp) {
-        // Remove old ARP entry
         const oldEntries = await safePrint(menu, '/ip/arp/print', [`?address=${oldIp}`])
         for (const entry of oldEntries) {
           const id = entry['.id'] || entry.id
@@ -237,11 +232,9 @@ export async function manageHotspotUser(
       if (!params.username) {
         return { success: false, action, message: 'Username required for hotspot create' }
       }
-      // Check if user already exists
       const existing = await safePrint(menu, '/ip/hotspot/user/print', [`?name=${params.username}`])
       const disabledVal = params.disabled ? 'yes' : 'no'
       if (existing.length > 0) {
-        // Update existing
         const id = existing[0]['.id'] || existing[0].id
         const upd: string[] = [`=.id=${id}`, `=disabled=${disabledVal}`]
         if (params.password !== undefined) upd.push(`=password=${params.password}`)
@@ -251,7 +244,6 @@ export async function manageHotspotUser(
         await menu('/ip/hotspot/user/set', upd)
         return { success: true, action, message: `Hotspot user ${params.username} updated (was existing)` }
       }
-      // Create new
       const entry: string[] = [
         `=name=${params.username}`,
         `=password=${params.password || ''}`,
@@ -272,7 +264,6 @@ export async function manageHotspotUser(
           const id = u['.id'] || u.id
           if (id) await menu('/ip/hotspot/user/remove', [`=.id=${id}`])
         }
-        // Create with new username
         const disabledVal = params.disabled ? 'yes' : 'no'
         const entry: string[] = [
           `=name=${params.username}`,

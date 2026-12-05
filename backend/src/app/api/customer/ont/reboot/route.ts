@@ -80,7 +80,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Send reboot task
     const taskUrl = `${host}/devices/${encodeURIComponent(deviceId)}/tasks?connection_request`;
     const taskResponse = await fetch(taskUrl, {
       method: 'POST',

@@ -54,7 +54,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if agent has router assigned
     if (!agent.routerId) {
       return NextResponse.json(
         { error: 'Agent does not have a router assigned. Please contact admin.' },
@@ -81,7 +80,6 @@ export async function POST(request: NextRequest) {
     // Calculate total cost (costPrice per voucher)
     const totalCost = profile.costPrice * quantity;
 
-    // Check agent balance
     if (agent.balance < totalCost) {
       return NextResponse.json(
         { 
@@ -94,7 +92,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check minimum balance requirement
     if (agent.balance - totalCost < agent.minBalance) {
       return NextResponse.json(
         { 
@@ -230,13 +227,11 @@ export async function POST(request: NextRequest) {
       console.log(`[MIKROTIK SYNC] Agent batch ${batchCode}: ${mtSyncSuccess} OK, ${mtSyncFail} failed`);
     }
 
-    // Get updated agent balance
     const updatedAgent = await prisma.agent.findUnique({
       where: { id: agentId },
       select: { balance: true },
     });
 
-    // Create notification + push for agent
     await createAgentNotificationAndPush(agentId, {
       type: 'voucher_generated',
       title: 'Voucher Berhasil Dibuat',

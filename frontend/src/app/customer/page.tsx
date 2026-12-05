@@ -343,7 +343,6 @@ export default function CustomerDashboard() {
     const token = localStorage.getItem('customer_token');
     if (!token) return;
     try {
-      // Load WiFi data for device info and connected devices
       const wifiData = await apiCustomer<{ success: boolean; reason?: string; device?: { _id?: string; manufacturer?: string; model?: string; status?: string; signalStrength?: { rxPower?: string | number }; connectedHosts?: ConnectedDevice[]; wlanConfigs?: WlanConfig[] } }>('/api/customer/wifi');
       if (wifiData.success && wifiData.device) {
         setOntDevice(wifiData.device);
@@ -364,7 +363,6 @@ export default function CustomerDashboard() {
       return; 
     }
     
-    // Validate password if provided
     if (wifiForm.password && (wifiForm.password.length < 8 || wifiForm.password.length > 63)) {
       toast('warning', 'Password Tidak Valid', t('customer.passwordLength'));
       return;

@@ -626,7 +626,6 @@ export async function GET(req: NextRequest) {
   const pkgPath = role.pkg.replace(/\./g, '/');
   const dirName = appName.replace(/\s+/g, '');
 
-  // Build ZIP in memory using fflate
   const files: Record<string, Uint8Array> = {};
 
   const s = (str: string) => strToU8(str);

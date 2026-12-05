@@ -17,7 +17,6 @@ export async function GET(req: Request) {
     const rawLines = parseInt(searchParams.get('lines') || '50', 10);
     const lines = Number.isFinite(rawLines) ? Math.min(Math.max(rawLines, 1), 1000) : 50;
 
-    // Check if log file exists
     if (!fs.existsSync(LOG_FILE)) {
         // Fallback for demo on Windows
         if (process.platform === 'win32') {
@@ -39,7 +38,6 @@ export async function GET(req: Request) {
         );
     }
 
-    // Create promises for exec
     const readLogs = () => new Promise<string>((resolve, reject) => {
         const tail = spawn('tail', ['-n', lines.toString(), LOG_FILE]);
         let output = '';

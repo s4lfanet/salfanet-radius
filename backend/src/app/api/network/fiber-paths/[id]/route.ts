@@ -60,7 +60,6 @@ export async function PUT(
       affectedCustomers
     } = body;
 
-    // Check if exists
     const existing = await prisma.network_fiber_paths.findUnique({
       where: { id }
     });
@@ -72,7 +71,6 @@ export async function PUT(
       }, { status: 404 });
     }
 
-    // Update Fiber Path
     const updated = await prisma.network_fiber_paths.update({
       where: { id },
       data: {
@@ -113,7 +111,6 @@ export async function DELETE(
     if (!authCheck.authorized) return authCheck.response;
 
     const { id } = await params;
-    // Check if exists
     const existing = await prisma.network_fiber_paths.findUnique({
       where: { id }
     });
@@ -125,7 +122,6 @@ export async function DELETE(
       }, { status: 404 });
     }
 
-    // Delete Fiber Path
     await prisma.network_fiber_paths.delete({
       where: { id }
     });

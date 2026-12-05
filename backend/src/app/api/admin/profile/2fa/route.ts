@@ -62,7 +62,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid code. Please scan the QR code again and retry.' }, { status: 400 });
   }
 
-  // Save the secret and enable 2FA
   await prisma.adminUser.update({
     where: { id: userId },
     data: { twoFactorSecret: secret, twoFactorEnabled: true },

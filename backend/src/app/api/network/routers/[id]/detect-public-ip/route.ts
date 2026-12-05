@@ -19,7 +19,6 @@ export async function POST(
   try {
     const { id } = await params;
 
-    // Get router from database
     const router = await prisma.router.findUnique({
       where: { id },
     });
@@ -61,7 +60,6 @@ export async function POST(
         if (pppoe && pppoe.length > 0) {
           for (const iface of pppoe) {
             if (iface.running === 'true' || iface.running === true) {
-              // Get IP from PPPoE interface
               const pppIp = await conn.write('/ip/address/print', [
                 '?interface=' + iface.name,
               ]);
@@ -81,7 +79,6 @@ export async function POST(
     // Method 3: Get IP from interface with default route
     if (!publicIp) {
       try {
-        // Get default route
         const routes = await conn.write('/ip/route/print', [
           '?dst-address=0.0.0.0/0',
           '?active=true',
@@ -92,7 +89,6 @@ export async function POST(
           const gatewayInterface = routes[0]['gateway-interface'] || routes[0].interface;
           
           if (gatewayInterface) {
-            // Get IP from gateway interface
             const ifaceIp = await conn.write('/ip/address/print', [
               '?interface=' + gatewayInterface,
             ]);

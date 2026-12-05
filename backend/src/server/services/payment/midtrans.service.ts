@@ -26,7 +26,6 @@ export async function createMidtransPayment(params: {
       : process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
   }
 
-  // Get Midtrans config
   const config = await prisma.paymentGateway.findUnique({
     where: { provider: 'midtrans' }
   })
@@ -39,14 +38,12 @@ export async function createMidtransPayment(params: {
     throw new Error('Midtrans keys are not configured')
   }
 
-  // Initialize Midtrans Snap
   const snap = new midtransClient.Snap({
     isProduction: config.midtransEnvironment === 'production',
     serverKey: config.midtransServerKey,
     clientKey: config.midtransClientKey
   })
 
-  // Create transaction
   const parameter = {
     transaction_details: {
       order_id: params.orderId,

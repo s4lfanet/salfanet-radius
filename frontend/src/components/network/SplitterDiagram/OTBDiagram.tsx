@@ -76,11 +76,9 @@ export function OTBDiagram({
     return 1.5;
   };
 
-  // Get all ports
   const _inputPorts = node.ports.filter((p) => p.number <= node.inputPorts);
   const outputPorts = node.ports.filter((p) => p.number > node.inputPorts);
 
-  // Calculate layout
   const padding = 40;
   const centerX = width / 2;
   const headerHeight = 60;

@@ -255,7 +255,6 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Validate payment URL was generated
       if (!paymentUrl) {
         throw new Error('Payment URL tidak di-generate oleh payment gateway');
       }
@@ -280,7 +279,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Update invoice with generated payment link
     const updatedInvoice = await prisma.invoice.update({
       where: { id: invoice.id },
       data: { paymentLink: paymentUrl }

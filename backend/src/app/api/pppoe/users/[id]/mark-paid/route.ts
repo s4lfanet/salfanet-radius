@@ -46,7 +46,6 @@ export async function POST(
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    // Get unpaid invoices for user
     const unpaidInvoices = await prisma.invoice.findMany({
       where: {
         userId: id,

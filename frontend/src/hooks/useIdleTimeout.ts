@@ -70,13 +70,11 @@ export function useIdleTimeout({
     warningShownRef.current = false;
     clearTimeouts();
 
-    // Set warning timeout
     warningTimeoutRef.current = setTimeout(() => {
       warningShownRef.current = true;
       onWarningRef.current?.();
     }, timeout - warningTime);
 
-    // Set logout timeout
     timeoutRef.current = setTimeout(() => {
       handleLogout();
     }, timeout);
@@ -116,7 +114,6 @@ export function useIdleTimeout({
       }
     };
 
-    // Add event listeners
     events.forEach((event) => {
       document.addEventListener(event, handleActivity, { passive: true });
     });
@@ -133,7 +130,6 @@ export function useIdleTimeout({
     };
   }, [enabled, resetTimer, clearTimeouts]);
 
-  // Check if session expired on tab focus
   useEffect(() => {
     if (!enabled) return;
 

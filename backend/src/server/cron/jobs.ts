@@ -94,7 +94,6 @@ export async function getAllScheduleConfigs() {
  * Get all cron job statuses (for UI).
  */
 export async function getAllCronStatuses() {
-  // Get last run for each job type
   const lastRuns = await prisma.cronHistory.findMany({
     where: { jobType: { in: CRON_JOB_DEFS.map(j => j.type) } },
     orderBy: { startedAt: 'desc' },

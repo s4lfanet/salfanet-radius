@@ -40,7 +40,6 @@ export async function PUT(
   const newStatus = action === 'APPROVE' ? 'APPROVED' : 'REJECTED';
   const now = new Date();
 
-  // Update suspend request
   const updated = await prisma.suspendRequest.update({
     where: { id },
     data: {

@@ -236,7 +236,6 @@ export default async function proxy(req: NextRequest) {
   // X-Permitted-Cross-Domain-Policies: Control Adobe Flash/PDF
   response.headers.set('X-Permitted-Cross-Domain-Policies', 'none');
   
-  // Remove technology disclosure headers
   response.headers.delete('X-Powered-By');
   response.headers.delete('Server');
   

@@ -137,7 +137,6 @@ export default function PPPoEProfilesPage() {
   const [syncPoolRanges, setSyncPoolRanges] = useState('');
   const [_syncLockedRouter, setSyncLockedRouter] = useState(false);
 
-  // Import state
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importing, setImporting] = useState(false);
@@ -409,7 +408,6 @@ export default function PPPoEProfilesPage() {
     URL.revokeObjectURL(url);
   };
 
-  // Import CSV
   const handleImport = async () => {
     if (!importFile) return;
     setImporting(true); setImportResults(null);

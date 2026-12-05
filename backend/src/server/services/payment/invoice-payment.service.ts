@@ -175,7 +175,6 @@ export async function handleInvoicePayment(
         wasDisabled = ['isolated', 'suspended', 'blocked', 'stop'].includes(normalizedStatus);
         const newStatus = wasDisabled ? 'active' : normalizedStatus || 'active';
 
-        // Check if this is a package upgrade invoice
         let newProfileId = user.profileId;
         if (invoice.additionalFees && typeof invoice.additionalFees === 'object') {
           const additionalFeesObj = invoice.additionalFees as Record<string, unknown>;
@@ -196,7 +195,6 @@ export async function handleInvoicePayment(
         // For package change: keep existing expiredAt, do NOT extend
         const finalExpiredAt = isPackageChange ? user.expiredAt : newExpiredAt;
 
-        // Update user inside the transaction
         await tx.pppoeUser.update({
           where: { id: user.id },
           data: {
@@ -233,7 +231,6 @@ export async function handleInvoicePayment(
 
     // ─── NOTIFICATIONS & SIDE EFFECTS (best-effort, outside transaction) ──────
 
-    // Create notification using NotificationService
     try {
       const customerName = invoice.customerName || invoice.user?.name || 'Unknown';
       const { NotificationService } = await import('@/server/services/notifications/dispatcher.service');
@@ -427,14 +424,12 @@ export async function handleInvoicePayment(
         // PROCESS REFERRAL BONUS (FIRST PAYMENT)
         // ============================================
         try {
-          // Check if user was referred
           const fullUser = await prisma.pppoeUser.findUnique({
             where: { id: user.id },
             select: { id: true, referredById: true, name: true },
           });
 
           if (fullUser?.referredById) {
-            // Get referral config
             const companyRef = await prisma.company.findFirst({
               select: {
                 referralEnabled: true,
@@ -450,7 +445,6 @@ export async function handleInvoicePayment(
               });
 
               if (!existingReward) {
-                // Check if this is the first paid invoice for this user
                 const paidInvoiceCount = await prisma.invoice.count({
                   where: { userId: user.id, status: 'PAID' },
                 });
@@ -458,7 +452,6 @@ export async function handleInvoicePayment(
                 if (paidInvoiceCount <= 1) {
                   const rewardAmount = companyRef.referralRewardAmount ?? 10000;
 
-                  // Create reward and credit referrer balance atomically
                   await prisma.referralReward.create({
                     data: {
                       referrerId: fullUser.referredById,

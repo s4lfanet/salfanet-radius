@@ -13,7 +13,6 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  // Check permission
   const authCheck = await requirePermission('users.edit');
   if (!authCheck.authorized) return authCheck.response;
 
@@ -22,7 +21,6 @@ export async function PUT(
     const body = await request.json();
     const { email, password, name, role, phone, isActive, permissions, areaId, collectorRouterIds } = body;
 
-    // Check if user exists
     const existing = await prisma.adminUser.findUnique({
       where: { id },
     });
@@ -113,7 +111,6 @@ export async function PUT(
       updateData.password = await bcrypt.hash(password, 10);
     }
 
-    // Update user
     const user = await prisma.adminUser.update({
       where: { id },
       data: updateData,
@@ -129,14 +126,11 @@ export async function PUT(
       },
     });
 
-    // Update custom permissions if provided
     if (permissions && Array.isArray(permissions)) {
-      // Delete existing custom permissions
       await prisma.userPermission.deleteMany({
         where: { userId: id },
       });
 
-      // Add new custom permissions
       if (permissions.length > 0) {
         const permissionRecords = await prisma.permission.findMany({
           where: { key: { in: permissions } },
@@ -172,14 +166,12 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  // Check permission
   const authCheck = await requirePermission('users.delete');
   if (!authCheck.authorized) return authCheck.response;
 
   try {
     const { id } = await params;
 
-    // Check if user exists
     const existing = await prisma.adminUser.findUnique({
       where: { id },
     });
@@ -212,7 +204,6 @@ export async function DELETE(
       }
     }
 
-    // Delete user
     await prisma.adminUser.delete({
       where: { id },
     });

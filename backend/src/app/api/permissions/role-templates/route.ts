@@ -12,7 +12,6 @@ export async function GET() {
     const authCheck = await requirePermission('users.permissions');
     if (!authCheck.authorized) return authCheck.response;
 
-    // Fetch all role permissions grouped by role
     const rolePermissions = await prisma.rolePermission.findMany({
       include: {
         permission: {

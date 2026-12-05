@@ -70,10 +70,8 @@ export async function POST(request: NextRequest) {
     });
     const numberFor = (n: number) => `EVC-${day}-${String(n).padStart(4, '0')}`;
 
-    // Calculate total amount
     const totalAmount = profile.sellingPrice * quantity;
 
-    // Get company base URL for payment link
     const company = await prisma.company.findFirst();
     const baseUrl = company?.baseUrl || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 

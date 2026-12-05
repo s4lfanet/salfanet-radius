@@ -79,7 +79,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       }
     }
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -191,7 +190,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const { searchParams } = new URL(request.url);
     const wlanIndex = searchParams.get('wlanIndex') || '1';
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {
@@ -212,7 +210,6 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
     const authHeader = Buffer.from(`${username}:${password}`).toString('base64');
 
-    // Get device data with WLAN parameters
     const projection = encodeURIComponent(JSON.stringify({
       [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.SSID`]: 1,
       [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.Enable`]: 1,

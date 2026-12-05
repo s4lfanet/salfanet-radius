@@ -7,20 +7,17 @@ export async function POST() {
   try {
     const authCheck = await requirePermission('vouchers.delete')
     if (!authCheck.authorized) return authCheck.response
-    // Get expired voucher codes before deletion
     const expiredVouchers = await prisma.hotspotVoucher.findMany({
       where: { status: 'EXPIRED' },
       select: { code: true }
     })
 
-    // Delete expired vouchers
     const result = await prisma.hotspotVoucher.deleteMany({
       where: {
         status: 'EXPIRED'
       }
     })
 
-    // Remove from RADIUS
     for (const v of expiredVouchers) {
       try {
         await removeVoucherFromRadius(v.code)

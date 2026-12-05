@@ -117,7 +117,6 @@ export function OTBDiagramV2({
   const incomingCable = node.incomingCable;
   const tubes = incomingCable?.tubes || [];
 
-  // Calculate statistics
   const totalCores = tubes.reduce((sum, t) => sum + t.totalCores, 0);
   const usedCores = tubes.reduce((sum, t) => sum + t.usedCores, 0);
   const utilizationPercent = totalCores > 0 ? Math.round((usedCores / totalCores) * 100) : 0;

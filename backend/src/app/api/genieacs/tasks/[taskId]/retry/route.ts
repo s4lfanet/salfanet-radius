@@ -13,7 +13,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
     const { taskId } = await params;
 
-    // Get GenieACS credentials
     const credentials = await getGenieACSCredentials();
 
     if (!credentials) {

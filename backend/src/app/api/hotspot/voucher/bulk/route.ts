@@ -35,7 +35,6 @@ HOTSPOT789`;
         },
       });
 
-      // Build CSV content
       let csv = 'code,batchCode,profileName,status,firstLoginAt,expiresAt,lastUsedBy,createdAt\n';
       
       vouchers.forEach(voucher => {
@@ -99,7 +98,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse CSV file
     const text = await file.text();
     const lines = text.split('\n').filter(line => line.trim());
     
@@ -110,7 +108,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse header
     const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
     
     // Required column
@@ -146,7 +143,6 @@ export async function POST(request: NextRequest) {
           rowData[header] = values[index] || '';
         });
 
-        // Validate required fields
         if (!rowData.code) {
           results.failed++;
           results.errors.push({
@@ -157,7 +153,6 @@ export async function POST(request: NextRequest) {
           continue;
         }
 
-        // Check if voucher code already exists
         const existingVoucher = await prisma.hotspotVoucher.findUnique({
           where: { code: rowData.code },
         });
@@ -172,7 +167,6 @@ export async function POST(request: NextRequest) {
           continue;
         }
 
-        // Create voucher
         const newVoucher = await prisma.hotspotVoucher.create({
           data: {
             id: crypto.randomUUID(),

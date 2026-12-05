@@ -18,13 +18,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Get voucher codes before deletion
     const vouchers = await prisma.hotspotVoucher.findMany({
       where: { id: { in: ids } },
       select: { code: true, agentId: true, profile: { select: { name: true } } }
     })
 
-    // Delete vouchers
     const result = await prisma.hotspotVoucher.deleteMany({
       where: {
         id: { in: ids }
@@ -50,7 +48,6 @@ export async function POST(request: NextRequest) {
       } catch (_) { /* non-critical */ }
     }
 
-    // Remove from RADIUS
     for (const v of vouchers) {
       try {
         await removeVoucherFromRadius(v.code)

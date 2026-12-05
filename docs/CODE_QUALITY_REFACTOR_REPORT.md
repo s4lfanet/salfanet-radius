@@ -10,12 +10,17 @@ Pada tahap ini perubahan terbatas pada kelas Tailwind, CSS, dan teks UI. Tidak a
 
 - ESLint frontend: 0 error. Perbaikan: query `/api/admin/employees` yang hasilnya tidak dipakai di `admin/kepegawaian/absensi` (request ganda) dihapus, impor `showSuccess` tak terpakai, dua ternary-sebagai-pernyataan diubah ke `if/else`, satu `eslint-disable` yang tidak perlu dihapus.
 
+- Komentar: 1107 komentar satu baris yang hanya mengulang kode ("// Get ...", "// Create ...", "// Check if ...") dihapus di 344 file backend, frontend, dan APK. Komentar dengan alasan teknis (mengandung "karena", "must", "never", "only", "—", dan sejenisnya) dipertahankan. Hasil transpile tanpa komentar identik sebelum dan sesudah untuk seluruh 344 file ts/tsx.
+- Teks UI: 9 kalimat panjang di `id.json` diringkas, tanpa mengubah key atau placeholder.
+- `console.log` backend (528): hampir semuanya berprefiks operasional (`[CoA]`, `[Webhook]`, `[AUTHORIZE]`, `[Disconnect]`, dsb.), jadi dipertahankan.
+- IconButton APK: sudah punya tooltip hampir seluruhnya, tidak diubah.
+
 ## Dependency frontend tak terpakai (terverifikasi grep di `src`, config, dan script)
 `@ducanh2912/next-pwa`, `@radix-ui/react-avatar`, `@radix-ui/react-dropdown-menu`, `@salfanet/shared-types`, `cross-env`, `next-intl`, `next-themes`, `zod`. `tw-animate-css` dipakai di `globals.css`.
 Belum dihapus: `pnpm-lock.yaml` harus ikut diperbarui, dan itu tidak bisa dilakukan di sesi ini (paket `xlsx` dari cdn.sheetjs.com diblokir). Hapus bersama lockfile di lingkungan dengan akses penuh.
 
 ## Belum dikerjakan
-Dead code, impor tak terpakai, dependency tak terpakai, duplikasi komponen, `console.log` backend (528), komentar tak berguna. Butuh `knip`/`depcheck` dan tinjauan per file; tidak dihapus tanpa bukti.
+Dead code lanjutan (butuh `knip`), duplikasi komponen, token warna (hex di className tidak dipetakan otomatis karena `globals.css` punya override mode terang per kelas palet, jadi perlu dilihat visual). Butuh `knip`/`depcheck` dan tinjauan per file; tidak dihapus tanpa bukti.
 
 ## Dependency yang dihapus
 Tidak ada.

@@ -91,7 +91,6 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    // Build NAS IP → router mapping
     const routerByNasIp = new Map<string, { id: string; name: string }>();
     const nasIpList: string[] = [];
     for (const r of routers) {

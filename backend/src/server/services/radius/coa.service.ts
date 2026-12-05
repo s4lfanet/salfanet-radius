@@ -84,7 +84,6 @@ async function executeRadclient(
     const output = stdout + stderr;
     console.log(`[CoA] Response from ${host}: ${output}`);
     
-    // Check for ACK response
     if (output.includes('CoA-ACK') || output.includes('Disconnect-ACK')) {
       return {
         success: true,
@@ -283,7 +282,6 @@ export async function disconnectUserSessions(
   const results: CoAResult[] = [];
   
   for (const session of sessions) {
-    // Send disconnect to the NAS that has this session
     const result = await sendDisconnectRequest(
       { ...session, username },
       {

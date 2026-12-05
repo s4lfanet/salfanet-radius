@@ -10,7 +10,6 @@ async function verifyCustomerToken(request: NextRequest) {
       return null;
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,

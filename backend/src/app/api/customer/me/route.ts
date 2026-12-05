@@ -14,7 +14,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -30,7 +29,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get user data
     const user = await prisma.pppoeUser.findUnique({
         where: { id: session.userId },
         select: {

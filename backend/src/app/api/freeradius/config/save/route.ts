@@ -58,7 +58,6 @@ export async function POST(req: Request) {
 
         const filePath = path.join(BASE_DIR, normalizedPath);
 
-        // Create backup before saving
         const backupPath = `${filePath}.bak.${Date.now()}`;
 
         // Skip backup/save logic on Windows Dev
@@ -80,7 +79,6 @@ export async function POST(req: Request) {
         // Write new content
         await fs.writeFile(filePath, content, 'utf8');
 
-        // Check config syntax
         try {
             await execAsync('freeradius -C');
         } catch (err: any) {

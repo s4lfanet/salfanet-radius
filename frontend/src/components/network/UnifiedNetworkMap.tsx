@@ -9,7 +9,6 @@ import 'leaflet/dist/leaflet.css';
 import { useTranslation } from '@/hooks/useTranslation';
 import { apiAdmin } from '@/lib/api';
 
-// Import icons
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
@@ -424,7 +423,6 @@ export default function UnifiedNetworkMap({
         setLoading(true);
         setError(null);
 
-        // Fetch infrastructure nodes and customers in parallel
         const [nodesData, customersData] = await Promise.all([
           apiAdmin<{ data?: Record<string, unknown>[] }>('/api/network/nodes?limit=1000'),
           apiAdmin<{ data?: Record<string, unknown>[] }>('/api/customers/with-location?limit=1000'),

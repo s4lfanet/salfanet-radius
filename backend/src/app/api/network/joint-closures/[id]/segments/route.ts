@@ -88,7 +88,6 @@ export async function POST(
     const jc = await prisma.network_joint_closures.findUnique({ where: { id }, select: { id: true } });
     if (!jc) return NextResponse.json({ error: 'Joint Closure not found' }, { status: 404 });
 
-    // Validate cableId
     if (cableId) {
       const cable = await prisma.fiber_cables.findUnique({ where: { id: cableId }, select: { id: true } });
       if (!cable) return NextResponse.json({ error: 'Fiber cable not found' }, { status: 400 });

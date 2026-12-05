@@ -69,7 +69,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, generated: 0, skipped: 0, errors: [], message: 'Tidak ada pelanggan ditemukan' });
     }
 
-    // Fetch company baseUrl for payment links
     const company = await prisma.company.findFirst({ select: { baseUrl: true, name: true, phone: true } });
     const baseUrl = company?.baseUrl || 'http://localhost:3000';
 

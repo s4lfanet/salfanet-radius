@@ -4,12 +4,10 @@ import { requirePermission } from '@/server/middleware/api-auth';
 
 export async function GET(_request: NextRequest) {
   try {
-    // Check authentication
     const authCheck = await requirePermission('settings.view');
     if (!authCheck.authorized) return authCheck.response;
     const session = authCheck.session;
 
-    // Check if user is SUPER_ADMIN
     if (session.user.role !== 'SUPER_ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }

@@ -16,7 +16,6 @@ export async function GET(request: NextRequest) {
     const status = searchParams.get('status') || ''; // PENDING, CREDITED, EXPIRED
     const skip = (page - 1) * limit;
 
-    // Build where clause for rewards
     const where: any = {};
     if (status) {
       where.status = status;

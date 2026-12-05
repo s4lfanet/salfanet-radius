@@ -17,7 +17,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Send test email
     const result = await EmailService.sendTest(email);
 
     if (result.success) {

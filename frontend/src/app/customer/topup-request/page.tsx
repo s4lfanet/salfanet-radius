@@ -77,7 +77,6 @@ export default function TopUpRequestPage() {
         return;
       }
 
-      // Validate file type
       if (!file.type.startsWith('image/')) {
         showError(t('customer.onlyImageAllowed'), t('customer.invalidFileType'));
         e.target.value = '';

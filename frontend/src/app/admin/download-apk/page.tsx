@@ -702,7 +702,6 @@ export default function DownloadApkPage() {
       form.append('file', file);
       const data = await apiAdmin<{ success: boolean; url?: string; error?: string }>('/api/upload/logo', { method: 'POST', body: form });
       if (data.success && data.url) {
-        // Save logo URL to company settings
         const company = await apiAdmin<Record<string, unknown>>('/api/company');
         await apiAdmin('/api/company', {
           method: 'POST',

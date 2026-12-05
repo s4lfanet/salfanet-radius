@@ -39,7 +39,6 @@ export async function GET(
     const legacyPath = path.join(process.cwd(), 'public', 'uploads', 'logos', filename);
     const resolvedPath = existsSync(filepath) ? filepath : legacyPath;
 
-    // Check if file exists
     if (!existsSync(resolvedPath)) {
       return new NextResponse('File not found', { status: 404 });
     }
@@ -65,7 +64,6 @@ export async function GET(
       headers['Content-Disposition'] = `inline; filename="${filename}"`;
     }
 
-    // Return file with proper headers
     return new NextResponse(fileBuffer, {
       status: 200,
       headers,

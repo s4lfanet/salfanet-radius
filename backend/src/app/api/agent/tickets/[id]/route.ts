@@ -71,7 +71,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       },
     });
 
-    // Update ticket lastResponseAt and reopen if closed
     await prisma.ticket.update({
       where: { id },
       data: {

@@ -13,7 +13,6 @@ export async function GET(
     const { role } = await params;
     const roleUpper = role.toUpperCase() as AdminRole;
 
-    // Validate role
     const validRoles = Object.values(AdminRole);
     if (!validRoles.includes(roleUpper)) {
       return NextResponse.json(

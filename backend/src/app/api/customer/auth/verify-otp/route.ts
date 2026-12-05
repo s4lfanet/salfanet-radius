@@ -28,7 +28,6 @@ export async function POST(request: NextRequest) {
       cleanPhone = '62' + cleanPhone;
     }
 
-    // Find OTP session
     const session = await prisma.customerSession.findFirst({
       where: {
         phone: cleanPhone,
@@ -47,7 +46,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if OTP expired
     if (session.otpExpiry && new Date() > session.otpExpiry) {
       return NextResponse.json(
         { success: false, error: 'OTP code has expired' },
@@ -59,7 +57,6 @@ export async function POST(request: NextRequest) {
     const token = nanoid(64);
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
 
-    // Update session
     await prisma.customerSession.update({
       where: { id: session.id },
       data: {
@@ -71,7 +68,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Get user details
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
       select: {

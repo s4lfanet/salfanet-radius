@@ -12,7 +12,6 @@ export async function DELETE(
   try {
     const { id } = await params;
 
-    // Get registration
     const registration = await prisma.registrationRequest.findUnique({
       where: { id },
       include: {
@@ -28,16 +27,13 @@ export async function DELETE(
       );
     }
 
-    // Delete associated invoice if exists
     if (registration.invoiceId) {
       await prisma.invoice.delete({
         where: { id: registration.invoiceId },
       });
     }
 
-    // Delete associated PPPoE user if exists
     if (registration.pppoeUserId && registration.pppoeUser) {
-      // Delete from RADIUS tables
       await prisma.radcheck.deleteMany({
         where: { username: registration.pppoeUser.username },
       });
@@ -50,13 +46,11 @@ export async function DELETE(
         where: { username: registration.pppoeUser.username },
       });
 
-      // Delete PPPoE user
       await prisma.pppoeUser.delete({
         where: { id: registration.pppoeUserId },
       });
     }
 
-    // Delete registration
     await prisma.registrationRequest.delete({
       where: { id },
     });

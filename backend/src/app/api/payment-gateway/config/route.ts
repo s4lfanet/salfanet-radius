@@ -58,7 +58,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Check if config exists
     const existing = await prisma.paymentGateway.findUnique({
       where: { provider }
     });
@@ -68,7 +67,6 @@ export async function POST(request: Request) {
     let config;
 
     if (existing) {
-      // Update existing config
       console.log('[Payment Gateway Config] Updating config for:', provider);
       config = await prisma.paymentGateway.update({
         where: { provider },
@@ -76,7 +74,6 @@ export async function POST(request: Request) {
       });
       console.log('[Payment Gateway Config] Updated successfully, isActive:', config.isActive);
     } else {
-      // Create new config
       console.log('[Payment Gateway Config] Creating new config for:', provider);
       config = await prisma.paymentGateway.create({
         data: {

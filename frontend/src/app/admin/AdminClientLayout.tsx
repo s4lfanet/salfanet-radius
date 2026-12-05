@@ -771,7 +771,6 @@ function AdminLayoutContent({
 
   const isLoginPage = pathname === '/admin/login';
 
-  // Set sidebar state based on screen size
   useEffect(() => {
     const handleResize = () => {
       // Open sidebar by default on desktop (lg breakpoint = 1024px)
@@ -782,7 +781,6 @@ function AdminLayoutContent({
       }
     };
 
-    // Set initial state
     handleResize();
 
     // Listen for resize events
@@ -825,7 +823,6 @@ function AdminLayoutContent({
     return () => clearInterval(interval);
   }, [showIdleWarning]);
 
-  // Handle stay logged in
   const handleStayLoggedIn = useCallback(() => {
     setShowIdleWarning(false);
     setIdleCountdown(60);
@@ -889,7 +886,6 @@ function AdminLayoutContent({
     };
   }, [status, isLoginPage, router]);
 
-  // Load user permissions when session is available
   useEffect(() => {
     if (status !== 'authenticated' || !session?.user) return;
 
@@ -934,7 +930,6 @@ function AdminLayoutContent({
   const canSeeRegistrations = userPermissions.includes('registrations.view');
   const canCheckTransfers = userPermissions.includes('invoices.edit');
 
-  // Load pending registrations
   useEffect(() => {
     if (status !== 'authenticated' || !canSeeRegistrations) return;
 
@@ -951,7 +946,6 @@ function AdminLayoutContent({
     return () => clearInterval(interval);
   }, [status, canSeeRegistrations]);
 
-  // Load pending manual payments
   useEffect(() => {
     if (status !== 'authenticated' || !canCheckTransfers) return;
 
@@ -968,7 +962,6 @@ function AdminLayoutContent({
     return () => clearInterval(interval);
   }, [status, canCheckTransfers]);
 
-  // Load unread notifications + show toasts for new ones
   useEffect(() => {
     if (status !== 'authenticated') return;
 

@@ -63,7 +63,6 @@ export const EmailService = {
         html: options.html,
       });
 
-      // Save to history
       await prisma.emailHistory.create({
         data: {
           id: Math.random().toString(36).substring(2, 15),
@@ -80,7 +79,6 @@ export const EmailService = {
     } catch (error: any) {
       console.error('[Email] Send error:', error);
 
-      // Save failed attempt to history
       try {
         await prisma.emailHistory.create({
           data: {
@@ -133,7 +131,6 @@ export const EmailService = {
         html,
       });
 
-      // Save to history
       await prisma.emailHistory.create({
         data: {
           id: Math.random().toString(36).substring(2, 15),
@@ -150,7 +147,6 @@ export const EmailService = {
     } catch (error: any) {
       console.error('[Email] Test email error:', error);
 
-      // Save failed attempt to history
       try {
         await prisma.emailHistory.create({
           data: {
@@ -724,7 +720,6 @@ export const EmailService = {
         return { success: false, error: 'Invoice notification disabled' };
       }
 
-      // Get email template from database
       const templateType = data.isOverdue ? 'invoice-overdue' : 'invoice-reminder';
       let template = await prisma.emailTemplate.findFirst({
         where: { 
@@ -749,7 +744,6 @@ export const EmailService = {
         return { success: false, error: 'Template not found' };
       }
 
-      // Calculate days
       const now = new Date();
       const dueDate = new Date(data.dueDate);
       const diffTime = dueDate.getTime() - now.getTime();
@@ -766,7 +760,6 @@ export const EmailService = {
         timeZone: getCurrentTimezone(),
       });
 
-      // Fetch bank accounts for payment email
       const companySettings = await prisma.company.findFirst({ select: { bankAccounts: true } });
 
       // Prepare variables
@@ -798,7 +791,6 @@ export const EmailService = {
         htmlBody = htmlBody.replace(regex, value);
       });
 
-      // Send email
       const result = await this.send({
         to: data.email,
         toName: data.customerName,
@@ -844,7 +836,6 @@ export const EmailService = {
         return { success: false, error: 'Email service disabled' };
       }
 
-      // Get email template from database
       let template = await prisma.emailTemplate.findFirst({
         where: { 
           type: 'payment-confirmation',
@@ -981,7 +972,6 @@ export const EmailService = {
         htmlBody = htmlBody.replace(regex, value);
       });
 
-      // Send email
       const result = await this.send({
         to: data.email,
         toName: data.customerName,
@@ -1024,7 +1014,6 @@ export const EmailService = {
         return { success: false, error: 'Email service disabled' };
       }
 
-      // Get email template from database
       const template = await prisma.emailTemplate.findFirst({
         where: { 
           type: 'admin-create-user',
@@ -1059,7 +1048,6 @@ export const EmailService = {
         htmlBody = htmlBody.replace(regex, value);
       });
 
-      // Send email
       const result = await this.send({
         to: data.email,
         toName: data.customerName,
@@ -1107,7 +1095,6 @@ export const EmailService = {
         return { success: false, error: 'Email service disabled' };
       }
 
-      // Get email template from database
       const template = await prisma.emailTemplate.findFirst({
         where: { 
           type: 'registration-approval',
@@ -1168,7 +1155,6 @@ export const EmailService = {
         });
       }
 
-      // Send email
       const result = await this.send({
         to: data.toEmail,
         toName: data.toName,
@@ -1282,7 +1268,6 @@ export async function sendAutoRenewalEmail(data: {
     const companyName = company?.name || 'SALFANET RADIUS';
     const companyPhone = company?.phone || '';
 
-    // Get template from database
     const template = await prisma.emailTemplate.findFirst({
       where: {
         type: 'auto-renewal-success',
@@ -1325,7 +1310,6 @@ export async function sendAutoRenewalEmail(data: {
       htmlBody = htmlBody.replace(regex, value);
     });
 
-    // Send email
     const result = await EmailService.send({
       to: data.customerEmail,
       toName: data.customerName,

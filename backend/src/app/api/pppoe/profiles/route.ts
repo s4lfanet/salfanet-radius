@@ -85,7 +85,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Validate required fields
     if (!name || !groupName || !price || !downloadSpeed || !uploadSpeed || !validityValue || !validityUnit) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
@@ -94,7 +93,6 @@ export async function POST(request: NextRequest) {
     const finalMikrotikProfileName = finalGroupName;
     const finalIpPoolName = typeof ipPoolName === 'string' ? ipPoolName.trim() || null : null;
 
-    // Create profile
     const profile = await prisma.pppoeProfile.create({
       data: {
         id: crypto.randomUUID(),
@@ -221,7 +219,6 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    // Check if groupName changed and new one already exists
     const normalizedGroupName = typeof groupName === 'string' ? groupName.trim() : undefined;
     const normalizedMikrotikProfileName = undefined;
     const normalizedIpPoolName = typeof ipPoolName === 'string'
@@ -262,7 +259,6 @@ export async function PUT(request: NextRequest) {
     if (ppnActive !== undefined) updateData.ppnActive = ppnActive === true;
     if (ppnRate !== undefined) updateData.ppnRate = ppnRate !== null ? (parseInt(ppnRate) || 11) : 11;
 
-    // Update profile
     const profile = await prisma.pppoeProfile.update({
       where: { id },
       data: updateData,
@@ -366,7 +362,6 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
     }
 
-    // Check if profile is used by any users
     const userCount = await prisma.pppoeUser.count({
       where: { profileId: id },
     });
@@ -390,7 +385,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Delete RADIUS entries
     try {
       await prisma.radgroupreply.deleteMany({
         where: { groupname: profile.groupName },
@@ -399,7 +393,6 @@ export async function DELETE(request: NextRequest) {
       console.error('RADIUS cleanup error:', syncError);
     }
 
-    // Delete profile
     await prisma.pppoeProfile.delete({ where: { id } });
 
     // Invalidate profiles cache

@@ -56,7 +56,6 @@ export async function POST(
   try {
     const { id: routerId } = await params;
 
-    // Get router details from router table
     const router = await prisma.router.findUnique({
       where: { id: routerId },
       include: {
@@ -121,7 +120,6 @@ export async function POST(
       nasSrcAddress = router.nasname;
     }
 
-    // Get RADIUS config from router record
     const radiusSecret = router.secret || 'secret123';
     const radiusAuthPort = router.ports ? parseInt(router.ports.toString()) : 1812;
     const radiusAcctPort = 1813;

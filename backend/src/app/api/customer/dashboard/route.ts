@@ -20,7 +20,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Find session by token
     const session = await prisma.customerSession.findFirst({
       where: {
         token,
@@ -36,7 +35,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get user data
     const user = await prisma.pppoeUser.findUnique({
       where: { id: session.userId },
       select: {
@@ -70,10 +68,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Fetch dashboard data
     const dashboardData = await (async () => {
 
-    // Get active session from RADIUS
     const activeSession = await prisma.radacct.findFirst({
       where: {
         username: user.username,
@@ -132,7 +128,6 @@ export async function GET(request: NextRequest) {
         ? activeSession.acctstarttime.toISOString()
         : null;
 
-    // Get usage stats for current month
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     
@@ -153,7 +148,6 @@ export async function GET(request: NextRequest) {
     const uploadBytes = Number(usageStats._sum.acctinputoctets || 0);
     const totalBytes = downloadBytes + uploadBytes;
 
-    // Get invoice summary
     const unpaidInvoices = await prisma.invoice.count({
       where: {
         userId: user.id,
@@ -175,7 +169,6 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    // Get next due date
     const nextInvoice = await prisma.invoice.findFirst({
       where: {
         userId: user.id,

@@ -22,7 +22,6 @@ export async function GET(req: NextRequest) {
 
     const hasPeriodFilter = !!(dateParam || weekParam || monthParam);
 
-    // Build date range
     let gte: Date | null = null;
     let lte: Date | null = null;
     if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {

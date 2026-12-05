@@ -155,7 +155,6 @@ export default function RouterPage() {
     return secret
   }
 
-  // Check router status when list data arrives
   useEffect(() => {
     if (routersQuery.data?.routers && routersQuery.data.routers.length > 0) {
       checkRoutersStatus(routersQuery.data.routers.map((r) => r.id))

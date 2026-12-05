@@ -61,7 +61,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check if name already exists
     const existing = await prisma.transactionCategory.findUnique({
       where: { name },
     });
@@ -150,7 +149,6 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Check if category has transactions
     const transactionCount = await prisma.transaction.count({
       where: { categoryId: id },
     });

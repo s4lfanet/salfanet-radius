@@ -74,7 +74,6 @@ export async function POST(
       return NextResponse.json({ success: false, error: 'Nama pengirim wajib diisi' }, { status: 400 });
     }
 
-    // Handle optional proof image upload
     let receiptImage: string | null = null;
     if (file && file.size > 0) {
       const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
@@ -96,7 +95,6 @@ export async function POST(
       receiptImage = `/uploads/payment-proofs/${filename}`;
     }
 
-    // Create manualPayment record
     const manualPayment = await prisma.manualPayment.create({
       data: {
         userId: user.id,

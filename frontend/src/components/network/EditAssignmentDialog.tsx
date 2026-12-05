@@ -80,7 +80,6 @@ export default function EditAssignmentDialog({
       );
       setNearestODPs(odps);
 
-      // Find and set current ODP
       const currentOdp = odps.find((o: ODP) => o.id === assignment?.odpId);
       if (currentOdp) {
         setSelectedODP(currentOdp);

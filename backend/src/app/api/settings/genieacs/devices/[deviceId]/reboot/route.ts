@@ -42,7 +42,6 @@ export async function POST(
     const { host, username, password } = credentials;
     const authHeader = 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64');
 
-    // Create reboot task for the device
     const taskBody = {
       name: 'reboot'
     };

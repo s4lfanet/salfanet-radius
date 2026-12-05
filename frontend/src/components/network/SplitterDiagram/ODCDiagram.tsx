@@ -54,7 +54,6 @@ export function ODCDiagram({
     return DEFAULT_COLORS[port.status.toLowerCase() as keyof typeof DEFAULT_COLORS] || DEFAULT_COLORS.available;
   };
 
-  // Handle missing ports data from database
   if (!node.ports || !Array.isArray(node.ports) || node.ports.length === 0) {
     return (
       <div className="odc-diagram-container border rounded-lg p-4 bg-white shadow-sm">
@@ -75,7 +74,6 @@ export function ODCDiagram({
   const cabinetHeight = 100;
   const portRadius = 8;
 
-  // Calculate output port grid
   const portsPerRow = Math.min(8, outputPorts.length);
   const _numRows = Math.ceil(outputPorts.length / portsPerRow);
 

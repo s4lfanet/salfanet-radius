@@ -422,7 +422,6 @@ export default function GenieACSDevicesPage() {
     }
   };
 
-  // Save WiFi Config
   const handleSaveWifi = async () => {
     // Validation
     if (!editWifiData.ssid || editWifiData.ssid.length < 1 || editWifiData.ssid.length > 32) {
