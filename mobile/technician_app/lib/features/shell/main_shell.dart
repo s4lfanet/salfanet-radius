@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/permissions/permission_guide.dart';
 import '../../core/update/app_updater.dart';
 import '../attendance/attendance_screen.dart';
 import '../customers/customers_screen.dart';
@@ -33,8 +34,10 @@ class _MainShellState extends State<MainShell> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppUpdater.checkOnLaunch(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await AppUpdater.checkOnLaunch(context);
+      // Setelah cek pembaruan: jelaskan izin yang belum diberikan.
+      if (mounted) await maybeShowPermissionGuide(context);
     });
   }
 

@@ -80,4 +80,29 @@ void main() {
     // Tab kedua tetap ada di tree (offstage) setelah ditinggalkan.
     expect(find.text('dua', skipOffstage: false), findsOneWidget);
   });
+
+  testWidgets('PermissionGuideSheet menampilkan izin dan memintanya', (tester) async {
+    var granted = false;
+    var requested = 0;
+    final items = [
+      PermissionItem(
+        icon: Icons.notifications_outlined,
+        title: 'Notifikasi',
+        reason: 'Info tagihan dan tiket',
+        isGranted: () async => granted,
+        request: () async {
+          requested++;
+          granted = true;
+          return true;
+        },
+      ),
+    ];
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: PermissionGuideSheet(items: items, openSettings: () async {}))));
+    await tester.pumpAndSettle();
+    expect(find.text('Notifikasi'), findsOneWidget);
+    expect(find.text('Izinkan sekarang'), findsOneWidget);
+    await tester.tap(find.text('Izinkan sekarang'));
+    await tester.pumpAndSettle();
+    expect(requested, 1);
+  });
 }

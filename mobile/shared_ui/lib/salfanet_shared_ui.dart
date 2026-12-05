@@ -8,6 +8,7 @@ library;
 export 'src/adaptive_nav.dart';
 export 'src/lazy_indexed_stack.dart';
 export 'src/list_detail_layout.dart';
+export 'src/permission_guide.dart';
 export 'src/responsive_container.dart';
 export 'src/role_icon_tile.dart';
 export 'src/section_header.dart';
