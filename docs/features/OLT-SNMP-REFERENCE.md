@@ -209,6 +209,21 @@ Disimpan di kolom `onuType`, tampil di bawah serial dan di Port Map. Nilai yang 
 
 HSGQ adalah merek yang paling sedikit terdokumentasi. Ada dua skema tabel (`50224.3.12` dan `50224.3.3`), indeksnya `0x01000000 | PON << 8 | ONU`, dan tiga sumber menyebut kolom status yang berbeda. Skema `50224.3.12` dilabeli GPON dan juga membaca serial (kolom 15) serta model ONU (kolom 9); skema lama `50224.3.3` membaca vendor ONU dari kolom 25. Rx dibaca per 1/100 dBm dan nilai 0 atau positif dianggap tidak valid. Keempat kombinasi dicoba dan dipilih yang jumlah ONU online-nya sama dengan penghitung OLT sendiri (`50224.3.2.3.1.4`). CPU dan memori dibaca dengan GET persis (`50224.3.1.1.17` dan `.18`); subtree sistem di sekitarnya menyimpan kredensial yang bisa dibaca dengan community baca, jadi tidak pernah di-walk. Beberapa proyek komunitas tidak memakai SNMP untuk HSGQ, tetapi membaca API web bawaan OLT (login sesi lalu JSON) atau Telnet. Itu menandakan sebagian model atau firmware HSGQ menyediakan sedikit data lewat SNMP. Jika Uji Koneksi tidak menemukan ONU pada HSGQ Anda, jalur API web atau Telnet bisa menjadi langkah berikutnya. Proyek-proyek itu tidak berlisensi, jadi kodenya tidak dipakai; yang dipelajari hanya cara kerja perangkatnya.
 
+### HSGQ G02ID (diperiksa pada walk OLT asli)
+
+Walk dari OLT HSGQ-G02ID (firmware IGC_V1.2.14ID, 2 PON, 179 ONU) sudah dicocokkan dengan kode. Hasilnya:
+
+| Data | OID | Keterangan |
+|---|---|---|
+| Status ONU | `50224.3.12.2.1.5` | Satu-satunya kolom yang jumlah online-nya (173) sama dengan penghitung OLT (`50224.3.2.3.1.4`: 125 + 48). Profil `hsgq-id-5` terpilih otomatis |
+| Nama, serial, model, jarak, alasan offline | `50224.3.12.2.1` kolom 2, 15, 9, 19, 22 | Nama berisi nama pelanggan; ONU baru bernama `ONT01/000` |
+| RX dan TX ONU | `50224.3.12.3.1` kolom 4 dan 5, sufiks `.0.0` | 1/100 dBm (`-2300` = -23,00 dBm) |
+| Arus bias, tegangan, suhu | kolom 6, 7, 8 | 1/100 mA, 1/100 V, 1/100 derajat C. Belum ditampilkan di panel |
+| Modul optik PON | baris dengan sufiks `.65535.65535` | Satu baris per PON. Suhu terpanas dipakai sebagai suhu OLT, karena G02ID tidak melaporkan suhu casis |
+| Penghitung ONU per PON | `50224.3.2.3.1` kolom 3 sampai 5 | Terdaftar, online, offline |
+
+Indeks ONU adalah `0x01000000 | PON << 8 | ONU` dengan ONU mulai dari 0. Baris PON memakai indeks yang sama dengan ONU 0, jadi modul PON hanya dibedakan lewat sufiks `.65535.65535`. Model G02ID kini dihitung punya 2 port PON (sebelumnya 4, karena akhiran `ID` tidak dikenali). Test: `backend/tests/hsgq-g02id.test.ts` dengan data asli yang namanya sudah disamarkan.
+
 ## Sumber
 
 - MIB resmi dalam kumpulan MIB LibreNMS: [cdata](https://github.com/librenms/librenms/tree/master/mibs/cdata), [vsolution](https://github.com/librenms/librenms/tree/master/mibs/vsolution)
