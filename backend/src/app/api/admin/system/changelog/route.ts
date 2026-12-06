@@ -354,6 +354,10 @@ log "Frontend reloaded"
 pm2_apply salfanet-backend || true
 log "Backend reloaded"
 pm2_apply salfanet-cron || true
+# Baileys WhatsApp service: it keeps its code in memory, so without a restart it keeps
+# running the version from before the update. Its session lives in WA_AUTH_DIR and survives.
+pm2_apply salfanet-wa || pm2 restart salfanet-wa --update-env >> "$LOG_FILE" 2>&1 || true
+log "WhatsApp service restarted"
 pm2 save >> "$LOG_FILE" 2>&1
 log "PM2 restart OK"
 
