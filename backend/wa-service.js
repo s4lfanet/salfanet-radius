@@ -63,7 +63,7 @@ let isConnecting = false; // Guard against duplicate connections
 let reconnectTimer = null;
 let connectStartedAt = 0;
 let lastError = null; // alasan koneksi terakhir gagal, ditampilkan di panel
-const CONNECT_STALL_MS = 45000;
+const CONNECT_STALL_MS = 30000;
 
 // Silent logger — no noise in PM2 logs except our console.log calls
 const logger = pino({ level: 'silent' });
@@ -95,6 +95,7 @@ async function connectToWhatsApp() {
 
   try {
     const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
+    console.log(`[WA Service] Connecting (saved session: ${state.creds && state.creds.registered ? 'yes' : 'no'})`);
     // Pengambilan versi terbaru tanpa batas waktu bisa menggantung dan menahan isConnecting selamanya.
     const latest = await Promise.race([
       fetchLatestBaileysVersion(),
@@ -120,6 +121,7 @@ async function connectToWhatsApp() {
     sock.ev.on('connection.update', async (update) => {
       if (sock !== thisSock) return; // event dari socket lama, abaikan
       const { connection, lastDisconnect, qr } = update;
+      console.log(`[WA Service] update: connection=${connection || '-'} qr=${qr ? 'yes' : 'no'} error=${lastDisconnect?.error?.message || '-'}`);
 
       if (qr) {
         console.log('[WA Service] QR Code generated — awaiting scan...');
@@ -211,11 +213,14 @@ app.get('/qr', (_req, res) => {
   // Auto-restart if session was logged out or errored — so user just needs to click QR
   // Koneksi yang tidak kunjung menghasilkan QR atau terbuka dianggap macet; mulai ulang.
   if (isConnecting && !qrCodeImage && connectionStatus !== 'connected' && Date.now() - connectStartedAt > CONNECT_STALL_MS) {
-    console.log('[WA Service] Connection stalled — resetting');
+    console.log('[WA Service] Connection stalled — resetting and clearing saved session');
     try { if (sock) sock.end(undefined); } catch { }
     sock = null;
     isConnecting = false;
     connectionStatus = 'error';
+    lastError = 'Tidak ada respons dari server WhatsApp selama 45 detik (sesi lama dibuang, mencoba lagi)';
+    // Sesi tersimpan yang tidak dijawab server biasanya sudah dihapus dari HP; tanpa dibuang, QR tidak akan pernah dibuat.
+    try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch { }
   }
 
   const needsStart =
@@ -232,7 +237,9 @@ app.get('/qr', (_req, res) => {
       status: 'WAITING',
       message: lastError
         ? `QR belum siap. Koneksi ke WhatsApp gagal: ${lastError}`
-        : 'QR Code sedang dibuat, silakan coba lagi beberapa detik.',
+        : isConnecting
+          ? `QR Code sedang dibuat, menunggu server WhatsApp (${Math.round((Date.now() - connectStartedAt) / 1000)} detik)...`
+          : 'QR Code sedang dibuat, silakan coba lagi beberapa detik.',
     });
   }
 
