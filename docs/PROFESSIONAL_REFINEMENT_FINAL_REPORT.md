@@ -37,3 +37,11 @@ Menunggu CI dan tinjauan visual Anda di mode terang dan gelap.
 
 ## Koreksi
 Pedoman pengembangan awalnya ditulis ke `AGENTS.md`, tetapi file itu ada di `.gitignore` sehingga tidak pernah ter-commit. Isinya dipindahkan ke bagian "Standar kualitas UI dan kode" di `docs/DEVELOPMENT.md`.
+
+## Token warna dan kartu bersarang (tahap 9)
+
+**Kartu bersarang.** Dideteksi dari DOM hasil render (elemen berborder, bulat, dan berlatar di dalam elemen serupa) pada 162 halaman admin dan portal. Hanya 18 halaman yang punya elemen bersarang, dan hampir semuanya pola yang disengaja: kotak peringatan `PageGuide` (amber) di dalam kartu konten, ubin pilihan (pilih metode bayar/tipe), dan panel filter di dalam kartu tabel. Tidak ada kartu-dalam-kartu yang perlu dibongkar, jadi tidak ada perubahan. Pengukuran memakai data kosong; halaman dengan data nyata bisa berbeda.
+
+**Hex hardcoded.** ±644 hex di tsx ternyata bukan UI bertema: template cetak invoice/riwayat (HTML mandiri tanpa variabel CSS, disalin di `admin/invoices`, `admin/pppoe/users`, `customer/history`), warna data (tipe kartu OLT, diagram splitter/jointer, peta), dan halaman isolir mandiri. Menggantinya dengan token tema justru merusak dokumen cetak dan diagram, jadi tidak dilakukan. Yang diubah: pada template cetak, gradient dan bayangan besar diganti solid/dihapus (kertas tidak membutuhkan bayangan).
+
+**Catatan.** Template cetak yang sama disalin di 3 file. Menyatukannya menjadi satu modul bersama masuk akal tetapi mengubah kode dokumen pelanggan; belum dilakukan.
