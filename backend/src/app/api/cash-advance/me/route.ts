@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
-import { employeeFromRequest } from '@/server/services/attendance.service';
+import { employeeFromRequest, noEmployeeResponse } from '@/server/services/attendance.service';
 import { AdvanceError, createAdvance } from '@/server/services/cash-advance.service';
 
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   try {
     const employee = await employeeFromRequest(req);
-    if (!employee) return NextResponse.json({ success: false, error: 'Profil karyawan belum dibuat. Hubungi admin' }, { status: 404 });
+    if (!employee) return await noEmployeeResponse(req);
     const advances = await prisma.cashAdvance.findMany({
       where: { employeeId: employee.id },
       orderBy: { requestedAt: 'desc' },
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const employee = await employeeFromRequest(req);
-    if (!employee) return NextResponse.json({ success: false, error: 'Profil karyawan belum dibuat. Hubungi admin' }, { status: 404 });
+    if (!employee) return await noEmployeeResponse(req);
     const body = await req.json().catch(() => ({}));
     const advance = await createAdvance({
       employeeId: employee.id, amount: body.amount, installments: body.installments ?? 1, reason: body.reason,

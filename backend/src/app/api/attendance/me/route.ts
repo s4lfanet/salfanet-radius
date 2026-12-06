@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
-import { currentState, employeeFromRequest } from '@/server/services/attendance.service';
+import { currentState, employeeFromRequest, noEmployeeResponse } from '@/server/services/attendance.service';
 import { toDateOnlyString } from '@/server/services/kepegawaian.service';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   try {
     const employee = await employeeFromRequest(req);
     if (!employee) {
-      return NextResponse.json({ success: false, error: 'Profil karyawan belum dibuat. Hubungi admin' }, { status: 404 });
+      return await noEmployeeResponse(req);
     }
     const state = await currentState(employee);
     const history = await prisma.attendance.findMany({

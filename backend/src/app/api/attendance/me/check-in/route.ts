@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AttendanceError, checkIn, employeeFromRequest } from '@/server/services/attendance.service';
+import { AttendanceError, checkIn, employeeFromRequest, noEmployeeResponse } from '@/server/services/attendance.service';
 import { toDateOnlyString } from '@/server/services/kepegawaian.service';
 
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   try {
     const employee = await employeeFromRequest(req);
     if (!employee) {
-      return NextResponse.json({ success: false, error: 'Profil karyawan belum dibuat. Hubungi admin' }, { status: 404 });
+      return await noEmployeeResponse(req);
     }
     const attendance = await checkIn(employee, req);
     return NextResponse.json({ success: true, attendance: { ...attendance, workDate: toDateOnlyString(attendance.workDate) } });
