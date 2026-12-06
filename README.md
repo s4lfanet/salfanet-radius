@@ -1128,6 +1128,36 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — 6 Des 2026: Absensi radius ketat, foto wajah, Kepegawaian baru
+
+**Versi APK:** Teknisi 1.10.9, Kolektor 1.5.7.
+
+### Absensi
+- Radius berlaku untuk semua karyawan: absen masuk dan pulang dari luar radius lokasi kerja ditolak server. Lokasi palsu ditolak. Shift tanpa lokasi kerja tidak dibatasi dan ditandai "tanpa lokasi kerja" di Absensi.
+- Foto wajah acuan: karyawan mendaftarkannya sekali lewat kamera depan. Absen dengan selfie baru bisa setelah foto terdaftar. Admin melihat dan mereset foto di halaman Karyawan, dan membandingkannya dengan selfie di halaman Absensi. Pencocokan otomatis belum ada. Kolom database baru `face_ref_photo` dan `face_ref_at` (nullable, otomatis lewat update web).
+- APK teknisi dan kolektor menampilkan nama lokasi, jarak, radius, dan akurasi GPS, mengunci tombol absen di luar radius, dan memberi notifikasi saat baru masuk radius.
+- Menu Absensi di portal web teknisi dan kolektor: radius, foto wajah, selfie langsung dari kamera (tanpa unggah), absen masuk dan pulang, riwayat 14 hari.
+- Halaman Shift admin menampilkan radius lokasi kerja dalam meter.
+
+### Kepegawaian
+- Tampilan semua halaman Kepegawaian (Karyawan, Absensi, Pelacakan, Laporan, Gaji, Kasbon, Shift) dirancang ulang untuk HP dan desktop.
+- Tambah Karyawan: bila akun tidak muncul karena profilnya nonaktif, ada petunjuk dan tombol "Tampilkan profil nonaktif".
+- Pelacakan: perbaikan galat 500 pada data langsung, dan popup titik lokasi di peta tidak lagi sempit atau terpotong.
+
+### Tiket dan notifikasi
+- Teknisi tidak bisa lagi mengubah status tiket (APK dan portal tanpa tombolnya, server menolak 403). Status hanya diubah admin.
+- Lonceng APK teknisi menghitung tiket yang dikirim admin tanpa penugasan, dan penugasan tiket ke teknisi mengirim push.
+
+### WhatsApp dan OLT
+- Baileys: QR tidak lagi menggantung, nomor hilang setelah terputus, sesi lama dibuang, versi WhatsApp Web usang ditangani, dan tetap memakai 7.0.0-rc14.
+- Update web kini juga me-restart layanan WhatsApp.
+- OLT HSGQ G02ID: jumlah port PON 2 dan suhu dibaca dari modul optik PON.
+- Aplikasi admin: filter tiket 3 kolom dengan total dan jumlah per status.
+
+### Kualitas dan dokumentasi
+- Penyempurnaan tampilan web (kartu, latar, banner, kontras label mode terang), template cetak, aksesibilitas (label tombol ikon, fokus keyboard, target sentuh 48dp), dan tujuh dependency frontend tak terpakai dihapus.
+- Panduan admin diperbarui untuk Kepegawaian, Tiket, dan halaman Dampak & Kualitas Data.
+
 ### vBelum dirilis — Jaringan FTTH: dampak gangguan dan kualitas data
 
 - Menu baru Jaringan > Dampak & Kualitas Data. Tab Dampak gangguan: pilih OLT, OTB, JC, ODC, atau ODP untuk melihat ODC, ODP, dan pelanggan di bawahnya yang ikut terputus, lengkap dengan status pelanggan (aktif/isolir), status dan redaman ONU, serta tautan WhatsApp untuk memberi info ke pelanggan.
@@ -1171,10 +1201,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - APK Agent: pesan voucher (bagikan dan kirim WhatsApp) memakai format yang sama dengan portal web agen: judul, kode, paket, status, total, penutup. Password hanya ditambahkan bila berbeda dari kode. Tombol Salin tetap menyalin daftar kode saja.
 - APK Admin: form Tambah Pelanggan punya kolom Biaya pemasangan (boleh 0) dengan penjelasan alur tagihan awal; teks persetujuan pendaftaran menjelaskan tagihan awal hanya terlihat di admin dan info akun dikirim setelah lunas.
 - Hasil audit: pengiriman tagihan, pengingat, kode voucher (admin), dan pesan WhatsApp kolektor di APK sudah memakai backend/templat yang sama dengan web.
-
-### vBelum dirilis — Panduan: tagihan awal dan biaya pemasangan
-
-- Panduan Pelanggan dan Pendaftaran Online diperbarui: biaya pemasangan, tagihan awal pascabayar, tanpa notifikasi tagihan ke pelanggan, dan info akun setelah lunas. Istilah Tagihan awal ditambahkan.
 
 <!-- AUTO-CHANGELOG:END -->
 
