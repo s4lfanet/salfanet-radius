@@ -1,12 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { showSuccess, showError } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
+import { Panel, EmptyState, LoadingBlock, btnPrimary, btnSecondary, btnIcon, inputCls, labelCls, hintCls } from '@/components/kepegawaian/ui';
 import {
   EMPLOYEE_TYPE_LABEL,
   type EmployeeListResponse,
@@ -15,8 +16,6 @@ import {
 } from '@/types/api/kepegawaian';
 
 const DAY_NAMES = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-const inputCls = 'w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground';
-const labelCls = 'text-xs font-semibold text-muted-foreground mb-1 block';
 
 /** Today's date in Asia/Jakarta as YYYY-MM-DD. */
 function todayWIB(): string {
@@ -125,51 +124,51 @@ export function RosterTab() {
   const loading = empLoading || rosterLoading;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <button onClick={() => move(-span)} aria-label="Sebelumnya" className="h-8 w-8 inline-flex items-center justify-center bg-muted hover:bg-muted/70 rounded-md"><ChevronLeft className="w-4 h-4" /></button>
-        <input type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} aria-label="Mulai dari tanggal" className="px-3 py-1.5 bg-card border border-border rounded-lg text-sm text-foreground" />
-        <button onClick={() => move(span)} aria-label="Berikutnya" className="h-8 w-8 inline-flex items-center justify-center bg-muted hover:bg-muted/70 rounded-md"><ChevronRight className="w-4 h-4" /></button>
-        <select value={span} onChange={(e) => setSpan(Number(e.target.value))} aria-label="Lama tampilan" className="px-3 py-1.5 bg-card border border-border rounded-lg text-sm text-foreground">
+        <button onClick={() => move(-span)} aria-label="Sebelumnya" className={`${btnIcon} border border-border`}><ChevronLeft className="h-4 w-4" /></button>
+        <input type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} aria-label="Mulai dari tanggal" className={`${inputCls} w-auto flex-1 sm:flex-none`} />
+        <button onClick={() => move(span)} aria-label="Berikutnya" className={`${btnIcon} border border-border`}><ChevronRight className="h-4 w-4" /></button>
+        <select value={span} onChange={(e) => setSpan(Number(e.target.value))} aria-label="Lama tampilan" className={`${inputCls} w-auto`}>
           <option value={7}>7 hari</option>
           <option value={14}>14 hari</option>
           <option value={31}>31 hari</option>
         </select>
-        <button onClick={() => { const t = todayWIB(); setFrom(t); setApplyFrom(t); setApplyTo(addDays(t, span - 1)); }} className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md">Hari ini</button>
+        <button onClick={() => { const t = todayWIB(); setFrom(t); setApplyFrom(t); setApplyTo(addDays(t, span - 1)); }} className={btnSecondary}>Hari ini</button>
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
+        <LoadingBlock />
       ) : employees.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground text-sm">Belum ada karyawan aktif. Tambahkan dulu di halaman Karyawan.</div>
+        <Panel><EmptyState title="Belum ada karyawan aktif" hint="Tambahkan dulu di halaman Karyawan." /></Panel>
       ) : (
-        <div className="overflow-auto bg-card border border-border rounded-2xl">
+        <Panel className="overflow-auto">
           <table className="ao-table w-full text-xs">
             <thead>
               <tr className="border-b border-border text-left">
-                <th className="sticky left-0 bg-card px-3 py-2 font-semibold text-muted-foreground min-w-[9rem]">Karyawan</th>
+                <th className="sticky left-0 z-10 min-w-[8.5rem] border-r border-border bg-card px-3 py-2.5 font-semibold text-muted-foreground">Karyawan</th>
                 {dates.map((d) => (
-                  <th key={d} className={`px-2 py-2 font-semibold text-center min-w-[3.5rem] ${weekday(d) === 0 ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground'}`}>
+                  <th key={d} className={`min-w-[3.5rem] px-2 py-2.5 text-center font-semibold ${weekday(d) === 0 ? 'text-red-700 dark:text-red-400' : 'text-muted-foreground'}`}>
                     <div>{DAY_NAMES[weekday(d)]}</div>
-                    <div className="font-normal">{d.slice(8)}/{d.slice(5, 7)}</div>
+                    <div className="font-normal tabular-nums">{d.slice(8)}/{d.slice(5, 7)}</div>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-border">
               {employees.map((e) => (
-                <tr key={e.id} className="border-b border-border/50">
-                  <td className="sticky left-0 bg-card px-3 py-2 font-medium text-foreground">
+                <tr key={e.id}>
+                  <td className="sticky left-0 z-10 border-r border-border bg-card px-3 py-2 text-sm font-medium text-foreground">
                     {e.name}
-                    <div className="text-[10px] text-muted-foreground font-normal">{EMPLOYEE_TYPE_LABEL[e.employeeType]}</div>
+                    <div className="text-xs font-normal text-muted-foreground">{EMPLOYEE_TYPE_LABEL[e.employeeType]}</div>
                   </td>
                   {dates.map((d) => {
                     const entry = cell.get(`${e.id}|${d}`);
                     const s = entry ? shiftById.get(entry.shiftId) : undefined;
                     return (
-                      <td key={d} className="px-1 py-1 text-center">
+                      <td key={d} className="px-1 py-1.5 text-center">
                         {s ? (
-                          <span title={`${s.name} (${s.startTime}-${s.endTime})`} className={`inline-block max-w-[3.5rem] truncate px-1.5 py-0.5 rounded text-[10px] font-bold ${s.isOnCall ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400' : 'bg-primary/10 text-primary'}`}>
+                          <span title={`${s.name} (${s.startTime}-${s.endTime})`} className={`inline-block max-w-[3.5rem] truncate rounded px-1.5 py-0.5 text-[11px] font-medium ${s.isOnCall ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400' : 'bg-primary/10 text-primary'}`}>
                             {s.name}
                           </span>
                         ) : (
@@ -182,73 +181,73 @@ export function RosterTab() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Panel>
       )}
 
       {canManage && employees.length > 0 && (
-        <div className="bg-card border border-border rounded-2xl p-4 space-y-4">
-          <h2 className="text-sm font-bold text-foreground">Atur jadwal</h2>
-
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <span className={labelCls + ' mb-0'}>Karyawan ({picked.size} dipilih)</span>
-              <div className="flex gap-2 text-xs">
-                <button type="button" onClick={() => setPicked(new Set(employees.map((e) => e.id)))} className="text-primary hover:underline">Pilih semua</button>
-                <button type="button" onClick={() => setPicked(new Set())} className="text-muted-foreground hover:underline">Kosongkan</button>
+        <Panel title="Atur jadwal">
+          <div className="space-y-5 p-4">
+            <div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <span className="text-xs font-medium text-muted-foreground">Karyawan ({picked.size} dipilih)</span>
+                <div className="flex gap-3 text-sm">
+                  <button type="button" onClick={() => setPicked(new Set(employees.map((e) => e.id)))} className="font-medium text-primary hover:underline">Pilih semua</button>
+                  <button type="button" onClick={() => setPicked(new Set())} className="text-muted-foreground hover:underline">Kosongkan</button>
+                </div>
+              </div>
+              <div className="grid max-h-48 grid-cols-1 gap-x-4 overflow-y-auto rounded-lg border border-border p-1 sm:grid-cols-2 lg:grid-cols-3">
+                {employees.map((e) => (
+                  <label key={e.id} className="flex min-h-10 items-center gap-3 rounded-md px-2 text-sm text-foreground hover:bg-muted/50">
+                    <input type="checkbox" className="h-4 w-4" checked={picked.has(e.id)} onChange={() => togglePick(e.id)} />
+                    {e.name}
+                  </label>
+                ))}
               </div>
             </div>
-            <div className="max-h-40 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 border border-border rounded-lg p-2">
-              {employees.map((e) => (
-                <label key={e.id} className="flex items-center gap-2 text-sm text-foreground">
-                  <input type="checkbox" checked={picked.has(e.id)} onChange={() => togglePick(e.id)} />
-                  {e.name}
-                </label>
-              ))}
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label className={labelCls}>Shift</label>
-              <select value={shiftId} onChange={(e) => setShiftId(e.target.value)} className={inputCls}>
-                <option value="">Kosongkan jadwal (hapus)</option>
-                {shifts.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.startTime}-{s.endTime})</option>)}
-              </select>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div>
+                <label className={labelCls}>Shift</label>
+                <select value={shiftId} onChange={(e) => setShiftId(e.target.value)} className={inputCls}>
+                  <option value="">Kosongkan jadwal (hapus)</option>
+                  {shifts.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.startTime}-{s.endTime})</option>)}
+                </select>
+              </div>
+              <div>
+                <label className={labelCls}>Dari tanggal</label>
+                <input type="date" value={applyFrom} onChange={(e) => e.target.value && setApplyFrom(e.target.value)} className={inputCls} />
+              </div>
+              <div>
+                <label className={labelCls}>Sampai tanggal</label>
+                <input type="date" value={applyTo} onChange={(e) => e.target.value && setApplyTo(e.target.value)} className={inputCls} />
+              </div>
             </div>
-            <div>
-              <label className={labelCls}>Dari tanggal</label>
-              <input type="date" value={applyFrom} onChange={(e) => e.target.value && setApplyFrom(e.target.value)} className={inputCls} />
-            </div>
-            <div>
-              <label className={labelCls}>Sampai tanggal</label>
-              <input type="date" value={applyTo} onChange={(e) => e.target.value && setApplyTo(e.target.value)} className={inputCls} />
-            </div>
-          </div>
 
-          <div>
-            <span className={labelCls}>Hari</span>
-            <div className="flex flex-wrap gap-1.5">
-              {DAY_NAMES.map((n, d) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => toggleDay(d)}
-                  aria-pressed={weekdays.has(d)}
-                  className={`h-8 px-3 rounded-md text-xs font-medium transition-colors ${weekdays.has(d) ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
-                >
-                  {n}
-                </button>
-              ))}
+            <div>
+              <span className={labelCls}>Hari</span>
+              <div className="flex flex-wrap gap-1.5">
+                {DAY_NAMES.map((n, d) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => toggleDay(d)}
+                    aria-pressed={weekdays.has(d)}
+                    className={`h-10 min-w-12 rounded-lg border px-3 text-sm font-medium transition-colors sm:h-9 ${weekdays.has(d) ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:bg-muted'}`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className={`${hintCls} mt-0!`}>Jadwal yang sudah ada pada tanggal itu diganti. Rentang maksimal 62 hari.</p>
+              <button disabled={saving} onClick={apply} className={`${btnPrimary} shrink-0`}>
+                {saving ? 'Menyimpan...' : shiftId ? 'Terapkan jadwal' : 'Hapus jadwal'}
+              </button>
             </div>
           </div>
-
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[11px] text-muted-foreground">Jadwal yang sudah ada pada tanggal itu diganti. Rentang maksimal 62 hari.</p>
-            <button disabled={saving} onClick={apply} className="h-9 px-4 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition shrink-0">
-              {saving ? 'Menyimpan...' : shiftId ? 'Terapkan jadwal' : 'Hapus jadwal'}
-            </button>
-          </div>
-        </div>
+        </Panel>
       )}
     </div>
   );

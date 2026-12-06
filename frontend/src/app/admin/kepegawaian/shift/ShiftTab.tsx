@@ -1,16 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, X, Loader2 } from 'lucide-react';
+import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
+import { Panel, Sheet, StatusPill, EmptyState, LoadingBlock, KV, btnPrimary, btnSecondary, btnDanger, btnIcon, inputCls, labelCls, hintCls } from '@/components/kepegawaian/ui';
 import type { WorkShift, WorkLocation } from '@/types/api/kepegawaian';
-
-const inputCls = 'w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground disabled:opacity-60';
-const labelCls = 'text-xs font-semibold text-muted-foreground mb-1 block';
 
 const emptyForm = {
   name: '',
@@ -133,152 +131,159 @@ export function ShiftTab() {
   const timeLabel = (s: WorkShift) =>
     s.isOnCall ? `24 jam, mulai ${s.startTime}` : `${s.startTime} - ${s.endTime}${s.crossesMidnight ? ' (hari berikutnya)' : ''}`;
 
+  const statusBtn = (s: WorkShift) => (
+    <button onClick={() => toggleActive(s)} disabled={!canManage} title={canManage ? (s.isActive ? 'Nonaktifkan' : 'Aktifkan') : undefined} className="-mx-1 rounded-md px-1 py-0.5 hover:bg-muted disabled:pointer-events-none">
+      <StatusPill tone={s.isActive ? 'good' : 'neutral'}>{s.isActive ? 'Aktif' : 'Nonaktif'}</StatusPill>
+    </button>
+  );
+  const rule = (s: WorkShift) =>
+    `Toleransi terlambat ${s.lateGraceMinutes} mnt, pulang cepat ${s.earlyGraceMinutes} mnt. Dibuka ${s.checkInOpenMinutes} mnt sebelum shift. ${s.requirePhoto ? 'Foto wajib.' : 'Tanpa foto.'} ${s.requireGeofence ? `Radius: ${s.workLocationName || '-'}.` : 'Tanpa radius.'}`;
+
   return (
     <div className="space-y-4">
       {canManage && (
         <div className="flex justify-end">
-          <button onClick={openCreate} className="h-8 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5">
-            <Plus className="w-3.5 h-3.5" /> Tambah Shift
-          </button>
+          <button onClick={openCreate} className={btnPrimary}><Plus className="h-4 w-4" /> Tambah shift</button>
         </div>
       )}
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
+        <LoadingBlock />
       ) : shifts.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground text-sm">
-          Belum ada shift. Buat shift kantor, pagi, siang, malam, atau Siaga 24 jam untuk teknisi jaga.
-        </div>
+        <Panel><EmptyState title="Belum ada shift" hint="Buat shift kantor, pagi, siang, malam, atau Siaga 24 jam untuk teknisi jaga." /></Panel>
       ) : (
-        <div className="overflow-auto bg-card border border-border rounded-2xl">
-          <table className="ao-table w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-left">
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Shift</th>
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Jam</th>
-                <th className="hidden md:table-cell px-4 py-3 font-semibold text-muted-foreground">Aturan absen</th>
-                <th className="hidden md:table-cell px-4 py-3 font-semibold text-muted-foreground">Dipakai</th>
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Status</th>
-                {canManage && <th className="px-4 py-3 font-semibold text-muted-foreground">Aksi</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {shifts.map((s) => (
-                <tr key={s.id} className="border-b border-border/50">
-                  <td className="px-4 py-3 font-medium text-foreground">
-                    {s.name}
-                    {s.isOnCall && <span className="ml-2 inline-flex px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-bold">Siaga 24 jam</span>}
-                  </td>
-                  <td className="px-4 py-3 text-xs text-muted-foreground">{timeLabel(s)}</td>
-                  <td className="hidden md:table-cell px-4 py-3 text-xs text-muted-foreground">
-                    Toleransi terlambat {s.lateGraceMinutes} mnt, pulang cepat {s.earlyGraceMinutes} mnt
-                    <br />
-                    Dibuka {s.checkInOpenMinutes} mnt sebelum shift. {s.requirePhoto ? 'Foto wajib.' : 'Tanpa foto.'}{' '}
-                    {s.requireGeofence ? `Radius: ${s.workLocationName || '-'}.` : 'Tanpa radius.'}
-                  </td>
-                  <td className="hidden md:table-cell px-4 py-3 text-xs text-muted-foreground">
-                    {s.employeeCount} karyawan, {s.rosterCount} jadwal
-                  </td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => toggleActive(s)}
-                      disabled={!canManage}
-                      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold transition ${s.isActive ? 'bg-green-500/10 text-green-600 dark:text-green-400 hover:bg-green-500/20' : 'bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20'} disabled:cursor-default`}
-                    >
-                      {s.isActive ? 'Aktif' : 'Nonaktif'}
-                    </button>
-                  </td>
-                  {canManage && (
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-1">
-                        <button onClick={() => openEdit(s)} title="Edit" aria-label="Edit" className="inline-flex items-center gap-1 h-7 px-2 rounded-md text-xs font-medium text-foreground hover:bg-muted transition-colors">
-                          <Pencil className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Edit</span>
-                        </button>
-                        <button onClick={() => remove(s)} title="Hapus" aria-label="Hapus" className="inline-flex items-center gap-1 h-7 px-2 rounded-md text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors">
-                          <Trash2 className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Hapus</span>
-                        </button>
-                      </div>
-                    </td>
-                  )}
+        <>
+          <Panel className="hidden overflow-x-auto md:block">
+            <table className="ao-table w-full text-sm">
+              <thead>
+                <tr className="text-left">
+                  <th className="px-4 py-2.5">Shift</th>
+                  <th className="px-4 py-2.5">Jam</th>
+                  <th className="px-4 py-2.5">Aturan absen</th>
+                  <th className="px-4 py-2.5">Dipakai</th>
+                  <th className="px-4 py-2.5">Status</th>
+                  {canManage && <th className="w-24 px-2 py-2.5"><span className="sr-only">Aksi</span></th>}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {shifts.map((s) => (
+                  <tr key={s.id} className="align-top">
+                    <td className="px-4 py-3 font-medium text-foreground">
+                      {s.name}
+                      {s.isOnCall && <div className="mt-0.5 text-xs font-normal text-sky-700 dark:text-sky-400">Siaga 24 jam</div>}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{timeLabel(s)}</td>
+                    <td className="max-w-xs px-4 py-3 text-xs text-muted-foreground">{rule(s)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{s.employeeCount} karyawan, {s.rosterCount} jadwal</td>
+                    <td className="px-4 py-3">{statusBtn(s)}</td>
+                    {canManage && (
+                      <td className="px-2 py-2">
+                        <div className="flex justify-end">
+                          <button onClick={() => openEdit(s)} aria-label={`Edit ${s.name}`} className={btnIcon}><Pencil className="h-4 w-4" /></button>
+                          <button onClick={() => remove(s)} aria-label={`Hapus ${s.name}`} className={`${btnIcon} hover:text-red-600!`}><Trash2 className="h-4 w-4" /></button>
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
+
+          <ul className="space-y-2 md:hidden">
+            {shifts.map((s) => (
+              <li key={s.id} className="rounded-xl border border-border bg-card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="truncate font-medium text-foreground">{s.name}</div>
+                    <div className="text-xs text-muted-foreground">{timeLabel(s)}</div>
+                  </div>
+                  {statusBtn(s)}
+                </div>
+                {s.isOnCall && <p className="mt-1 text-xs text-sky-700 dark:text-sky-400">Siaga 24 jam</p>}
+                <dl className="mt-3 grid grid-cols-2 gap-x-4">
+                  <KV label="Karyawan">{s.employeeCount}</KV>
+                  <KV label="Jadwal">{s.rosterCount}</KV>
+                </dl>
+                <p className="mt-2 text-xs text-muted-foreground">{rule(s)}</p>
+                {canManage && (
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button onClick={() => openEdit(s)} className={btnSecondary}><Pencil className="h-4 w-4" /> Edit</button>
+                    <button onClick={() => remove(s)} className={btnDanger}><Trash2 className="h-4 w-4" /> Hapus</button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
-      {modal && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4" onClick={() => setModal(false)}>
-          <div className="bg-card rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-foreground">{editing ? 'Edit Shift' : 'Tambah Shift'}</h2>
-              <button onClick={() => setModal(false)} aria-label="Tutup"><X className="w-5 h-5 text-muted-foreground" /></button>
-            </div>
-            <div className="space-y-3">
-              <div>
-                <label className={labelCls}>Nama shift</label>
-                <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Contoh: Pagi, Siaga 24 jam" className={inputCls} />
-              </div>
-              <label className="flex items-start gap-2 text-sm text-foreground">
-                <input type="checkbox" className="mt-1" checked={form.isOnCall} onChange={(e) => setForm((f) => ({ ...f, isOnCall: e.target.checked }))} />
-                <span>
-                  Siaga 24 jam
-                  <span className="block text-[11px] text-muted-foreground">Satu absen masuk dan satu absen pulang untuk 24 jam penuh, dihitung dari jam mulai.</span>
-                </span>
-              </label>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className={labelCls}>Jam mulai</label>
-                  <input type="time" value={form.startTime} onChange={(e) => setForm((f) => ({ ...f, startTime: e.target.value }))} className={inputCls} />
-                </div>
-                <div>
-                  <label className={labelCls}>Jam selesai</label>
-                  <input type="time" value={form.isOnCall ? form.startTime : form.endTime} disabled={form.isOnCall} onChange={(e) => setForm((f) => ({ ...f, endTime: e.target.value }))} className={inputCls} />
-                </div>
-              </div>
-              <p className="text-[11px] text-muted-foreground -mt-1">Jam selesai lebih kecil dari jam mulai berarti shift berakhir keesokan harinya.</p>
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className={labelCls}>Toleransi terlambat (mnt)</label>
-                  <input type="number" min={0} max={240} value={form.lateGraceMinutes} onChange={(e) => setForm((f) => ({ ...f, lateGraceMinutes: e.target.value }))} className={inputCls} />
-                </div>
-                <div>
-                  <label className={labelCls}>Toleransi pulang cepat (mnt)</label>
-                  <input type="number" min={0} max={240} value={form.earlyGraceMinutes} onChange={(e) => setForm((f) => ({ ...f, earlyGraceMinutes: e.target.value }))} className={inputCls} />
-                </div>
-                <div>
-                  <label className={labelCls}>Absen dibuka sebelum (mnt)</label>
-                  <input type="number" min={0} max={720} value={form.checkInOpenMinutes} onChange={(e) => setForm((f) => ({ ...f, checkInOpenMinutes: e.target.value }))} className={inputCls} />
-                </div>
-              </div>
-              <label className="flex items-center gap-2 text-sm text-foreground">
-                <input type="checkbox" checked={form.requirePhoto} onChange={(e) => setForm((f) => ({ ...f, requirePhoto: e.target.checked }))} />
-                Foto selfie wajib saat absen
-              </label>
-              <label className="flex items-start gap-2 text-sm text-foreground">
-                <input type="checkbox" className="mt-1" checked={form.requireGeofence} onChange={(e) => setForm((f) => ({ ...f, requireGeofence: e.target.checked }))} />
-                <span>
-                  Absen hanya di dalam radius lokasi kerja
-                  <span className="block text-[11px] text-muted-foreground">Cocok untuk karyawan kantor. Teknisi dan kolektor biasanya tanpa radius.</span>
-                </span>
-              </label>
-              <div>
-                <label className={labelCls}>Lokasi kerja</label>
-                <select value={form.workLocationId} onChange={(e) => setForm((f) => ({ ...f, workLocationId: e.target.value }))} className={inputCls}>
-                  <option value="">Tanpa lokasi</option>
-                  {locations.map((l) => <option key={l.id} value={l.id}>{l.name} (radius {l.radiusMeters} m)</option>)}
-                </select>
-              </div>
-            </div>
-            <div className="flex gap-2 pt-2">
-              <button onClick={() => setModal(false)} className="flex-1 px-3 py-2 bg-muted text-muted-foreground text-sm font-bold rounded-lg transition">Batal</button>
-              <button disabled={saving} onClick={submit} className="flex-1 px-3 py-2 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition">
-                {saving ? 'Menyimpan...' : editing ? 'Simpan' : 'Tambah'}
-              </button>
-            </div>
+      <Sheet
+        open={modal}
+        onClose={() => setModal(false)}
+        title={editing ? 'Edit shift' : 'Tambah shift'}
+        footer={
+          <>
+            <button onClick={() => setModal(false)} className={btnSecondary}>Batal</button>
+            <button disabled={saving} onClick={submit} className={btnPrimary}>{saving ? 'Menyimpan...' : editing ? 'Simpan' : 'Tambah'}</button>
+          </>
+        }
+      >
+        <div>
+          <label className={labelCls}>Nama shift</label>
+          <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Contoh: Pagi, Siaga 24 jam" className={inputCls} />
+        </div>
+        <label className="flex items-start gap-3 rounded-lg border border-border p-3 text-sm text-foreground">
+          <input type="checkbox" className="mt-0.5 h-4 w-4" checked={form.isOnCall} onChange={(e) => setForm((f) => ({ ...f, isOnCall: e.target.checked }))} />
+          <span>
+            Siaga 24 jam
+            <span className="mt-0.5 block text-xs text-muted-foreground">Satu absen masuk dan satu absen pulang untuk 24 jam penuh, dihitung dari jam mulai.</span>
+          </span>
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className={labelCls}>Jam mulai</label>
+            <input type="time" value={form.startTime} onChange={(e) => setForm((f) => ({ ...f, startTime: e.target.value }))} className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>Jam selesai</label>
+            <input type="time" value={form.isOnCall ? form.startTime : form.endTime} disabled={form.isOnCall} onChange={(e) => setForm((f) => ({ ...f, endTime: e.target.value }))} className={inputCls} />
           </div>
         </div>
-      )}
+        <p className={`${hintCls} -mt-2`}>Jam selesai lebih kecil dari jam mulai berarti shift berakhir keesokan harinya.</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label className={labelCls}>Toleransi terlambat (mnt)</label>
+            <input type="number" inputMode="numeric" min={0} max={240} value={form.lateGraceMinutes} onChange={(e) => setForm((f) => ({ ...f, lateGraceMinutes: e.target.value }))} className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>Toleransi pulang cepat (mnt)</label>
+            <input type="number" inputMode="numeric" min={0} max={240} value={form.earlyGraceMinutes} onChange={(e) => setForm((f) => ({ ...f, earlyGraceMinutes: e.target.value }))} className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>Absen dibuka sebelum (mnt)</label>
+            <input type="number" inputMode="numeric" min={0} max={720} value={form.checkInOpenMinutes} onChange={(e) => setForm((f) => ({ ...f, checkInOpenMinutes: e.target.value }))} className={inputCls} />
+          </div>
+        </div>
+        <label className="flex items-center gap-3 text-sm text-foreground">
+          <input type="checkbox" className="h-4 w-4" checked={form.requirePhoto} onChange={(e) => setForm((f) => ({ ...f, requirePhoto: e.target.checked }))} />
+          Foto selfie wajib saat absen
+        </label>
+        <label className="flex items-start gap-3 text-sm text-foreground">
+          <input type="checkbox" className="mt-0.5 h-4 w-4" checked={form.requireGeofence} onChange={(e) => setForm((f) => ({ ...f, requireGeofence: e.target.checked }))} />
+          <span>
+            Absen hanya di dalam radius lokasi kerja
+            <span className="mt-0.5 block text-xs text-muted-foreground">Cocok untuk karyawan kantor. Teknisi dan kolektor biasanya tanpa radius.</span>
+          </span>
+        </label>
+        <div>
+          <label className={labelCls}>Lokasi kerja</label>
+          <select value={form.workLocationId} onChange={(e) => setForm((f) => ({ ...f, workLocationId: e.target.value }))} className={inputCls}>
+            <option value="">Tanpa lokasi</option>
+            {locations.map((l) => <option key={l.id} value={l.id}>{l.name} (radius {l.radiusMeters} m)</option>)}
+          </select>
+        </div>
+      </Sheet>
     </div>
   );
 }

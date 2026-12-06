@@ -1,24 +1,25 @@
 'use client';
 
 import { Fragment, useState } from 'react';
-import { HandCoins, RefreshCw, Loader2, Plus, X, ChevronDown, ChevronRight } from 'lucide-react';
+import { RefreshCw, Loader2, Plus, ChevronDown, ChevronRight } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
 import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
+import { PageHeader, Panel, Sheet, StatusPill, Segmented, EmptyState, LoadingBlock, KV, btnPrimary, btnSecondary, btnIcon, inputCls, labelCls, hintCls, textareaCls } from '@/components/kepegawaian/ui';
 import { ADVANCE_STATUS_LABEL, type AdvanceStatus, type CashAdvanceRow, type EmployeeListResponse } from '@/types/api/kepegawaian';
 
 const rp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
 const dateOf = (iso: string) => new Date(new Date(iso).getTime() + 7 * 3600000).toISOString().slice(0, 10);
-const TONE: Record<AdvanceStatus, string> = {
-  REQUESTED: 'bg-amber-500/10 text-amber-600',
-  APPROVED: 'bg-sky-500/10 text-sky-600',
-  REJECTED: 'bg-red-500/10 text-red-600',
-  DISBURSED: 'bg-violet-500/10 text-violet-600',
-  SETTLED: 'bg-emerald-500/10 text-emerald-600',
-  CANCELLED: 'bg-muted text-muted-foreground',
+const TONE: Record<AdvanceStatus, 'warn' | 'info' | 'bad' | 'violet' | 'good' | 'neutral'> = {
+  REQUESTED: 'warn',
+  APPROVED: 'info',
+  REJECTED: 'bad',
+  DISBURSED: 'violet',
+  SETTLED: 'good',
+  CANCELLED: 'neutral',
 };
 const FILTERS: { id: 'ALL' | AdvanceStatus; label: string }[] = [
   { id: 'ALL', label: 'Semua' },
@@ -27,8 +28,6 @@ const FILTERS: { id: 'ALL' | AdvanceStatus; label: string }[] = [
   { id: 'DISBURSED', label: 'Berjalan' },
   { id: 'SETTLED', label: 'Lunas' },
 ];
-const inputCls = 'w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground';
-const labelCls = 'text-xs font-semibold text-muted-foreground mb-1 block';
 const json = { 'Content-Type': 'application/json' };
 
 type Modal =
@@ -85,119 +84,192 @@ export default function KasbonPage() {
     if (await showConfirm(`Batalkan kasbon ${a.employeeName}?`, 'Batalkan kasbon')) run(() => call(`/api/admin/cash-advances/${a.id}/cancel`), 'Kasbon dibatalkan', false);
   };
 
+  const actions = (a: CashAdvanceRow) => (
+    <div className="flex flex-wrap gap-2">
+      {canApprove && a.status === 'REQUESTED' && (
+        <>
+          <button onClick={() => approve(a)} disabled={busy} className={btnPrimary}>Setujui</button>
+          <button onClick={() => openModal({ kind: 'reject', adv: a })} className={btnSecondary}>Tolak</button>
+        </>
+      )}
+      {canApprove && a.status === 'APPROVED' && <button onClick={() => disburse(a)} disabled={busy} className={btnPrimary}>Sudah diserahkan</button>}
+      {canManage && a.status === 'DISBURSED' && <button onClick={() => openModal({ kind: 'repay', adv: a })} className={btnSecondary}>Catat bayar</button>}
+      {canManage && (a.status === 'REQUESTED' || a.status === 'APPROVED') && <button onClick={() => cancel(a)} disabled={busy} className={btnSecondary}>Batalkan</button>}
+    </div>
+  );
+
+  const detail = (a: CashAdvanceRow) => (
+    <div className="space-y-1.5 text-sm">
+      {a.reason && <div><span className="text-muted-foreground">Alasan: </span>{a.reason}</div>}
+      {a.decisionNote && <div><span className="text-muted-foreground">Catatan keputusan: </span>{a.decisionNote}{a.decidedBy ? ` (${a.decidedBy})` : ''}</div>}
+      {a.repayments.length === 0 ? (
+        <div className="text-muted-foreground">Belum ada pembayaran.</div>
+      ) : (
+        a.repayments.map((r) => (
+          <div key={r.id} className="flex justify-between gap-3">
+            <span className="min-w-0">{dateOf(r.paidAt)} · {r.source === 'PAYROLL' ? 'Potong gaji' : 'Manual'}{r.note ? ` · ${r.note}` : ''}</span>
+            <span className="shrink-0 tabular-nums">{rp(r.amount)}</span>
+          </div>
+        ))
+      )}
+    </div>
+  );
+
+  const hasActions = (a: CashAdvanceRow) =>
+    (canApprove && (a.status === 'REQUESTED' || a.status === 'APPROVED')) || (canManage && (a.status === 'DISBURSED' || a.status === 'REQUESTED' || a.status === 'APPROVED'));
+
+  const submitModal = () => {
+    if (!modal) return;
+    if (modal.kind === 'create') {
+      if (!form.employeeId || !(Number(form.amount) > 0)) return showError('Pilih karyawan dan isi jumlah');
+      run(() => call('/api/admin/cash-advances', { employeeId: form.employeeId, amount: Number(form.amount), installments: Number(form.installments), reason: form.reason }), 'Kasbon diajukan');
+    } else if (modal.kind === 'reject') {
+      if (!form.note.trim()) return showError('Alasan penolakan wajib diisi');
+      run(() => call(`/api/admin/cash-advances/${modal.adv.id}/decide`, { decision: 'REJECT', note: form.note }), 'Kasbon ditolak');
+    } else {
+      if (!(Number(form.amount) > 0)) return showError('Isi jumlah pembayaran');
+      run(() => call(`/api/admin/cash-advances/${modal.adv.id}/repay`, { amount: Number(form.amount), note: form.note }), 'Pembayaran dicatat');
+    }
+  };
+
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><HandCoins className="h-5 w-5" /></span> Kasbon
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Pinjaman di muka karyawan. Cicilan dipotong otomatis di slip gaji saat periode disetujui.</p>
-        </div>
-        <div className="flex gap-2">
-          <button onClick={refresh} aria-label="Muat ulang" className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md"><RefreshCw className="w-3.5 h-3.5" /></button>
-          {canManage && <button onClick={() => openModal({ kind: 'create' })} className="h-8 px-3 ao-gradient-primary text-white text-xs font-medium rounded-xl flex items-center gap-1.5"><Plus className="w-3.5 h-3.5" /> Ajukan kasbon</button>}
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Kasbon"
+        description="Pinjaman di muka karyawan. Cicilan dipotong otomatis di slip gaji saat periode disetujui."
+        actions={
+          <>
+            <button onClick={refresh} aria-label="Muat ulang" className={btnIcon}><RefreshCw className="h-4 w-4" /></button>
+            {canManage && <button onClick={() => openModal({ kind: 'create' })} className={btnPrimary}><Plus className="h-4 w-4" /> Ajukan kasbon</button>}
+          </>
+        }
+      />
       <LoadError error={loadError} onRetry={() => refetch()} />
 
-      <div className="flex flex-wrap items-center gap-2">
-        {FILTERS.map((f) => (
-          <button key={f.id} onClick={() => setFilter(f.id)} className={`h-8 px-3 text-xs font-medium rounded-md ${filter === f.id ? 'ao-gradient-primary text-white' : 'bg-muted text-foreground hover:bg-muted/70'}`}>{f.label}</button>
-        ))}
-        <span className="ml-auto text-xs text-muted-foreground">Sisa kasbon berjalan: <strong className="text-foreground">{rp(outstanding)}</strong></span>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Segmented label="Filter status" value={filter} onChange={setFilter} options={FILTERS.map((f) => ({ value: f.id, label: f.label }))} />
+        </div>
+        <p className="text-sm text-muted-foreground">Sisa kasbon berjalan <span className="font-semibold tabular-nums text-foreground">{rp(outstanding)}</span></p>
       </div>
 
-      {loading ? <div className="flex justify-center py-10"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div> : (
-        <div className="bg-card border border-border rounded-2xl overflow-x-auto">
-          <table className="ao-table w-full text-sm">
-            <thead><tr className="text-left text-xs text-muted-foreground"><th className="px-3 py-2.5 w-8" /><th className="px-3 py-2.5">Karyawan</th><th className="px-3 py-2.5 text-right">Jumlah</th><th className="px-3 py-2.5 hidden sm:table-cell">Cicilan</th><th className="px-3 py-2.5">Status</th><th className="px-3 py-2.5">Aksi</th></tr></thead>
-            <tbody>
-              {rows.length === 0 && <tr><td colSpan={6} className="px-3 py-10 text-center text-muted-foreground">Belum ada kasbon{filter !== 'ALL' ? ' dengan status ini' : ''}.</td></tr>}
-              {rows.map((a) => (
-                <Fragment key={a.id}>
-                  <tr onClick={() => setOpen(open === a.id ? null : a.id)} className="border-t border-border cursor-pointer hover:bg-muted/40 align-top">
-                    <td className="px-3 py-2.5 text-muted-foreground">{open === a.id ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</td>
-                    <td className="px-3 py-2.5"><div className="font-medium text-foreground">{a.employeeName}</div><div className="text-[11px] text-muted-foreground">{dateOf(a.requestedAt)}{a.source === 'APP' ? ' · dari aplikasi' : ''}</div></td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap">{rp(a.amount)}{a.status === 'DISBURSED' && <div className="text-[11px] text-muted-foreground">sisa {rp(a.amount - a.repaidAmount)}</div>}</td>
-                    <td className="px-3 py-2.5 text-xs text-muted-foreground hidden sm:table-cell">{a.installments}× {rp(a.monthlyInstallment)}</td>
-                    <td className="px-3 py-2.5"><span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${TONE[a.status]}`}>{ADVANCE_STATUS_LABEL[a.status]}</span></td>
-                    <td className="px-3 py-2.5" onClick={(e) => e.stopPropagation()}>
-                      <div className="flex flex-wrap gap-1.5">
-                        {canApprove && a.status === 'REQUESTED' && <><button onClick={() => approve(a)} disabled={busy} className="h-7 px-2.5 ao-gradient-primary text-white text-[11px] font-medium rounded-lg">Setujui</button><button onClick={() => openModal({ kind: 'reject', adv: a })} className="h-7 px-2.5 bg-muted text-foreground text-[11px] font-medium rounded-lg">Tolak</button></>}
-                        {canApprove && a.status === 'APPROVED' && <button onClick={() => disburse(a)} disabled={busy} className="h-7 px-2.5 ao-gradient-primary text-white text-[11px] font-medium rounded-lg">Sudah diserahkan</button>}
-                        {canManage && a.status === 'DISBURSED' && <button onClick={() => openModal({ kind: 'repay', adv: a })} className="h-7 px-2.5 bg-muted text-foreground text-[11px] font-medium rounded-lg">Catat bayar</button>}
-                        {canManage && (a.status === 'REQUESTED' || a.status === 'APPROVED') && <button onClick={() => cancel(a)} disabled={busy} className="h-7 px-2.5 bg-muted text-foreground text-[11px] font-medium rounded-lg">Batalkan</button>}
-                      </div>
-                    </td>
-                  </tr>
-                  {open === a.id && (
-                    <tr className="bg-muted/20">
-                      <td />
-                      <td colSpan={5} className="px-3 py-3 text-xs space-y-1">
-                        {a.reason && <div><span className="text-muted-foreground">Alasan:</span> {a.reason}</div>}
-                        {a.decisionNote && <div><span className="text-muted-foreground">Catatan keputusan:</span> {a.decisionNote}{a.decidedBy ? ` (${a.decidedBy})` : ''}</div>}
-                        {a.repayments.length === 0 ? <div className="text-muted-foreground">Belum ada pembayaran.</div> : a.repayments.map((r) => (
-                          <div key={r.id} className="flex justify-between"><span>{dateOf(r.paidAt)} · {r.source === 'PAYROLL' ? 'Potong gaji' : 'Manual'}{r.note ? ` · ${r.note}` : ''}</span><span className="text-emerald-600">{rp(r.amount)}</span></div>
-                        ))}
+      {loading ? (
+        <LoadingBlock />
+      ) : rows.length === 0 ? (
+        <Panel><EmptyState title={`Belum ada kasbon${filter !== 'ALL' ? ' dengan status ini' : ''}`} /></Panel>
+      ) : (
+        <>
+          {/* Desktop */}
+          <Panel className="hidden overflow-x-auto md:block">
+            <table className="ao-table w-full text-sm">
+              <thead>
+                <tr className="text-left">
+                  <th className="w-10 px-3 py-2.5"><span className="sr-only">Rincian</span></th>
+                  <th className="px-4 py-2.5">Karyawan</th>
+                  <th className="px-4 py-2.5 text-right">Jumlah</th>
+                  <th className="px-4 py-2.5">Cicilan</th>
+                  <th className="px-4 py-2.5">Status</th>
+                  <th className="px-4 py-2.5">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((a) => (
+                  <Fragment key={a.id}>
+                    <tr className="border-t border-border align-top">
+                      <td className="px-3 py-3">
+                        <button onClick={() => setOpen(open === a.id ? null : a.id)} aria-expanded={open === a.id} aria-label="Rincian kasbon" className="rounded p-1 text-muted-foreground hover:bg-muted">
+                          {open === a.id ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                        </button>
                       </td>
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-foreground">{a.employeeName}</div>
+                        <div className="text-xs text-muted-foreground">{dateOf(a.requestedAt)}{a.source === 'APP' ? ' · dari aplikasi' : ''}</div>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">
+                        {rp(a.amount)}
+                        {a.status === 'DISBURSED' && <div className="text-xs text-muted-foreground">sisa {rp(a.amount - a.repaidAmount)}</div>}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-muted-foreground tabular-nums">{a.installments}× {rp(a.monthlyInstallment)}</td>
+                      <td className="px-4 py-3"><StatusPill tone={TONE[a.status]}>{ADVANCE_STATUS_LABEL[a.status]}</StatusPill></td>
+                      <td className="px-4 py-3">{hasActions(a) ? actions(a) : <span className="text-muted-foreground">-</span>}</td>
                     </tr>
-                  )}
-                </Fragment>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                    {open === a.id && (
+                      <tr className="bg-muted/30">
+                        <td />
+                        <td colSpan={5} className="px-4 py-3">{detail(a)}</td>
+                      </tr>
+                    )}
+                  </Fragment>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
+
+          {/* Mobile */}
+          <ul className="space-y-2 md:hidden">
+            {rows.map((a) => (
+              <li key={a.id} className="rounded-xl border border-border bg-card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="truncate font-medium text-foreground">{a.employeeName}</div>
+                    <div className="text-xs text-muted-foreground">{dateOf(a.requestedAt)}{a.source === 'APP' ? ' · dari aplikasi' : ''}</div>
+                  </div>
+                  <StatusPill tone={TONE[a.status]}>{ADVANCE_STATUS_LABEL[a.status]}</StatusPill>
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 tabular-nums">
+                  <KV label="Jumlah">{rp(a.amount)}</KV>
+                  <KV label="Cicilan">{a.installments}× {rp(a.monthlyInstallment)}</KV>
+                  {a.status === 'DISBURSED' && <KV label="Sisa">{rp(a.amount - a.repaidAmount)}</KV>}
+                </dl>
+                <button onClick={() => setOpen(open === a.id ? null : a.id)} aria-expanded={open === a.id} className="mt-3 flex items-center gap-1 text-sm font-medium text-primary">
+                  {open === a.id ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />} Rincian
+                </button>
+                {open === a.id && <div className="mt-2 rounded-lg bg-muted/40 p-3">{detail(a)}</div>}
+                {hasActions(a) && <div className="mt-3 border-t border-border pt-3">{actions(a)}</div>}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
-      {modal && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="bg-card border border-border rounded-2xl w-full max-w-sm p-5 space-y-4">
-            <div className="flex items-start justify-between">
-              <h2 className="text-base font-bold text-foreground">{modal.kind === 'create' ? 'Ajukan kasbon' : modal.kind === 'reject' ? 'Tolak kasbon' : 'Catat pembayaran'}</h2>
-              <button onClick={() => setModal(null)} aria-label="Tutup" className="p-1 text-muted-foreground"><X className="w-5 h-5" /></button>
+      <Sheet
+        open={!!modal}
+        onClose={() => setModal(null)}
+        title={modal?.kind === 'create' ? 'Ajukan kasbon' : modal?.kind === 'reject' ? 'Tolak kasbon' : 'Catat pembayaran'}
+        subtitle={modal && modal.kind !== 'create' ? modal.adv.employeeName : undefined}
+        footer={
+          <>
+            <button onClick={() => setModal(null)} className={btnSecondary}>Batal</button>
+            <button disabled={busy} onClick={submitModal} className={btnPrimary}>
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />}{modal?.kind === 'reject' ? 'Tolak' : 'Simpan'}
+            </button>
+          </>
+        }
+      >
+        {modal?.kind === 'create' && (
+          <>
+            <div><label className={labelCls}>Karyawan</label><select value={form.employeeId} onChange={(e) => setForm({ ...form, employeeId: e.target.value })} className={inputCls}><option value="">Pilih karyawan</option>{employees.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}</select></div>
+            <div><label className={labelCls}>Jumlah (Rp)</label><input type="number" inputMode="numeric" min={1000} step={1000} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className={inputCls} /></div>
+            <div>
+              <label className={labelCls}>Dicicil berapa bulan</label>
+              <select value={form.installments} onChange={(e) => setForm({ ...form, installments: e.target.value })} className={inputCls}>{Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} bulan</option>)}</select>
+              {Number(form.amount) > 0 && <p className={hintCls}>Cicilan per bulan {rp(Math.ceil(Number(form.amount) / Number(form.installments)))}</p>}
             </div>
-            {modal.kind === 'create' && (
-              <>
-                <div><label className={labelCls}>Karyawan</label><select value={form.employeeId} onChange={(e) => setForm({ ...form, employeeId: e.target.value })} className={inputCls}><option value="">Pilih karyawan</option>{employees.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}</select></div>
-                <div><label className={labelCls}>Jumlah (Rp)</label><input type="number" min={1000} step={1000} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className={inputCls} /></div>
-                <div><label className={labelCls}>Dicicil berapa bulan</label><select value={form.installments} onChange={(e) => setForm({ ...form, installments: e.target.value })} className={inputCls}>{Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} bulan</option>)}</select>{Number(form.amount) > 0 && <p className="text-[11px] text-muted-foreground mt-1">Cicilan per bulan {rp(Math.ceil(Number(form.amount) / Number(form.installments)))}</p>}</div>
-                <div><label className={labelCls}>Alasan</label><input value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} maxLength={255} className={inputCls} /></div>
-                <p className="text-[11px] text-muted-foreground">Satu karyawan hanya boleh punya satu kasbon berjalan. Pengajuan tetap perlu disetujui.</p>
-              </>
-            )}
-            {modal.kind === 'reject' && <div><label className={labelCls}>Alasan penolakan (wajib)</label><textarea rows={3} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} maxLength={255} className={inputCls} /></div>}
-            {modal.kind === 'repay' && (
-              <>
-                <p className="text-xs text-muted-foreground">{modal.adv.employeeName}. Sisa {rp(modal.adv.amount - modal.adv.repaidAmount)}.</p>
-                <div><label className={labelCls}>Jumlah dibayar (Rp)</label><input type="number" min={1} step={1} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className={inputCls} /></div>
-                <div><label className={labelCls}>Catatan</label><input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} maxLength={255} className={inputCls} /></div>
-              </>
-            )}
-            <div className="flex justify-end gap-2">
-              <button onClick={() => setModal(null)} className="h-9 px-4 bg-muted text-foreground text-sm rounded-lg">Batal</button>
-              <button
-                disabled={busy}
-                onClick={() => {
-                  if (modal.kind === 'create') {
-                    if (!form.employeeId || !(Number(form.amount) > 0)) return showError('Pilih karyawan dan isi jumlah');
-                    run(() => call('/api/admin/cash-advances', { employeeId: form.employeeId, amount: Number(form.amount), installments: Number(form.installments), reason: form.reason }), 'Kasbon diajukan');
-                  } else if (modal.kind === 'reject') {
-                    if (!form.note.trim()) return showError('Alasan penolakan wajib diisi');
-                    run(() => call(`/api/admin/cash-advances/${modal.adv.id}/decide`, { decision: 'REJECT', note: form.note }), 'Kasbon ditolak');
-                  } else {
-                    if (!(Number(form.amount) > 0)) return showError('Isi jumlah pembayaran');
-                    run(() => call(`/api/admin/cash-advances/${modal.adv.id}/repay`, { amount: Number(form.amount), note: form.note }), 'Pembayaran dicatat');
-                  }
-                }}
-                className="h-9 px-4 ao-gradient-primary text-white text-sm font-medium rounded-xl disabled:opacity-60"
-              >
-                {modal.kind === 'reject' ? 'Tolak' : 'Simpan'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+            <div><label className={labelCls}>Alasan</label><input value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} maxLength={255} className={inputCls} /></div>
+            <p className={hintCls}>Satu karyawan hanya boleh punya satu kasbon berjalan. Pengajuan tetap perlu disetujui.</p>
+          </>
+        )}
+        {modal?.kind === 'reject' && (
+          <div><label className={labelCls}>Alasan penolakan (wajib)</label><textarea rows={3} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} maxLength={255} className={textareaCls} /></div>
+        )}
+        {modal?.kind === 'repay' && (
+          <>
+            <p className="text-sm text-muted-foreground">Sisa kasbon <span className="font-medium tabular-nums text-foreground">{rp(modal.adv.amount - modal.adv.repaidAmount)}</span></p>
+            <div><label className={labelCls}>Jumlah dibayar (Rp)</label><input type="number" inputMode="numeric" min={1} step={1} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className={inputCls} /></div>
+            <div><label className={labelCls}>Catatan</label><input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} maxLength={255} className={inputCls} /></div>
+          </>
+        )}
+      </Sheet>
     </div>
   );
 }
