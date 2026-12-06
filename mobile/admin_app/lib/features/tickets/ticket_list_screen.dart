@@ -14,9 +14,10 @@ import 'ticket_tools.dart';
 import '../../core/guides/guides.dart';
 
 const ticketStatusOptions = [
+  ('ALL', 'Semua'),
   ('OPEN', 'Baru'),
   ('IN_PROGRESS', 'Diproses'),
-  ('WAITING_CUSTOMER', 'Menunggu Pelanggan'),
+  ('WAITING_CUSTOMER', 'Menunggu'),
   ('RESOLVED', 'Selesai'),
   ('CLOSED', 'Ditutup'),
 ];
@@ -95,7 +96,7 @@ class _ViewState extends State<_View> {
       ),
       body: Column(
         children: [
-          FilterChipRow(options: ticketStatusOptions, selected: p.status, onSelected: p.setStatus),
+          _StatusFilter(provider: p),
           Expanded(
             child: DataStateView(
               loading: p.loading,
@@ -104,7 +105,7 @@ class _ViewState extends State<_View> {
               isEmpty: p.tickets.isEmpty,
               emptyIcon: Icons.support_agent_outlined,
               emptyMessage: 'Tidak ada tiket di status ini',
-              emptyHint: p.status == 'OPEN' ? 'Tiket baru dari pelanggan akan muncul di sini.' : null,
+              emptyHint: p.status == 'OPEN' || p.status == 'ALL' ? 'Tiket baru dari pelanggan akan muncul di sini.' : null,
               child: RefreshableList(
                 onRefresh: p.load,
                 hasFab: true,
@@ -118,6 +119,93 @@ class _ViewState extends State<_View> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Filter status dalam grid 3 kolom: muat satu layar tanpa scroll
+/// horizontal, dan tiap kotak menampilkan jumlah tiketnya.
+class _StatusFilter extends StatelessWidget {
+  const _StatusFilter({required this.provider});
+  final TicketProvider provider;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, Gap.sm),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          const gap = 8.0;
+          final width = (box.maxWidth - gap * 2) / 3;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final (value, label) in ticketStatusOptions)
+                SizedBox(
+                  width: width,
+                  child: _FilterTile(
+                    label: label,
+                    count: provider.countFor(value),
+                    selected: provider.status == value,
+                    scheme: scheme,
+                    onTap: () => provider.setStatus(value),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _FilterTile extends StatelessWidget {
+  const _FilterTile({required this.label, required this.count, required this.selected, required this.scheme, required this.onTap});
+  final String label;
+  final int count;
+  final bool selected;
+  final ColorScheme scheme;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = selected ? onColor(scheme.primary) : scheme.onSurface;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '$label, $count tiket',
+      child: Material(
+        color: selected ? scheme.primary : scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+          side: BorderSide(color: selected ? scheme.primary : scheme.outlineVariant),
+        ),
+        child: InkWell(
+          customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusCard)),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('$count', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: fg)),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: fg),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

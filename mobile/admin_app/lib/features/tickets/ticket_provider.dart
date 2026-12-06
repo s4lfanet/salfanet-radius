@@ -4,10 +4,20 @@ import '../../core/api/api_client.dart';
 import '../../models/ticket.dart';
 
 class TicketProvider extends ChangeNotifier {
-  List<Ticket> tickets = [];
+  /// Semua tiket dari server; filter status dilakukan di sisi aplikasi
+  /// supaya total dan jumlah per status tampil tanpa permintaan tambahan.
+  List<Ticket> allTickets = [];
   bool loading = false;
   String? error;
-  String status = 'OPEN';
+
+  /// 'ALL' menampilkan semua tiket.
+  String status = 'ALL';
+
+  List<Ticket> get tickets =>
+      status == 'ALL' ? allTickets : allTickets.where((t) => t.status.toUpperCase() == status).toList();
+
+  int countFor(String s) =>
+      s == 'ALL' ? allTickets.length : allTickets.where((t) => t.status.toUpperCase() == s).length;
 
   static const statusOptions = ['OPEN', 'IN_PROGRESS', 'WAITING_CUSTOMER', 'RESOLVED', 'CLOSED'];
 
@@ -16,9 +26,9 @@ class TicketProvider extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      final res = await ApiClient.instance.get('/api/tickets', query: {'status': status});
+      final res = await ApiClient.instance.get('/api/tickets');
       if (res is List) {
-        tickets = res.map((e) => Ticket.fromJson(e as Map<String, dynamic>)).toList();
+        allTickets = res.map((e) => Ticket.fromJson(e as Map<String, dynamic>)).toList();
       }
     } on ApiException catch (e) {
       error = e.message;
@@ -30,7 +40,7 @@ class TicketProvider extends ChangeNotifier {
 
   void setStatus(String s) {
     status = s;
-    load();
+    notifyListeners();
   }
 
   Future<void> updateTicketStatus(String id, String newStatus) async {
