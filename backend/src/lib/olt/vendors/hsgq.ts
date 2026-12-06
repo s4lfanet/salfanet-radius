@@ -15,9 +15,24 @@ import { discoverByProfile, parseEnumInt, readScalar, suffixOf, type Walk } from
 import { HSGQ_CPU, HSGQ_MEMORY, HSGQ_PON_ONLINE, HSGQ_PROFILES } from '../profiles';
 import * as hioso from './hioso';
 
-// No chassis temperature is documented for HSGQ.
-export async function getTemperature(): Promise<number | null> {
-  return null;
+/**
+ * The G02ID reports no chassis temperature. Its only temperature is that of the PON optical
+ * modules: the optical table (50224.3.12.3.1, column 8, hundredths of a degree) carries one
+ * row per PON port under the index suffix .65535.65535. The hottest module is returned.
+ */
+export const HSGQ_OPTIC_TEMPERATURE = '1.3.6.1.4.1.50224.3.12.3.1.8';
+
+export async function getTemperature(config?: SNMPConfig, walkFn: Walk = snmpWalk): Promise<number | null> {
+  if (!config) return null;
+  const walk = await walkFn(config, HSGQ_OPTIC_TEMPERATURE);
+  if (!walk.success || !walk.results) return null;
+  const readings = Object.entries(walk.results)
+    .filter(([oid]) => suffixOf(oid, HSGQ_OPTIC_TEMPERATURE)?.endsWith('.65535.65535'))
+    .map(([, value]) => parseEnumInt(value))
+    .filter((n): n is number => n !== null && n > 0)
+    .map((n) => n / 100)
+    .filter((c) => c > 0 && c < 150);
+  return readings.length > 0 ? Math.max(...readings) : null;
 }
 
 export async function getCpuUsage(config: SNMPConfig): Promise<number | null> {

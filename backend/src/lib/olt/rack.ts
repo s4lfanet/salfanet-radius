@@ -52,7 +52,7 @@ export function defaultPonCount(vendor: string | null | undefined, model: string
     name.match(/\bFD\d{2}(\d{2})/) ?? // FD1608S, FD1616GS, FD1104
     name.match(/\bV1600[DG](\d{1,2})/) ?? // V1600D8, V1600G1
     name.match(/\bHA7[34]0(\d)/) ?? // HA7304C, HA7302CS, HA7408
-    name.match(/(?:^|[-\s])[EG]-?(\d{2})\b/); // HSGQ-E04, HSGQ-G08
+    name.match(/(?:^|[-\s])[EG]-?(\d{2})(?:ID)?\b/); // HSGQ-E04, HSGQ-G08, HSGQ-G02ID
   const count = named ? Number(named[1]) : 0;
   if (count > 0) return count;
 
