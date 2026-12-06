@@ -126,7 +126,8 @@ export default function AbsensiPage() {
 
   const evidence = (r: AttendanceRow) => (
     <div className="flex items-center gap-3">
-      {r.checkInPhoto && <a href={r.checkInPhoto} target="_blank" rel="noreferrer" aria-label="Foto masuk" className="text-primary hover:opacity-80"><ImageIcon className="h-4 w-4" /></a>}
+      {r.employeeFacePhoto && <a href={r.employeeFacePhoto} target="_blank" rel="noreferrer" aria-label="Foto wajah terdaftar" title="Foto wajah terdaftar" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"><ImageIcon className="h-4 w-4" />Terdaftar</a>}
+      {r.checkInPhoto && <a href={r.checkInPhoto} target="_blank" rel="noreferrer" aria-label="Foto masuk" title="Foto masuk" className="text-primary hover:opacity-80"><ImageIcon className="h-4 w-4" /></a>}
       {r.checkOutPhoto && <a href={r.checkOutPhoto} target="_blank" rel="noreferrer" aria-label="Foto pulang" className="text-primary hover:opacity-80"><ImageIcon className="h-4 w-4" /></a>}
       {r.checkInLat !== null && r.checkInLng !== null && (
         <a href={`https://www.openstreetmap.org/?mlat=${r.checkInLat}&mlon=${r.checkInLng}#map=18/${r.checkInLat}/${r.checkInLng}`} target="_blank" rel="noreferrer" aria-label="Lokasi masuk" className="text-primary hover:opacity-80"><MapPin className="h-4 w-4" /></a>

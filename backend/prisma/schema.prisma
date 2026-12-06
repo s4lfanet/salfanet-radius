@@ -3199,6 +3199,9 @@ model employee {
   defaultShiftId  String?   @map("default_shift_id")
   // Pelacakan lokasi hanya boleh aktif bila true DAN karyawan sudah menyetujui.
   trackingEnabled Boolean   @default(false) @map("tracking_enabled")
+  // Foto wajah acuan, diambil langsung dari kamera aplikasi oleh karyawan. Admin bisa mereset.
+  faceRefPhoto    String?   @map("face_ref_photo") @db.VarChar(255)
+  faceRefAt       DateTime? @map("face_ref_at")
   isActive        Boolean   @default(true) @map("is_active")
   leftAt          DateTime? @map("left_at")
   notes           String?   @db.Text

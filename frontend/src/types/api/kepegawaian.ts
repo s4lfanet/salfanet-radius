@@ -17,6 +17,8 @@ export interface Employee {
   defaultShiftId: string | null;
   defaultShiftName: string | null;
   trackingEnabled: boolean;
+  faceRefPhoto: string | null;
+  faceRefAt: string | null;
   isActive: boolean;
   leftAt: string | null;
   notes: string | null;
@@ -90,10 +92,12 @@ export const ATTENDANCE_FLAG_LABEL: Record<string, string> = {
   LOW_ACCURACY: 'GPS kurang akurat',
   NO_LOCATION: 'Tanpa lokasi',
   OUTSIDE_RADIUS: 'Di luar radius',
+  NO_WORK_LOCATION: 'Shift tanpa lokasi kerja',
   OUT_MOCK_LOCATION: 'Lokasi palsu (pulang)',
   OUT_LOW_ACCURACY: 'GPS kurang akurat (pulang)',
   OUT_NO_LOCATION: 'Tanpa lokasi (pulang)',
   OUT_OUTSIDE_RADIUS: 'Di luar radius (pulang)',
+  OUT_NO_WORK_LOCATION: 'Shift tanpa lokasi kerja (pulang)',
 };
 
 export interface AttendanceRow {
@@ -111,6 +115,7 @@ export interface AttendanceRow {
   checkInDistance: number | null;
   checkInPhoto: string | null;
   checkOutPhoto: string | null;
+  employeeFacePhoto?: string | null;
   checkInLat: number | null;
   checkInLng: number | null;
   lateMinutes: number;

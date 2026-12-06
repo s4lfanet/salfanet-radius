@@ -147,6 +147,35 @@ export default function KaryawanPage() {
     }
   };
 
+  const resetFace = async (e: Employee) => {
+    if (!canManage) return;
+    const ok = await showConfirm(
+      `Reset foto wajah "${e.name}"? Karyawan harus mendaftarkan foto wajah baru di aplikasi sebelum bisa absen lagi.`,
+      'Reset foto wajah'
+    );
+    if (!ok) return;
+    try {
+      await apiAdmin(`/api/admin/employees/${e.id}/face`, { method: 'DELETE' });
+      showSuccess('Foto wajah direset');
+      invalidate();
+    } catch (err: any) {
+      showError(err?.message || 'Gagal mereset foto wajah');
+    }
+  };
+
+  const faceCell = (e: Employee) =>
+    e.faceRefPhoto ? (
+      <span className="inline-flex items-center gap-2">
+        <a href={e.faceRefPhoto} target="_blank" rel="noreferrer" aria-label={`Foto wajah ${e.name}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={e.faceRefPhoto} alt="" className="h-8 w-8 rounded-full border border-border object-cover" />
+        </a>
+        {canManage && <button type="button" onClick={() => resetFace(e)} className="text-xs font-medium text-muted-foreground hover:text-red-600">Reset</button>}
+      </span>
+    ) : (
+      <StatusPill tone="warn">Belum didaftarkan</StatusPill>
+    );
+
   const toggleActive = async (e: Employee) => {
     if (!canManage) return;
     if (e.isActive) {
@@ -256,6 +285,7 @@ export default function KaryawanPage() {
                   <th className="px-4 py-2.5">Shift bawaan</th>
                   <th className="hidden px-4 py-2.5 lg:table-cell">Atasan</th>
                   <th className="hidden px-4 py-2.5 lg:table-cell">Pelacakan</th>
+                  <th className="px-4 py-2.5">Foto wajah</th>
                   <th className="px-4 py-2.5">Status</th>
                   {canManage && <th className="w-12 px-2 py-2.5"><span className="sr-only">Aksi</span></th>}
                 </tr>
@@ -278,6 +308,7 @@ export default function KaryawanPage() {
                     <td className="hidden px-4 py-3 lg:table-cell">
                       <StatusPill tone={e.trackingEnabled ? 'good' : 'neutral'}>{e.trackingEnabled ? 'Diaktifkan' : 'Mati'}</StatusPill>
                     </td>
+                    <td className="px-4 py-3">{faceCell(e)}</td>
                     <td className="px-4 py-3">{statusBtn(e)}</td>
                     {canManage && (
                       <td className="px-2 py-2 text-right">
@@ -309,6 +340,7 @@ export default function KaryawanPage() {
                   <KV label="Shift bawaan">{e.defaultShiftName || '-'}</KV>
                   <KV label="Atasan">{e.supervisorName || '-'}</KV>
                   <KV label="Pelacakan">{e.trackingEnabled ? 'Diaktifkan' : 'Mati'}</KV>
+                  <KV label="Foto wajah">{faceCell(e)}</KV>
                 </dl>
                 {!e.accountActive && <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">Akun login nonaktif atau dihapus</p>}
                 {canManage && (

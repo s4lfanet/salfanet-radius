@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -40,6 +41,10 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
   String? _error;
   bool _loading = true;
   bool _busy = false;
+  Position? _pos;
+  String? _posNote;
+  Timer? _posTimer;
+  bool _reading = false;
 
   @override
   void initState() {
@@ -47,13 +52,85 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
     WidgetsBinding.instance.addObserver(this);
     widget.selectedTab?.addListener(_onTab);
     _load();
+    // Jarak ke lokasi kerja diperbarui berkala selama layar ini terbuka.
+    _posTimer = Timer.periodic(const Duration(seconds: 20), (_) {
+      if (mounted && !_busy && widget.selectedTab?.value == widget.tabIndex) _refreshPos();
+    });
   }
 
   @override
   void dispose() {
+    _posTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     widget.selectedTab?.removeListener(_onTab);
     super.dispose();
+  }
+
+  /// Lokasi kerja yang berlaku sekarang: shift yang akan dimulai, atau shift yang sedang berjalan.
+  Map<String, dynamic>? _workLocation(Map<String, dynamic>? data) {
+    if (data == null) return null;
+    final phase = '${data['phase']}';
+    final raw = phase == 'READY'
+        ? (data['shift'] as Map?)?['location']
+        : phase == 'IN'
+            ? (data['currentShift'] as Map?)?['workLocation']
+            : null;
+    return raw is Map ? Map<String, dynamic>.from(raw) : null;
+  }
+
+  Future<void> _refreshPos() async {
+    if (_reading || _workLocation(_data) == null) return;
+    _reading = true;
+    try {
+      final p = await readPosition();
+      if (!mounted) return;
+      setState(() {
+        _pos = p;
+        _posNote = p.isMocked ? 'Lokasi palsu terdeteksi. Absen akan ditolak.' : null;
+      });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _posNote = e.message);
+    } finally {
+      _reading = false;
+    }
+  }
+
+  Future<void> _enrollFace() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final XFile? shot;
+      try {
+        shot = await ImagePicker().pickImage(
+          source: ImageSource.camera,
+          preferredCameraDevice: CameraDevice.front,
+          imageQuality: 80,
+          maxWidth: 1280,
+        );
+      } on PlatformException catch (e) {
+        throw ApiException(switch (e.code) {
+          'camera_access_denied' => 'Izin kamera diperlukan untuk foto wajah. Izinkan kamera di Pengaturan HP lalu coba lagi.',
+          'no_available_camera' => 'Kamera tidak tersedia di HP ini.',
+          _ => 'Kamera tidak dapat dibuka. Coba lagi.',
+        });
+      }
+      if (shot == null) {
+        if (mounted) showToast(context, 'Foto wajah dibatalkan. Belum terdaftar.');
+        return;
+      }
+      await ApiClient.instance.postForm('/api/attendance/me/face', {}, filePath: shot.path);
+      if (!mounted) return;
+      showToast(context, 'Foto wajah terdaftar');
+      await _load();
+    } on ApiException catch (e) {
+      if (mounted) showToast(context, e.message);
+      if (e.statusCode == 409) await _load();
+    } catch (e) {
+      debugPrint('Face enroll failed: ${e.runtimeType}');
+      if (mounted) showToast(context, 'Foto wajah gagal dikirim. Coba lagi.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   DateTime? _loadedAt;
@@ -81,6 +158,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         _loading = false;
       });
       context.read<TrackingController>().sync();
+      _refreshPos();
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -222,6 +300,32 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       widgets.add(const SizedBox(height: Gap.lg));
     }
 
+    final faceEnrolled = (data['face'] as Map?)?['enrolled'] == true;
+    final loc = _workLocation(data);
+    final pos = _pos;
+    final distance = (loc != null && pos != null)
+        ? Geolocator.distanceBetween(pos.latitude, pos.longitude, (loc['latitude'] as num).toDouble(), (loc['longitude'] as num).toDouble())
+        : null;
+    final radius = (loc?['radiusMeters'] as num?)?.toDouble();
+    final outside = distance != null && radius != null && distance > radius;
+
+    if (!faceEnrolled && (phase == 'READY' || phase == 'IN')) {
+      widgets.add(_FaceCard(busy: _busy, onEnroll: _enrollFace));
+      widgets.add(const SizedBox(height: Gap.lg));
+    }
+    if (loc != null && (phase == 'READY' || phase == 'IN')) {
+      widgets.add(_RadiusCard(
+        name: '${loc['name']}',
+        radius: radius ?? 0,
+        distance: distance,
+        accuracy: pos?.accuracy,
+        note: _posNote,
+        refreshing: _reading,
+        onRefresh: _refreshPos,
+      ));
+      widgets.add(const SizedBox(height: Gap.lg));
+    }
+
     if (phase == 'READY') {
       final shift = Map<String, dynamic>.from(data['shift'] as Map);
       final location = shift['location'] as Map?;
@@ -234,7 +338,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         tone: Tone.warning,
         lines: [
           if (location != null) 'Lokasi: ${location['name']} (radius ${location['radiusMeters']} m)',
-          if (shift['requirePhoto'] == true) 'Perlu foto selfie',
+          if (shift['requirePhoto'] == true) 'Perlu foto selfie langsung dari kamera',
         ],
       ));
       widgets.add(const SizedBox(height: Gap.lg));
@@ -242,8 +346,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         label: 'Absen masuk',
         icon: Icons.login,
         busy: _busy,
-        onPressed: () => _punch(true),
+        onPressed: (!faceEnrolled && shift['requirePhoto'] == true) || outside ? null : () => _punch(true),
       ));
+      if (outside) {
+        widgets.add(const SizedBox(height: Gap.sm));
+        widgets.add(Text('Anda di luar radius lokasi kerja. Datang ke lokasi untuk absen.', style: Theme.of(context).textTheme.bodySmall));
+      }
     } else if (phase == 'IN') {
       final cur = Map<String, dynamic>.from(data['current'] as Map);
       final late = (cur['lateMinutes'] as num?)?.toInt() ?? 0;
@@ -269,7 +377,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         label: 'Absen pulang',
         icon: Icons.logout,
         busy: _busy,
-        onPressed: onBreak ? null : () => _punch(false),
+        onPressed: onBreak || outside || (!faceEnrolled && (data['currentShift'] as Map?)?['requirePhoto'] == true) ? null : () => _punch(false),
       ));
       if (onBreak) {
         widgets.add(const SizedBox(height: Gap.sm));
@@ -424,6 +532,98 @@ class _ConsentCard extends StatelessWidget {
             onPressed: busy ? null : onAgree,
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
             child: const Text('Saya setuju'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RadiusCard extends StatelessWidget {
+  const _RadiusCard({required this.name, required this.radius, required this.distance, required this.accuracy, required this.note, required this.refreshing, required this.onRefresh});
+  final String name;
+  final double radius;
+  final double? distance;
+  final double? accuracy;
+  final String? note;
+  final bool refreshing;
+  final VoidCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final d = distance;
+    final inside = d != null && d <= radius;
+    final tone = d == null ? Tone.neutral : (inside ? Tone.success : Tone.danger);
+    final c = context.tone(tone);
+    final status = d == null
+        ? 'Mencari lokasi Anda...'
+        : inside
+            ? 'Di dalam radius, ${d.round()} m dari titik lokasi'
+            : 'Di luar radius, ${(d - radius).round()} m dari batas';
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(inside ? Icons.check_circle_outline : (d == null ? Icons.my_location : Icons.location_off_outlined), color: c, size: 22),
+                const SizedBox(width: Gap.sm),
+                Expanded(child: Text(name, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+                IconButton(
+                  onPressed: refreshing ? null : onRefresh,
+                  tooltip: 'Perbarui lokasi',
+                  icon: refreshing ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.refresh),
+                ),
+              ],
+            ),
+            Text('Radius absen ${radius.round()} m', style: t.textTheme.bodyMedium),
+            const SizedBox(height: Gap.xs),
+            Text(status, style: t.textTheme.bodyMedium?.copyWith(color: c, fontWeight: FontWeight.w700)),
+            if (accuracy != null) Text('Akurasi GPS \u00b1${accuracy!.round()} m', style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+            if (note != null) ...[
+              const SizedBox(height: Gap.xs),
+              Text(note!, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FaceCard extends StatelessWidget {
+  const _FaceCard({required this.busy, required this.onEnroll});
+  final bool busy;
+  final VoidCallback onEnroll;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(Gap.lg),
+      decoration: BoxDecoration(
+        color: t.colorScheme.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+        border: Border.all(color: t.colorScheme.primary),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Daftarkan foto wajah', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: Gap.sm),
+          const Text(
+            'Foto ini menjadi acuan untuk absen. Ambil langsung dengan kamera depan, wajah terlihat jelas dan cukup cahaya. '
+            'Foto hanya bisa diambil satu kali; untuk mengganti, minta admin mereset. Foto hanya dilihat admin untuk memeriksa absen.',
+          ),
+          const SizedBox(height: Gap.md),
+          FilledButton.icon(
+            onPressed: busy ? null : onEnroll,
+            icon: const Icon(Icons.camera_alt_outlined),
+            label: const Text('Ambil foto wajah'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
         ],
       ),
