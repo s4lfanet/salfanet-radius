@@ -303,7 +303,7 @@
  --ao-elevated: #1b2940;
  --ao-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
  --ao-shadow-md: 0 4px 6px -2px rgb(0 0 0 / 0.25), 0 12px 28px -10px rgb(0 0 0 / 0.45);
- --ao-page-bg: radial-gradient(1200px 600px at 100% -10%, rgb(91 114 255 / 0.14), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgb(14 165 233 / 0.08), transparent 55%), linear-gradient(180deg, #0d1526 0%, #0b1220 100%);
+ --ao-page-bg: #0b1220;
 }
 
 .dark {
@@ -352,7 +352,7 @@
  --ao-elevated: #1b2940;
  --ao-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
  --ao-shadow-md: 0 4px 6px -2px rgb(0 0 0 / 0.25), 0 12px 28px -10px rgb(0 0 0 / 0.45);
- --ao-page-bg: radial-gradient(1200px 600px at 100% -10%, rgb(91 114 255 / 0.14), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgb(14 165 233 / 0.08), transparent 55%), linear-gradient(180deg, #0d1526 0%, #0b1220 100%);
+ --ao-page-bg: #0b1220;
 }
 
 /* ===========================================
@@ -418,7 +418,7 @@
  --ao-elevated: #ffffff;
  --ao-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(70 95 255 / 0.05);
  --ao-shadow-md: 0 4px 6px -2px rgb(15 23 42 / 0.04), 0 12px 24px -8px rgb(70 95 255 / 0.10);
- --ao-page-bg: radial-gradient(1200px 600px at 100% -10%, rgb(129 140 248 / 0.16), transparent 60%), radial-gradient(900px 500px at -10% 0%, rgb(14 165 233 / 0.10), transparent 55%), linear-gradient(180deg, #f5f7fe 0%, #f1f4fc 100%);
+ --ao-page-bg: #f1f4fc;
 }
 
 /* ============================================================
@@ -2308,16 +2308,6 @@ body {
   radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, #6366f1 16%, transparent), transparent 70%),
   radial-gradient(380px 200px at 85% 120%, color-mix(in srgb, #0ea5e9 14%, transparent), transparent 70%);
 }
-.ao-hero::after {
- content: "";
- position: absolute;
- inset: auto -10% -55% 40%;
- height: 160%;
- border-radius: 9999px;
- border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
- box-shadow: 0 0 0 28px color-mix(in srgb, var(--primary) 5%, transparent), 0 0 0 64px color-mix(in srgb, var(--primary) 3%, transparent);
- pointer-events: none;
-}
 
 /* StatCard tones: pastel in light mode, tinted navy in dark mode. */
 .ao-tone-blue    { --ao-tone: #465fff; }
@@ -2329,12 +2319,11 @@ body {
 .ao-tone-slate   { --ao-tone: #64748b; }
 
 .ao-stat {
- background-color: var(--card);
- background-image: linear-gradient(140deg, color-mix(in srgb, var(--ao-tone) 9%, var(--card)) 0%, var(--card) 70%);
+ background-color: color-mix(in srgb, var(--ao-tone) 5%, var(--card));
  border: 1px solid color-mix(in srgb, var(--ao-tone) 16%, var(--border));
 }
 .dark .ao-stat {
- background-image: linear-gradient(140deg, color-mix(in srgb, var(--ao-tone) 16%, var(--card)) 0%, var(--card) 75%);
+ background-color: color-mix(in srgb, var(--ao-tone) 9%, var(--card));
  border-color: color-mix(in srgb, var(--ao-tone) 26%, var(--border));
 }
 .ao-tone-icon {
@@ -2348,11 +2337,6 @@ body {
 }
 .ao-tone-text { color: color-mix(in srgb, var(--ao-tone) 72%, #0f172a); }
 .dark .ao-tone-text { color: color-mix(in srgb, var(--ao-tone) 70%, #ffffff); }
-.ao-tone-watermark {
- color: var(--ao-tone);
- opacity: 0.09;
-}
-.dark .ao-tone-watermark { opacity: 0.14; }
 
 /* Tables: soft header, consistent padding, hover. Opt-in via .ao-table
    and applied to the shared table components. */

@@ -32,3 +32,14 @@ Run 47582584640 (setelah PR #150): `shared_ui` dan kelima APK sukses, termasuk `
 Temuan dan perbaikan: label "Panel Admin" dan "Portal Teknisi" pada header brand mobile hampir tak terbaca di mode terang (aturan lama `.text-blue-200` di `globals.css` menggelapkannya menjadi `#2563eb` di atas latar biru). Ditambahkan aturan yang mempertahankan warna terang di dalam latar brand solid. Masalah ini sudah ada sebelum tahap 1.
 
 Belum diuji: halaman setelah login (admin, agen, teknisi, kolektor, pelanggan), karena butuh backend dan data.
+
+## Uji visual halaman admin (Chrome headless, sesi NextAuth uji, API di-mock kosong)
+- 70 halaman admin, mobile 390x844, mode terang: tanpa overflow horizontal dan tanpa error JS.
+- `/admin/pppoe/users` dan `/admin/invoices`: desktop dan mobile, mode terang dan gelap, ditinjau lewat screenshot.
+- Keterbatasan: data dikosongkan, jadi yang teruji hanya kerangka halaman, kartu statistik, filter, tabel kosong, dan empty state. Tampilan dengan data nyata, dashboard (bentuk data tidak ditiru), dan portal agen/teknisi/kolektor/pelanggan belum diuji.
+
+Temuan dan perbaikan dari tinjauan ini (`StatCard` dipakai di 13 tempat):
+- Ikon watermark besar di pojok kanan bawah kartu statistik dihapus.
+- Latar kartu statistik: gradient diganti warna solid bernuansa tipis dengan border.
+- Latar halaman (`--ao-page-bg`): tiga gradient radial/linear diganti warna solid.
+- Cincin dekoratif `.ao-hero::after` pada banner welcome dihapus.
