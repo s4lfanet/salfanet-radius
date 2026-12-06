@@ -237,27 +237,6 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
     await _patch({'action': 'claim'}, success: 'Tiket diambil');
   }
 
-  Future<void> _setStatus() async {
-    final options = _statusLabel.keys.where((s) => s != _status).toList();
-    final picked = await showModalBottomSheet<String>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final s in options) ListTile(title: Text(_statusLabel[s]!), onTap: () => Navigator.pop(ctx, s)),
-          ],
-        ),
-      ),
-    );
-    if (picked == null || !mounted) return;
-    if (picked == 'RESOLVED' || picked == 'CLOSED') {
-      final ok = await confirmAction(context, title: 'Ubah status ke ${_statusLabel[picked]}?', message: 'Pelanggan mendapat pemberitahuan.', confirmLabel: 'Ubah status');
-      if (!ok || !mounted) return;
-    }
-    await _patch({'action': 'update_status', 'status': picked}, success: 'Status diubah');
-  }
-
   Future<void> _addPhoto() async {
     if (_photos.length >= 5) return showToast(context, 'Maksimal 5 foto per pesan.');
     try {
@@ -317,11 +296,10 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                         const SizedBox(height: Gap.xs),
                         Text('${t['description']}', style: TextStyle(color: context.colors.onSurfaceVariant)),
                       ],
-                      if (!_taken || canWork) ...[
+                      if (!_taken) ...[
                         const SizedBox(height: Gap.md),
                         Wrap(spacing: Gap.sm, runSpacing: Gap.sm, children: [
                           if (!_taken) FilledButton.icon(onPressed: _claim, icon: const Icon(Icons.assignment_ind_outlined), label: const Text('Ambil tiket')),
-                          if (canWork) OutlinedButton.icon(onPressed: _setStatus, icon: const Icon(Icons.swap_horiz), label: const Text('Ubah status')),
                         ]),
                       ],
                     ],

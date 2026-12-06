@@ -216,16 +216,6 @@ export default function TechnicianDashboardPage() {
                     {t('technician.takeTask')}
                   </button>
                 )}
-                {ticket.status === 'IN_PROGRESS' && (
-                  <button
-                    onClick={() => handleAction(ticket.id, 'update_status', 'RESOLVED')}
-                    disabled={actionLoading === ticket.id}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-emerald-700 text-white text-sm font-semibold rounded-xl hover:brightness-110 transition disabled:opacity-50"
-                  >
-                    {actionLoading === ticket.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
-                    Selesaikan
-                  </button>
-                )}
                 <Link
                   href="/technician/tickets"
                   className="flex items-center gap-1.5 px-3 py-2 bg-muted text-muted-foreground text-xs font-bold rounded-xl hover:bg-accent transition"
