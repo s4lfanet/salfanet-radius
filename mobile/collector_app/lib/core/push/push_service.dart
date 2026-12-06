@@ -88,6 +88,18 @@ int _notificationId(String key) {
   return hash;
 }
 
+/// Pemberitahuan lokal: karyawan baru masuk radius lokasi absen.
+Future<void> showAttendanceAreaNotice(String place) async {
+  try {
+    await FlutterLocalNotificationsPlugin().show(
+      _notificationId('attendance-area'),
+      'Anda sudah di area absen',
+      'Anda berada dalam radius $place. Silakan absen masuk sekarang.',
+      const NotificationDetails(android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high, playSound: true, sound: _sound)),
+    );
+  } catch (_) {}
+}
+
 /// Shows unread collector notifications (the portal's bell, which is also
 /// what FCM pushes) created since polling began and not shown here yet.
 Future<void> showNewNotices(FlutterLocalNotificationsPlugin plugin) async {

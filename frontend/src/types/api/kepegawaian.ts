@@ -48,6 +48,7 @@ export interface WorkShift {
   requireGeofence: boolean;
   workLocationId: string | null;
   workLocationName: string | null;
+  workLocationRadius?: number | null;
   isActive: boolean;
   employeeCount: number;
   rosterCount: number;

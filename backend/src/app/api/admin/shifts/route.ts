@@ -11,7 +11,7 @@ export async function GET() {
     const shifts = await prisma.workShift.findMany({
       orderBy: [{ isActive: 'desc' }, { startTime: 'asc' }, { name: 'asc' }],
       include: {
-        workLocation: { select: { id: true, name: true } },
+        workLocation: { select: { id: true, name: true, radiusMeters: true } },
         _count: { select: { defaultEmployees: true, roster: true } },
       },
     });
@@ -30,6 +30,7 @@ export async function GET() {
         requireGeofence: s.requireGeofence,
         workLocationId: s.workLocationId,
         workLocationName: s.workLocation?.name || null,
+        workLocationRadius: s.workLocation?.radiusMeters ?? null,
         isActive: s.isActive,
         employeeCount: s._count.defaultEmployees,
         rosterCount: s._count.roster,
