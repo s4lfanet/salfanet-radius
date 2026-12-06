@@ -19,7 +19,7 @@ export async function GET() {
       select: { id: true, employeeType: true, technicianId: true, adminUserId: true },
     });
     const [techs, admins, breaks] = await Promise.all([
-      prisma.technician.findMany({ where: { id: { in: employees.flatMap((e) => (e.technicianId ? [e.technicianId] : [])) } }, select: { id: true, name: true, phone: true } }),
+      prisma.technician.findMany({ where: { id: { in: employees.flatMap((e) => (e.technicianId ? [e.technicianId] : [])) } }, select: { id: true, name: true, phoneNumber: true } }),
       prisma.adminUser.findMany({ where: { id: { in: employees.flatMap((e) => (e.adminUserId ? [e.adminUserId] : [])) } }, select: { id: true, name: true, phone: true } }),
       prisma.attendanceBreak.findMany({ where: { attendanceId: { in: open.map((a) => a.id) }, endedAt: null }, select: { attendanceId: true } }),
     ]);
@@ -33,7 +33,9 @@ export async function GET() {
         where: { employeeId: e.id, attendanceId: att.id },
         orderBy: { recordedAt: 'desc' },
       });
-      const acct = techs.find((t) => t.id === e.technicianId) || admins.find((a) => a.id === e.adminUserId);
+      const tech = techs.find((t) => t.id === e.technicianId);
+      const admin = admins.find((a) => a.id === e.adminUserId);
+      const acct = tech ? { name: tech.name, phone: tech.phoneNumber } : admin ? { name: admin.name, phone: admin.phone } : null;
       const ageMin = last ? Math.floor((now - last.recordedAt.getTime()) / 60000) : null;
       people.push({
         employeeId: e.id,
