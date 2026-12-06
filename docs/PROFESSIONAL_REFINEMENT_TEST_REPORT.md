@@ -43,3 +43,15 @@ Temuan dan perbaikan dari tinjauan ini (`StatCard` dipakai di 13 tempat):
 - Latar kartu statistik: gradient diganti warna solid bernuansa tipis dengan border.
 - Latar halaman (`--ao-page-bg`): tiga gradient radial/linear diganti warna solid.
 - Cincin dekoratif `.ao-hero::after` pada banner welcome dihapus.
+
+## Uji visual portal (Chrome headless, mobile 390x844, terang dan gelap)
+Sesi uji: teknisi dan kolektor lewat mock `/api/<role>/auth/session`, agen dan pelanggan lewat token uji di `localStorage`. Semua API di-mock kosong.
+
+| Portal | Halaman | Overflow horizontal | Error JS |
+|--------|---------|---------------------|----------|
+| Teknisi | 13 | 0 | 0 |
+| Kolektor | 10 | 0 | 0 |
+| Agen | 5 | 0 | 0 |
+| Pelanggan | 16 | 0 | 0 |
+
+Dashboard teknisi dan beranda kolektor ditinjau lewat screenshot. Keterbatasan sama dengan uji admin: data kosong, jadi tampilan dengan data nyata dan bentuk data dashboard (agen dan pelanggan menampilkan state error/kosong) belum teruji. Uji ini tidak menggantikan uji di perangkat nyata.
