@@ -137,7 +137,7 @@ export function ShiftTab() {
     </button>
   );
   const rule = (s: WorkShift) =>
-    `Toleransi terlambat ${s.lateGraceMinutes} mnt, pulang cepat ${s.earlyGraceMinutes} mnt. Dibuka ${s.checkInOpenMinutes} mnt sebelum shift. ${s.requirePhoto ? 'Foto wajib.' : 'Tanpa foto.'} ${s.requireGeofence ? `Radius: ${s.workLocationName || '-'}.` : 'Tanpa radius.'}`;
+    `Toleransi terlambat ${s.lateGraceMinutes} mnt, pulang cepat ${s.earlyGraceMinutes} mnt. Dibuka ${s.checkInOpenMinutes} mnt sebelum shift. ${s.requirePhoto ? 'Foto wajib.' : 'Tanpa foto.'} ${s.workLocationName ? `Radius: ${s.workLocationName}.` : 'Tanpa lokasi kerja, absen tidak dibatasi radius.'}`;
 
   return (
     <div className="space-y-4">
@@ -273,7 +273,7 @@ export function ShiftTab() {
           <input type="checkbox" className="mt-0.5 h-4 w-4" checked={form.requireGeofence} onChange={(e) => setForm((f) => ({ ...f, requireGeofence: e.target.checked }))} />
           <span>
             Absen hanya di dalam radius lokasi kerja
-            <span className="mt-0.5 block text-xs text-muted-foreground">Cocok untuk karyawan kantor. Teknisi dan kolektor biasanya tanpa radius.</span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">Radius selalu berlaku untuk semua karyawan selama shift punya lokasi kerja.</span>
           </span>
         </label>
         <div>
@@ -282,6 +282,7 @@ export function ShiftTab() {
             <option value="">Tanpa lokasi</option>
             {locations.map((l) => <option key={l.id} value={l.id}>{l.name} (radius {l.radiusMeters} m)</option>)}
           </select>
+          <p className={hintCls}>Tanpa lokasi kerja, absen tidak dibatasi radius. Pilih lokasi agar karyawan hanya bisa absen di dalam radiusnya.</p>
         </div>
       </Sheet>
     </div>

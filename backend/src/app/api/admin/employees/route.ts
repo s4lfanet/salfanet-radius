@@ -70,6 +70,8 @@ export async function GET() {
         defaultShiftId: r.defaultShiftId,
         defaultShiftName: r.defaultShift?.name || null,
         trackingEnabled: r.trackingEnabled,
+        faceRefPhoto: r.faceRefPhoto,
+        faceRefAt: r.faceRefAt,
         isActive: r.isActive,
         leftAt: r.leftAt,
         notes: r.notes,

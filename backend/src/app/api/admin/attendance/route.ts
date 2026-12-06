@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
 
     const employees = await prisma.employee.findMany({
       where: empWhere,
-      select: { id: true, employeeType: true, technicianId: true, adminUserId: true, employeeCode: true },
+      select: { id: true, employeeType: true, technicianId: true, adminUserId: true, employeeCode: true, faceRefPhoto: true },
     });
     const ids = employees.map((e) => e.id);
     const [techs, admins] = await Promise.all([
@@ -43,6 +43,7 @@ export async function GET(req: NextRequest) {
       nameOf.set(e.id, techs.find((t) => t.id === e.technicianId)?.name || admins.find((a) => a.id === e.adminUserId)?.name || '(akun dihapus)');
     }
     const typeOf = new Map(employees.map((e) => [e.id, e.employeeType]));
+    const faceOf = new Map(employees.map((e) => [e.id, e.faceRefPhoto]));
 
     const [rows, roster] = await Promise.all([
       prisma.attendance.findMany({
@@ -81,6 +82,7 @@ export async function GET(req: NextRequest) {
         workDate: toDateOnlyString(r.workDate),
         employeeName: nameOf.get(r.employeeId) || '',
         employeeType: typeOf.get(r.employeeId) || '',
+        employeeFacePhoto: faceOf.get(r.employeeId) || null,
       })),
       missing,
       summary,

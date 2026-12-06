@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
     const shift = state.assignment?.shift;
     // While on duty the phone needs the running shift's rules (selfie at check-out) and whether a break is open.
     const runningShift = state.attendance?.shiftId
-      ? await prisma.workShift.findUnique({ where: { id: state.attendance.shiftId }, select: { requirePhoto: true, requireGeofence: true, isOnCall: true } })
+      ? await prisma.workShift.findUnique({ where: { id: state.attendance.shiftId }, select: { requirePhoto: true, requireGeofence: true, isOnCall: true, workLocation: { select: { name: true, latitude: true, longitude: true, radiusMeters: true } } } })
       : null;
     const onBreak = state.phase === 'IN' && state.attendance
       ? !!(await prisma.attendanceBreak.findFirst({ where: { attendanceId: state.attendance.id, endedAt: null }, select: { id: true } }))
@@ -29,6 +29,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       success: true,
       employee: { id: employee.id, type: employee.employeeType, trackingEnabled: employee.trackingEnabled },
+      face: { enrolled: !!employee.faceRefPhoto, photo: employee.faceRefPhoto },
       phase: state.phase,
       current: state.attendance,
       currentShift: runningShift,
@@ -40,7 +41,8 @@ export async function GET(req: NextRequest) {
             start: state.assignment!.start,
             end: state.assignment!.end,
             requirePhoto: shift.requirePhoto,
-            requireGeofence: shift.requireGeofence,
+            // Setiap karyawan wajib di dalam radius bila shift punya lokasi kerja.
+            requireGeofence: !!shift.workLocation,
             isOnCall: shift.isOnCall,
             location: shift.workLocation
               ? { name: shift.workLocation.name, latitude: shift.workLocation.latitude, longitude: shift.workLocation.longitude, radiusMeters: shift.workLocation.radiusMeters }

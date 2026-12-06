@@ -113,6 +113,17 @@ const PHOTO_TYPES: Record<string, string> = {
 };
 const MAX_PHOTO = 5 * 1024 * 1024;
 
+/** Validates and stores one uploaded photo under uploads/<dir>/<yyyy-mm>/. Returns its public path. */
+async function storePhoto(file: File, dir: string): Promise<string> {
+  const ext = PHOTO_TYPES[file.type];
+  if (!ext) throw new AttendanceError(400, 'Foto harus berformat JPG, PNG, atau WebP');
+  if (file.size > MAX_PHOTO) throw new AttendanceError(400, 'Ukuran foto maksimal 5MB');
+  const month = wibDateString(new Date()).slice(0, 7);
+  const name = `${randomUUID()}${ext}`;
+  await writeFile(join(getUploadDir(dir, month), name), Buffer.from(await file.arrayBuffer()));
+  return `/uploads/${dir}/${month}/${name}`;
+}
+
 /** Reads lat/lng/accuracy/mock and the selfie from a multipart request; stores the photo. */
 export async function readPoint(req: NextRequest, requirePhoto: boolean): Promise<CapturedPoint> {
   let form: FormData;
@@ -134,15 +145,7 @@ export async function readPoint(req: NextRequest, requirePhoto: boolean): Promis
 
   let photo: string | null = null;
   const file = form.get('photo');
-  if (file && typeof file !== 'string' && file.size > 0) {
-    const ext = PHOTO_TYPES[file.type];
-    if (!ext) throw new AttendanceError(400, 'Foto harus berformat JPG, PNG, atau WebP');
-    if (file.size > MAX_PHOTO) throw new AttendanceError(400, 'Ukuran foto maksimal 5MB');
-    const month = wibDateString(new Date()).slice(0, 7);
-    const name = `${randomUUID()}${ext}`;
-    await writeFile(join(getUploadDir('attendance', month), name), Buffer.from(await file.arrayBuffer()));
-    photo = `/uploads/attendance/${month}/${name}`;
-  }
+  if (file && typeof file !== 'string' && file.size > 0) photo = await storePhoto(file, 'attendance');
   if (requirePhoto && !photo) throw new AttendanceError(422, 'Foto selfie wajib dilampirkan');
 
   return {
@@ -154,26 +157,59 @@ export async function readPoint(req: NextRequest, requirePhoto: boolean): Promis
   };
 }
 
-/** Distance to the shift's work location, flags to review, and the geofence verdict. */
+/**
+ * Distance to the shift's work location and the verdict. Every employee must be inside the
+ * radius of the shift's work location; a fake GPS is refused. A shift without a work location
+ * cannot be checked against a radius, so it is only flagged for the admin to fix.
+ */
 function judgePoint(shift: ShiftWithLocation, p: CapturedPoint) {
   const flags: string[] = [];
   let distance: number | null = null;
-  if (p.mock) flags.push('MOCK_LOCATION');
+  if (p.mock) throw new AttendanceError(422, 'Lokasi palsu terdeteksi. Matikan aplikasi lokasi palsu lalu coba lagi');
   if (p.accuracy !== null && p.accuracy > 100) flags.push('LOW_ACCURACY');
-  if (p.lat === null) flags.push('NO_LOCATION');
 
   const loc = shift.workLocation;
-  if (loc && p.lat !== null && p.lng !== null) {
-    distance = distanceMeters(p.lat, p.lng, loc.latitude, loc.longitude);
-    if (distance > loc.radiusMeters) flags.push('OUTSIDE_RADIUS');
+  if (!loc) {
+    flags.push('NO_WORK_LOCATION');
+    if (p.lat === null) flags.push('NO_LOCATION');
+    return { flags, distance };
   }
-  if (shift.requireGeofence) {
-    if (p.lat === null) throw new AttendanceError(422, 'Lokasi belum terbaca. Aktifkan GPS lalu coba lagi');
-    if (loc && distance !== null && distance > loc.radiusMeters) {
-      throw new AttendanceError(422, `Anda ${distance} m dari ${loc.name}. Batas absen ${loc.radiusMeters} m`);
-    }
+  if (p.lat === null || p.lng === null) {
+    throw new AttendanceError(422, 'Lokasi belum terbaca. Aktifkan GPS lalu coba lagi');
+  }
+  distance = distanceMeters(p.lat, p.lng, loc.latitude, loc.longitude);
+  if (distance > loc.radiusMeters) {
+    throw new AttendanceError(422, `Anda ${distance} m dari ${loc.name}. Absen hanya boleh dalam radius ${loc.radiusMeters} m`);
   }
   return { flags, distance };
+}
+
+/** One-time reference face photo, taken live in the app. Only an admin can reset it. */
+export async function enrollFace(employee: Employee, req: NextRequest, now = new Date()) {
+  if (!employee.isActive) throw new AttendanceError(403, 'Profil karyawan tidak aktif');
+  if (employee.faceRefPhoto) throw new AttendanceError(409, 'Foto wajah sudah terdaftar. Hubungi admin bila perlu diganti');
+  let form: FormData;
+  try {
+    form = await req.formData();
+  } catch {
+    throw new AttendanceError(400, 'Data tidak terbaca');
+  }
+  const file = form.get('photo');
+  if (!file || typeof file === 'string' || file.size === 0) throw new AttendanceError(422, 'Foto wajah wajib diambil dari kamera');
+  const photo = await storePhoto(file, 'face-ref');
+  // Only the first writer wins when two taps arrive together.
+  const res = await prisma.employee.updateMany({
+    where: { id: employee.id, faceRefPhoto: null },
+    data: { faceRefPhoto: photo, faceRefAt: now },
+  });
+  if (res.count === 0) throw new AttendanceError(409, 'Foto wajah sudah terdaftar');
+  return photo;
+}
+
+function requireFaceRef(employee: Employee) {
+  if (!employee.faceRefPhoto) {
+    throw new AttendanceError(422, 'Foto wajah belum didaftarkan. Daftarkan dulu di menu Absensi');
+  }
 }
 
 export async function checkIn(employee: Employee, req: NextRequest, now = new Date()) {
@@ -188,6 +224,7 @@ export async function checkIn(employee: Employee, req: NextRequest, now = new Da
   if (now < opensAt) throw new AttendanceError(409, 'Absen masuk belum dibuka untuk shift ini');
   if (now > end) throw new AttendanceError(409, 'Shift sudah berakhir. Hubungi admin untuk koreksi');
 
+  if (shift.requirePhoto) requireFaceRef(employee);
   const point = await readPoint(req, shift.requirePhoto);
   const { flags, distance } = judgePoint(shift, point);
   const lateMinutes = Math.max(0, Math.floor((now.getTime() - start.getTime()) / 60000) - shift.lateGraceMinutes);
@@ -228,6 +265,7 @@ export async function checkOut(employee: Employee, req: NextRequest, now = new D
     ? await prisma.workShift.findUnique({ where: { id: att.shiftId }, include: { workLocation: true } })
     : null;
 
+  if (shift?.requirePhoto) requireFaceRef(employee);
   const point = await readPoint(req, shift?.requirePhoto ?? false);
   const { flags, distance } = shift ? judgePoint(shift, point) : { flags: [] as string[], distance: null };
 
