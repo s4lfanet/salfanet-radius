@@ -52,6 +52,16 @@ const nextConfig: NextConfig = {
     ];
   },
   
+  // URL portal berbahasa Indonesia. Alamat lama tetap hidup (tautan WhatsApp, bookmark, push, PWA terpasang).
+  async redirects() {
+    return [
+      { source: '/technician/:path*', destination: '/teknisi/:path*', permanent: true },
+      { source: '/collector/:path*', destination: '/kolektor/:path*', permanent: true },
+      { source: '/customer/:path*', destination: '/pelanggan/:path*', permanent: true },
+      { source: '/agent/:path*', destination: '/agen/:path*', permanent: true },
+    ];
+  },
+
   // Headers for security
   async headers() {
     // CSP directives — practical policy untuk Next.js + TailwindCSS + SweetAlert2

@@ -8,13 +8,13 @@ export async function GET() {
     name: 'Agent',
     short_name: 'Agent',
     description: 'Portal Agent {name} - generate dan kelola voucher',
-    start_url: '/agent',
-    scope: '/agent',
+    start_url: '/agen',
+    scope: '/agen',
     theme_color: '#8b5cf6',
     background_color: '#0a0520',
     shortcuts: [
-      { name: 'Dashboard', url: '/agent' },
-      { name: 'Voucher', url: '/agent/voucher' },
+      { name: 'Dashboard', url: '/agen' },
+      { name: 'Voucher', url: '/agen/voucher' },
     ],
   });
 

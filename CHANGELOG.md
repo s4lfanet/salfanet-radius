@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - 6 Des 2026: URL portal berbahasa Indonesia
+
+- Alamat portal web kini berbahasa Indonesia: `/teknisi`, `/kolektor`, `/pelanggan`, dan `/agen` (sebelumnya `/technician`, `/collector`, `/customer`, `/agent`).
+- Alamat lama dialihkan otomatis (301) ke alamat baru, termasuk semua sub-halaman, jadi tautan di WhatsApp, bookmark, dan push lama tetap bisa dibuka.
+- Alamat `/api/...` tidak berubah, jadi semua APK lama tetap berfungsi. Manifest PWA memakai alamat baru; aplikasi web yang sudah dipasang di layar utama tetap terbuka lewat pengalihan.
+- Daftar Agen (Hotspot > Agen) di admin tetap di `/admin/hotspot/agent`.
+
 ## [Belum dirilis] - 6 Des 2026: Absensi radius ketat, foto wajah, Kepegawaian baru
 
 **Versi APK:** Teknisi 1.10.9, Kolektor 1.5.7.

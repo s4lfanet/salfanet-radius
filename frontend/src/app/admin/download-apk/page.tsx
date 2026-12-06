@@ -56,7 +56,7 @@ const ROLES = [
     border: 'border-cyan-500/30',
     iconBg: 'bg-cyan-500/20 text-cyan-400',
     btn: 'from-cyan-600 to-cyan-700 hover:from-cyan-500 hover:to-cyan-600',
-    pathSuffix: '/customer',
+    pathSuffix: '/pelanggan',
   },
   {
     key: 'collector',
@@ -67,7 +67,7 @@ const ROLES = [
     border: 'border-emerald-500/30',
     iconBg: 'bg-emerald-500/20 text-emerald-400',
     btn: 'from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600',
-    pathSuffix: '/collector',
+    pathSuffix: '/kolektor',
   },
   {
     key: 'technician',
@@ -78,7 +78,7 @@ const ROLES = [
     border: 'border-emerald-500/30',
     iconBg: 'bg-emerald-500/20 text-emerald-400',
     btn: 'from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600',
-    pathSuffix: '/technician',
+    pathSuffix: '/teknisi',
   },
   {
     key: 'agent',
@@ -89,7 +89,7 @@ const ROLES = [
     border: 'border-border',
     iconBg: 'bg-primary/10 text-primary',
     btn: 'from-primary to-violet-700 hover:from-primary hover:to-primary',
-    pathSuffix: '/agent',
+    pathSuffix: '/agen',
   },
   {
     key: 'collector',
@@ -100,7 +100,7 @@ const ROLES = [
     border: 'border-amber-500/30',
     iconBg: 'bg-amber-500/20 text-amber-400',
     btn: 'from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600',
-    pathSuffix: '/collector',
+    pathSuffix: '/kolektor',
   },
 ] as const;
 

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /*
  * Shared pieces for the collector portal, following
- * src/app/collector/DESIGN.md (the admin app's direction): blue #2563EB as the
+ * src/app/kolektor/DESIGN.md (the admin app's direction): blue #2563EB as the
  * one accent, 1px-bordered cards without shadows, radius 16 / 12 / pill for
  * status only, and the tinted rounded icon box as the repeated motif.
  */

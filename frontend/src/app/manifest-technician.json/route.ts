@@ -8,13 +8,13 @@ export async function GET() {
     name: 'Teknisi',
     short_name: 'Teknisi',
     description: 'Portal Teknisi {name} - manajemen tiket lapangan dan pelanggan',
-    start_url: '/technician/login',
-    scope: '/technician',
+    start_url: '/teknisi/login',
+    scope: '/teknisi',
     theme_color: '#f59e0b',
     background_color: '#0a0520',
     shortcuts: [
-      { name: 'Dashboard', url: '/technician/dashboard' },
-      { name: 'Tiket', url: '/technician/tickets' },
+      { name: 'Dashboard', url: '/teknisi/dashboard' },
+      { name: 'Tiket', url: '/teknisi/tickets' },
     ],
   });
 

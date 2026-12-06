@@ -28,7 +28,7 @@ const PORTALS = [
     label: 'Footer Pelanggan',
     desc: 'Ditampilkan di halaman login Pelanggan',
     placeholder: 'Powered by Salfa Net',
-    path: '/customer/login',
+    path: '/pelanggan/login',
   },
   {
     key: 'footerTechnician' as keyof FooterSettings,
@@ -36,7 +36,7 @@ const PORTALS = [
     label: 'Footer Teknisi',
     desc: 'Ditampilkan di halaman login Teknisi',
     placeholder: 'Powered by Salfa Net',
-    path: '/technician/login',
+    path: '/teknisi/login',
   },
   {
     key: 'footerAgent' as keyof FooterSettings,
@@ -44,7 +44,7 @@ const PORTALS = [
     label: 'Footer Agen',
     desc: 'Ditampilkan di halaman login Agen',
     placeholder: 'Powered by Salfa Net',
-    path: '/agent',
+    path: '/agen',
   },
 ];
 

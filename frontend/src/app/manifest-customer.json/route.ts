@@ -8,13 +8,13 @@ export async function GET() {
     name: 'Customer',
     short_name: 'Customer',
     description: 'Portal Pelanggan {name} - cek tagihan, paket, dan tiket',
-    start_url: '/customer',
-    scope: '/customer',
+    start_url: '/pelanggan',
+    scope: '/pelanggan',
     theme_color: '#06b6d4',
     background_color: '#03131d',
     shortcuts: [
-      { name: 'Beranda', url: '/customer' },
-      { name: 'Tagihan', url: '/customer/invoices' },
+      { name: 'Beranda', url: '/pelanggan' },
+      { name: 'Tagihan', url: '/pelanggan/invoices' },
     ],
   });
 
