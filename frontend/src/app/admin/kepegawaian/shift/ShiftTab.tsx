@@ -137,7 +137,7 @@ export function ShiftTab() {
     </button>
   );
   const rule = (s: WorkShift) =>
-    `Toleransi terlambat ${s.lateGraceMinutes} mnt, pulang cepat ${s.earlyGraceMinutes} mnt. Dibuka ${s.checkInOpenMinutes} mnt sebelum shift. ${s.requirePhoto ? 'Foto wajib.' : 'Tanpa foto.'} ${s.workLocationName ? `Radius: ${s.workLocationName}.` : 'Tanpa lokasi kerja, absen tidak dibatasi radius.'}`;
+    `Toleransi terlambat ${s.lateGraceMinutes} mnt, pulang cepat ${s.earlyGraceMinutes} mnt. Dibuka ${s.checkInOpenMinutes} mnt sebelum shift. ${s.requirePhoto ? 'Foto wajib.' : 'Tanpa foto.'} ${s.workLocationName ? `Radius: ${s.workLocationName}${s.workLocationRadius ? ` (${s.workLocationRadius} m)` : ''}.` : 'Tanpa lokasi kerja, absen tidak dibatasi radius.'}`;
 
   return (
     <div className="space-y-4">

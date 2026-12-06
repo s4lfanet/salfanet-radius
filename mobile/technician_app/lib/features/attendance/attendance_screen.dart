@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import '../../core/api/api_client.dart';
 import '../../core/location/gps.dart';
 import '../../core/location/tracking_controller.dart';
+import '../../core/push/push_service.dart' show showAttendanceAreaNotice;
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
@@ -45,6 +46,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
   String? _posNote;
   Timer? _posTimer;
   bool _reading = false;
+  bool _wasInside = false;
 
   @override
   void initState() {
@@ -91,10 +93,28 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         _pos = p;
         _posNote = p.isMocked ? 'Lokasi palsu terdeteksi. Absen akan ditolak.' : null;
       });
+      _announceArea(p);
     } on ApiException catch (e) {
       if (mounted) setState(() => _posNote = e.message);
     } finally {
       _reading = false;
+    }
+  }
+
+  /// Memberi tahu sekali saat karyawan baru masuk radius dan siap absen masuk.
+  void _announceArea(Position p) {
+    final data = _data;
+    final loc = _workLocation(data);
+    final radius = (loc?['radiusMeters'] as num?)?.toDouble();
+    if (data == null || loc == null || radius == null) return;
+    final distance = Geolocator.distanceBetween(p.latitude, p.longitude, (loc['latitude'] as num).toDouble(), (loc['longitude'] as num).toDouble());
+    final inside = distance <= radius && !p.isMocked;
+    final entered = inside && !_wasInside;
+    _wasInside = inside;
+    if (entered && '${data['phase']}' == 'READY') {
+      final place = '${loc['name']}';
+      showAttendanceAreaNotice(place);
+      if (mounted) showToast(context, 'Anda sudah di area absen ($place). Silakan absen masuk.');
     }
   }
 
