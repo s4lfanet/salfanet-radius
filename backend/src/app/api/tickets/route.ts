@@ -431,6 +431,18 @@ export async function PUT(req: NextRequest) {
           message: `${ticket.subject}${ticket.customer?.name ? `, ${ticket.customer.name}` : ''}`,
           link: '/collector/dashboard',
         });
+      } else {
+        // Handed to a technician: push (web push and FCM for the Android app) so the phone
+        // rings and the app's bell refreshes. Best effort, the assignment itself is saved.
+        try {
+          const { sendWebPushToTechnician } = await import('@/server/services/push-notification.service');
+          await sendWebPushToTechnician(String(assignedToId), {
+            title: '🎫 Tiket Ditugaskan ke Anda',
+            body: `#${ticket.ticketNumber} ${ticket.subject}${ticket.customer?.name ? ` — ${ticket.customer.name}` : ''}`,
+            url: '/technician/tickets?mine=true',
+            tag: `ticket-${ticket.id}`,
+          });
+        } catch { /* ignore */ }
       }
     }
 
