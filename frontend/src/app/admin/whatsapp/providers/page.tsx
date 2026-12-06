@@ -48,6 +48,9 @@ export default function WhatsAppProvidersPage() {
   const [qrProvider, setQrProvider] = useState<Provider | null>(null);
   const [qrImage, setQrImage] = useState<string | null>(null);
   const [qrLoading, setQrLoading] = useState(false);
+  const [qrTimedOut, setQrTimedOut] = useState(false);
+  const [qrWaitMessage, setQrWaitMessage] = useState('');
+  const qrRetryRef = useRef(0);
   const [qrConnected, setQrConnected] = useState(false);
   const [_qrPollingRef, setQrPollingRef] = useState<ReturnType<typeof setInterval> | null>(null);
   const showQrModalRef = useRef(false);
@@ -339,8 +342,11 @@ export default function WhatsAppProvidersPage() {
     setQrPollingRef(interval);
   };
 
-  const showQrCode = async (provider: Provider) => {
+  const showQrCode = async (provider: Provider, isRetry = false) => {
+    if (!isRetry) qrRetryRef.current = 0;
     showQrModalRef.current = true;
+    setQrTimedOut(false);
+    if (!isRetry) setQrWaitMessage('');
     setQrProvider(provider);
     setShowQrModal(true);
     setQrLoading(true);
@@ -354,10 +360,17 @@ export default function WhatsAppProvidersPage() {
       const response = await fetch(buildUrl(url), { credentials: 'include' });
 
       if (response.status === 202) {
-        retrying = true;
-        setTimeout(() => {
-          if (showQrModalRef.current) showQrCode(provider);
-        }, 2500);
+        const waiting = await response.json().catch(() => ({}));
+        setQrWaitMessage(typeof waiting?.message === 'string' ? waiting.message : '');
+        qrRetryRef.current += 1;
+        if (qrRetryRef.current > 20) {
+          setQrTimedOut(true);
+        } else {
+          retrying = true;
+          setTimeout(() => {
+            if (showQrModalRef.current) showQrCode(provider, true);
+          }, 2500);
+        }
       } else if (response.ok) {
         if (provider.type === 'mpwa' || provider.type === 'baileys') {
           const data = await response.json();
@@ -504,7 +517,7 @@ export default function WhatsAppProvidersPage() {
                       <span className="font-mono text-[11px] text-foreground ml-1">{provider.senderNumber}</span>
                     </div>
                   )}
-                  {providerStatuses[provider.id]?.phone && (
+                  {providerStatuses[provider.id]?.connected && providerStatuses[provider.id]?.phone && (
                     <div>
                       <span className="text-muted-foreground dark:text-muted-foreground">{t('whatsapp.connected')}:</span>
                       <span className="font-mono text-[11px] text-success dark:text-success ml-1">{providerStatuses[provider.id].phone}</span>
@@ -729,6 +742,7 @@ export default function WhatsAppProvidersPage() {
               <div className="flex flex-col items-center space-y-2 py-8">
                 <div className="w-10 h-10 border-4 border-brand-500 dark:border-brand-500 border-t-transparent rounded-full animate-spin dark:drop-" />
                 <p className="text-xs text-muted-foreground">{t('common.loading')}</p>
+                {qrWaitMessage && <p className="text-xs text-muted-foreground text-center max-w-xs">{qrWaitMessage}</p>}
               </div>
             ) : qrConnected ? (
               <div className="flex flex-col items-center space-y-3 py-6">
@@ -753,7 +767,10 @@ export default function WhatsAppProvidersPage() {
                 <ModalButton variant="primary" onClick={() => showQrCode(qrProvider!)}>{t('whatsapp.refreshQr')}</ModalButton>
               </>
             ) : (
-              <p className="text-xs text-cyber-pink py-4">{t('whatsapp.failedLoadQr')}</p>
+              <div className="py-4 space-y-1">
+                <p className="text-xs text-cyber-pink">{qrTimedOut ? t('whatsapp.qrTimeoutHint') : t('whatsapp.failedLoadQr')}</p>
+                {qrTimedOut && qrWaitMessage && <p className="text-xs text-muted-foreground">{qrWaitMessage}</p>}
+              </div>
             )}
           </ModalBody>
           <ModalFooter className="justify-center">
