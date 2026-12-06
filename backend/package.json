@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
-    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "@whiskeysockets/baileys": "^7.1.0",
     "axios": "^1.7.9",
     "bcryptjs": "^3.0.2",
     "clsx": "^2.1.1",
