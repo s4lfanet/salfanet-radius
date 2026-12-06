@@ -1471,6 +1471,7 @@
     "restartDesc": "Ini akan clear session dan siap untuk scan QR baru.",
     "yesRestart": "Ya, Restart!",
     "failedLoadQr": "Gagal memuat QR code",
+    "qrTimeoutHint": "QR belum muncul. Klik Tutup, lalu Restart Session dan buka QR Code lagi.",
     "additionalNotes": "Catatan tambahan...",
     "apiKeyPlaceholder": "API Key atau Token",
     "totalMessages": "Total Pesan",
