@@ -4,8 +4,6 @@ export const dynamic = 'force-dynamic';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
-  CheckCircle2,
-  Clock,
   Loader2,
   MapPin,
   MessageCircle,
@@ -236,26 +234,6 @@ export default function TechnicianTicketsPage() {
         {!ticket.assignedToId && !done && (
           <button onClick={() => doAction(ticket.id, 'claim')} disabled={busy} className={BTN_PRIMARY + w}>
             {spin ?? <Play className="h-4 w-4" aria-hidden="true" />} Ambil tiket
-          </button>
-        )}
-        {ticket.status === 'IN_PROGRESS' && (
-          <>
-            <button onClick={() => doAction(ticket.id, 'update_status', { status: 'RESOLVED' })} disabled={busy} className={BTN_SUCCESS + w}>
-              {spin ?? <CheckCircle2 className="h-4 w-4" aria-hidden="true" />} Tandai selesai
-            </button>
-            <button onClick={() => doAction(ticket.id, 'update_status', { status: 'WAITING_CUSTOMER' })} disabled={busy} className={BTN_OUTLINE + w}>
-              <Clock className="h-4 w-4" aria-hidden="true" /> Menunggu pelanggan
-            </button>
-          </>
-        )}
-        {ticket.status === 'WAITING_CUSTOMER' && (
-          <button onClick={() => doAction(ticket.id, 'update_status', { status: 'IN_PROGRESS' })} disabled={busy} className={BTN_PRIMARY + w}>
-            {spin ?? <Play className="h-4 w-4" aria-hidden="true" />} Lanjutkan pengerjaan
-          </button>
-        )}
-        {full && ticket.status === 'OPEN' && (
-          <button onClick={() => doAction(ticket.id, 'update_status', { status: 'CLOSED' })} disabled={busy} className={BTN_OUTLINE + w}>
-            <X className="h-4 w-4" aria-hidden="true" /> Tutup tiket
           </button>
         )}
       </>

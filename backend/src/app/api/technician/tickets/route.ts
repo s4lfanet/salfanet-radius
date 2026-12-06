@@ -164,41 +164,8 @@ export async function PATCH(req: NextRequest) {
   }
 
   if (action === 'update_status') {
-    if (ticket.assignedToId !== tech.id) {
-      return NextResponse.json({ error: 'Anda tidak ditugaskan pada tiket ini' }, { status: 403 });
-    }
-    if (!status) return NextResponse.json({ error: 'status wajib' }, { status: 400 });
-    const validStatuses = ['OPEN', 'IN_PROGRESS', 'WAITING_CUSTOMER', 'RESOLVED', 'CLOSED'];
-    if (!validStatuses.includes(status)) {
-      return NextResponse.json({ error: 'Status tidak valid' }, { status: 400 });
-    }
-    const data: Record<string, unknown> = { status };
-    if (status === 'RESOLVED') data.resolvedAt = new Date();
-    if (status === 'CLOSED') data.closedAt = new Date();
-    const updated = await prisma.ticket.update({ where: { id: ticketId }, data });
-    await prisma.ticketMessage.create({
-      data: {
-        id: crypto.randomUUID(),
-        ticketId,
-        senderType: 'SYSTEM',
-        senderName: 'System',
-        message: `Status tiket diubah menjadi ${status} oleh ${tech.name}.`,
-        isInternal: false,
-      },
-    });
-    // Notify customer if ticket is resolved/closed
-    if ((status === 'RESOLVED' || status === 'CLOSED') && ticket.customerId) {
-      try {
-        const { sendWebPushToUser } = await import('@/server/services/push-notification.service');
-        await sendWebPushToUser(ticket.customerId, {
-          title: status === 'RESOLVED' ? '✅ Tiket Diselesaikan' : '🔒 Tiket Ditutup',
-          body: `Tiket #${ticket.ticketNumber} "${ticket.subject}" telah ${status === 'RESOLVED' ? 'diselesaikan' : 'ditutup'} oleh teknisi.`,
-          url: '/customer/tickets',
-          tag: 'ticket-resolved',
-        });
-      } catch { /* ignore */ }
-    }
-    return NextResponse.json({ ticket: updated });
+    // Status tiket hanya boleh diubah admin.
+    return NextResponse.json({ error: 'Status tiket hanya dapat diubah oleh admin' }, { status: 403 });
   }
 
   if (action === 'reply') {
