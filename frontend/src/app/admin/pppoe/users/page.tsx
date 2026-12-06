@@ -663,13 +663,13 @@ export default function PppoeUsersPage() {
         }
         * { box-sizing: border-box; }
         body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11px; color: #1f2937; margin: 0; padding: 24px 24px 80px; background: #f8fafc; }
-        .sheet { background: #fff; border: 1px solid #dbe7e4; border-radius: 18px; overflow: visible; box-shadow: 0 18px 50px rgba(15, 118, 110, 0.08); max-width: 980px; margin: 0 auto; }
-        .topbar { height: 7px; background: linear-gradient(90deg, #0d9488, #14b8a6, #5eead4); }
+        .sheet { background: #fff; border: 1px solid #dbe7e4; border-radius: 18px; overflow: visible; max-width: 980px; margin: 0 auto; }
+        .topbar { height: 7px; background: #0d9488; }
         .content { padding: 24px; }
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; gap: 20px; }
         .brand-wrap { display:flex; align-items:center; gap:14px; }
         .header-right { text-align:right; padding-top: 2px; }
-        .logo-box { width: 78px; height: 78px; border-radius: 16px; background: linear-gradient(180deg, #ecfeff, #f0fdfa); border: 1px solid #c7f9f1; display:flex; align-items:center; justify-content:center; padding: 10px; }
+        .logo-box { width: 78px; height: 78px; border-radius: 16px; background: #f0fdfa; border: 1px solid #c7f9f1; display:flex; align-items:center; justify-content:center; padding: 10px; }
         .company-name { font-size: 20px; font-weight: bold; color: #0d9488; }
         .company-sub { color: #555; margin-top: 3px; font-size: 10px; line-height: 1.6; }
         .inv-title { font-size: 26px; font-weight: bold; color: #111; letter-spacing: 2px; line-height: 1.25; padding-top: 1px; }
@@ -689,7 +689,7 @@ export default function PppoeUsersPage() {
         .td-right { text-align: right; }
         .total-row td { font-weight: bold; font-size: 13px; background: #f0fdfa; border-top: 2px solid #0d9488; }
         .actions-grid { display:grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin: 18px 0 6px; }
-        .payment-card { padding: 16px; border-radius: 14px; border: 1px solid #99f6e4; background: linear-gradient(180deg, #f0fdfa, #ffffff); }
+        .payment-card { padding: 16px; border-radius: 14px; border: 1px solid #99f6e4; background: #f0fdfa; }
         .payment-card-title { font-size: 13px; font-weight: 700; color: #0f766e; margin-bottom: 6px; }
         .payment-cta { display:inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: #0d9488; color: #fff; text-decoration: none; font-size: 11px; font-weight: 700; }
         .payment-link { display:block; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #0f172a; color: #fff; text-decoration: none; font-size: 11px; line-height: 1.5; word-break: break-all; }
