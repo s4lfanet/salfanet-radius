@@ -24,7 +24,7 @@ jobs:
       - run: pnpm install --lockfile-only
       - name: Cek wa-service memuat Baileys
         run: |
-          pnpm install --frozen-lockfile --filter backend... --ignore-scripts
+          pnpm install --frozen-lockfile --filter @salfanet/backend... --ignore-scripts
           node -e "const b=require('./backend/node_modules/@whiskeysockets/baileys'); for (const k of ['makeWASocket','useMultiFileAuthState','fetchLatestWaWebVersion']) if (typeof b[k] !== 'function') { console.error('missing', k); process.exit(1) } console.log('ok')"
       - name: Commit lockfile
         run: |
