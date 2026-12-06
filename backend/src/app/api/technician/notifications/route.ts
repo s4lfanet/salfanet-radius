@@ -44,11 +44,14 @@ export async function GET(req: NextRequest) {
     priority: string;
   }> = [];
 
-  // 1. New tickets assigned to this technician
+  // 1. Tickets assigned to this technician. Admin screens store assignedToType
+  // 'TECHNICIAN' for every technician, also those who sign in with an admin account
+  // (the technician ticket list matches the same way), so accept both values: the id
+  // is unique across both tables.
   const assignedTickets = await prisma.ticket.findMany({
     where: {
       assignedToId: tech.id,
-      assignedToType: tech.type === 'admin_user' ? 'ADMIN' : 'TECHNICIAN',
+      assignedToType: { in: ['TECHNICIAN', 'ADMIN'] },
       updatedAt: { gte: sinceDate },
       status: { in: ['OPEN', 'IN_PROGRESS'] },
     },
@@ -73,6 +76,41 @@ export async function GET(req: NextRequest) {
       message: `${t.subject}${t.customerName ? ` — ${t.customerName}` : ''}`,
       link: `/technician/tickets?mine=true`,
       createdAt: t.updatedAt.toISOString(),
+      priority: t.priority || 'NORMAL',
+    });
+  }
+
+  // 1b. Tickets the admin dispatched to technicians without assigning one: sent to
+  // everyone (no target list) or to a chosen group that includes this technician. This
+  // is the same scope the technician ticket list shows, and the push for them is sent by
+  // /api/tickets/dispatch, so the bell has to count them too.
+  const dispatchedTickets = await prisma.ticket.findMany({
+    where: {
+      assignedToId: null,
+      status: 'OPEN',
+      createdAt: { gte: sinceDate },
+      OR: [{ targetTechnicianIds: null }, { targetTechnicianIds: { contains: `"${tech.id}"` } }],
+    },
+    select: {
+      id: true,
+      ticketNumber: true,
+      subject: true,
+      customerName: true,
+      priority: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 10,
+  });
+
+  for (const t of dispatchedTickets) {
+    notifications.push({
+      id: `ticket-new-${t.id}`,
+      type: 'ticket_assigned',
+      title: `Tiket Baru ${t.ticketNumber}`,
+      message: `${t.subject}${t.customerName ? ` — ${t.customerName}` : ''}`,
+      link: `/technician/tickets`,
+      createdAt: t.createdAt.toISOString(),
       priority: t.priority || 'NORMAL',
     });
   }
