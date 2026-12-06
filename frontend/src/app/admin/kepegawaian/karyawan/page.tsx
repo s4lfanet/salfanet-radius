@@ -68,6 +68,7 @@ export default function KaryawanPage() {
   }, [employees, search, typeFilter, showInactive]);
 
   const supervisorOptions = employees.filter((e) => e.isActive && e.id !== editing?.id);
+  const inactiveProfiles = employees.filter((e) => !e.isActive);
   const noCandidates = !!candidates && candidates.technicians.length === 0 && candidates.adminUsers.length === 0;
 
   const openCreate = () => {
@@ -225,6 +226,13 @@ export default function KaryawanPage() {
         </label>
       </div>
 
+      {!showInactive && inactiveProfiles.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          {inactiveProfiles.length} profil nonaktif disembunyikan.{' '}
+          <button type="button" onClick={() => setShowInactive(true)} className="font-medium text-primary hover:underline">Tampilkan</button>
+        </p>
+      )}
+
       {loading ? (
         <LoadingBlock />
       ) : filtered.length === 0 ? (
@@ -342,6 +350,17 @@ export default function KaryawanPage() {
               )}
             </select>
             {noCandidates && <p className={hintCls}>Semua akun aktif sudah punya profil. Buat akun baru di Kelola Teknisi, Kelola Kolektor, atau Admin & Role.</p>}
+            {inactiveProfiles.length > 0 && (
+              <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-foreground">
+                <p className="font-medium">Akun yang tidak ada di daftar ini?</p>
+                <p className="mt-1 text-muted-foreground">
+                  Akun yang profilnya nonaktif tidak muncul di sini: {inactiveProfiles.map((e) => e.name).join(', ')}. Aktifkan lagi lewat daftar karyawan, tidak perlu ditambah ulang.
+                </p>
+                <button type="button" onClick={() => { setShowInactive(true); setModal(false); }} className="mt-2 text-sm font-medium text-primary hover:underline">
+                  Tampilkan profil nonaktif
+                </button>
+              </div>
+            )}
           </div>
         )}
 
