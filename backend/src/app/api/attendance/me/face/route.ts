@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AttendanceError, employeeFromRequest, enrollFace } from '@/server/services/attendance.service';
+import { AttendanceError, employeeFromRequest, enrollFace, noEmployeeResponse } from '@/server/services/attendance.service';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     const employee = await employeeFromRequest(req);
     if (!employee) {
-      return NextResponse.json({ success: false, error: 'Profil karyawan belum dibuat. Hubungi admin' }, { status: 404 });
+      return await noEmployeeResponse(req);
     }
     const photo = await enrollFace(employee, req);
     return NextResponse.json({ success: true, face: { enrolled: true, photo } });

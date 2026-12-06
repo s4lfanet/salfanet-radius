@@ -1,5 +1,5 @@
 import 'server-only';
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { writeFile } from 'fs/promises';
 import { join } from 'path';
@@ -37,6 +37,21 @@ export async function employeeFromRequest(req: NextRequest) {
     return prisma.employee.findFirst({ where: { adminUserId: collector.id }, include: employeeInclude });
   }
   return null;
+}
+
+/**
+ * Response for a request with no employee profile. A signed-in account without a profile is told
+ * to ask the admin; a request without a valid session is a 401 so the app signs in again.
+ */
+export async function noEmployeeResponse(req: NextRequest) {
+  const signedIn = (await verifyTechnician(req)) || (await verifyCollector(req));
+  if (signedIn) {
+    return NextResponse.json(
+      { success: false, error: 'Akun Anda belum punya profil karyawan. Minta admin menambahkannya di Kepegawaian > Karyawan.' },
+      { status: 404 },
+    );
+  }
+  return NextResponse.json({ success: false, error: 'Sesi berakhir. Silakan masuk lagi.' }, { status: 401 });
 }
 
 type Employee = NonNullable<Awaited<ReturnType<typeof employeeFromRequest>>>;
