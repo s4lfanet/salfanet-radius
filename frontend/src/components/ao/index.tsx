@@ -126,9 +126,6 @@ export function StatCard({
 }) {
   const body = (
     <>
-      <span aria-hidden className="ao-tone-watermark pointer-events-none absolute -bottom-3 -right-2">
-        {React.cloneElement(icon, { className: 'h-20 w-20' })}
-      </span>
       <div className="relative flex items-center gap-3">
         <span className="ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10">
           {React.cloneElement(icon, { className: 'h-5 w-5' })}
