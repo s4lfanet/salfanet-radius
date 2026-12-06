@@ -62,6 +62,7 @@ let myNumber = null;
 let isConnecting = false; // Guard against duplicate connections
 let reconnectTimer = null;
 let connectStartedAt = 0;
+let lastError = null; // alasan koneksi terakhir gagal, ditampilkan di panel
 const CONNECT_STALL_MS = 45000;
 
 // Silent logger — no noise in PM2 logs except our console.log calls
@@ -124,6 +125,7 @@ async function connectToWhatsApp() {
         console.log('[WA Service] QR Code generated — awaiting scan...');
         qrCodeImage = await QRCode.toDataURL(qr);
         connectionStatus = 'qr';
+        lastError = null;
       }
 
       if (connection === 'close') {
@@ -140,6 +142,14 @@ async function connectToWhatsApp() {
         isConnecting = false;
         myNumber = null;
         qrCodeImage = null;
+        const code = lastDisconnect?.error?.output?.statusCode;
+        lastError = `${lastDisconnect?.error?.message || 'unknown'}${code ? ` (kode ${code})` : ''}`;
+
+        // Sesi rusak: mencoba ulang dengan berkas yang sama akan gagal selamanya, jadi dibuang.
+        if (code === DisconnectReason.badSession) {
+          console.log('[WA Service] Bad session — deleting auth files');
+          try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch { }
+        }
 
         if (shouldReconnect) {
           connectionStatus = 'reconnecting';
@@ -153,6 +163,7 @@ async function connectToWhatsApp() {
         console.log('[WA Service] ✅ Connected to WhatsApp!');
         connectionStatus = 'connected';
         qrCodeImage = null;
+        lastError = null;
         if (sock?.user?.id) {
           myNumber = sock.user.id.split(':')[0].split('@')[0];
           console.log('[WA Service] Phone:', myNumber);
@@ -183,6 +194,7 @@ app.get('/status', (_req, res) => {
     status: connectionStatus,
     connected: connectionStatus === 'connected',
     phone: connectionStatus === 'connected' ? myNumber : null,
+    lastError,
   });
 });
 
@@ -218,7 +230,9 @@ app.get('/qr', (_req, res) => {
   if (!qrCodeImage) {
     return res.status(400).json({
       status: 'WAITING',
-      message: 'QR Code sedang dibuat, silakan coba lagi beberapa detik.',
+      message: lastError
+        ? `QR belum siap. Koneksi ke WhatsApp gagal: ${lastError}`
+        : 'QR Code sedang dibuat, silakan coba lagi beberapa detik.',
     });
   }
 
