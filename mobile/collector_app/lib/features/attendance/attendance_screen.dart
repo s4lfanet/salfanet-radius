@@ -61,11 +61,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
   Map<String, dynamic>? _workLocation(Map<String, dynamic>? data) {
     if (data == null) return null;
     final phase = '${data['phase']}';
-    final raw = phase == 'READY'
-        ? (data['shift'] as Map?)?['location']
-        : phase == 'IN'
-            ? (data['currentShift'] as Map?)?['workLocation']
-            : null;
+    Object? raw;
+    if (phase == 'READY') {
+      final shift = data['shift'];
+      if (shift is Map) raw = shift['location'];
+    } else if (phase == 'IN') {
+      final shift = data['currentShift'];
+      if (shift is Map) raw = shift['workLocation'];
+    }
     return raw is Map ? Map<String, dynamic>.from(raw) : null;
   }
 
@@ -332,7 +335,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         label: 'Absen masuk',
         icon: Icons.login,
         busy: _busy,
-        onPressed: (!faceEnrolled && shift['requirePhoto'] == true) || outside ? null : () => _punch(true),
+        onPressed: ((!faceEnrolled && shift['requirePhoto'] == true) || outside) ? null : () => _punch(true),
       ));
       if (outside) {
         widgets.add(const SizedBox(height: Gap.sm));
@@ -341,6 +344,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
     } else if (phase == 'IN') {
       final cur = Map<String, dynamic>.from(data['current'] as Map);
       final late = (cur['lateMinutes'] as num?)?.toInt() ?? 0;
+      final runningShift = data['currentShift'];
+      final needsFace = !faceEnrolled && runningShift is Map && runningShift['requirePhoto'] == true;
       widgets.add(_Panel(
         title: onBreak ? 'Sedang istirahat' : 'Sedang bertugas',
         subtitle: '${cur['shiftName'] ?? 'Shift'}, masuk ${_clock(cur['checkInAt'])}',
@@ -362,7 +367,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
         label: 'Absen pulang',
         icon: Icons.logout,
         busy: _busy,
-        onPressed: onBreak || outside || (!faceEnrolled && (data['currentShift'] as Map?)?['requirePhoto'] == true) ? null : () => _punch(false),
+        onPressed: (onBreak || outside || needsFace) ? null : () => _punch(false),
       ));
       if (onBreak) {
         widgets.add(const SizedBox(height: Gap.sm));
