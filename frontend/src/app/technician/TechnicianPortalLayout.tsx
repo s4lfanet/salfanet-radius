@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Ticket, Wifi, WifiOff, UserPlus, LogOut, Menu, X, Wrench, Phone, Loader2, ChevronRight, User, Bell, Cpu, Clock, Unplug, AlertCircle } from 'lucide-react';
+import { LayoutDashboard, Ticket, Wifi, WifiOff, UserPlus, LogOut, Menu, X, Wrench, Phone, Loader2, ChevronRight, User, Bell, Cpu, Clock, Unplug, AlertCircle, CalendarCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { onUnauthorized, apiAdmin } from '@/lib/api/client';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -39,6 +39,11 @@ const MENU_ITEMS: MenuItem[] = [
     titleKey: 'techPortal.dashboard',
     icon: <LayoutDashboard className="w-4 h-4" />,
     href: '/technician/dashboard',
+  },
+  {
+    titleKey: 'techPortal.attendance',
+    icon: <CalendarCheck className="w-4 h-4" />,
+    href: '/technician/attendance',
   },
   {
     titleKey: 'techPortal.tickets',

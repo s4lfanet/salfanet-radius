@@ -13,6 +13,7 @@ import {
   History,
   Inbox,
   Unplug,
+  CalendarCheck,
   LogOut,
   Menu,
   X,
@@ -48,6 +49,7 @@ const PRIMARY: Item[] = [
   { title: 'Pelanggan Isolir', short: 'Isolir', icon: UserX, href: '/collector/isolir' },
 ];
 const SECONDARY: Item[] = [
+  { title: 'Absensi', icon: CalendarCheck, href: '/collector/attendance' },
   { title: 'Setoran Saya', icon: Wallet, href: '/collector/settlements' },
   { title: 'Koleksi Saya', icon: History, href: '/collector/my-collections' },
   { title: 'Bukti Transfer', icon: Inbox, href: '/collector/proofs' },
