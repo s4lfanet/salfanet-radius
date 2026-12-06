@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Clock } from 'lucide-react';
+import { PageHeader } from '@/components/kepegawaian/ui';
 import { ShiftTab } from './ShiftTab';
 import { LocationTab } from './LocationTab';
 import { RosterTab } from './RosterTab';
@@ -18,24 +18,17 @@ export default function ShiftPage() {
   const [tab, setTab] = useState<TabId>('shift');
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Clock className="h-5 w-5" /></span> Shift &amp; Jadwal
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-          Atur jam kerja, siapa memakai shift apa pada tanggal berapa, dan titik lokasi untuk absen.
-        </p>
-      </div>
+    <div className="space-y-5">
+      <PageHeader title="Shift & jadwal" description="Atur jam kerja, siapa memakai shift apa pada tanggal berapa, dan titik lokasi untuk absen." />
 
-      <div role="tablist" className="flex gap-1 border-b border-border">
+      <div role="tablist" className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`px-4 py-2 text-sm font-medium -mb-px border-b-2 transition-colors ${tab === t.id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+            className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors ${tab === t.id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
           >
             {t.label}
           </button>

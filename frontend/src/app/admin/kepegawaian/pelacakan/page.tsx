@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { LocateFixed, MapPinned, RefreshCw, Loader2, BatteryLow, Coffee, WifiOff, Wifi } from 'lucide-react';
+import { LocateFixed, RefreshCw, Loader2, BatteryLow } from 'lucide-react';
 import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery } from '@/lib/api/hooks';
+import { PageHeader, Panel, StatusPill, StatStrip, EmptyState, btnIcon, inputCls } from '@/components/kepegawaian/ui';
 import {
   EMPLOYEE_TYPE_LABEL,
   type EmployeeListResponse,
@@ -24,12 +25,10 @@ const todayWib = () => new Date(Date.now() + WIB_MS).toISOString().slice(0, 10);
 const hhmm = (iso: string) => new Date(new Date(iso).getTime() + WIB_MS).toISOString().slice(11, 16);
 
 const STATUS_UI = {
-  ONLINE: { label: 'Online', cls: 'text-emerald-600', Icon: Wifi },
-  OFFLINE: { label: 'Tidak ada sinyal', cls: 'text-muted-foreground', Icon: WifiOff },
-  BREAK: { label: 'Istirahat', cls: 'text-amber-600', Icon: Coffee },
+  ONLINE: { label: 'Online', tone: 'good' },
+  OFFLINE: { label: 'Tanpa sinyal', tone: 'neutral' },
+  BREAK: { label: 'Istirahat', tone: 'warn' },
 } as const;
-
-const inputCls = 'px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-foreground';
 
 export default function PelacakanPage() {
   const { data, isLoading: loading, error: loadError, refetch, isFetching } = useApiQuery<{ people: LivePerson[]; staleMinutes: number }>(
@@ -83,79 +82,83 @@ export default function PelacakanPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><MapPinned className="h-5 w-5" /></span> Pelacakan
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Posisi teknisi dan kolektor yang sedang bertugas. Hanya selama shift, dengan persetujuan karyawan, dan berhenti saat istirahat.</p>
-        </div>
-        <button onClick={() => refetch()} aria-label="Muat ulang" className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md flex items-center gap-1.5 self-start">
-          <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
-        </button>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Pelacakan"
+        description="Posisi teknisi dan kolektor yang sedang bertugas. Hanya selama shift, dengan persetujuan karyawan, dan berhenti saat istirahat."
+        actions={
+          <button onClick={() => refetch()} aria-label="Muat ulang" className={btnIcon}>
+            <RefreshCw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+          </button>
+        }
+      />
       <LoadError error={loadError} onRetry={() => refetch()} />
 
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 font-semibold">{counts.online} online</span>
-        <span className="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 font-semibold">{counts.brk} istirahat</span>
-        <span className="px-2.5 py-1 rounded-full bg-muted text-muted-foreground font-semibold">{counts.off} tanpa sinyal</span>
-        <span className={`px-2.5 py-1 rounded-full font-semibold flex items-center gap-1 ${me ? 'bg-blue-500/10 text-blue-600' : 'bg-muted text-muted-foreground'}`}>
-          <LocateFixed className="w-3.5 h-3.5" />{me ? 'Lokasi saya aktif' : meError || 'Mencari lokasi saya...'}
-        </span>
-        <span className="ml-auto flex flex-wrap items-center gap-2">
-          <select value={histEmployee} onChange={(e) => { setHistEmployee(e.target.value); setSelected(null); }} aria-label="Riwayat rute karyawan" className={inputCls}>
-            <option value="">Rute riwayat...</option>
-            {trackable.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
-          </select>
-          {histEmployee && <input type="date" value={histDate} max={todayWib()} onChange={(e) => setHistDate(e.target.value)} aria-label="Tanggal rute" className={inputCls} />}
-        </span>
+      <StatStrip
+        items={[
+          { label: 'Online', value: counts.online, tone: 'good' },
+          { label: 'Istirahat', value: counts.brk, tone: 'warn' },
+          { label: 'Tanpa sinyal', value: counts.off, tone: 'neutral' },
+          { label: 'Lokasi saya', value: <span className="flex items-center gap-1.5 text-sm font-medium"><LocateFixed className="h-4 w-4 text-muted-foreground" />{me ? 'Aktif' : meError || 'Mencari...'}</span> },
+        ]}
+      />
+
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
+        <select value={histEmployee} onChange={(e) => { setHistEmployee(e.target.value); setSelected(null); }} aria-label="Riwayat rute karyawan" className={`${inputCls} sm:w-60`}>
+          <option value="">Lihat rute riwayat</option>
+          {trackable.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+        </select>
+        {histEmployee && <input type="date" value={histDate} max={todayWib()} onChange={(e) => setHistDate(e.target.value)} aria-label="Tanggal rute" className={`${inputCls} sm:w-44`} />}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-card border border-border rounded-2xl overflow-hidden h-[420px] lg:h-[560px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <Panel className="h-[380px] overflow-hidden lg:h-[580px]">
           <TrackingMap me={me} people={people} selectedId={selected} trail={trailPoints} onSelect={pickPerson} />
-        </div>
+        </Panel>
 
-        <div className="bg-card border border-border rounded-2xl p-3 space-y-2 max-h-[560px] overflow-y-auto">
-          <h2 className="text-sm font-semibold text-foreground px-1">Sedang bertugas ({people.length})</h2>
-          {loading ? (
-            <div className="flex justify-center py-8"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div>
-          ) : people.length === 0 ? (
-            <p className="text-xs text-muted-foreground px-1 py-6 text-center">Belum ada karyawan yang absen masuk dengan pelacakan aktif.</p>
-          ) : (
-            people.map((p) => {
-              const ui = STATUS_UI[p.status];
-              const lowBattery = p.position?.battery !== null && p.position?.battery !== undefined && p.position.battery <= 15;
-              return (
-                <button
-                  key={p.employeeId}
-                  onClick={() => pickPerson(p.employeeId)}
-                  className={`w-full text-left p-2.5 rounded-xl border transition-colors ${selected === p.employeeId ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/50'}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-medium text-foreground truncate">{p.name}</span>
-                    <span className={`flex items-center gap-1 text-[11px] font-semibold shrink-0 ${ui.cls}`}><ui.Icon className="w-3.5 h-3.5" />{ui.label}</span>
-                  </div>
-                  <div className="text-[11px] text-muted-foreground mt-0.5">
-                    {EMPLOYEE_TYPE_LABEL[p.employeeType]}{p.shiftName ? ` · ${p.shiftName}` : ''}{p.checkInAt ? ` · masuk ${hhmm(p.checkInAt)}` : ''}
-                  </div>
-                  <div className="text-[11px] text-muted-foreground flex items-center gap-2 mt-0.5">
-                    {p.lastSeenMinutes === null ? 'Belum ada titik lokasi' : `Terakhir ${p.lastSeenMinutes} menit lalu`}
-                    {lowBattery && <span className="flex items-center gap-0.5 text-red-600"><BatteryLow className="w-3.5 h-3.5" />{p.position!.battery}%</span>}
-                    {p.position?.flag && <span className="px-1.5 rounded bg-violet-500/10 text-violet-600">{p.position.flag === 'MOCK' ? 'lokasi palsu' : 'loncatan'}</span>}
-                  </div>
-                </button>
-              );
-            })
-          )}
+        <Panel title={`Sedang bertugas (${people.length})`} className="flex max-h-[580px] flex-col overflow-hidden">
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            {loading ? (
+              <div className="flex justify-center py-10"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>
+            ) : people.length === 0 ? (
+              <EmptyState title="Belum ada yang bertugas" hint="Karyawan muncul di sini setelah absen masuk dengan pelacakan aktif." />
+            ) : (
+              <ul className="divide-y divide-border">
+                {people.map((p) => {
+                  const ui = STATUS_UI[p.status];
+                  const lowBattery = p.position?.battery !== null && p.position?.battery !== undefined && p.position.battery <= 15;
+                  return (
+                    <li key={p.employeeId}>
+                      <button
+                        onClick={() => pickPerson(p.employeeId)}
+                        aria-pressed={selected === p.employeeId}
+                        className={`w-full px-4 py-3 text-left transition-colors ${selected === p.employeeId ? 'bg-primary/5' : 'hover:bg-muted/50'}`}
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="truncate text-sm font-medium text-foreground">{p.name}</span>
+                          <StatusPill tone={ui.tone}>{ui.label}</StatusPill>
+                        </div>
+                        <div className="mt-0.5 text-xs text-muted-foreground">
+                          {EMPLOYEE_TYPE_LABEL[p.employeeType]}{p.shiftName ? ` · ${p.shiftName}` : ''}{p.checkInAt ? ` · masuk ${hhmm(p.checkInAt)}` : ''}
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                          <span>{p.lastSeenMinutes === null ? 'Belum ada titik lokasi' : `Terakhir ${p.lastSeenMinutes} menit lalu`}</span>
+                          {lowBattery && <span className="flex items-center gap-1 text-red-700 dark:text-red-400"><BatteryLow className="h-3.5 w-3.5" />Baterai {p.position!.battery}%</span>}
+                          {p.position?.flag && <span className="text-violet-700 dark:text-violet-400">{p.position.flag === 'MOCK' ? 'Lokasi palsu' : 'Loncatan'}</span>}
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
           {trailPath && (
-            <p className="text-[11px] text-muted-foreground px-1 pt-1">
+            <p className="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
               {trailLoading ? 'Memuat rute...' : trailPoints.length === 0 ? 'Tidak ada titik rute pada shift ini.' : `${trailPoints.length} titik rute. Titik ungu bertanda untuk ditinjau.`}
             </p>
           )}
-        </div>
+        </Panel>
       </div>
     </div>
   );

@@ -1,14 +1,14 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { FileText, Download, Loader2 } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery } from '@/lib/api/hooks';
+import { PageHeader, Panel, EmptyState, LoadingBlock, KV, btnPrimary, inputCls } from '@/components/kepegawaian/ui';
 import { EMPLOYEE_TYPE_LABEL, type AttendanceReportResponse, type EmployeeType } from '@/types/api/kepegawaian';
 
 const currentMonth = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 7);
 const hours = (m: number) => (m ? `${Math.floor(m / 60)}j ${m % 60}m` : '-');
-const inputCls = 'px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground';
 
 /** Quote a CSV cell and neutralise spreadsheet formulas. */
 const cell = (v: string | number) => {
@@ -39,70 +39,94 @@ export default function LaporanAbsensiPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><FileText className="h-5 w-5" /></span> Laporan Absensi
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Rekap kehadiran per karyawan dalam satu bulan: hadir, terlambat, izin, sakit, alpa.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className={inputCls} aria-label="Bulan" />
-          <select value={type} onChange={(e) => setType(e.target.value as '' | EmployeeType)} className={inputCls} aria-label="Jenis karyawan">
-            <option value="">Semua jenis</option>
-            {(Object.keys(EMPLOYEE_TYPE_LABEL) as EmployeeType[]).map((t) => <option key={t} value={t}>{EMPLOYEE_TYPE_LABEL[t]}</option>)}
-          </select>
-          <button onClick={exportCsv} disabled={!rows.length} className="ao-gradient-primary inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold text-white disabled:opacity-50">
-            <Download className="w-4 h-4" /> Unduh CSV
+    <div className="space-y-5">
+      <PageHeader
+        title="Laporan absensi"
+        description="Rekap kehadiran per karyawan dalam satu bulan: hadir, terlambat, izin, sakit, alpa."
+        actions={
+          <button onClick={exportCsv} disabled={!rows.length} className={btnPrimary}>
+            <Download className="h-4 w-4" /> Unduh CSV
           </button>
-        </div>
+        }
+      />
+
+      <div className="grid grid-cols-2 gap-2 sm:flex">
+        <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} className={`${inputCls} sm:w-44`} aria-label="Bulan" />
+        <select value={type} onChange={(e) => setType(e.target.value as '' | EmployeeType)} className={`${inputCls} sm:w-44`} aria-label="Jenis karyawan">
+          <option value="">Semua jenis</option>
+          {(Object.keys(EMPLOYEE_TYPE_LABEL) as EmployeeType[]).map((t) => <option key={t} value={t}>{EMPLOYEE_TYPE_LABEL[t]}</option>)}
+        </select>
       </div>
 
       <LoadError error={loadError} onRetry={() => refetch()} />
 
-      <div className="bg-card border border-border rounded-xl overflow-x-auto">
-        {isLoading ? (
-          <div className="p-10 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-muted-foreground" /></div>
-        ) : rows.length === 0 ? (
-          <p className="p-10 text-center text-sm text-muted-foreground">Belum ada data absensi atau jadwal pada bulan ini.</p>
-        ) : (
-          <table className="ao-table w-full text-sm">
-            <thead>
-              <tr className="text-left text-xs text-muted-foreground">
-                <th className="px-3 py-2">Nama</th>
-                <th className="px-3 py-2 hidden sm:table-cell">Jenis</th>
-                <th className="px-3 py-2 text-right">Jadwal</th>
-                <th className="px-3 py-2 text-right">Hadir</th>
-                <th className="px-3 py-2 text-right">Telat</th>
-                <th className="px-3 py-2 text-right hidden md:table-cell">Izin</th>
-                <th className="px-3 py-2 text-right hidden md:table-cell">Sakit</th>
-                <th className="px-3 py-2 text-right">Alpa</th>
-                <th className="px-3 py-2 text-right">Belum tercatat</th>
-                <th className="px-3 py-2 text-right hidden sm:table-cell">Jam kerja</th>
-                <th className="px-3 py-2 text-right hidden md:table-cell">Ditandai</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.employeeId} className="border-t border-border">
-                  <td className="px-3 py-2 font-medium text-foreground">{r.employeeName}</td>
-                  <td className="px-3 py-2 hidden sm:table-cell text-muted-foreground">{EMPLOYEE_TYPE_LABEL[r.employeeType]}</td>
-                  <td className="px-3 py-2 text-right">{r.scheduledDays}</td>
-                  <td className="px-3 py-2 text-right text-emerald-600">{r.present}</td>
-                  <td className="px-3 py-2 text-right text-amber-600">{r.late ? `${r.late} (${r.lateMinutes}m)` : '-'}</td>
-                  <td className="px-3 py-2 text-right hidden md:table-cell">{r.leave || '-'}</td>
-                  <td className="px-3 py-2 text-right hidden md:table-cell">{r.sick || '-'}</td>
-                  <td className="px-3 py-2 text-right text-red-600">{r.absent || '-'}</td>
-                  <td className="px-3 py-2 text-right">{r.unrecorded || '-'}</td>
-                  <td className="px-3 py-2 text-right hidden sm:table-cell">{hours(r.workMinutes)}</td>
-                  <td className="px-3 py-2 text-right hidden md:table-cell">{r.flagged || '-'}</td>
+      {isLoading ? (
+        <LoadingBlock />
+      ) : rows.length === 0 ? (
+        <Panel><EmptyState title="Belum ada data" hint="Tidak ada absensi atau jadwal pada bulan ini." /></Panel>
+      ) : (
+        <>
+          <Panel className="hidden overflow-x-auto md:block">
+            <table className="ao-table w-full text-sm">
+              <thead>
+                <tr className="text-left">
+                  <th className="px-4 py-2.5">Karyawan</th>
+                  <th className="px-4 py-2.5 text-right">Jadwal</th>
+                  <th className="px-4 py-2.5 text-right">Hadir</th>
+                  <th className="px-4 py-2.5 text-right">Telat</th>
+                  <th className="px-4 py-2.5 text-right">Izin</th>
+                  <th className="px-4 py-2.5 text-right">Sakit</th>
+                  <th className="px-4 py-2.5 text-right">Alpa</th>
+                  <th className="px-4 py-2.5 text-right">Belum tercatat</th>
+                  <th className="px-4 py-2.5 text-right">Jam kerja</th>
+                  <th className="px-4 py-2.5 text-right">Ditandai</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+              </thead>
+              <tbody className="divide-y divide-border tabular-nums">
+                {rows.map((r) => (
+                  <tr key={r.employeeId}>
+                    <td className="px-4 py-3">
+                      <div className="font-medium text-foreground">{r.employeeName}</div>
+                      <div className="text-xs text-muted-foreground">{EMPLOYEE_TYPE_LABEL[r.employeeType]}</div>
+                    </td>
+                    <td className="px-4 py-3 text-right">{r.scheduledDays}</td>
+                    <td className="px-4 py-3 text-right">{r.present}</td>
+                    <td className="px-4 py-3 text-right">{r.late ? `${r.late} (${r.lateMinutes}m)` : '-'}</td>
+                    <td className="px-4 py-3 text-right">{r.leave || '-'}</td>
+                    <td className="px-4 py-3 text-right">{r.sick || '-'}</td>
+                    <td className={`px-4 py-3 text-right ${r.absent ? 'font-medium text-red-700 dark:text-red-400' : ''}`}>{r.absent || '-'}</td>
+                    <td className="px-4 py-3 text-right">{r.unrecorded || '-'}</td>
+                    <td className="px-4 py-3 text-right">{hours(r.workMinutes)}</td>
+                    <td className="px-4 py-3 text-right">{r.flagged || '-'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
+
+          <ul className="space-y-2 md:hidden">
+            {rows.map((r) => (
+              <li key={r.employeeId} className="rounded-xl border border-border bg-card p-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <div className="min-w-0 truncate font-medium text-foreground">{r.employeeName}</div>
+                  <div className="shrink-0 text-xs text-muted-foreground">{EMPLOYEE_TYPE_LABEL[r.employeeType]}</div>
+                </div>
+                <dl className="mt-3 grid grid-cols-3 gap-x-3 gap-y-3 tabular-nums">
+                  <KV label="Jadwal">{r.scheduledDays}</KV>
+                  <KV label="Hadir">{r.present}</KV>
+                  <KV label="Telat">{r.late ? `${r.late} (${r.lateMinutes}m)` : '-'}</KV>
+                  <KV label="Izin">{r.leave || '-'}</KV>
+                  <KV label="Sakit">{r.sick || '-'}</KV>
+                  <KV label="Alpa">{r.absent || '-'}</KV>
+                  <KV label="Belum tercatat">{r.unrecorded || '-'}</KV>
+                  <KV label="Jam kerja">{hours(r.workMinutes)}</KV>
+                  <KV label="Ditandai">{r.flagged || '-'}</KV>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

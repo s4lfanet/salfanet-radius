@@ -1,13 +1,14 @@
 'use client';
 
 import { Fragment, useState } from 'react';
-import { Wallet, RefreshCw, Loader2, Plus, X, ChevronDown, ChevronRight, Download, Trash2, Calculator, Lock } from 'lucide-react';
+import { RefreshCw, Plus, ChevronDown, ChevronRight, Download, Trash2, Calculator, Lock, ArrowLeft } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
 import { LoadError } from '@/components/kepegawaian/LoadError';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
+import { PageHeader, Panel, Sheet, StatusPill, EmptyState, LoadingBlock, KV, btnPrimary, btnSecondary, btnIcon, inputCls, labelCls, hintCls } from '@/components/kepegawaian/ui';
 import {
   EMPLOYEE_TYPE_LABEL,
   PAYROLL_STATUS_LABEL,
@@ -21,9 +22,7 @@ const rp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
 const monthLabel = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const thisMonth = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 7);
 
-const STATUS_TONE = { DRAFT: 'bg-amber-500/10 text-amber-600', APPROVED: 'bg-sky-500/10 text-sky-600', PAID: 'bg-emerald-500/10 text-emerald-600' } as const;
-const inputCls = 'w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground';
-const labelCls = 'text-xs font-semibold text-muted-foreground mb-1 block';
+const STATUS_TONE = { DRAFT: 'warn', APPROVED: 'info', PAID: 'good' } as const;
 const json = { 'Content-Type': 'application/json' };
 
 const PROFILE_FIELDS: { key: keyof SalaryProfileRow; label: string }[] = [
@@ -120,168 +119,270 @@ export default function GajiPage() {
   };
 
   const tabBtn = (id: 'periode' | 'komponen', label: string) => (
-    <button key={id} onClick={() => setTab(id)} className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${tab === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground'}`}>{label}</button>
+    <button
+      key={id}
+      role="tab"
+      aria-selected={tab === id}
+      onClick={() => setTab(id)}
+      className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${tab === id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+    >
+      {label}
+    </button>
+  );
+
+  const lineAmount = (l: { kind: string; amount: number }) => (
+    <span className={`tabular-nums ${l.kind === 'EARNING' ? 'text-foreground' : 'text-red-700 dark:text-red-400'}`}>{l.kind === 'EARNING' ? '+' : '−'} {rp(l.amount)}</span>
+  );
+
+  const slipLines = (s: PayslipRow) => (
+    <div className="space-y-2">
+      {s.lines.map((l) => (
+        <div key={l.id} className="flex items-center justify-between gap-3 text-sm">
+          <span className="min-w-0 text-foreground">{l.label}{l.code === 'MANUAL' && <span className="ml-1 text-muted-foreground">(manual)</span>}</span>
+          <span className="flex shrink-0 items-center gap-2">
+            {lineAmount(l)}
+            {canManage && detail?.status === 'DRAFT' && l.code === 'MANUAL' && (
+              <button onClick={() => removeLine(s.id, l.id)} aria-label="Hapus baris" className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+            )}
+          </span>
+        </div>
+      ))}
+      {s.lines.length === 0 && <p className="text-sm text-muted-foreground">Tidak ada baris. Komponen gaji karyawan ini masih 0.</p>}
+      {canManage && detail?.status === 'DRAFT' && (
+        <button onClick={() => setLineFor(s)} className="flex items-center gap-1 pt-1 text-sm font-medium text-primary"><Plus className="h-4 w-4" /> Tambah baris manual</button>
+      )}
+    </div>
   );
 
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Wallet className="h-5 w-5" /></span> Gaji
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Hitung gaji bulanan dari komponen tetap dan absensi. Pajak dan BPJS diisi manual lewat baris tambahan.</p>
-        </div>
-        <button onClick={refresh} aria-label="Muat ulang" className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md flex items-center gap-1.5">
-          <RefreshCw className="w-3.5 h-3.5" />
-        </button>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Gaji"
+        description="Hitung gaji bulanan dari komponen tetap dan absensi. Pajak dan BPJS diisi manual lewat baris tambahan."
+        actions={<button onClick={refresh} aria-label="Muat ulang" className={btnIcon}><RefreshCw className="h-4 w-4" /></button>}
+      />
       <LoadError error={loadError} onRetry={() => refetch()} />
 
-      <div className="flex border-b border-border">{tabBtn('periode', 'Periode gaji')}{tabBtn('komponen', 'Komponen gaji')}</div>
+      <div role="tablist" className="flex gap-1 border-b border-border">{tabBtn('periode', 'Periode gaji')}{tabBtn('komponen', 'Komponen gaji')}</div>
 
       {tab === 'periode' && !openId && (
         <>
           {canManage && (
-            <div className="flex items-center gap-2">
-              <input type="month" value={newMonth} onChange={(e) => setNewMonth(e.target.value)} aria-label="Bulan periode" className="px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground" />
-              <button onClick={createPeriod} disabled={busy || !newMonth} className="h-9 px-3 ao-gradient-primary text-white text-xs font-medium rounded-xl flex items-center gap-1.5 disabled:opacity-60"><Plus className="w-3.5 h-3.5" /> Buat periode</button>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <input type="month" value={newMonth} onChange={(e) => setNewMonth(e.target.value)} aria-label="Bulan periode" className={`${inputCls} sm:w-48`} />
+              <button onClick={createPeriod} disabled={busy || !newMonth} className={btnPrimary}><Plus className="h-4 w-4" /> Buat periode</button>
             </div>
           )}
-          {pLoading ? <div className="flex justify-center py-10"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div> : (
-            <div className="bg-card border border-border rounded-2xl overflow-x-auto">
-              <table className="ao-table w-full text-sm">
-                <thead><tr className="text-left text-xs text-muted-foreground"><th className="px-3 py-2.5">Bulan</th><th className="px-3 py-2.5">Status</th><th className="px-3 py-2.5">Slip</th><th className="px-3 py-2.5 text-right">Total bersih</th></tr></thead>
-                <tbody>
-                  {periods.length === 0 && <tr><td colSpan={4} className="px-3 py-10 text-center text-muted-foreground">Belum ada periode gaji. Isi komponen gaji dulu, lalu buat periode.</td></tr>}
-                  {periods.map((p) => (
-                    <tr key={p.id} onClick={() => { setOpenId(p.id); setExpanded(null); }} className="border-t border-border cursor-pointer hover:bg-muted/40">
-                      <td className="px-3 py-2.5 font-medium text-foreground">{monthLabel(p.month)}</td>
-                      <td className="px-3 py-2.5"><span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${STATUS_TONE[p.status]}`}>{PAYROLL_STATUS_LABEL[p.status]}</span></td>
-                      <td className="px-3 py-2.5">{p.payslipCount}</td>
-                      <td className="px-3 py-2.5 text-right whitespace-nowrap">{rp(p.totalNet)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          {pLoading ? (
+            <LoadingBlock />
+          ) : periods.length === 0 ? (
+            <Panel><EmptyState title="Belum ada periode gaji" hint="Isi komponen gaji dulu, lalu buat periode." /></Panel>
+          ) : (
+            <>
+              <Panel className="hidden overflow-x-auto md:block">
+                <table className="ao-table w-full text-sm">
+                  <thead><tr className="text-left"><th className="px-4 py-2.5">Bulan</th><th className="px-4 py-2.5">Status</th><th className="px-4 py-2.5 text-right">Slip</th><th className="px-4 py-2.5 text-right">Total bersih</th><th className="w-10 px-3 py-2.5" /></tr></thead>
+                  <tbody className="divide-y divide-border">
+                    {periods.map((p) => (
+                      <tr key={p.id} onClick={() => { setOpenId(p.id); setExpanded(null); }} className="cursor-pointer">
+                        <td className="px-4 py-3 font-medium text-foreground">{monthLabel(p.month)}</td>
+                        <td className="px-4 py-3"><StatusPill tone={STATUS_TONE[p.status]}>{PAYROLL_STATUS_LABEL[p.status]}</StatusPill></td>
+                        <td className="px-4 py-3 text-right tabular-nums">{p.payslipCount}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{rp(p.totalNet)}</td>
+                        <td className="px-3 py-3 text-muted-foreground"><ChevronRight className="h-4 w-4" /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Panel>
+              <ul className="space-y-2 md:hidden">
+                {periods.map((p) => (
+                  <li key={p.id}>
+                    <button onClick={() => { setOpenId(p.id); setExpanded(null); }} className="w-full rounded-xl border border-border bg-card p-4 text-left">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="font-medium text-foreground">{monthLabel(p.month)}</div>
+                        <StatusPill tone={STATUS_TONE[p.status]}>{PAYROLL_STATUS_LABEL[p.status]}</StatusPill>
+                      </div>
+                      <dl className="mt-3 grid grid-cols-2 gap-x-4 tabular-nums">
+                        <KV label="Slip">{p.payslipCount}</KV>
+                        <KV label="Total bersih">{rp(p.totalNet)}</KV>
+                      </dl>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </>
       )}
 
       {tab === 'periode' && openId && (
         <div className="space-y-4">
-          <button onClick={() => setOpenId(null)} className="text-xs text-primary">← Semua periode</button>
-          {dLoading || !detail ? <div className="flex justify-center py-10"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div> : (
+          <button onClick={() => setOpenId(null)} className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Semua periode</button>
+          {dLoading || !detail ? (
+            <LoadingBlock />
+          ) : (
             <>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold text-foreground mr-2">{monthLabel(detail.month)}</h2>
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${STATUS_TONE[detail.status]}`}>{PAYROLL_STATUS_LABEL[detail.status]}</span>
-                {detail.status !== 'DRAFT' && <Lock className="w-3.5 h-3.5 text-muted-foreground" aria-label="Terkunci" />}
-                <span className="ml-auto flex flex-wrap gap-2">
-                  {detail.payslips.length > 0 && <button onClick={() => downloadCsv(detail)} className="h-8 px-3 bg-muted text-foreground text-xs font-medium rounded-md flex items-center gap-1.5"><Download className="w-3.5 h-3.5" /> CSV</button>}
-                  {canManage && detail.status === 'DRAFT' && <button onClick={() => generate(detail.id)} disabled={busy} className="h-8 px-3 bg-muted text-foreground text-xs font-medium rounded-md flex items-center gap-1.5 disabled:opacity-60"><Calculator className="w-3.5 h-3.5" /> {detail.payslips.length ? 'Hitung ulang' : 'Hitung gaji'}</button>}
-                  {canApprove && detail.status === 'DRAFT' && detail.payslips.length > 0 && <button onClick={() => approve(detail)} disabled={busy} className="h-8 px-3 ao-gradient-primary text-white text-xs font-medium rounded-xl disabled:opacity-60">Setujui</button>}
-                  {canApprove && detail.status === 'APPROVED' && <button onClick={() => markPaid(detail)} disabled={busy} className="h-8 px-3 ao-gradient-primary text-white text-xs font-medium rounded-xl disabled:opacity-60">Tandai dibayar</button>}
-                </span>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-lg font-semibold text-foreground">{monthLabel(detail.month)}</h2>
+                  <StatusPill tone={STATUS_TONE[detail.status]}>{PAYROLL_STATUS_LABEL[detail.status]}</StatusPill>
+                  {detail.status !== 'DRAFT' && <Lock className="h-4 w-4 text-muted-foreground" aria-label="Terkunci" />}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {detail.payslips.length > 0 && <button onClick={() => downloadCsv(detail)} className={btnSecondary}><Download className="h-4 w-4" /> CSV</button>}
+                  {canManage && detail.status === 'DRAFT' && <button onClick={() => generate(detail.id)} disabled={busy} className={btnSecondary}><Calculator className="h-4 w-4" /> {detail.payslips.length ? 'Hitung ulang' : 'Hitung gaji'}</button>}
+                  {canApprove && detail.status === 'DRAFT' && detail.payslips.length > 0 && <button onClick={() => approve(detail)} disabled={busy} className={btnPrimary}>Setujui</button>}
+                  {canApprove && detail.status === 'APPROVED' && <button onClick={() => markPaid(detail)} disabled={busy} className={btnPrimary}>Tandai dibayar</button>}
+                </div>
               </div>
-              {detail.approvedBy && <p className="text-xs text-muted-foreground">Disetujui oleh {detail.approvedBy}.</p>}
+              {detail.approvedBy && <p className="text-sm text-muted-foreground">Disetujui oleh {detail.approvedBy}.</p>}
 
-              <div className="bg-card border border-border rounded-2xl overflow-x-auto">
-                <table className="ao-table w-full text-sm">
-                  <thead><tr className="text-left text-xs text-muted-foreground"><th className="px-3 py-2.5 w-8" /><th className="px-3 py-2.5">Karyawan</th><th className="px-3 py-2.5">Kehadiran</th><th className="px-3 py-2.5 text-right">Pendapatan</th><th className="px-3 py-2.5 text-right">Potongan</th><th className="px-3 py-2.5 text-right">Bersih</th></tr></thead>
-                  <tbody>
-                    {detail.payslips.length === 0 && <tr><td colSpan={6} className="px-3 py-10 text-center text-muted-foreground">Belum ada slip. Klik Hitung gaji. Hanya karyawan aktif yang sudah punya komponen gaji yang dihitung.</td></tr>}
+              {detail.payslips.length === 0 ? (
+                <Panel><EmptyState title="Belum ada slip" hint="Klik Hitung gaji. Hanya karyawan aktif yang sudah punya komponen gaji yang dihitung." /></Panel>
+              ) : (
+                <>
+                  <Panel className="hidden overflow-x-auto md:block">
+                    <table className="ao-table w-full text-sm">
+                      <thead><tr className="text-left"><th className="w-10 px-3 py-2.5"><span className="sr-only">Rincian</span></th><th className="px-4 py-2.5">Karyawan</th><th className="px-4 py-2.5">Kehadiran</th><th className="px-4 py-2.5 text-right">Pendapatan</th><th className="px-4 py-2.5 text-right">Potongan</th><th className="px-4 py-2.5 text-right">Bersih</th></tr></thead>
+                      <tbody>
+                        {detail.payslips.map((s) => (
+                          <Fragment key={s.id}>
+                            <tr className="border-t border-border align-top">
+                              <td className="px-3 py-3">
+                                <button onClick={() => setExpanded(expanded === s.id ? null : s.id)} aria-expanded={expanded === s.id} aria-label={`Rincian slip ${s.employeeName}`} className="rounded p-1 text-muted-foreground hover:bg-muted">
+                                  {expanded === s.id ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </button>
+                              </td>
+                              <td className="px-4 py-3 font-medium text-foreground">{s.employeeName}</td>
+                              <td className="px-4 py-3 text-muted-foreground">
+                                {s.presentDays} hadir · {s.leaveDays} izin/sakit · {s.absentDays} alpha
+                                {s.unrecordedDays > 0 && <div className="text-amber-700 dark:text-amber-400">{s.unrecordedDays} hari terjadwal belum ada catatan</div>}
+                              </td>
+                              <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{rp(s.grossAmount)}</td>
+                              <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{rp(s.deductionAmount)}</td>
+                              <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-foreground">{rp(s.netAmount)}</td>
+                            </tr>
+                            {expanded === s.id && (
+                              <tr className="bg-muted/30"><td /><td colSpan={5} className="px-4 py-3">{slipLines(s)}</td></tr>
+                            )}
+                          </Fragment>
+                        ))}
+                      </tbody>
+                    </table>
+                  </Panel>
+
+                  <ul className="space-y-2 md:hidden">
                     {detail.payslips.map((s) => (
-                      <Fragment key={s.id}>
-                        <tr onClick={() => setExpanded(expanded === s.id ? null : s.id)} className="border-t border-border cursor-pointer hover:bg-muted/40 align-top">
-                          <td className="px-3 py-2.5 text-muted-foreground">{expanded === s.id ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</td>
-                          <td className="px-3 py-2.5 font-medium text-foreground">{s.employeeName}</td>
-                          <td className="px-3 py-2.5 text-xs text-muted-foreground">
-                            {s.presentDays} hadir · {s.leaveDays} izin/sakit · {s.absentDays} alpha
-                            {s.unrecordedDays > 0 && <div className="text-orange-600">{s.unrecordedDays} hari terjadwal belum ada catatan</div>}
-                          </td>
-                          <td className="px-3 py-2.5 text-right whitespace-nowrap">{rp(s.grossAmount)}</td>
-                          <td className="px-3 py-2.5 text-right whitespace-nowrap">{rp(s.deductionAmount)}</td>
-                          <td className="px-3 py-2.5 text-right whitespace-nowrap font-semibold text-foreground">{rp(s.netAmount)}</td>
-                        </tr>
-                        {expanded === s.id && (
-                          <tr className="bg-muted/20">
-                            <td />
-                            <td colSpan={5} className="px-3 py-3">
-                              <div className="space-y-1">
-                                {s.lines.map((l) => (
-                                  <div key={l.id} className="flex items-center justify-between text-xs">
-                                    <span className="text-foreground">{l.label}{l.code === 'MANUAL' && <span className="ml-1 text-muted-foreground">(manual)</span>}</span>
-                                    <span className="flex items-center gap-2">
-                                      <span className={l.kind === 'EARNING' ? 'text-emerald-600' : 'text-red-600'}>{l.kind === 'EARNING' ? '+' : '−'} {rp(l.amount)}</span>
-                                      {canManage && detail.status === 'DRAFT' && l.code === 'MANUAL' && <button onClick={(e) => { e.stopPropagation(); removeLine(s.id, l.id); }} aria-label="Hapus baris" className="text-muted-foreground hover:text-red-600"><Trash2 className="w-3.5 h-3.5" /></button>}
-                                    </span>
-                                  </div>
-                                ))}
-                                {s.lines.length === 0 && <p className="text-xs text-muted-foreground">Tidak ada baris. Komponen gaji karyawan ini masih 0.</p>}
-                              </div>
-                              {canManage && detail.status === 'DRAFT' && <button onClick={() => setLineFor(s)} className="mt-2 text-xs text-primary flex items-center gap-1"><Plus className="w-3.5 h-3.5" /> Tambah baris manual</button>}
-                            </td>
-                          </tr>
-                        )}
-                      </Fragment>
+                      <li key={s.id} className="rounded-xl border border-border bg-card p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0 truncate font-medium text-foreground">{s.employeeName}</div>
+                          <div className="shrink-0 font-semibold tabular-nums text-foreground">{rp(s.netAmount)}</div>
+                        </div>
+                        <p className="mt-1 text-xs text-muted-foreground">{s.presentDays} hadir · {s.leaveDays} izin/sakit · {s.absentDays} alpha</p>
+                        {s.unrecordedDays > 0 && <p className="text-xs text-amber-700 dark:text-amber-400">{s.unrecordedDays} hari terjadwal belum ada catatan</p>}
+                        <dl className="mt-3 grid grid-cols-2 gap-x-4 tabular-nums">
+                          <KV label="Pendapatan">{rp(s.grossAmount)}</KV>
+                          <KV label="Potongan">{rp(s.deductionAmount)}</KV>
+                        </dl>
+                        <button onClick={() => setExpanded(expanded === s.id ? null : s.id)} aria-expanded={expanded === s.id} className="mt-3 flex items-center gap-1 text-sm font-medium text-primary">
+                          {expanded === s.id ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />} Rincian slip
+                        </button>
+                        {expanded === s.id && <div className="mt-2 rounded-lg bg-muted/40 p-3">{slipLines(s)}</div>}
+                      </li>
                     ))}
-                  </tbody>
-                </table>
-              </div>
+                  </ul>
+                </>
+              )}
             </>
           )}
         </div>
       )}
 
-      {tab === 'komponen' && (
-        profLoading ? <div className="flex justify-center py-10"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div> : (
-          <div className="bg-card border border-border rounded-2xl overflow-x-auto">
-            <table className="ao-table w-full text-sm">
-              <thead><tr className="text-left text-xs text-muted-foreground"><th className="px-3 py-2.5">Karyawan</th><th className="px-3 py-2.5 text-right">Gaji pokok</th><th className="px-3 py-2.5 text-right hidden sm:table-cell">Makan + transport / hari</th><th className="px-3 py-2.5 hidden md:table-cell">Potongan</th>{canManage && <th className="px-3 py-2.5">Aksi</th>}</tr></thead>
-              <tbody>
-                {profiles.length === 0 && <tr><td colSpan={5} className="px-3 py-10 text-center text-muted-foreground">Belum ada karyawan aktif. Tambahkan di halaman Karyawan.</td></tr>}
-                {profiles.map((p) => (
-                  <tr key={p.employeeId} onClick={() => canManage && editProfile(p)} className={`border-t border-border align-top ${canManage ? 'cursor-pointer hover:bg-muted/40' : ''}`}>
-                    <td className="px-3 py-2.5"><div className="font-medium text-foreground">{p.name}</div><div className="text-[11px] text-muted-foreground">{EMPLOYEE_TYPE_LABEL[p.employeeType]}{!p.configured && <span className="ml-2 text-orange-600">belum diisi</span>}</div></td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap">{rp(p.baseSalary)}</td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap hidden sm:table-cell">{rp(p.mealPerDay + p.transportPerDay)}</td>
-                    <td className="px-3 py-2.5 text-xs text-muted-foreground hidden md:table-cell">alpha {rp(p.absentDeductionPerDay)}/hari<br />telat {rp(p.lateDeductionPerMinute)}/menit</td>
-                    {canManage && <td className="px-3 py-2.5"><button onClick={(e) => { e.stopPropagation(); editProfile(p); }} className="h-8 px-3 bg-muted text-foreground text-xs font-medium rounded-md">Atur</button></td>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )
-      )}
+      {tab === 'komponen' &&
+        (profLoading ? (
+          <LoadingBlock />
+        ) : profiles.length === 0 ? (
+          <Panel><EmptyState title="Belum ada karyawan aktif" hint="Tambahkan di halaman Karyawan." /></Panel>
+        ) : (
+          <>
+            <Panel className="hidden overflow-x-auto md:block">
+              <table className="ao-table w-full text-sm">
+                <thead><tr className="text-left"><th className="px-4 py-2.5">Karyawan</th><th className="px-4 py-2.5 text-right">Gaji pokok</th><th className="px-4 py-2.5 text-right">Makan + transport / hari</th><th className="px-4 py-2.5">Potongan</th>{canManage && <th className="w-24 px-4 py-2.5"><span className="sr-only">Aksi</span></th>}</tr></thead>
+                <tbody className="divide-y divide-border">
+                  {profiles.map((p) => (
+                    <tr key={p.employeeId} className="align-top">
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-foreground">{p.name}</div>
+                        <div className="text-xs text-muted-foreground">{EMPLOYEE_TYPE_LABEL[p.employeeType]}{!p.configured && <span className="ml-2 text-amber-700 dark:text-amber-400">belum diisi</span>}</div>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{rp(p.baseSalary)}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{rp(p.mealPerDay + p.transportPerDay)}</td>
+                      <td className="px-4 py-3 text-xs text-muted-foreground">alpha {rp(p.absentDeductionPerDay)}/hari<br />telat {rp(p.lateDeductionPerMinute)}/menit</td>
+                      {canManage && <td className="px-4 py-3 text-right"><button onClick={() => editProfile(p)} className={btnSecondary}>Atur</button></td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Panel>
+            <ul className="space-y-2 md:hidden">
+              {profiles.map((p) => (
+                <li key={p.employeeId} className="rounded-xl border border-border bg-card p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="truncate font-medium text-foreground">{p.name}</div>
+                      <div className="text-xs text-muted-foreground">{EMPLOYEE_TYPE_LABEL[p.employeeType]}</div>
+                    </div>
+                    {!p.configured && <StatusPill tone="warn">Belum diisi</StatusPill>}
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 tabular-nums">
+                    <KV label="Gaji pokok">{rp(p.baseSalary)}</KV>
+                    <KV label="Makan + transport / hari">{rp(p.mealPerDay + p.transportPerDay)}</KV>
+                    <KV label="Potongan alpha">{rp(p.absentDeductionPerDay)}/hari</KV>
+                    <KV label="Potongan telat">{rp(p.lateDeductionPerMinute)}/menit</KV>
+                  </dl>
+                  {canManage && <button onClick={() => editProfile(p)} className={`${btnSecondary} mt-3 w-full`}>Atur komponen</button>}
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
 
-      {lineFor && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="bg-card border border-border rounded-2xl w-full max-w-sm p-5 space-y-4">
-            <div className="flex items-start justify-between"><div><h2 className="text-base font-bold text-foreground">Baris manual</h2><p className="text-xs text-muted-foreground">{lineFor.employeeName}</p></div><button onClick={() => setLineFor(null)} aria-label="Tutup" className="p-1 text-muted-foreground"><X className="w-5 h-5" /></button></div>
-            <div><label className={labelCls}>Jenis</label><select value={line.kind} onChange={(e) => setLine({ ...line, kind: e.target.value })} className={inputCls}><option value="EARNING">Tambahan (bonus, lembur)</option><option value="DEDUCTION">Potongan (BPJS, pajak, lainnya)</option></select></div>
-            <div><label className={labelCls}>Keterangan</label><input value={line.label} onChange={(e) => setLine({ ...line, label: e.target.value })} maxLength={120} className={inputCls} /></div>
-            <div><label className={labelCls}>Jumlah (Rp)</label><input type="number" min={1} step={1} value={line.amount} onChange={(e) => setLine({ ...line, amount: e.target.value })} className={inputCls} /></div>
-            <div className="flex justify-end gap-2"><button onClick={() => setLineFor(null)} className="h-9 px-4 bg-muted text-foreground text-sm rounded-lg">Batal</button><button onClick={addLine} disabled={busy || !line.label.trim() || !(Number(line.amount) > 0)} className="h-9 px-4 ao-gradient-primary text-white text-sm font-medium rounded-xl disabled:opacity-60">Tambah</button></div>
-          </div>
-        </div>
-      )}
+      <Sheet
+        open={!!lineFor}
+        onClose={() => setLineFor(null)}
+        title="Baris manual"
+        subtitle={lineFor?.employeeName}
+        footer={
+          <>
+            <button onClick={() => setLineFor(null)} className={btnSecondary}>Batal</button>
+            <button onClick={addLine} disabled={busy || !line.label.trim() || !(Number(line.amount) > 0)} className={btnPrimary}>Tambah</button>
+          </>
+        }
+      >
+        <div><label className={labelCls}>Jenis</label><select value={line.kind} onChange={(e) => setLine({ ...line, kind: e.target.value })} className={inputCls}><option value="EARNING">Tambahan (bonus, lembur)</option><option value="DEDUCTION">Potongan (BPJS, pajak, lainnya)</option></select></div>
+        <div><label className={labelCls}>Keterangan</label><input value={line.label} onChange={(e) => setLine({ ...line, label: e.target.value })} maxLength={120} className={inputCls} /></div>
+        <div><label className={labelCls}>Jumlah (Rp)</label><input type="number" inputMode="numeric" min={1} step={1} value={line.amount} onChange={(e) => setLine({ ...line, amount: e.target.value })} className={inputCls} /></div>
+      </Sheet>
 
-      {profile && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="bg-card border border-border rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
-            <div className="flex items-start justify-between"><div><h2 className="text-base font-bold text-foreground">Komponen gaji</h2><p className="text-xs text-muted-foreground">{profile.name}. Berlaku untuk slip yang dihitung setelah ini.</p></div><button onClick={() => setProfile(null)} aria-label="Tutup" className="p-1 text-muted-foreground"><X className="w-5 h-5" /></button></div>
-            {PROFILE_FIELDS.map((f) => (
-              <div key={f.key}><label className={labelCls}>{f.label} (Rp)</label><input type="number" min={0} step={1} value={pForm[f.key] ?? ''} onChange={(e) => setPForm({ ...pForm, [f.key]: e.target.value })} className={inputCls} /></div>
-            ))}
-            <p className="text-[11px] text-muted-foreground">Potongan alpha dan terlambat yang diisi 0 berarti tidak ada potongan.</p>
-            <div><label className={labelCls}>Catatan</label><input value={pForm.note ?? ''} onChange={(e) => setPForm({ ...pForm, note: e.target.value })} maxLength={255} className={inputCls} /></div>
-            <div className="flex justify-end gap-2"><button onClick={() => setProfile(null)} className="h-9 px-4 bg-muted text-foreground text-sm rounded-lg">Batal</button><button onClick={saveProfile} disabled={busy} className="h-9 px-4 ao-gradient-primary text-white text-sm font-medium rounded-xl disabled:opacity-60">Simpan</button></div>
-          </div>
-        </div>
-      )}
+      <Sheet
+        open={!!profile}
+        onClose={() => setProfile(null)}
+        title="Komponen gaji"
+        subtitle={profile ? `${profile.name}. Berlaku untuk slip yang dihitung setelah ini.` : undefined}
+        footer={
+          <>
+            <button onClick={() => setProfile(null)} className={btnSecondary}>Batal</button>
+            <button onClick={saveProfile} disabled={busy} className={btnPrimary}>Simpan</button>
+          </>
+        }
+      >
+        {PROFILE_FIELDS.map((f) => (
+          <div key={f.key}><label className={labelCls}>{f.label} (Rp)</label><input type="number" inputMode="numeric" min={0} step={1} value={pForm[f.key] ?? ''} onChange={(e) => setPForm({ ...pForm, [f.key]: e.target.value })} className={inputCls} /></div>
+        ))}
+        <p className={hintCls}>Potongan alpha dan terlambat yang diisi 0 berarti tidak ada potongan.</p>
+        <div><label className={labelCls}>Catatan</label><input value={pForm.note ?? ''} onChange={(e) => setPForm({ ...pForm, note: e.target.value })} maxLength={255} className={inputCls} /></div>
+      </Sheet>
     </div>
   );
 }

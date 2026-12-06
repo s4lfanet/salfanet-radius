@@ -1,16 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, X, Loader2, MapPin } from 'lucide-react';
+import { Plus, Pencil, Trash2, Loader2, MapPin } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
+import { Panel, Sheet, StatusPill, EmptyState, LoadingBlock, KV, btnPrimary, btnSecondary, btnDanger, btnIcon, inputCls, labelCls, hintCls } from '@/components/kepegawaian/ui';
 import type { WorkLocation } from '@/types/api/kepegawaian';
 
-const inputCls = 'w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground disabled:opacity-60';
-const labelCls = 'text-xs font-semibold text-muted-foreground mb-1 block';
 const emptyForm = { name: '', latitude: '', longitude: '', radiusMeters: '100' };
 
 export function LocationTab() {
@@ -115,120 +114,128 @@ export function LocationTab() {
     }
   };
 
+  const statusBtn = (l: WorkLocation) => (
+    <button onClick={() => toggleActive(l)} disabled={!canManage} title={canManage ? (l.isActive ? 'Nonaktifkan' : 'Aktifkan') : undefined} className="-mx-1 rounded-md px-1 py-0.5 hover:bg-muted disabled:pointer-events-none">
+      <StatusPill tone={l.isActive ? 'good' : 'neutral'}>{l.isActive ? 'Aktif' : 'Nonaktif'}</StatusPill>
+    </button>
+  );
+  const coord = (l: WorkLocation) => (
+    <a
+      href={`https://www.openstreetmap.org/?mlat=${l.latitude}&mlon=${l.longitude}#map=18/${l.latitude}/${l.longitude}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary hover:underline tabular-nums"
+    >
+      {l.latitude.toFixed(5)}, {l.longitude.toFixed(5)}
+    </a>
+  );
+
   return (
     <div className="space-y-4">
       {canManage && (
         <div className="flex justify-end">
-          <button onClick={openCreate} className="h-8 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5">
-            <Plus className="w-3.5 h-3.5" /> Tambah Lokasi
-          </button>
+          <button onClick={openCreate} className={btnPrimary}><Plus className="h-4 w-4" /> Tambah lokasi</button>
         </div>
       )}
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-16"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
+        <LoadingBlock />
       ) : locations.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground text-sm">
-          <MapPin className="w-10 h-10 mx-auto mb-2 opacity-30" />
-          Belum ada lokasi kerja. Tambahkan titik kantor bila absen karyawan kantor perlu dibatasi radius.
-        </div>
+        <Panel><EmptyState title="Belum ada lokasi kerja" hint="Tambahkan titik kantor bila absen karyawan kantor perlu dibatasi radius." /></Panel>
       ) : (
-        <div className="overflow-auto bg-card border border-border rounded-2xl">
-          <table className="ao-table w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-left">
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Lokasi</th>
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Koordinat</th>
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Radius</th>
-                <th className="hidden md:table-cell px-4 py-3 font-semibold text-muted-foreground">Dipakai</th>
-                <th className="px-4 py-3 font-semibold text-muted-foreground">Status</th>
-                {canManage && <th className="px-4 py-3 font-semibold text-muted-foreground">Aksi</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {locations.map((l) => (
-                <tr key={l.id} className="border-b border-border/50">
-                  <td className="px-4 py-3 font-medium text-foreground">{l.name}</td>
-                  <td className="px-4 py-3 text-xs">
-                    <a
-                      href={`https://www.openstreetmap.org/?mlat=${l.latitude}&mlon=${l.longitude}#map=18/${l.latitude}/${l.longitude}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      {l.latitude.toFixed(5)}, {l.longitude.toFixed(5)}
-                    </a>
-                  </td>
-                  <td className="px-4 py-3 text-xs text-muted-foreground">{l.radiusMeters} m</td>
-                  <td className="hidden md:table-cell px-4 py-3 text-xs text-muted-foreground">{l.shiftCount} shift</td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => toggleActive(l)}
-                      disabled={!canManage}
-                      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold transition ${l.isActive ? 'bg-green-500/10 text-green-600 dark:text-green-400 hover:bg-green-500/20' : 'bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20'} disabled:cursor-default`}
-                    >
-                      {l.isActive ? 'Aktif' : 'Nonaktif'}
-                    </button>
-                  </td>
-                  {canManage && (
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-1">
-                        <button onClick={() => openEdit(l)} title="Edit" aria-label="Edit" className="inline-flex items-center gap-1 h-7 px-2 rounded-md text-xs font-medium text-foreground hover:bg-muted transition-colors">
-                          <Pencil className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Edit</span>
-                        </button>
-                        <button onClick={() => remove(l)} title="Hapus" aria-label="Hapus" className="inline-flex items-center gap-1 h-7 px-2 rounded-md text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors">
-                          <Trash2 className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Hapus</span>
-                        </button>
-                      </div>
-                    </td>
-                  )}
+        <>
+          <Panel className="hidden overflow-x-auto md:block">
+            <table className="ao-table w-full text-sm">
+              <thead>
+                <tr className="text-left">
+                  <th className="px-4 py-2.5">Lokasi</th>
+                  <th className="px-4 py-2.5">Koordinat</th>
+                  <th className="px-4 py-2.5">Radius</th>
+                  <th className="px-4 py-2.5">Dipakai</th>
+                  <th className="px-4 py-2.5">Status</th>
+                  {canManage && <th className="w-24 px-2 py-2.5"><span className="sr-only">Aksi</span></th>}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {locations.map((l) => (
+                  <tr key={l.id}>
+                    <td className="px-4 py-3 font-medium text-foreground">{l.name}</td>
+                    <td className="px-4 py-3">{coord(l)}</td>
+                    <td className="px-4 py-3 text-muted-foreground tabular-nums">{l.radiusMeters} m</td>
+                    <td className="px-4 py-3 text-muted-foreground">{l.shiftCount} shift</td>
+                    <td className="px-4 py-3">{statusBtn(l)}</td>
+                    {canManage && (
+                      <td className="px-2 py-2">
+                        <div className="flex justify-end">
+                          <button onClick={() => openEdit(l)} aria-label={`Edit ${l.name}`} className={btnIcon}><Pencil className="h-4 w-4" /></button>
+                          <button onClick={() => remove(l)} aria-label={`Hapus ${l.name}`} className={`${btnIcon} hover:text-red-600!`}><Trash2 className="h-4 w-4" /></button>
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
+
+          <ul className="space-y-2 md:hidden">
+            {locations.map((l) => (
+              <li key={l.id} className="rounded-xl border border-border bg-card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 truncate font-medium text-foreground">{l.name}</div>
+                  {statusBtn(l)}
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+                  <KV label="Koordinat">{coord(l)}</KV>
+                  <KV label="Radius">{l.radiusMeters} m</KV>
+                  <KV label="Dipakai">{l.shiftCount} shift</KV>
+                </dl>
+                {canManage && (
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button onClick={() => openEdit(l)} className={btnSecondary}><Pencil className="h-4 w-4" /> Edit</button>
+                    <button onClick={() => remove(l)} className={btnDanger}><Trash2 className="h-4 w-4" /> Hapus</button>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
-      {modal && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4" onClick={() => setModal(false)}>
-          <div className="bg-card rounded-2xl p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-foreground">{editing ? 'Edit Lokasi' : 'Tambah Lokasi'}</h2>
-              <button onClick={() => setModal(false)} aria-label="Tutup"><X className="w-5 h-5 text-muted-foreground" /></button>
-            </div>
-            <div className="space-y-3">
-              <div>
-                <label className={labelCls}>Nama lokasi</label>
-                <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Contoh: Kantor pusat" className={inputCls} />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className={labelCls}>Latitude</label>
-                  <input inputMode="decimal" value={form.latitude} onChange={(e) => setForm((f) => ({ ...f, latitude: e.target.value }))} placeholder="-6.200000" className={inputCls} />
-                </div>
-                <div>
-                  <label className={labelCls}>Longitude</label>
-                  <input inputMode="decimal" value={form.longitude} onChange={(e) => setForm((f) => ({ ...f, longitude: e.target.value }))} placeholder="106.816666" className={inputCls} />
-                </div>
-              </div>
-              <button type="button" onClick={useMyLocation} disabled={locating} className="inline-flex items-center gap-1.5 h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md transition-colors disabled:opacity-60">
-                {locating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <MapPin className="w-3.5 h-3.5" />} Pakai lokasi saya sekarang
-              </button>
-              <div>
-                <label className={labelCls}>Radius (meter)</label>
-                <input type="number" min={10} max={5000} value={form.radiusMeters} onChange={(e) => setForm((f) => ({ ...f, radiusMeters: e.target.value }))} className={inputCls} />
-                <p className="text-[11px] text-muted-foreground mt-1">Antara 10 dan 5000 meter. Beri ruang untuk akurasi GPS di dalam gedung.</p>
-              </div>
-            </div>
-            <div className="flex gap-2 pt-2">
-              <button onClick={() => setModal(false)} className="flex-1 px-3 py-2 bg-muted text-muted-foreground text-sm font-bold rounded-lg transition">Batal</button>
-              <button disabled={saving} onClick={submit} className="flex-1 px-3 py-2 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition">
-                {saving ? 'Menyimpan...' : editing ? 'Simpan' : 'Tambah'}
-              </button>
-            </div>
+      <Sheet
+        open={modal}
+        onClose={() => setModal(false)}
+        title={editing ? 'Edit lokasi' : 'Tambah lokasi'}
+        footer={
+          <>
+            <button onClick={() => setModal(false)} className={btnSecondary}>Batal</button>
+            <button disabled={saving} onClick={submit} className={btnPrimary}>{saving ? 'Menyimpan...' : editing ? 'Simpan' : 'Tambah'}</button>
+          </>
+        }
+      >
+        <div>
+          <label className={labelCls}>Nama lokasi</label>
+          <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Contoh: Kantor pusat" className={inputCls} />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className={labelCls}>Latitude</label>
+            <input inputMode="decimal" value={form.latitude} onChange={(e) => setForm((f) => ({ ...f, latitude: e.target.value }))} placeholder="-6.200000" className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>Longitude</label>
+            <input inputMode="decimal" value={form.longitude} onChange={(e) => setForm((f) => ({ ...f, longitude: e.target.value }))} placeholder="106.816666" className={inputCls} />
           </div>
         </div>
-      )}
+        <button type="button" onClick={useMyLocation} disabled={locating} className={btnSecondary}>
+          {locating ? <Loader2 className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />} Pakai lokasi saya sekarang
+        </button>
+        <div>
+          <label className={labelCls}>Radius (meter)</label>
+          <input type="number" inputMode="numeric" min={10} max={5000} value={form.radiusMeters} onChange={(e) => setForm((f) => ({ ...f, radiusMeters: e.target.value }))} className={inputCls} />
+          <p className={hintCls}>Antara 10 dan 5000 meter. Beri ruang untuk akurasi GPS di dalam gedung.</p>
+        </div>
+      </Sheet>
     </div>
   );
 }

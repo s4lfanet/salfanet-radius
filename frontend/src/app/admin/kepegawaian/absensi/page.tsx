@@ -1,12 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CalendarCheck, RefreshCw, Loader2, X, Pencil, Image as ImageIcon, MapPin, Plus } from 'lucide-react';
+import { RefreshCw, Loader2, Pencil, Image as ImageIcon, MapPin, Plus } from 'lucide-react';
 import { showSuccess, showError } from '@/lib/sweetalert';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { usePermissions } from '@/hooks/usePermissions';
 import { PERMISSIONS } from '@/lib/permissions';
+import { PageHeader, Panel, Sheet, StatusPill, StatStrip, Segmented, EmptyState, LoadingBlock, KV, btnPrimary, btnSecondary, btnIcon, inputCls, labelCls, hintCls, textareaCls } from '@/components/kepegawaian/ui';
 import {
   ATTENDANCE_FLAG_LABEL,
   ATTENDANCE_STATUS_LABEL,
@@ -29,18 +30,15 @@ const hhmm = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() + W
 const dateLabel = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' });
 const hours = (m: number) => (m ? `${Math.floor(m / 60)}j ${m % 60}m` : '-');
 
-const STATUS_TONE: Record<AttendanceStatus, string> = {
-  PRESENT: 'bg-emerald-500/10 text-emerald-600',
-  LATE: 'bg-amber-500/10 text-amber-600',
-  LEAVE: 'bg-sky-500/10 text-sky-600',
-  SICK: 'bg-violet-500/10 text-violet-600',
-  ABSENT: 'bg-red-500/10 text-red-600',
-  OFF: 'bg-muted text-muted-foreground',
+const STATUS_TONE: Record<AttendanceStatus, 'good' | 'warn' | 'info' | 'violet' | 'bad' | 'neutral'> = {
+  PRESENT: 'good',
+  LATE: 'warn',
+  LEAVE: 'info',
+  SICK: 'violet',
+  ABSENT: 'bad',
+  OFF: 'neutral',
 };
 const STATUSES: AttendanceStatus[] = ['PRESENT', 'LATE', 'LEAVE', 'SICK', 'ABSENT', 'OFF'];
-
-const inputCls = 'w-full px-3 py-2 bg-muted/50 border border-border rounded-lg text-sm text-foreground';
-const labelCls = 'text-xs font-semibold text-muted-foreground mb-1 block';
 
 interface Editor {
   mode: 'correct' | 'create';
@@ -76,16 +74,6 @@ export default function AbsensiPage() {
   const summary = data?.summary || {};
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: buildQueryKey('/api/admin/attendance') });
-
-  const quick = (label: string, a: string, b: string) => (
-    <button
-      key={label}
-      onClick={() => { setFrom(a); setTo(b); }}
-      className={`h-8 px-3 text-xs font-medium rounded-md ${from === a && to === b ? 'ao-gradient-primary text-white' : 'bg-muted text-foreground hover:bg-muted/70'}`}
-    >
-      {label}
-    </button>
-  );
 
   const openCorrect = (r: AttendanceRow) =>
     setEditor({ mode: 'correct', id: r.id, employeeId: r.employeeId, employeeName: r.employeeName, workDate: r.workDate, status: r.status, checkIn: toLocalInput(r.checkInAt), checkOut: toLocalInput(r.checkOutAt), note: '' });
@@ -124,157 +112,221 @@ export default function AbsensiPage() {
     }
   };
 
-  const chip = (label: string, n: number | undefined, tone: string) => (
-    <div key={label} className={`px-3 py-2 rounded-xl ${tone}`}>
-      <div className="text-lg font-bold leading-none">{n ?? 0}</div>
-      <div className="text-[11px] mt-1">{label}</div>
+  const today = todayWib();
+  const range: 'today' | 'yesterday' | 'week' | 'custom' =
+    from === today && to === today ? 'today'
+    : from === shiftDay(today, -1) && to === shiftDay(today, -1) ? 'yesterday'
+    : from === shiftDay(today, -6) && to === today ? 'week'
+    : 'custom';
+  const pickRange = (v: string) => {
+    if (v === 'today') { setFrom(today); setTo(today); }
+    else if (v === 'yesterday') { setFrom(shiftDay(today, -1)); setTo(shiftDay(today, -1)); }
+    else if (v === 'week') { setFrom(shiftDay(today, -6)); setTo(today); }
+  };
+
+  const evidence = (r: AttendanceRow) => (
+    <div className="flex items-center gap-3">
+      {r.checkInPhoto && <a href={r.checkInPhoto} target="_blank" rel="noreferrer" aria-label="Foto masuk" className="text-primary hover:opacity-80"><ImageIcon className="h-4 w-4" /></a>}
+      {r.checkOutPhoto && <a href={r.checkOutPhoto} target="_blank" rel="noreferrer" aria-label="Foto pulang" className="text-primary hover:opacity-80"><ImageIcon className="h-4 w-4" /></a>}
+      {r.checkInLat !== null && r.checkInLng !== null && (
+        <a href={`https://www.openstreetmap.org/?mlat=${r.checkInLat}&mlon=${r.checkInLng}#map=18/${r.checkInLat}/${r.checkInLng}`} target="_blank" rel="noreferrer" aria-label="Lokasi masuk" className="text-primary hover:opacity-80"><MapPin className="h-4 w-4" /></a>
+      )}
+      {r.checkInDistance !== null && <span className="text-xs text-muted-foreground">{r.checkInDistance} m</span>}
     </div>
   );
 
-  return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><CalendarCheck className="h-5 w-5" /></span> Absensi
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Rekap absen masuk dan pulang. Penanda hanya untuk ditinjau; tidak ada potongan otomatis.</p>
-        </div>
-        <button onClick={invalidate} aria-label="Muat ulang" className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md flex items-center gap-1.5 self-start">
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-        </button>
+  const flagList = (r: AttendanceRow) =>
+    r.flags && r.flags.length > 0 ? (
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        {r.flags.map((f) => <span key={f} className="rounded border border-violet-500/30 px-1.5 py-0.5 text-[11px] text-violet-700 dark:text-violet-400">{ATTENDANCE_FLAG_LABEL[f] || f}</span>)}
       </div>
+    ) : null;
 
-      <div className="flex flex-wrap items-center gap-2">
-        {quick('Hari ini', todayWib(), todayWib())}
-        {quick('Kemarin', shiftDay(todayWib(), -1), shiftDay(todayWib(), -1))}
-        {quick('7 hari', shiftDay(todayWib(), -6), todayWib())}
-        <input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} aria-label="Dari tanggal" className="px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-foreground" />
-        <input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} aria-label="Sampai tanggal" className="px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-foreground" />
-        <select value={type} onChange={(e) => setType(e.target.value as 'ALL' | EmployeeType)} aria-label="Jenis karyawan" className="px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-foreground">
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        title="Absensi"
+        description="Rekap absen masuk dan pulang. Penanda hanya untuk ditinjau, tidak ada potongan otomatis."
+        actions={
+          <button onClick={invalidate} aria-label="Muat ulang" className={btnIcon}>
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+          </button>
+        }
+      />
+
+      <div className="flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center">
+        <Segmented
+          label="Rentang cepat"
+          value={range}
+          onChange={pickRange}
+          options={[
+            { value: 'today', label: 'Hari ini' },
+            { value: 'yesterday', label: 'Kemarin' },
+            { value: 'week', label: '7 hari' },
+          ] as Array<{ value: 'today' | 'yesterday' | 'week' | 'custom'; label: string }>}
+        />
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          <input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} aria-label="Dari tanggal" className={`${inputCls} sm:w-40`} />
+          <input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} aria-label="Sampai tanggal" className={`${inputCls} sm:w-40`} />
+        </div>
+        <select value={type} onChange={(e) => setType(e.target.value as 'ALL' | EmployeeType)} aria-label="Jenis karyawan" className={`${inputCls} lg:w-44`}>
           <option value="ALL">Semua jenis</option>
           {(['TECHNICIAN', 'COLLECTOR', 'OFFICE'] as EmployeeType[]).map((t) => <option key={t} value={t}>{EMPLOYEE_TYPE_LABEL[t]}</option>)}
         </select>
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
-          <input type="checkbox" checked={onlyFlagged} onChange={(e) => setOnlyFlagged(e.target.checked)} /> Hanya yang bertanda
+        <label className="flex h-10 items-center gap-2 text-sm text-muted-foreground">
+          <input type="checkbox" checked={onlyFlagged} onChange={(e) => setOnlyFlagged(e.target.checked)} className="h-4 w-4" /> Hanya yang bertanda
         </label>
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-        {chip('Hadir', summary.PRESENT, 'bg-emerald-500/10 text-emerald-600')}
-        {chip('Terlambat', summary.LATE, 'bg-amber-500/10 text-amber-600')}
-        {chip('Izin / sakit', (summary.LEAVE || 0) + (summary.SICK || 0), 'bg-sky-500/10 text-sky-600')}
-        {chip('Alpha', summary.ABSENT, 'bg-red-500/10 text-red-600')}
-        {chip('Libur', summary.OFF, 'bg-muted text-muted-foreground')}
-        {chip('Belum absen', summary.NO_RECORD, 'bg-orange-500/10 text-orange-600')}
-        {chip('Bertanda', summary.FLAGGED, 'bg-violet-500/10 text-violet-600')}
-      </div>
+      <StatStrip
+        items={[
+          { label: 'Hadir', value: summary.PRESENT ?? 0, tone: 'good' },
+          { label: 'Terlambat', value: summary.LATE ?? 0, tone: 'warn' },
+          { label: 'Izin / sakit', value: (summary.LEAVE || 0) + (summary.SICK || 0), tone: 'info' },
+          { label: 'Alpha', value: summary.ABSENT ?? 0, tone: 'bad' },
+          { label: 'Libur', value: summary.OFF ?? 0, tone: 'neutral' },
+          { label: 'Belum absen', value: summary.NO_RECORD ?? 0, tone: 'warn' },
+          { label: 'Bertanda', value: summary.FLAGGED ?? 0, tone: 'violet' },
+        ]}
+      />
 
       {error ? (
-        <div className="p-4 rounded-xl bg-red-500/10 text-red-600 text-sm">Data absensi gagal dimuat. Periksa rentang tanggal (maksimal 62 hari).</div>
+        <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+          Data absensi gagal dimuat. Periksa rentang tanggal (maksimal 62 hari).
+        </div>
       ) : loading ? (
-        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
+        <LoadingBlock />
       ) : (
         <>
-          <div className="bg-card border border-border rounded-2xl overflow-x-auto">
-            <table className="ao-table w-full text-sm">
-              <thead>
-                <tr className="text-left text-xs text-muted-foreground">
-                  <th className="px-3 py-2.5">Karyawan</th>
-                  <th className="px-3 py-2.5">Tanggal</th>
-                  <th className="px-3 py-2.5">Shift</th>
-                  <th className="px-3 py-2.5">Masuk</th>
-                  <th className="px-3 py-2.5">Pulang</th>
-                  <th className="px-3 py-2.5">Durasi</th>
-                  <th className="px-3 py-2.5">Status</th>
-                  <th className="px-3 py-2.5">Bukti</th>
-                  {canManage && <th className="px-3 py-2.5">Aksi</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.length === 0 && (
-                  <tr><td colSpan={canManage ? 9 : 8} className="px-3 py-10 text-center text-muted-foreground">Belum ada catatan absensi pada rentang ini.</td></tr>
-                )}
-                {rows.map((r) => (
-                  <tr key={r.id} className="border-t border-border align-top">
-                    <td className="px-3 py-2.5">
-                      <div className="font-medium text-foreground">{r.employeeName}</div>
-                      <div className="text-[11px] text-muted-foreground">{EMPLOYEE_TYPE_LABEL[r.employeeType]}</div>
-                    </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">{dateLabel(r.workDate)}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">{r.shiftName || '-'}</td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      {hhmm(r.checkInAt)}
-                      {r.lateMinutes > 0 && <div className="text-[11px] text-amber-600">telat {r.lateMinutes} m</div>}
-                    </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      {hhmm(r.checkOutAt)}
-                      {r.earlyLeaveMinutes > 0 && <div className="text-[11px] text-amber-600">awal {r.earlyLeaveMinutes} m</div>}
-                    </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">{hours(r.workMinutes)}</td>
-                    <td className="px-3 py-2.5">
-                      <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ${STATUS_TONE[r.status]}`}>{ATTENDANCE_STATUS_LABEL[r.status]}</span>
-                      {r.source === 'ADMIN' && <div className="text-[11px] text-muted-foreground mt-1">dicatat admin</div>}
-                      {r.flags && r.flags.length > 0 && (
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {r.flags.map((f) => <span key={f} className="px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-600 text-[10px]">{ATTENDANCE_FLAG_LABEL[f] || f}</span>)}
-                        </div>
-                      )}
-                      {r.note && <div className="text-[11px] text-muted-foreground mt-1 max-w-[220px] whitespace-pre-line">{r.note}</div>}
-                    </td>
-                    <td className="px-3 py-2.5 whitespace-nowrap">
-                      <div className="flex items-center gap-2">
-                        {r.checkInPhoto && <a href={r.checkInPhoto} target="_blank" rel="noreferrer" aria-label="Foto masuk" className="text-primary"><ImageIcon className="w-4 h-4" /></a>}
-                        {r.checkOutPhoto && <a href={r.checkOutPhoto} target="_blank" rel="noreferrer" aria-label="Foto pulang" className="text-primary"><ImageIcon className="w-4 h-4" /></a>}
-                        {r.checkInLat !== null && r.checkInLng !== null && (
-                          <a href={`https://www.openstreetmap.org/?mlat=${r.checkInLat}&mlon=${r.checkInLng}#map=18/${r.checkInLat}/${r.checkInLng}`} target="_blank" rel="noreferrer" aria-label="Lokasi masuk" className="text-primary"><MapPin className="w-4 h-4" /></a>
+          {rows.length === 0 ? (
+            <Panel><EmptyState title="Belum ada catatan absensi" hint="Tidak ada data pada rentang tanggal dan filter ini." /></Panel>
+          ) : (
+            <>
+              {/* Desktop */}
+              <Panel className="hidden overflow-x-auto md:block">
+                <table className="ao-table w-full text-sm">
+                  <thead>
+                    <tr className="text-left">
+                      <th className="px-4 py-2.5">Karyawan</th>
+                      <th className="px-4 py-2.5">Tanggal</th>
+                      <th className="px-4 py-2.5">Shift</th>
+                      <th className="px-4 py-2.5">Masuk</th>
+                      <th className="px-4 py-2.5">Pulang</th>
+                      <th className="px-4 py-2.5">Durasi</th>
+                      <th className="px-4 py-2.5">Status</th>
+                      <th className="px-4 py-2.5">Bukti</th>
+                      {canManage && <th className="w-12 px-2 py-2.5"><span className="sr-only">Aksi</span></th>}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {rows.map((r) => (
+                      <tr key={r.id} className="align-top">
+                        <td className="px-4 py-3">
+                          <div className="font-medium text-foreground">{r.employeeName}</div>
+                          <div className="text-xs text-muted-foreground">{EMPLOYEE_TYPE_LABEL[r.employeeType]}</div>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3">{dateLabel(r.workDate)}</td>
+                        <td className="whitespace-nowrap px-4 py-3">{r.shiftName || '-'}</td>
+                        <td className="whitespace-nowrap px-4 py-3 tabular-nums">
+                          {hhmm(r.checkInAt)}
+                          {r.lateMinutes > 0 && <div className="text-xs text-amber-700 dark:text-amber-400">telat {r.lateMinutes} m</div>}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 tabular-nums">
+                          {hhmm(r.checkOutAt)}
+                          {r.earlyLeaveMinutes > 0 && <div className="text-xs text-amber-700 dark:text-amber-400">awal {r.earlyLeaveMinutes} m</div>}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 tabular-nums">{hours(r.workMinutes)}</td>
+                        <td className="px-4 py-3">
+                          <StatusPill tone={STATUS_TONE[r.status]}>{ATTENDANCE_STATUS_LABEL[r.status]}</StatusPill>
+                          {r.source === 'ADMIN' && <div className="mt-1 text-xs text-muted-foreground">dicatat admin</div>}
+                          {flagList(r)}
+                          {r.note && <div className="mt-1 max-w-[220px] whitespace-pre-line text-xs text-muted-foreground">{r.note}</div>}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3">{evidence(r)}</td>
+                        {canManage && (
+                          <td className="px-2 py-2 text-right">
+                            <button onClick={() => openCorrect(r)} aria-label={`Koreksi absensi ${r.employeeName}`} className={btnIcon}><Pencil className="h-4 w-4" /></button>
+                          </td>
                         )}
-                        {r.checkInDistance !== null && <span className="text-[11px] text-muted-foreground">{r.checkInDistance} m</span>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Panel>
+
+              {/* Mobile */}
+              <ul className="space-y-2 md:hidden">
+                {rows.map((r) => (
+                  <li key={r.id} className="rounded-xl border border-border bg-card p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="truncate font-medium text-foreground">{r.employeeName}</div>
+                        <div className="text-xs text-muted-foreground">{dateLabel(r.workDate)} · {r.shiftName || 'Tanpa shift'}</div>
                       </div>
-                    </td>
-                    {canManage && (
-                      <td className="px-3 py-2.5">
-                        <button onClick={() => openCorrect(r)} aria-label="Koreksi absensi" className="p-1.5 rounded-md hover:bg-muted text-muted-foreground"><Pencil className="w-4 h-4" /></button>
-                      </td>
+                      <StatusPill tone={STATUS_TONE[r.status]}>{ATTENDANCE_STATUS_LABEL[r.status]}</StatusPill>
+                    </div>
+                    <dl className="mt-3 grid grid-cols-3 gap-x-3">
+                      <KV label="Masuk">{hhmm(r.checkInAt)}</KV>
+                      <KV label="Pulang">{hhmm(r.checkOutAt)}</KV>
+                      <KV label="Durasi">{hours(r.workMinutes)}</KV>
+                    </dl>
+                    {(r.lateMinutes > 0 || r.earlyLeaveMinutes > 0) && (
+                      <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+                        {r.lateMinutes > 0 && `Telat ${r.lateMinutes} m`}{r.lateMinutes > 0 && r.earlyLeaveMinutes > 0 && ' · '}{r.earlyLeaveMinutes > 0 && `Pulang awal ${r.earlyLeaveMinutes} m`}
+                      </p>
                     )}
-                  </tr>
+                    {flagList(r)}
+                    {r.source === 'ADMIN' && <p className="mt-1.5 text-xs text-muted-foreground">Dicatat admin</p>}
+                    {r.note && <p className="mt-1.5 whitespace-pre-line text-xs text-muted-foreground">{r.note}</p>}
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
+                      {evidence(r)}
+                      {canManage && (
+                        <button onClick={() => openCorrect(r)} className={btnSecondary}><Pencil className="h-4 w-4" /> Koreksi</button>
+                      )}
+                    </div>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </ul>
+            </>
+          )}
 
           {missing.length > 0 && (
-            <div className="bg-card border border-border rounded-2xl p-4">
-              <h2 className="text-sm font-semibold text-foreground mb-1">Terjadwal tetapi belum absen ({missing.length})</h2>
-              <p className="text-xs text-muted-foreground mb-3">Catat izin, sakit, atau alpha agar rekap lengkap. Shift hari ini yang belum selesai juga muncul di sini.</p>
-              <div className="divide-y divide-border">
+            <Panel title={`Terjadwal tetapi belum absen (${missing.length})`}>
+              <p className="px-4 pt-3 text-sm text-muted-foreground">Catat izin, sakit, atau alpha agar rekap lengkap. Shift hari ini yang belum selesai juga muncul di sini.</p>
+              <ul className="mt-2 divide-y divide-border">
                 {missing.map((m) => (
-                  <div key={`${m.employeeId}-${m.workDate}`} className="py-2 flex items-center justify-between gap-3">
+                  <li key={`${m.employeeId}-${m.workDate}`} className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-foreground truncate">{m.employeeName}</div>
-                      <div className="text-[11px] text-muted-foreground">{dateLabel(m.workDate)} · {m.shiftName} ({m.shiftTime})</div>
+                      <div className="truncate text-sm font-medium text-foreground">{m.employeeName}</div>
+                      <div className="text-xs text-muted-foreground">{dateLabel(m.workDate)} · {m.shiftName} ({m.shiftTime})</div>
                     </div>
                     {canManage && (
-                      <button onClick={() => openCreate(m)} className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md flex items-center gap-1.5 shrink-0"><Plus className="w-3.5 h-3.5" /> Catat</button>
+                      <button onClick={() => openCreate(m)} className={`${btnSecondary} shrink-0`}><Plus className="h-4 w-4" /> Catat</button>
                     )}
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </Panel>
           )}
         </>
       )}
 
-      {editor && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="bg-card border border-border rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-base font-bold text-foreground">{editor.mode === 'correct' ? 'Koreksi absensi' : 'Catat absensi'}</h2>
-                <p className="text-xs text-muted-foreground">{editor.employeeName} · {dateLabel(editor.workDate)}</p>
-              </div>
-              <button onClick={() => setEditor(null)} aria-label="Tutup" className="p-1 text-muted-foreground"><X className="w-5 h-5" /></button>
-            </div>
+      <Sheet
+        open={!!editor}
+        onClose={() => setEditor(null)}
+        title={editor?.mode === 'correct' ? 'Koreksi absensi' : 'Catat absensi'}
+        subtitle={editor ? `${editor.employeeName} · ${dateLabel(editor.workDate)}` : undefined}
+        footer={
+          <>
+            <button onClick={() => setEditor(null)} className={btnSecondary}>Batal</button>
+            <button onClick={save} disabled={saving} className={btnPrimary}>
+              {saving && <Loader2 className="h-4 w-4 animate-spin" />} Simpan
+            </button>
+          </>
+        }
+      >
+        {editor && (
+          <>
             <div>
               <label className={labelCls}>Status</label>
               <select value={editor.status} onChange={(e) => setEditor({ ...editor, status: e.target.value as AttendanceStatus })} className={inputCls}>
@@ -282,7 +334,7 @@ export default function AbsensiPage() {
               </select>
             </div>
             {editor.mode === 'correct' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className={labelCls}>Jam masuk (WIB)</label>
                   <input type="datetime-local" value={editor.checkIn} onChange={(e) => setEditor({ ...editor, checkIn: e.target.value })} className={inputCls} />
@@ -295,18 +347,12 @@ export default function AbsensiPage() {
             )}
             <div>
               <label className={labelCls}>Catatan (wajib)</label>
-              <textarea value={editor.note} onChange={(e) => setEditor({ ...editor, note: e.target.value })} rows={3} placeholder="Alasan koreksi atau keterangan izin" className={inputCls} />
-              <p className="text-[11px] text-muted-foreground mt-1">Nilai sebelum koreksi tersimpan di log aktivitas.</p>
+              <textarea value={editor.note} onChange={(e) => setEditor({ ...editor, note: e.target.value })} rows={3} placeholder="Alasan koreksi atau keterangan izin" className={textareaCls} />
+              <p className={hintCls}>Nilai sebelum koreksi tersimpan di log aktivitas.</p>
             </div>
-            <div className="flex justify-end gap-2">
-              <button onClick={() => setEditor(null)} className="h-9 px-4 bg-muted text-foreground text-sm rounded-lg">Batal</button>
-              <button onClick={save} disabled={saving} className="h-9 px-4 ao-gradient-primary text-white text-sm font-medium rounded-xl disabled:opacity-60 flex items-center gap-2">
-                {saving && <Loader2 className="w-4 h-4 animate-spin" />} Simpan
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Sheet>
     </div>
   );
 }
