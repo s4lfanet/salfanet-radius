@@ -17,6 +17,7 @@ const {
   DisconnectReason,
   Browsers,
   fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const fs = require('fs');
@@ -68,6 +69,27 @@ const CONNECT_STALL_MS = 30000;
 // Silent logger — no noise in PM2 logs except our console.log calls
 const logger = pino({ level: 'silent' });
 
+const withTimeout = (promise, ms) =>
+  Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(null), ms))]).catch(() => null);
+
+/**
+ * Versi WhatsApp Web yang dipakai Baileys harus yang terbaru; versi bawaan paket yang usang
+ * ditolak server dengan "Connection Failure" dan QR tidak pernah dibuat. Sumber utama adalah
+ * web.whatsapp.com (tidak bergantung pada format berkas GitHub), cadangannya GitHub Baileys.
+ * Hasil dengan isLatest false berarti pengambilan gagal dan versi bawaan yang dikembalikan.
+ */
+async function resolveWaVersion() {
+  const sources = [];
+  if (typeof fetchLatestWaWebVersion === 'function') sources.push(['web.whatsapp.com', fetchLatestWaWebVersion]);
+  sources.push(['github', fetchLatestBaileysVersion]);
+  for (const [source, fetcher] of sources) {
+    const result = await withTimeout(fetcher(), 8000);
+    if (result && result.isLatest === true && Array.isArray(result.version)) return { version: result.version, source };
+    console.log(`[WA Service] Gagal mengambil versi dari ${source}: ${result && result.error ? (result.error.message || result.error) : 'timeout'}`);
+  }
+  return null;
+}
+
 async function connectToWhatsApp() {
   // Prevent duplicate connections — only one Baileys instance at a time
   if (isConnecting) {
@@ -96,13 +118,9 @@ async function connectToWhatsApp() {
   try {
     const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
     console.log(`[WA Service] Connecting (saved session: ${state.creds && state.creds.registered ? 'yes' : 'no'})`);
-    // Pengambilan versi terbaru tanpa batas waktu bisa menggantung dan menahan isConnecting selamanya.
-    const latest = await Promise.race([
-      fetchLatestBaileysVersion(),
-      new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
-    ]).catch(() => null);
-    const version = latest && latest.version ? latest.version : undefined;
-    console.log(`[WA Service] Baileys v${version ? version.join('.') : 'default'}, isLatest: ${latest ? latest.isLatest : 'unknown'}`);
+    const resolved = await resolveWaVersion();
+    const version = resolved ? resolved.version : undefined;
+    console.log(`[WA Service] WhatsApp Web version: ${version ? version.join('.') : 'default Baileys (tidak bisa mengambil versi terbaru)'}${resolved ? ` (sumber: ${resolved.source})` : ''}`);
 
     sock = makeWASocket({
       ...(version ? { version } : {}),
