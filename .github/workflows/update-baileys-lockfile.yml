@@ -1,0 +1,35 @@
+name: Update Baileys Lockfile
+
+# Sekali jalan: perbarui pnpm-lock.yaml untuk Baileys 7.1.0 di runner GitHub
+# (sandbox tidak bisa mengakses cdn.sheetjs.com untuk paket xlsx). Dihapus setelah dipakai.
+
+on:
+  push:
+    branches: [chore/baileys-7.1.0]
+    paths: [backend/package.json, .github/workflows/update-baileys-lockfile.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --lockfile-only
+      - name: Cek wa-service memuat Baileys
+        run: |
+          pnpm install --frozen-lockfile --filter backend... --ignore-scripts
+          node -e "const b=require('./backend/node_modules/@whiskeysockets/baileys'); for (const k of ['makeWASocket','useMultiFileAuthState','fetchLatestWaWebVersion']) if (typeof b[k] !== 'function') { console.error('missing', k); process.exit(1) } console.log('ok')"
+      - name: Commit lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          git diff --cached --stat
+          git diff --cached --quiet || { git commit -m "chore(backend): perbarui pnpm-lock.yaml untuk Baileys 7.1.0"; git push; }
