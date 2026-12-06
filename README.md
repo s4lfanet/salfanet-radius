@@ -1128,6 +1128,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### vBelum dirilis — 6 Des 2026: URL portal berbahasa Indonesia
+
+- Alamat portal web kini berbahasa Indonesia: `/teknisi`, `/kolektor`, `/pelanggan`, dan `/agen` (sebelumnya `/technician`, `/collector`, `/customer`, `/agent`).
+- Alamat lama dialihkan otomatis (301) ke alamat baru, termasuk semua sub-halaman, jadi tautan di WhatsApp, bookmark, dan push lama tetap bisa dibuka.
+- Alamat `/api/...` tidak berubah, jadi semua APK lama tetap berfungsi. Manifest PWA memakai alamat baru; aplikasi web yang sudah dipasang di layar utama tetap terbuka lewat pengalihan.
+- Daftar Agen (Hotspot > Agen) di admin tetap di `/admin/hotspot/agent`.
+
 ### vBelum dirilis — 6 Des 2026: Absensi radius ketat, foto wajah, Kepegawaian baru
 
 **Versi APK:** Teknisi 1.10.9, Kolektor 1.5.7.
@@ -1195,12 +1202,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Versi APK Teknisi dinaikkan ke 1.3.0 (build 4). Versi sebelumnya tidak naik di rilis terbaru, jadi HP yang sudah memasangnya tidak ditawari pembaruan. Setelah APK ini terpasang, pembaruan berikutnya muncul otomatis seperti APK lain.
 - Berisi perbaikan absensi (pesan galat kamera dan GPS, GPS dalam ruangan, refresh tab, istirahat), kartu absensi di Beranda, area tiket, dan perbaikan antrean pelacakan.
-
-### vBelum dirilis — APK: isi pesan dan form sesuai web app
-
-- APK Agent: pesan voucher (bagikan dan kirim WhatsApp) memakai format yang sama dengan portal web agen: judul, kode, paket, status, total, penutup. Password hanya ditambahkan bila berbeda dari kode. Tombol Salin tetap menyalin daftar kode saja.
-- APK Admin: form Tambah Pelanggan punya kolom Biaya pemasangan (boleh 0) dengan penjelasan alur tagihan awal; teks persetujuan pendaftaran menjelaskan tagihan awal hanya terlihat di admin dan info akun dikirim setelah lunas.
-- Hasil audit: pengiriman tagihan, pengingat, kode voucher (admin), dan pesan WhatsApp kolektor di APK sudah memakai backend/templat yang sama dengan web.
 
 <!-- AUTO-CHANGELOG:END -->
 
