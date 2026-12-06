@@ -238,7 +238,7 @@ function PaymentSuccessContent() {
             </div>
           </div>
 
-          <button onClick={() => router.push('/agent/dashboard')} className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-primary rounded-xl ">
+          <button onClick={() => router.push('/agen/dashboard')} className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-primary rounded-xl ">
             {t('payment.toDashboard')}<ArrowRight className="w-4 h-4" />
           </button>
 

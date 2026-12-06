@@ -5,10 +5,10 @@ import { Check, Copy, ExternalLink, KeyRound } from 'lucide-react';
 
 const PORTALS = {
   admin: { label: 'Admin & staf kantor', path: '/admin/login' },
-  technician: { label: 'Teknisi', path: '/technician/login' },
-  collector: { label: 'Kolektor', path: '/collector/login' },
-  agent: { label: 'Agen voucher', path: '/agent' },
-  customer: { label: 'Pelanggan', path: '/customer/login' },
+  technician: { label: 'Teknisi', path: '/teknisi/login' },
+  collector: { label: 'Kolektor', path: '/kolektor/login' },
+  agent: { label: 'Agen voucher', path: '/agen' },
+  customer: { label: 'Pelanggan', path: '/pelanggan/login' },
 } as const;
 
 export type PortalKey = keyof typeof PORTALS;

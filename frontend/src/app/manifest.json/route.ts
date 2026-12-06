@@ -8,13 +8,13 @@ export async function GET() {
     name: '',
     short_name: 'Salfanet',
     description: 'Billing & RADIUS management system untuk ISP/RTRW.NET',
-    start_url: '/customer',
+    start_url: '/pelanggan',
     scope: '/',
     theme_color: '#06b6d4',
     background_color: '#03131d',
     shortcuts: [
       { name: 'Admin Panel', url: '/admin' },
-      { name: 'Portal Pelanggan', url: '/customer' },
+      { name: 'Portal Pelanggan', url: '/pelanggan' },
     ],
   });
 

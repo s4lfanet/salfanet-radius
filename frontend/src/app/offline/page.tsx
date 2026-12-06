@@ -49,13 +49,13 @@ export default function OfflinePage() {
               Admin
             </a>
             <a
-              href="/customer"
+              href="/pelanggan"
               className="py-2 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-sm rounded-lg text-center transition-colors"
             >
               Customer
             </a>
             <a
-              href="/agent"
+              href="/agen"
               className="py-2 px-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-sm rounded-lg text-center transition-colors"
             >
               Agent

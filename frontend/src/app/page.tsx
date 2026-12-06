@@ -4,5 +4,5 @@ import { redirect } from 'next/navigation';
 // Customer page handles auth check internally (redirects to /login if no session)
 // Admin panel is at /admin or /admin/login (not public-facing)
 export default function Home() {
-  redirect('/customer');
+  redirect('/pelanggan');
 }

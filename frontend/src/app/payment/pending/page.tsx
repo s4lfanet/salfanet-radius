@@ -151,7 +151,7 @@ function PaymentPendingContent() {
           <button
             onClick={() => {
               if (token) router.push(`/pay/${token}`);
-              else router.push('/customer');
+              else router.push('/pelanggan');
             }}
             className="w-full px-4 py-3 text-xs font-medium text-muted-foreground/70 hover:text-white"
           >

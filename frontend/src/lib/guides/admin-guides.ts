@@ -397,7 +397,7 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/hotspot/agent',
     title: 'Daftar Agen',
     section: S.customers,
-    summary: 'Reseller voucher. Agen login di portal /agent, membeli voucher dari saldonya, dan menjualnya kembali.',
+    summary: 'Reseller voucher. Agen login di portal /agen, membeli voucher dari saldonya, dan menjualnya kembali.',
     steps: [
       'Klik Tambah Agen: isi nama, telepon, dan router tempat voucher agen dipakai.',
       'Isi saldo agen lewat Sesuaikan Saldo, atau setujui deposit yang diajukan agen.',
@@ -1134,7 +1134,7 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/technicians',
     title: 'Kelola Teknisi',
     section: S.management,
-    summary: 'Akun teknisi lapangan. Teknisi login di portal /technician dengan username dan password, sama seperti kolektor.',
+    summary: 'Akun teknisi lapangan. Teknisi login di portal /teknisi dengan username dan password, sama seperti kolektor.',
     steps: [
       'Klik Tambah Teknisi, isi nama, nomor HP, username, dan password (minimal 6 karakter).',
       'Bagikan alamat login teknisi yang tampil di atas daftar, beserta username dan passwordnya.',
