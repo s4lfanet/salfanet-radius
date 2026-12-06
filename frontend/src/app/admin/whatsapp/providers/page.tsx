@@ -363,7 +363,7 @@ export default function WhatsAppProvidersPage() {
         const waiting = await response.json().catch(() => ({}));
         setQrWaitMessage(typeof waiting?.message === 'string' ? waiting.message : '');
         qrRetryRef.current += 1;
-        if (qrRetryRef.current > 20) {
+        if (qrRetryRef.current > 40) {
           setQrTimedOut(true);
         } else {
           retrying = true;
