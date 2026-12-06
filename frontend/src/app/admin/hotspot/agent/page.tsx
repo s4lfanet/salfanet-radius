@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
-import { Plus, Pencil, Trash2, Users, TrendingUp, Calendar, Eye, Wallet, DollarSign, RefreshCw } from 'lucide-react';
+import { Plus, Pencil, Trash2, Eye, Wallet, DollarSign, RefreshCw, Search } from 'lucide-react';
+import { PageHeader, Panel, StatStrip, StatusPill, Segmented, EmptyState, LoadingBlock, inputCls, btnPrimary, btnSecondary, btnGhost, btnDanger, btnIcon } from '@/components/kepegawaian/ui';
 import { useTranslation } from '@/hooks/useTranslation';
 import {
   SimpleModal,
@@ -88,6 +89,8 @@ export default function AgentPage() {
   const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
   const [deleteAgentId, setDeleteAgentId] = useState<string | null>(null);
   const [selectedAgents, setSelectedAgents] = useState<string[]>([]);
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [bulkStatusOpen, setBulkStatusOpen] = useState(false);
   const [bulkStatusValue, setBulkStatusValue] = useState<boolean>(true);
@@ -162,14 +165,6 @@ export default function AgentPage() {
 
   const resetForm = () => {
     setFormData({ name: '', phone: '', email: '', address: '', routerId: '', isActive: true });
-  };
-
-  const toggleSelectAll = () => {
-    if (selectedAgents.length === agents.length) {
-      setSelectedAgents([]);
-    } else {
-      setSelectedAgents(agents.map(a => a.id));
-    }
   };
 
   const toggleSelectAgent = (agentId: string) => {
@@ -296,304 +291,233 @@ export default function AgentPage() {
 
   const formatDate = (date: string) => formatWIB(date, 'dd MMM yyyy HH:mm');
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <RefreshCw className="w-12 h-12 animate-spin text-brand-500 dark:text-brand-500 dark:drop- relative z-10" />
-      </div>
-    );
-  }
+  const q = query.trim().toLowerCase();
+  const filtered = agents.filter((a) => {
+    if (statusFilter === 'active' && !a.isActive) return false;
+    if (statusFilter === 'inactive' && a.isActive) return false;
+    if (!q) return true;
+    return [a.name, a.phone, a.email, a.router?.name].some((v) => (v || '').toLowerCase().includes(q));
+  });
+  const activeCount = agents.filter((a) => a.isActive).length;
+  const monthTotal = agents.reduce((sum, a) => sum + a.stats.currentMonth.total, 0);
+  const allTimeTotal = agents.reduce((sum, a) => sum + a.stats.allTime.total, 0);
+  const allVisibleSelected = filtered.length > 0 && filtered.every((a) => selectedAgents.includes(a.id));
+  const toggleSelectVisible = () => {
+    if (allVisibleSelected) setSelectedAgents(selectedAgents.filter((id) => !filtered.some((a) => a.id === id)));
+    else setSelectedAgents(Array.from(new Set([...selectedAgents, ...filtered.map((a) => a.id)])));
+  };
+  const statusPill = (agent: Agent) => (
+    <StatusPill tone={agent.isActive ? 'good' : 'neutral'}>{agent.isActive ? t('common.active') : t('common.inactive')}</StatusPill>
+  );
+  const routerLabel = (agent: Agent) => (agent.router ? agent.router.name : t('agent.notAssigned'));
+
+  if (loading) return <LoadingBlock />;
 
   return (
     <div className="bg-background relative">
-      <div className="relative z-10 space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Users className="h-5 w-5" /></span>
-              {t('agent.title')}
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('agent.subtitle')}</p>
+      <div className="relative z-10 space-y-5">
+        <PageHeader
+          title={t('agent.title')}
+          description={t('agent.subtitle')}
+          actions={
+            <>
+              <button type="button" onClick={() => refetchAgents()} className={btnIcon + ' border border-border bg-card'} aria-label="Perbarui data" title="Perbarui data">
+                <RefreshCw className="h-4 w-4" />
+              </button>
+              <button type="button" onClick={() => { resetForm(); setEditingAgent(null); setIsDialogOpen(true); }} className={btnPrimary}>
+                <Plus className="h-4 w-4" />
+                {t('agent.addAgent')}
+              </button>
+            </>
+          }
+        />
+
+        <StatStrip
+          className="sm:grid-cols-2 lg:grid-cols-4"
+          items={[
+            { label: t('common.total'), value: agents.length },
+            { label: t('common.active'), value: activeCount, tone: 'good' },
+            { label: currentMonthName, value: <span className="text-lg">{formatCurrency(monthTotal)}</span> },
+            { label: t('agent.allTime'), value: <span className="text-lg">{formatCurrency(allTimeTotal)}</span> },
+          ]}
+        />
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative sm:max-w-sm sm:flex-1">
+            <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari nama, telepon, atau router"
+              aria-label="Cari agen"
+              className={inputCls + ' pl-9'}
+            />
           </div>
-          <div className="flex gap-2">
-            {selectedAgents.length > 0 && (
-              <>
-                <button
-                  onClick={() => setBulkStatusOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
-                >
-                  <Users className="w-3.5 h-3.5" />
-                  Set Status ({selectedAgents.length})
-                </button>
-                <button
-                  onClick={() => setBulkDeleteOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-destructive text-destructive-foreground rounded-md hover:bg-destructive/90"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  Delete ({selectedAgents.length})
-                </button>
-              </>
-            )}
-            <button
-              onClick={() => refetchAgents()}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-card border border-border rounded-md hover:bg-muted"
-              title="Perbarui Data"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => { resetForm(); setEditingAgent(null); setIsDialogOpen(true); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              {t('agent.addAgent')}
-            </button>
-          </div>
+          <Segmented
+            label="Filter status"
+            value={statusFilter}
+            onChange={setStatusFilter}
+            options={[
+              { value: 'all', label: 'Semua' },
+              { value: 'active', label: t('common.active') },
+              { value: 'inactive', label: t('common.inactive') },
+            ]}
+          />
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div className="bg-card p-2.5 rounded-lg border border-border">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
-                <div className="text-lg font-bold text-foreground">{agents.length}</div>
-              </div>
-              <Users className="w-4 h-4 text-primary" />
-            </div>
+        {selectedAgents.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-2" role="status">
+            <span className="mr-auto text-sm font-medium text-foreground">{selectedAgents.length} agen dipilih</span>
+            <button type="button" onClick={() => setBulkStatusOpen(true)} className={btnSecondary}>Ubah status</button>
+            <button type="button" onClick={() => setBulkDeleteOpen(true)} className={btnDanger}>
+              <Trash2 className="h-4 w-4" />
+              Hapus
+            </button>
+            <button type="button" onClick={() => setSelectedAgents([])} className={btnGhost}>Batal</button>
           </div>
-          <div className="bg-card p-2.5 rounded-lg border border-border">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-[11px] font-medium text-muted-foreground">{t('common.active')}</div>
-                <div className="text-lg font-bold text-success">{agents.filter((a) => a.isActive).length}</div>
-              </div>
-              <TrendingUp className="w-4 h-4 text-success" />
-            </div>
-          </div>
-          <div className="bg-card p-2.5 rounded-lg border border-border">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-[11px] font-medium text-muted-foreground">{t('agent.allTime')}</div>
-                <div className="text-sm font-bold text-accent">
-                  {formatCurrency(agents.reduce((sum, a) => sum + a.stats.allTime.total, 0))}
-                </div>
-              </div>
-              <Calendar className="w-4 h-4 text-accent" />
-            </div>
-          </div>
-        </div>
+        )}
 
-        {/* Mobile Card View */}
-        <div className="block md:hidden space-y-3">
-          {agents.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground"><Users className="w-8 h-8 mx-auto mb-2 opacity-40" /><p className="text-xs">{t('agent.noAgentsFound')}</p></div>
-          ) : (
-            agents.map((agent) => (
-              <div key={agent.id} className="ao-card p-3">
-                <div className="flex items-start justify-between mb-2 min-w-0">
-                  <div className="flex items-center gap-2">
+        {filtered.length === 0 ? (
+          <Panel>
+            <EmptyState
+              title={agents.length === 0 ? t('agent.noAgentsFound') : 'Tidak ada agen yang cocok'}
+              hint={agents.length === 0 ? 'Klik Tambah Agen untuk membuat agen pertama.' : 'Ubah kata kunci atau filter status.'}
+            />
+          </Panel>
+        ) : (
+          <>
+            {/* Mobile */}
+            <ul className="space-y-3 md:hidden">
+              {filtered.map((agent) => (
+                <li key={agent.id} className="rounded-xl border border-border bg-card">
+                  <div className="flex items-start gap-3 p-4 pb-3">
                     <input
                       type="checkbox"
                       checked={selectedAgents.includes(agent.id)}
                       onChange={() => toggleSelectAgent(agent.id)}
-                      className="w-3.5 h-3.5 rounded border-border text-primary focus:ring-primary"
+                      aria-label={`Pilih ${agent.name}`}
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-border"
                     />
-                    <div>
-                      <div className="font-medium text-sm text-foreground">{agent.name}</div>
-                      {agent.email && <div className="text-[11px] text-muted-foreground">{agent.email}</div>}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="truncate text-base font-semibold text-foreground">{agent.name}</h3>
+                        {statusPill(agent)}
+                      </div>
+                      <p className="mt-0.5 truncate text-sm text-muted-foreground">{agent.phone}{agent.email ? `, ${agent.email}` : ''}</p>
+                      <p className="truncate text-sm text-muted-foreground">Router: {routerLabel(agent)}</p>
                     </div>
                   </div>
-                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${agent.isActive ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'}`}>
-                    {agent.isActive ? t('common.active') : t('common.inactive')}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
-                  <div>
-                    <div className="text-[11px] text-muted-foreground">{t('common.phone')}</div>
-                    <div>{agent.phone}</div>
+                  <dl className="grid grid-cols-3 gap-px border-y border-border bg-border text-sm">
+                    <div className="bg-card px-3 py-2.5">
+                      <dt className="text-xs text-muted-foreground">{t('hotspot.stockLabel')}</dt>
+                      <dd className="mt-0.5 font-semibold tabular-nums text-foreground">{agent.voucherStock || 0}</dd>
+                    </div>
+                    <div className="bg-card px-3 py-2.5">
+                      <dt className="text-xs text-muted-foreground">{t('agent.balance')}</dt>
+                      <dd className="mt-0.5 font-semibold tabular-nums text-foreground">{formatCurrency(agent.balance)}</dd>
+                    </div>
+                    <div className="bg-card px-3 py-2.5">
+                      <dt className="text-xs text-muted-foreground">{currentMonthName}</dt>
+                      <dd className="mt-0.5 font-semibold tabular-nums text-foreground">{formatCurrency(agent.stats.currentMonth.total)}</dd>
+                      <dd className="text-xs tabular-nums text-muted-foreground">{agent.stats.currentMonth.count} vcr</dd>
+                    </div>
+                  </dl>
+                  <p className="px-4 py-2 text-xs text-muted-foreground">
+                    {t('agent.allTime')}: <span className="font-medium tabular-nums text-foreground">{formatCurrency(agent.stats.allTime.total)}</span> ({agent.stats.allTime.count} vcr)
+                    {agent.minBalance > 0 && <> &middot; Saldo minimum {formatCurrency(agent.minBalance)}</>}
+                  </p>
+                  <div className="grid grid-cols-4 gap-1 border-t border-border p-1.5">
+                    <button type="button" onClick={() => openBalanceModal(agent)} className="flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg text-xs text-foreground hover:bg-muted">
+                      <Wallet className="h-4 w-4" />Saldo
+                    </button>
+                    <button type="button" onClick={() => handleViewHistory(agent)} className="flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg text-xs text-foreground hover:bg-muted">
+                      <Eye className="h-4 w-4" />Riwayat
+                    </button>
+                    <button type="button" onClick={() => handleEdit(agent)} className="flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg text-xs text-foreground hover:bg-muted">
+                      <Pencil className="h-4 w-4" />Edit
+                    </button>
+                    <button type="button" onClick={() => setDeleteAgentId(agent.id)} className="flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg text-xs text-red-600 hover:bg-red-500/10 dark:text-red-400">
+                      <Trash2 className="h-4 w-4" />Hapus
+                    </button>
                   </div>
-                  <div>
-                    <div className="text-[11px] text-muted-foreground">{t('agent.router')}</div>
-                    <div>{agent.router ? agent.router.name : <span className="italic text-muted-foreground">{t('agent.notAssigned')}</span>}</div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-muted-foreground">{t('hotspot.stockLabel')}</div>
-                    <div className="font-medium text-primary">{agent.voucherStock || 0}</div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-muted-foreground">{t('agent.balance')}</div>
-                    <div className="font-semibold text-success">{formatCurrency(agent.balance)}</div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-muted-foreground">{currentMonthName}</div>
-                    <div className="font-medium">{formatCurrency(agent.stats.currentMonth.total)}</div>
-                    <div className="text-[11px] text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-muted-foreground">{t('agent.allTime')}</div>
-                    <div className="font-medium">{formatCurrency(agent.stats.allTime.total)}</div>
-                    <div className="text-[11px] text-muted-foreground">{agent.stats.allTime.count} vcr</div>
-                  </div>
-                </div>
-                <div className="flex justify-end gap-1 border-t border-border pt-2">
-                  <button onClick={() => openBalanceModal(agent)} className="p-2 text-primary hover:bg-primary/10 rounded" title="Sesuaikan Saldo">
-                    <Wallet className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => handleViewHistory(agent)} className="p-2 text-accent hover:bg-accent/10 rounded" title="Riwayat">
-                    <Eye className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => handleEdit(agent)} className="p-2 text-muted-foreground hover:bg-muted rounded" title="Edit">
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => setDeleteAgentId(agent.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded" title="Hapus">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
+                </li>
+              ))}
+            </ul>
 
-        {/* Table - Desktop */}
-        <div className="hidden md:block bg-card rounded-lg border border-border overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="ao-table w-full">
-              <thead className="bg-muted border-b border-border">
-                <tr>
-                  <th className="px-3 py-2 text-left">
-                    <input
-                      type="checkbox"
-                      checked={selectedAgents.length === agents.length && agents.length > 0}
-                      onChange={toggleSelectAll}
-                      className="w-3.5 h-3.5 rounded border-border text-primary focus:ring-primary"
-                    />
-                  </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.name')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('common.phone')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('agent.router')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.stockLabel')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('hotspot.lastLoginLabel')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('agent.balance')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">
-                    <div>{currentMonthName}</div>
-                  </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden xl:table-cell">{t('agent.allTime')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {agents.length === 0 ? (
-                  <tr>
-                    <td colSpan={11} className="px-3 py-8 text-center text-muted-foreground text-xs">{t('agent.noAgentsFound')}</td>
-                  </tr>
-                ) : (
-                  agents.map((agent) => (
-                    <tr key={agent.id} className="hover:bg-muted">
-                      <td className="px-3 py-2">
-                        <input
-                          type="checkbox"
-                          checked={selectedAgents.includes(agent.id)}
-                          onChange={() => toggleSelectAgent(agent.id)}
-                          className="w-3.5 h-3.5 rounded border-border text-primary focus:ring-primary"
-                        />
-                      </td>
-                      <td className="px-3 py-2">
-                        <div className="font-medium text-xs text-foreground">{agent.name}</div>
-                        {agent.email && <div className="text-[11px] text-muted-foreground">{agent.email}</div>}
-                      </td>
-                      <td className="px-3 py-2 text-xs hidden sm:table-cell">{agent.phone}</td>
-                      <td className="px-3 py-2 hidden md:table-cell">
-                        {agent.router ? (
-                          <div>
-                            <div className="font-medium text-[11px]">{agent.router.name}</div>
-                            <div className="text-[11px] text-muted-foreground">{agent.router.nasname}</div>
-                          </div>
-                        ) : (
-                          <span className="text-[11px] text-muted-foreground italic">{t('agent.notAssigned')}</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2">
-                        <div className="font-medium text-xs text-primary">{agent.voucherStock || 0}</div>
-                        <div className="text-[11px] text-muted-foreground">{t('hotspot.voucherLabel')}</div>
-                      </td>
-                      <td className="px-3 py-2 hidden lg:table-cell">
-                        {agent.lastLogin ? (
-                          <div>
-                            <div className="text-[11px] font-medium">{formatDate(agent.lastLogin).split(',')[0]}</div>
-                            <div className="text-[11px] text-muted-foreground">{formatDate(agent.lastLogin).split(',')[1]}</div>
-                          </div>
-                        ) : (
-                          <span className="text-[11px] text-muted-foreground italic">{t('hotspot.notLoggedIn')}</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2">
-                        <div className="flex items-center gap-1">
-                          <div>
-                            <div className="font-semibold text-[11px] text-success">{formatCurrency(agent.balance)}</div>
-                            {agent.minBalance > 0 && (
-                              <div className="text-[11px] text-muted-foreground">Min: {formatCurrency(agent.minBalance)}</div>
-                            )}
-                          </div>
-                          <button
-                            onClick={() => openBalanceModal(agent)}
-                            className="p-1 text-primary hover:bg-primary/10 rounded"
-                            title="Sesuaikan Saldo"
-                          >
-                            <Wallet className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-3 py-2">
-                        <div className="font-medium text-[11px]">{formatCurrency(agent.stats.currentMonth.total)}</div>
-                        <div className="text-[11px] text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
-                      </td>
-                      <td className="px-3 py-2 hidden xl:table-cell">
-                        <div className="font-medium text-[11px]">{formatCurrency(agent.stats.allTime.total)}</div>
-                        <div className="text-[11px] text-muted-foreground">{agent.stats.allTime.count} vcr</div>
-                      </td>
-                      <td className="px-3 py-2">
-                        <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${agent.isActive
-                          ? 'bg-success/10 text-success'
-                          : 'bg-destructive/10 text-destructive'
-                          }`}>
-                          {agent.isActive ? t('common.active') : t('common.inactive')}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2 text-right">
-                        <div className="flex justify-end gap-1">
-                          <button
-                            onClick={() => handleViewHistory(agent)}
-                            className="p-1 text-accent hover:bg-accent/10 rounded"
-                            title="Riwayat"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            onClick={() => handleEdit(agent)}
-                            className="p-1 text-muted-foreground hover:bg-muted rounded"
-                            title="Edit"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            onClick={() => setDeleteAgentId(agent.id)}
-                            className="p-1 text-destructive hover:bg-destructive/10 rounded"
-                            title="Hapus"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </td>
+            {/* Desktop */}
+            <Panel className="hidden overflow-hidden md:block">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border bg-muted/40 text-left text-xs font-medium text-muted-foreground">
+                      <th className="w-10 px-4 py-3">
+                        <input type="checkbox" checked={allVisibleSelected} onChange={toggleSelectVisible} aria-label="Pilih semua agen yang tampil" className="h-4 w-4 rounded border-border" />
+                      </th>
+                      <th className="px-3 py-3">Agen</th>
+                      <th className="px-3 py-3">{t('agent.router')}</th>
+                      <th className="px-3 py-3 text-right">{t('hotspot.stockLabel')}</th>
+                      <th className="px-3 py-3 text-right">{t('agent.balance')}</th>
+                      <th className="px-3 py-3 text-right">{currentMonthName}</th>
+                      <th className="hidden px-3 py-3 text-right xl:table-cell">{t('agent.allTime')}</th>
+                      <th className="hidden px-3 py-3 lg:table-cell">{t('hotspot.lastLoginLabel')}</th>
+                      <th className="px-3 py-3">{t('common.status')}</th>
+                      <th className="px-3 py-3 text-right"><span className="sr-only">{t('common.actions')}</span></th>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {filtered.map((agent) => (
+                      <tr key={agent.id} className="hover:bg-muted/40">
+                        <td className="px-4 py-3">
+                          <input type="checkbox" checked={selectedAgents.includes(agent.id)} onChange={() => toggleSelectAgent(agent.id)} aria-label={`Pilih ${agent.name}`} className="h-4 w-4 rounded border-border" />
+                        </td>
+                        <td className="px-3 py-3">
+                          <div className="font-medium text-foreground">{agent.name}</div>
+                          <div className="text-xs text-muted-foreground">{agent.phone}{agent.email ? `, ${agent.email}` : ''}</div>
+                        </td>
+                        <td className="px-3 py-3">
+                          {agent.router ? (
+                            <>
+                              <div className="text-foreground">{agent.router.name}</div>
+                              <div className="text-xs text-muted-foreground">{agent.router.nasname}</div>
+                            </>
+                          ) : (
+                            <span className="text-muted-foreground">{t('agent.notAssigned')}</span>
+                          )}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">{agent.voucherStock || 0}</td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          <div className="font-medium text-foreground">{formatCurrency(agent.balance)}</div>
+                          {agent.minBalance > 0 && <div className="text-xs text-muted-foreground">Min {formatCurrency(agent.minBalance)}</div>}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums">
+                          <div className="text-foreground">{formatCurrency(agent.stats.currentMonth.total)}</div>
+                          <div className="text-xs text-muted-foreground">{agent.stats.currentMonth.count} vcr</div>
+                        </td>
+                        <td className="hidden px-3 py-3 text-right tabular-nums xl:table-cell">
+                          <div className="text-foreground">{formatCurrency(agent.stats.allTime.total)}</div>
+                          <div className="text-xs text-muted-foreground">{agent.stats.allTime.count} vcr</div>
+                        </td>
+                        <td className="hidden px-3 py-3 text-muted-foreground lg:table-cell">
+                          {agent.lastLogin ? formatDate(agent.lastLogin) : t('hotspot.notLoggedIn')}
+                        </td>
+                        <td className="px-3 py-3">{statusPill(agent)}</td>
+                        <td className="px-3 py-3">
+                          <div className="flex justify-end">
+                            <button type="button" onClick={() => openBalanceModal(agent)} className={btnIcon} aria-label={`Sesuaikan saldo ${agent.name}`} title="Sesuaikan saldo"><Wallet className="h-4 w-4" /></button>
+                            <button type="button" onClick={() => handleViewHistory(agent)} className={btnIcon} aria-label={`Riwayat ${agent.name}`} title="Riwayat"><Eye className="h-4 w-4" /></button>
+                            <button type="button" onClick={() => handleEdit(agent)} className={btnIcon} aria-label={`Edit ${agent.name}`} title="Edit"><Pencil className="h-4 w-4" /></button>
+                            <button type="button" onClick={() => setDeleteAgentId(agent.id)} className={btnIcon + ' hover:text-red-600!'} aria-label={`Hapus ${agent.name}`} title="Hapus"><Trash2 className="h-4 w-4" /></button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Panel>
+          </>
+        )}
 
         {/* Add/Edit Dialog */}
         <SimpleModal isOpen={isDialogOpen} onClose={() => { setIsDialogOpen(false); setEditingAgent(null); resetForm(); }} size="sm">
