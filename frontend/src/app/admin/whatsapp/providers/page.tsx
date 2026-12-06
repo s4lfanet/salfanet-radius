@@ -353,7 +353,12 @@ export default function WhatsAppProvidersPage() {
       const url = `/api/whatsapp/providers/${provider.id}/qr`;
       const response = await fetch(buildUrl(url), { credentials: 'include' });
 
-      if (response.ok) {
+      if (response.status === 202) {
+        retrying = true;
+        setTimeout(() => {
+          if (showQrModalRef.current) showQrCode(provider);
+        }, 2500);
+      } else if (response.ok) {
         if (provider.type === 'mpwa' || provider.type === 'baileys') {
           const data = await response.json();
           if (data.status === 'qrcode' && data.qrcode) {
@@ -368,12 +373,6 @@ export default function WhatsAppProvidersPage() {
           setQrImage(imageUrl);
           startQrPolling(provider);
         }
-      } else if (response.status === 202) {
-        // Baileys WAITING - QR belum siap, retry otomatis
-        retrying = true;
-        setTimeout(() => {
-          if (showQrModalRef.current) showQrCode(provider);
-        }, 2500);
       } else if (response.status === 422) {
         const errorData = await response.json();
         addToast({ type: 'info', title: 'Info', description: errorData.error || t('whatsapp.deviceAlreadyConnected') });

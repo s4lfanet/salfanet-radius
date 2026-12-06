@@ -106,7 +106,9 @@ async function connectToWhatsApp() {
       defaultQueryTimeoutMs: 30000,
     });
 
+    const thisSock = sock;
     sock.ev.on('connection.update', async (update) => {
+      if (sock !== thisSock) return; // event dari socket lama, abaikan
       const { connection, lastDisconnect, qr } = update;
 
       if (qr) {
@@ -184,7 +186,11 @@ app.get('/qr', (_req, res) => {
   }
 
   // Auto-restart if session was logged out or errored — so user just needs to click QR
-  if ((connectionStatus === 'logged_out' || connectionStatus === 'error') && !isConnecting) {
+  const needsStart =
+    (connectionStatus === 'logged_out' || connectionStatus === 'error' || !sock) &&
+    !isConnecting &&
+    !reconnectTimer;
+  if (needsStart) {
     console.log(`[WA Service] Auto-restarting from state '${connectionStatus}' on QR request...`);
     connectToWhatsApp().catch(err => console.error('[WA Service] Auto-restart error:', err));
   }
