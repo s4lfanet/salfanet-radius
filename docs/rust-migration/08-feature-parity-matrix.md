@@ -9,6 +9,8 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 ## Rekap
 
+4 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
+
 | Phase | Endpoint | Status |
 |---:|---:|---|
 | 2 | 80 | NOT STARTED |
@@ -480,7 +482,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | hotspot | agents history | `GET /api/hotspot/agents/[id]/history` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | hotspot | agents balance | `POST /api/hotspot/agents/balance` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | hotspot | profiles | `DELETE /api/hotspot/profiles` | — | 2 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| hotspot | profiles | `GET /api/hotspot/profiles` | — | 2 file | admin, collector | NOT STARTED | — | — | — | Phase 3 | — |
+| hotspot | profiles | `GET /api/hotspot/profiles` | `GET /api/hotspot/profiles` | 2 file | admin, collector | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | hotspot | profiles | `POST /api/hotspot/profiles` | — | 2 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | hotspot | profiles | `PUT /api/hotspot/profiles` | — | 2 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | hotspot | profiles sync | `POST /api/hotspot/profiles/sync` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
@@ -633,7 +635,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | network | otbs stats | `GET /api/network/otbs/stats` | — | — | — | NOT STARTED | — | — | — | Phase 2 | — |
 | network | quality | `GET /api/network/quality` | — | 1 file | — | NOT STARTED | — | — | — | Phase 2 | — |
 | network | routers | `DELETE /api/network/routers` | — | 11 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| network | routers | `GET /api/network/routers` | — | 11 file | admin, collector | NOT STARTED | — | — | — | Phase 2 | — |
+| network | routers | `GET /api/network/routers` | `GET /api/network/routers` | 11 file | admin, collector | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 2 | — |
 | network | routers | `POST /api/network/routers` | — | 11 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | network | routers | `PUT /api/network/routers` | — | 11 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | network | routers detect-public-ip | `POST /api/network/routers/[id]/detect-public-ip` | — | — | admin | NOT STARTED | — | — | — | Phase 4 | — |
@@ -769,7 +771,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | pppoe | approvals | `GET /api/pppoe/approvals` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | approvals | `POST /api/pppoe/approvals` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | areas | `DELETE /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | areas | `GET /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 3 | — |
+| pppoe | areas | `GET /api/pppoe/areas` | `GET /api/pppoe/areas` | 6 file | admin, collector | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | pppoe | areas | `POST /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | areas | `PUT /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | customers | `DELETE /api/pppoe/customers` | — | — | — | NOT STARTED | — | — | — | Phase 4 | — |
@@ -785,7 +787,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | pppoe | installers import-technicians | `GET /api/pppoe/installers/import-technicians` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | installers import-technicians | `POST /api/pppoe/installers/import-technicians` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | profiles | `DELETE /api/pppoe/profiles` | — | 3 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | profiles | `GET /api/pppoe/profiles` | — | 3 file | admin, collector | NOT STARTED | — | — | — | Phase 3 | — |
+| pppoe | profiles | `GET /api/pppoe/profiles` | `GET /api/pppoe/profiles` | 3 file | admin, collector | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | pppoe | profiles | `POST /api/pppoe/profiles` | — | 3 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | profiles | `PUT /api/pppoe/profiles` | — | 3 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | profiles sync-mikrotik | `GET /api/pppoe/profiles/sync-mikrotik` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 3 | — |

@@ -1,0 +1,17 @@
+[package]
+name = "salfanet-domain"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+serde = { version = "1.0.229", features = ["derive"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "mysql", "chrono", "derive"] }
+
+[dev-dependencies]
+serde_json = "1.0.157"

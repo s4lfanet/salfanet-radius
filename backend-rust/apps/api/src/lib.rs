@@ -1,13 +1,18 @@
-//! HTTP surface. Phase 1 serves operational endpoints only; nginx routes none
-//! of them, and each also refuses callers that are not on this machine.
+//! HTTP surface: migrated `/api` reads, and operational endpoints that nginx
+//! does not route and that refuse callers from other machines.
 
+mod admin;
 mod error;
 mod internal;
 mod middleware;
 
 use std::{sync::Arc, time::Duration};
 
-use axum::{Router, http::StatusCode, routing::get};
+use axum::{
+    Router,
+    http::{HeaderName, HeaderValue, StatusCode, header},
+    routing::get,
+};
 use metrics_exporter_prometheus::PrometheusHandle;
 use salfanet_auth::Authenticator;
 use sqlx::MySqlPool;
@@ -16,6 +21,7 @@ use tower_http::{
     catch_panic::CatchPanicLayer,
     limit::RequestBodyLimitLayer,
     request_id::{MakeRequestUuid, PropagateRequestIdLayer, SetRequestIdLayer},
+    set_header::SetResponseHeaderLayer,
     timeout::TimeoutLayer,
     trace::TraceLayer,
 };
@@ -28,10 +34,43 @@ pub struct AppState {
     pub pool: MySqlPool,
     pub auth: Authenticator,
     pub metrics: PrometheusHandle,
+    /// `RADIUS_SERVER_IP` or `VPS_IP`; detected from the interfaces if unset.
+    pub radius_server_ip: Option<String>,
+}
+
+/// Headers `backend/next.config.ts` puts on every `/api` response.
+const API_HEADERS: [(HeaderName, &str); 5] = [
+    (header::ACCESS_CONTROL_ALLOW_ORIGIN, "*"),
+    (
+        header::ACCESS_CONTROL_ALLOW_METHODS,
+        "GET,POST,PUT,DELETE,PATCH,OPTIONS",
+    ),
+    (
+        header::ACCESS_CONTROL_ALLOW_HEADERS,
+        "Content-Type, Authorization, x-cron-secret, x-requested-with",
+    ),
+    (header::ACCESS_CONTROL_ALLOW_CREDENTIALS, "true"),
+    (header::CACHE_CONTROL, "no-store, no-cache, must-revalidate"),
+];
+
+/// Only reads are registered here; nginx keeps every other method on Node.
+fn api_routes() -> Router<Arc<AppState>> {
+    let mut routes = Router::new()
+        .route("/api/pppoe/areas", get(admin::areas))
+        .route("/api/pppoe/profiles", get(admin::pppoe_profiles))
+        .route("/api/hotspot/profiles", get(admin::hotspot_profiles))
+        .route("/api/network/routers", get(admin::routers));
+    for (name, value) in API_HEADERS {
+        routes = routes.route_layer(SetResponseHeaderLayer::overriding(
+            name,
+            HeaderValue::from_static(value),
+        ));
+    }
+    routes
 }
 
 pub fn router(state: Arc<AppState>) -> Router {
-    Router::new()
+    let internal = Router::new()
         .route("/health", get(internal::health))
         .route("/ready", get(internal::ready))
         .route("/metrics", get(internal::metrics))
@@ -41,7 +80,10 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/internal/auth/collector", get(internal::collector))
         .route("/internal/auth/agent", get(internal::agent))
         .route("/internal/auth/customer", get(internal::customer))
-        .route_layer(axum::middleware::from_fn(middleware::local_only))
+        .route_layer(axum::middleware::from_fn(middleware::local_only));
+
+    internal
+        .merge(api_routes())
         .route_layer(axum::middleware::from_fn(middleware::record_metrics))
         .layer(
             ServiceBuilder::new()

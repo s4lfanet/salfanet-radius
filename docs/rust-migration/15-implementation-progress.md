@@ -4,13 +4,27 @@
 |---|---|
 | 0 Audit | Selesai sebagai audit statis; baseline performa BLOCKED |
 | 1 Fondasi | IN PROGRESS: inti selesai dan teruji lokal, sebagian butir ditunda (lihat bawah) |
-| 2–10 | NOT STARTED |
+| 2 Polling jaringan | NOT STARTED (butuh MikroTik/OLT) |
+| 3 API baca | IN PROGRESS: 4 endpoint |
+| 4–10 | NOT STARTED |
+
+## Phase 3: tahap pertama
+
+`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`.
+
+- Dibandingkan dengan backend Node.js yang dijalankan lokal pada database yang sama: 32 request (4 endpoint × 8 aktor), tanpa perbedaan pada status, header CORS/cache, tipe konten, dan isi JSON (angka dibandingkan sebagaimana ditulis).
+- Pembanding diuji dengan perbedaan buatan (`-7` → `-7.0`) dan menangkapnya.
+- Data sintetis; backend lama dijalankan dalam mode `next dev`, tanpa Redis.
+- Belum dialihkan: Nginx tidak diubah.
+- `/api/network/routers` tetap mengirim secret RADIUS dan password API kepada pemegang `routers.view`, sama seperti backend lama.
+
+Tertahan: daftar dan detail pelanggan memanggil MikroTik `/ppp/active` untuk status online (`services/radius/online-status.service.ts`), sehingga menunggu klien RouterOS.
 
 ## Phase 1: yang sudah ada
 
 Kode di [backend-rust/](../../backend-rust/README.md). Hanya lokal; tidak di-push dan tidak di-deploy.
 
-- Workspace `platform`, `auth`, `apps/api`; Rust 1.100.1.
+- Workspace `platform`, `auth`, `domain`, `apps/api`; Rust 1.100.1.
 - Konfigurasi env tanpa secret bawaan; pool MySQL; log JSON; request ID; timeout 30 s; body limit 1 MB; graceful shutdown.
 - `/health`, `/ready`, `/metrics`, `/openapi.json`, probe auth; semuanya hanya dari loopback.
 - Verifikasi JWE NextAuth, JWT teknisi/kolektor/agen, sesi pelanggan, dan permission.
@@ -18,7 +32,7 @@ Kode di [backend-rust/](../../backend-rust/README.md). Hanya lokal; tidak di-pus
 ## Verifikasi (Windows, MariaDB 10.11.20 lokal, zona +07:00)
 
 - `fmt`, `clippy -D warnings`, `build --release` bersih.
-- 13 test lulus, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
+- 14 test lulus, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
 - Smoke test HTTP terhadap biner release.
 
 Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi nyata, HTTPS (`__Secure-` cookie), beban.

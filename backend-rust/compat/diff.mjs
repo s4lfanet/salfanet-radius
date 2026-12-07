@@ -1,0 +1,62 @@
+// Sends the same request to the legacy backend and to the Rust API, which must
+// share the database made by generate.mjs, and fails on any difference.
+//
+//   COMPAT_FIXTURES=path.json node diff.mjs
+//
+// Numbers are compared as written ("7" and "7.0" differ), because Dart clients
+// decode them into different types.
+
+import { readFileSync } from 'node:fs';
+
+const LEGACY = process.env.LEGACY_URL || 'http://127.0.0.1:3001';
+const RUST = process.env.RUST_URL || 'http://127.0.0.1:3002';
+const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
+
+const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers'];
+const HEADERS = ['cache-control', 'access-control-allow-origin', 'access-control-allow-methods', 'access-control-allow-headers', 'access-control-allow-credentials'];
+const ACTORS = ['anonymous', 'super', 'finance', 'viewer', 'reader_customers', 'reader_hotspot', 'reader_routers', 'reader_vouchers'];
+
+const canonical = (text) => {
+  const sort = (v) => Array.isArray(v) ? v.map(sort)
+    : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sort(v[k])]))
+    : v;
+  return sort(JSON.parse(text, (_, value, context) => typeof value === 'number' ? `number:${context.source}` : value));
+};
+
+const call = async (base, url, actor) => {
+  const token = fixtures.tokens.admin[actor];
+  const response = await fetch(base + url, {
+    headers: token ? { cookie: `next-auth.session-token=${token}` } : {},
+    signal: AbortSignal.timeout(120_000),
+  });
+  const text = await response.text();
+  return {
+    status: response.status,
+    type: response.headers.get('content-type')?.split(';')[0],
+    headers: Object.fromEntries(HEADERS.map((h) => [h, response.headers.get(h)])),
+    body: canonical(text),
+  };
+};
+
+// The legacy backend writes missing permission definitions on its first
+// permission check, so it is always asked first.
+let failures = 0;
+const matrix = {};
+for (const url of ENDPOINTS) {
+  for (const actor of ACTORS) {
+    const legacy = await call(LEGACY, url, actor);
+    const rust = await call(RUST, url, actor);
+    for (const part of ['status', 'type', 'headers', 'body']) {
+      const [a, b] = [JSON.stringify(legacy[part]), JSON.stringify(rust[part])];
+      if (a !== b) {
+        failures++;
+        const at = [...a].findIndex((c, i) => c !== b[i]);
+        console.log(`DIFF ${url} as ${actor} [${part}]\n  legacy: …${a.slice(Math.max(0, at - 60), at + 120)}\n  rust:   …${b.slice(Math.max(0, at - 60), at + 120)}`);
+      }
+    }
+    (matrix[url] ||= []).push(`${actor}=${legacy.status}`);
+  }
+}
+for (const [url, row] of Object.entries(matrix)) console.log(url, row.join(' '));
+console.log(failures ? `${failures} difference(s)` : `no differences in ${ENDPOINTS.length * ACTORS.length} requests`);
+process.exit(failures ? 1 : 0);

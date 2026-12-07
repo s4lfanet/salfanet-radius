@@ -12,6 +12,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { seedCatalog } from './seed-catalog.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -108,11 +109,14 @@ const session = (id, maxAge = 3600, secret = secrets.nextauth) =>
   encode({ token: { id, username: id, role: 'SUPER_ADMIN' }, secret, maxAge });
 const hs256 = (payload, secret, exp = '7d') =>
   new SignJWT(payload).setProtectedHeader({ alg: 'HS256' }).setIssuedAt().setExpirationTime(exp).sign(new TextEncoder().encode(secret));
+// Rows for the read endpoints compared by diff.mjs.
+const readers = await seedCatalog(prisma);
+
 const past = Math.floor(now.getTime() / 1000) - 60;
 
 const tokens = {
   admin: Object.fromEntries(await Promise.all(
-    ['super', 'finance', 'finance_custom', 'finance_retired_only', 'viewer', 'disabled', 'ghost'].map(async (id) => [id, await session(id)]),
+    ['super', 'finance', 'finance_custom', 'finance_retired_only', 'viewer', 'disabled', 'ghost', ...readers].map(async (id) => [id, await session(id)]),
   )),
   adminExpired: await session('super', -60),
   adminWrongSecret: await session('super', 3600, randomBytes(32).toString('base64')),

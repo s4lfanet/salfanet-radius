@@ -21,6 +21,7 @@ async fn main() -> anyhow::Result<()> {
         pool: pool.clone(),
         auth,
         metrics,
+        radius_server_ip: config.radius_server_ip,
     }));
     let listener = TcpListener::bind(config.bind)
         .await

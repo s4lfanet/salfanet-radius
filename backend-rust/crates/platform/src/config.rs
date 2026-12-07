@@ -25,6 +25,8 @@ pub struct Config {
     pub bind: SocketAddr,
     pub database_url: SecretString,
     pub auth: AuthSecrets,
+    /// Address shown to admins for NAS setup.
+    pub radius_server_ip: Option<String>,
 }
 
 #[derive(Debug)]
@@ -74,6 +76,7 @@ impl Config {
         }
 
         Ok(Self {
+            radius_server_ip: get("RADIUS_SERVER_IP").or_else(|| get("VPS_IP")),
             bind,
             database_url: require("DATABASE_URL")?.into(),
             auth: AuthSecrets {

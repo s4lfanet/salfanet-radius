@@ -11,7 +11,13 @@ use serde_json::json;
 
 pub enum ApiError {
     Unauthorized,
+    Forbidden,
     Internal(AuthError),
+    /// A failed read, with the message the legacy route returns for it.
+    Query {
+        error: sqlx::Error,
+        message: &'static str,
+    },
 }
 
 impl From<AuthError> for ApiError {
@@ -26,6 +32,16 @@ impl From<AuthError> for ApiError {
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         let (status, message) = match self {
+            Self::Query { error, message } => {
+                tracing::error!(error = ?error, "query failed");
+                // Legacy handlers omit `success` here.
+                return (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({ "error": message })),
+                )
+                    .into_response();
+            }
+            Self::Forbidden => (StatusCode::FORBIDDEN, "Forbidden: Insufficient permissions"),
             Self::Unauthorized => (StatusCode::UNAUTHORIZED, "Unauthorized"),
             Self::Internal(error) => {
                 // The cause goes to the log, never to the client.
