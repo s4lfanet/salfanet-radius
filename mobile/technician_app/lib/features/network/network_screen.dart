@@ -66,7 +66,7 @@ abstract class _ListTabState<T extends StatefulWidget> extends State<T> {
 
   /// Rows after any client-side filter; tabs override this.
   List<Map<String, dynamic>> get visible => rows;
-  Widget tile(Map<String, dynamic> r);
+  Widget tile(Map<String, dynamic> r, int index);
   String get emptyText;
 
   @override
@@ -84,7 +84,7 @@ abstract class _ListTabState<T extends StatefulWidget> extends State<T> {
           padding: const EdgeInsets.all(Gap.page),
           itemCount: visible.length + 1,
           separatorBuilder: (_, __) => const SizedBox(height: Gap.sm),
-          itemBuilder: (context, i) => i == 0 ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: header()) : tile(visible[i - 1]),
+          itemBuilder: (context, i) => i == 0 ? Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: header()) : tile(visible[i - 1], i - 1),
         ),
       ),
     );
@@ -162,9 +162,9 @@ class _OnlineTabState extends _ListTabState<_OnlineTab> {
       ]);
 
   @override
-  Widget tile(Map<String, dynamic> r) => CardTile(
+  Widget tile(Map<String, dynamic> r, int index) => CardTile(
         leading: RoleIconTile(icon: Icons.wifi_rounded, color: context.tone(Tone.success), size: 40),
-        title: Text(str(r['customerName'], str(r['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
+        title: Text('${index + 1}. ${str(r['customerName'], str(r['username']))}', style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle: Text('${str(r['username'])} · ${str(r['framedIp'])}\n${str(r['profileName'])} · ${str(r['routerName'])}'),
         isThreeLine: true,
         trailing: Text(str(r['uptime']), style: Theme.of(context).textTheme.bodySmall),
@@ -197,7 +197,7 @@ class _OfflineTabState extends _ListTabState<_OfflineTab> {
   }
 
   @override
-  Widget tile(Map<String, dynamic> r) => CustomerTile(r);
+  Widget tile(Map<String, dynamic> r, int index) => CustomerTile(r, index: index);
 }
 
 class _IsolatedTab extends StatefulWidget {
@@ -224,11 +224,11 @@ class _IsolatedTabState extends _ListTabState<_IsolatedTab> {
   }
 
   @override
-  Widget tile(Map<String, dynamic> r) {
+  Widget tile(Map<String, dynamic> r, int index) {
     final customer = r['customer'];
     return CardTile(
       leading: RoleIconTile(icon: Icons.block_rounded, color: context.tone(Tone.warning), size: 40),
-      title: Text(str(r['name'], str(r['username'])), style: const TextStyle(fontWeight: FontWeight.w700)),
+      title: Text('${index + 1}. ${str(r['name'], str(r['username']))}', style: const TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text('${str(r['username'])} · ${str(r['profileName'])}\n${str(r['unpaidInvoicesCount'], '0')} tagihan · ${rupiah(num.tryParse('${r['totalUnpaid']}') ?? 0)}'),
       isThreeLine: true,
       trailing: Pill(str(r['connection']) == 'online' ? 'Online' : 'Offline', color: str(r['connection']) == 'online' ? Colors.green : Colors.red),

@@ -128,6 +128,7 @@ export default function TechnicianOfflinePage() {
             <table className="ao-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
+                  <th className="px-3 py-3 font-semibold text-muted-foreground text-center w-12">No</th>
                   <th className="px-4 py-3 font-semibold text-muted-foreground">Username</th>
                   <th className="px-4 py-3 font-semibold text-muted-foreground">{t('techPortal.name')}</th>
                   <th className="px-4 py-3 font-semibold text-muted-foreground">{t('techPortal.phone')}</th>
@@ -139,8 +140,9 @@ export default function TechnicianOfflinePage() {
                 </tr>
               </thead>
               <tbody>
-                {users.map((u) => (
+                {users.map((u, rowIndex) => (
                   <tr key={u.id} onClick={() => setDetail(u)} className="border-b border-slate-100 dark:border-border hover:bg-slate-50 dark:hover:bg-primary/10 transition cursor-pointer">
+                    <td className="px-3 py-3 text-center tabular-nums text-muted-foreground">{(pagination.page - 1) * pagination.limit + rowIndex + 1}</td>
                     <td className="px-4 py-3 font-medium text-foreground">{u.username}</td>
                     <td className="px-4 py-3 text-muted-foreground/80">{u.name || '-'}</td>
                     <td className="px-4 py-3 text-muted-foreground/80">{u.phone || '-'}</td>
@@ -159,11 +161,11 @@ export default function TechnicianOfflinePage() {
 
           {/* Mobile Cards */}
           <div className="lg:hidden space-y-3">
-            {users.map((u) => (
+            {users.map((u, rowIndex) => (
               <div key={u.id} onClick={() => setDetail(u)} className="bg-card border border-border rounded-2xl p-4 space-y-2 cursor-pointer">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-foreground truncate">{u.name || u.username}</p>
+                    <p className="text-sm font-bold text-foreground truncate"><span className="mr-1.5 text-xs font-normal tabular-nums text-muted-foreground">#{(pagination.page - 1) * pagination.limit + rowIndex + 1}</span>{u.name || u.username}</p>
                     <p className="text-xs text-muted-foreground">{u.username}</p>
                   </div>
                   <ConnectionBadge state={u.connection} />

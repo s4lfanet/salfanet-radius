@@ -246,6 +246,7 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
                   itemBuilder: (context, i) {
                     final u = p.users[i];
                     return _UserTile(
+                      index: i,
                       user: u,
                       selecting: _selected.isNotEmpty,
                       selected: _selected.contains(u.id),
@@ -265,7 +266,8 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
 }
 
 class _UserTile extends StatelessWidget {
-  const _UserTile({required this.user, required this.selecting, required this.selected, required this.onToggle, this.highlighted = false, this.onOpen});
+  const _UserTile({required this.index, required this.user, required this.selecting, required this.selected, required this.onToggle, this.highlighted = false, this.onOpen});
+  final int index;
   final PppoeUser user;
   final bool highlighted;
 
@@ -281,7 +283,7 @@ class _UserTile extends StatelessWidget {
     final tile = EntityTile(
       icon: Icons.person_rounded,
       tone: statusTone(user.status),
-      title: user.name,
+      title: '${index + 1}. ${user.name}',
       subtitle: '${user.username} · ${user.profileName ?? '-'}',
       meta: [user.customerId, user.areaName].whereType<String>().join(' · '),
       onLongPress: onToggle,

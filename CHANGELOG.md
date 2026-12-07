@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Belum dirilis] - 7 Des 2026: Nomor urut di daftar pelanggan
+
+- Semua daftar pelanggan kini bernomor urut dan tetap berlanjut antar halaman: admin (Pelanggan, Berhenti), kolektor (Pelanggan, Isolir, Tagihan), teknisi (Pelanggan, Online, Offline, Isolir).
+- APK admin 1.0.65, kolektor 1.5.9, dan teknisi 1.10.11 menampilkan nomor di depan nama pelanggan.
+
 ## [Belum dirilis] - 6 Des 2026: URL portal berbahasa Indonesia
 
 - Alamat portal web kini berbahasa Indonesia: `/teknisi`, `/kolektor`, `/pelanggan`, dan `/agen` (sebelumnya `/technician`, `/collector`, `/customer`, `/agent`).
