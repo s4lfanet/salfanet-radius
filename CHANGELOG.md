@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 7 Des 2026 (7)
+
+- Status koneksi pelanggan (APK dan portal) kini mengikuti router NAS: sesi aktif di router pelanggan (atau router NAS dari data RADIUS) jadi acuan utama, sehingga sesi RADIUS yang basi tidak lagi membuat status tetap Terkoneksi. Jika router tidak bisa dihubungi, status memakai data RADIUS. Pelanggan berstatus Berhenti selalu tampil Terputus. Tidak ada perubahan APK, cukup update server.
+
 ## 7 Des 2026 (6)
 
 - Status koneksi di APK dan portal pelanggan kini memakai aturan yang sama dengan panel admin: sesi RADIUS terbuka, atau sesi aktif di router NAS pelanggan lewat API. Pelanggan yang belum punya router tertaut sekarang dicek ke semua router aktif, sehingga tidak lagi tampil Terputus padahal sedang online. Tidak ada perubahan APK, cukup update server.

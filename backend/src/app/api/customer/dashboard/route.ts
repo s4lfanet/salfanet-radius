@@ -1,6 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
-import { listPppActiveDetailed, parseUptime } from '@/server/services/mikrotik/active-sessions.service';
+import { listPppActiveStrict, parseUptime } from '@/server/services/mikrotik/active-sessions.service';
 import { cacheAside } from '@/server/cache/redis';
 
 
@@ -80,6 +80,7 @@ export async function GET(request: NextRequest) {
       },
       select: {
         framedipaddress: true,
+        nasipaddress: true,
         acctstarttime: true,
         acctinputoctets: true,
         acctoutputoctets: true,
@@ -100,38 +101,63 @@ export async function GET(request: NextRequest) {
     let mikrotikIp: string | null = null;
     let mikrotikUptimeSeconds = 0;
 
-    if (!activeSession || !radiusIp) {
-      // Same rule as the admin PPPoE list: ask the customer's own router, or
-      // every active router when none is assigned (local-auth routers never
-      // write radacct, so there is no other way to see where they dialled in).
-      const routerIds = user.routerId
-        ? [user.routerId]
+    // Live truth comes from the NAS router's own /ppp/active: accounting rows
+    // can stay open for hours after a customer drops (lost interim updates,
+    // a router reboot), which made the app say "Terkoneksi" for a customer
+    // the router no longer has. Which router to ask: the customer's assigned
+    // router, else the NAS that wrote the latest accounting row, else every
+    // active router.
+    let routerIds: string[] = [];
+    if (user.routerId) {
+      routerIds = [user.routerId];
+    } else {
+      const nas = activeSession?.nasipaddress?.trim();
+      const byNas = nas
+        ? await prisma.router.findFirst({
+            where: { isActive: true, OR: [{ ipAddress: nas }, { nasname: nas }] },
+            select: { id: true },
+          })
+        : null;
+      routerIds = byNas
+        ? [byNas.id]
         : (await prisma.router.findMany({ where: { isActive: true }, select: { id: true } })).map((r: { id: string }) => r.id);
-      for (const routerId of routerIds) {
-        try {
-          const sessions = await cacheAside(
-            `mikrotik:ppp-active:${routerId}`,
-            20,
-            () => listPppActiveDetailed(routerId),
-          );
-          const own = sessions.find((s) => s.username === user.username);
-          if (own) {
-            mikrotikOnline = true;
-            mikrotikIp = own.ipAddress?.trim() || null;
-            mikrotikUptimeSeconds = parseUptime(own.uptime);
-            break;
-          }
-        } catch {
-          // Router unreachable — fall back to whatever RADIUS knows.
+    }
+
+    let allRoutersAnswered = routerIds.length > 0;
+    for (const routerId of routerIds) {
+      try {
+        // Cached per router for 20s: the app polls every 30s, and without
+        // this every customer on a router would open its own API session.
+        const sessions = await cacheAside(
+          `mikrotik:ppp-active-strict:${routerId}`,
+          20,
+          () => listPppActiveStrict(routerId),
+        );
+        const own = sessions.find((s) => s.username === user.username);
+        if (own) {
+          mikrotikOnline = true;
+          mikrotikIp = own.ipAddress?.trim() || null;
+          mikrotikUptimeSeconds = parseUptime(own.uptime);
+          break;
         }
+      } catch {
+        // Router unreachable or has no API credentials: it cannot say
+        // "offline", so RADIUS stays the fallback below.
+        allRoutersAnswered = false;
       }
     }
+    // Every router we asked answered and none has the customer: offline,
+    // whatever a stale accounting row says.
+    const routerSaysOffline = !mikrotikOnline && allRoutersAnswered;
+    const isOnline = user.status !== 'stop' && (mikrotikOnline || (!routerSaysOffline && !!activeSession));
 
     // A radacct row with no address is an incomplete record, so its
     // acctstarttime is not trustworthy either — observed in production as a
     // row claiming the session began hours ago while the router reported four
     // days of uptime. When we had to ask the router anyway, believe the router.
-    const sessionStartTime = mikrotikUptimeSeconds > 0 && !radiusIp
+    const sessionStartTime = !isOnline
+      ? null
+      : mikrotikUptimeSeconds > 0 && !radiusIp
       ? new Date(Date.now() - mikrotikUptimeSeconds * 1000).toISOString()
       : activeSession?.acctstarttime
         ? activeSession.acctstarttime.toISOString()
@@ -209,8 +235,8 @@ export async function GET(request: NextRequest) {
         packagePrice: user.profile?.price || 0,
       },
       session: {
-        isOnline: !!activeSession || mikrotikOnline,
-        ipAddress: radiusIp ?? mikrotikIp,
+        isOnline,
+        ipAddress: isOnline ? (radiusIp ?? mikrotikIp) : null,
         startTime: sessionStartTime,
       },
       usage: {
