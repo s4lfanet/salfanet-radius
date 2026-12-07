@@ -1,5 +1,6 @@
 'use client';
 
+import MonthYearSelect from '@/components/ui/MonthYearSelect';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
@@ -326,7 +327,6 @@ export default function AdminDashboard() {
   const visibleActions = quickActions.filter((a) => can(a.perm));
 
   const refreshAll = () => { dashboardQuery.refetch(); analyticsQuery.refetch(); newCustomersQuery.refetch(); paymentActivityQuery.refetch(); };
-  const isCurrentMonth = dashboardMonth >= formatWIB(nowWIB(), 'yyyy-MM');
 
   const methodTone: Record<PaymentActivity['methodLabel'], Tone> = {
     online: 'sky', collector: 'emerald', transfer: 'amber', admin: 'violet', other: 'slate',
@@ -360,11 +360,8 @@ export default function AdminDashboard() {
               <button onClick={() => shiftMonth(-1)} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.prevMonth')}>
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="min-w-[132px] px-1 text-center text-sm">
-                <span className="text-muted-foreground">Periode: </span>
-                <span className="font-semibold text-foreground">{periodLabel || '…'}</span>
-              </span>
-              <button onClick={() => shiftMonth(1)} disabled={isCurrentMonth} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30" aria-label={t('dashboard.nextMonth')}>
+              <MonthYearSelect value={dashboardMonth} onChange={setDashboardMonth} />
+              <button onClick={() => shiftMonth(1)} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.nextMonth')}>
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
