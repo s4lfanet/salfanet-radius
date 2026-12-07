@@ -97,33 +97,27 @@ export async function handleInvoicePayment(
       throw new Error('AMOUNT_MISMATCH');
     }
 
-    // ─── PAYMENT ATTEMPT SETTLEMENT (DB-level idempotency) ────────────────────
-    // settlePaymentAttempt uses updateMany with status condition — only one
-    // concurrent webhook will get settled=true and proceed to business logic.
-    const attemptResult = await settlePaymentAttempt({
-      orderId,
-      gatewayAmount: webhookAmount,
-      transactionId,
-      paidAt: paidAt || undefined,
-    });
-
-    if (!attemptResult.settled) {
-      if (attemptResult.reason === 'amount_mismatch') {
-        throw new Error('AMOUNT_MISMATCH');
-      }
-      if (attemptResult.reason === 'already_paid') {
-        log.info(`[Webhook] ⏭️  Payment attempt for ${orderId} already settled — skipping`);
-        return; // Already processed by concurrent webhook
-      }
-      // If attempt not found, continue with legacy flow (backward compatibility)
-      log.info(`[Webhook] No payment attempt for ${orderId} — using legacy invoice guard`);
-    }
-
-    // ─── ATOMIC TRANSACTION: invoice mark-paid + payment record + user update ─
+    // ─── ATOMIC TRANSACTION: attempt + invoice mark-paid + payment + user ─────
     // All critical state transitions are wrapped in a single Prisma transaction
     // so they either all succeed or all roll back. Notifications and external
     // service calls remain outside the transaction (best-effort).
     const txResult = await prisma.$transaction(async (tx) => {
+      // The attempt must be settled inside this transaction: committed on its
+      // own, a failure below left it PAID and every retry was then dropped.
+      const attemptResult = await settlePaymentAttempt({
+        orderId,
+        gatewayAmount: webhookAmount,
+        transactionId,
+        paidAt: paidAt || undefined,
+      }, tx);
+
+      // Returned, not thrown, so the mismatch flag on the attempt is committed.
+      if (attemptResult.reason === 'amount_mismatch') return 'amount_mismatch' as const;
+
+      // An attempt that is already PAID, CANCELLED by a newer payment link, or
+      // missing does not end here: the gateway confirmed the money, and the
+      // invoice status below is what prevents processing it twice.
+
       // Idempotency guard: only one concurrent webhook will get count > 0
       const markPaid = await tx.invoice.updateMany({
         where: { id: invoice.id, status: { not: 'PAID' } },
@@ -218,6 +212,9 @@ export async function handleInvoicePayment(
       return { userUpdateData, isPackageChange, wasDisabled };
     });
 
+    if (txResult === 'amount_mismatch') {
+      throw new Error('AMOUNT_MISMATCH');
+    }
     if (txResult === null) {
       return; // Already processed by a concurrent webhook
     }
