@@ -249,7 +249,11 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
             onChanged: (v) => setState(() => _query = v),
           ),
           Expanded(
-            child: searching
+            child: AnimatedSwitcher(
+              duration: AppMotion.safe(context, AppMotion.feedback),
+              child: KeyedSubtree(
+                key: ValueKey(searching),
+                child: searching
                 ? _SearchResults(
                     results: results,
                     query: _query.trim(),
@@ -285,6 +289,8 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                       const _LogoutButton(),
                     ],
                   ),
+              ),
+            ),
           ),
         ],
       ),

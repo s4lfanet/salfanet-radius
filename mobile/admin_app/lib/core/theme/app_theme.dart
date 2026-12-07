@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 export 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show RoleIconTile;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show salfanetPageTransitions;
 
 /// Direction: see DESIGN.md. Brand blue/indigo is reused from the web admin
 /// panel (frontend/src/app/admin/login/page.tsx) so staff moving between web
@@ -177,6 +178,7 @@ class AppTheme {
       ),
       // The bar is white on a near-white page; without a top rule it had no
       // edge, so content and navigation ran together.
+      pageTransitionsTheme: salfanetPageTransitions,
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,

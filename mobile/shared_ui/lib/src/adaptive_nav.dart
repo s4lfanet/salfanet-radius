@@ -20,6 +20,7 @@ Widget adaptiveNavScaffold({
         child: NavigationBar(
           height: 64,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          animationDuration: AppMotion.safe(context, AppMotion.standard),
           selectedIndex: index,
           onDestinationSelected: onSelected,
           destinations: destinations,

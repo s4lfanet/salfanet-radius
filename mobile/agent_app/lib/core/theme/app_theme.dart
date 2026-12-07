@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 export 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show RoleIconTile;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show salfanetPageTransitions;
 
 /// Agent app: petrol teal on cool grey with an amber signal colour for money.
 ///
@@ -176,6 +177,7 @@ class AppTheme {
       ),
       // The bar is white on a near-white page; without a top rule it had no
       // edge, so content and navigation ran together.
+      pageTransitionsTheme: salfanetPageTransitions,
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,

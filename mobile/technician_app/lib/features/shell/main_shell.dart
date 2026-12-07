@@ -60,6 +60,7 @@ class _MainShellState extends State<MainShell> {
         // Label bar bawah tetap muat 5 tab pada font sistem besar.
         data: MediaQuery.of(context).copyWith(textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15)),
         child: NavigationBar(
+        animationDuration: const Duration(milliseconds: 250),
         selectedIndex: _index,
         onDestinationSelected: _select,
         destinations: const [

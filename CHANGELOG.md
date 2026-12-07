@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 7 Des 2026 (4)
+
+- Semua APK: transisi antar halaman kini fade-through singkat (sekitar 250 ms) dan indikator bottom navigation beranimasi lebih cepat. Gestur kembali Android tidak berubah dan pengaturan "kurangi animasi" dihormati. Tidak ada perubahan fitur. Versi: admin 1.0.67, teknisi 1.10.13, kolektor 1.5.11, agen 1.4.15, pelanggan 1.2.12.
+
 ## 7 Des 2026 (3)
 
 - APK teknisi 1.10.12: menu Menu kini berbentuk kisi ikon responsif (2 kolom di layar sempit atau teks besar, 3 di HP, 4–6 di tablet) dengan animasi masuk singkat dan efek tekan. Semua menu dan rute tetap sama. Komponen kisi (MenuGrid, MenuTile, MenuSection) ada di shared_ui untuk dipakai APK lain.
