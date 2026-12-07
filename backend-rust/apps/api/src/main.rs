@@ -22,6 +22,13 @@ async fn main() -> anyhow::Result<()> {
         auth,
         metrics,
         radius_server_ip: config.radius_server_ip,
+        fallback_timezone: match config.timezone {
+            Some(name) => name
+                .parse()
+                .ok()
+                .context("NEXT_PUBLIC_TIMEZONE is not a known timezone")?,
+            None => chrono_tz::Asia::Jakarta,
+        },
     }));
     let listener = TcpListener::bind(config.bind)
         .await

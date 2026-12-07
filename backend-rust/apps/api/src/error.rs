@@ -13,6 +13,10 @@ pub enum ApiError {
     Unauthorized,
     Forbidden,
     Internal(AuthError),
+    /// A query parameter the legacy route fails on; it answers 500.
+    BadParameter {
+        message: &'static str,
+    },
     /// A failed read, with the message the legacy route returns for it.
     Query {
         error: sqlx::Error,
@@ -35,6 +39,13 @@ impl IntoResponse for ApiError {
             Self::Query { error, message } => {
                 tracing::error!(error = ?error, "query failed");
                 // Legacy handlers omit `success` here.
+                return (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({ "error": message })),
+                )
+                    .into_response();
+            }
+            Self::BadParameter { message } => {
                 return (
                     StatusCode::INTERNAL_SERVER_ERROR,
                     Json(json!({ "error": message })),

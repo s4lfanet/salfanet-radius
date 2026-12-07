@@ -27,6 +27,8 @@ pub struct Config {
     pub auth: AuthSecrets,
     /// Address shown to admins for NAS setup.
     pub radius_server_ip: Option<String>,
+    /// Used until the company record names a timezone.
+    pub timezone: Option<String>,
 }
 
 #[derive(Debug)]
@@ -77,6 +79,7 @@ impl Config {
 
         Ok(Self {
             radius_server_ip: get("RADIUS_SERVER_IP").or_else(|| get("VPS_IP")),
+            timezone: get("NEXT_PUBLIC_TIMEZONE"),
             bind,
             database_url: require("DATABASE_URL")?.into(),
             auth: AuthSecrets {

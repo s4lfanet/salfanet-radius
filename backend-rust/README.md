@@ -1,6 +1,6 @@
 # Salfanet backend (Rust)
 
-Fondasi dan empat endpoint baca. Belum ada trafik yang dialihkan; backend Node.js tetap melayani semuanya. Status dan rencana ada di [docs/rust-migration](../docs/rust-migration/15-implementation-progress.md).
+Fondasi dan enam endpoint baca. Belum ada trafik yang dialihkan; backend Node.js tetap melayani semuanya. Status dan rencana ada di [docs/rust-migration](../docs/rust-migration/15-implementation-progress.md).
 
 ## Isi
 
@@ -18,7 +18,7 @@ Fondasi dan empat endpoint baca. Belum ada trafik yang dialihkan; backend Node.j
 
 ## Endpoint yang menggantikan backend lama
 
-`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`. Saat cutover, Nginx hanya mengalihkan method GET.
+`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`, `/api/pppoe/installers`, `/api/invoices`. Saat cutover, Nginx hanya mengalihkan method GET.
 
 ## Endpoint operasional (hanya dari mesin sendiri)
 

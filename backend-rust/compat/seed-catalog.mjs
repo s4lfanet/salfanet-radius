@@ -68,5 +68,43 @@ export async function seedCatalog(prisma) {
     data: [customer(1, { areaId: 'area_b', profileId: 'plan_min' }), customer(2, { areaId: 'area_b', profileId: 'plan_full', status: 'stop' }), customer(3, { areaId: 'area_a' })],
   });
 
+  await seedInvoices(prisma, at);
+
   return Object.keys(readers);
+}
+
+// Installers and invoices, with times that fall on a company-local month edge.
+async function seedInvoices(prisma, at) {
+  const installer = (id, name, isActive, extra = {}) => ({ id, name, isActive, createdAt: at(1), updatedAt: at(1), ...extra });
+  await prisma.installer.createMany({
+    data: [
+      installer('ins_z', 'zainal', true),
+      installer('ins_andi', 'Andi', true, { technicianId: 'tech' }),
+      installer('ins_accent', 'ánton', true),
+      installer('ins_off', 'Budi', false),
+    ],
+  });
+  await prisma.pppoeUser.update({ where: { id: 'cust_1' }, data: { installerId: 'ins_z', customerId: '10000001', email: 'a@example.invalid', updatedAt: at(1) } });
+  await prisma.pppoeUser.update({ where: { id: 'cust_2' }, data: { installerId: 'ins_andi', updatedAt: at(1) } });
+  await prisma.pppoeUser.create({
+    data: { id: 'cust_4', username: 'persen_%_garis', password: 'x', name: 'Diskon 100% _asli_ \\ miring', phone: '628400000004', installerId: 'ins_accent', createdAt: at(1), updatedAt: at(1) },
+  });
+
+  const utc = (text) => new Date(text);
+  const rows = [
+    { userId: 'cust_1', status: 'PENDING', dueDate: utc('2026-01-31T16:59:59.999Z') },
+    { userId: 'cust_1', status: 'PAID', dueDate: utc('2026-01-31T17:00:00.000Z'), paidAt: utc('2026-02-28T16:59:59.999Z'), taxRate: '11.00', baseAmount: 100000, paymentMethod: 'cash', paidById: 'collector', collectorProof: 'data:image/png;base64,AAAA' },
+    { userId: 'cust_2', status: 'OVERDUE', dueDate: utc('2026-02-28T16:59:59.999Z'), taxRate: '11.50', notes: 'catatan', sentReminders: '[-3]' },
+    { userId: 'cust_3', status: 'PAID', dueDate: utc('2026-02-28T17:00:00.000Z'), paidAt: utc('2026-03-01T00:00:00.000Z'), taxRate: '0.00' },
+    { userId: 'cust_4', status: 'CANCELLED', dueDate: utc('2026-02-10T05:00:00.000Z'), invoiceType: 'INSTALLATION', addonAmount: 5000 },
+    { userId: null, status: 'PENDING', dueDate: utc('2027-01-15T05:00:00.000Z'), customerName: 'Tanpa Akun', customerPhone: '62899', customerUsername: 'lepas' },
+    { userId: 'cust_2', status: 'PENDING', dueDate: utc('2026-02-15T05:00:00.000Z'), invoiceType: 'RENEWAL' },
+  ];
+  for (const [n, row] of rows.entries()) {
+    await prisma.invoice.create({
+      data: { id: `inv_${n}`, invoiceNumber: `INV-202601-${n}`, amount: 100000 + n * 1111, createdAt: at(n + 1), updatedAt: at(n + 2), ...row },
+    });
+  }
+  // Written as text so the stored JSON keeps "1.0" and "2.50".
+  await prisma.$executeRawUnsafe(`UPDATE invoices SET additionalFees = '{"items":[{"name":"kabel","amount":1.0,"rate":2.50,"big":9007199254740993}],"empty":null}' WHERE id = 'inv_2'`);
 }

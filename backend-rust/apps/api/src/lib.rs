@@ -5,6 +5,7 @@ mod admin;
 mod error;
 mod internal;
 mod middleware;
+mod query;
 
 use std::{sync::Arc, time::Duration};
 
@@ -13,6 +14,7 @@ use axum::{
     http::{HeaderName, HeaderValue, StatusCode, header},
     routing::get,
 };
+use chrono_tz::Tz;
 use metrics_exporter_prometheus::PrometheusHandle;
 use salfanet_auth::Authenticator;
 use sqlx::MySqlPool;
@@ -36,6 +38,7 @@ pub struct AppState {
     pub metrics: PrometheusHandle,
     /// `RADIUS_SERVER_IP` or `VPS_IP`; detected from the interfaces if unset.
     pub radius_server_ip: Option<String>,
+    pub fallback_timezone: Tz,
 }
 
 /// Headers `backend/next.config.ts` puts on every `/api` response.
@@ -59,7 +62,9 @@ fn api_routes() -> Router<Arc<AppState>> {
         .route("/api/pppoe/areas", get(admin::areas))
         .route("/api/pppoe/profiles", get(admin::pppoe_profiles))
         .route("/api/hotspot/profiles", get(admin::hotspot_profiles))
-        .route("/api/network/routers", get(admin::routers));
+        .route("/api/network/routers", get(admin::routers))
+        .route("/api/pppoe/installers", get(admin::installers))
+        .route("/api/invoices", get(admin::invoices));
     for (name, value) in API_HEADERS {
         routes = routes.route_layer(SetResponseHeaderLayer::overriding(
             name,

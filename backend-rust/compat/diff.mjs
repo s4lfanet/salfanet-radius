@@ -12,7 +12,21 @@ const LEGACY = process.env.LEGACY_URL || 'http://127.0.0.1:3001';
 const RUST = process.env.RUST_URL || 'http://127.0.0.1:3002';
 const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
 
-const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers'];
+const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers', '/api/pppoe/installers', '/api/invoices'];
+// Query strings, compared as super admin and as a role-template user.
+const VARIANTS = [
+  ...['active=1', 'active=0'].map((q) => `/api/pppoe/installers?${q}`),
+  ...[
+    'limit=2&page=2', 'limit=3abc', 'limit=0', 'page=0', 'page=abc', 'page=99', 'limit=&page=',
+    'status=PAID', 'status=PENDING', 'status=UNPAID', 'status=OVERDUE', 'status=CANCELLED', 'status=all', 'status=bogus',
+    'month=2026-01', 'month=2026-02', 'month=2026-02&status=PAID', 'month=2026-03', 'month=2026-13', 'month=26-1',
+    'startDate=2026-01-02&endDate=2026-01-04', 'startDate=2026-01-02', 'startDate=bad&endDate=bad',
+    'userId=cust_1', 'userId=nobody',
+    'search=user', 'search=USER+1', 'search=+++', 'search=%25', 'search=_', 'search=%5C', 'search=anton', 'search=lepas', 'search=INV-202601-3',
+    'installerId=none', 'installerId=ins_andi', 'installerId=all', 'installerId=ins_andi&status=PAID', 'installerId=none&search=Tanpa',
+    'groupBy=installer', 'groupBy=installer&status=UNPAID', 'groupBy=installer&installerId=none', 'groupBy=installer&limit=3&page=2',
+  ].map((q) => `/api/invoices?${q}`),
+];
 const HEADERS = ['cache-control', 'access-control-allow-origin', 'access-control-allow-methods', 'access-control-allow-headers', 'access-control-allow-credentials'];
 const ACTORS = ['anonymous', 'super', 'finance', 'viewer', 'reader_customers', 'reader_hotspot', 'reader_routers', 'reader_vouchers'];
 
@@ -41,22 +55,36 @@ const call = async (base, url, actor) => {
 // The legacy backend writes missing permission definitions on its first
 // permission check, so it is always asked first.
 let failures = 0;
+let requests = 0;
 const matrix = {};
+const compare = async (url, actor) => {
+  requests++;
+  const legacy = await call(LEGACY, url, actor);
+  const rust = await call(RUST, url, actor);
+  for (const part of ['status', 'type', 'headers', 'body']) {
+    const [a, b] = [JSON.stringify(legacy[part]), JSON.stringify(rust[part])];
+    if (a !== b) {
+      failures++;
+      const at = [...a].findIndex((c, i) => c !== b[i]);
+      console.log(`DIFF ${url} as ${actor} [${part}]\n  legacy: …${a.slice(Math.max(0, at - 60), at + 120)}\n  rust:   …${b.slice(Math.max(0, at - 60), at + 120)}`);
+    }
+  }
+  return legacy;
+};
 for (const url of ENDPOINTS) {
   for (const actor of ACTORS) {
-    const legacy = await call(LEGACY, url, actor);
-    const rust = await call(RUST, url, actor);
-    for (const part of ['status', 'type', 'headers', 'body']) {
-      const [a, b] = [JSON.stringify(legacy[part]), JSON.stringify(rust[part])];
-      if (a !== b) {
-        failures++;
-        const at = [...a].findIndex((c, i) => c !== b[i]);
-        console.log(`DIFF ${url} as ${actor} [${part}]\n  legacy: …${a.slice(Math.max(0, at - 60), at + 120)}\n  rust:   …${b.slice(Math.max(0, at - 60), at + 120)}`);
-      }
-    }
+    const legacy = await compare(url, actor);
     (matrix[url] ||= []).push(`${actor}=${legacy.status}`);
   }
 }
+const outcomes = {};
+for (const url of VARIANTS) {
+  for (const actor of ['super', 'finance']) {
+    const legacy = await compare(url, actor);
+    outcomes[legacy.status] = (outcomes[legacy.status] || 0) + 1;
+  }
+}
 for (const [url, row] of Object.entries(matrix)) console.log(url, row.join(' '));
-console.log(failures ? `${failures} difference(s)` : `no differences in ${ENDPOINTS.length * ACTORS.length} requests`);
+console.log('query variants by legacy status:', JSON.stringify(outcomes));
+console.log(failures ? `${failures} difference(s) in ${requests} requests` : `no differences in ${requests} requests`);
 process.exit(failures ? 1 : 0);

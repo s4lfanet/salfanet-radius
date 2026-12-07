@@ -5,17 +5,23 @@
 | 0 Audit | Selesai sebagai audit statis; baseline performa BLOCKED |
 | 1 Fondasi | IN PROGRESS: inti selesai dan teruji lokal, sebagian butir ditunda (lihat bawah) |
 | 2 Polling jaringan | NOT STARTED (butuh MikroTik/OLT) |
-| 3 API baca | IN PROGRESS: 4 endpoint |
+| 3 API baca | IN PROGRESS: 6 endpoint |
 | 4–10 | NOT STARTED |
 
-## Phase 3: tahap pertama
+## Perbaikan pada backend Node.js
 
-`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`.
+R-01, R-02, R-26 (lihat [10](10-security-risk-register.md)), commit terpisah agar bisa dipindahkan ke `master`. Direproduksi dulu, lalu diverifikasi dengan `compat/legacy-fixes.mjs`: 7 pemeriksaan gagal pada kode asli, semua lulus sesudahnya. Belum dirilis.
 
-- Dibandingkan dengan backend Node.js yang dijalankan lokal pada database yang sama: 32 request (4 endpoint × 8 aktor), tanpa perbedaan pada status, header CORS/cache, tipe konten, dan isi JSON (angka dibandingkan sebagaimana ditulis).
+## Phase 3: sejauh ini
+
+`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`, `/api/pppoe/installers`, `/api/invoices`.
+
+- Dibandingkan dengan backend Node.js yang dijalankan lokal pada database yang sama: 138 request (6 endpoint × 8 aktor, plus 45 variasi query × 2 aktor), tanpa perbedaan pada status, header CORS/cache, tipe konten, dan isi JSON (angka dibandingkan sebagaimana ditulis).
 - Pembanding diuji dengan perbedaan buatan (`-7` → `-7.0`) dan menangkapnya.
 - Data sintetis; backend lama dijalankan dalam mode `next dev`, tanpa Redis.
 - Belum dialihkan: Nginx tidak diubah.
+- Perbedaan yang diketahui pada `/api/invoices`: `limit` negatif dijawab 500 (Prisma membaca dari belakang); `startDate`/`endDate` hanya menerima `YYYY-MM-DD`; urutan nama instalatur mengikuti collation database, bukan `localeCompare`; tagihan dengan `createdAt` sama persis bisa berbeda urutan.
+- `/api/dashboard/stats` ditunda: memanggil shell dan MikroTik.
 - `/api/network/routers` tetap mengirim secret RADIUS dan password API kepada pemegang `routers.view`, sama seperti backend lama.
 
 Tertahan: daftar dan detail pelanggan memanggil MikroTik `/ppp/active` untuk status online (`services/radius/online-status.service.ts`), sehingga menunggu klien RouterOS.
@@ -32,7 +38,7 @@ Kode di [backend-rust/](../../backend-rust/README.md). Hanya lokal; tidak di-pus
 ## Verifikasi (Windows, MariaDB 10.11.20 lokal, zona +07:00)
 
 - `fmt`, `clippy -D warnings`, `build --release` bersih.
-- 14 test lulus, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
+- 16 test lulus, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
 - Smoke test HTTP terhadap biner release.
 
 Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi nyata, HTTPS (`__Secure-` cookie), beban.
@@ -85,4 +91,4 @@ Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi n
 |---|---|
 | Tidak ada staging, FreeRADIUS, MikroTik CHR, OLT | Phase 2, uji R-04, baseline |
 | R-03 | Phase 5 |
-| R-02, R-12 belum diputuskan | Phase 7 |
+| R-12 belum diputuskan | Phase 7 |

@@ -2,6 +2,46 @@
 
 use chrono::NaiveDateTime;
 use serde::Serializer;
+use serde_json::Value;
+
+/// Prisma `Decimal` serializes as a string without trailing zeros.
+pub(crate) fn decimal_option<S: Serializer>(
+    value: &Option<String>,
+    s: S,
+) -> Result<S::Ok, S::Error> {
+    match value.as_deref() {
+        Some(text) if text.contains('.') => {
+            s.serialize_str(text.trim_end_matches('0').trim_end_matches('.'))
+        }
+        Some(text) => s.serialize_str(text),
+        None => s.serialize_none(),
+    }
+}
+
+/// Rewrites the numbers in a stored JSON value the way a JavaScript parse and
+/// stringify would: `1.0` becomes `1`, and integers go through a double.
+pub(crate) fn javascript_numbers(value: Value) -> Value {
+    /// Beyond this JavaScript switches notation and `i64` cannot hold it.
+    const I64_LIMIT: f64 = 9.2e18;
+    match value {
+        Value::Number(n) => match n.as_f64() {
+            Some(f) if f.fract() == 0.0 && f.abs() < I64_LIMIT => {
+                #[allow(clippy::cast_possible_truncation)] // integral and in range
+                Value::from(f as i64)
+            }
+            _ => Value::Number(n),
+        },
+        Value::Array(items) => items.into_iter().map(javascript_numbers).collect(),
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .map(|(k, v)| (k, javascript_numbers(v)))
+                .collect(),
+        ),
+        other => other,
+    }
+}
+
+const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
 
 /// Prisma `DateTime` columns hold UTC; JavaScript prints milliseconds and `Z`.
 pub(crate) fn utc<S: Serializer>(value: &NaiveDateTime, s: S) -> Result<S::Ok, S::Error> {
@@ -20,7 +60,6 @@ pub(crate) fn utc_option<S: Serializer>(
 
 /// JavaScript writes `7`, not `7.0`; Dart treats the two as different types.
 pub(crate) fn number_option<S: Serializer>(value: &Option<f64>, s: S) -> Result<S::Ok, S::Error> {
-    const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
     match *value {
         Some(v) if v.fract() == 0.0 && v.abs() <= MAX_SAFE_INTEGER => {
             #[allow(clippy::cast_possible_truncation)] // integral and in range
