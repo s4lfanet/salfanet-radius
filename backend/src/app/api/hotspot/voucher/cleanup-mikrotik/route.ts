@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/server/auth/config'
+import { getActiveSession } from '@/server/middleware/api-auth'
 import { cleanupAllOrphanedMikrotikUsers } from '@/server/services/mikrotik/hotspot-voucher.service'
 
 export const dynamic = 'force-dynamic'
@@ -15,7 +14,7 @@ export const dynamic = 'force-dynamic'
  */
 export async function POST(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getActiveSession()
     if (!session) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
