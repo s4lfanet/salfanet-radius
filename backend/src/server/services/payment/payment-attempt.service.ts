@@ -1,4 +1,5 @@
 import 'server-only'
+import type { Prisma } from '@prisma/client'
 import { prisma } from '@/server/db/client'
 import { createLogger } from '@/lib/logger';
 
@@ -88,11 +89,11 @@ export async function settlePaymentAttempt(params: {
   gatewayAmount?: number
   transactionId?: string
   paidAt?: Date
-}): Promise<{ settled: boolean; reason: string; attempt?: any }> {
+}, db: Prisma.TransactionClient = prisma): Promise<{ settled: boolean; reason: string; attempt?: any }> {
   const { orderId, gatewayAmount, transactionId, paidAt } = params
 
   // First, find the attempt to validate amount
-  const attempt = await prisma.paymentAttempt.findUnique({
+  const attempt = await db.paymentAttempt.findUnique({
     where: { orderId },
   })
 
@@ -103,7 +104,7 @@ export async function settlePaymentAttempt(params: {
   // Amount validation — if gateway provides amount, it must match
   if (gatewayAmount !== undefined && Number.isFinite(gatewayAmount) && gatewayAmount !== attempt.amount) {
     // Flag mismatch but don't settle
-    await prisma.paymentAttempt.update({
+    await db.paymentAttempt.update({
       where: { id: attempt.id },
       data: {
         gatewayAmount,
@@ -117,7 +118,7 @@ export async function settlePaymentAttempt(params: {
   }
 
   // Atomic idempotency guard — only one webhook will get count > 0
-  const result = await prisma.paymentAttempt.updateMany({
+  const result = await db.paymentAttempt.updateMany({
     where: {
       orderId,
       status: { in: ['CREATED', 'PROCESSING', 'PENDING'] }, // Not yet settled
@@ -135,7 +136,7 @@ export async function settlePaymentAttempt(params: {
     return { settled: false, reason: 'already_paid' }
   }
 
-  const updated = await prisma.paymentAttempt.findUnique({ where: { orderId } })
+  const updated = await db.paymentAttempt.findUnique({ where: { orderId } })
   return { settled: true, reason: 'settled', attempt: updated }
 }
 
