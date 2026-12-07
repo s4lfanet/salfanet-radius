@@ -44,6 +44,11 @@ abstract final class AppMotion {
   static const Duration feedback = Duration(milliseconds: 150);
   static const Duration standard = Duration(milliseconds: 250);
   static const Duration page = Duration(milliseconds: 300);
+  /// Masuknya menu: fade + geser kecil, total tidak lebih dari ~320 ms.
+  static const Duration entrance = Duration(milliseconds: 260);
+
+  /// Efek tekan pada tile menu.
+  static const Duration press = Duration(milliseconds: 120);
   static const Duration skeletonPulse = Duration(milliseconds: 1100);
 
   /// True bila sistem meminta animasi dikurangi.

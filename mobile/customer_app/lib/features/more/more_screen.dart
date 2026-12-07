@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/feature_colors.dart';
 import '../../core/theme/theme_controller.dart';
@@ -72,89 +73,81 @@ class MoreScreen extends StatelessWidget {
                 ),
               ),
             ),
-          const SizedBox(height: 20),
-          _GroupLabel('Langganan'),
-          const SizedBox(height: 8),
-          _MenuCard(
+          const MenuSection(title: 'Langganan'),
+          MenuGrid(
             children: [
-              _MenuTile(
+              MenuTile(
                 icon: Icons.event_repeat_rounded,
-                accent: FeatureColors.renewal,
-                title: 'Perpanjang Langganan',
-                subtitle: 'Tambah masa aktif paket Anda',
+                color: FeatureColors.renewal.of(Theme.of(context).brightness),
+                label: 'Perpanjang Langganan',
+                hint: 'Tambah masa aktif paket Anda',
                 onTap: () => _push(context, const RenewalScreen()),
               ),
-              _MenuTile(
+              MenuTile(
                 icon: Icons.trending_up_rounded,
-                accent: FeatureColors.upgrade,
-                title: 'Upgrade / Ganti Paket',
-                subtitle: 'Pindah ke paket internet lain',
+                color: FeatureColors.upgrade.of(Theme.of(context).brightness),
+                label: 'Upgrade / Ganti Paket',
+                hint: 'Pindah ke paket internet lain',
                 onTap: () => _push(context, const UpgradeScreen()),
               ),
-              _MenuTile(
+              MenuTile(
                 icon: Icons.pause_circle_outline_rounded,
-                accent: FeatureColors.suspend,
-                title: 'Ajukan Suspend',
-                subtitle: 'Jeda sementara saat Anda bepergian',
+                color: FeatureColors.suspend.of(Theme.of(context).brightness),
+                label: 'Ajukan Suspend',
+                hint: 'Jeda sementara saat Anda bepergian',
                 onTap: () => _push(context, const SuspendScreen()),
-                isLast: true,
               ),
             ],
           ),
           const SizedBox(height: 20),
-          _GroupLabel('Saldo & Reward'),
-          const SizedBox(height: 8),
-          _MenuCard(
+          const MenuSection(title: 'Saldo & Reward'),
+          MenuGrid(
             children: [
-              _MenuTile(
+              MenuTile(
                 icon: Icons.account_balance_wallet_rounded,
-                accent: FeatureColors.topup,
-                title: 'Top Up Saldo',
-                subtitle: 'Isi saldo lewat transfer atau e-wallet',
+                color: FeatureColors.topup.of(Theme.of(context).brightness),
+                label: 'Top Up Saldo',
+                hint: 'Isi saldo lewat transfer atau e-wallet',
                 onTap: () => _push(context, const TopupScreen()),
               ),
-              _MenuTile(
+              MenuTile(
                 icon: Icons.volunteer_activism_rounded,
-                accent: FeatureColors.referral,
-                title: 'Ajak Teman',
-                subtitle: 'Bagikan kode, dapat hadiah saldo',
+                color: FeatureColors.referral.of(Theme.of(context).brightness),
+                label: 'Ajak Teman',
+                hint: 'Bagikan kode, dapat hadiah saldo',
                 onTap: () => _push(context, const ReferralScreen()),
-                isLast: true,
               ),
             ],
           ),
           const SizedBox(height: 20),
-          _GroupLabel('Alat Bantu'),
-          const SizedBox(height: 8),
-          _MenuCard(
+          const MenuSection(title: 'Alat Bantu'),
+          MenuGrid(
             children: [
-              _MenuTile(
+              MenuTile(
                 icon: Icons.network_check_rounded,
-                accent: FeatureColors.speedtest,
-                title: 'Speed Test',
-                subtitle: 'Ukur kecepatan internet saat ini',
+                color: FeatureColors.speedtest.of(Theme.of(context).brightness),
+                label: 'Speed Test',
+                hint: 'Ukur kecepatan internet saat ini',
                 onTap: () => _push(context, const SpeedtestScreen()),
               ),
-              _MenuTile(
+              MenuTile(
                 icon: Icons.menu_book_rounded,
-                accent: FeatureColors.ticket,
-                title: 'Panduan',
-                subtitle: 'Cara memakai tiap fitur aplikasi',
+                color: FeatureColors.ticket.of(Theme.of(context).brightness),
+                label: 'Panduan',
+                hint: 'Cara memakai tiap fitur aplikasi',
                 onTap: () => _push(context, const GuideScreen()),
               ),
-              _MenuTile(
+              MenuTile(
                 icon: Icons.system_update_rounded,
-                accent: FeatureColors.suspend,
-                title: 'Pembaruan Aplikasi',
-                subtitle: 'Cek dan pasang versi terbaru',
+                color: FeatureColors.suspend.of(Theme.of(context).brightness),
+                label: 'Pembaruan Aplikasi',
+                hint: 'Cek dan pasang versi terbaru',
                 onTap: () => _push(context, const AppUpdateScreen()),
-                isLast: true,
               ),
             ],
           ),
           const SizedBox(height: 20),
-          _GroupLabel('Tampilan'),
-          const SizedBox(height: 8),
+          const MenuSection(title: 'Tampilan'),
           Consumer<ThemeController>(
             builder: (context, theme, _) => SegmentedButton<ThemeMode>(
               segments: const [
@@ -202,99 +195,6 @@ class MoreScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _GroupLabel extends StatelessWidget {
-  const _GroupLabel(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 4),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-      ),
-    );
-  }
-}
-
-class _MenuCard extends StatelessWidget {
-  const _MenuCard({required this.children});
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Column(children: children),
-    );
-  }
-}
-
-class _MenuTile extends StatelessWidget {
-  const _MenuTile({
-    required this.icon,
-    required this.accent,
-    required this.title,
-    required this.onTap,
-    this.subtitle,
-    this.isLast = false,
-  });
-
-  final IconData icon;
-  final FeatureAccent accent;
-  final String title;
-  final String? subtitle;
-  final VoidCallback onTap;
-  final bool isLast;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Column(
-      children: [
-        InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              children: [
-                FeatureIconTile(icon: icon, accent: accent, size: 42, radius: 13),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: Theme.of(context).textTheme.titleSmall),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle!,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_right_rounded, size: 20, color: scheme.onSurfaceVariant),
-              ],
-            ),
-          ),
-        ),
-        if (!isLast)
-          Padding(
-            padding: const EdgeInsets.only(left: 70),
-            child: Divider(height: 1, color: scheme.outlineVariant.withValues(alpha: 0.5)),
-          ),
-      ],
     );
   }
 }

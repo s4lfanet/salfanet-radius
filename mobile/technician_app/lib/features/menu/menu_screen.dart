@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../account/account_screen.dart';
@@ -21,60 +22,37 @@ class _Page extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text(title)), body: SafeArea(child: child));
 }
 
-/// Everything that is not a bottom tab.
+/// Everything that is not a bottom tab, as a responsive icon grid.
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     void open(Widget page) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    Widget item(IconData icon, String title, String hint, Widget page, {Tone tone = Tone.primary}) => Padding(
-          padding: const EdgeInsets.only(bottom: Gap.sm),
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => open(page),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 64),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm + 2),
-                  child: Row(children: [
-                    RoleIconTile(icon: icon, color: context.tone(tone), size: 42),
-                    const SizedBox(width: Gap.md),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 2),
-                        Text(hint, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                      ]),
-                    ),
-                    Icon(Icons.chevron_right_rounded, color: context.colors.onSurfaceVariant),
-                  ]),
-                ),
-              ),
-            ),
-          ),
-        );
-    Widget heading(String t) => Padding(
-          padding: const EdgeInsets.only(top: Gap.lg, bottom: Gap.sm, left: 2),
-          child: Text(t, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-        );
+    Widget item(IconData icon, String title, String hint, Widget page, {Tone tone = Tone.primary}) =>
+        MenuTile(icon: icon, label: title, hint: hint, color: context.tone(tone), onTap: () => open(page));
     return ListView(
-      padding: const EdgeInsets.all(Gap.page),
+      padding: EdgeInsets.fromLTRB(Gap.page, Gap.page, Gap.page, Gap.page),
       children: [
         Text('Menu', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-        heading('Pekerjaan'),
-        item(Icons.person_add_alt_1_outlined, 'Daftar pelanggan baru', 'Isi data, foto KTP, dan lokasi', const RegisterScreen(), tone: Tone.success),
-        item(Icons.router_outlined, 'Tugas cabut ONT', 'Tugas dari admin', const OntScreen()),
-        item(Icons.settings_input_antenna, 'Perangkat ONT (GenieACS)', 'Status, reboot, ganti Wi-Fi', const GenieacsScreen(), tone: Tone.accent),
-        item(Icons.wifi_tethering, 'Jaringan', 'Online, offline, dan terisolir', const NetworkScreen(), tone: Tone.accent),
-        heading('Kepegawaian'),
-        item(Icons.history, 'Riwayat absen', '14 hari terakhir', const _Page('Riwayat absen', HistoryScreen())),
-        item(Icons.payments_outlined, 'Kasbon', 'Ajukan dan lihat sisa cicilan', const _Page('Kasbon', AdvanceScreen()), tone: Tone.warning),
-        heading('Akun'),
-        item(Icons.notifications_outlined, 'Notifikasi', 'Tiket dan tugas yang masuk', const NotificationsScreen()),
-        item(Icons.person_outline, 'Profil', 'Nama dan email', const ProfileScreen(), tone: Tone.violet),
-        item(Icons.settings_outlined, 'Pengaturan', 'Server, tema, izin, keluar', const _Page('Pengaturan', AccountScreen()), tone: Tone.neutral),
+        const MenuSection(title: 'Pekerjaan'),
+        MenuGrid(children: [
+          item(Icons.person_add_alt_1_outlined, 'Daftar pelanggan baru', 'Isi data, foto KTP, dan lokasi', const RegisterScreen(), tone: Tone.success),
+          item(Icons.router_outlined, 'Tugas cabut ONT', 'Tugas dari admin', const OntScreen()),
+          item(Icons.settings_input_antenna, 'Perangkat ONT (GenieACS)', 'Status, reboot, ganti Wi-Fi', const GenieacsScreen(), tone: Tone.accent),
+          item(Icons.wifi_tethering, 'Jaringan', 'Online, offline, dan terisolir', const NetworkScreen(), tone: Tone.accent),
+        ]),
+        const MenuSection(title: 'Kepegawaian'),
+        MenuGrid(children: [
+          item(Icons.history, 'Riwayat absen', '14 hari terakhir', const _Page('Riwayat absen', HistoryScreen())),
+          item(Icons.payments_outlined, 'Kasbon', 'Ajukan dan lihat sisa cicilan', const _Page('Kasbon', AdvanceScreen()), tone: Tone.warning),
+        ]),
+        const MenuSection(title: 'Akun'),
+        MenuGrid(children: [
+          item(Icons.notifications_outlined, 'Notifikasi', 'Tiket dan tugas yang masuk', const NotificationsScreen()),
+          item(Icons.person_outline, 'Profil', 'Nama dan email', const ProfileScreen(), tone: Tone.violet),
+          item(Icons.settings_outlined, 'Pengaturan', 'Server, tema, izin, keluar', const _Page('Pengaturan', AccountScreen()), tone: Tone.neutral),
+        ]),
       ],
     );
   }
