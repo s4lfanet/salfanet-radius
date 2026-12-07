@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:camera/camera.dart' show XFile;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +16,7 @@ import '../../core/push/push_service.dart' show showAttendanceAreaNotice;
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
+import 'selfie_capture_screen.dart';
 
 final _timeFmt = DateFormat('HH:mm');
 
@@ -118,18 +119,19 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
     }
   }
 
+  Future<XFile?> _takeSelfie(String title) {
+    return Navigator.of(context).push<XFile>(
+      MaterialPageRoute(builder: (_) => SelfieCaptureScreen(title: title)),
+    );
+  }
+
   Future<void> _enrollFace() async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       final XFile? shot;
       try {
-        shot = await ImagePicker().pickImage(
-          source: ImageSource.camera,
-          preferredCameraDevice: CameraDevice.front,
-          imageQuality: 80,
-          maxWidth: 1280,
-        );
+        shot = await _takeSelfie('Foto wajah acuan');
       } on PlatformException catch (e) {
         throw ApiException(switch (e.code) {
           'camera_access_denied' => 'Izin kamera diperlukan untuk foto wajah. Izinkan kamera di Pengaturan HP lalu coba lagi.',
@@ -203,12 +205,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> with WidgetsBinding
       if (needPhoto) {
         final XFile? shot;
         try {
-          shot = await ImagePicker().pickImage(
-            source: ImageSource.camera,
-            preferredCameraDevice: CameraDevice.front,
-            imageQuality: 70,
-            maxWidth: 1280,
-          );
+          shot = await _takeSelfie('Selfie absensi');
         } on PlatformException catch (e) {
           throw ApiException(switch (e.code) {
             'camera_access_denied' => 'Izin kamera diperlukan untuk foto selfie. Izinkan kamera di Pengaturan HP lalu coba lagi.',
