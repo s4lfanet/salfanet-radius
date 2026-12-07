@@ -100,21 +100,30 @@ export async function GET(request: NextRequest) {
     let mikrotikIp: string | null = null;
     let mikrotikUptimeSeconds = 0;
 
-    if (user.routerId && (!activeSession || !radiusIp)) {
-      try {
-        const sessions = await cacheAside(
-          `mikrotik:ppp-active:${user.routerId}`,
-          20,
-          () => listPppActiveDetailed(user.routerId!),
-        );
-        const own = sessions.find((s) => s.username === user.username);
-        if (own) {
-          mikrotikOnline = true;
-          mikrotikIp = own.ipAddress?.trim() || null;
-          mikrotikUptimeSeconds = parseUptime(own.uptime);
+    if (!activeSession || !radiusIp) {
+      // Same rule as the admin PPPoE list: ask the customer's own router, or
+      // every active router when none is assigned (local-auth routers never
+      // write radacct, so there is no other way to see where they dialled in).
+      const routerIds = user.routerId
+        ? [user.routerId]
+        : (await prisma.router.findMany({ where: { isActive: true }, select: { id: true } })).map((r: { id: string }) => r.id);
+      for (const routerId of routerIds) {
+        try {
+          const sessions = await cacheAside(
+            `mikrotik:ppp-active:${routerId}`,
+            20,
+            () => listPppActiveDetailed(routerId),
+          );
+          const own = sessions.find((s) => s.username === user.username);
+          if (own) {
+            mikrotikOnline = true;
+            mikrotikIp = own.ipAddress?.trim() || null;
+            mikrotikUptimeSeconds = parseUptime(own.uptime);
+            break;
+          }
+        } catch {
+          // Router unreachable — fall back to whatever RADIUS knows.
         }
-      } catch {
-        // Router unreachable — fall back to whatever RADIUS knows.
       }
     }
 

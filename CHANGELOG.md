@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 7 Des 2026 (6)
+
+- Status koneksi di APK dan portal pelanggan kini memakai aturan yang sama dengan panel admin: sesi RADIUS terbuka, atau sesi aktif di router NAS pelanggan lewat API. Pelanggan yang belum punya router tertaut sekarang dicek ke semua router aktif, sehingga tidak lagi tampil Terputus padahal sedang online. Tidak ada perubahan APK, cukup update server.
+
 ## 7 Des 2026 (5)
 
 - Profil teknisi (web dan APK teknisi 1.10.14): nama, email, dan telepon kini hanya bisa diubah oleh admin. Teknisi tetap bisa mengganti kata sandi sendiri di web. Backend menolak perubahan data profil dari teknisi dengan pesan yang jelas. Profil pelanggan sudah terkunci sejak sebelumnya; kolektor dan agen memang tidak punya fitur ubah profil sendiri.
