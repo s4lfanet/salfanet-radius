@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 7 Des 2026 (3)
+
+- APK teknisi 1.10.12: menu Menu kini berbentuk kisi ikon responsif (2 kolom di layar sempit atau teks besar, 3 di HP, 4–6 di tablet) dengan animasi masuk singkat dan efek tekan. Semua menu dan rute tetap sama. Komponen kisi (MenuGrid, MenuTile, MenuSection) ada di shared_ui untuk dipakai APK lain.
+
 ## 7 Des 2026 (2)
 
 - Dashboard superadmin dan kolektor: filter periode kini punya pilihan bulan dan tahun, sehingga bisa memilih bulan atau tahun setelah bulan berjalan (misalnya Januari 2027). Tombol bulan berikutnya di dashboard superadmin tidak lagi berhenti di bulan ini.
