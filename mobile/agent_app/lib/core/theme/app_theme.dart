@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 export 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show RoleIconTile;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show salfanetPageTransitions;
 
 /// Agent app: petrol teal on cool grey with an amber signal colour for money.
 ///
