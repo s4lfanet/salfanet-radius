@@ -152,7 +152,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                       ),
                     );
                   }
-                  return CustomerTile(_rows[i]);
+                  return CustomerTile(_rows[i], index: i);
                 },
               ),
             ),
@@ -165,13 +165,17 @@ class _CustomersScreenState extends State<CustomersScreen> {
 
 /// One customer row; opens the detail page.
 class CustomerTile extends StatelessWidget {
-  const CustomerTile(this.c, {super.key});
+  const CustomerTile(this.c, {super.key, this.index});
   final Map<String, dynamic> c;
+
+  /// Nomor urut di daftar (mulai 0); null bila tile dipakai di luar daftar.
+  final int? index;
 
   @override
   Widget build(BuildContext context) {
     final pay = str(c['paymentStatus'], '');
     final name = str(c['name'], str(c['username']));
+    final position = index;
     final status = str(c['status'], '');
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -188,7 +192,7 @@ class CustomerTile extends StatelessWidget {
             const SizedBox(width: Gap.md),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                Text(position == null ? name : '${position + 1}. $name', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text('${str(c['username'])} · ${str((c['profile'] as Map?)?['name'])}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                 Text(str(c['address']), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),

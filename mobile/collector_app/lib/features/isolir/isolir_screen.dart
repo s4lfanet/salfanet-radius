@@ -77,7 +77,7 @@ class _IsolirScreenState extends State<IsolirScreen> {
                   return EntityTile(
                     icon: Icons.wifi_off_rounded,
                     tone: Tone.danger,
-                    title: (u['name'] ?? u['username'] ?? '-').toString(),
+                    title: '${i + 1}. ${(u['name'] ?? u['username'] ?? '-').toString()}',
                     subtitle: '${u['username'] ?? ''}${u['phone'] != null ? ' · ${u['phone']}' : ''}',
                     trailing: AmountTrailing(
                       amount: (num.tryParse('${u['unpaid_amount']}') ?? 0) > 0 ? formatCurrency(num.tryParse('${u['unpaid_amount']}') ?? 0) : '',

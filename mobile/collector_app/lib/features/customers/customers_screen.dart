@@ -230,7 +230,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                       ),
                     );
                   }
-                  return _CustomerCard(user: shown[i], company: _company, onChanged: _load);
+                  return _CustomerCard(index: i, user: shown[i], company: _company, onChanged: _load);
                 },
               ),
             ),
@@ -281,8 +281,9 @@ String _waNumber(String phone) {
 }
 
 class _CustomerCard extends StatelessWidget {
-  const _CustomerCard({required this.user, required this.company, required this.onChanged});
+  const _CustomerCard({required this.index, required this.user, required this.company, required this.onChanged});
 
+  final int index;
   final Map<String, dynamic> user;
   final String company;
   final VoidCallback onChanged;
@@ -358,7 +359,7 @@ class _CustomerCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(name.isEmpty ? '-' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                        Text('${index + 1}. ${name.isEmpty ? '-' : name}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                         if (ids.isNotEmpty) Text(ids, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: muted)),
                       ],
                     ),

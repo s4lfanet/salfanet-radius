@@ -317,6 +317,7 @@ export default function CollectorCustomersPage() {
             <table className="ao-table w-full text-[13px]">
               <thead className="border-b border-border bg-muted/50 text-[13px] text-muted-foreground">
                 <tr>
+                  <th scope="col" className="px-3 py-2.5 w-12 text-center font-medium">No</th>
                   <SortHead k="customerId" className="w-36">No. Layanan</SortHead>
                   <SortHead k="name">Pelanggan</SortHead>
                   <SortHead k="profile" className="hidden lg:table-cell">Paket</SortHead>
@@ -330,10 +331,11 @@ export default function CollectorCustomersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {shown.map((c) => {
+                {shown.map((c, rowIndex) => {
                   const st = customerStatus(c.status);
                   return (
                     <tr key={c.id} className="hover:bg-muted/40 align-top">
+                      <td className="px-3 py-3 text-center text-muted-foreground tabular-nums">{(page - 1) * pageSize + rowIndex + 1}</td>
                       <td className="px-3 py-3 text-muted-foreground tabular-nums">
                         <p className="text-foreground font-medium">{c.customerId || '-'}</p>
                         <p className="break-all">{c.username}</p>
@@ -401,14 +403,14 @@ export default function CollectorCustomersPage() {
 
           {/* Cards: phones */}
           <ul className="md:hidden space-y-2">
-            {shown.map((c) => {
+            {shown.map((c, rowIndex) => {
               const st = customerStatus(c.status);
               return (
                 <li key={c.id} className={cn(ui.card, 'p-4')}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       {nameButton(c, 'block truncate max-w-full')}
-                      <p className="text-xs text-muted-foreground truncate">{[c.customerId, c.username].filter(Boolean).join(' · ')}</p>
+                      <p className="text-xs text-muted-foreground truncate">{[`#${(page - 1) * pageSize + rowIndex + 1}`, c.customerId, c.username].filter(Boolean).join(' · ')}</p>
                     </div>
                     <StatusPill tone={st.tone}>{st.label}</StatusPill>
                   </div>

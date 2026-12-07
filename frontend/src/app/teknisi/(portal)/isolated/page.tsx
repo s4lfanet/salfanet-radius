@@ -167,6 +167,7 @@ export default function TechnicianIsolatedPage() {
             <table className="ao-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
+                  <th className="px-3 py-3 font-semibold text-muted-foreground text-center w-12">No</th>
                   <th className="px-4 py-3 font-semibold text-muted-foreground">Username</th>
                   <th className="px-4 py-3 font-semibold text-muted-foreground">{t('techPortal.name')}</th>
                   <th className="px-4 py-3 font-semibold text-muted-foreground">Profile</th>
@@ -177,8 +178,9 @@ export default function TechnicianIsolatedPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((u) => (
+                {filtered.map((u, rowIndex) => (
                   <tr key={u.id} onClick={() => setDetail(u)} className="border-b border-slate-100 dark:border-border hover:bg-slate-50 dark:hover:bg-primary/10 transition cursor-pointer">
+                    <td className="px-3 py-3 text-center tabular-nums text-muted-foreground">{rowIndex + 1}</td>
                     <td className="px-4 py-3 font-medium text-foreground">{u.username}</td>
                     <td className="px-4 py-3 text-muted-foreground/80">{u.name}</td>
                     <td className="px-4 py-3 text-muted-foreground/80">{u.profileName}</td>
@@ -196,12 +198,12 @@ export default function TechnicianIsolatedPage() {
 
           {/* Mobile Cards */}
           <div className="lg:hidden space-y-3">
-            {filtered.map((u) => (
+            {filtered.map((u, rowIndex) => (
               <div key={u.id} className="bg-card border border-border rounded-2xl overflow-hidden">
                 <div className="p-4 space-y-2" onClick={() => setDetail(u)}>
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-bold text-foreground">{u.username}</p>
+                      <p className="text-sm font-bold text-foreground"><span className="mr-1.5 text-xs font-normal tabular-nums text-muted-foreground">#{rowIndex + 1}</span>{u.username}</p>
                       <p className="text-xs text-muted-foreground">{u.name}</p>
                     </div>
                     <div className="flex items-center gap-2">

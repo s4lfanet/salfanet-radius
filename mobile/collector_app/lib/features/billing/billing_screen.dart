@@ -97,7 +97,7 @@ class _BillingScreenState extends State<BillingScreen> {
                   return EntityTile(
                     icon: Icons.receipt_long_outlined,
                     tone: u['has_overdue'] == true ? Tone.danger : Tone.warning,
-                    title: (u['name'] ?? u['username'] ?? '-').toString(),
+                    title: '${i + 1}. ${(u['name'] ?? u['username'] ?? '-').toString()}',
                     subtitle: '${u['username'] ?? ''} · $count tagihan',
                     trailing: AmountTrailing(
                       amount: formatCurrency(num.tryParse('${u['unpaid_amount']}') ?? 0),

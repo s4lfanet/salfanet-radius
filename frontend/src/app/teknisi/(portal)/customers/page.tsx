@@ -323,7 +323,7 @@ export default function TechnicianCustomersPage() {
         <>
           {/* Mobile Card View */}
           <div className="block md:hidden divide-y divide-slate-100 dark:divide-violet-500/8">
-            {customers.map((c) => {
+            {customers.map((c, rowIndex) => {
               const cfg = STATUS_CONFIG[c.status] ?? STATUS_CONFIG.active;
               const nearExpiry = isNearExpiry(c.expiredAt);
               return (
@@ -331,6 +331,7 @@ export default function TechnicianCustomersPage() {
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className={`w-1.5 h-8 rounded-full flex-shrink-0 ${cfg.dot}`} />
+                      <span className="text-[11px] tabular-nums text-muted-foreground flex-shrink-0">#{(page - 1) * LIMIT + rowIndex + 1}</span>
                       <div className="min-w-0">
                         {nameButton(c, 'block truncate max-w-full')}
                         <p className="text-[11px] font-mono text-sky-600 dark:text-brand-500 truncate">
@@ -402,6 +403,7 @@ export default function TechnicianCustomersPage() {
               <table className="ao-table w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-border bg-input/40">
+                    <th className="text-center px-3 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap w-12">No</th>
                     <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.name')} / Username
                     </th>
@@ -426,7 +428,7 @@ export default function TechnicianCustomersPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-violet-500/8">
-                  {customers.map((c) => {
+                  {customers.map((c, rowIndex) => {
                     const cfg = STATUS_CONFIG[c.status] ?? STATUS_CONFIG.active;
                     const nearExpiry = isNearExpiry(c.expiredAt);
                     return (
@@ -434,6 +436,7 @@ export default function TechnicianCustomersPage() {
                         key={c.id}
                         className="hover:bg-slate-50 dark:hover:bg-primary/10 transition-colors"
                       >
+                        <td className="px-3 py-3 text-center tabular-nums text-muted-foreground">{(page - 1) * LIMIT + rowIndex + 1}</td>
                         {/* Name + Username */}
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">

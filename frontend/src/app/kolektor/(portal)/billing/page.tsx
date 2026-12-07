@@ -544,6 +544,7 @@ export default function CollectorBillingPage() {
             <table className="ao-table w-full text-[13px]">
               <thead className="border-b border-border bg-muted/50 text-[13px] text-muted-foreground">
                 <tr>
+                  <th scope="col" className="px-3 py-2.5 w-12 text-center font-medium">No</th>
                   <th scope="col" className="px-3 py-2.5 text-left font-medium">Pelanggan</th>
                   <th scope="col" className="px-3 py-2.5 text-left font-medium hidden lg:table-cell">Paket</th>
                   <th scope="col" className="px-3 py-2.5 text-left font-medium hidden xl:table-cell">Router / Area</th>
@@ -554,7 +555,7 @@ export default function CollectorBillingPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {visible.map(u => {
+                {visible.map((u, rowIndex) => {
                   const st = customerStatus(u.status);
                   const open = expandedUser === u.id;
                   return (
@@ -563,6 +564,7 @@ export default function CollectorBillingPage() {
                         onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button')) setExpandedUser(open ? null : u.id); }}
                         className={cn('align-middle cursor-pointer', open ? 'bg-muted/40' : 'hover:bg-muted/40')}
                       >
+                        <td className="px-3 py-3 text-center text-muted-foreground tabular-nums">{rowIndex + 1}</td>
                         <td className="px-3 py-3 min-w-[12rem]">
                           <p className="font-semibold text-foreground">{u.name}</p>
                           <p className="text-xs text-muted-foreground">{u.customerId || u.username}{u.customerId ? ` · ${u.username}` : ''}</p>
@@ -593,7 +595,7 @@ export default function CollectorBillingPage() {
                       </tr>
                       {open && (
                         <tr className="bg-muted/40">
-                          <td colSpan={7} className="px-3 pt-0 pb-3">
+                          <td colSpan={8} className="px-3 pt-0 pb-3">
                             {u.address && <p className="text-xs text-muted-foreground mb-2 px-0.5">Alamat: <span className="text-foreground">{u.address}</span></p>}
                             {renderInvoices(u)}
                           </td>
@@ -608,7 +610,7 @@ export default function CollectorBillingPage() {
 
           {/* Cards: phones */}
           <ul className="md:hidden space-y-2">
-            {visible.map(u => {
+            {visible.map((u, rowIndex) => {
               const st = customerStatus(u.status);
               const open = expandedUser === u.id;
               return (
@@ -621,6 +623,7 @@ export default function CollectorBillingPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-xs tabular-nums text-muted-foreground shrink-0">#{rowIndex + 1}</span>
                         <p className="font-semibold text-foreground truncate">{u.name}</p>
                         <StatusPill tone={st.tone}>{st.label}</StatusPill>
                       </div>
