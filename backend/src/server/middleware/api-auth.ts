@@ -2,6 +2,7 @@ import 'server-only'
 import { getServerSession, Session } from 'next-auth';
 import { authOptions } from '@/server/auth/config';
 import { hasPermission, hasAnyPermission, isSuperAdmin } from '@/server/auth/permissions';
+import { prisma } from '@/server/db/client';
 import { NextResponse } from 'next/server';
 
 // Type definitions for auth check results
@@ -22,10 +23,30 @@ type UnauthorizedResult = {
 export type AuthCheckResult = AuthorizedResult | UnauthorizedResult;
 
 /**
+ * The admin session, checked against the account on every request. The token
+ * lives 30 days, so on its own it would keep a deactivated admin signed in and
+ * a demoted one at their old role.
+ */
+export async function getActiveSession(): Promise<Session | null> {
+  const session = await getServerSession(authOptions);
+  const id = (session?.user as any)?.id;
+  if (!session || !id) return null;
+
+  const account = await prisma.adminUser.findUnique({
+    where: { id },
+    select: { isActive: true, role: true },
+  });
+  if (!account?.isActive) return null;
+
+  (session.user as any).role = account.role;
+  return session;
+}
+
+/**
  * Check if user is authenticated
  */
 export async function checkAuth(): Promise<AuthCheckResult> {
-  const session = await getServerSession(authOptions);
+  const session = await getActiveSession();
   
   if (!session || !session.user) {
     return {
