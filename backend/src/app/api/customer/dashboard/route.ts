@@ -106,7 +106,7 @@ export async function GET(request: NextRequest) {
       // write radacct, so there is no other way to see where they dialled in).
       const routerIds = user.routerId
         ? [user.routerId]
-        : (await prisma.router.findMany({ where: { isActive: true }, select: { id: true } }))).map((r: { id: string }) => r.id);
+        : (await prisma.router.findMany({ where: { isActive: true }, select: { id: true } })).map((r: { id: string }) => r.id);
       for (const routerId of routerIds) {
         try {
           const sessions = await cacheAside(
