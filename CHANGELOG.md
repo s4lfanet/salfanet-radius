@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 7 Des 2026 (5)
+
+- Profil teknisi (web dan APK teknisi 1.10.14): nama, email, dan telepon kini hanya bisa diubah oleh admin. Teknisi tetap bisa mengganti kata sandi sendiri di web. Backend menolak perubahan data profil dari teknisi dengan pesan yang jelas. Profil pelanggan sudah terkunci sejak sebelumnya; kolektor dan agen memang tidak punya fitur ubah profil sendiri.
+
 ## 7 Des 2026 (4)
 
 - Semua APK: transisi antar halaman kini fade-through singkat (sekitar 250 ms) dan indikator bottom navigation beranimasi lebih cepat. Gestur kembali Android tidak berubah dan pengaturan "kurangi animasi" dihormati. Tidak ada perubahan fitur. Versi: admin 1.0.67, teknisi 1.10.13, kolektor 1.5.11, agen 1.4.15, pelanggan 1.2.12.
