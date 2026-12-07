@@ -10,6 +10,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - APK teknisi 1.10.12: menu Menu kini berbentuk kisi ikon responsif (2 kolom di layar sempit atau teks besar, 3 di HP, 4–6 di tablet) dengan animasi masuk singkat dan efek tekan. Semua menu dan rute tetap sama. Komponen kisi (MenuGrid, MenuTile, MenuSection) ada di shared_ui untuk dipakai APK lain.
 - APK kolektor 1.5.10, agen 1.4.14, dan pelanggan 1.2.11: menu Akun/Lainnya memakai kisi ikon yang sama. Pencarian kolektor, tema, izin latar belakang, pencabutan persetujuan pelacakan, dan Keluar tidak berubah.
+- APK admin 1.0.66: menu Lainnya menampilkan 6 kategori sebagai kisi; memilih kategori membuka halaman submenu berbentuk kisi dengan pengelompokan yang sama. Filter izin, pencarian, Tagihan, Pusat Panduan, Dukung Salfanet, dan Keluar tidak berubah.
 
 ## 7 Des 2026 (2)
 

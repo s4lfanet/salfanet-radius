@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/crud/crud_list_screen.dart';
@@ -77,7 +78,6 @@ class MoreMenuScreen extends StatefulWidget {
 class _MoreMenuScreenState extends State<MoreMenuScreen> {
   String _query = '';
   final _search = TextEditingController();
-  final _open = <String>{};
 
   @override
   void dispose() {
@@ -267,15 +267,19 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                       ],
                       Card(clipBehavior: Clip.antiAlias, child: _Row(entry: _guide)),
                       const SizedBox(height: Gap.md),
-                      for (final (c, entries) in categories) ...[
-                        _CategoryCard(
-                          category: c,
-                          entries: entries,
-                          open: _open.contains(c.title),
-                          onToggle: () => setState(() => _open.contains(c.title) ? _open.remove(c.title) : _open.add(c.title)),
-                        ),
-                        const SizedBox(height: Gap.sm),
-                      ],
+                      const MenuSection(title: 'Kategori'),
+                      MenuGrid(children: [
+                        for (final (c, entries) in categories)
+                          MenuTile(
+                            icon: c.icon,
+                            label: c.title,
+                            hint: '${entries.length} menu',
+                            badge: '${entries.length}',
+                            color: context.tone(c.tone),
+                            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _CategoryScreen(category: c, entries: entries))),
+                          ),
+                      ]),
+                      const SizedBox(height: Gap.md),
                       if (user?.can('settings.view') ?? true) const _SupportLink(),
                       const SizedBox(height: Gap.md),
                       const _LogoutButton(),
@@ -349,55 +353,45 @@ class _SupportLink extends StatelessWidget {
   }
 }
 
-/// One web-sidebar category: a header with its icon and entry count that
-/// expands to the entries, grouped under their sub-headings.
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category, required this.entries, required this.open, required this.onToggle});
+/// Opens one menu entry, wrapped in its Panduan scope when the web has a
+/// matching page.
+void _openEntry(BuildContext context, _Entry entry) {
+  final path = _guidePaths[entry.label];
+  Navigator.of(context).push(MaterialPageRoute(
+    builder: path == null ? entry.builder : (ctx) => GuideScope(path: path, child: entry.builder(ctx)),
+  ));
+}
+
+Widget _entryTile(BuildContext context, _Entry e, {String? hint}) => MenuTile(
+      icon: e.icon,
+      label: e.label,
+      hint: hint ?? e.hint,
+      color: context.tone(e.tone),
+      onTap: () => _openEntry(context, e),
+    );
+
+/// One web-sidebar category as its own page: the entries the account may
+/// open, as icon grids under their sub-headings (same grouping as the web).
+class _CategoryScreen extends StatelessWidget {
+  const _CategoryScreen({required this.category, required this.entries});
   final _Category category;
   final List<_Entry> entries;
-  final bool open;
-  final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
-    final children = <Widget>[];
-    String? lastGroup;
+    final groups = <String, List<_Entry>>{};
     for (final e in entries) {
-      if (e.group != lastGroup && e.group.isNotEmpty) {
-        children.add(Padding(
-          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, Gap.xs),
-          child: Text(
-            e.group.toUpperCase(),
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: context.colors.onSurfaceVariant),
-          ),
-        ));
-      } else if (lastGroup != null) {
-        children.add(const Divider(indent: 68, height: 1));
-      }
-      lastGroup = e.group;
-      children.add(_Row(entry: e));
+      groups.putIfAbsent(e.group, () => []).add(e);
     }
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Column(
+    return Scaffold(
+      appBar: AppBar(title: Text(category.title)),
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(Gap.page, 0, Gap.page, listBottomPadding(context)),
         children: [
-          InkWell(
-            onTap: onToggle,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.md, Gap.sm),
-              child: Row(
-                children: [
-                  RoleIconTile(icon: category.icon, color: context.tone(category.tone), size: 36),
-                  const SizedBox(width: Gap.md),
-                  Expanded(child: Text(category.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
-                  Text('${entries.length}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: context.colors.onSurfaceVariant)),
-                  const SizedBox(width: Gap.xs),
-                  Icon(open ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: context.colors.onSurfaceVariant),
-                ],
-              ),
-            ),
-          ),
-          if (open) ...[const Divider(height: 1), ...children, const SizedBox(height: Gap.sm)],
+          for (final g in groups.entries) ...[
+            if (g.key.isNotEmpty) MenuSection(title: g.key) else const SizedBox(height: Gap.md),
+            MenuGrid(children: [for (final e in g.value) _entryTile(context, e)]),
+          ],
         ],
       ),
     );
@@ -445,17 +439,9 @@ class _SearchResults extends StatelessWidget {
             style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: context.colors.onSurfaceVariant),
           ),
         ),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              for (var i = 0; i < results.length; i++) ...[
-                if (i > 0) const Divider(indent: 68, height: 1),
-                _Row(entry: results[i].$2, trail: [results[i].$1.title, results[i].$2.group].where((s) => s.isNotEmpty).join(' > ')),
-              ],
-            ],
-          ),
-        ),
+        MenuGrid(children: [
+          for (final (c, e) in results) _entryTile(context, e, hint: [c.title, e.group].where((t) => t.isNotEmpty).join(' > ')),
+        ]),
       ],
     );
   }
@@ -639,12 +625,7 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        final path = _guidePaths[entry.label];
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: path == null ? entry.builder : (ctx) => GuideScope(path: path, child: entry.builder(ctx)),
-        ));
-      },
+      onTap: () => _openEntry(context, entry),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.sm, Gap.md, Gap.sm),
         child: Row(
