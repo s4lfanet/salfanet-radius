@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
-import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/state_views.dart';
 
-/// Name and email of the signed-in technician. The phone number or username is set by the admin.
+/// Profile of the signed-in technician, read-only: name, email and phone are
+/// edited by an admin.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -15,8 +15,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  final _name = TextEditingController();
-  final _email = TextEditingController();
   Map<String, dynamic> _p = const {};
   String? _error;
   bool _loading = true;
@@ -29,8 +27,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   void dispose() {
-    _name.dispose();
-    _email.dispose();
     super.dispose();
   }
 
@@ -41,8 +37,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
       setState(() {
         _p = p;
-        _name.text = str(p['name'], '');
-        _email.text = str(p['email'], '');
         _error = null;
         _loading = false;
       });
@@ -53,13 +47,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _loading = false;
       });
     }
-  }
-
-  Future<void> _save() async {
-    if (_name.text.trim().isEmpty) return showToast(context, 'Nama tidak boleh kosong.');
-    await runAction(context, () async {
-      await ApiClient.instance.put('/api/technician/profile', data: {'name': _name.text.trim(), 'email': _email.text.trim()});
-    }, success: 'Profil disimpan');
   }
 
   @override
@@ -91,12 +78,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: Gap.lg),
-            TextField(controller: _name, decoration: const InputDecoration(labelText: 'Nama')),
-            const SizedBox(height: Gap.md),
-            TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
-            const SizedBox(height: Gap.lg),
-            FilledButton(onPressed: _save, style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)), child: const Text('Simpan')),
+            _Field(label: 'Nama', value: str(_p['name'], '-')),
+            _Field(label: 'Email', value: str(_p['email'], '-')),
+            _Field(label: 'Telepon', value: str(_p['phone'], '-')),
+            const SizedBox(height: Gap.sm),
+            Text(
+              'Data profil hanya dapat diubah oleh admin. Hubungi admin jika ada yang perlu diperbarui.',
+              style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant),
+            ),
           ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// One read-only profile value.
+class _Field extends StatelessWidget {
+  const _Field({required this.label, required this.value});
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Gap.md),
+      child: Semantics(
+        label: '$label: $value',
+        excludeSemantics: true,
+        child: InputDecorator(
+          decoration: InputDecoration(labelText: label, suffixIcon: const Icon(Icons.lock_outline, size: 18)),
+          child: Text(value),
         ),
       ),
     );

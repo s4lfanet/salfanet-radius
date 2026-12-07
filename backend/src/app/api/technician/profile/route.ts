@@ -55,13 +55,23 @@ export async function GET(req: NextRequest) {
   }
 }
 
+const PROFILE_LOCKED = {
+  success: false,
+  error: 'Perubahan data profil hanya dapat dilakukan oleh admin. Silakan hubungi admin.',
+  message: 'Perubahan data profil hanya dapat dilakukan oleh admin. Silakan hubungi admin.',
+};
+
+/**
+ * Technicians may change their own password only. Name, email and phone are
+ * edited by an admin (Kepegawaian / Teknisi), so any attempt is refused.
+ */
 export async function PUT(req: NextRequest) {
   try {
     const auth = await getTechUser(req);
     if (!auth) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json();
-    const { name, email, phone, currentPassword, newPassword } = body;
+    const { currentPassword, newPassword } = body;
 
     if (auth.type === 'admin_user') {
       const user = await prisma.adminUser.findUnique({ where: { id: auth.id } });
@@ -81,22 +91,10 @@ export async function PUT(req: NextRequest) {
         return NextResponse.json({ success: true, message: 'Password changed' });
       }
 
-      // Profile update
-      const updateData: Record<string, string> = {};
-      if (name) updateData.name = name;
-      if (email !== undefined) updateData.email = email;
-      if (phone !== undefined) updateData.phone = phone;
-
-      await prisma.adminUser.update({ where: { id: auth.id }, data: updateData });
-      return NextResponse.json({ success: true, message: 'Profile updated' });
     }
 
-    // Legacy technician model
-    const updateData: Record<string, string> = {};
-    if (name) updateData.name = name;
-    if (email !== undefined) updateData.email = email;
-    await prisma.technician.update({ where: { id: auth.id }, data: updateData });
-    return NextResponse.json({ success: true, message: 'Profile updated' });
+    // Profile data (name, email, phone) is managed by admins only.
+    return NextResponse.json(PROFILE_LOCKED, { status: 403 });
   } catch (error) {
     console.error('Update technician profile error:', error);
     return NextResponse.json({ error: 'Server error' }, { status: 500 });

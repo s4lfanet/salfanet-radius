@@ -3,7 +3,7 @@
 export const dynamic = 'force-dynamic';
 
 import { useState, useEffect } from 'react';
-import { User, Mail, Phone, Lock, Loader2, Save, Key } from 'lucide-react';
+import { User, Mail, Phone, Lock, Loader2, Key } from 'lucide-react';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { useTranslation } from '@/hooks/useTranslation';
 import { apiAdmin } from '@/lib/api/client';
@@ -22,7 +22,6 @@ export default function TechnicianProfilePage() {
   const { t } = useTranslation();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
   const [changingPw, setChangingPw] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '' });
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
@@ -40,21 +39,6 @@ export default function TechnicianProfilePage() {
       .finally(() => setLoading(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const handleSaveProfile = async () => {
-    setSaving(true);
-    try {
-      await apiAdmin('/api/technician/profile', {
-        method: 'PUT',
-        body: JSON.stringify(form),
-      });
-      addToast({ type: 'success', title: t('techPortal.profileUpdated') });
-    } catch (e: unknown) {
-      addToast({ type: 'error', title: (e as Error).message || t('techPortal.profileError') });
-    } finally {
-      setSaving(false);
-    }
-  };
 
   const handleChangePassword = async () => {
     if (pwForm.newPassword !== pwForm.confirmPassword) {
@@ -110,7 +94,7 @@ export default function TechnicianProfilePage() {
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">{t('techPortal.name')}</label>
           <div className="relative">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full pl-10 pr-3 py-2.5 bg-card border border-border rounded-[10px] text-sm text-foreground focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40" />
+            <input value={form.name} readOnly aria-readonly="true" className="cursor-default opacity-80 w-full pl-10 pr-3 py-2.5 bg-card border border-border rounded-[10px] text-sm text-foreground focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40" />
           </div>
         </div>
 
@@ -119,7 +103,7 @@ export default function TechnicianProfilePage() {
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">Email</label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full pl-10 pr-3 py-2.5 bg-card border border-border rounded-[10px] text-sm text-foreground focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40" />
+            <input type="email" value={form.email} readOnly aria-readonly="true" className="cursor-default opacity-80 w-full pl-10 pr-3 py-2.5 bg-card border border-border rounded-[10px] text-sm text-foreground focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40" />
           </div>
         </div>
 
@@ -128,14 +112,11 @@ export default function TechnicianProfilePage() {
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">{t('techPortal.phone')}</label>
           <div className="relative">
             <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full pl-10 pr-3 py-2.5 bg-card border border-border rounded-[10px] text-sm text-foreground focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40" />
+            <input type="tel" value={form.phone} readOnly aria-readonly="true" className="cursor-default opacity-80 w-full pl-10 pr-3 py-2.5 bg-card border border-border rounded-[10px] text-sm text-foreground focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40" />
           </div>
         </div>
 
-        <button onClick={handleSaveProfile} disabled={saving} className="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-500 hover:brightness-110 disabled:opacity-50 text-black text-sm font-bold rounded-xl transition">
-          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-          {t('techPortal.save')}
-        </button>
+        <p className="text-xs text-muted-foreground">Data profil hanya dapat diubah oleh admin. Hubungi admin jika ada yang perlu diperbarui.</p>
       </div>
 
       {/* Change Password */}
