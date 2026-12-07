@@ -28,6 +28,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // This route has no OTP step, so it may only issue a session while OTP is
+    // switched off; otherwise a phone number alone would open the account.
+    // Checked before the lookup so it does not reveal which numbers exist.
+    const settings = await prisma.whatsapp_reminder_settings.findFirst();
+    if (settings?.otpEnabled) {
+      return NextResponse.json(
+        { success: false, requireOTP: true, message: 'Login memerlukan verifikasi OTP. Silakan perbarui aplikasi Anda.' },
+        { status: 403 }
+      );
+    }
+
     console.log('[Mobile Login] Input:', identifier);
 
     // Clean phone number
