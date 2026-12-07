@@ -616,11 +616,8 @@ const _guidePaths = <String, String>{
 };
 
 class _Row extends StatelessWidget {
-  const _Row({required this.entry, this.trail});
+  const _Row({required this.entry});
   final _Entry entry;
-
-  /// Where this entry lives (category > group); shown in search results.
-  final String? trail;
 
   @override
   Widget build(BuildContext context) {
@@ -639,8 +636,8 @@ class _Row extends StatelessWidget {
                   Text(entry.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 1),
                   Text(
-                    trail == null ? entry.hint : '${entry.hint}\n$trail',
-                    maxLines: trail == null ? 1 : 2,
+                    entry.hint,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant),
                   ),
