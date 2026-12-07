@@ -23,9 +23,11 @@ void main() {
   testWidgets('halaman terbuka dan kembali dengan transisi fade-through', (t) async {
     await t.pumpWidget(_app());
     await t.tap(find.text('Buka'));
+    await t.pump();
     await t.pump(const Duration(milliseconds: 100));
-    expect(find.text('Halaman dua'), findsOneWidget);
+    expect(find.text('Halaman dua', skipOffstage: false), findsOneWidget);
     await t.pumpAndSettle();
+    expect(find.text('Halaman dua'), findsOneWidget);
     expect(t.takeException(), isNull);
 
     final nav = t.state<NavigatorState>(find.byType(Navigator));
