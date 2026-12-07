@@ -63,3 +63,7 @@ cargo test -p salfanet-integrations -- --include-ignored
 ```
 
 `generate.mjs` menambahkan CHR sebagai router bila `CHR_PASSWORD` diset.
+
+## Mencoba di browser
+
+Pada database lokal kosong: terapkan skema, jalankan seeder repo (`backend/prisma/seeds/seed-all.ts`), lalu `compat/demo-seed.mjs`. Nyalakan frontend `:3000`, backend Node `:3001`, API Rust `:3002`, lalu `node compat/dev-proxy.mjs` dan buka `http://localhost:8080`. Proxy menandai setiap respons API dengan `x-served-by`; `RUST=off` mengembalikan semuanya ke Node.
