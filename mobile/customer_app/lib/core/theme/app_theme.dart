@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 /// Salfanet blue used in the customer preview and the invoice PDF.
 const Color kBrandSeed = Color(0xFF465FFF);
@@ -249,6 +250,7 @@ class AppTheme {
         errorStyle: TextStyle(color: scheme.error, fontSize: 11.5),
       ),
 
+      pageTransitionsTheme: salfanetPageTransitions,
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,

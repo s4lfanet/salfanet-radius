@@ -176,6 +176,7 @@ class AppTheme {
       ),
       // The bar is white on a near-white page; without a top rule it had no
       // edge, so content and navigation ran together.
+      pageTransitionsTheme: salfanetPageTransitions,
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
