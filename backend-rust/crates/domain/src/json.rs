@@ -58,6 +58,17 @@ pub(crate) fn utc_option<S: Serializer>(
     }
 }
 
+pub(crate) fn number<S: Serializer>(value: &f64, s: S) -> Result<S::Ok, S::Error> {
+    number_option(&Some(*value), s)
+}
+
+/// A JSON column read as text.
+pub(crate) fn column(text: Option<String>) -> Result<Option<Value>, sqlx::Error> {
+    text.map(|t| serde_json::from_str(&t).map(javascript_numbers))
+        .transpose()
+        .map_err(|e| sqlx::Error::Decode(Box::new(e)))
+}
+
 /// JavaScript writes `7`, not `7.0`; Dart treats the two as different types.
 pub(crate) fn number_option<S: Serializer>(value: &Option<f64>, s: S) -> Result<S::Ok, S::Error> {
     match *value {

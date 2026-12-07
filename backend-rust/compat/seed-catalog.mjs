@@ -1,6 +1,8 @@
 // Edge cases for the read endpoints: nulls, zero quotas, integral floats,
 // non-ASCII names, shared VPN clients, and roles with partial access.
 
+import { seedCustomers } from './seed-customers.mjs';
+
 export async function seedCatalog(prisma) {
   const at = (day) => new Date(Date.UTC(2026, 0, day, 3, 4, 5, day === 1 ? 0 : 678));
 
@@ -53,22 +55,23 @@ export async function seedCatalog(prisma) {
       vpn('vpn_unused', 'Mu', '10.200.0.4'),
     ],
   });
-  const nas = (id, day, extra = {}) => ({ id, name: id, nasname: `192.0.2.${day}`, shortname: id, ipAddress: `192.0.2.${day}`, secret: `s-${id}`, createdAt: at(day), updatedAt: at(day), ...extra });
+  const nas = (id, day, extra = {}) => ({ id, name: id, nasname: `192.0.2.${day}`, shortname: id, ipAddress: '127.0.0.1', port: 1, secret: `s-${id}`, createdAt: at(day), updatedAt: at(day), ...extra });
   await prisma.router.createMany({
     data: [
       nas('nas_1', 1, { vpnClientId: 'vpn_shared', username: 'admin1', password: 'pw1', latitude: -7, longitude: 112.5 }),
       nas('nas_2', 2, { vpnClientId: 'vpn_shared', username: 'admin2', password: null, ports: 0, latitude: 0, longitude: -0.000125 }),
-      nas('nas_3', 3, { vpnClientId: 'vpn_own', username: 'admin3', password: 'pw3', isActive: false, authMode: 'local', description: 'd', community: 'public', server: 'srv', type: 'other', port: 8729 }),
+      nas('nas_3', 3, { vpnClientId: 'vpn_own', username: 'admin3', password: 'pw3', isActive: false, authMode: 'local', description: 'd', community: 'public', server: 'srv', type: 'other' }),
       nas('nas_4', 4),
     ],
   });
 
-  const customer = (n, extra) => ({ id: `cust_${n}`, username: `user${n}`, password: 'x', name: `User ${n}`, phone: `62840000000${n}`, createdAt: at(1), updatedAt: at(1), ...extra });
+  const customer = (n, extra) => ({ id: `cust_${n}`, username: `user${n}`, password: 'x', name: `User ${n}`, phone: `62840000000${n}`, createdAt: at(n), updatedAt: at(n), ...extra });
   await prisma.pppoeUser.createMany({
     data: [customer(1, { areaId: 'area_b', profileId: 'plan_min' }), customer(2, { areaId: 'area_b', profileId: 'plan_full', status: 'stop' }), customer(3, { areaId: 'area_a' })],
   });
 
   await seedInvoices(prisma, at);
+  await seedCustomers(prisma, at);
 
   return Object.keys(readers);
 }

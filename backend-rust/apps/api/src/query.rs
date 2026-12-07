@@ -20,6 +20,13 @@ impl Params {
     }
 }
 
+impl Params {
+    /// `parseInt` of a parameter; `None` if absent or not a number.
+    pub fn number(&self, name: &str) -> Option<i64> {
+        self.get(name).and_then(parse_int)
+    }
+}
+
 /// JavaScript `parseInt`: leading integer, ignoring whatever follows.
 fn parse_int(text: &str) -> Option<i64> {
     let text = text.trim_start();

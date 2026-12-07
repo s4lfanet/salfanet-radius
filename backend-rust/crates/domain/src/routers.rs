@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use chrono::NaiveDateTime;
 use serde::Serialize;
-use sqlx::{FromRow, MySqlPool, Row, mysql::MySqlRow};
+use sqlx::{FromRow, MySqlPool, QueryBuilder, Row, mysql::MySqlRow};
 
 use crate::json;
 
@@ -27,7 +27,7 @@ pub struct RouterSummary {
 #[derive(Serialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 #[sqlx(rename_all = "camelCase")]
-pub struct Router {
+pub struct RouterRecord {
     #[serde(flatten)]
     #[sqlx(flatten)]
     summary: RouterSummary,
@@ -52,9 +52,18 @@ pub struct Router {
     created_at: NaiveDateTime,
     #[serde(serialize_with = "json::utc")]
     updated_at: NaiveDateTime,
-    #[sqlx(skip)]
+}
+
+pub(crate) const ROUTER_COLUMNS: &str = "id, name, shortname, nasname, ipAddress, isActive,
+    `type`, authMode, username, password, port, secret, ports, server, community, description,
+    latitude, longitude, vpnClientId, createdAt, updatedAt";
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Router {
+    #[serde(flatten)]
+    record: RouterRecord,
     vpn_client: Option<VpnLink>,
-    #[sqlx(skip)]
     radius_server_ip: String,
 }
 
@@ -115,14 +124,11 @@ pub async fn full(
     pool: &MySqlPool,
     radius_server_ip: &str,
 ) -> Result<(Vec<Router>, Vec<VpnClient>), sqlx::Error> {
-    let mut routers: Vec<Router> = sqlx::query_as(
-        "SELECT id, name, shortname, nasname, ipAddress, isActive, `type`, authMode, username,
-                password, port, secret, ports, server, community, description, latitude,
-                longitude, vpnClientId, createdAt, updatedAt
-         FROM nas ORDER BY createdAt DESC",
-    )
-    .fetch_all(pool)
-    .await?;
+    let mut query = QueryBuilder::new("SELECT ");
+    query
+        .push(ROUTER_COLUMNS)
+        .push(" FROM nas ORDER BY createdAt DESC");
+    let records: Vec<RouterRecord> = query.build_query_as().fetch_all(pool).await?;
 
     let mut vpn_clients: Vec<VpnClient> = sqlx::query_as(
         "SELECT id, name, vpnIp, isRadiusServer, apiUsername, apiPassword
@@ -142,16 +148,23 @@ pub async fn full(
             (c.id.as_str(), link)
         })
         .collect();
-    for router in &mut routers {
-        router.vpn_client = router
-            .vpn_client_id
-            .as_deref()
-            .and_then(|id| links.get(id).cloned());
-        if router.ports == 0 {
-            router.ports = DEFAULT_RADIUS_PORT;
-        }
-        radius_server_ip.clone_into(&mut router.radius_server_ip);
-    }
+    let routers = records
+        .into_iter()
+        .map(|mut record| {
+            let vpn_client = record
+                .vpn_client_id
+                .as_deref()
+                .and_then(|id| links.get(id).cloned());
+            if record.ports == 0 {
+                record.ports = DEFAULT_RADIUS_PORT;
+            }
+            Router {
+                record,
+                vpn_client,
+                radius_server_ip: radius_server_ip.to_owned(),
+            }
+        })
+        .collect();
 
     // Several NAS entries may share a VPN client; the last row wins, as in the
     // legacy `new Map(...)`.

@@ -5,12 +5,12 @@ use std::{net::IpAddr, sync::Arc};
 
 use axum::{
     Json,
-    extract::{RawQuery, State},
+    extract::{Path, RawQuery, State},
     http::{HeaderMap, header},
 };
 use salfanet_auth::Permissions;
 use salfanet_domain::{
-    catalog,
+    catalog, customers,
     installers::{self, InstallerFilter},
     invoices::{self, Filter, StatusFilter},
     period::CompanyClock,
@@ -223,6 +223,81 @@ fn invoice_filter(params: &Params, clock: CompanyClock) -> Option<Filter> {
             .map(str::to_owned),
         installer: InstallerFilter::parse(params.get("installerId")),
     })
+}
+
+pub async fn customers(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    RawQuery(raw): RawQuery,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["customers.view"]).await?;
+    let params = Params::parse(raw.as_deref());
+    let failed = failed(INTERNAL);
+    let non_empty = |name| {
+        params
+            .get(name)
+            .filter(|v| !v.is_empty())
+            .map(str::to_owned)
+    };
+
+    let filter = customers::Filter {
+        status: non_empty("status"),
+        search: params
+            .get("search")
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned),
+        profile_id: non_empty("profileId"),
+        router_id: non_empty("routerId"),
+        area_id: non_empty("areaId"),
+        installer: InstallerFilter::parse(params.get("installerId")),
+    };
+    let sort = customers::Sort::parse(params.get("sortBy"), params.get("sortOrder"));
+    // Unlike the invoice list, bad numbers fall back to the defaults here.
+    let page = params
+        .number("page")
+        .filter(|n| *n != 0)
+        .unwrap_or(1)
+        .max(1)
+        .unsigned_abs();
+    let limit = params
+        .number("limit")
+        .filter(|n| *n != 0)
+        .unwrap_or(100)
+        .clamp(1, 500)
+        .unsigned_abs();
+    let offset = (page - 1).saturating_mul(limit);
+
+    let users = customers::list(&state.pool, &filter, sort, offset, limit)
+        .await
+        .map_err(&failed)?;
+    let (total, summary) = tokio::try_join!(
+        customers::count(&state.pool, &filter),
+        customers::summary(&state.pool),
+    )
+    .map_err(&failed)?;
+    Ok(Json(json!({
+        "count": users.len(),
+        "users": users,
+        "summary": summary,
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "totalPages": u64::try_from(total).unwrap_or_default().div_ceil(limit),
+    })))
+}
+
+pub async fn customer(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["customers.view"]).await?;
+    customers::detail(&state.pool, &id)
+        .await
+        .map_err(failed(INTERNAL))?
+        .map(Json)
+        .ok_or(ApiError::NotFound("User not found"))
 }
 
 /// Configured address, otherwise the first non-loopback IPv4 interface.

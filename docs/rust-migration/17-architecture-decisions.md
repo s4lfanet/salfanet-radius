@@ -18,6 +18,7 @@ Status `Diusulkan` menunggu persetujuan.
 | 012 | Rust sengaja lebih ketat: admin nonaktif ditolak (R-26), dan kegagalan DB menolak token agen (R-14) | Meniru celah tidak ada manfaatnya; hanya terasa oleh akun yang seharusnya ditolak | Diterapkan Phase 1 |
 | 013 | Koneksi SQLx mengikuti `time_zone` dan `sql_mode` server, seperti Prisma | Default SQLx menggeser `NOW()` dan menambah `IGNORE_SPACE`; dibuktikan test | Diterapkan Phase 1 |
 | 014 | Phase 1 memakai `sqlx::query` runtime, bukan macro `query!` | Query masih sedikit dan dicakup test terhadap skema asli; tinjau lagi di Phase 3 | Diterapkan Phase 1 |
+| 015 | Klien RouterOS API ditulis sendiri (`crates/integrations/src/mikrotik`) | Crate Rust yang terawat berlisensi AGPL-3.0/GPL-3.0; project ini MIT. Protokolnya kecil | Diterapkan Phase 2 |
 
 ## Keputusan yang dibutuhkan dari pemilik
 

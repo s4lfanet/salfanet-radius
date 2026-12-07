@@ -4,19 +4,19 @@
 |---|---|
 | 0 Audit | Selesai sebagai audit statis; baseline performa BLOCKED |
 | 1 Fondasi | IN PROGRESS: inti selesai dan teruji lokal, sebagian butir ditunda (lihat bawah) |
-| 2 Polling jaringan | NOT STARTED (butuh MikroTik/OLT) |
-| 3 API baca | IN PROGRESS: 6 endpoint |
+| 2 Polling jaringan | IN PROGRESS: klien RouterOS dan `/ppp/active`; OLT, GenieACS, worker belum |
+| 3 API baca | IN PROGRESS: 8 endpoint |
 | 4–10 | NOT STARTED |
 
 ## Perbaikan pada backend Node.js
 
-R-01, R-02, R-26 (lihat [10](10-security-risk-register.md)), commit terpisah agar bisa dipindahkan ke `master`. Direproduksi dulu, lalu diverifikasi dengan `compat/legacy-fixes.mjs`: 7 pemeriksaan gagal pada kode asli, semua lulus sesudahnya. Belum dirilis.
+R-01, R-02, R-26, R-28 (lihat [10](10-security-risk-register.md)), commit terpisah agar bisa dipindahkan ke `master`. Direproduksi dulu, lalu diverifikasi dengan `compat/legacy-fixes.mjs`: 7 pemeriksaan gagal pada kode asli, semua lulus sesudahnya. Belum dirilis.
 
 ## Phase 3: sejauh ini
 
-`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`, `/api/pppoe/installers`, `/api/invoices`.
+`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`, `/api/pppoe/installers`, `/api/invoices`, `/api/pppoe/users`, `/api/pppoe/users/{id}`.
 
-- Dibandingkan dengan backend Node.js yang dijalankan lokal pada database yang sama: 138 request (6 endpoint × 8 aktor, plus 45 variasi query × 2 aktor), tanpa perbedaan pada status, header CORS/cache, tipe konten, dan isi JSON (angka dibandingkan sebagaimana ditulis).
+- Dibandingkan dengan backend Node.js yang dijalankan lokal pada database yang sama: 226 request (8 endpoint × 8 aktor, plus variasi query × 2 aktor), juga terhadap build produksi backend lama, tanpa perbedaan pada status, header CORS/cache, tipe konten, dan isi JSON (angka dibandingkan sebagaimana ditulis).
 - Pembanding diuji dengan perbedaan buatan (`-7` → `-7.0`) dan menangkapnya.
 - Data sintetis; backend lama dijalankan dalam mode `next dev`, tanpa Redis.
 - Belum dialihkan: Nginx tidak diubah.
@@ -24,7 +24,9 @@ R-01, R-02, R-26 (lihat [10](10-security-risk-register.md)), commit terpisah aga
 - `/api/dashboard/stats` ditunda: memanggil shell dan MikroTik.
 - `/api/network/routers` tetap mengirim secret RADIUS dan password API kepada pemegang `routers.view`, sama seperti backend lama.
 
-Tertahan: daftar dan detail pelanggan memanggil MikroTik `/ppp/active` untuk status online (`services/radius/online-status.service.ts`), sehingga menunggu klien RouterOS.
+Daftar dan detail pelanggan memakai klien RouterOS sendiri (`crates/integrations`), diuji terhadap CHR 7.25.2 di QEMU: login, password salah, `!empty`, router mati. Belum diuji: RouterOS 6, login challenge pra-6.43 (hanya terhadap tiruan), API-SSL.
+
+Perbedaan yang diketahui: `nginx` tidak boleh meneruskan path statis di bawah `/api/pppoe/users/` (mis. `export`) ke Rust.
 
 ## Phase 1: yang sudah ada
 
@@ -38,7 +40,7 @@ Kode di [backend-rust/](../../backend-rust/README.md). Hanya lokal; tidak di-pus
 ## Verifikasi (Windows, MariaDB 10.11.20 lokal, zona +07:00)
 
 - `fmt`, `clippy -D warnings`, `build --release` bersih.
-- 16 test lulus, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
+- 24 test lulus (termasuk CHR), 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
 - Smoke test HTTP terhadap biner release.
 
 Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi nyata, HTTPS (`__Secure-` cookie), beban.
@@ -50,7 +52,7 @@ Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi n
 | Rate limiting | Belum ada endpoint publik yang perlu dibatasi | Bersama endpoint pertama |
 | Redis | Belum ada pemakai; Redis tidak terpasang lokal | Bersama rate limit atau cache pertama |
 | Validasi request | Belum ada endpoint yang menerima body | Phase 3/4 |
-| Biner `worker` | Belum ada job; biner kosong tidak berguna | Phase 2 |
+| Biner `worker` | Belum ada job yang dipindah | Saat `olt_poll` atau job lain dipindah |
 | CI | Menunggu keputusan push ke GitHub | Sebelum merge |
 | bcrypt, TOTP, tipe rupiah, tipe waktu NAS | Belum ada pemakai | Phase 2, 7, 8 |
 
@@ -89,6 +91,6 @@ Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi n
 
 | Blocker | Menghalangi |
 |---|---|
-| Tidak ada staging, FreeRADIUS, MikroTik CHR, OLT | Phase 2, uji R-04, baseline |
+| Tidak ada staging, FreeRADIUS, OLT | Sisa Phase 2, uji R-04, baseline |
 | R-03 | Phase 5 |
 | R-12 belum diputuskan | Phase 7 |

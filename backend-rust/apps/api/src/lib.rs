@@ -64,7 +64,11 @@ fn api_routes() -> Router<Arc<AppState>> {
         .route("/api/hotspot/profiles", get(admin::hotspot_profiles))
         .route("/api/network/routers", get(admin::routers))
         .route("/api/pppoe/installers", get(admin::installers))
-        .route("/api/invoices", get(admin::invoices));
+        .route("/api/invoices", get(admin::invoices))
+        .route("/api/pppoe/users", get(admin::customers))
+        // Static siblings such as `/api/pppoe/users/export` stay on Node, so
+        // the proxy must not forward them here.
+        .route("/api/pppoe/users/{id}", get(admin::customer));
     for (name, value) in API_HEADERS {
         routes = routes.route_layer(SetResponseHeaderLayer::overriding(
             name,

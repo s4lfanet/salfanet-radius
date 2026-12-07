@@ -19,6 +19,7 @@ Semua path relatif ke `backend/src/` kecuali disebut lain.
 | R-05 | Dua konvensi waktu (UTC dan lokal) dalam satu database; default session timezone SQLx berbeda. | [03](03-database-audit.md#temuan) D-1 | Tanggal tagihan, expiry, dan laporan bergeser 7 jam bila Rust salah konvensi. | DESAIN, dibuktikan di PHASE 1. |
 
 R-04 diberi CRITICAL berdasarkan semantik FreeRADIUS, bukan hasil uji. Turunkan bila uji staging menunjukkan sebaliknya.
+| R-28 | Pada RouterOS 7.18+, balasan `!empty` membuat `node-routeros` melempar exception tak tertangkap dan perintah tidak pernah selesai. Daftar dan detail pelanggan tidak menjawab (>90 s) bila satu router yang dipoll tidak punya sesi PPP aktif. Direproduksi dengan CHR 7.25.2. | `node-routeros` 1.6.9 `Channel.processPacket`; `server/services/mikrotik/*` | Halaman pelanggan mati di web dan APK; operasi MikroTik lain dengan hasil kosong ikut menggantung. | **DIPERBAIKI (lokal, belum dirilis)**: `server/services/mikrotik/empty-reply.ts`, diverifikasi pada build produksi. |
 
 ## HIGH
 

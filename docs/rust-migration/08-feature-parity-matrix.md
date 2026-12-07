@@ -9,7 +9,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 ## Rekap
 
-6 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
+8 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
 
 | Phase | Endpoint | Status |
 |---:|---:|---|
@@ -795,10 +795,10 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | pppoe | profiles sync-mikrotik | `PUT /api/pppoe/profiles/sync-mikrotik` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | profiles sync-radius | `POST /api/pppoe/profiles/sync-radius` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | users | `DELETE /api/pppoe/users` | — | 7 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | users | `GET /api/pppoe/users` | — | 7 file | admin, collector | NOT STARTED | — | — | — | Phase 3 | — |
+| pppoe | users | `GET /api/pppoe/users` | `GET /api/pppoe/users` | 7 file | admin, collector | PARITY VERIFIED | lulus (lokal) | lulus (lokal, CHR) | otorisasi 8 aktor | Phase 3 | — |
 | pppoe | users | `POST /api/pppoe/users` | — | 7 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | users | `PUT /api/pppoe/users` | — | 7 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | users | `GET /api/pppoe/users/[id]` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| pppoe | users | `GET /api/pppoe/users/[id]` | `GET /api/pppoe/users/[id]` | 3 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal, CHR) | otorisasi 8 aktor | Phase 3 | — |
 | pppoe | users | `PUT /api/pppoe/users/[id]` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | users activity | `GET /api/pppoe/users/[id]/activity` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | users addons | `GET /api/pppoe/users/[id]/addons` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |

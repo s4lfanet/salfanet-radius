@@ -3,7 +3,7 @@
 
 use chrono::NaiveDateTime;
 use serde::Serialize;
-use sqlx::{FromRow, MySqlPool};
+use sqlx::{FromRow, MySqlPool, QueryBuilder};
 
 use crate::json;
 
@@ -78,22 +78,31 @@ pub struct PppoeProfile {
     validity_unit: String,
     validity_value: i32,
     shared_user: bool,
+}
+
+#[derive(Serialize, FromRow)]
+#[serde(rename_all = "camelCase")]
+#[sqlx(rename_all = "camelCase")]
+pub struct PppoeProfileUsage {
+    #[serde(flatten)]
+    #[sqlx(flatten)]
+    profile: PppoeProfile,
     user_count: i64,
 }
 
-pub async fn pppoe_profiles(pool: &MySqlPool) -> Result<Vec<PppoeProfile>, sqlx::Error> {
-    sqlx::query_as(
-        "SELECT p.id, p.name, p.price, p.createdAt, p.updatedAt, p.description,
-                p.downloadSpeed, p.uploadSpeed, p.rateLimit, p.groupName,
-                p.mikrotikProfileName, p.ipPoolName, p.ipPoolRange, p.localAddress,
-                p.radiusPoolName, p.lastRouterId, p.hpp, p.ppnActive, p.ppnRate,
-                p.isActive, p.hiddenFromPublic, p.lastSyncAt, p.syncedToRadius,
-                p.validityUnit, p.validityValue, p.sharedUser,
-                (SELECT COUNT(*) FROM pppoe_users u WHERE u.profileId = p.id) AS userCount
+pub(crate) const PROFILE_COLUMNS: &str = "p.id, p.name, p.price, p.createdAt, p.updatedAt,
+    p.description, p.downloadSpeed, p.uploadSpeed, p.rateLimit, p.groupName,
+    p.mikrotikProfileName, p.ipPoolName, p.ipPoolRange, p.localAddress, p.radiusPoolName,
+    p.lastRouterId, p.hpp, p.ppnActive, p.ppnRate, p.isActive, p.hiddenFromPublic,
+    p.lastSyncAt, p.syncedToRadius, p.validityUnit, p.validityValue, p.sharedUser";
+
+pub async fn pppoe_profiles(pool: &MySqlPool) -> Result<Vec<PppoeProfileUsage>, sqlx::Error> {
+    let mut query = QueryBuilder::new("SELECT ");
+    query.push(PROFILE_COLUMNS).push(
+        ", (SELECT COUNT(*) FROM pppoe_users u WHERE u.profileId = p.id) AS userCount
          FROM pppoe_profiles p ORDER BY p.createdAt DESC",
-    )
-    .fetch_all(pool)
-    .await
+    );
+    query.build_query_as().fetch_all(pool).await
 }
 
 #[derive(Serialize, FromRow)]

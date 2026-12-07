@@ -12,6 +12,7 @@ use serde_json::json;
 pub enum ApiError {
     Unauthorized,
     Forbidden,
+    NotFound(&'static str),
     Internal(AuthError),
     /// A query parameter the legacy route fails on; it answers 500.
     BadParameter {
@@ -44,6 +45,9 @@ impl IntoResponse for ApiError {
                     Json(json!({ "error": message })),
                 )
                     .into_response();
+            }
+            Self::NotFound(message) => {
+                return (StatusCode::NOT_FOUND, Json(json!({ "error": message }))).into_response();
             }
             Self::BadParameter { message } => {
                 return (

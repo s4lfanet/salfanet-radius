@@ -197,10 +197,7 @@ fn reference(row: &MySqlRow, id: &str, name: &str) -> Result<Option<Reference>, 
 fn invoice(row: &MySqlRow) -> Result<Invoice, sqlx::Error> {
     let mut invoice = Invoice::from_row(row)?;
     let fees: Option<String> = row.try_get("additionalFees")?;
-    invoice.additional_fees = fees
-        .map(|text| serde_json::from_str(&text).map(json::javascript_numbers))
-        .transpose()
-        .map_err(|e| sqlx::Error::Decode(Box::new(e)))?;
+    invoice.additional_fees = json::column(fees)?;
     let found: Option<String> = row.try_get("c_id")?;
     if found.is_some() {
         invoice.user = Some(Customer {

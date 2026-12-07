@@ -12,9 +12,17 @@ const LEGACY = process.env.LEGACY_URL || 'http://127.0.0.1:3001';
 const RUST = process.env.RUST_URL || 'http://127.0.0.1:3002';
 const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
 
-const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers', '/api/pppoe/installers', '/api/invoices'];
+const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers', '/api/pppoe/installers', '/api/invoices', '/api/pppoe/users', '/api/pppoe/users/cust_acct'];
 // Query strings, compared as super admin and as a role-template user.
 const VARIANTS = [
+  ...['cust_1', 'cust_2', 'cust_3', 'cust_4', 'cust_live', 'cust_dead', 'cust_stop', 'cust_pending', 'nobody'].map((id) => `/api/pppoe/users/${id}`),
+  ...[
+    'search=user', 'search=cust-online', 'search=75', 'search=_', 'search=%25',
+    'status=stop', 'status=active', 'status=isolated', 'status=pending_approval', 'status=',
+    'profileId=plan_full', 'routerId=nas_2', 'areaId=area_b', 'installerId=none', 'installerId=ins_off',
+    'limit=2&page=2', 'limit=0', 'limit=abc', 'page=abc', 'page=-3', 'limit=-1', 'limit=9999', 'page=50',
+    'sortBy=username&sortOrder=asc', 'sortBy=name', 'sortBy=customerId&sortOrder=asc', 'sortBy=bogus&sortOrder=up',
+  ].map((q) => `/api/pppoe/users?${q}`),
   ...['active=1', 'active=0'].map((q) => `/api/pppoe/installers?${q}`),
   ...[
     'limit=2&page=2', 'limit=3abc', 'limit=0', 'page=0', 'page=abc', 'page=99', 'limit=&page=',

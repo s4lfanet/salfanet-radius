@@ -1,6 +1,6 @@
 # Salfanet backend (Rust)
 
-Fondasi dan enam endpoint baca. Belum ada trafik yang dialihkan; backend Node.js tetap melayani semuanya. Status dan rencana ada di [docs/rust-migration](../docs/rust-migration/15-implementation-progress.md).
+Fondasi dan delapan endpoint baca. Belum ada trafik yang dialihkan; backend Node.js tetap melayani semuanya. Status dan rencana ada di [docs/rust-migration](../docs/rust-migration/15-implementation-progress.md).
 
 ## Isi
 
@@ -10,6 +10,7 @@ Fondasi dan enam endpoint baca. Belum ada trafik yang dialihkan; backend Node.js
 | `crates/platform` | Konfigurasi env, pool MySQL, logging |
 | `crates/auth` | Verifikasi token yang diterbitkan backend lama, dan permission |
 | `crates/domain` | Query dan bentuk response |
+| `crates/integrations` | Klien RouterOS API |
 | `compat/` | Membuat token dan data dengan library backend lama untuk diuji Rust |
 
 ## Konfigurasi
@@ -18,7 +19,7 @@ Fondasi dan enam endpoint baca. Belum ada trafik yang dialihkan; backend Node.js
 
 ## Endpoint yang menggantikan backend lama
 
-`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`, `/api/pppoe/installers`, `/api/invoices`. Saat cutover, Nginx hanya mengalihkan method GET.
+`GET /api/pppoe/areas`, `/api/pppoe/profiles`, `/api/hotspot/profiles`, `/api/network/routers`, `/api/pppoe/installers`, `/api/invoices`, `/api/pppoe/users`, `/api/pppoe/users/{id}`. Saat cutover, Nginx hanya mengalihkan method GET, dan **tidak** meneruskan path statis di bawah `/api/pppoe/users/` (mis. `export`).
 
 ## Endpoint operasional (hanya dari mesin sendiri)
 
@@ -50,3 +51,15 @@ Jalankan backend Node.js di `:3001` dan API Rust di `:3002` pada database hasil 
 ```bash
 (cd compat && node diff.mjs)
 ```
+
+## Menguji dengan MikroTik CHR
+
+Jalankan CHR sekali pakai (mis. di QEMU) dengan API diteruskan ke `127.0.0.1:18728`, lalu:
+
+```bash
+export CHR_PASSWORD=…            # diset sebagai password admin CHR yang baru
+(cd compat && node chr-setup.mjs)   # dua sesi PPP aktif
+cargo test -p salfanet-integrations -- --include-ignored
+```
+
+`generate.mjs` menambahkan CHR sebagai router bila `CHR_PASSWORD` diset.
