@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Receipt, UserX, Wallet, Banknote, Smartphone
 import { ScopeFilter, scopeQuery, type ScopeValue } from '@/components/collector/ScopeFilter';
 import { PageHeader, IconBox, ErrorState, ui, fmtRp, toneText } from '@/components/collector/ui';
 import { cn } from '@/lib/utils';
+import MonthYearSelect from '@/components/ui/MonthYearSelect';
 import { StatCard } from '@/components/ao';
 import { CircleCheck, CircleAlert } from 'lucide-react';
 
@@ -82,7 +83,7 @@ export default function CollectorDashboardPage() {
             <button type="button" aria-label="Bulan sebelumnya" onClick={() => setPeriod((p) => shiftMonth(p, -1))} className={ui.iconBtn}>
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <div className="flex-1 sm:flex-none min-w-[9.5rem] text-center text-sm font-semibold text-foreground capitalize" aria-live="polite">{month}</div>
+            <MonthYearSelect value={period} onChange={setPeriod} className="flex-1 sm:flex-none justify-center" />
             <button type="button" aria-label="Bulan berikutnya" onClick={() => setPeriod((p) => shiftMonth(p, 1))} className={ui.iconBtn}>
               <ChevronRight className="w-4 h-4" />
             </button>

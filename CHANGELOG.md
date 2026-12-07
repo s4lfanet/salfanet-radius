@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 7 Des 2026 (2)
+
+- Dashboard superadmin dan kolektor: filter periode kini punya pilihan bulan dan tahun, sehingga bisa memilih bulan atau tahun setelah bulan berjalan (misalnya Januari 2027). Tombol bulan berikutnya di dashboard superadmin tidak lagi berhenti di bulan ini.
+
 ## [Belum dirilis] - 7 Des 2026: Nomor urut di daftar pelanggan
 
 - Semua daftar pelanggan kini bernomor urut dan tetap berlanjut antar halaman: admin (Pelanggan, Berhenti), kolektor (Pelanggan, Isolir, Tagihan), teknisi (Pelanggan, Online, Offline, Isolir).
