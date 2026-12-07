@@ -15,6 +15,9 @@ Status `Diusulkan` menunggu persetujuan.
 | 009 | CoA dan SNMP tetap lewat biner sistem, tanpa shell | Paritas dulu, library native setelah ada fixture | Diusulkan |
 | 010 | Telnet/SSH vendor OLT tetap di adapter Node sampai ada fixture | Tidak bisa diverifikasi tanpa perangkat | Diusulkan |
 | 011 | Response meniru bentuk lama per endpoint, tanpa amplop seragam | Kompatibilitas klien | Diusulkan |
+| 012 | Rust sengaja lebih ketat: admin nonaktif ditolak (R-26), dan kegagalan DB menolak token agen (R-14) | Meniru celah tidak ada manfaatnya; hanya terasa oleh akun yang seharusnya ditolak | Diterapkan Phase 1 |
+| 013 | Koneksi SQLx mengikuti `time_zone` dan `sql_mode` server, seperti Prisma | Default SQLx menggeser `NOW()` dan menambah `IGNORE_SPACE`; dibuktikan test | Diterapkan Phase 1 |
+| 014 | Phase 1 memakai `sqlx::query` runtime, bukan macro `query!` | Query masih sedikit dan dicakup test terhadap skema asli; tinjau lagi di Phase 3 | Diterapkan Phase 1 |
 
 ## Keputusan yang dibutuhkan dari pemilik
 

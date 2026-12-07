@@ -1,0 +1,12 @@
+{
+  "name": "salfanet-compat-fixtures",
+  "private": true,
+  "type": "module",
+  "description": "Produces credentials and data with the legacy backend's own libraries, for the Rust compatibility tests. Versions mirror pnpm-lock.yaml.",
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "jose": "6.2.8",
+    "next-auth": "4.24.15",
+    "prisma": "6.19.3"
+  }
+}

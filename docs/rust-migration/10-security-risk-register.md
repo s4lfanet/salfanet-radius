@@ -34,6 +34,7 @@ R-04 diberi CRITICAL berdasarkan semantik FreeRADIUS, bukan hasil uji. Turunkan 
 | R-13 | Dedup invoice dan ledger tidak didukung constraint unik; ledger gateway ditulis di luar transaksi pembayaran. | [03](03-database-audit.md#temuan) D-4 | Invoice/ledger ganda atau ledger hilang. | DESAIN. |
 | R-14 | Verifikasi token agen fail-open: bila query DB gagal, pemeriksaan revokasi dilewati. | `server/auth/agent-jwt.ts` | Token yang sudah dicabut diterima. | HOTFIX. |
 | R-15 | Task `external_task` yang tertinggal di `PROCESSING` tidak pernah dipulihkan; enqueue ulang mereset task yang sedang diproses. | `server/services/external-task.service.ts` | Sinkronisasi MikroTik/RADIUS hilang diam-diam atau dobel. | DESAIN: lease + reclaim. |
+| R-26 | Menonaktifkan admin tidak mencabut aksesnya: `requirePermission` hanya memeriksa token sesi (berlaku 30 hari), tidak `isActive`. Ditemukan saat Phase 1. | `server/middleware/api-auth.ts` (`checkAuth`), `server/auth/config.ts` | Staf yang sudah dinonaktifkan tetap bisa memakai endpoint ber-permission. | HOTFIX. Rust sudah memeriksa `isActive`. |
 
 ## MEDIUM
 

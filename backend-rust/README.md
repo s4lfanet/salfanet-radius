@@ -1,0 +1,39 @@
+# Salfanet backend (Rust)
+
+Phase 1: fondasi. Belum ada endpoint publik yang dipindahkan; backend Node.js tetap melayani semua trafik. Status dan rencana ada di [docs/rust-migration](../docs/rust-migration/15-implementation-progress.md).
+
+## Isi
+
+| Path | Fungsi |
+|---|---|
+| `apps/api` | Server Axum, bind loopback (default `127.0.0.1:3002`) |
+| `crates/platform` | Konfigurasi env, pool MySQL, logging |
+| `crates/auth` | Verifikasi token yang diterbitkan backend lama, dan permission |
+| `compat/` | Membuat token dan data dengan library backend lama untuk diuji Rust |
+
+## Konfigurasi
+
+`DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL` wajib; `JWT_SECRET`, `AGENT_JWT_SECRET`, `RUST_API_BIND`, `RUST_LOG` opsional. Nama dan urutan fallback sama dengan `backend/.env`.
+
+## Endpoint (hanya dari mesin sendiri)
+
+`/health`, `/ready`, `/metrics`, `/openapi.json`, dan `/internal/auth/{admin,technician,collector,agent,customer}` untuk membandingkan hasil autentikasi dengan backend lama.
+
+## Verifikasi
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo build --release --workspace
+```
+
+Test kompatibilitas memerlukan MariaDB/MySQL **lokal**:
+
+```bash
+(cd compat && npm install --legacy-peer-deps)
+export DATABASE_URL=mysql://user:pass@127.0.0.1:3307/dev
+export COMPAT_FIXTURES=/path/di/luar/repo/fixtures.json
+(cd compat && node generate.mjs)   # membuat database baru, tidak menghapus apa pun
+cargo test --workspace -- --include-ignored
+```

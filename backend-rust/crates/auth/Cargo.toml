@@ -1,0 +1,31 @@
+[package]
+name = "salfanet-auth"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aes-gcm = "0.11.1"
+base64 = "0.23.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+hkdf = "0.13.0"
+jsonwebtoken = { version = "12.0.0", features = ["rust_crypto"] }
+percent-encoding = "2.3.2"
+salfanet-platform = { version = "0.1.0", path = "../platform" }
+secrecy = "0.10.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "mysql", "chrono"] }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+chrono = "0.4.45"
+secrecy = "0.10.3"
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["rt", "macros"] }
+url = "2.5.9"

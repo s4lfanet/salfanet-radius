@@ -3,7 +3,36 @@
 | Phase | Status |
 |---|---|
 | 0 Audit | Selesai sebagai audit statis; baseline performa BLOCKED |
-| 1–10 | NOT STARTED |
+| 1 Fondasi | IN PROGRESS: inti selesai dan teruji lokal, sebagian butir ditunda (lihat bawah) |
+| 2–10 | NOT STARTED |
+
+## Phase 1: yang sudah ada
+
+Kode di [backend-rust/](../../backend-rust/README.md). Hanya lokal; tidak di-push dan tidak di-deploy.
+
+- Workspace `platform`, `auth`, `apps/api`; Rust 1.100.1.
+- Konfigurasi env tanpa secret bawaan; pool MySQL; log JSON; request ID; timeout 30 s; body limit 1 MB; graceful shutdown.
+- `/health`, `/ready`, `/metrics`, `/openapi.json`, probe auth; semuanya hanya dari loopback.
+- Verifikasi JWE NextAuth, JWT teknisi/kolektor/agen, sesi pelanggan, dan permission.
+
+## Verifikasi (Windows, MariaDB 10.11.20 lokal, zona +07:00)
+
+- `fmt`, `clippy -D warnings`, `build --release` bersih.
+- 13 test lulus, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
+- Smoke test HTTP terhadap biner release.
+
+Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi nyata, HTTPS (`__Secure-` cookie), beban.
+
+## Belum dikerjakan dari lingkup Phase 1
+
+| Butir | Alasan | Dikerjakan |
+|---|---|---|
+| Rate limiting | Belum ada endpoint publik yang perlu dibatasi | Bersama endpoint pertama |
+| Redis | Belum ada pemakai; Redis tidak terpasang lokal | Bersama rate limit atau cache pertama |
+| Validasi request | Belum ada endpoint yang menerima body | Phase 3/4 |
+| Biner `worker` | Belum ada job; biner kosong tidak berguna | Phase 2 |
+| CI | Menunggu keputusan push ke GitHub | Sebelum merge |
+| bcrypt, TOTP, tipe rupiah, tipe waktu NAS | Belum ada pemakai | Phase 2, 7, 8 |
 
 ## Yang dikerjakan di Phase 0
 
@@ -23,23 +52,23 @@
 
 ## Definition of Done Phase 1
 
-- [ ] `backend-rust/` membangun `salfanet-api` dan `salfanet-worker`; `fmt`, `clippy -D warnings`, `test`, `build --release` bersih di CI
-- [ ] API bind `127.0.0.1:3002`, graceful shutdown, tidak menerima trafik pengguna
-- [ ] Config dari env tanpa secret fallback; gagal start bila kurang
-- [ ] Pool SQLx dengan `time_zone` eksplisit; test round-trip membuktikan nilai sama dengan Prisma, termasuk `radacct`
-- [ ] Verifikasi JWE NextAuth, JWT teknisi/kolektor/agen, sesi pelanggan lulus dengan token buatan backend lama
-- [ ] Hasil permission sama dengan `getUserPermissions` untuk semua role dan kasus custom permission
-- [ ] Request ID, log terstruktur dengan redaksi, error, timeout, body limit, rate limit dengan proxy tepercaya
-- [ ] `/health`, `/ready`, `/metrics` hanya internal; OpenAPI dihasilkan
-- [ ] Tidak ada `unwrap`/`expect`/`panic` pada jalur request
-- [ ] Node.js tetap berjalan tanpa perubahan perilaku
+- [x] API membangun dan lolos `fmt`, `clippy -D warnings`, `test`, `build --release` (lokal; CI belum ada)
+- [x] Bind `127.0.0.1:3002`, graceful shutdown di kode (belum diuji dengan SIGTERM di Linux), tanpa trafik pengguna
+- [x] Config dari env tanpa secret fallback; gagal start bila kurang
+- [x] Sesi DB sama dengan Prisma; nilai tulisan Prisma terbaca sama
+- [ ] Round-trip waktu `radacct` terhadap tulisan FreeRADIUS asli
+- [x] JWE NextAuth, JWT, dan sesi pelanggan diverifikasi dengan token buatan library backend lama
+- [x] Permission sama dengan `getUserPermissions` pada kasus uji (super, template role, custom, custom nonaktif, tanpa permission)
+- [ ] Rate limit dengan proxy tepercaya (ditunda)
+- [x] Request ID, log tanpa query string/header, timeout, body limit
+- [x] `/health`, `/ready`, `/metrics` hanya internal; OpenAPI dihasilkan
+- [x] Tanpa `unwrap`/`expect`/`panic` di kode produksi (dipaksa lint)
+- [x] Node.js tidak diubah
 
 ## Blocker
 
 | Blocker | Menghalangi |
 |---|---|
-| Rust toolchain belum terpasang di mesin ini | Phase 1 |
-| Tidak ada MySQL/MariaDB test | Phase 1 (test integrasi) |
-| Tidak ada staging, FreeRADIUS, CHR, OLT | Phase 2, uji R-04, baseline |
+| Tidak ada staging, FreeRADIUS, MikroTik CHR, OLT | Phase 2, uji R-04, baseline |
 | R-03 | Phase 5 |
 | R-02, R-12 belum diputuskan | Phase 7 |
