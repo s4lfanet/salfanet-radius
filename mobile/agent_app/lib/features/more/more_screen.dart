@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
@@ -16,29 +17,20 @@ class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
   Widget _row(BuildContext context, IconData icon, Tone tone, String title, String hint, {Widget? page, VoidCallback? action}) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Gap.sm),
-      child: EntityTile(
-        icon: icon,
-        tone: tone,
-        title: title,
-        subtitle: hint,
-        trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline, size: 20),
-        onTap: () {
-          if (action != null) {
-            action();
-          } else if (page != null) {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-          }
-        },
-      ),
+    return MenuTile(
+      icon: icon,
+      label: title,
+      hint: hint,
+      color: context.tone(tone),
+      onTap: () {
+        if (action != null) {
+          action();
+        } else if (page != null) {
+          Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+        }
+      },
     );
   }
-
-  Widget _heading(BuildContext context, String text) => Padding(
-        padding: const EdgeInsets.only(left: 2, top: Gap.md, bottom: Gap.sm),
-        child: Text(text, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: context.colors.onSurfaceVariant)),
-      );
 
   void _themeSheet(BuildContext context) {
     final theme = context.read<ThemeController>();
@@ -84,14 +76,18 @@ class MoreScreen extends StatelessWidget {
               subtitle: Text(user?.phone ?? ''),
             ),
           ),
-          _heading(context, 'Akun'),
+          const MenuSection(title: 'Akun'),
+          MenuGrid(children: [
           _row(context, Icons.support_agent_rounded, Tone.accent, 'Tiket Bantuan', 'Laporkan kendala ke admin', page: const TicketsScreen()),
           _row(context, Icons.notifications_outlined, Tone.neutral, 'Notifikasi', 'Info voucher, deposit, dan saldo', page: const NotificationsScreen()),
           _row(context, Icons.system_update_rounded, Tone.primary, 'Pembaruan Aplikasi', 'Versi terpasang dan update APK', page: const AppUpdateScreen()),
-          _heading(context, 'Pengaturan'),
+          ]),
+          const MenuSection(title: 'Pengaturan'),
+          MenuGrid(children: [
           _row(context, Icons.dns_outlined, Tone.neutral, 'Server', ApiClient.instance.baseUrl, page: const ServerSettingsScreen()),
           _row(context, Icons.dark_mode_outlined, Tone.neutral, 'Tema', 'Ikuti sistem, terang, atau gelap', action: () => _themeSheet(context)),
-          _heading(context, 'Sesi'),
+          ]),
+          const MenuSection(title: 'Sesi'),
           EntityTile(
             icon: Icons.logout_rounded,
             tone: Tone.danger,

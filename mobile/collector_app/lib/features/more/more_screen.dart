@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
@@ -99,17 +100,13 @@ class _MoreScreenState extends State<MoreScreen> {
     }
   }
 
-  Widget _row(BuildContext context, _Item item, {String? trail}) {
-    return EntityTile(
-      icon: item.icon,
-      tone: item.tone,
-      title: item.title,
-      subtitle: item.hint,
-      meta: trail,
-      trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline, size: 20),
-      onTap: () => _open(context, item),
-    );
-  }
+  Widget _tile(BuildContext context, _Item item) => MenuTile(
+        icon: item.icon,
+        label: item.title,
+        hint: item.hint,
+        color: context.tone(item.tone),
+        onTap: () => _open(context, item),
+      );
 
   Widget _heading(BuildContext context, String text) => Padding(
         padding: const EdgeInsets.only(left: 2, top: Gap.md, bottom: Gap.sm),
@@ -144,9 +141,7 @@ class _MoreScreenState extends State<MoreScreen> {
         ));
       } else {
         children.add(_heading(context, '${hits.length} menu ditemukan'));
-        for (final (section, it) in hits) {
-          children.add(_row(context, it, trail: section));
-        }
+        children.add(MenuGrid(children: [for (final (_, it) in hits) _tile(context, it)]));
       }
     } else {
       children.add(Card(
@@ -163,8 +158,8 @@ class _MoreScreenState extends State<MoreScreen> {
         ),
       ));
       for (final (section, items) in sections) {
-        children.add(_heading(context, section));
-        children.addAll(items.map((it) => _row(context, it)));
+        children.add(MenuSection(title: section));
+        children.add(MenuGrid(children: [for (final it in items) _tile(context, it)]));
       }
       children
         ..add(_heading(context, 'Sesi'))
