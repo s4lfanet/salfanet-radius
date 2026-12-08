@@ -37,41 +37,15 @@ class AppTheme {
   static ThemeData dark() => _base(_schemeFor(Brightness.dark));
 
   static ColorScheme _schemeFor(Brightness brightness) {
-    final light = brightness == Brightness.light;
-    final scheme = ColorScheme.fromSeed(
-      seedColor: kBrandSeed,
-      brightness: brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+    // Shared design system scheme; this app keeps its own convention of
+    // `surface` = page background and surfaceContainerLowest/Low = cards.
+    const role = SalfanetRole.pelanggan;
+    final shared = buildSalfanetColorScheme(role, brightness);
+    return shared.copyWith(
+      surface: salfanetBackground(role, brightness),
+      surfaceContainerLowest: shared.surface,
+      surfaceContainerLow: shared.surface,
     );
-    return light
-        ? scheme.copyWith(
-            primary: kBrandSeed,
-            onPrimary: Colors.white,
-            surface: const Color(0xFFF5F7FA),
-            onSurface: const Color(0xFF1F2937),
-            onSurfaceVariant: const Color(0xFF5B6472),
-            surfaceContainerLowest: const Color(0xFFFFFFFF),
-            surfaceContainerLow: const Color(0xFFFFFFFF),
-            surfaceContainer: const Color(0xFFF1F4F8),
-            surfaceContainerHigh: const Color(0xFFEAEEF3),
-            surfaceContainerHighest: const Color(0xFFE4E9EF),
-            surfaceTint: Colors.transparent,
-            outline: const Color(0xFF8A93A3),
-            outlineVariant: const Color(0xFFE3E7ED),
-          )
-        : scheme.copyWith(
-            surface: const Color(0xFF0F1115),
-            onSurface: const Color(0xFFE8EAED),
-            onSurfaceVariant: const Color(0xFFA9B1BD),
-            surfaceContainerLowest: const Color(0xFF0B0D10),
-            surfaceContainerLow: const Color(0xFF171A20),
-            surfaceContainer: const Color(0xFF1C2027),
-            surfaceContainerHigh: const Color(0xFF242932),
-            surfaceContainerHighest: const Color(0xFF2C323C),
-            surfaceTint: Colors.transparent,
-            outline: const Color(0xFF6E7785),
-            outlineVariant: const Color(0xFF2E343E),
-          );
   }
 
   static ThemeData _base(ColorScheme scheme) {
@@ -82,6 +56,7 @@ class AppTheme {
     );
 
     return base.copyWith(
+      extensions: buildSalfanetExtensions(SalfanetRole.pelanggan, scheme.brightness),
       scaffoldBackgroundColor: scheme.surface,
 
       // Values carry the weight, labels stay quiet: the repeated typographic
@@ -252,17 +227,14 @@ class AppTheme {
 
       pageTransitionsTheme: salfanetPageTransitions,
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: Color.alphaBlend(
-          scheme.primary.withValues(alpha: 0.14),
-          scheme.surface,
-        ),
+        indicatorColor: scheme.primaryContainer,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             size: 22,
             color: states.contains(WidgetState.selected)
-                ? scheme.primary
+                ? scheme.onPrimaryContainer
                 : scheme.onSurfaceVariant,
           ),
         ),

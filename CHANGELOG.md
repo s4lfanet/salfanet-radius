@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (2)
+
+- Redesain Premium Colorful, tahap 2 (tema): kelima APK memakai sistem warna bersama. Permukaan kini berlapis (latar halaman, kartu, panel, chip tidak lagi satu warna), pilihan terpilih (filter, tab bawah, segmen) memakai wadah warna role dengan teks berkontras, dan warna semantik (sukses, peringatan, bahaya, info) punya pasangan wadah terang/gelap. Teknisi berpindah ke Ocean Blue #0369A1; Kolektor Amber, Agen Emerald, Admin dan Pelanggan Indigo. Mode gelap kini bernuansa warna role. Versi: admin 1.0.70, teknisi 1.10.15, kolektor 1.5.12, agen 1.4.16, pelanggan 1.2.13.
+
+---
+
+## 9 Des 2026
+
+- Redesain Premium Colorful, tahap 1 (shared_ui, belum terlihat di aplikasi): token warna per role (Admin, Teknisi, Kolektor, Agen, Pelanggan), warna semantik dengan pasangan wadah terang/gelap, hierarki surface berlapis, dan komponen bersama HeroCard, ColoredStatCard, ProgressCard, QuickActionTile, StatusChip dengan animasi masuk dan perubahan nilai yang menghormati reduced motion. Kontras teks diuji otomatis (>= 4,5:1). Aplikasi mulai memakainya di tahap berikutnya.
+
+---
+
 ## 8 Des 2026 (5)
 
 - APK admin 1.0.69: ikon Asisten AI ditambahkan ke Aksi Cepat di dashboard (khusus Super Admin), selain tetap ada di Lainnya → Pengaturan.

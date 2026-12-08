@@ -13,9 +13,9 @@ Widget _host(Widget child, {ThemeData? theme, double width = 320, double scale =
 
 void main() {
   test('Azure Ocean palette', () {
-    expect(AppTheme.light.colorScheme.primary, const Color(0xFF465FFF));
-    expect(AppTheme.light.scaffoldBackgroundColor, const Color(0xFFF1F4FC));
-    expect(AppTheme.dark.scaffoldBackgroundColor, const Color(0xFF0B1220));
+    expect(AppTheme.light.colorScheme.primary, const Color(0xFF0369A1));
+    expect(AppTheme.light.scaffoldBackgroundColor, const Color(0xFFF1F4F9));
+    expect(AppTheme.dark.scaffoldBackgroundColor, const Color(0xFF0E1A2B));
   });
 
   test('statusTone maps backend statuses', () {
