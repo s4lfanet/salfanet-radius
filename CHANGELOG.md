@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026
+
+- Redesain Premium Colorful, tahap 1 (shared_ui, belum terlihat di aplikasi): token warna per role (Admin, Teknisi, Kolektor, Agen, Pelanggan), warna semantik dengan pasangan wadah terang/gelap, hierarki surface berlapis, dan komponen bersama HeroCard, ColoredStatCard, ProgressCard, QuickActionTile, StatusChip dengan animasi masuk dan perubahan nilai yang menghormati reduced motion. Kontras teks diuji otomatis (>= 4,5:1). Aplikasi mulai memakainya di tahap berikutnya.
+
+---
+
 ## 8 Des 2026 (5)
 
 - APK admin 1.0.69: ikon Asisten AI ditambahkan ke Aksi Cepat di dashboard (khusus Super Admin), selain tetap ada di Lainnya → Pengaturan.
