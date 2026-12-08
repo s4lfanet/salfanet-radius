@@ -3520,3 +3520,25 @@ model cashAdvanceRepayment {
   @@index([payslipId])
   @@map("cash_advance_repayments")
 }
+
+/// Pengaturan asisten AI (satu baris). API key disimpan terenkripsi (AES-256-GCM).
+model aiSettings {
+  id              String   @id @default("default")
+  enabled         Boolean  @default(false)
+  // 'openai' = API kompatibel OpenAI (OpenAI, OpenRouter, Gemini, Hermes, Ollama, dll); 'anthropic' = Claude native
+  provider        String   @default("openai")
+  baseUrl         String   @default("https://api.openai.com/v1")
+  apiKeyEnc       String?  @db.Text
+  model           String   @default("")
+  // Suara (kompatibel OpenAI /audio/transcriptions dan /audio/speech). Kosong = pakai penyedia chat.
+  voiceEnabled    Boolean  @default(false)
+  voiceBaseUrl    String   @default("")
+  voiceApiKeyEnc  String?  @db.Text
+  sttModel        String   @default("whisper-1")
+  ttsModel        String   @default("tts-1")
+  ttsVoice        String   @default("alloy")
+  extraPrompt     String?  @db.Text
+  updatedAt       DateTime @updatedAt
+
+  @@map("ai_settings")
+}

@@ -25,6 +25,7 @@ import { registerGlobalToast, registerGlobalConfirm } from '@/lib/sweetalert';
 import { formatInTimeZone } from 'date-fns-tz';
 import { getCurrentTimezone } from '@/lib/timezone';
 import { UpdateAvailableDialog } from '@/components/admin/UpdateAvailableDialog';
+import AiAssistantPanel from '@/components/ai/AiAssistantPanel';
 import { id as localeId } from 'date-fns/locale';
 
 interface MenuItem {
@@ -351,6 +352,7 @@ const menuGroups: MenuGroup[] = [
           { titleKey: 'nav.company', href: '/admin/settings/company', requiredPermission: 'settings.company' },
           { titleKey: 'nav.footerSettings', href: '/admin/settings/footer', requiredPermission: 'settings.company' },
           { titleKey: 'nav.promoBanner', href: '/admin/settings/promo-banner', requiredPermission: 'settings.company' },
+          { titleKey: 'nav.aiAssistant', href: '/admin/settings/ai', requiredPermission: 'settings.view' },
           { titleKey: 'nav.database', href: '/admin/settings/database', requiredPermission: 'settings.view' },
           { titleKey: 'nav.security', href: '/admin/settings/security', requiredPermission: 'settings.view' },
           { titleKey: 'nav.cronJobs', href: '/admin/settings/cron', requiredPermission: 'settings.cron' },
@@ -1298,6 +1300,7 @@ function AdminLayoutContent({
 
         {/* Content */}
         <main className="flex-1 p-3 sm:p-5 lg:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</main>
+        {status === 'authenticated' && session?.user?.role === 'SUPER_ADMIN' && <AiAssistantPanel />}
         {/* Pop-up update dari GitHub, khusus Super Admin; tidak di halaman Sistem yang punya kontrolnya sendiri */}
         <UpdateAvailableDialog enabled={status === 'authenticated' && session?.user?.role === 'SUPER_ADMIN' && !pathname?.startsWith('/admin/system')} />
       </div>
