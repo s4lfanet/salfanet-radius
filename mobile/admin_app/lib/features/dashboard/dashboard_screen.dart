@@ -13,6 +13,7 @@ import '../../core/widgets/state_views.dart';
 import '../../core/widgets/trend_card.dart';
 import '../../models/dashboard_stats.dart';
 import '../activity_log/activity_log_screen.dart';
+import '../ai_assistant/ai_assistant_screen.dart';
 import '../auth/auth_provider.dart';
 import '../invoices/invoice_list_screen.dart';
 import '../invoices/invoice_provider.dart';
@@ -234,6 +235,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 _Quick(Icons.dns_rounded, Tone.accent, 'OLT / ONU', () => _openGuided('/admin/olt/monitoring', const OltStatusScreen())),
               if (can('customers.view'))
                 _Quick(Icons.support_agent_rounded, Tone.danger, 'Tiket', () => _openGuided('/admin/tickets', const TicketListScreen())),
+              if (user?.isSuperAdmin ?? false) _Quick(Icons.auto_awesome_rounded, Tone.violet, 'Asisten AI', () => _open(const AiAssistantScreen())),
               _Quick(Icons.grid_view_rounded, Tone.neutral, 'Lainnya', () => _open(const MoreMenuScreen())),
             ],
           ),
