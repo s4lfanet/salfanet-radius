@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 8 Des 2026 (2)
+
+- APK admin 1.0.68: menu Asisten AI (Lainnya → Pengaturan, khusus Super Admin). Tanya jawab atas seluruh data dan panduan, dengan rekam suara dan tombol bacakan jawaban lewat layanan suara penyedia AI yang diatur di web. Menambah izin mikrofon (hanya diminta saat merekam). Pengaturan penyedia tetap dilakukan di web admin.
+
+---
+
 ## 8 Des 2026
 
 - Asisten AI untuk Super Admin: panel melayang di web admin yang bisa menjawab pertanyaan dari seluruh data Salfanet Radius (pelanggan, tagihan, router, OLT, dsb) dan panduan. Penyedia AI bebas dipilih di Pengaturan → Asisten AI (OpenAI, OpenRouter, Claude, Gemini, Hermes, atau API kompatibel OpenAI lainnya). Suara memakai layanan suara penyedia AI. Hanya membaca data; password, token, dan API key tidak pernah dikirim. API key disimpan terenkripsi, riwayat chat tidak disimpan di server. Tabel baru `ai_settings` dibuat otomatis oleh updater.
