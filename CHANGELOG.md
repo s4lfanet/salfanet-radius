@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 8 Des 2026 (4)
+
+- WhatsApp native (Baileys) tidak lagi logout dan minta scan ulang setiap update. Penyebab: pada instalasi lama sesi tersimpan di dalam folder aplikasi (`backend/.baileys_auth`) yang ikut terhapus saat update. Kini sesi selalu disimpan di `/var/data/salfanet/baileys_auth`, sesi lama dipindahkan otomatis oleh updater dan saat layanan menyala, layanan menutup koneksi dengan rapi saat direstart (tanpa logout), dan sesi tersimpan tidak lagi dibuang hanya karena koneksi lambat setelah update. Catatan: pada instalasi yang sesinya sudah terhapus, scan QR diperlukan satu kali lagi; setelah itu sesi bertahan lintas update.
+
+---
+
 ## 8 Des 2026 (3)
 
 - Asisten AI dan suara dipisah ke halaman sendiri (menu Asisten AI & Suara), tidak lagi panel melayang. Pengaturan integrasi dipindah ke Pengaturan → Integrasi AI, dilengkapi tombol Simpan & tes koneksi yang mengecek chat dan suara berhasil atau tidak, lengkap dengan pesan error dari penyedia. Hanya update web, tidak ada perubahan APK.

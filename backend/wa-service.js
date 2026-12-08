@@ -54,7 +54,38 @@ const app = express();
 app.use(express.json());
 
 const PORT = process.env.WA_SERVICE_PORT || 4000;
-const AUTH_DIR = process.env.WA_AUTH_DIR || path.join(__dirname, '.baileys_auth');
+// Sesi WhatsApp harus hidup di luar folder aplikasi: update (git clean / rsync --delete) menghapus
+// apa pun di dalam folder aplikasi yang tidak ada di repo, dan itu memaksa scan QR ulang.
+const PERSISTENT_AUTH_DIR = '/var/data/salfanet/baileys_auth';
+const LEGACY_AUTH_DIR = path.join(__dirname, '.baileys_auth');
+function pickAuthDir() {
+  if (process.env.WA_AUTH_DIR) return process.env.WA_AUTH_DIR;
+  try {
+    fs.mkdirSync(PERSISTENT_AUTH_DIR, { recursive: true });
+    fs.accessSync(PERSISTENT_AUTH_DIR, fs.constants.W_OK);
+    return PERSISTENT_AUTH_DIR;
+  } catch {
+    return LEGACY_AUTH_DIR;
+  }
+}
+const AUTH_DIR = pickAuthDir();
+
+// Pindahkan sesi lama di dalam folder aplikasi ke lokasi tetap (sekali, hanya jika tujuan belum punya sesi).
+function migrateLegacySession() {
+  try {
+    if (path.resolve(AUTH_DIR) === path.resolve(LEGACY_AUTH_DIR)) return;
+    const hasCreds = (d) => fs.existsSync(path.join(d, 'creds.json'));
+    if (hasCreds(LEGACY_AUTH_DIR) && !hasCreds(AUTH_DIR)) {
+      fs.mkdirSync(AUTH_DIR, { recursive: true });
+      fs.cpSync(LEGACY_AUTH_DIR, AUTH_DIR, { recursive: true });
+      console.log(`[WA Service] Sesi lama dipindahkan ke ${AUTH_DIR}`);
+    }
+  } catch (e) {
+    console.error('[WA Service] Gagal memindahkan sesi lama:', e && e.message);
+  }
+}
+migrateLegacySession();
+console.log(`[WA Service] Folder sesi: ${AUTH_DIR}`);
 
 let sock = null;
 let qrCodeImage = null;
@@ -64,7 +95,8 @@ let isConnecting = false; // Guard against duplicate connections
 let reconnectTimer = null;
 let connectStartedAt = 0;
 let lastError = null; // alasan koneksi terakhir gagal, ditampilkan di panel
-const CONNECT_STALL_MS = 30000;
+// Setelah update server sering lambat; jangan buang sesi tersimpan hanya karena koneksi belum terbuka 30 detik.
+const CONNECT_STALL_MS = 120000;
 
 // Silent logger — no noise in PM2 logs except our console.log calls
 const logger = pino({ level: 'silent' });
@@ -350,6 +382,19 @@ app.post('/restart', async (req, res) => {
 
   res.json({ success: true, message: 'Session restarted — scan new QR code' });
 });
+
+// Dimatikan PM2 saat update: tutup socket tanpa logout supaya sesi tetap sah dan berkas kredensial selesai ditulis.
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[WA Service] ${signal} diterima, menutup koneksi tanpa logout`);
+  if (reconnectTimer) clearTimeout(reconnectTimer);
+  try { if (sock) sock.end(undefined); } catch { }
+  setTimeout(() => process.exit(0), 1500);
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
 
 app.listen(PORT, '127.0.0.1', () => {
   console.log(`[WA Service] Listening on http://127.0.0.1:${PORT}`);

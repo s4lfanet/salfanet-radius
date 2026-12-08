@@ -137,6 +137,7 @@ module.exports = {
     // ─────────────────────────────────────────────────────────────────────
     {
       name: 'salfanet-wa',
+      kill_timeout: 5000,
       script: './backend/wa-service.js',
       cwd: APP_DIR,
       instances: 1,
