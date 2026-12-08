@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 8 Des 2026 (3)
+
+- Asisten AI dan suara dipisah ke halaman sendiri (menu Asisten AI & Suara), tidak lagi panel melayang. Pengaturan integrasi dipindah ke Pengaturan → Integrasi AI, dilengkapi tombol Simpan & tes koneksi yang mengecek chat dan suara berhasil atau tidak, lengkap dengan pesan error dari penyedia. Hanya update web, tidak ada perubahan APK.
+
+---
+
 ## 8 Des 2026 (2)
 
 - APK admin 1.0.68: menu Asisten AI (Lainnya → Pengaturan, khusus Super Admin). Tanya jawab atas seluruh data dan panduan, dengan rekam suara dan tombol bacakan jawaban lewat layanan suara penyedia AI yang diatur di web. Menambah izin mikrofon (hanya diminta saat merekam). Pengaturan penyedia tetap dilakukan di web admin.

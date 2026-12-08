@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Bot, Save, Loader2, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { Bot, Save, Loader2, ShieldCheck, Zap } from 'lucide-react';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { apiAdmin } from '@/lib/api';
 
@@ -38,6 +39,8 @@ export default function AiSettingsPage() {
   const [voiceKey, setVoiceKey] = useState('');
   const [saving, setSaving] = useState(false);
   const [denied, setDenied] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [test, setTest] = useState<{ chat: { ok: boolean; message: string; ms?: number }; voice?: { ok: boolean; message: string; ms?: number } } | null>(null);
 
   useEffect(() => {
     apiAdmin<{ settings: AiSettings }>('/api/admin/ai/settings')
@@ -50,17 +53,35 @@ export default function AiSettingsPage() {
 
   const set = <K extends keyof AiSettings>(k: K, v: AiSettings[K]) => setS({ ...s, [k]: v });
 
+  const persist = async () => {
+    const r = await apiAdmin<{ settings: AiSettings }>('/api/admin/ai/settings', {
+      method: 'PUT',
+      body: JSON.stringify({ ...s, apiKey, voiceApiKey: voiceKey }),
+    });
+    setS(r.settings);
+    setApiKey('');
+    setVoiceKey('');
+  };
+
+  const runTest = async () => {
+    setTesting(true);
+    setTest(null);
+    try {
+      await persist();
+      const r = await apiAdmin<{ result: NonNullable<typeof test> }>('/api/admin/ai/test', { method: 'POST' });
+      setTest(r.result);
+    } catch (e) {
+      setTest({ chat: { ok: false, message: e instanceof Error ? e.message : 'Tes gagal dijalankan' } });
+    } finally {
+      setTesting(false);
+    }
+  };
+
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     try {
-      const r = await apiAdmin<{ settings: AiSettings }>('/api/admin/ai/settings', {
-        method: 'PUT',
-        body: JSON.stringify({ ...s, apiKey, voiceApiKey: voiceKey }),
-      });
-      setS(r.settings);
-      setApiKey('');
-      setVoiceKey('');
+      await persist();
       addToast({ type: 'success', title: 'Tersimpan', description: 'Pengaturan asisten AI disimpan.', duration: 2000 });
     } catch {
       addToast({ type: 'error', title: 'Gagal', description: 'Pengaturan tidak bisa disimpan.', duration: 4000 });
@@ -74,8 +95,8 @@ export default function AiSettingsPage() {
       <div className="flex items-center gap-3">
         <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bot className="h-5 w-5" /></span>
         <div>
-          <h1 className="text-[1.375rem] font-bold tracking-tight text-foreground sm:text-2xl">Asisten AI</h1>
-          <p className="text-xs text-muted-foreground">Asisten yang bisa membaca seluruh data Salfanet Radius lewat penyedia AI pilihan Anda</p>
+          <h1 className="text-[1.375rem] font-bold tracking-tight text-foreground sm:text-2xl">Integrasi AI</h1>
+          <p className="text-xs text-muted-foreground">Atur penyedia AI dan tes apakah integrasinya berhasil. Asisten dan suara ada di halaman terpisah.</p>
         </div>
       </div>
 
@@ -141,9 +162,28 @@ export default function AiSettingsPage() {
         )}
       </div>
 
-      <button type="submit" disabled={saving} className="ao-gradient-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
-        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Simpan
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" disabled={saving || testing} className="ao-gradient-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Simpan
+        </button>
+        <button type="button" onClick={runTest} disabled={saving || testing} className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold disabled:opacity-60">
+          {testing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />} Simpan & tes koneksi
+        </button>
+        <Link href="/admin/asisten-ai" className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm hover:bg-muted"><Bot className="h-4 w-4" /> Buka asisten</Link>
+      </div>
+
+      {test && (
+        <div className="space-y-2 text-sm" role="status">
+          <p className={`rounded-lg border p-3 ${test.chat.ok ? 'border-green-500/40 bg-green-500/10' : 'border-red-500/40 bg-red-500/10'}`}>
+            <b>{test.chat.ok ? 'Chat berhasil' : 'Chat gagal'}</b>{test.chat.ms ? ` (${test.chat.ms} ms)` : ''}: {test.chat.message}
+          </p>
+          {test.voice && (
+            <p className={`rounded-lg border p-3 ${test.voice.ok ? 'border-green-500/40 bg-green-500/10' : 'border-red-500/40 bg-red-500/10'}`}>
+              <b>{test.voice.ok ? 'Suara berhasil' : 'Suara gagal'}</b>{test.voice.ms ? ` (${test.voice.ms} ms)` : ''}: {test.voice.message}
+            </p>
+          )}
+        </div>
+      )}
     </form>
   );
 }
