@@ -188,3 +188,7 @@ skills-lock.json
 !.devin/
 .devin/*
 !.devin/skills/
+
+# Sesi WhatsApp native (Baileys)
+.baileys_auth/
+backend/.baileys_auth/

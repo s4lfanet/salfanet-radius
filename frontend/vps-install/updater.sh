@@ -67,6 +67,19 @@ _parse_db_parts() {
     return 0
 }
 
+# ─── Amankan sesi WhatsApp native (Baileys) sebelum file aplikasi diganti ─────
+# Instalasi lama menyimpan sesi di backend/.baileys_auth (di dalam folder aplikasi);
+# git clean / rsync --delete menghapusnya sehingga WA logout tiap update.
+WA_AUTH_PERSIST=/var/data/salfanet/baileys_auth
+preserve_wa_session() {
+    mkdir -p "$WA_AUTH_PERSIST" 2>/dev/null || return 0
+    for legacy in "$APP_DIR/backend/.baileys_auth" "$APP_DIR/.baileys_auth"; do
+        if [ -f "$legacy/creds.json" ] && [ ! -f "$WA_AUTH_PERSIST/creds.json" ]; then
+            cp -a "$legacy/." "$WA_AUTH_PERSIST/" 2>/dev/null && print_info "Sesi WhatsApp diamankan ke $WA_AUTH_PERSIST"
+        fi
+    done
+}
+
 backup_genieacs_data() {
     command -v mysqldump &>/dev/null || return 0
     _parse_db_parts || return 0
@@ -319,6 +332,7 @@ if [ -n "$USE_BRANCH" ]; then
         print_success "Uploads migrated to $UPLOAD_DIR (safe from rebuilds)"
     fi
 
+    preserve_wa_session
     git fetch origin
     git reset --hard "origin/$USE_BRANCH"
     # -e: exclude file/direktori penting yang mungkin ada secara lokal (tidak di-gitignore)
@@ -499,7 +513,8 @@ if [ -n "$USE_BRANCH" ]; then
             pm2 start "$APP_DIR/backend/wa-service.js" --name "$PM2_WA_NAME" --max-memory-restart 200M 2>&1 | tail -3 || true
         fi
     else
-        pm2 restart "$PM2_WA_NAME" --update-env 2>/dev/null || true
+        # --update-env memakai env shell ini: pastikan proses lama (tanpa WA_AUTH_DIR) pindah ke folder sesi tetap
+        WA_AUTH_DIR=/var/data/salfanet/baileys_auth pm2 restart "$PM2_WA_NAME" --update-env 2>/dev/null || true
     fi
     print_success "salfanet-wa (Baileys) started/restarted"
 
@@ -697,6 +712,7 @@ if [ -d "$APP_DIR/public/uploads" ] && [ "$(ls -A "$APP_DIR/public/uploads" 2>/d
 fi
 
 # Replace app files (keep a few runtime dirs)
+preserve_wa_session
 rsync -a --delete \
     --exclude='.env' \
     "$STAGED_DIR/" "$APP_DIR/"
