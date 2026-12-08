@@ -259,6 +259,29 @@ class ApiClient {
     }
   }
 
+  /// POST that answers with raw bytes (text-to-speech audio).
+  Future<List<int>> postBytes(String path, {Object? data}) async {
+    try {
+      final res = await _dio.post<List<int>>(
+        path,
+        data: data,
+        options: Options(responseType: ResponseType.bytes, receiveTimeout: const Duration(minutes: 1)),
+      );
+      if (res.statusCode == 401) onUnauthorized?.call();
+      if (res.statusCode != null && res.statusCode! >= 400) {
+        String? message;
+        try {
+          final decoded = jsonDecode(utf8.decode(res.data ?? const []));
+          if (decoded is Map) message = (decoded['error'] ?? decoded['message'])?.toString();
+        } catch (_) {}
+        throw ApiException(message ?? 'Gagal memuat suara (${res.statusCode})', statusCode: res.statusCode);
+      }
+      return res.data ?? const [];
+    } on DioException {
+      throw ApiException('Tidak dapat terhubung ke server.');
+    }
+  }
+
   /// For long-running maintenance calls (backup, sync, restart) that
   /// outlast the default 20s receive timeout.
   Future<dynamic> postLong(String path, {Object? data, Duration timeout = const Duration(minutes: 3)}) {

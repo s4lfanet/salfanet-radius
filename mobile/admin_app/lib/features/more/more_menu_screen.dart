@@ -22,6 +22,7 @@ import '../resources/team_resources.dart';
 import '../tickets/ticket_tools.dart';
 import '../agents/agent_deposit_list_screen.dart';
 import '../auth/auth_provider.dart';
+import '../ai_assistant/ai_assistant_screen.dart';
 import '../approvals/approval_list_screen.dart';
 import '../collector_settlements/collector_settlement_screen.dart';
 import '../invoices/invoice_list_screen.dart';
@@ -197,6 +198,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
         _Entry(Icons.system_update_rounded, 'Sistem & Pembaruan', 'Versi dan update aplikasi server', Tone.accent, (_) => const SystemUpdateScreen(), group: 'Pengaturan'),
         _Entry(Icons.cloud_rounded, 'Cloudflare Tunnel', 'Akses publik tanpa IP publik', Tone.accent, (_) => const CloudflareTunnelScreen(), group: 'Pengaturan'),
         _Entry(Icons.android_rounded, 'Build APK', 'APK admin, pelanggan, teknisi, agent', Tone.accent, (_) => const ApkBuilderScreen(), group: 'Pengaturan'),
+        _Entry(Icons.auto_awesome_rounded, 'Asisten AI', 'Tanya data & panduan, bisa pakai suara (Super Admin)', Tone.violet, (_) => const AiAssistantScreen(), group: 'Pengaturan'),
         _Entry(Icons.settings_rounded, 'Profil & Tampilan', 'Tema, server, keluar', Tone.neutral, (_) => const ProfileScreen(), group: 'Pengaturan'),
         _Entry(Icons.system_update_rounded, 'Pembaruan Aplikasi', 'Versi terpasang & update APK', Tone.primary, (_) => const AppUpdateScreen(), group: 'Pengaturan'),
       ],
@@ -227,7 +229,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
     final user = context.watch<AuthProvider>().user;
     // Only what this account's role can open (same keys as the web sidebar).
     final categories = [
-      for (final c in _sections) (c, [for (final e in c.entries) if (user?.can(_permissions[e.label]) ?? true) e]),
+      for (final c in _sections) (c, [for (final e in c.entries) if ((user?.can(_permissions[e.label]) ?? true) && (e.label != 'Asisten AI' || (user?.isSuperAdmin ?? false))) e]),
     ].where((c) => c.$2.isNotEmpty).toList();
 
     final q = _query.trim().toLowerCase();
