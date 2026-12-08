@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 export 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show RoleIconTile;
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show salfanetPageTransitions;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show salfanetPageTransitions, SalfanetRole, RoleColorTokens, buildSalfanetColorScheme, buildSalfanetExtensions;
 
 /// Direction: see DESIGN.md. Brand blue/indigo is reused from the web admin
 /// panel (frontend/src/app/admin/login/page.tsx) so staff moving between web
@@ -15,10 +15,12 @@ class AppTheme {
 
   /// Brand fill used on fixed-color surfaces (dashboard hero, login mark).
   /// Not theme-dependent on purpose: white text on it is 5.3:1.
-  static const brand = Color(0xFF465FFF);
-  static const brandDeep = Color(0xFF3730A3);
+  static const brand = Color(0xFF0369A1);
+  static const brandDeep = Color(0xFF064B73);
   static const secondary = Color(0xFF0EA5E9);
   static const indigo = Color(0xFF6366F1);
+
+  static const _role = SalfanetRole.teknisi;
 
   static const radiusBrand = 20.0; // login brand mark only
   static const radiusCard = 18.0; // cards, sheets, list rows
@@ -29,36 +31,9 @@ class AppTheme {
   static ThemeData get dark => _build(_Palette.dark);
 
   static ThemeData _build(_Palette p) {
-    // Every role Material reaches for is set from the palette. Left to the
-    // seed, the container roles (navigation indicator, chips, dialogs,
-    // sheets, menus) came out as the lavender tonal-spot wash that marks a
-    // stock Material 3 app; here they are neutral greys or a light tint of
-    // the brand blue.
-    final brandTint = Color.alphaBlend(p.primary.withValues(alpha: p.brightness == Brightness.light ? 0.10 : 0.22), p.surface);
-    final scheme = ColorScheme.fromSeed(
-      seedColor: brand,
-      brightness: p.brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-    ).copyWith(
-      primary: p.primary,
-      onPrimary: onColor(p.primary),
-      primaryContainer: brandTint,
-      onPrimaryContainer: p.text,
-      secondaryContainer: brandTint,
-      onSecondaryContainer: p.text,
-      surface: p.surface,
-      onSurface: p.text,
-      onSurfaceVariant: p.textMuted,
-      outline: p.borderStrong,
-      outlineVariant: p.border,
-      surfaceTint: Colors.transparent,
-      surfaceContainerLowest: p.surface,
-      surfaceContainerLow: p.surface,
-      surfaceContainer: p.surface,
-      surfaceContainerHigh: p.surfaceMuted,
-      surfaceContainerHighest: p.surfaceMuted,
-      error: p.danger,
-    );
+    // Surface hierarchy, brand containers and semantic colors come from the
+    // shared design system so all five apps stay consistent.
+    final scheme = buildSalfanetColorScheme(_role, p.brightness);
 
     final text = ThemeData(brightness: p.brightness, fontFamily: 'PlusJakartaSans').textTheme.apply(bodyColor: p.text, displayColor: p.text).copyWith(
       displayMedium: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
@@ -100,7 +75,7 @@ class AppTheme {
       // would make every row float (DESIGN.md "Bentuk").
       cardTheme: CardThemeData(
         elevation: 0,
-        shadowColor: const Color(0x1A465FFF),
+        shadowColor: const Color(0x1A0369A1),
         margin: EdgeInsets.zero,
         color: p.surface,
         surfaceTintColor: Colors.transparent,
@@ -170,14 +145,14 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: p.surface,
-        selectedColor: p.primary,
+        selectedColor: scheme.primaryContainer,
         disabledColor: p.surfaceMuted,
         side: BorderSide(color: p.borderStrong),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusPill)),
         showCheckmark: false,
         padding: const EdgeInsets.symmetric(horizontal: 4),
         labelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12, fontWeight: FontWeight.w600, color: p.text),
-        secondaryLabelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12, fontWeight: FontWeight.w700, color: onColor(p.primary)),
+        secondaryLabelStyle: TextStyle(fontFamily: 'PlusJakartaSans', fontSize: 12, fontWeight: FontWeight.w700, color: scheme.onPrimaryContainer),
       ),
       // The bar is white on a near-white page; without a top rule it had no
       // edge, so content and navigation ran together.
@@ -187,15 +162,15 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
-        indicatorColor: p.primary.withValues(alpha: 0.16),
+        indicatorColor: scheme.primaryContainer,
         indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(size: 22, color: s.contains(WidgetState.selected) ? p.primary : p.textMuted)),
+        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(size: 22, color: s.contains(WidgetState.selected) ? scheme.onPrimaryContainer : p.textMuted)),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => TextStyle(
             fontFamily: 'PlusJakartaSans',
             fontSize: 11,
             fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
-            color: s.contains(WidgetState.selected) ? p.primary : p.textMuted,
+            color: s.contains(WidgetState.selected) ? scheme.onPrimaryContainer : p.textMuted,
           ),
         ),
       ),
@@ -231,12 +206,12 @@ class AppTheme {
         style: ButtonStyle(
           shape: WidgetStatePropertyAll(controlShape),
           side: WidgetStatePropertyAll(BorderSide(color: p.borderStrong)),
-          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? p.primary : p.surface),
-          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? onColor(p.primary) : p.text),
+          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? scheme.primaryContainer : p.surface),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? scheme.onPrimaryContainer : p.text),
         ),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: p.primary),
-      extensions: [p.tones],
+      extensions: [p.tones, ...buildSalfanetExtensions(_role, p.brightness)],
     );
   }
 }
@@ -274,28 +249,28 @@ class _Palette {
 
   static const light = _Palette(
     brightness: Brightness.light,
-    background: Color(0xFFF1F4FC),
+    background: Color(0xFFF1F4F9),
     surface: Colors.white,
-    surfaceMuted: Color(0xFFF8FAFC),
-    border: Color(0xFFE2E8F0),
-    borderStrong: Color(0xFF8A97AB),
+    surfaceMuted: Color(0xFFEEF2F7),
+    border: Color(0xFFCBD5E1),
+    borderStrong: Color(0xFF7D8799),
     text: Color(0xFF0F172A),
-    textMuted: Color(0xFF475569),
-    primary: Color(0xFF465FFF),
-    danger: Color(0xFFDC2626),
+    textMuted: Color(0xFF4B5768),
+    primary: RoleColorTokens.teknisi.light,
+    danger: Color(0xFFB91C1C),
     tones: AppTones.light,
   );
 
   static const dark = _Palette(
     brightness: Brightness.dark,
-    background: Color(0xFF0B1220),
-    surface: Color(0xFF141E30),
-    surfaceMuted: Color(0xFF1B2940),
-    border: Color(0xFF29364D),
+    background: RoleColorTokens.teknisi.darkBackground,
+    surface: RoleColorTokens.teknisi.darkSurface,
+    surfaceMuted: Color(0xFF232C45),
+    border: Color(0xFF33415C),
     borderStrong: Color(0xFF6B7894),
-    text: Color(0xFFF8FAFC),
-    textMuted: Color(0xFFCBD5E1),
-    primary: Color(0xFF7C8FFF),
+    text: Color(0xFFE6EAF2),
+    textMuted: Color(0xFFA3AEC2),
+    primary: RoleColorTokens.teknisi.dark,
     danger: Color(0xFFF87171),
     tones: AppTones.dark,
   );
@@ -312,8 +287,8 @@ class AppTones extends ThemeExtension<AppTones> {
   final Map<Tone, Color> colors;
 
   static const light = AppTones({
-    Tone.primary: Color(0xFF465FFF),
-    Tone.accent: Color(0xFF0369A1),
+    Tone.primary: Color(0xFF0369A1),
+    Tone.accent: Color(0xFF465FFF),
     Tone.success: Color(0xFF047857),
     Tone.warning: Color(0xFFB45309),
     // red-700: red-600 is 4.8:1 on white and drops below 4.5:1 once it
@@ -324,8 +299,8 @@ class AppTones extends ThemeExtension<AppTones> {
   });
 
   static const dark = AppTones({
-    Tone.primary: Color(0xFF7C8FFF),
-    Tone.accent: Color(0xFF38BDF8),
+    Tone.primary: Color(0xFF4FC3F7),
+    Tone.accent: Color(0xFF98A6FF),
     Tone.success: Color(0xFF34D399),
     Tone.warning: Color(0xFFFBBF24),
     Tone.danger: Color(0xFFF87171),
