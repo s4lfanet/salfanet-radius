@@ -242,7 +242,7 @@ class _Palette {
   final Color danger;
   final AppTones tones;
 
-  static const light = _Palette(
+  static final light = _Palette(
     brightness: Brightness.light,
     background: Color(0xFFF1F4F9),
     surface: Colors.white,
@@ -256,7 +256,7 @@ class _Palette {
     tones: AppTones.light,
   );
 
-  static const dark = _Palette(
+  static final dark = _Palette(
     brightness: Brightness.dark,
     background: RoleColorTokens.agen.darkBackground,
     surface: RoleColorTokens.agen.darkSurface,
