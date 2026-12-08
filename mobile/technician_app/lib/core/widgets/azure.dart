@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
 
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ColoredStatCard, FadeSlideIn, SalfanetThemeContext, StatTone;
+
 import '../theme/app_theme.dart';
+
+StatTone _statTone(Tone t) => switch (t) {
+      Tone.success => StatTone.success,
+      Tone.warning => StatTone.warning,
+      Tone.danger => StatTone.danger,
+      Tone.neutral => StatTone.neutral,
+      _ => StatTone.info,
+    };
 
 /// Kartu angka ringkas (KPI) dengan ikon berwarna. Simetris: tinggi sama
 /// di semua kartu dan teks tidak pernah meluap pada layar sempit.
@@ -13,43 +23,7 @@ class StatCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.tone(tone);
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Semantics(
-      label: '$label: $value',
-      button: onTap != null,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(12)),
-                  child: Icon(icon, size: 20, color: c),
-                ),
-                const SizedBox(height: Gap.md),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.1, color: c)),
-                ),
-                const SizedBox(height: 2),
-                Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.colors.onSurfaceVariant)),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ColoredStatCard(label: label, value: value, icon: icon, tone: _statTone(tone), onTap: onTap);
 }
 
 /// Lencana status berwarna dari nilai status backend.
@@ -80,7 +54,7 @@ class QuickActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tone(tone);
+    final p = _statTone(tone).pair(context);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -90,7 +64,12 @@ class QuickActionCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.md),
             child: Row(children: [
-              Icon(icon, color: c, size: 24),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(color: p.container, borderRadius: BorderRadius.circular(12)),
+                child: Icon(icon, color: p.fg, size: 22),
+              ),
               const SizedBox(width: Gap.sm),
               Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
             ]),
@@ -112,24 +91,25 @@ class WelcomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final brand = context.salfanetBrand;
+    return FadeSlideIn(
+      child: Container(
       padding: const EdgeInsets.all(Gap.lg),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.indigo], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        gradient: LinearGradient(colors: [brand.heroStart, brand.heroEnd], begin: Alignment.topLeft, end: Alignment.bottomRight),
         borderRadius: BorderRadius.circular(AppTheme.radiusCard + 2),
-        boxShadow: [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.16), blurRadius: 12, offset: const Offset(0, 4))],
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 12.5, fontWeight: FontWeight.w600)),
+            Text(subtitle, style: TextStyle(color: brand.heroForeground.withValues(alpha: 0.88), fontSize: 12.5, fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
-            Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
+            Text('Halo, $name', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: brand.heroForeground, fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
           ]),
         ),
         if (trailing != null) trailing!,
       ]),
-    );
+    ));
   }
 }
 

@@ -170,7 +170,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ],
                     const SizedBox(height: 12),
-                    _StatusHeroCard(customer: customer),
+                    FadeSlideIn(child: _StatusHeroCard(customer: customer)),
                     // Urutan menurut prioritas aksi: tagihan yang belum dibayar
                     // satu-satunya hal di layar ini yang merugikan bila terlewat.
                     if (invoiceProvider.nextUnpaid != null) ...[

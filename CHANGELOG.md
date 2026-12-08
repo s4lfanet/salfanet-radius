@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (4)
+
+- Redesain Premium Colorful, tahap 3b (dashboard teknisi, kolektor, agen, pelanggan): kartu statistik memakai ColoredStatCard berwarna semantik, header Beranda teknisi dan kartu Saldo agen memakai HeroCard dua nada role, progres penagihan kolektor memakai bilah beranimasi, Aksi Cepat agen memakai QuickActionTile, dan kartu utama muncul dengan animasi masuk (mati bila reduced motion). Data, tujuan ketuk, dan izin tidak berubah. Versi: teknisi 1.10.16, kolektor 1.5.13, agen 1.4.17, pelanggan 1.2.14.
+
+---
+
 ## 9 Des 2026 (2)
 
 - Redesain Premium Colorful, tahap 2 (tema): kelima APK memakai sistem warna bersama. Permukaan kini berlapis (latar halaman, kartu, panel, chip tidak lagi satu warna), pilihan terpilih (filter, tab bawah, segmen) memakai wadah warna role dengan teks berkontras, dan warna semantik (sukses, peringatan, bahaya, info) punya pasangan wadah terang/gelap. Teknisi berpindah ke Ocean Blue #0369A1; Kolektor Amber, Agen Emerald, Admin dan Pelanggan Indigo. Mode gelap kini bernuansa warna role. Versi: admin 1.0.70, teknisi 1.10.15, kolektor 1.5.12, agen 1.4.16, pelanggan 1.2.13.

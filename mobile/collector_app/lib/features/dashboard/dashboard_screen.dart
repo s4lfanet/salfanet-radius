@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -377,35 +377,14 @@ class _StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = tone != null ? context.tone(tone!) : context.colors.primary;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Gap.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                if (icon != null) ...[Icon(icon, size: 16, color: c), const SizedBox(width: Gap.xs)],
-                Expanded(
-                  child: Text(label, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                ),
-              ],
-            ),
-            const SizedBox(height: Gap.sm),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(value, maxLines: 1, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-            ),
-            if (sub != null) ...[
-              const SizedBox(height: 2),
-              Text(sub!, style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant)),
-            ],
-          ],
-        ),
-      ),
-    );
+    final t = switch (tone) {
+      Tone.success => StatTone.success,
+      Tone.warning => StatTone.warning,
+      Tone.danger => StatTone.danger,
+      Tone.neutral => StatTone.neutral,
+      _ => StatTone.info,
+    };
+    return ColoredStatCard(label: label, value: value, caption: sub, icon: icon ?? Icons.insights_rounded, tone: t);
   }
 }
 
@@ -418,41 +397,12 @@ class _ProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratio = total <= 0 ? 0.0 : (paid / total).clamp(0.0, 1.0).toDouble();
-    final c = context.tone(Tone.success);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Gap.md),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 60,
-              height: 60,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox(
-                    width: 60,
-                    height: 60,
-                    child: CircularProgressIndicator(value: ratio, strokeWidth: 5, color: c, backgroundColor: c.withValues(alpha: 0.15)),
-                  ),
-                  Text('${(ratio * 100).round()}%', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                ],
-              ),
-            ),
-            const SizedBox(width: Gap.lg),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Progres Penagihan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 2),
-                  Text('$paid dari $total tagihan sudah dibayar', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+    return ProgressCard(
+      title: 'Progres Penagihan',
+      progress: ratio,
+      valueText: '${(ratio * 100).round()}%',
+      caption: '$paid dari $total tagihan sudah dibayar',
+      tone: StatTone.success,
     );
   }
 }

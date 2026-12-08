@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext;
 
 import '../../core/api/api_client.dart';
 import '../../core/branding/company_brand.dart';
@@ -67,86 +67,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final balance = numOf(agent, 'balance');
     final minBalance = numOf(agent, 'minBalance');
     final low = minBalance > 0 && balance < minBalance;
-    final primary = context.colors.primary;
-    final soft = context.colors.onSurfaceVariant;
+    final brand = context.salfanetBrand;
+    final fg = brand.heroForeground;
     Widget stat(String label, num v) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '${v.toInt()}',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.colors.onSurface, height: 1.1),
-          ),
+          Text('${v.toInt()}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: fg, height: 1.1)),
           const SizedBox(height: 2),
-          Text(label, style: TextStyle(fontSize: 12, color: soft)),
+          Text(label, style: TextStyle(fontSize: 12, color: fg.withValues(alpha: 0.88))),
         ],
       ),
     );
-    Widget gap() => Container(
-      width: 1,
-      height: 34,
-      margin: const EdgeInsets.symmetric(horizontal: Gap.md),
-      color: primary.withValues(alpha: 0.18),
-    );
-    return Container(
-      padding: const EdgeInsets.all(Gap.md),
-      decoration: BoxDecoration(
-        color: Color.alphaBlend(primary.withValues(alpha: 0.10), context.colors.surface),
-        border: Border.all(color: primary.withValues(alpha: 0.24)),
-        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Saldo Agen',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: soft),
-                ),
-              ),
-              FilledButton(
-                onPressed: _topUp,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 48),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
-                ),
-                child: const Text('Top Up', softWrap: false),
-              ),
-            ],
+    return FadeSlideIn(
+      child: HeroCard(
+        title: 'Saldo Agen',
+        value: formatCurrency(balance),
+        caption: low ? 'Saldo di bawah minimum ${formatCurrency(minBalance)}' : null,
+        leading: low ? Icon(Icons.warning_amber_rounded, color: fg, size: 20) : null,
+        trailing: FilledButton(
+          onPressed: _topUp,
+          style: FilledButton.styleFrom(
+            backgroundColor: fg,
+            foregroundColor: brand.heroStart,
+            minimumSize: const Size(0, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
           ),
-          const SizedBox(height: Gap.xs),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              formatCurrency(balance),
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: primary, height: 1.15),
-            ),
-          ),
-          if (low)
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.sm),
-              child: Text(
-                'Di bawah saldo minimum ${formatCurrency(minBalance)}',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.tone(Tone.danger)),
-              ),
-            ),
-          const SizedBox(height: Gap.md),
-          Divider(height: 1, color: primary.withValues(alpha: 0.18)),
-          const SizedBox(height: Gap.md),
-          Row(
-            children: [
-              stat('Stok', numOf(stats, 'waiting')),
-              gap(),
-              stat('Dibuat', numOf(stats, 'generated')),
-              gap(),
-              stat('Terpakai', numOf(stats, 'used')),
-            ],
-          ),
-        ],
+          child: const Text('Top Up', softWrap: false),
+        ),
+        footer: Row(children: [stat('Stok', numOf(stats, 'waiting')), stat('Dibuat', numOf(stats, 'generated')), stat('Terpakai', numOf(stats, 'used'))]),
       ),
     );
   }
@@ -178,30 +128,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         : 'allTime';
     final m = mapOf(stats, key);
     final line = Divider(height: 1, color: context.colors.outlineVariant);
-    Widget tile(IconData icon, Tone tone, String label, String value) {
-      final c = context.tone(tone);
-      return Expanded(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RoleIconTile(icon: icon, color: c, size: 34),
-                const SizedBox(height: Gap.sm),
-                Text(label, style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                const SizedBox(height: 2),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
+    Widget tile(IconData icon, StatTone tone, String label, String value) =>
+        Expanded(child: ColoredStatCard(icon: icon, tone: tone, label: label, value: value));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,9 +144,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         const SizedBox(height: Gap.sm),
         Row(
           children: [
-            tile(Icons.confirmation_number_outlined, Tone.violet, 'Voucher terjual', '${numOf(m, 'count').toInt()}'),
+            tile(Icons.confirmation_number_outlined, StatTone.info, 'Voucher terjual', '${numOf(m, 'count').toInt()}'),
             const SizedBox(width: Gap.sm),
-            tile(Icons.payments_outlined, Tone.primary, 'Penjualan', formatCurrency(numOf(m, 'income'))),
+            tile(Icons.payments_outlined, StatTone.success, 'Penjualan', formatCurrency(numOf(m, 'income'))),
           ],
         ),
         _row(context, 'Komisi', formatCurrency(numOf(m, 'total')), color: context.tone(Tone.success)),
@@ -228,33 +156,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _quick(BuildContext context, IconData icon, Tone tone, String label, VoidCallback? onTap) {
-    return Expanded(
-      child: Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppTheme.radiusControl),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: Gap.sm),
-            child: Column(
-              children: [
-                RoleIconTile(icon: icon, color: context.tone(tone), size: 40),
-                const SizedBox(height: 6),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, height: 1.25),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    final t = switch (tone) {
+      Tone.success => StatTone.success,
+      Tone.warning => StatTone.warning,
+      Tone.danger => StatTone.danger,
+      Tone.neutral => StatTone.neutral,
+      _ => StatTone.info,
+    };
+    return Expanded(child: QuickActionTile(icon: icon, label: label, tone: t, onTap: onTap ?? () {}));
   }
 
   @override
