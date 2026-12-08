@@ -76,3 +76,54 @@ export async function runChat(history: ChatMessage[]): Promise<string> {
   const trimmed = history.slice(-20).map((m) => ({ role: m.role, content: String(m.content).slice(0, 4000) }))
   return cfg.provider === 'anthropic' ? chatAnthropic(cfg, system, trimmed) : chatOpenAI(cfg, system, trimmed)
 }
+
+export interface AiTestResult {
+  chat: { ok: boolean; message: string; ms?: number }
+  voice?: { ok: boolean; message: string; ms?: number }
+}
+
+/** Checks the saved integration end to end with a tiny request (no data tools). */
+export async function testAiIntegration(): Promise<AiTestResult> {
+  const cfg = await loadAiConfig()
+  const result: AiTestResult = { chat: { ok: false, message: '' } }
+  if (!cfg.apiKey || !cfg.model || !cfg.baseUrl) {
+    result.chat.message = 'Alamat API, API key, dan model harus diisi dulu.'
+    return result
+  }
+  const t0 = Date.now()
+  try {
+    const history: ChatMessage[] = [{ role: 'user', content: 'Balas dengan satu kata: OK' }]
+    const sys = 'Jawab sangat singkat.'
+    const reply = cfg.provider === 'anthropic' ? await chatAnthropicPlain(cfg, sys, history) : await chatOpenAIPlain(cfg, sys, history)
+    result.chat = { ok: true, message: `Terhubung. Jawaban AI: ${reply.slice(0, 80)}`, ms: Date.now() - t0 }
+  } catch (e) {
+    result.chat = { ok: false, message: e instanceof Error ? e.message : 'Gagal terhubung' }
+  }
+  if (cfg.voiceEnabled) {
+    const t1 = Date.now()
+    try {
+      if (!cfg.voiceApiKey) throw new Error('API key suara belum diisi.')
+      const res = await fetch(`${cfg.voiceBaseUrl}/audio/speech`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${cfg.voiceApiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: cfg.ttsModel, voice: cfg.ttsVoice, input: 'Tes suara', response_format: 'mp3' }),
+      })
+      if (!res.ok) throw new Error(`Penyedia suara menolak (${res.status}): ${(await res.text()).slice(0, 200)}`)
+      result.voice = { ok: true, message: 'Suara (teks ke suara) berfungsi.', ms: Date.now() - t1 }
+    } catch (e) {
+      result.voice = { ok: false, message: e instanceof Error ? e.message : 'Gagal' }
+    }
+  }
+  return result
+}
+
+async function chatOpenAIPlain(cfg: AiConfig, system: string, history: ChatMessage[]): Promise<string> {
+  const data = await post(`${cfg.baseUrl}/chat/completions`, { Authorization: `Bearer ${cfg.apiKey}` }, { model: cfg.model, messages: [{ role: 'system', content: system }, ...history], max_tokens: 20 })
+  return String(data?.choices?.[0]?.message?.content ?? '')
+}
+
+async function chatAnthropicPlain(cfg: AiConfig, system: string, history: ChatMessage[]): Promise<string> {
+  const base = cfg.baseUrl.replace(/\/v1$/, '')
+  const data = await post(`${base}/v1/messages`, { 'x-api-key': cfg.apiKey, 'anthropic-version': '2023-06-01' }, { model: cfg.model, max_tokens: 20, system, messages: history })
+  return ((data?.content ?? []) as any[]).filter((b) => b.type === 'text').map((b) => b.text).join(' ')
+}
