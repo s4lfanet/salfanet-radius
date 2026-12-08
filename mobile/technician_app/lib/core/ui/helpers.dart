@@ -1,3 +1,4 @@
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show StatusChip, StatTone;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -50,22 +51,23 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final raw = color;
-    final c = raw == null
-        ? context.tone(Tone.primary)
+    final StatTone? t = raw == null
+        ? StatTone.info
         : raw == Colors.green
-            ? context.tone(Tone.success)
+            ? StatTone.success
             : raw == Colors.red
-                ? context.tone(Tone.danger)
+                ? StatTone.danger
                 : raw == Colors.orange
-                    ? context.tone(Tone.warning)
+                    ? StatTone.warning
                     : raw == Colors.grey
-                        ? context.tone(Tone.neutral)
-                        : raw;
+                        ? StatTone.neutral
+                        : null;
+    if (t != null) return StatusChip(label: text, tone: t);
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
-      child: Text(text, style: TextStyle(color: c, fontSize: 11.5, fontWeight: FontWeight.w700)),
+      decoration: BoxDecoration(color: raw!.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
+      child: Text(text, style: TextStyle(color: raw, fontSize: 11.5, fontWeight: FontWeight.w700)),
     );
   }
 }

@@ -30,13 +30,13 @@ jadi elemen terbesar di layarnya.
 
 ## Dial
 
-`ENERGY 2 / RHYTHM 2 / MOTION 1`
+`ENERGY 2 / RHYTHM 2 / MOTION 2`
 
 - **ENERGY 2** — "profesional" menolak level 1 yang datar seperti situs layanan publik,
   "warna menarik" menolak level 3 yang ramai seperti portofolio agensi.
 - **RHYTHM 2** — beranda memang bervariasi (kartu status, carousel, grid menu, daftar),
   tapi layar daftar seperti tagihan dan tiket sengaja seragam supaya cepat dipindai.
-- **MOTION 1** — umpan balik tekan saja. Satu pengecualian tertulis: carousel promo
+- **MOTION 2** (diperbarui, Premium Colorful) — umpan balik tekan dan animasi masuk singkat pada kartu utama beranda (mati bila reduced motion). Pengecualian tertulis lain: carousel promo
   berputar otomatis karena banner kedua dan ketiga tidak punya cara lain untuk terlihat,
   dan putaran itu berhenti begitu pelanggan menggeser sendiri.
 
@@ -104,7 +104,7 @@ status, kartu pemakaian, ringkasan referral, dan detail tagihan.
 
 ## Yang sengaja tidak dipakai
 
-- Gradien sebagai warna utama, khususnya biru ke ungu
+- Gradien sebagai warna utama, khususnya biru ke ungu (HeroCard dua nada satu warna role per layar diperbolehkan)
 - Glassmorphism dan glow
 - Latar grid, blueprint, atau titik-titik
 - Emoji di dalam antarmuka

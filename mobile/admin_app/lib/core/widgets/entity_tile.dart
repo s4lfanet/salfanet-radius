@@ -1,3 +1,4 @@
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show StatusChip, StatTone;
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -116,20 +117,14 @@ class StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tone(tone);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        // 7% in light mode keeps every tone's text at >=4.5:1 on its own
-        // tint (10% dropped danger/success/warning just under).
-        color: c.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.18 : 0.07),
-        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c),
-      ),
-    );
+    final t = switch (tone) {
+      Tone.success => StatTone.success,
+      Tone.warning => StatTone.warning,
+      Tone.danger => StatTone.danger,
+      Tone.neutral => StatTone.neutral,
+      _ => StatTone.info,
+    };
+    return StatusChip(label: label, tone: t);
   }
 }
 

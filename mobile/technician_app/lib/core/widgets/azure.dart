@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ColoredStatCard, FadeSlideIn, SalfanetThemeContext, StatTone;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ColoredStatCard, FadeSlideIn, SalfanetThemeContext, StatTone, StatusChip;
 
 import '../theme/app_theme.dart';
 
@@ -33,15 +33,7 @@ class StatusBadge extends StatelessWidget {
   final String? label;
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.tone(statusTone(status));
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(color: c.withValues(alpha: dark ? 0.18 : 0.10), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
-      child: Text(label ?? statusLabel(status), style: TextStyle(color: c, fontSize: 11.5, fontWeight: FontWeight.w700)),
-    );
-  }
+  Widget build(BuildContext context) => StatusChip(label: label ?? statusLabel(status), tone: _statTone(statusTone(status)));
 }
 
 /// Kartu tindakan cepat: ikon besar + judul, target sentuh penuh.

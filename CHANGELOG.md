@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (5)
+
+- Redesain Premium Colorful, tahap 4 (lencana status & dokumentasi): lencana status di admin, agen, kolektor, dan teknisi kini memakai StatusChip bersama (wadah semantik berkontras, mode terang/gelap). DESIGN.md admin, kolektor, dan pelanggan diperbarui (motion hemat dan bermakna). Hanya tampilan.
+
+---
+
 ## 9 Des 2026 (4)
 
 - Redesain Premium Colorful, tahap 3b (dashboard teknisi, kolektor, agen, pelanggan): kartu statistik memakai ColoredStatCard berwarna semantik, header Beranda teknisi dan kartu Saldo agen memakai HeroCard dua nada role, progres penagihan kolektor memakai bilah beranimasi, Aksi Cepat agen memakai QuickActionTile, dan kartu utama muncul dengan animasi masuk (mati bila reduced motion). Data, tujuan ketuk, dan izin tidak berubah. Versi: teknisi 1.10.16, kolektor 1.5.13, agen 1.4.17, pelanggan 1.2.14.
