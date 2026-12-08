@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 8 Des 2026
+
+- Asisten AI untuk Super Admin: panel melayang di web admin yang bisa menjawab pertanyaan dari seluruh data Salfanet Radius (pelanggan, tagihan, router, OLT, dsb) dan panduan. Penyedia AI bebas dipilih di Pengaturan → Asisten AI (OpenAI, OpenRouter, Claude, Gemini, Hermes, atau API kompatibel OpenAI lainnya). Suara memakai layanan suara penyedia AI. Hanya membaca data; password, token, dan API key tidak pernah dikirim. API key disimpan terenkripsi, riwayat chat tidak disimpan di server. Tabel baru `ai_settings` dibuat otomatis oleh updater.
+
+---
+
 ## 7 Des 2026 (7)
 
 - Status koneksi pelanggan (APK dan portal) kini mengikuti router NAS: sesi aktif di router pelanggan (atau router NAS dari data RADIUS) jadi acuan utama, sehingga sesi RADIUS yang basi tidak lagi membuat status tetap Terkoneksi. Jika router tidak bisa dihubungi, status memakai data RADIUS. Pelanggan berstatus Berhenti selalu tampil Terputus. Tidak ada perubahan APK, cukup update server.
