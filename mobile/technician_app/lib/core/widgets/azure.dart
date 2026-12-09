@@ -23,7 +23,7 @@ class StatCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => ColoredStatCard(label: label, value: value, icon: icon, tone: _statTone(tone), onTap: onTap);
+  Widget build(BuildContext context) => ColoredStatCard(label: label, value: value, icon: icon, tone: _statTone(tone), onTap: onTap, compact: true);
 }
 
 /// Lencana status berwarna dari nilai status backend.

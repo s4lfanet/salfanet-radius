@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (11)
+
+- Beranda Teknisi: kartu ringkasan memakai tata letak mendatar yang jauh lebih pendek (ikon di kiri, angka dan label di kanan) dan jarak antar bagian dirapatkan, sehingga Aksi cepat terlihat di layar pertama tanpa scroll. Hanya tampilan.
+
+---
+
 ## 9 Des 2026 (10)
 
 - Beranda Teknisi: kartu ringkasan dibuat lebih pendek sehingga tombol Aksi cepat langsung terlihat tanpa scroll. Hanya ukuran tampilan.
