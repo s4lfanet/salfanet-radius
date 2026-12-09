@@ -6,17 +6,14 @@ import { join } from 'path';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
-import { decryptSecret, encryptSecret } from '@/server/services/ai/crypto';
 import {
-  APK_RELEASES, githubRepo, isValidRepo, readSelfBuildConfig, writeSelfBuildConfig, type ApkTarget,
+  APK_RELEASES, type ApkTarget,
 } from '@/server/services/apk-release.service';
 
 /**
- * "Build sendiri": every installation can build the native Flutter apps itself,
- * with the API URL fixed to this server's own address.
- *  - on this server (Flutter + Android SDK installed under BASE), or
- *  - in the owner's own GitHub fork, through the unchanged "Build Native APKs"
- *    workflow, which already takes the API URL as its server_url input.
+ * "Build sendiri": every installation builds the native Flutter apps on its own
+ * server, with the API URL fixed to that server's address. Missing tools (JDK,
+ * Flutter, Android SDK) are installed under BASE automatically before the build.
  * The API URL is never taken from the client: lockedApiUrl() is the only source.
  */
 
@@ -69,8 +66,9 @@ function androidSdk(): string | undefined {
 }
 
 function javaMajor(): number | null {
+  const bin = existsSync(join(BASE, 'jdk/bin/java')) ? join(BASE, 'jdk/bin/java') : 'java';
   try {
-    const out = execFileSync('java', ['-version'], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 5000 });
+    const out = execFileSync(bin, ['-version'], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 5000 });
     return parseInt(/version "(\d+)/.exec(out)?.[1] ?? '', 10) || null;
   } catch (e) {
     const err = (e as { stderr?: Buffer | string }).stderr?.toString() ?? '';
@@ -124,7 +122,7 @@ export function preflight(): Preflight {
 
 // ── job (one at a time) ────────────────────────────────────────────────────
 
-export type JobKind = 'prepare' | 'build';
+export type JobKind = 'build';
 export interface JobState {
   kind: JobKind;
   role?: ApkTarget;
@@ -206,49 +204,54 @@ BASE="$SELFBUILD_BASE"
 SRC="$BASE/src"
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 
-if [ "$JOB_KIND" = prepare ]; then
-  log "Menyiapkan alat build di $BASE"
+ensure_tools() {
   mkdir -p "$BASE"
-  if ! command -v java >/dev/null 2>&1 || ! java -version 2>&1 | grep -q 'version "\(17\|2[0-9]\)'; then
+  if ! command -v git >/dev/null 2>&1 || ! command -v unzip >/dev/null 2>&1 || ! command -v curl >/dev/null 2>&1; then
     if [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null 2>&1; then
-      log "Memasang JDK 17"; apt-get update -qq && apt-get install -y -qq openjdk-17-jdk-headless unzip git curl xz-utils zip || exit 1
+      log "Memasang git, curl, unzip"; apt-get update -qq && apt-get install -y -qq git curl unzip xz-utils zip || return 1
     else
-      log "JDK 17 belum ada dan tidak bisa dipasang otomatis (butuh root + apt). Pasang manual: openjdk-17-jdk-headless"; exit 1
+      log "git/curl/unzip belum ada dan tidak bisa dipasang otomatis (butuh root + apt)"; return 1
     fi
   fi
-  if [ ! -x "$BASE/flutter/bin/flutter" ]; then
+  if [ -x "$BASE/jdk/bin/java" ]; then
+    export JAVA_HOME="$BASE/jdk"; export PATH="$JAVA_HOME/bin:$PATH"
+  elif ! command -v java >/dev/null 2>&1 || ! java -version 2>&1 | grep -q 'version "\(17\|2[0-9]\)'; then
+    ARCH=x64; [ "$(uname -m)" = aarch64 ] && ARCH=aarch64
+    log "Mengunduh JDK 17 (Temurin) ke $BASE/jdk"
+    mkdir -p "$BASE/jdk" && curl -fsSL -o "$BASE/jdk.tar.gz" "https://api.adoptium.net/v3/binary/latest/17/ga/linux/$ARCH/jdk/hotspot/normal/eclipse" \
+      && tar -xzf "$BASE/jdk.tar.gz" -C "$BASE/jdk" --strip-components=1 && rm -f "$BASE/jdk.tar.gz" || { rm -rf "$BASE/jdk" "$BASE/jdk.tar.gz"; return 1; }
+    export JAVA_HOME="$BASE/jdk"; export PATH="$JAVA_HOME/bin:$PATH"
+  fi
+  if [ ! -x "$BASE/flutter/bin/flutter" ] && ! command -v flutter >/dev/null 2>&1 && [ ! -x /opt/flutter/bin/flutter ]; then
     log "Mengunduh Flutter $FLUTTER_VERSION"
-    git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$BASE/flutter" || exit 1
+    git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$BASE/flutter" || return 1
   fi
-  if [ ! -x "$BASE/android-sdk/cmdline-tools/latest/bin/sdkmanager" ]; then
+  if [ -z "@{ANDROID_HOME_OVERRIDE:-}" ] && [ ! -x "$BASE/android-sdk/cmdline-tools/latest/bin/sdkmanager" ]; then
     log "Mengunduh Android command-line tools"
-    mkdir -p "$BASE/android-sdk/cmdline-tools" && cd "$BASE" || exit 1
-    curl -fsSL -o cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip || exit 1
-    unzip -q -o cmdtools.zip -d "$BASE/android-sdk/cmdline-tools" && mv "$BASE/android-sdk/cmdline-tools/cmdline-tools" "$BASE/android-sdk/cmdline-tools/latest" && rm -f cmdtools.zip || exit 1
+    mkdir -p "$BASE/android-sdk/cmdline-tools"
+    curl -fsSL -o "$BASE/cmdtools.zip" https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip || return 1
+    unzip -q -o "$BASE/cmdtools.zip" -d "$BASE/android-sdk/cmdline-tools" && mv "$BASE/android-sdk/cmdline-tools/cmdline-tools" "$BASE/android-sdk/cmdline-tools/latest" && rm -f "$BASE/cmdtools.zip" || return 1
+    export ANDROID_HOME="$BASE/android-sdk"
+    yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1
+    "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" || return 1
   fi
-  export ANDROID_HOME="$BASE/android-sdk"
-  yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1
-  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" || exit 1
-  "$BASE/flutter/bin/flutter" config --android-sdk "$ANDROID_HOME" --no-analytics >/dev/null 2>&1
-  log "Alat build siap"
-  exit 0
-fi
+}
+
+log "Memeriksa alat build"
+ensure_tools || { log "Penyiapan alat build gagal"; exit 1; }
 
 FLUTTER="$BASE/flutter/bin/flutter"; [ -x "$FLUTTER" ] || FLUTTER="$(command -v flutter || echo /opt/flutter/bin/flutter)"
 export ANDROID_HOME="@{ANDROID_HOME_OVERRIDE:-$BASE/android-sdk}"
+"$FLUTTER" config --android-sdk "$ANDROID_HOME" --no-analytics >/dev/null 2>&1
 export GRADLE_USER_HOME="$BASE/gradle-home"
 export PUB_CACHE="$BASE/pub-cache"
 APP="mobile/@{ROLE}_app"
 
-GIT_AUTH=()
-if [ -n "@{GIT_TOKEN:-}" ]; then
-  GIT_AUTH=(-c "http.extraHeader=Authorization: Basic $(printf 'x-access-token:%s' "$GIT_TOKEN" | base64 -w0)")
-fi
 log "Mengambil kode sumber dari github.com/$REPO"
 if [ -d "$SRC/.git" ]; then
-  git "@{GIT_AUTH[@]}" -C "$SRC" fetch --depth 1 origin "$REF" && git -C "$SRC" reset --hard FETCH_HEAD || exit 1
+  git -C "$SRC" fetch --depth 1 origin "$REF" && git -C "$SRC" reset --hard FETCH_HEAD || exit 1
 else
-  rm -rf "$SRC"; git "@{GIT_AUTH[@]}" clone --depth 1 -b "$REF" "https://github.com/$REPO.git" "$SRC" || exit 1
+  rm -rf "$SRC"; git clone --depth 1 -b "$REF" "https://github.com/$REPO.git" "$SRC" || exit 1
 fi
 cd "$SRC/$APP" || { log "Folder $APP tidak ada di repo"; exit 1; }
 
@@ -287,18 +290,11 @@ function startJob(kind: JobKind, env: Record<string, string>, extra: Partial<Job
   const child = spawn('bash', ['-c', `nice -n 15 bash "${SCRIPT}" >> "${LOG}" 2>&1; echo $? > "${EXIT}"`], {
     detached: true,
     stdio: 'ignore',
-    env: { NODE_ENV: 'production', PATH: process.env.PATH ?? '/usr/local/bin:/usr/bin:/bin', HOME: process.env.HOME ?? '/root', SELFBUILD_BASE: BASE, FLUTTER_VERSION, JOB_KIND: kind, ...env },
+    env: { NODE_ENV: 'production', PATH: process.env.PATH ?? '/usr/local/bin:/usr/bin:/bin', HOME: process.env.HOME ?? '/root', SELFBUILD_BASE: BASE, FLUTTER_VERSION, ...env },
   });
   child.unref();
   writeFileSync(JOB, JSON.stringify({ ...job, pid: child.pid }));
   return job;
-}
-
-/** Start installing Flutter and the Android SDK under BASE. */
-export function startPrepare(): { ok: true; job: JobState } | { ok: false; error: string } {
-  const running = readJob();
-  if (running?.status === 'running') return { ok: false, error: 'Masih ada proses yang berjalan.' };
-  return { ok: true, job: startJob('prepare', {}, {}) };
 }
 
 /** Start building one app on this server; the API URL is always this server's own. */
@@ -308,120 +304,19 @@ export async function startServerBuild(role: string): Promise<{ ok: true; job: J
   if (running?.status === 'running') return { ok: false, error: 'Masih ada proses yang berjalan. Tunggu sampai selesai.' };
   const url = await lockedApiUrl();
   if (!url) return { ok: false, error: 'URL server belum terdeteksi. Isi Base URL di Pengaturan Perusahaan atau NEXTAUTH_URL.' };
-  if (!preflight().ready) return { ok: false, error: 'Alat build belum lengkap. Jalankan "Siapkan alat build" dulu.' };
-  const config = readSelfBuildConfig();
-  const repo = config.repo || githubRepo() || DEFAULT_REPO;
-  const token = config.tokenEnc ? decryptSecret(config.tokenEnc) : '';
   return {
     ok: true,
     job: startJob('build', {
-      ROLE: role, API_URL: url, REPO: repo, REF: 'master', GIT_TOKEN: token,
+      ROLE: role, API_URL: url, REPO: DEFAULT_REPO, REF: 'master',
       ...(process.env.ANDROID_HOME && !existsSync(join(BASE, 'android-sdk')) ? { ANDROID_HOME_OVERRIDE: process.env.ANDROID_HOME } : {}),
     }, { role: role as ApkTarget, url }),
   };
 }
 
 export async function selfBuildState() {
-  const config = readSelfBuildConfig();
   return {
     lockedUrl: await lockedApiUrl(),
-    defaultRepo: DEFAULT_REPO,
-    repo: config.repo ?? '',
-    hasToken: !!config.tokenEnc,
     flutterVersion: FLUTTER_VERSION,
     server: { preflight: preflight(), job: readJob(), log: logTail(), built: builtApks() },
   };
-}
-
-export function saveConfig(input: { repo?: string; token?: string; clear?: boolean }): string | null {
-  if (input.clear) {
-    writeSelfBuildConfig({});
-    return null;
-  }
-  const current = readSelfBuildConfig();
-  const repo = (input.repo ?? current.repo ?? '').trim();
-  if (repo && !isValidRepo(repo)) return 'Repo harus berformat pemilik/nama, misalnya budi/salfanet-radius.';
-  const token = input.token?.trim();
-  if (token && !/^[A-Za-z0-9_]{20,255}$/.test(token)) return 'Token GitHub tidak valid.';
-  writeSelfBuildConfig({ repo: repo || undefined, tokenEnc: token ? encryptSecret(token) : current.tokenEnc });
-  return null;
-}
-
-// ── GitHub fork ────────────────────────────────────────────────────────────
-
-const WORKFLOW_FILE = 'build-apk.yml';
-
-async function gh(path: string, init?: RequestInit): Promise<Response> {
-  const token = decryptSecret(readSelfBuildConfig().tokenEnc);
-  return fetch(`https://api.github.com${path}`, {
-    ...init,
-    cache: 'no-store',
-    signal: AbortSignal.timeout(10_000),
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'salfanet-radius',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-    },
-  });
-}
-
-export interface ForkRun {
-  id: number;
-  status: string;
-  conclusion: string | null;
-  url: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-function forkRepoOrError(): { repo: string } | { error: string } {
-  const { repo, tokenEnc } = readSelfBuildConfig();
-  if (!repo) return { error: 'Isi repo fork GitHub dulu.' };
-  if (!tokenEnc) return { error: 'Isi token GitHub dulu (izin Actions + Contents: write).' };
-  return { repo };
-}
-
-export async function forkStatus(): Promise<{ ok: true; run: ForkRun | null; defaultBranch: string } | { ok: false; error: string }> {
-  const target = forkRepoOrError();
-  if ('error' in target) return { ok: false, error: target.error };
-  try {
-    const repoRes = await gh(`/repos/${target.repo}`);
-    if (repoRes.status === 404 || repoRes.status === 401) return { ok: false, error: 'Repo tidak ditemukan atau token tidak punya akses.' };
-    if (!repoRes.ok) return { ok: false, error: `GitHub menjawab ${repoRes.status}.` };
-    const defaultBranch = ((await repoRes.json()) as { default_branch?: string }).default_branch || 'master';
-    const runsRes = await gh(`/repos/${target.repo}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=1`);
-    if (runsRes.status === 404) return { ok: false, error: `Workflow ${WORKFLOW_FILE} belum ada di fork. Sinkronkan fork dengan repo asli dan aktifkan tab Actions.` };
-    if (!runsRes.ok) return { ok: false, error: `GitHub menjawab ${runsRes.status}.` };
-    const runs = ((await runsRes.json()) as { workflow_runs?: { id: number; status: string; conclusion: string | null; html_url: string; created_at: string; updated_at: string }[] }).workflow_runs ?? [];
-    const r = runs[0];
-    return { ok: true, defaultBranch, run: r ? { id: r.id, status: r.status, conclusion: r.conclusion, url: r.html_url, createdAt: r.created_at, updatedAt: r.updated_at } : null };
-  } catch {
-    return { ok: false, error: 'GitHub tidak bisa dihubungi dari server ini.' };
-  }
-}
-
-/** Run the fork's unchanged "Build Native APKs" workflow, with this server's URL as server_url. */
-export async function forkDispatch(): Promise<{ ok: true } | { ok: false; error: string }> {
-  const target = forkRepoOrError();
-  if ('error' in target) return { ok: false, error: target.error };
-  const url = await lockedApiUrl();
-  if (!url) return { ok: false, error: 'URL server belum terdeteksi. Isi Base URL di Pengaturan Perusahaan atau NEXTAUTH_URL.' };
-  const status = await forkStatus();
-  if (!status.ok) return status;
-  if (status.run && status.run.status !== 'completed') return { ok: false, error: 'Build di GitHub fork masih berjalan.' };
-  try {
-    const res = await gh(`/repos/${target.repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
-      method: 'POST',
-      body: JSON.stringify({ ref: status.defaultBranch, inputs: { server_url: url, release: 'true' } }),
-    });
-    if (res.status === 204) return { ok: true };
-    if (res.status === 403 || res.status === 401) return { ok: false, error: 'Token ditolak. Beri izin Actions: write dan Contents: write.' };
-    if (res.status === 404) return { ok: false, error: 'Workflow tidak ditemukan. Aktifkan tab Actions di fork dan pastikan fork berisi workflow terbaru.' };
-    if (res.status === 422) return { ok: false, error: 'GitHub menolak permintaan (workflow di fork belum mendukung server_url). Sinkronkan fork dengan repo asli.' };
-    return { ok: false, error: `GitHub menjawab ${res.status}.` };
-  } catch {
-    return { ok: false, error: 'GitHub tidak bisa dihubungi dari server ini.' };
-  }
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Download, ExternalLink, Hammer, Lock, RefreshCw, XCircle } from 'lucide-react';
+import { CheckCircle2, Download, Hammer, Lock, RefreshCw, XCircle } from 'lucide-react';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery } from '@/lib/api/hooks';
 import { showError, showSuccess } from '@/lib/sweetalert';
@@ -17,23 +17,13 @@ const APPS = [
 interface State {
   success: boolean;
   lockedUrl: string;
-  defaultRepo: string;
-  repo: string;
-  hasToken: boolean;
   flutterVersion: string;
   server: {
     preflight: { ready: boolean; flutter: boolean; androidSdk: boolean; java17: boolean; git: boolean; freeDiskGb: number | null; ramGb: number; warnings: string[] };
-    job: { kind: 'prepare' | 'build'; role?: string; startedAt: string; finishedAt?: string; status: 'running' | 'done' | 'failed' } | null;
+    job: { kind: 'build'; role?: string; startedAt: string; finishedAt?: string; status: 'running' | 'done' | 'failed' } | null;
     log: string;
     built: { role: string; version?: string; builtAt: string; files: { abi: string; size: number }[] }[];
   };
-}
-
-interface ForkRun {
-  status: string;
-  conclusion: string | null;
-  url: string;
-  createdAt: string;
 }
 
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
@@ -48,16 +38,9 @@ function Check({ ok, label }: { ok: boolean; label: string }) {
 }
 
 export default function SelfBuildPanel() {
-  const [mode, setMode] = useState<'server' | 'github'>('server');
   const [busy, setBusy] = useState(false);
-  const [repo, setRepo] = useState<string | null>(null);
-  const [token, setToken] = useState('');
   const [polling, setPolling] = useState(false);
   const query = useApiQuery<State>('/api/admin/apk/selfbuild', { refetchInterval: polling ? 4000 : false });
-  const forkQuery = useApiQuery<{ success: boolean; run: ForkRun | null }>('/api/admin/apk/selfbuild/fork', {
-    enabled: mode === 'github' && !!query.data?.repo && !!query.data?.hasToken,
-    refetchInterval: 15000,
-  });
   const state = query.data;
   const pre = state?.server.preflight;
   const job = state?.server.job;
@@ -70,14 +53,12 @@ export default function SelfBuildPanel() {
       await fn();
       if (ok) showSuccess(ok);
       await query.refetch();
-      if (mode === 'github') await forkQuery.refetch();
     } catch (e) {
       showError(e instanceof Error ? e.message : 'Gagal menjalankan perintah.');
     } finally {
       setBusy(false);
     }
   };
-  const post = (path: string, body?: object) => apiAdmin(path, { method: 'POST', body: body ? JSON.stringify(body) : undefined });
 
   if (!state) {
     return (
@@ -87,15 +68,14 @@ export default function SelfBuildPanel() {
     );
   }
 
-  const run = forkQuery.data?.run;
   return (
     <div className="rounded-xl border border-slate-700/50 bg-slate-900/60 p-4 space-y-3">
       <div className="flex items-center gap-2 text-slate-300 text-xs font-semibold">
         <Hammer className="w-3.5 h-3.5 text-cyan-400" /> Build Aplikasi Native Sendiri
       </div>
       <p className="text-[11px] text-slate-400">
-        Bangun aplikasi Flutter (admin, pelanggan, kolektor, agen, teknisi) untuk server Anda sendiri. Alamat API terkunci ke
-        server ini dan tidak bisa diubah di sini. Build GitHub utama tidak terpengaruh.
+        Bangun aplikasi Flutter (admin, pelanggan, kolektor, agen, teknisi) langsung di server ini. Alamat API terkunci ke
+        server ini dan tidak bisa diubah.
       </p>
 
       <label className="block">
@@ -103,16 +83,7 @@ export default function SelfBuildPanel() {
         <input readOnly disabled value={state.lockedUrl || 'Belum terdeteksi: isi Base URL di Pengaturan Perusahaan'} className="w-full rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-mono text-slate-300 disabled:opacity-80" />
       </label>
 
-      <div className="flex rounded-lg border border-slate-600 p-0.5 w-fit" role="group" aria-label="Cara build">
-        {([['server', 'Di server ini'], ['github', 'Di GitHub saya']] as const).map(([key, label]) => (
-          <button key={key} type="button" aria-pressed={mode === key} onClick={() => setMode(key)}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium ${mode === key ? 'bg-cyan-600 text-white' : 'text-slate-300 hover:text-white'}`}>
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {mode === 'server' && pre && (
+      {pre && (
         <div className="space-y-3">
           <ul className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             <Check ok={pre.flutter} label={`Flutter ${state.flutterVersion}`} />
@@ -122,24 +93,18 @@ export default function SelfBuildPanel() {
           </ul>
           <p className="text-[11px] text-slate-400">Disk kosong {pre.freeDiskGb ?? '?'} GB, RAM {pre.ramGb} GB. Satu build memakai sekitar 3-4 GB RAM dan 10-25 menit; jalan berprioritas rendah, satu per satu.</p>
           {pre.warnings.map((w) => <p key={w} className="text-[11px] text-amber-400">{w}</p>)}
-          {!pre.ready ? (
-            <button disabled={busy || running} onClick={() => call(() => post('/api/admin/apk/selfbuild/server', { action: 'prepare' }), 'Penyiapan alat build dimulai.')}
-              className="px-3 py-2 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white disabled:opacity-50">
-              Siapkan alat build (unduh ±1-2 GB)
-            </button>
-          ) : (
-            <div className="flex flex-wrap gap-2">
-              {APPS.map(([key, label]) => (
-                <button key={key} disabled={busy || running || !state.lockedUrl} onClick={() => call(() => post('/api/admin/apk/selfbuild/server', { action: 'build', role: key }), `Build ${label} dimulai.`)}
-                  className="px-3 py-2 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white disabled:opacity-50">
-                  Build {label}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="flex flex-wrap gap-2">
+            {APPS.map(([key, label]) => (
+              <button key={key} disabled={busy || running || !state.lockedUrl} onClick={() => call(() => apiAdmin('/api/admin/apk/selfbuild/server', { method: 'POST', body: JSON.stringify({ role: key }) }), `Build ${label} dimulai.`)}
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white disabled:opacity-50">
+                Build {label}
+              </button>
+            ))}
+          </div>
+          {!pre.ready && <p className="text-[11px] text-slate-400">Alat yang belum ada (JDK, Flutter, Android SDK) diunduh otomatis ke server pada build pertama, sekitar 1-2 GB dan beberapa menit tambahan.</p>}
           {job && (
             <p className="text-[11px] text-slate-300">
-              {job.kind === 'prepare' ? 'Penyiapan alat' : `Build ${job.role}`}: {job.status === 'running' ? 'berjalan…' : job.status === 'done' ? 'selesai' : 'gagal'}
+              Build {job.role}: {job.status === 'running' ? 'berjalan…' : job.status === 'done' ? 'selesai' : 'gagal'}
             </p>
           )}
           {state.server.log && job && job.status !== 'done' && (
@@ -163,35 +128,6 @@ export default function SelfBuildPanel() {
         </div>
       )}
 
-      {mode === 'github' && (
-        <div className="space-y-3">
-          <p className="text-[11px] text-slate-400">
-            Fork <span className="font-mono">{state.defaultRepo}</span> ke akun GitHub Anda, aktifkan tab Actions, lalu isi data di bawah. Tombol Build menjalankan workflow
-            “Build Native APKs” di fork Anda dengan alamat API server ini. Hasilnya muncul di rilis <span className="font-mono">apk-latest</span> milik fork dan menjadi sumber
-            pembaruan aplikasi bila sumbernya GitHub. Agar APK bisa saling menimpa, tambahkan secrets <span className="font-mono">ANDROID_KEYSTORE_BASE64</span>, <span className="font-mono">KEYSTORE_PASSWORD</span>, <span className="font-mono">KEY_ALIAS</span>, <span className="font-mono">KEY_PASSWORD</span> di fork.
-          </p>
-          <div className="grid sm:grid-cols-2 gap-2">
-            <input value={repo ?? state.repo} onChange={(e) => setRepo(e.target.value)} placeholder="pemilik/salfanet-radius" aria-label="Repo fork GitHub" className="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs text-white" />
-            <input type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder={state.hasToken ? 'Token tersimpan (isi untuk mengganti)' : 'Token GitHub (Actions + Contents: write)'} aria-label="Token GitHub" autoComplete="off" className="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs text-white" />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button disabled={busy} onClick={() => call(async () => { await apiAdmin('/api/admin/apk/selfbuild', { method: 'PUT', body: JSON.stringify({ repo: repo ?? state.repo, token }) }); setToken(''); setRepo(null); }, 'Pengaturan fork disimpan.')}
-              className="px-3 py-2 rounded-lg text-xs font-medium border border-slate-600 text-slate-200 hover:text-white disabled:opacity-50">Simpan</button>
-            <button disabled={busy || !state.repo || !state.hasToken || !state.lockedUrl} onClick={() => call(() => post('/api/admin/apk/selfbuild/fork'), 'Build di GitHub fork dimulai.')}
-              className="px-3 py-2 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white disabled:opacity-50">Build di GitHub saya</button>
-            {(state.repo || state.hasToken) && (
-              <button disabled={busy} onClick={() => call(async () => { await apiAdmin('/api/admin/apk/selfbuild', { method: 'PUT', body: JSON.stringify({ clear: true }) }); setRepo(null); }, 'Fork dihapus; pembaruan kembali ke repo bawaan.')}
-                className="px-3 py-2 rounded-lg text-xs font-medium text-red-400 hover:text-red-300 disabled:opacity-50">Hapus pengaturan</button>
-            )}
-          </div>
-          {forkQuery.error && <p className="text-[11px] text-red-400">{forkQuery.error instanceof Error ? forkQuery.error.message : 'Gagal memeriksa fork.'}</p>}
-          {run && (
-            <a href={run.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[11px] text-cyan-400 hover:text-cyan-300">
-              <ExternalLink className="w-3 h-3" /> Build terakhir: {run.status === 'completed' ? (run.conclusion === 'success' ? 'berhasil' : `gagal (${run.conclusion})`) : 'berjalan…'}
-            </a>
-          )}
-        </div>
-      )}
     </div>
   );
 }
