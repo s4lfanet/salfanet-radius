@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (12)
+
+- Halaman Download APK: bagian baru "Build Aplikasi Native Sendiri". Super Admin bisa membangun aplikasi Flutter untuk servernya sendiri, di server itu atau lewat fork GitHub miliknya. Alamat API terkunci ke URL server dan tidak bisa diubah dari halaman. Workflow build GitHub utama tidak diubah.
+
+---
+
 ## 9 Des 2026 (11)
 
 - Beranda Teknisi: kartu ringkasan memakai tata letak mendatar yang jauh lebih pendek (ikon di kiri, angka dan label di kanan) dan jarak antar bagian dirapatkan, sehingga Aksi cepat terlihat di layar pertama tanpa scroll. Hanya tampilan.

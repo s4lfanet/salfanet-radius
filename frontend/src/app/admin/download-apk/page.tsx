@@ -11,6 +11,7 @@ import { apiAdmin, buildUrl } from '@/lib/api';
 import { showError } from '@/lib/sweetalert';
 import { useApiQuery } from '@/lib/api/hooks';
 import { formatWIB } from '@/lib/timezone';
+import SelfBuildPanel from './SelfBuildPanel';
 
 // ─── types ────────────────────────────────────────────────────────────────────
 
@@ -890,6 +891,8 @@ export default function DownloadApkPage() {
           </div>
         </div>
       </div>
+
+      <SelfBuildPanel />
 
       {/* Fallback: ZIP download */}
       <details className="rounded-xl border border-slate-700/40 bg-slate-900/30 overflow-hidden group">
