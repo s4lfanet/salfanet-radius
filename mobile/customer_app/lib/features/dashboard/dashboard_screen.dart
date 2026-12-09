@@ -144,7 +144,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(width: 4),
         ],
       ),
-      body: RefreshIndicator(
+      body: PremiumBackdrop(child: RefreshIndicator(
         onRefresh: _refresh,
         child: customer == null
             ? const ScrollableCenter(
@@ -198,7 +198,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
               ),
-      ),
+      )),
     );
   }
 }

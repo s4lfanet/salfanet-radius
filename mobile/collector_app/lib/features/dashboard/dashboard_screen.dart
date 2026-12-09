@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone, PremiumBackdrop;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -129,7 +129,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         emptyIcon: Icons.dashboard_outlined,
         emptyMessage: '',
         onRetry: _load,
-        child: RefreshIndicator(
+        child: PremiumBackdrop(child: RefreshIndicator(
           onRefresh: _load,
           child: ResponsiveContainer(
             child: ListView(
@@ -300,7 +300,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }

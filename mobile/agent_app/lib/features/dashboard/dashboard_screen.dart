@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext, PremiumBackdrop;
 
 import '../../core/api/api_client.dart';
 import '../../core/branding/company_brand.dart';
@@ -204,7 +204,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         emptyIcon: Icons.dashboard_outlined,
         emptyMessage: '',
         onRetry: _load,
-        child: RefreshIndicator(
+        child: PremiumBackdrop(child: RefreshIndicator(
           onRefresh: _load,
           child: ResponsiveContainer(
             child: ListView(
@@ -284,7 +284,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }
