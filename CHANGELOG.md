@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (7)
+
+- Redesain Premium Colorful, tahap 6 (layar daftar, detail, form, menu Lainnya): ubin ikon di semua baris daftar, menu, dan detail kini berupa ubin solid bergradien dengan bayangan berwarna (ikon otomatis terang/gelap agar kontras), sesuai pratinjau desain. Hanya tampilan; data dan izin tidak berubah.
+
+---
+
 ## 9 Des 2026 (6)
 
 - Redesain Premium Colorful, perbaikan agar perubahan benar-benar terlihat: latar halaman beranda kini berwarna (wash gradien warna role) di kelima app, kartu Total Pelanggan admin menjadi HeroCard gradien dengan tiga chip statistik, ikon Aksi Cepat berupa ubin solid bergradien dengan bayangan berwarna, dan kartu statistik berbingkai serta bergradien. Kartu Paket Aktif pelanggan menjadi hero gradien penuh dan dashboard kolektor mendapat HeroCard total terkumpul, mengikuti pratinjau desain. Hanya tampilan; data dan izin tidak berubah.
