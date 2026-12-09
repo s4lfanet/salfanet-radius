@@ -199,43 +199,8 @@ export function saveApkRelease(target: ApkTarget, bytes: Buffer, uploadedBy?: st
 export type ApkSource = 'upload' | 'github';
 
 const SOURCE_PATH = join(DATA_DIR, 'source.json');
-const DEFAULT_GITHUB_REPO = process.env.APK_GITHUB_REPO || 's4lfanet/salfanet-radius';
-const SELFBUILD_PATH = join(DATA_DIR, 'selfbuild.json');
-const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-
-/** Settings of "Build sendiri": the user's own fork and its encrypted token. */
-export interface SelfBuildConfig {
-  repo?: string;
-  tokenEnc?: string;
-}
-
-export function readSelfBuildConfig(): SelfBuildConfig {
-  try {
-    const json = JSON.parse(readFileSync(SELFBUILD_PATH, 'utf-8')) as SelfBuildConfig;
-    return { repo: json.repo && REPO_PATTERN.test(json.repo) ? json.repo : undefined, tokenEnc: json.tokenEnc };
-  } catch {
-    return {};
-  }
-}
-
-export function writeSelfBuildConfig(config: SelfBuildConfig) {
-  mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(SELFBUILD_PATH, JSON.stringify(config), { mode: 0o600 });
-  githubCache.clear();
-}
-
-export function isValidRepo(repo: string): boolean {
-  return REPO_PATTERN.test(repo);
-}
-
-/** The repository the GitHub update source reads: the user's fork when set, else the default. */
-export function githubRepo(): string {
-  return readSelfBuildConfig().repo || DEFAULT_GITHUB_REPO;
-}
-
-function githubBase(): string {
-  return `https://github.com/${githubRepo()}/releases/download/apk-latest`;
-}
+const GITHUB_REPO = process.env.APK_GITHUB_REPO || 's4lfanet/salfanet-radius';
+const GITHUB_BASE = `https://github.com/${GITHUB_REPO}/releases/download/apk-latest`;
 const GITHUB_ASSET = /^salfanet-[a-z]+-[a-z0-9_-]+\.apk$/;
 const GITHUB_CACHE_MS = 10 * 60 * 1000;
 
@@ -265,7 +230,7 @@ async function githubManifest(target: ApkTarget): Promise<GithubManifest | null>
   if (hit && Date.now() - hit.at < GITHUB_CACHE_MS) return hit.manifest;
   let manifest: GithubManifest | null = null;
   try {
-    const res = await fetch(`${githubBase()}/salfanet-${target}-manifest.json`, { signal: AbortSignal.timeout(8000), cache: 'no-store' });
+    const res = await fetch(`${GITHUB_BASE}/salfanet-${target}-manifest.json`, { signal: AbortSignal.timeout(8000), cache: 'no-store' });
     if (res.ok) {
       const json = (await res.json()) as GithubManifest;
       if (json && typeof json.versionName === 'string' && json.files && typeof json.files === 'object') manifest = json;
@@ -291,7 +256,7 @@ export async function githubReleaseInfo(target: ApkTarget, abi?: string | null):
     available: true,
     size: file.size,
     updatedAt: manifest.builtAt,
-    url: `${githubBase()}/${file.name}`,
+    url: `${GITHUB_BASE}/${file.name}`,
     versionCode: file.versionCode,
     versionName: manifest.versionName,
     note: 'Dari GitHub',

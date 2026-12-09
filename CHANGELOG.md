@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (13)
+
+- Download APK: opsi build lewat GitHub dihapus dari web admin (build GitHub hanya dari sisi developer). Build sendiri di server kini memasang JDK 17, Flutter, dan Android SDK otomatis pada build pertama, tanpa langkah manual dan tanpa perlu root untuk JDK.
+
+---
+
 ## 9 Des 2026 (12)
 
 - Halaman Download APK: bagian baru "Build Aplikasi Native Sendiri". Super Admin bisa membangun aplikasi Flutter untuk servernya sendiri, di server itu atau lewat fork GitHub miliknya. Alamat API terkunci ke URL server dan tidak bisa diubah dari halaman. Workflow build GitHub utama tidak diubah.
