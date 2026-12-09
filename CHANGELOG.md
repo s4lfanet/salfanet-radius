@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (8)
+
+- Banner promo di beranda aplikasi Agen dan Pelanggan dipindah ke bagian paling atas (di bawah sapaan) sehingga langsung terlihat tanpa scroll. Hanya urutan tampilan; banner tetap tersembunyi bila belum ada.
+
+---
+
 ## 9 Des 2026 (7)
 
 - Redesain Premium Colorful, tahap 6 (layar daftar, detail, form, menu Lainnya): ubin ikon di semua baris daftar, menu, dan detail kini berupa ubin solid bergradien dengan bayangan berwarna (ikon otomatis terang/gelap agar kontras), sesuai pratinjau desain. Hanya tampilan; data dan izin tidak berubah.

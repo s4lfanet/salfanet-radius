@@ -219,7 +219,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text('Kelola voucher, transaksi, dan saldo Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                const SizedBox(height: Gap.md),
+                const SizedBox(height: Gap.sm),
+                const PromoCarousel(),
+                const SizedBox(height: Gap.xs),
                 _hero(context, agent, stats),
                 const SizedBox(height: Gap.md),
                 const SectionHeader('Aksi Cepat'),
@@ -252,7 +254,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       onTap: () => open?.call(1),
                     ),
                 ],
-                const PromoCarousel(),
                 const SizedBox(height: Gap.lg),
                 const SectionHeader('Deposit terakhir'),
                 if (deposits.isEmpty)
