@@ -95,6 +95,9 @@ let isConnecting = false; // Guard against duplicate connections
 let reconnectTimer = null;
 let connectStartedAt = 0;
 let lastError = null; // alasan koneksi terakhir gagal, ditampilkan di panel
+let usedSavedSession = false; // koneksi saat ini memakai sesi tersimpan (jangan dibuang hanya karena lambat)
+let shuttingDown = false;
+let pendingSave = Promise.resolve();
 // Setelah update server sering lambat; jangan buang sesi tersimpan hanya karena koneksi belum terbuka 30 detik.
 const CONNECT_STALL_MS = 120000;
 
@@ -137,7 +140,41 @@ async function resolveWaVersion() {
   return { version: MIN_WA_VERSION, source: 'batas bawah bawaan layanan' };
 }
 
+// ─── Cadangan kredensial ─────────────────────────────────────────────────────
+// creds.json ditulis Baileys tanpa penulisan atomik. Bila proses dimatikan (restart PM2 setelah
+// update) tepat saat menulis, berkas rusak, Baileys menganggap perangkat baru dan meminta scan QR
+// ulang. Salinan terakhir yang valid disimpan di creds.json.bak dan dipulihkan saat start.
+const CREDS_FILE = () => path.join(AUTH_DIR, 'creds.json');
+const CREDS_BAK = () => path.join(AUTH_DIR, 'creds.json.bak');
+function isValidCreds(file) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return !!(parsed && parsed.noiseKey && parsed.signedIdentityKey);
+  } catch {
+    return false;
+  }
+}
+function backupCreds() {
+  try {
+    if (isValidCreds(CREDS_FILE())) fs.copyFileSync(CREDS_FILE(), CREDS_BAK());
+  } catch (e) {
+    console.error('[WA Service] Gagal membuat cadangan kredensial:', e && e.message);
+  }
+}
+function restoreCredsIfCorrupt() {
+  try {
+    if (!fs.existsSync(CREDS_BAK())) return;
+    if (!isValidCreds(CREDS_FILE()) && isValidCreds(CREDS_BAK())) {
+      fs.copyFileSync(CREDS_BAK(), CREDS_FILE());
+      console.log('[WA Service] creds.json rusak/hilang, dipulihkan dari cadangan');
+    }
+  } catch (e) {
+    console.error('[WA Service] Gagal memulihkan kredensial:', e && e.message);
+  }
+}
+
 async function connectToWhatsApp() {
+  if (shuttingDown) return;
   // Prevent duplicate connections — only one Baileys instance at a time
   if (isConnecting) {
     console.log('[WA Service] connectToWhatsApp already in progress — skipping');
@@ -163,7 +200,13 @@ async function connectToWhatsApp() {
   connectStartedAt = Date.now();
 
   try {
-    const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
+    restoreCredsIfCorrupt();
+    const { state, saveCreds: rawSaveCreds } = await useMultiFileAuthState(AUTH_DIR);
+    usedSavedSession = !!(state.creds && state.creds.registered);
+    const saveCreds = () => {
+      pendingSave = pendingSave.then(() => rawSaveCreds()).then(backupCreds).catch((e) => console.error('[WA Service] Gagal menyimpan kredensial:', e && e.message));
+      return pendingSave;
+    };
     console.log(`[WA Service] Connecting (saved session: ${state.creds && state.creds.registered ? 'yes' : 'no'})`);
     const resolved = await resolveWaVersion();
     const version = resolved ? resolved.version : undefined;
@@ -185,6 +228,7 @@ async function connectToWhatsApp() {
     const thisSock = sock;
     sock.ev.on('connection.update', async (update) => {
       if (sock !== thisSock) return; // event dari socket lama, abaikan
+      if (shuttingDown) return; // sedang dimatikan PM2: jangan reconnect dan jangan buang sesi
       const { connection, lastDisconnect, qr } = update;
       console.log(`[WA Service] update: connection=${connection || '-'} qr=${qr ? 'yes' : 'no'} error=${lastDisconnect?.error?.message || '-'}`);
 
@@ -220,7 +264,8 @@ async function connectToWhatsApp() {
 
         if (shouldReconnect) {
           connectionStatus = 'reconnecting';
-          reconnectTimer = setTimeout(connectToWhatsApp, 5000);
+          // 440 = sesi dipakai instance lain (mis. proses lama belum lepas): beri jeda lebih lama agar tidak saling tendang.
+          reconnectTimer = setTimeout(connectToWhatsApp, code === DisconnectReason.connectionReplaced ? 20000 : 5000);
         } else {
           console.log('[WA Service] Logged out — deleting session...');
           connectionStatus = 'logged_out';
@@ -246,12 +291,16 @@ async function connectToWhatsApp() {
   }
 }
 
-// Start on launch
-connectToWhatsApp().catch(err => {
-  console.error('[WA Service] Startup error:', err);
-  isConnecting = false;
-  connectionStatus = 'error';
-});
+// Start on launch. Setelah restart PM2 beri jeda singkat agar koneksi proses lama benar-benar lepas
+// di sisi server WhatsApp; dua koneksi dengan sesi sama memicu "connection replaced".
+const STARTUP_DELAY_MS = fs.existsSync(path.join(AUTH_DIR, 'creds.json')) ? 4000 : 0;
+setTimeout(() => {
+  connectToWhatsApp().catch(err => {
+    console.error('[WA Service] Startup error:', err);
+    isConnecting = false;
+    connectionStatus = 'error';
+  });
+}, STARTUP_DELAY_MS);
 
 // ─── API Routes ──────────────────────────────────────────────────────────────
 
@@ -278,14 +327,17 @@ app.get('/qr', (_req, res) => {
   // Auto-restart if session was logged out or errored — so user just needs to click QR
   // Koneksi yang tidak kunjung menghasilkan QR atau terbuka dianggap macet; mulai ulang.
   if (isConnecting && !qrCodeImage && connectionStatus !== 'connected' && Date.now() - connectStartedAt > CONNECT_STALL_MS) {
-    console.log('[WA Service] Connection stalled — resetting and clearing saved session');
+    console.log(`[WA Service] Connection stalled — resetting${usedSavedSession ? ' (sesi tersimpan dipertahankan)' : ' and clearing saved session'}`);
     try { if (sock) sock.end(undefined); } catch { }
     sock = null;
     isConnecting = false;
     connectionStatus = 'error';
     lastError = 'Tidak ada respons dari server WhatsApp selama 45 detik (sesi lama dibuang, mencoba lagi)';
-    // Sesi tersimpan yang tidak dijawab server biasanya sudah dihapus dari HP; tanpa dibuang, QR tidak akan pernah dibuat.
-    try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch { }
+    // Hanya sesi yang belum pernah terdaftar yang dibuang. Sesi tersimpan yang lambat (server baru restart)
+    // tidak boleh dihapus; sesi yang benar-benar dicabut dari HP datang sebagai loggedOut (401).
+    if (!usedSavedSession) {
+      try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch { }
+    }
   }
 
   const needsStart =
@@ -384,14 +436,17 @@ app.post('/restart', async (req, res) => {
 });
 
 // Dimatikan PM2 saat update: tutup socket tanpa logout supaya sesi tetap sah dan berkas kredensial selesai ditulis.
-let shuttingDown = false;
 function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`[WA Service] ${signal} diterima, menutup koneksi tanpa logout`);
   if (reconnectTimer) clearTimeout(reconnectTimer);
-  try { if (sock) sock.end(undefined); } catch { }
-  setTimeout(() => process.exit(0), 1500);
+  // Tunggu penulisan kredensial yang sedang berjalan selesai sebelum keluar.
+  const done = () => { try { backupCreds(); } catch { } process.exit(0); };
+  Promise.race([pendingSave, new Promise((r) => setTimeout(r, 3000))]).then(() => {
+    try { if (sock) sock.end(undefined); } catch { }
+    setTimeout(done, 300);
+  });
 }
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
