@@ -14,7 +14,7 @@ class RoleIconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.16 : 0.10),
+        color: color.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.22 : 0.14),
         borderRadius: BorderRadius.circular(size * 0.3),
       ),
       child: Icon(icon, color: color, size: size * 0.5),

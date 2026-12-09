@@ -14,11 +14,11 @@ Dikonfirmasi 28 September 2026: rasa "profesional-tegas" — bukan datar kaku
 seperti situs layanan publik (dial 1), bukan juga ramai seperti portofolio
 agensi (dial 3). Tetap pakai warna brand biru/indigo yang sudah berjalan di
 panel admin web, tetap pakai Plus Jakarta Sans yang sama dengan customer_app,
-layar daftar dibuat seragam supaya cepat dipindai, animasi diminimalkan.
+layar daftar dibuat seragam supaya cepat dipindai, animasi dibuat hemat dan bermakna.
 
 ## Dial
 
-`ENERGY 2 / RHYTHM 2 / MOTION 1`
+`ENERGY 2 / RHYTHM 2 / MOTION 2`
 
 - **ENERGY 2** — alat kerja operasional harian, bukan brosur. Warna dan kartu
   boleh percaya diri (mengikuti identitas panel admin web), tapi tidak ada
@@ -27,9 +27,10 @@ layar daftar dibuat seragam supaya cepat dipindai, animasi diminimalkan.
   status sistem). Layar daftar (Pelanggan, Tagihan, Registrasi, Notifikasi)
   sengaja seragam antar-baris karena staf memindai puluhan-ratusan baris per
   hari; variasi di situ hanya memperlambat mata.
-- **MOTION 1** — umpan balik tekan dan transisi halaman bawaan Flutter saja.
-  Tidak ada animasi hias; staf butuh aksi selesai secepat mungkin, bukan
-  ditonton.
+- **MOTION 2** (diperbarui, Premium Colorful) — umpan balik tekan, transisi halaman,
+  dan satu animasi masuk singkat pada kartu utama dashboard (FadeSlideIn), angka yang
+  berubah bertukar halus (AnimatedValueText), dan bilah progres terisi (ProgressCard).
+  Semua mati otomatis saat reduced motion aktif. Tidak ada animasi hias berulang.
 
 ## Identitas
 
@@ -101,8 +102,8 @@ visual yang dikenali lintas kedua aplikasi.
 
 ## Yang sengaja tidak dipakai
 
-- Gradien sebagai warna latar utama (gradien brand hanya dipakai di lencana
-  login, elemen tunggal)
+- Gradien sebagai warna latar umum (gradien brand dua nada hanya untuk satu HeroCard
+  per layar dan lencana login)
 - Glassmorphism dan glow
 - Latar grid, blueprint, atau titik-titik
 - Emoji di dalam antarmuka
