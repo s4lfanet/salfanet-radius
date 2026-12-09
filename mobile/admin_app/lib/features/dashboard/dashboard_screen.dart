@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -635,38 +635,21 @@ class _QuickActions extends StatelessWidget {
   }
 }
 
+StatTone _statTone(Tone t) => switch (t) {
+      Tone.success => StatTone.success,
+      Tone.warning => StatTone.warning,
+      Tone.danger => StatTone.danger,
+      Tone.neutral => StatTone.neutral,
+      _ => StatTone.info,
+    };
+
 class _QuickButton extends StatelessWidget {
   const _QuickButton({required this.action});
   final _Quick action;
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: action.label,
-      excludeSemantics: true,
-      child: InkWell(
-        onTap: action.onTap,
-        borderRadius: BorderRadius.circular(AppTheme.radiusControl),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: Gap.sm),
-          child: Column(
-            children: [
-              RoleIconTile(icon: action.icon, color: context.tone(action.tone), size: 40),
-              const SizedBox(height: 4),
-              Text(
-                action.label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, height: 1.25),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      QuickActionTile(icon: action.icon, label: action.label, tone: _statTone(action.tone), onTap: action.onTap);
 }
 
 /// A card of rows split by hairlines, the shape every dashboard list uses.
@@ -688,8 +671,9 @@ class _RowsCard extends StatelessWidget {
   }
 }
 
-/// The single focal figure (DESIGN.md: one accent at the key moment). Solid
-/// brand fill, not a gradient — gradients are reserved for the login mark.
+/// The single focal figure: the two-tone brand HeroCard, with today's
+/// invoice/voucher figures in its footer. All values come from the same
+/// DashboardStats fields as before.
 class _RevenueHero extends StatelessWidget {
   const _RevenueHero({required this.stats, required this.onTap});
   final DashboardStats stats;
@@ -697,102 +681,44 @@ class _RevenueHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onBrand = context.colors.primary;
-    final soft = context.colors.onSurfaceVariant;
+    final fg = context.salfanetBrand.heroForeground;
     final today = stats.isCurrentMonth;
-    return Ink(
-      decoration: BoxDecoration(
-        color: Color.alphaBlend(onBrand.withValues(alpha: 0.08), context.colors.surface),
-        border: Border.all(color: onBrand.withValues(alpha: 0.22)),
-        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
+    final items = <Widget>[
+      if (today) Expanded(child: _HeroStat(label: 'Invoice hari ini', value: stats.invoiceRevenueTodayFormatted, color: fg)),
+      if (today) Expanded(child: _HeroStat(label: 'Voucher hari ini', value: stats.voucherRevenueTodayFormatted, color: fg)),
+      Expanded(child: _HeroStat(label: 'Voucher sebulan', value: stats.voucherRevenueFormatted, color: fg)),
+      if (!today) Expanded(child: _HeroStat(label: 'Invoice terbit', value: '${stats.invoiceCountMonth}', color: fg)),
+    ];
+    return FadeSlideIn(
+      child: HeroCard(
+        title: 'Pendapatan invoice ${stats.periodLabel}',
+        value: stats.invoiceRevenueFormatted,
+        caption: '${stats.invoiceCountMonth} invoice terbit · total sepanjang waktu ${stats.totalAllTimeRevenueFormatted}',
+        trailing: Icon(Icons.chevron_right_rounded, color: fg, size: 20),
+        footer: Row(crossAxisAlignment: CrossAxisAlignment.start, children: items),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.lg, Gap.lg, Gap.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Pendapatan invoice ${stats.periodLabel}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: soft, fontSize: 12.5, fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  Icon(Icons.chevron_right_rounded, color: soft, size: 20),
-                ],
-              ),
-              const SizedBox(height: Gap.xs),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  stats.invoiceRevenueFormatted,
-                  style: TextStyle(color: onBrand, fontSize: 20, fontWeight: FontWeight.w700, height: 1.15),
-                ),
-              ),
-              const SizedBox(height: Gap.md),
-              Container(height: 1, color: onBrand.withValues(alpha: 0.22)),
-              const SizedBox(height: Gap.sm),
-              Row(
-                children: [
-                  if (today)
-                    Expanded(
-                      child: _HeroStat(label: 'Invoice hari ini', value: stats.invoiceRevenueTodayFormatted),
-                    ),
-                  if (today) const SizedBox(width: Gap.sm),
-                  if (today)
-                    Expanded(
-                      child: _HeroStat(label: 'Voucher hari ini', value: stats.voucherRevenueTodayFormatted),
-                    ),
-                  if (today) const SizedBox(width: Gap.sm),
-                  Expanded(
-                    child: _HeroStat(label: 'Voucher sebulan', value: stats.voucherRevenueFormatted),
-                  ),
-                  if (!today)
-                    Expanded(
-                      child: _HeroStat(label: 'Invoice terbit', value: '${stats.invoiceCountMonth}'),
-                    ),
-                ],
-              ),
-              const SizedBox(height: Gap.md),
-              Text(
-                '${stats.invoiceCountMonth} invoice terbit · total sepanjang waktu ${stats.totalAllTimeRevenueFormatted}',
-                maxLines: 2,
-                style: TextStyle(color: soft, fontSize: 11.5, height: 1.35),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
 }
 
 class _HeroStat extends StatelessWidget {
-  const _HeroStat({required this.label, required this.value});
+  const _HeroStat({required this.label, required this.value, required this.color});
   final String label;
   final String value;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, maxLines: 2, style: TextStyle(color: context.colors.onSurfaceVariant, fontSize: 11, height: 1.25)),
+        Text(label, maxLines: 2, style: TextStyle(color: color.withValues(alpha: 0.88), fontSize: 11, height: 1.25)),
         const SizedBox(height: 2),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(
-            value,
-            style: TextStyle(color: context.colors.onSurface, fontSize: 13, fontWeight: FontWeight.w700),
-          ),
+          child: Text(value, style: TextStyle(color: color, fontSize: 13, fontWeight: FontWeight.w700)),
         ),
       ],
     );
@@ -1015,44 +941,8 @@ class _MetricCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              RoleIconTile(icon: icon, color: context.tone(tone), size: 36),
-              const SizedBox(height: Gap.md),
-              Text(
-                value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.1),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                detail,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      ColoredStatCard(icon: icon, tone: _statTone(tone), value: value, label: label, caption: detail, onTap: onTap);
 }
 
 class _ServiceStatus extends StatelessWidget {

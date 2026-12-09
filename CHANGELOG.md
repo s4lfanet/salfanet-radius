@@ -15,6 +15,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## 9 Des 2026 (4)
 
 - Redesain Premium Colorful, tahap 3b (dashboard teknisi, kolektor, agen, pelanggan): kartu statistik memakai ColoredStatCard berwarna semantik, header Beranda teknisi dan kartu Saldo agen memakai HeroCard dua nada role, progres penagihan kolektor memakai bilah beranimasi, Aksi Cepat agen memakai QuickActionTile, dan kartu utama muncul dengan animasi masuk (mati bila reduced motion). Data, tujuan ketuk, dan izin tidak berubah. Versi: teknisi 1.10.16, kolektor 1.5.13, agen 1.4.17, pelanggan 1.2.14.
+## 9 Des 2026 (3)
+
+- Redesain Premium Colorful, tahap 3a (dashboard admin): kartu pendapatan memakai HeroCard dua nada dengan angka beranimasi, kartu metrik jaringan memakai ColoredStatCard berwarna semantik, dan Aksi Cepat memakai QuickActionTile. Data, tujuan ketuk, dan izin tidak berubah. Versi: admin 1.0.71.
 
 ---
 
