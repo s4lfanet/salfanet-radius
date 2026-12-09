@@ -232,8 +232,11 @@ class ColoredStatCard extends StatelessWidget {
     this.tone = StatTone.info,
     this.caption,
     this.onTap,
+    this.compact = false,
   });
 
+  /// Tata letak mendatar (ikon di kiri, angka dan label di kanan) untuk layar yang butuh kartu pendek.
+  final bool compact;
   final String label;
   final String value;
   final IconData icon;
@@ -256,8 +259,30 @@ class ColoredStatCard extends StatelessWidget {
         borderRadius: radius,
         semanticLabel: '$label $value',
         child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
+          padding: compact ? const EdgeInsets.symmetric(horizontal: 10, vertical: 9) : const EdgeInsets.all(12),
+          child: compact
+              ? Row(
+                  children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(color: p.fg, borderRadius: BorderRadius.circular(11)),
+                      child: Icon(icon, size: 19, color: p.container),
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AnimatedValueText(value, builder: (v) => _Figure(v, size: 19, color: p.onContainer)),
+                          Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, height: 1.15, fontWeight: FontWeight.w600, color: p.onContainer)),
+                        ],
+                      ),
+                    ),
+                  ],
+                )
+              : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -105,11 +105,11 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.all(Gap.page),
         children: [
           WelcomeHeader(name: user?.name ?? '', subtitle: 'Portal Teknisi', trailing: const NotificationBell()),
-          const SizedBox(height: Gap.lg),
+          const SizedBox(height: Gap.md),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
           if (_loading) const Padding(padding: EdgeInsets.only(bottom: Gap.md), child: LinearProgressIndicator()),
           _AttendanceCard(data: _attendance, loading: _loading, onOpen: () => widget.onOpenTab(1)),
-          const SizedBox(height: Gap.lg),
+          const SizedBox(height: Gap.md),
           const _Title('Ringkasan'),
           _grid([
             StatCard(label: 'Tiket saya', value: '$_myOpen', icon: Icons.assignment_ind_outlined, onTap: () => widget.onOpenTab(2)),
@@ -118,8 +118,8 @@ class _HomeScreenState extends State<HomeScreen> {
             StatCard(label: 'Offline', value: str(_stats['offline'], '0'), icon: Icons.wifi_off_rounded, tone: Tone.danger, onTap: _openNetwork),
             StatCard(label: 'Terisolir', value: str(_stats['isolated'], '0'), icon: Icons.block_rounded, tone: Tone.warning),
             StatCard(label: 'Total pelanggan', value: str(_stats['total'], '0'), icon: Icons.people_alt_outlined, tone: Tone.accent, onTap: () => widget.onOpenTab(3)),
-          ], aspect: 1.7, minHeight: 128),
-          const SizedBox(height: Gap.lg),
+          ], aspect: 2.4, minHeight: 78),
+          const SizedBox(height: Gap.md),
           const _Title('Aksi cepat'),
           _grid([
             QuickActionCard(icon: Icons.fingerprint, label: 'Absen', onTap: () => widget.onOpenTab(1)),
