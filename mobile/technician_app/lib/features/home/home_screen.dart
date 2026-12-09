@@ -87,11 +87,11 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openNetwork() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NetworkScreen()));
 
   /// Grid 2 kolom dengan tinggi sama; tinggi mengikuti isi sehingga tidak overflow pada font besar.
-  Widget _grid(List<Widget> items, {double aspect = 1.25}) {
+  Widget _grid(List<Widget> items, {double aspect = 1.25, double minHeight = 0}) {
     final scale = MediaQuery.textScalerOf(context).scale(1);
     return LayoutBuilder(builder: (context, c) {
       final w = (c.maxWidth - Gap.md) / 2;
-      final h = (w / aspect) * (scale > 1 ? scale : 1);
+      final h = (w / aspect < minHeight ? minHeight : w / aspect) * (scale > 1 ? scale : 1);
       return Wrap(spacing: Gap.md, runSpacing: Gap.md, children: [for (final i in items) SizedBox(width: w, height: h, child: i)]);
     });
   }
@@ -118,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
             StatCard(label: 'Offline', value: str(_stats['offline'], '0'), icon: Icons.wifi_off_rounded, tone: Tone.danger, onTap: _openNetwork),
             StatCard(label: 'Terisolir', value: str(_stats['isolated'], '0'), icon: Icons.block_rounded, tone: Tone.warning),
             StatCard(label: 'Total pelanggan', value: str(_stats['total'], '0'), icon: Icons.people_alt_outlined, tone: Tone.accent, onTap: () => widget.onOpenTab(3)),
-          ]),
+          ], aspect: 1.7, minHeight: 128),
           const SizedBox(height: Gap.lg),
           const _Title('Aksi cepat'),
           _grid([
