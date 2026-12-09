@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (9)
+
+- WhatsApp native (Baileys): sesi yang sudah tersambung tidak lagi hilang setelah update/restart PM2. Kredensial kini dicadangkan otomatis (creds.json.bak) dan dipulihkan bila rusak saat proses dimatikan, penulisan kredensial ditunggu selesai sebelum keluar, tidak ada reconnect/penghapusan sesi saat layanan sedang dimatikan, sesi tersimpan yang hanya lambat tersambung tidak dibuang, dan koneksi baru diberi jeda singkat setelah restart agar tidak bentrok dengan proses lama. Berlaku otomatis lewat update web, tanpa langkah manual.
+
+---
+
 ## 9 Des 2026 (8)
 
 - Banner promo di beranda aplikasi Agen dan Pelanggan dipindah ke bagian paling atas (di bawah sapaan) sehingga langsung terlihat tanpa scroll. Hanya urutan tampilan; banner tetap tersembunyi bila belum ada.
