@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (1)
+
+- Download APK: build APK WebView lama untuk admin, pelanggan, kolektor, agen, dan teknisi dihapus beserta unduhan project ZIP, karena sudah digantikan aplikasi Flutter native. Yang tetap ada: Rilis APK, Notifikasi Firebase, Build Aplikasi Native Sendiri, dan build APK QRIS Listener di halaman Payment Gateway.
+
+---
+
 ## 9 Des 2026 (14)
 
 - Download APK: Build APK WebView lama (kartu per peran, URL server, logo, alat build, ZIP) disembunyikan dari web admin. Yang tampil: rilis APK, notifikasi, dan Build Aplikasi Native Sendiri.
