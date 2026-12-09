@@ -34,6 +34,8 @@ interface BuildStatus {
   error?: string;
 }
 
+const SHOW_WEBVIEW_BUILD = false;
+
 // ─── constants ────────────────────────────────────────────────────────────────
 
 const ROLES = [
@@ -770,7 +772,7 @@ export default function DownloadApkPage() {
           </div>
           <div>
             <h1 className="text-[1.375rem] sm:text-2xl font-bold text-white tracking-tight">Build Aplikasi Android</h1>
-            <p className="text-xs text-slate-400 mt-0.5">Build APK langsung di server - download setelah selesai, tanpa GitHub.</p>
+            <p className="text-xs text-slate-400 mt-0.5">Unggah rilis APK, atur notifikasi, dan bangun aplikasi native untuk server ini.</p>
           </div>
         </div>
       </div>
@@ -780,6 +782,11 @@ export default function DownloadApkPage() {
 
       <FirebasePanel />
 
+      <SelfBuildPanel />
+
+      {/* Build APK WebView lama: disembunyikan, diganti Build Aplikasi Native Sendiri. Route backend tetap ada. */}
+      {SHOW_WEBVIEW_BUILD && (
+        <>
       {/* URL Config */}
       <div className="rounded-xl border border-slate-700/50 bg-slate-900/60 p-4">
         <div className="flex items-center gap-2 text-slate-300 text-xs font-semibold mb-3">
@@ -892,8 +899,6 @@ export default function DownloadApkPage() {
         </div>
       </div>
 
-      <SelfBuildPanel />
-
       {/* Fallback: ZIP download */}
       <details className="rounded-xl border border-slate-700/40 bg-slate-900/30 overflow-hidden group">
         <summary className="flex items-center justify-between px-4 py-3 cursor-pointer text-xs text-slate-500 hover:text-slate-400 select-none">
@@ -912,6 +917,9 @@ export default function DownloadApkPage() {
           ))}
         </div>
       </details>
+        </>
+      )}
+
     </div>
   );
 }

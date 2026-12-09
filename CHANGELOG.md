@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (14)
+
+- Download APK: Build APK WebView lama (kartu per peran, URL server, logo, alat build, ZIP) disembunyikan dari web admin. Yang tampil: rilis APK, notifikasi, dan Build Aplikasi Native Sendiri.
+
+---
+
 ## 9 Des 2026 (13)
 
 - Download APK: opsi build lewat GitHub dihapus dari web admin (build GitHub hanya dari sisi developer). Build sendiri di server kini memasang JDK 17, Flutter, dan Android SDK otomatis pada build pertama, tanpa langkah manual dan tanpa perlu root untuk JDK.
