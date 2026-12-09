@@ -8,7 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 9 Des 2026 (6)
 
-- Redesain Premium Colorful, perbaikan agar perubahan benar-benar terlihat: latar halaman beranda kini berwarna (wash gradien warna role) di kelima app, kartu Total Pelanggan admin menjadi HeroCard gradien dengan tiga chip statistik, ikon Aksi Cepat berupa ubin solid bergradien dengan bayangan berwarna, dan kartu statistik berbingkai serta bergradien. Hanya tampilan; data dan izin tidak berubah.
+- Redesain Premium Colorful, perbaikan agar perubahan benar-benar terlihat: latar halaman beranda kini berwarna (wash gradien warna role) di kelima app, kartu Total Pelanggan admin menjadi HeroCard gradien dengan tiga chip statistik, ikon Aksi Cepat berupa ubin solid bergradien dengan bayangan berwarna, dan kartu statistik berbingkai serta bergradien. Kartu Paket Aktif pelanggan menjadi hero gradien penuh dan dashboard kolektor mendapat HeroCard total terkumpul, mengikuti pratinjau desain. Hanya tampilan; data dan izin tidak berubah.
 
 ---
 

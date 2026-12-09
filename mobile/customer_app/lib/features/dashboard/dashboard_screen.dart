@@ -222,8 +222,8 @@ class _StatusHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final brightness = Theme.of(context).brightness;
+    final brand = context.salfanetBrand;
+    final fg = brand.heroForeground;
     final profile = customer.profile;
     final daysLeft = customer.expiredAt?.difference(DateTime.now()).inDays;
     final expiringSoon = daysLeft != null && daysLeft <= 3;
@@ -231,11 +231,7 @@ class _StatusHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Color.alphaBlend(
-          scheme.primary.withValues(alpha: 0.10),
-          scheme.surfaceContainerLow,
-        ),
-        border: Border.all(color: scheme.primary.withValues(alpha: 0.22)),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [brand.heroStart, brand.heroEnd]),
         borderRadius: BorderRadius.circular(AppRadius.hero),
       ),
       child: Column(
@@ -251,13 +247,13 @@ class _StatusHeroCard extends StatelessWidget {
                     Text(
                       'Paket Aktif',
                       style: Theme.of(context).textTheme.labelSmall
-                          ?.copyWith(color: scheme.onSurfaceVariant),
+                          ?.copyWith(color: fg.withValues(alpha: 0.9)),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       profile?.name ?? 'Tanpa paket',
                       style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(color: scheme.onSurface),
+                          ?.copyWith(color: fg),
                     ),
                   ],
                 ),
@@ -270,7 +266,7 @@ class _StatusHeroCard extends StatelessWidget {
             Text(
               '${formatCurrency(price)} / bulan',
               style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+                  ?.copyWith(color: fg.withValues(alpha: 0.9)),
             ),
           ],
           if (customer.address?.trim() case final String address
@@ -282,14 +278,14 @@ class _StatusHeroCard extends StatelessWidget {
                 Icon(
                   Icons.location_on_outlined,
                   size: 16,
-                  color: scheme.onSurfaceVariant,
+                  color: fg.withValues(alpha: 0.9),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     address,
                     style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: scheme.onSurfaceVariant),
+                        ?.copyWith(color: fg.withValues(alpha: 0.9)),
                   ),
                 ),
               ],
@@ -303,7 +299,7 @@ class _StatusHeroCard extends StatelessWidget {
                 Text(
                   'Sisa Masa Aktif',
                   style: Theme.of(context).textTheme.labelMedium
-                      ?.copyWith(color: scheme.onSurfaceVariant),
+                      ?.copyWith(color: fg.withValues(alpha: 0.9)),
                 ),
                 Text.rich(
                   TextSpan(
@@ -311,12 +307,12 @@ class _StatusHeroCard extends StatelessWidget {
                       TextSpan(
                         text: '$daysLeft',
                         style: Theme.of(context).textTheme.displayMedium
-                            ?.copyWith(color: scheme.primary),
+                            ?.copyWith(color: fg),
                       ),
                       TextSpan(
                         text: '  Hari',
                         style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(color: scheme.onSurfaceVariant),
+                            ?.copyWith(color: fg.withValues(alpha: 0.9)),
                       ),
                     ],
                   ),
@@ -327,7 +323,7 @@ class _StatusHeroCard extends StatelessWidget {
             Text(
               _daysLabel(daysLeft),
               style: Theme.of(context).textTheme.headlineMedium
-                  ?.copyWith(color: scheme.onSurface),
+                  ?.copyWith(color: fg),
             ),
           const SizedBox(height: 2),
           Row(
@@ -336,7 +332,7 @@ class _StatusHeroCard extends StatelessWidget {
                 Icon(
                   Icons.error_outline_rounded,
                   size: 15,
-                  color: StatusColors.danger(brightness),
+                  color: fg,
                 ),
                 const SizedBox(width: 5),
               ],
@@ -346,9 +342,7 @@ class _StatusHeroCard extends StatelessWidget {
                       ? 'Tanggal berakhir belum diatur'
                       : 'Berlaku sampai ${formatDate(customer.expiredAt!)}',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: expiringSoon
-                        ? StatusColors.danger(brightness)
-                        : scheme.onSurfaceVariant,
+                    color: fg,
                     fontWeight: expiringSoon ? FontWeight.w600 : null,
                   ),
                 ),
@@ -382,7 +376,7 @@ class _StatusHeroCard extends StatelessWidget {
                 ? 'Perpanjangan otomatis aktif'
                 : 'Perpanjangan otomatis nonaktif',
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: scheme.onSurfaceVariant),
+                ?.copyWith(color: fg.withValues(alpha: 0.9)),
           ),
           const SizedBox(height: 8),
           LayoutBuilder(
@@ -405,6 +399,8 @@ class _StatusHeroCard extends StatelessWidget {
 
               final renew = FilledButton.icon(
                 style: FilledButton.styleFrom(
+                  backgroundColor: fg,
+                  foregroundColor: brand.heroStart,
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(horizontal: padding),
                 ),
@@ -418,10 +414,8 @@ class _StatusHeroCard extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(horizontal: padding),
-                  foregroundColor: scheme.primary,
-                  side: BorderSide(
-                    color: scheme.primary.withValues(alpha: 0.40),
-                  ),
+                  foregroundColor: fg,
+                  side: BorderSide(color: fg.withValues(alpha: 0.65)),
                 ),
                 onPressed: () => Navigator.of(
                   context,
@@ -469,23 +463,23 @@ class _HeroPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final fg = context.salfanetBrand.heroForeground;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
-        color: scheme.onSurfaceVariant.withValues(alpha: 0.08),
+        color: fg.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(AppRadius.control),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: scheme.onSurfaceVariant),
+          Icon(icon, size: 16, color: fg),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
               text,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: scheme.onSurfaceVariant,
+                color: fg,
                 fontWeight: FontWeight.w600,
               ),
             ),
