@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 9 Des 2026 (10)
+
+- Beranda Teknisi: kartu ringkasan dibuat lebih pendek sehingga tombol Aksi cepat langsung terlihat tanpa scroll. Hanya ukuran tampilan.
+
+---
+
 ## 9 Des 2026 (9)
 
 - WhatsApp native (Baileys): sesi yang sudah tersambung tidak lagi hilang setelah update/restart PM2. Kredensial kini dicadangkan otomatis (creds.json.bak) dan dipulihkan bila rusak saat proses dimatikan, penulisan kredensial ditunggu selesai sebelum keluar, tidak ada reconnect/penghapusan sesi saat layanan sedang dimatikan, sesi tersimpan yang hanya lambat tersambung tidak dibuang, dan koneksi baru diberi jeda singkat setelah restart agar tidak bentrok dengan proses lama. Berlaku otomatis lewat update web, tanpa langkah manual.
