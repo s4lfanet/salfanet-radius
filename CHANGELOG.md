@@ -8,7 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 9 Des 2026 (5)
 
-- Redesain Premium Colorful, tahap 4 (lencana status & dokumentasi): lencana status di admin, agen, kolektor, dan teknisi kini memakai StatusChip bersama (wadah semantik berkontras, mode terang/gelap). DESIGN.md admin, kolektor, dan pelanggan diperbarui (motion hemat dan bermakna). Hanya tampilan.
+- Redesain Premium Colorful, tahap 4 (lencana status & dokumentasi): lencana status di admin, agen, kolektor, dan teknisi kini memakai StatusChip bersama (wadah semantik berkontras, mode terang/gelap). DESIGN.md admin, kolektor, dan pelanggan diperbarui (motion hemat dan bermakna). Ubin ikon baris daftar dibuat sedikit lebih pekat agar warna peran terbaca di terang dan gelap. Hanya tampilan.
 
 ---
 
