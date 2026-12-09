@@ -877,8 +877,7 @@ export default function PaymentGatewayPage() {
                   <div className="p-2 bg-warning/10 border border-warning/20 rounded-lg">
                     <p className="text-[11px] text-warning">
                       Server belum bisa build APK: {[!apkEnv.java && 'Java 17', !apkEnv.androidSdk && 'Android SDK'].filter(Boolean).join(' dan ')} belum terpasang.
-                      Pasang sekali lewat SSH dengan perintah di halaman{' '}
-                      <a href="/admin/download-apk" className="underline font-medium">Download APK</a>, lalu buka lagi halaman ini.
+                      Pasang sekali lewat SSH (JDK 17 dan Android SDK, lihat bagian build APK di README), lalu buka lagi halaman ini.
                     </p>
                   </div>
                 )}
@@ -886,7 +885,7 @@ export default function PaymentGatewayPage() {
                   <p className="text-[11px] text-info">Build berjalan di server — biasanya 2-5 menit. Halaman ini otomatis update saat selesai.</p>
                 )}
                 {qrisApk?.status === 'failed' && (
-                  <p className="text-[11px] text-danger">Build gagal: {qrisApk.error || 'cek environment Android SDK di server (menu Download APK)'}</p>
+                  <p className="text-[11px] text-danger">Build gagal: {qrisApk.error || 'cek Java 17 dan Android SDK di server'}</p>
                 )}
               </div>
 

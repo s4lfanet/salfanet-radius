@@ -900,15 +900,15 @@ Buka **Admin → Download Aplikasi Android** → klik **Build APK** pada role ya
 # Cek environment
 curl http://YOUR_VPS/api/admin/apk/trigger
 
-# Mulai build (role: admin | customer | technician | agent | qris_listener)
-curl -X POST http://YOUR_VPS/api/admin/apk/trigger?role=customer \
+# Mulai build (hanya role qris_listener; aplikasi lain dibangun dari kode Flutter di mobile/)
+curl -X POST http://YOUR_VPS/api/admin/apk/trigger?role=qris_listener \
   -H "Cookie: next-auth.session-token=..."
 
 # Cek status
-curl http://YOUR_VPS/api/admin/apk/status?role=customer
+curl http://YOUR_VPS/api/admin/apk/status?role=qris_listener
 
 # Download APK
-curl -OJ http://YOUR_VPS/api/admin/apk/file?role=customer \
+curl -OJ http://YOUR_VPS/api/admin/apk/file?role=qris_listener \
   -H "Cookie: next-auth.session-token=..."
 ```
 
