@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone, PremiumBackdrop, HeroCard, FadeSlideIn;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -129,7 +129,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         emptyIcon: Icons.dashboard_outlined,
         emptyMessage: '',
         onRetry: _load,
-        child: RefreshIndicator(
+        child: PremiumBackdrop(child: RefreshIndicator(
           onRefresh: _load,
           child: ResponsiveContainer(
             child: ListView(
@@ -174,6 +174,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
                 const SizedBox(height: Gap.sm),
+                FadeSlideIn(
+                  child: HeroCard(
+                    title: 'Terkumpul $_monthLabel',
+                    value: formatCurrency(_n('bill_paid_amount')),
+                    caption: '${_n('bill_paid_count').toInt()} dari ${_n('bill_count').toInt()} tagihan sudah dibayar',
+                  ),
+                ),
+                const SizedBox(height: Gap.md),
                 IntrinsicHeight(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -300,7 +308,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
-        ),
+        )),
       ),
     );
   }

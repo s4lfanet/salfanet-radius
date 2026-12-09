@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext, PremiumBackdrop;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -168,7 +168,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         _Quick(Icons.map_rounded, Tone.primary, 'Peta Jaringan', () => _openGuided('/admin/network/map', const NetworkMapScreen())),
     ];
 
-    return ResponsiveContainer(
+    return PremiumBackdrop(
+      child: ResponsiveContainer(
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(Gap.page, Gap.xs, Gap.page, listBottomPadding(context)),
@@ -460,7 +461,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ],
       ),
-    );
+    ));
   }
 }
 
@@ -524,29 +525,25 @@ class _CustomerHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget mini(String label, int v, Tone tone, VoidCallback onTap) {
-      final c = context.tone(tone);
+    final fg = context.salfanetBrand.heroForeground;
+    Widget mini(String label, int v, IconData icon, VoidCallback onTap) {
       return Expanded(
         child: InkWell(
-          borderRadius: BorderRadius.circular(AppTheme.radiusControl),
+          borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.sm),
-            decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppTheme.radiusControl)),
+            decoration: BoxDecoration(color: fg.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '$v',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c, height: 1.15),
-                ),
+                Row(children: [
+                  Icon(icon, size: 14, color: fg),
+                  const SizedBox(width: 4),
+                  Text('$v', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: fg, height: 1.15)),
+                ]),
                 const SizedBox(height: 2),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5, color: context.colors.onSurfaceVariant),
-                ),
+                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: fg.withValues(alpha: 0.92))),
               ],
             ),
           ),
@@ -554,42 +551,20 @@ class _CustomerHero extends StatelessWidget {
       );
     }
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Gap.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return FadeSlideIn(
+      child: HeroCard(
+        title: 'Total Pelanggan',
+        value: '$total',
+        leading: Icon(Icons.groups_rounded, color: fg, size: 22),
+        trailing: Icon(Icons.chevron_right_rounded, color: fg),
+        onTap: onCustomers,
+        footer: Row(
           children: [
-            InkWell(
-              onTap: onCustomers,
-              borderRadius: BorderRadius.circular(AppTheme.radiusControl),
-              child: Row(
-                children: [
-                  RoleIconTile(icon: Icons.groups_rounded, color: context.tone(Tone.primary), size: 44),
-                  const SizedBox(width: Gap.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Total Pelanggan', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-                        Text('$total', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.15)),
-                      ],
-                    ),
-                  ),
-                  Icon(Icons.chevron_right_rounded, color: context.colors.outline),
-                ],
-              ),
-            ),
-            const SizedBox(height: Gap.md),
-            Row(
-              children: [
-                mini('Aktif', active, Tone.success, onCustomers),
-                const SizedBox(width: Gap.sm),
-                mini('Tidak aktif', inactive, Tone.neutral, onCustomers),
-                const SizedBox(width: Gap.sm),
-                mini('Belum bayar', unpaid, Tone.warning, onUnpaid),
-              ],
-            ),
+            mini('Aktif', active, Icons.check_circle_rounded, onCustomers),
+            const SizedBox(width: Gap.sm),
+            mini('Tidak aktif', inactive, Icons.pause_circle_rounded, onCustomers),
+            const SizedBox(width: Gap.sm),
+            mini('Belum bayar', unpaid, Icons.receipt_long_rounded, onUnpaid),
           ],
         ),
       ),

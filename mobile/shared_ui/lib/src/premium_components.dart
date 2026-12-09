@@ -246,7 +246,11 @@ class ColoredStatCard extends StatelessWidget {
     final p = tone.pair(context);
     final radius = BorderRadius.circular(16);
     return DecoratedBox(
-      decoration: BoxDecoration(color: p.container, borderRadius: radius),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [p.container, Color.lerp(p.container, p.fg, 0.16)!]),
+        borderRadius: radius,
+        border: Border.all(color: p.fg.withValues(alpha: 0.28)),
+      ),
       child: _Pressable(
         onTap: onTap,
         borderRadius: radius,
@@ -378,10 +382,14 @@ class QuickActionTile extends StatelessWidget {
                 isLabelVisible: badge != null,
                 label: badge == null ? null : Text(badge!),
                 child: Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(color: p.container, borderRadius: BorderRadius.circular(14)),
-                  child: Icon(icon, color: p.fg, size: 24),
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [p.fg, Color.lerp(p.fg, p.onContainer, 0.35)!]),
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [BoxShadow(color: p.fg.withValues(alpha: 0.28), blurRadius: 8, offset: const Offset(0, 3))],
+                  ),
+                  child: Icon(icon, color: p.container, size: 25),
                 ),
               ),
               const SizedBox(height: 6),
@@ -434,6 +442,45 @@ class StatusChip extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+/// Latar halaman berwarna: wash gradien role di bagian atas layar, di bawah
+/// konten. Dekoratif saja (tidak menerima sentuhan, tidak masuk semantics).
+class PremiumBackdrop extends StatelessWidget {
+  const PremiumBackdrop({super.key, required this.child, this.height = 300});
+  final Widget child;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = context.salfanetBrand;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Stack(
+      children: [
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: height,
+          child: IgnorePointer(
+            child: ExcludeSemantics(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [b.heroStart.withValues(alpha: dark ? 0.34 : 0.20), b.heroEnd.withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned.fill(child: child),
+      ],
     );
   }
 }
