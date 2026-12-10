@@ -144,6 +144,7 @@ export async function GET(req: NextRequest) {
         last_paid_at: paid.reduce<Date | null>((d, i) => (i.paidAt && (!d || i.paidAt > d) ? i.paidAt : d), null),
         has_paid_by_collector: paid.some(i => i.paidById === collector.id),
         // Paid by someone else (admin, online, balance): still shown as paid, never the collector's cash.
+        last_paid_via_balance: paid.length > 0 && [...paid].sort((a, b) => +new Date(b.paidAt || 0) - +new Date(a.paidAt || 0))[0].paymentMethod === 'balance',
         paid_by_others: paid.length > 0 && paid.every(i => i.paidById !== collector.id),
       };
     });

@@ -724,6 +724,8 @@ export async function runAutoRenewal(): Promise<{ renewed: number; skipped: numb
             data: {
               status: 'PAID',
               paidAt: now,
+              // Paid by the system from the customer's balance, not by a collector.
+              paymentMethod: 'balance',
             },
           });
 

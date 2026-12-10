@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (5)
+
+- Perpanjang otomatis dari saldo kini ditandai sebagai pembayaran sistem (metode "saldo"), bukan tunai kolektor.
+  - Di kolektor (web dan APK 1.5.19) pelanggan tampil lunas dengan keterangan "perpanjang otomatis (saldo)".
+  - Tidak lagi masuk ke daftar setoran belum terkait milik admin.
+
 ## 10 Des 2026 (4)
 
 - Kolektor (web dan APK 1.5.18): data kolektor kini hanya berisi tagihan.
