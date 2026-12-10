@@ -298,7 +298,7 @@ class ColoredStatCard extends StatelessWidget {
               AnimatedValueText(value, builder: (v) => _Figure(v, size: 20, color: p.onContainer)),
               const SizedBox(height: 2),
               Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: p.onContainer)),
-              if (caption != null) Text(caption!, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: p.onContainer.withValues(alpha: 0.85))),
+              if (caption != null) Text(caption!, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, height: 1.2, color: p.onContainer.withValues(alpha: 0.85))),
             ],
           ),
         ),

@@ -140,8 +140,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   'Halo, ${context.watch<AuthProvider>().user?.name.split(' ').first ?? 'Kolektor'}',
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25),
                 ),
-                const SizedBox(height: 2),
-                Text('Kelola penagihan pelanggan di wilayah Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                 const SizedBox(height: Gap.sm),
                 // Period switcher — same prev/month/next strip as the web.
                 Row(
@@ -254,7 +252,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   unpaidCount: _n('unpaid_count').toInt(),
                 ),
                 const SizedBox(height: Gap.md),
-                Row(
+                IntrinsicHeight(child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
                       child: _StatTile(label: 'Hari Ini', value: formatCurrency(_n('today_amount')), sub: '${_n('today_count')} transaksi'),
@@ -269,9 +268,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
                   ],
-                ),
+                )),
                 const SizedBox(height: Gap.md),
-                Row(
+                IntrinsicHeight(child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
                       child: _StatTile(label: 'Tunai', value: formatCurrency(_n('cash_amount')), icon: Icons.payments_outlined),
@@ -281,8 +281,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: _StatTile(label: 'Transfer', value: formatCurrency(_n('transfer_amount')), icon: Icons.account_balance_outlined),
                     ),
                   ],
-                ),
-                const SizedBox(height: Gap.lg),
+                )),
                 const SizedBox(height: Gap.lg),
                 if (_trend.values.any((v) => v > 0)) ...[
                   Builder(

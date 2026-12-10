@@ -11,3 +11,5 @@
 | Dua hero di satu layar | Dashboard Admin punya hero pelanggan dan hero pendapatan | Pendapatan jadi satu-satunya hero; pelanggan jadi kartu statistik |
 | Teks generik | Subjudul "Kelola jaringan, pelanggan, dan operasional ISP Anda." di dashboard Admin | Dihapus |
 | Kartu asimetris | Kartu metrik jaringan Admin bisa beda tinggi | `IntrinsicHeight` + stretch per baris (2 kartu, murah) |
+| Teks generik | Subjudul "Kelola penagihan…" (Kolektor) dan "Kelola voucher, transaksi, dan saldo Anda." (Agen) | Dihapus |
+| Nominal terpotong | Caption kartu statistik 1 baris dengan elipsis, nominal di kartu sepertiga lebar terpotong | Caption 2 baris; baris kartu disamakan tinggi |

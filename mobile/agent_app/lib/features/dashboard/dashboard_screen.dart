@@ -142,12 +142,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
           onSelected: (v) => setState(() => _period = v),
         ),
         const SizedBox(height: Gap.sm),
-        Row(
-          children: [
-            tile(Icons.confirmation_number_outlined, StatTone.info, 'Voucher terjual', '${numOf(m, 'count').toInt()}'),
-            const SizedBox(width: Gap.sm),
-            tile(Icons.payments_outlined, StatTone.success, 'Penjualan', formatCurrency(numOf(m, 'income'))),
-          ],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              tile(Icons.confirmation_number_outlined, StatTone.info, 'Voucher terjual', '${numOf(m, 'count').toInt()}'),
+              const SizedBox(width: Gap.sm),
+              tile(Icons.payments_outlined, StatTone.success, 'Penjualan', formatCurrency(numOf(m, 'income'))),
+            ],
+          ),
         ),
         _row(context, 'Komisi', formatCurrency(numOf(m, 'total')), color: context.tone(Tone.success)),
         line,
@@ -217,8 +220,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25),
                 ),
-                const SizedBox(height: 2),
-                Text('Kelola voucher, transaksi, dan saldo Anda.', style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
                 const SizedBox(height: Gap.sm),
                 const PromoCarousel(),
                 const SizedBox(height: Gap.xs),

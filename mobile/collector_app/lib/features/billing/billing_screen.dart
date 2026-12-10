@@ -71,7 +71,7 @@ class _BillingScreenState extends State<BillingScreen> {
       body: Column(
         children: [
           SearchField(hint: 'Cari pelanggan…', onChanged: (v) => setState(() => _query = v)),
-          FilterChipRow(options: _filters, selected: _filter, onSelected: (v) {
+          FilterChipRow(wrap: true, options: _filters, selected: _filter, onSelected: (v) {
             _filter = v;
             _load();
           }),
