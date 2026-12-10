@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (10)
+
+- Foto node jaringan, diadopsi dari Salfanet NMS.
+  - Di detail fiber ODC, ODP, dan Joint Closure ada bagian Foto: tambah (bisa beberapa sekaligus), ketuk untuk memperbesar, hapus. Maksimal 12 foto per node, JPG/PNG/WEBP, maksimal 6 MB.
+  - Foto disimpan di folder upload server dan hanya bisa dibuka setelah login. Tidak ada tabel baru dan tidak ada langkah manual di server.
+
 ## 10 Des 2026 (9)
 
 - Penempatan pelanggan ke ODP: pemilih ODP dan port diperbaiki, diadopsi dari Salfanet NMS.

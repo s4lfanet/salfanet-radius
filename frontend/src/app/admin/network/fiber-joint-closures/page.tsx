@@ -6,6 +6,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { Plus, Pencil, Trash2, RefreshCcw, MapPin, Cable, Circle, Link2 } from 'lucide-react';
 import MapPicker from '@/components/MapPicker';
 import SplicePointsSection from '@/components/network/SplicePointsSection';
+import NodePhotosSection from '@/components/network/NodePhotosSection';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import {
@@ -408,6 +409,7 @@ export default function FiberJointClosuresPage() {
               </button>
             </div>
             <div className="p-4">
+              <div className="mb-6"><NodePhotosSection kind="jc" nodeId={spliceDetailJC.id} nodeName={spliceDetailJC.name} /></div>
               <SplicePointsSection
                 deviceType="JOINT_CLOSURE"
                 deviceId={spliceDetailJC.id}
