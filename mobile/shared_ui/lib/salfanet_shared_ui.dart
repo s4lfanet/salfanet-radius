@@ -10,6 +10,7 @@ export 'src/design_tokens.dart';
 export 'src/lazy_indexed_stack.dart';
 export 'src/menu_grid.dart';
 export 'src/page_transitions.dart';
+export 'src/payment_outcome.dart';
 export 'src/list_detail_layout.dart';
 export 'src/permission_guide.dart';
 export 'src/premium_components.dart';

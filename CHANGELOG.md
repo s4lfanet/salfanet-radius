@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (2)
+
+- Aplikasi Agen: isi saldo lewat payment gateway kini dibuka di dalam aplikasi (tidak lagi pindah ke browser). Setelah bayar, aplikasi memeriksa deposit dan menampilkan hasilnya: berhasil dengan saldo terbaru, gagal, atau masih menunggu.
+- Aplikasi Pelanggan: top up saldo juga menampilkan hasil pembayaran di dalam aplikasi setelah halaman gateway ditutup.
+- Komponen hasil pembayaran dipakai bersama lewat paket UI bersama.
+
+---
+
 ## 10 Des 2026 (1)
 
 - Download APK: build APK WebView lama untuk admin, pelanggan, kolektor, agen, dan teknisi dihapus beserta unduhan project ZIP, karena sudah digantikan aplikasi Flutter native. Yang tetap ada: Rilis APK, Notifikasi Firebase, Build Aplikasi Native Sendiri, dan build APK QRIS Listener di halaman Payment Gateway.
