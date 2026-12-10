@@ -22,6 +22,7 @@ const METHOD: Record<string, { label: string; tone: Tone }> = {
   transfer: { label: 'Transfer', tone: 'blue' },
   online: { label: 'Transfer', tone: 'blue' },
   discount: { label: 'Diskon', tone: 'amber' },
+  balance: { label: 'Saldo otomatis', tone: 'green' },
 };
 export const paymentMethod = (m?: string | null) => METHOD[m || 'cash'] || { label: m || '-', tone: 'slate' as Tone };
 
