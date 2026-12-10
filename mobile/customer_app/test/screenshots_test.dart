@@ -11,7 +11,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:customer_app/core/theme/app_theme.dart';
+import 'package:customer_app/core/theme/feature_colors.dart';
 import 'package:customer_app/core/theme/theme_controller.dart';
+import 'package:customer_app/core/widgets/state_views.dart';
 import 'package:customer_app/features/auth/auth_provider.dart';
 import 'package:customer_app/features/more/more_screen.dart';
 import 'package:customer_app/models/customer.dart';
@@ -63,6 +65,27 @@ void main() {
       ));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_menu_$mode.png'));
+    });
+  }
+
+  for (final mode in ['terang', 'gelap']) {
+    testWidgets('status layar $mode', (t) async {
+      _size(t, 360, 1100);
+      final theme = mode == 'gelap' ? AppTheme.dark() : AppTheme.light();
+      await t.pumpWidget(MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: theme,
+        home: Scaffold(
+          appBar: AppBar(title: const Text('Tiket')),
+          body: Column(children: [
+            const SizedBox(height: 300, child: AppEmptyState(icon: Icons.confirmation_number_outlined, accent: FeatureColors.ticket, title: 'Belum ada tiket', message: 'Laporkan gangguan dan kami tindak lanjuti.', action: null)),
+            SizedBox(height: 300, child: AppErrorState(message: 'Tidak bisa memuat data. Periksa koneksi lalu coba lagi.', onRetry: () {})),
+            const Padding(padding: EdgeInsets.all(16), child: Row(children: [Expanded(child: StatBlock(label: 'Unduh', value: '30 Mbps')), Expanded(child: StatBlock(label: 'Unggah', value: '30 Mbps'))])),
+          ]),
+        ),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_status_$mode.png'));
     });
   }
 }
