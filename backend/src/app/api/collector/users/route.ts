@@ -4,6 +4,12 @@ import { verifyCollector } from '@/server/auth/collector-auth';
 import { getCollectorScope, scopeWhere } from '@/server/auth/collector-scope';
 import { loadInvoiceReminderContext, renderInvoiceReminderMessage } from '@/server/services/notifications/whatsapp-templates.service';
 
+// Same role names the user management page shows.
+const ROLE_NAME: Record<string, string> = {
+  SUPER_ADMIN: 'Super Admin', FINANCE: 'Keuangan', CUSTOMER_SERVICE: 'Customer Service',
+  TECHNICIAN: 'Teknisi', MARKETING: 'Marketing', VIEWER: 'Viewer', COLLECTOR: 'Kolektor',
+};
+
 export async function GET(req: NextRequest) {
   const collector = await verifyCollector(req);
   if (!collector) {
@@ -79,10 +85,10 @@ export async function GET(req: NextRequest) {
       if (inv.status !== 'PAID') return null;
       if (inv.paidById === collector.id) return 'Anda';
       const payer = inv.paidById ? payerById.get(inv.paidById) : undefined;
-      if (payer) return `${payer.role === 'COLLECTOR' ? 'Kolektor' : 'Admin'} ${payer.name}`;
+      if (payer) return `${ROLE_NAME[payer.role] ?? payer.role} ${payer.name}`;
       if (inv.paymentMethod === 'balance') return 'Saldo pelanggan';
       if (inv.paymentMethod && inv.paymentMethod !== 'cash' && inv.paymentMethod !== 'transfer') return 'Pembayaran online';
-      return 'Admin';
+      return 'Admin (tidak tercatat)';
     };
 
     // For display: filter by the requested filter
@@ -166,6 +172,8 @@ export async function GET(req: NextRequest) {
         has_paid_by_collector: paid.some(i => i.paidById === collector.id),
         // Paid by someone else (admin, online, balance): still shown as paid, never the collector's cash.
         last_paid_via_balance: paid.length > 0 && [...paid].sort((a, b) => +new Date(b.paidAt || 0) - +new Date(a.paidAt || 0))[0].paymentMethod === 'balance',
+        // Who settled the latest payment, for the mark next to "Lunas" in lists.
+        last_paid_by_label: paid.length > 0 ? paidByLabel([...paid].sort((a, b) => +new Date(b.paidAt || 0) - +new Date(a.paidAt || 0))[0]) : null,
         paid_by_others: paid.length > 0 && paid.every(i => i.paidById !== collector.id),
       };
     });

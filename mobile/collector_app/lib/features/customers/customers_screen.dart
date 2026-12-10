@@ -388,7 +388,7 @@ class _CustomerCard extends StatelessWidget {
                       ),
                     )
                   else if (lastPaid != null)
-                    Text('Dibayar ${formatDate(lastPaid.toLocal())}${user['last_paid_via_balance'] == true ? ' · perpanjang otomatis (saldo)' : user['paid_by_others'] == true ? ' · bukan setoran Anda' : ''}', style: TextStyle(fontSize: 12, color: muted)),
+                    Text('Dibayar ${formatDate(lastPaid.toLocal())}${user['last_paid_via_balance'] == true ? ' · perpanjang otomatis (saldo)' : user['paid_by_others'] == true ? ' · dilunasi oleh ${user['last_paid_by_label'] ?? 'admin'}, bukan setoran Anda' : ''}', style: TextStyle(fontSize: 12, color: muted)),
                 ],
               ),
               const SizedBox(height: Gap.md),

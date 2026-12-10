@@ -466,7 +466,7 @@ export default function CollectorBillingPage() {
         <p className="text-xs text-muted-foreground">{u.unpaid_count} tagihan</p>
       </div>
     ) : u.invoices?.length > 0 ? (
-      <p className={cn('text-sm font-semibold', toneText('green'))}>Lunas</p>
+      <div className="text-right"><p className={cn('text-sm font-semibold', toneText('green'))}>Lunas</p>{u.paid_by_others && <p className="text-xs text-muted-foreground">oleh {u.last_paid_by_label ?? 'admin'}</p>}</div>
     ) : (
       <p className="text-xs text-muted-foreground">Tanpa tagihan</p>
     )
@@ -643,7 +643,7 @@ export default function CollectorBillingPage() {
                           <p className="text-xs text-muted-foreground">{u.unpaid_count} tagihan</p>
                         </>
                       ) : u.invoices?.length > 0 ? (
-                        <p className={cn('text-sm font-semibold', toneText('green'))}>Lunas</p>
+                        <div className="text-right"><p className={cn('text-sm font-semibold', toneText('green'))}>Lunas</p>{u.paid_by_others && <p className="text-xs text-muted-foreground">oleh {u.last_paid_by_label ?? 'admin'}</p>}</div>
                       ) : (
                         <p className="text-xs text-muted-foreground">Tanpa tagihan</p>
                       )}
