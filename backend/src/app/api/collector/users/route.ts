@@ -51,6 +51,8 @@ export async function GET(req: NextRequest) {
       where: {
         userId: { in: userIds },
         status: { not: 'CANCELLED' },
+        // Saldo top-ups are not bills; the collector only deals with bills.
+        invoiceType: { not: 'TOPUP' },
       },
       select: {
         id: true,
@@ -132,7 +134,7 @@ export async function GET(req: NextRequest) {
       return {
         ...u,
         wa_message: waMessage,
-        invoices: userDisplayInvoices,
+        invoices: userDisplayInvoices.map(i => ({ ...i, collected_by_me: i.paidById === collector.id })),
         unpaid_count: unpaid.length,
         unpaid_amount: unpaid.reduce((s, i) => s + i.amount, 0),
         is_paid: userAllInvoices.length > 0 && unpaid.length === 0,
@@ -141,6 +143,8 @@ export async function GET(req: NextRequest) {
         has_overdue: unpaid.some(i => i.status === 'OVERDUE'),
         last_paid_at: paid.reduce<Date | null>((d, i) => (i.paidAt && (!d || i.paidAt > d) ? i.paidAt : d), null),
         has_paid_by_collector: paid.some(i => i.paidById === collector.id),
+        // Paid by someone else (admin, online, balance): still shown as paid, never the collector's cash.
+        paid_by_others: paid.length > 0 && paid.every(i => i.paidById !== collector.id),
       };
     });
 

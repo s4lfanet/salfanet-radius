@@ -47,6 +47,7 @@ export async function GET(req: NextRequest) {
       where: {
         userId: { in: userIds },
         status: { not: 'CANCELLED' },
+        invoiceType: { not: 'TOPUP' },
       },
       select: {
         id: true,

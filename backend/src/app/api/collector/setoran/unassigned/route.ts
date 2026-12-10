@@ -30,6 +30,7 @@ export async function GET(req: NextRequest) {
       where: {
         status: 'PAID',
         paidById: null,
+        invoiceType: { not: 'TOPUP' },
         OR: [{ paymentMethod: null }, { paymentMethod: { in: ['cash', 'transfer'] } }],
         paidAt: { gte: startOfDayWIBtoUTC(from), lte: endOfDayWIBtoUTC(to) },
         // A customer's own transfer that the admin approved is not collector money.

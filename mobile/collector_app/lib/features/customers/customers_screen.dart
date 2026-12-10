@@ -388,7 +388,7 @@ class _CustomerCard extends StatelessWidget {
                       ),
                     )
                   else if (lastPaid != null)
-                    Text('Dibayar ${formatDate(lastPaid.toLocal())}', style: TextStyle(fontSize: 12, color: muted)),
+                    Text('Dibayar ${formatDate(lastPaid.toLocal())}${user['paid_by_others'] == true ? ' · bukan setoran Anda' : ''}', style: TextStyle(fontSize: 12, color: muted)),
                 ],
               ),
               const SizedBox(height: Gap.md),
