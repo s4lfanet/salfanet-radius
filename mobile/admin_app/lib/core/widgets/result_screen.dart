@@ -73,15 +73,15 @@ class _ResultScreen extends StatelessWidget {
               ),
             ),
           if (rows.isNotEmpty) DetailSection(rows: [for (final e in rows) InfoRow(labels[e.key] ?? e.key, '${e.value}', copyable: true)]),
-          for (final (key, text) in scripts) _ScriptBlock(label: labels[key] ?? key, text: text),
+          for (final (key, text) in scripts) ScriptBlock(label: labels[key] ?? key, text: text),
         ],
       ),
     );
   }
 }
 
-class _ScriptBlock extends StatelessWidget {
-  const _ScriptBlock({required this.label, required this.text});
+class ScriptBlock extends StatelessWidget {
+  const ScriptBlock({super.key, required this.label, required this.text});
   final String label;
   final String text;
 
