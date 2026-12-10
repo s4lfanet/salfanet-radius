@@ -11,7 +11,9 @@
 | 7 | Lintas APK, ditemukan lewat tangkapan layar nyata (workflow `ui-screenshots`, font asli, terang/gelap, 360 dp): chip filter terpilih Admin/Kolektor/Agen berlabel putih di atas isi pucat → isi warna utama; subjudul daftar dipotong 1 baris (keterangan pelunas hilang) → 2 baris; ikon daftar dan menu (`RoleIconTile`) bergradien + bayangan → solid; menu di HP 360 dp hanya 2 kolom karena ambang memakai lebar layar bukan lebar grid → 3 kolom (2 kolom di bawah 300 dp atau teks ≥ 1,3×); badge merah jumlah submenu di kategori Admin (terbaca seperti notifikasi) dihapus, jumlah tetap di hint pembaca layar; ikon menu sebaris rata atas saat label tetangga turun 2–3 baris; jarak di bawah pencarian menu Kolektor | TESTED (CI + tangkapan layar diperiksa) |
 | 8 | Form, dialog, bottom sheet, layar detail per APK | NOT STARTED |
 
-### Tahap 8 (berjalan)
+### Tahap 8
 
-- Admin: tangkapan layar form, detail, dialog konfirmasi, dan bottom sheet (terang/gelap) sudah dirender di CI dan ditinjau. Tidak ada kerusakan tata letak; tombol aksi, chip status, dan kontras terbaca di kedua mode. Status: DITINJAU DARI RENDER CI, belum diuji di perangkat.
-- Teknisi, Kolektor, Agen, Pelanggan: belum ada tangkapan layar form/detail/dialog.
+- Admin, Kolektor, Agen: tangkapan layar detail, dialog konfirmasi, dan bottom sheet (terang/gelap) dirender di CI dan ditinjau. Tata letak, pil status, tombol aksi, dan kontras terbaca di kedua mode; tidak ada perubahan UI yang diperlukan.
+- Teknisi: detail tiket (NoticeBox, SectionCard, InfoRow, StatusBadge, CardTile) dan dialog reboot ditinjau; terbaca di kedua mode.
+- Pelanggan: layar kosong, error, dan StatBlock ditinjau. Tombol "Coba Lagi" tampak selebar layar di tangkapan karena tes tidak memakai padding `ScrollableCenter` (28 dp) seperti di aplikasi; bukan masalah pada aplikasi.
+- Yang dirender hanya komponen bersama dengan data contoh di kode tes. Layar nyata dengan data API (form pelanggan, tiket, top-up, dll.) belum ada tangkapannya. Status: DITINJAU DARI RENDER CI, belum diuji di perangkat.
