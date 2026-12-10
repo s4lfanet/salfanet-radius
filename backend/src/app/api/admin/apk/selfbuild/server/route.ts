@@ -7,8 +7,8 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: NextRequest) {
   const denied = await superAdminGuard();
   if (denied) return denied;
-  const body = (await request.json().catch(() => ({}))) as { role?: string; appName?: string };
-  const result = await startServerBuild(body.role ?? '', body.appName);
+  const body = (await request.json().catch(() => ({}))) as { role?: string; appName?: string; useLogo?: boolean };
+  const result = await startServerBuild(body.role ?? '', body.appName, body.useLogo === true);
   if (!result.ok) return NextResponse.json({ success: false, error: result.error }, { status: 409 });
   return NextResponse.json({ success: true, job: result.job });
 }

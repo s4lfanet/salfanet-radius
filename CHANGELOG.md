@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (18)
+
+- Build APK di server sendiri: ada pilihan memakai logo perusahaan (dari Pengaturan Perusahaan) sebagai ikon aplikasi di HP. Logo ditaruh di tengah dengan latar putih, dan versi adaptif Android memakai margin aman. Kalau pilihan mati, ikon bawaan dipakai.
+- Versi semua APK naik ke 2.0.7 (build 107).
+
 ## 10 Des 2026 (17)
 
 - Build APK di server sendiri: bisa mengisi nama aplikasi sendiri (nama yang tampil di HP) sebelum menekan Build. Kosongkan untuk memakai nama bawaan. Nama hanya huruf, angka, spasi, titik, strip, garis bawah, maks 30 karakter.
