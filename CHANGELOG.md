@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (11)
+
+- Versi semua APK diselaraskan ke 2.0.0 (build 100): Admin, Teknisi, Kolektor, Agen, dan Pelanggan.
+  - Ke depan setiap rilis APK menaikkan versi yang sama di semua aplikasi. Nomor build 100 lebih tinggi dari semua rilis sebelumnya, jadi pembaruan dari versi lama tetap terdeteksi.
+
 ## 10 Des 2026 (10)
 
 - Foto node jaringan, diadopsi dari Salfanet NMS.
