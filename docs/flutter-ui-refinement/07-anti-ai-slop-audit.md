@@ -13,3 +13,5 @@
 | Kartu asimetris | Kartu metrik jaringan Admin bisa beda tinggi | `IntrinsicHeight` + stretch per baris (2 kartu, murah) |
 | Teks generik | Subjudul "Kelola penagihan…" (Kolektor) dan "Kelola voucher, transaksi, dan saldo Anda." (Agen) | Dihapus |
 | Nominal terpotong | Caption kartu statistik 1 baris dengan elipsis, nominal di kartu sepertiga lebar terpotong | Caption 2 baris; baris kartu disamakan tinggi |
+| Gradien + bayangan di ikon | `RoleIconTile` (semua daftar dan menu) | Warna solid |
+| Badge tanpa fungsi | Badge merah jumlah submenu di kategori menu Admin | Dihapus (jumlah tetap dibacakan pembaca layar) |

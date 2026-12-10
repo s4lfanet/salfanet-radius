@@ -280,7 +280,6 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
                             icon: c.icon,
                             label: c.title,
                             hint: '${entries.length} menu',
-                            badge: '${entries.length}',
                             color: context.tone(c.tone),
                             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _CategoryScreen(category: c, entries: entries))),
                           ),

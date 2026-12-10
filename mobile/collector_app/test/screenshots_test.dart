@@ -6,6 +6,7 @@ library;
 
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -89,10 +90,7 @@ Widget _listSample() => Scaffold(
 void main() {
   setUpAll(() async {
     await _loadFonts();
-    // init() menyiapkan klien HTTP sebelum membaca penyimpanan; di host tes pembacaan penyimpanan gagal.
-    try {
-      await ApiClient.instance.init();
-    } catch (_) {}
+    ApiClient.instance.initForTest(Dio().httpClientAdapter);
   });
 
   for (final mode in ['terang', 'gelap']) {
