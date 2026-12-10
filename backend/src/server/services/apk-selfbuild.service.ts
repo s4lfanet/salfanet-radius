@@ -307,6 +307,13 @@ else
 fi
 cd "$SRC/$APP" || { log "Folder $APP tidak ada di repo"; exit 1; }
 
+if [ -n "$APP_LABEL" ]; then
+  log "Nama aplikasi: $APP_LABEL"
+  # Only the app's launcher name; the admin app's second label ("Kasir QRIS Salfanet") does not match.
+  sed -i "s|android:label=\"Salfanet [A-Za-z]*\"|android:label=\"$APP_LABEL\"|" android/app/src/main/AndroidManifest.xml
+  grep -q "android:label=\"$APP_LABEL\"" android/app/src/main/AndroidManifest.xml || { log "Nama aplikasi gagal diterapkan"; exit 1; }
+fi
+
 if [ ! -f "$BASE/release.keystore" ]; then
   log "Membuat keystore baru (simpan cadangannya: $BASE/release.keystore dan keystore.env)"
   PASS="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24)"
@@ -363,18 +370,21 @@ function startJob(kind: JobKind, env: Record<string, string>, extra: Partial<Job
 }
 
 /** Start building one app on this server; the API URL is always this server's own. */
-export async function startServerBuild(role: string): Promise<{ ok: true; job: JobState } | { ok: false; error: string }> {
+export async function startServerBuild(role: string, appName?: string): Promise<{ ok: true; job: JobState } | { ok: false; error: string }> {
   if (!(SELFBUILD_ROLES as string[]).includes(role)) return { ok: false, error: 'Aplikasi tidak dikenal.' };
   const running = readJob();
   if (running?.status === 'running') return { ok: false, error: 'Masih ada proses yang berjalan. Tunggu sampai selesai.' };
   const pre = preflight();
   if (pre.blocked) return { ok: false, error: pre.warnings.join(' ') };
+  // Launcher name: letters, digits, spaces and . _ - only, so it is safe in the manifest and the shell.
+  const label = (appName ?? '').trim();
+  if (label && !/^[\p{L}\p{N} ._-]{1,30}$/u.test(label)) return { ok: false, error: 'Nama aplikasi hanya boleh huruf, angka, spasi, titik, strip, dan garis bawah (maks 30 karakter).' };
   const url = await lockedApiUrl();
   if (!url) return { ok: false, error: 'URL server belum terdeteksi. Isi Base URL di Pengaturan Perusahaan atau NEXTAUTH_URL.' };
   return {
     ok: true,
     job: startJob('build', {
-      ROLE: role, API_URL: url, REPO: DEFAULT_REPO, REF: 'master',
+      ROLE: role, API_URL: url, REPO: DEFAULT_REPO, REF: 'master', APP_LABEL: label,
       ...(process.env.ANDROID_HOME && !existsSync(join(BASE, 'android-sdk')) ? { ANDROID_HOME_OVERRIDE: process.env.ANDROID_HOME } : {}),
     }, { role: role as ApkTarget, url }),
   };

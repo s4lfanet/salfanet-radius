@@ -40,6 +40,7 @@ function Check({ ok, label }: { ok: boolean; label: string }) {
 
 export default function SelfBuildPanel() {
   const [busy, setBusy] = useState(false);
+  const [appName, setAppName] = useState('');
   const [polling, setPolling] = useState(false);
   const query = useApiQuery<State>('/api/admin/apk/selfbuild', { refetchInterval: polling ? 4000 : false });
   const state = query.data;
@@ -102,9 +103,19 @@ export default function SelfBuildPanel() {
               </div>
             </div>
           )}
+          <label className="block space-y-1">
+            <span className="text-[11px] text-slate-400">Nama aplikasi di HP (opsional, kosongkan untuk nama bawaan)</span>
+            <input
+              value={appName}
+              maxLength={30}
+              onChange={(e) => setAppName(e.target.value)}
+              placeholder="Contoh: Kolektor Salfa Net"
+              className="w-full sm:w-72 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+            />
+          </label>
           <div className="flex flex-wrap gap-2">
             {APPS.map(([key, label]) => (
-              <button key={key} disabled={busy || running || !state.lockedUrl || pre.blocked} onClick={() => call(() => apiAdmin('/api/admin/apk/selfbuild/server', { method: 'POST', body: JSON.stringify({ role: key }) }), `Build ${label} dimulai.`)}
+              <button key={key} disabled={busy || running || !state.lockedUrl || pre.blocked} onClick={() => call(() => apiAdmin('/api/admin/apk/selfbuild/server', { method: 'POST', body: JSON.stringify({ role: key, appName }) }), `Build ${label} dimulai.`)}
                 className="px-3 py-2 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white disabled:opacity-50">
                 Build {label}
               </button>
