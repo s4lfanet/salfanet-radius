@@ -102,10 +102,12 @@ class _FadeSlideInState extends State<FadeSlideIn> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     final curved = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
+    // A fixed 8 dp rise: a fraction of the child's height would throw tall sections far down.
     return FadeTransition(
       opacity: curved,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
+      child: AnimatedBuilder(
+        animation: curved,
+        builder: (context, child) => Transform.translate(offset: Offset(0, 8 * (1 - curved.value)), child: child),
         child: widget.child,
       ),
     );
@@ -222,7 +224,7 @@ class HeroCard extends StatelessWidget {
   }
 }
 
-/// Kartu statistik berlatar tinted sesuai makna semantik.
+/// Kartu statistik berlatar tinted rata sesuai makna semantik. Gradien hanya untuk HeroCard.
 class ColoredStatCard extends StatelessWidget {
   const ColoredStatCard({
     super.key,
@@ -250,9 +252,9 @@ class ColoredStatCard extends StatelessWidget {
     final radius = BorderRadius.circular(16);
     return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [p.container, Color.lerp(p.container, p.fg, 0.16)!]),
+        color: p.container,
         borderRadius: radius,
-        border: Border.all(color: p.fg.withValues(alpha: 0.28)),
+        border: Border.all(color: p.fg.withValues(alpha: 0.22)),
       ),
       child: _Pressable(
         onTap: onTap,
@@ -380,7 +382,7 @@ class ProgressCard extends StatelessWidget {
   }
 }
 
-/// Tombol aksi cepat: kapsul ikon berwarna + label. Target sentuh >= 48dp.
+/// Tombol aksi cepat: kapsul tinted dengan ikon berwarna + label. Target sentuh >= 48dp.
 class QuickActionTile extends StatelessWidget {
   const QuickActionTile({super.key, required this.icon, required this.label, required this.onTap, this.tone = StatTone.info, this.badge});
   final IconData icon;
@@ -410,11 +412,11 @@ class QuickActionTile extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [p.fg, Color.lerp(p.fg, p.onContainer, 0.35)!]),
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [BoxShadow(color: p.fg.withValues(alpha: 0.28), blurRadius: 8, offset: const Offset(0, 3))],
+                    color: p.container,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: p.fg.withValues(alpha: 0.22)),
                   ),
-                  child: Icon(icon, color: p.container, size: 25),
+                  child: Icon(icon, color: p.fg, size: 24),
                 ),
               ),
               const SizedBox(height: 6),
