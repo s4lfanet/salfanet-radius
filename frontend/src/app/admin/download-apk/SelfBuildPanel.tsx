@@ -41,6 +41,7 @@ function Check({ ok, label }: { ok: boolean; label: string }) {
 export default function SelfBuildPanel() {
   const [busy, setBusy] = useState(false);
   const [appName, setAppName] = useState('');
+  const [useLogo, setUseLogo] = useState(false);
   const [polling, setPolling] = useState(false);
   const query = useApiQuery<State>('/api/admin/apk/selfbuild', { refetchInterval: polling ? 4000 : false });
   const state = query.data;
@@ -113,9 +114,13 @@ export default function SelfBuildPanel() {
               className="w-full sm:w-72 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
             />
           </label>
+          <label className="flex items-center gap-2 text-xs text-slate-300">
+            <input type="checkbox" checked={useLogo} onChange={(e) => setUseLogo(e.target.checked)} />
+            Pakai logo perusahaan (Pengaturan Perusahaan) sebagai ikon aplikasi
+          </label>
           <div className="flex flex-wrap gap-2">
             {APPS.map(([key, label]) => (
-              <button key={key} disabled={busy || running || !state.lockedUrl || pre.blocked} onClick={() => call(() => apiAdmin('/api/admin/apk/selfbuild/server', { method: 'POST', body: JSON.stringify({ role: key, appName }) }), `Build ${label} dimulai.`)}
+              <button key={key} disabled={busy || running || !state.lockedUrl || pre.blocked} onClick={() => call(() => apiAdmin('/api/admin/apk/selfbuild/server', { method: 'POST', body: JSON.stringify({ role: key, appName, useLogo }) }), `Build ${label} dimulai.`)}
                 className="px-3 py-2 rounded-lg text-xs font-medium bg-cyan-600 hover:bg-cyan-500 text-white disabled:opacity-50">
                 Build {label}
               </button>

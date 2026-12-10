@@ -2,6 +2,7 @@ import 'server-only';
 import { spawn, execFileSync } from 'child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
 import { totalmem } from 'os';
+import { UPLOAD_DIR } from '@/lib/upload-dir';
 import { join } from 'path';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
@@ -339,6 +340,10 @@ done
 [ "$fetch_ok" = 1 ] || { log "Artefak Android Flutter tidak bisa diunduh. Cek koneksi server ke storage.googleapis.com dan sisa disk (df -h)."; exit 1; }
 
 log "flutter pub get"; "$FLUTTER" pub get || exit 1
+if [ -n "$ICON_DIR" ]; then
+  log "Ikon aplikasi dari logo perusahaan"
+  cp "$ICON_DIR/icon.png" "$ICON_DIR/icon_foreground.png" assets/icon/ && "$FLUTTER" pub run flutter_launcher_icons || { log "Pembuatan ikon gagal"; exit 1; }
+fi
 log "flutter build apk (API $API_URL)"
 "$FLUTTER" build apk --release --split-per-abi --android-skip-build-dependency-validation --dart-define=API_BASE_URL="$API_URL" || exit 1
 
@@ -370,7 +375,7 @@ function startJob(kind: JobKind, env: Record<string, string>, extra: Partial<Job
 }
 
 /** Start building one app on this server; the API URL is always this server's own. */
-export async function startServerBuild(role: string, appName?: string): Promise<{ ok: true; job: JobState } | { ok: false; error: string }> {
+export async function startServerBuild(role: string, appName?: string, useLogo = false): Promise<{ ok: true; job: JobState } | { ok: false; error: string }> {
   if (!(SELFBUILD_ROLES as string[]).includes(role)) return { ok: false, error: 'Aplikasi tidak dikenal.' };
   const running = readJob();
   if (running?.status === 'running') return { ok: false, error: 'Masih ada proses yang berjalan. Tunggu sampai selesai.' };
@@ -379,15 +384,60 @@ export async function startServerBuild(role: string, appName?: string): Promise<
   // Launcher name: letters, digits, spaces and . _ - only, so it is safe in the manifest and the shell.
   const label = (appName ?? '').trim();
   if (label && !/^[\p{L}\p{N} ._-]{1,30}$/u.test(label)) return { ok: false, error: 'Nama aplikasi hanya boleh huruf, angka, spasi, titik, strip, dan garis bawah (maks 30 karakter).' };
+  let iconDir = '';
+  if (useLogo) {
+    const made = await prepareCompanyIcon();
+    if (!made.ok) return { ok: false, error: made.error };
+    iconDir = made.dir;
+  }
   const url = await lockedApiUrl();
   if (!url) return { ok: false, error: 'URL server belum terdeteksi. Isi Base URL di Pengaturan Perusahaan atau NEXTAUTH_URL.' };
   return {
     ok: true,
     job: startJob('build', {
-      ROLE: role, API_URL: url, REPO: DEFAULT_REPO, REF: 'master', APP_LABEL: label,
+      ROLE: role, API_URL: url, REPO: DEFAULT_REPO, REF: 'master', APP_LABEL: label, ICON_DIR: iconDir,
       ...(process.env.ANDROID_HOME && !existsSync(join(BASE, 'android-sdk')) ? { ANDROID_HOME_OVERRIDE: process.env.ANDROID_HOME } : {}),
     }, { role: role as ApkTarget, url }),
   };
+}
+
+/**
+ * Launcher icons from the company logo set in Company Settings: a full icon on white and a
+ * transparent foreground that stays inside the adaptive-icon safe zone. The build script copies
+ * them over the app's assets/icon before flutter_launcher_icons runs.
+ */
+async function prepareCompanyIcon(): Promise<{ ok: true; dir: string } | { ok: false; error: string }> {
+  const company = await prisma.company.findFirst({ select: { logo: true } });
+  const logo = company?.logo?.trim();
+  if (!logo) return { ok: false, error: 'Logo perusahaan belum diisi. Unggah logo di Pengaturan Perusahaan atau matikan pilihan logo.' };
+  let input: Buffer | null = null;
+  try {
+    if (logo.startsWith('/api/uploads/')) {
+      const rel = logo.slice('/api/uploads/'.length).split('?')[0];
+      const full = join(UPLOAD_DIR, rel);
+      if (full.startsWith(UPLOAD_DIR) && existsSync(full)) input = readFileSync(full);
+    } else if (/^https?:\/\//.test(logo)) {
+      const res = await fetch(logo, { signal: AbortSignal.timeout(10000) });
+      if (res.ok) input = Buffer.from(await res.arrayBuffer());
+    }
+  } catch {
+    input = null;
+  }
+  if (!input) return { ok: false, error: 'File logo perusahaan tidak bisa dibaca. Unggah ulang logo di Pengaturan Perusahaan.' };
+  try {
+    const sharp = (await import('sharp')).default;
+    const dir = join(BASE, 'icon');
+    mkdirSync(dir, { recursive: true });
+    const fit = async (px: number) => sharp(input!).resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+    const SIZE = 1024;
+    const full = await fit(Math.round(SIZE * 0.8));
+    await sharp({ create: { width: SIZE, height: SIZE, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } }).composite([{ input: full, gravity: 'center' }]).png().toFile(join(dir, 'icon.png'));
+    const fg = await fit(Math.round(SIZE * 0.6));
+    await sharp({ create: { width: SIZE, height: SIZE, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: fg, gravity: 'center' }]).png().toFile(join(dir, 'icon_foreground.png'));
+    return { ok: true, dir };
+  } catch {
+    return { ok: false, error: 'Logo perusahaan tidak bisa diubah jadi ikon. Gunakan logo berformat PNG, JPG, atau WEBP.' };
+  }
 }
 
 export async function selfBuildState() {
