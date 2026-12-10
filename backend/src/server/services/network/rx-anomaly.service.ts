@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/server/db/client';
 import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
+import { notifyOnuAreaTechnicians } from './incident.service';
 
 const KEEP_DAYS = 14;
 const BASELINE_DAYS = 7;
@@ -91,6 +92,7 @@ export async function runRxAnomalyCheck(): Promise<{ raised: number; cleared: nu
         },
       });
       newOnes.push(label);
+      await notifyOnuAreaTechnicians(onu.id, 'Sinyal ONU turun', `${label}: turun ${drop.toFixed(1)} dB dari biasanya`);
       raised++;
     } else if (openId && drop <= threshold / 2) {
       await prisma.oltAlert.update({ where: { id: openId }, data: { isResolved: true, resolvedAt: now, resolvedBy: 'rx-anomaly' } });

@@ -8,6 +8,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useTranslation } from '@/hooks/useTranslation';
 import { apiAdmin } from '@/lib/api';
+import RouteEditor, { formatDistance, linePositions, pathLength } from './RouteEditor';
 
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
@@ -53,6 +54,9 @@ export interface ConnectionLine {
   color: string;
   /** Drawn from stored parent links (no cable segment) */
   derived?: boolean;
+  /** Saved route [lat, lng][] between the two nodes; straight line when absent */
+  path?: [number, number][];
+  pathType?: string;
 }
 
 interface UnifiedNetworkMapProps {
@@ -89,6 +93,8 @@ interface UnifiedNetworkMapProps {
   moveMode?: boolean;
   /** Called when a marker popup asks to enter move mode */
   onMoveModeChange?: (v: boolean) => void;
+  /** Called after a route was saved or removed so the page can reload the lines */
+  onRoutesChanged?: () => void;
 }
 
 function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -359,7 +365,7 @@ export default function UnifiedNetworkMap({
   filters, onEntityClick, onMapClick, addMode, pendingPin, onPinMoved, refreshSignal,
   connectMode, connectSource, onConnectNodeClick, connections, showConnections,
   flyToLocation, userLocation,
-  mapLayer = 'street', moveMode = false, onMoveModeChange,
+  mapLayer = 'street', moveMode = false, onMoveModeChange, onRoutesChanged,
 }: UnifiedNetworkMapProps) {
   const { t: _t } = useTranslation();
   const [entities, setEntities] = useState<MapEntity[]>([]);
@@ -367,6 +373,8 @@ export default function UnifiedNetworkMap({
   const [error, setError] = useState<string | null>(null);
   // Tracks whether the pending pin is mid-drag (suppresses re-play of drop animation)
   const [pinDragging, setPinDragging] = useState(false);
+  // Line whose route is being reshaped; its normal polyline is hidden meanwhile
+  const [editingConn, setEditingConn] = useState<ConnectionLine | null>(null);
 
   // Default center - will be overridden by map settings from API
   const [mapCenter, setMapCenter] = useState<[number, number]>([-8.6705, 115.2126]);
@@ -729,34 +737,50 @@ export default function UnifiedNetworkMap({
       )}
 
       {/* ── Connection polylines ────────────────────────────────────────── */}
-      {showConnections && connections && connections.map(conn => (
+      {showConnections && connections && connections.filter(conn => conn.id !== editingConn?.id).map(conn => {
+        const positions = linePositions(conn);
+        const meters = pathLength(positions);
+        const custom = !!conn.path;
+        return (
         <Polyline
           key={conn.id}
-          positions={[[conn.from.lat, conn.from.lng], [conn.to.lat, conn.to.lng]]}
+          positions={positions}
           pathOptions={{
             color: conn.color,
             weight: conn.derived ? 2 : Math.min(2 + conn.segmentCount * 0.3, 5),
             opacity: conn.derived ? 0.6 : 0.75,
-            dashArray: conn.derived ? '2 6' : conn.segmentCount === 1 ? '6 4' : undefined,
+            dashArray: custom ? undefined : conn.derived ? '2 6' : conn.segmentCount === 1 ? '6 4' : undefined,
           }}
         >
           <Popup>
-            <div className="p-2 min-w-[180px] text-sm">
+            <div className="p-2 min-w-[200px] text-sm">
               <p className="font-bold text-gray-900 mb-1">{conn.derived ? `${conn.from.type} → ${conn.to.type}` : conn.cableName}</p>
               <p className="text-gray-600">{conn.from.name} → {conn.to.name}</p>
-              {conn.derived ? (
-                <p className="text-gray-500">Relasi otomatis dari data infrastruktur</p>
-              ) : (
-                <>
-                  <p className="text-gray-500">{conn.tubeCount}T × {conn.coresPerTube}C = {conn.totalCores} core</p>
-                  {conn.lengthMeters > 0 && <p className="text-gray-400">≈{conn.lengthMeters}m</p>}
-                  <p className="text-gray-400">{conn.segmentCount} segment(s)</p>
-                </>
+              {!conn.derived && (
+                <p className="text-gray-500">{conn.tubeCount}T × {conn.coresPerTube}C = {conn.totalCores} core</p>
               )}
+              <p className="text-gray-700 font-medium">{formatDistance(meters)}{custom ? ` · jalur ${conn.pathType === 'auto' ? 'mengikuti jalan' : 'manual'}` : ' · garis lurus'}</p>
+              <button
+                type="button"
+                className="mt-2 w-full rounded-md bg-blue-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                onClick={() => setEditingConn(conn)}
+              >
+                {custom ? 'Edit jalur' : 'Atur jalur'}
+              </button>
             </div>
           </Popup>
         </Polyline>
-      ))}
+        );
+      })}
+
+      {editingConn && (
+        <RouteEditor
+          key={editingConn.id}
+          conn={editingConn}
+          onClose={() => setEditingConn(null)}
+          onSaved={() => { setEditingConn(null); onRoutesChanged?.(); }}
+        />
+      )}
 
       {/* ── Connect mode: highlight source node with pulsing ring ───── */}
       {connectMode && connectSource && (

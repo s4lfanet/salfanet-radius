@@ -548,5 +548,11 @@ async function createAlertIfNotExists(
         message,
       },
     });
+    // A lone weak signal goes to the technicians of that customer's area. A lone offline ONU
+    // is often just a switched-off modem, and mass outages are handled as incidents.
+    if (onuId && alertType === 'low_signal') {
+      const { notifyOnuAreaTechnicians } = await import('@/server/services/network/incident.service');
+      await notifyOnuAreaTechnicians(onuId, 'Sinyal ONU lemah', message);
+    }
   }
 }

@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (7)
+
+- Peta jaringan terpadu: jalur kabel bisa diatur manual, diadopsi dari Salfanet NMS.
+  - Klik garis (OLT/OTB/ODC/ODP) lalu Atur jalur: geser titik untuk membelokkan, ketuk titik kecil untuk menambah, ketuk dua kali atau tahan titik untuk menghapus, Tambah titik massal, Lurus, Simpan atau Batal.
+  - Tombol Ikuti jalan membuat jalur otomatis mengikuti jalan (layanan OSRM; bila server tidak bisa menjangkaunya, jalur digambar manual).
+  - Jarak jalur tampil saat garis diklik, dihitung dari bentuk jalur.
+  - Tombol baru menampilkan garis ODP ke pelanggan; jalurnya juga bisa dibelokkan.
+  - Tabel baru dibuat otomatis oleh updater. Tanpa jalur tersimpan, garis tetap lurus seperti sebelumnya.
+- Sinyal ONU lemah atau turun tajam pada satu pelanggan kini dikirim ke teknisi wilayahnya (sebelumnya hanya admin).
+
 ## 10 Des 2026 (6)
 
 - Gangguan FTTH, diadopsi dari Salfanet NMS (web, APK Teknisi 1.10.22).

@@ -4,7 +4,7 @@ import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import { X, SlidersHorizontal, ChevronDown, Loader2, Eye, EyeOff, Navigation, Move } from 'lucide-react';
+import { X, SlidersHorizontal, ChevronDown, Loader2, Eye, EyeOff, Navigation, Move, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import FilterPanel from '@/components/network/FilterPanel';
 import NetworkNodePanel, { type MapEntity } from '@/components/network/NetworkNodePanel';
@@ -43,6 +43,7 @@ export default function UnifiedMapPage() {
   // ── Connection lines state ─────────────────────────────────────────────
   const [connections, setConnections] = useState<ConnectionLine[]>([]);
   const [showConnections, setShowConnections] = useState(true);
+  const [showCustomerLinks, setShowCustomerLinks] = useState(false);
 
   // ── Basemap + move-marker mode (rendered in the shared top toolbar) ────
   const [mapLayer, setMapLayer] = useState<BasemapKey>('street');
@@ -104,10 +105,10 @@ export default function UnifiedMapPage() {
   // ── Load connections ───────────────────────────────────────────────────
   const loadConnections = useCallback(async () => {
     try {
-      const data = await apiAdmin<{ connections: ConnectionLine[] }>('/api/network/connections');
+      const data = await apiAdmin<{ connections: ConnectionLine[] }>(`/api/network/connections${showCustomerLinks ? '?customers=1' : ''}`);
       setConnections(data.connections || []);
     } catch (e: unknown) { console.error('Error loading connections:', e); }
-  }, []);
+  }, [showCustomerLinks]);
 
   useEffect(() => { loadConnections(); }, [loadConnections, refreshKey]);
 
@@ -216,6 +217,7 @@ export default function UnifiedMapPage() {
             mapLayer={mapLayer}
             moveMode={moveMode}
             onMoveModeChange={setMoveMode}
+            onRoutesChanged={loadConnections}
           />
 
           {/* Mobile: Filter panel toggle */}
@@ -270,6 +272,18 @@ export default function UnifiedMapPage() {
               )}
             >
               {showConnections ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            </button>
+
+            {/* Drop lines from each ODP to its customers */}
+            <button
+              onClick={() => setShowCustomerLinks(v => !v)}
+              title={showCustomerLinks ? 'Sembunyikan garis ODP ke pelanggan' : 'Tampilkan garis ODP ke pelanggan'}
+              className={cn(
+                'flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium shadow-lg transition border',
+                showCustomerLinks ? 'bg-amber-500 text-white border-amber-600' : 'bg-card text-muted-foreground border-border',
+              )}
+            >
+              <Users className="w-4 h-4" />
             </button>
 
             {/* Move-marker mode: drag infrastructure markers to fix positions */}
