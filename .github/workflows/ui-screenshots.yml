@@ -4,6 +4,13 @@ name: UI screenshots
 # di-commit ke docs/flutter-ui-refinement/screenshots/apps pada branch yang dipilih.
 on:
   workflow_dispatch:
+  push:
+    branches-ignore: [master]
+    paths:
+      - 'mobile/*/test/screenshots_test.dart'
+      - 'mobile/*/lib/**'
+      - 'mobile/shared_ui/lib/**'
+      - '.github/workflows/ui-screenshots.yml'
 
 permissions:
   contents: write
