@@ -17,3 +17,5 @@
 - Teknisi: detail tiket (NoticeBox, SectionCard, InfoRow, StatusBadge, CardTile) dan dialog reboot ditinjau; terbaca di kedua mode.
 - Pelanggan: layar kosong, error, dan StatBlock ditinjau. Tombol "Coba Lagi" tampak selebar layar di tangkapan karena tes tidak memakai padding `ScrollableCenter` (28 dp) seperti di aplikasi; bukan masalah pada aplikasi.
 - Yang dirender hanya komponen bersama dengan data contoh di kode tes. Layar nyata dengan data API (form pelanggan, tiket, top-up, dll.) belum ada tangkapannya. Status: DITINJAU DARI RENDER CI, belum diuji di perangkat.
+- Pelanggan, daftar tiket (data contoh lewat provider palsu di kode tes): kartu, pil status, dan teks terbaca di kedua mode. Tombol "Tiket Baru" (FloatingActionButton.extended) tergambar dengan bingkai hitam tebal di tangkapan layar terang dan gelap. Tidak ada kode tema atau layar yang membuat bingkai itu, dan mematikan sorotan fokus papan ketik di tes tidak menghilangkannya. **Penyebab belum diketahui**: bisa artefak lingkungan tes, bisa perilaku bawaan Flutter 3.47 yang juga muncul di perangkat. Perlu dicek di HP sungguhan sebelum rilis; tidak diubah karena belum ada bukti.
+
