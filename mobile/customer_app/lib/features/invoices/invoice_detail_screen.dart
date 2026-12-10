@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show StatusChip, StatTone;
 import 'package:printing/printing.dart';
 import 'package:provider/provider.dart';
 import '../../core/api/api_client.dart';
 import '../../core/formatters.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/theme/feature_colors.dart';
 import '../../core/widgets/state_views.dart';
 import '../../models/invoice.dart';
@@ -109,11 +109,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
 
   Widget _buildDetail(InvoiceDetailData inv) {
     final scheme = Theme.of(context).colorScheme;
-    final brightness = Theme.of(context).brightness;
     final overdue = inv.status.toUpperCase() == 'OVERDUE';
-    final statusColor = inv.isPaid
-        ? StatusColors.success(brightness)
-        : (overdue ? StatusColors.danger(brightness) : StatusColors.warning(brightness));
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -121,32 +117,16 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         Center(
           child: Column(
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: brightness == Brightness.dark ? 0.2 : 0.12),
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      inv.isPaid
-                          ? Icons.check_circle_rounded
-                          : (overdue ? Icons.warning_amber_rounded : Icons.schedule_rounded),
-                      size: 15,
-                      color: statusColor,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      inv.isPaid ? 'Lunas' : (overdue ? 'Terlambat' : 'Belum dibayar'),
-                      style: TextStyle(fontWeight: FontWeight.w700, color: statusColor, fontSize: 13),
-                    ),
-                  ],
-                ),
+              StatusChip(
+                label: inv.isPaid ? 'Lunas' : (overdue ? 'Terlambat' : 'Belum dibayar'),
+                tone: inv.isPaid ? StatTone.success : (overdue ? StatTone.danger : StatTone.warning),
+                icon: inv.isPaid ? Icons.check_circle_rounded : (overdue ? Icons.warning_amber_rounded : Icons.schedule_rounded),
               ),
               const SizedBox(height: 14),
-              Text(inv.amountFormatted, style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                inv.amountFormatted,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
               const SizedBox(height: 2),
               // The number is already in the app bar; the due date is what the
               // customer reads next.

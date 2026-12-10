@@ -10,11 +10,13 @@ Ringkasan:
 
 | APK | Layar | Memakai komponen premium | Warna hardcode |
 |---|---|---|---|
-| Pelanggan | 28 | 2 | 84 |
+| Pelanggan | 28 | 2 | 84* |
 | Admin | 46 | 2 | 1 |
 | Teknisi | 19 | 2 | 17 |
 | Kolektor | 16 | 2 | 0 |
 | Agen | 15 | 2 | 2 |
+
+\* Koreksi: pola hitung juga menangkap `StatusColors.*` dan `FeatureColors.*` (token lokal, bukan hex). Hex sungguhan di APK Pelanggan hanya di `invoice_pdf.dart` (warna PDF, wajar) dan file tema.
 
 Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai widget lokal tiap aplikasi (`EntityTile`, `DetailSection`, `StatusPill`, dsb.) yang sudah mengikuti tema, tapi belum seragam antar-APK.
 

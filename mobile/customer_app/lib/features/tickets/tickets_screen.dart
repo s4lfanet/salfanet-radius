@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/formatters.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/theme/feature_colors.dart';
 import '../../core/widgets/state_views.dart';
 import '../../models/ticket.dart';
@@ -145,41 +144,26 @@ class TicketStatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    final (label, color, icon) = visual(status, Theme.of(context).colorScheme, brightness);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: brightness == Brightness.dark ? 0.2 : 0.12),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 13, color: color),
-          const SizedBox(width: 5),
-          Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 11.5)),
-        ],
-      ),
-    );
+    final (label, tone, icon) = visual(status);
+    return StatusChip(label: label, tone: tone, icon: icon);
   }
 
   /// Icon plus word alongside the hue, so the state survives color blindness
   /// and greyscale screenshots.
-  static (String, Color, IconData) visual(String status, ColorScheme scheme, Brightness brightness) {
+  static (String, StatTone, IconData) visual(String status) {
     switch (status.toUpperCase()) {
       case 'OPEN':
-        return ('Terbuka', scheme.primary, Icons.markunread_mailbox_rounded);
+        return ('Terbuka', StatTone.info, Icons.markunread_mailbox_rounded);
       case 'IN_PROGRESS':
-        return ('Diproses', FeatureColors.ticket.of(brightness), Icons.engineering_rounded);
+        return ('Diproses', StatTone.info, Icons.engineering_rounded);
       case 'WAITING_CUSTOMER':
-        return ('Menunggu jawaban Anda', StatusColors.warning(brightness), Icons.reply_rounded);
+        return ('Menunggu jawaban Anda', StatTone.warning, Icons.reply_rounded);
       case 'RESOLVED':
-        return ('Selesai', StatusColors.success(brightness), Icons.check_circle_rounded);
+        return ('Selesai', StatTone.success, Icons.check_circle_rounded);
       case 'CLOSED':
-        return ('Ditutup', scheme.onSurfaceVariant, Icons.lock_rounded);
+        return ('Ditutup', StatTone.neutral, Icons.lock_rounded);
       default:
-        return (status, scheme.onSurfaceVariant, Icons.help_outline_rounded);
+        return (status, StatTone.neutral, Icons.help_outline_rounded);
     }
   }
 }
