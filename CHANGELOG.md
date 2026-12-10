@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (4)
+
+- Kolektor (web dan APK 1.5.18): data kolektor kini hanya berisi tagihan.
+  - Isi saldo (top-up) pelanggan tidak lagi muncul di daftar pelanggan, isolir, ringkasan tagihan dashboard, maupun setoran belum terkait.
+  - Tagihan yang dilunasi admin, online, atau saldo tetap tampil sebagai lunas dengan keterangan "bukan setoran Anda", dan tidak dihitung sebagai tagihan terkumpul atau setoran kolektor.
+
 ## 10 Des 2026 (3)
 
 - Notifikasi (web, Firebase/FCM ke aplikasi): melengkapi transaksi yang sebelumnya tidak memberi tahu siapa pun.

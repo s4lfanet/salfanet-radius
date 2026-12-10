@@ -39,6 +39,7 @@ interface Customer {
   pay_status?: 'paid' | 'unpaid' | 'none';
   has_overdue?: boolean;
   last_paid_at?: string | null;
+  paid_by_others?: boolean;
 }
 
 const STATUS = [
@@ -390,7 +391,7 @@ export default function CollectorCustomersPage() {
                         {c.unpaid_count > 0 ? (
                           <p className="mt-1 text-xs text-muted-foreground"><span className={cn('font-semibold', toneText('red'))}>{fmtRp(c.unpaid_amount)}</span> · {c.unpaid_count} tagihan</p>
                         ) : c.last_paid_at ? (
-                          <p className="mt-1 text-xs text-muted-foreground">Dibayar {fmtDate(c.last_paid_at)}</p>
+                          <p className="mt-1 text-xs text-muted-foreground">Dibayar {fmtDate(c.last_paid_at)}{c.paid_by_others ? ' · bukan setoran Anda' : ''}</p>
                         ) : null}
                       </td>
                       <td className="px-3 py-3">{actions(c)}</td>
@@ -436,7 +437,7 @@ export default function CollectorCustomersPage() {
                       <StatusPill tone={payStatus(c).tone}>{payStatus(c).label}</StatusPill>
                       {c.unpaid_count > 0
                         ? <p className="text-sm text-right"><span className={cn('font-semibold', toneText('red'))}>{fmtRp(c.unpaid_amount)}</span> <span className="text-muted-foreground">· {c.unpaid_count} tagihan</span></p>
-                        : c.last_paid_at && <p className="text-xs text-muted-foreground">Dibayar {fmtDate(c.last_paid_at)}</p>}
+                        : c.last_paid_at && <p className="text-xs text-muted-foreground">Dibayar {fmtDate(c.last_paid_at)}{c.paid_by_others ? ' · bukan setoran Anda' : ''}</p>}
                     </div>
                     {(c.unpaid_count > 0 || c.phone) && actions(c, 'grid')}
                   </div>

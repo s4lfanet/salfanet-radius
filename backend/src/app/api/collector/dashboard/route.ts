@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
       prisma.invoice.findMany({ where: { ...collected, paidAt: { gte: todayStart, lte: todayEnd } }, select: paidSelect }),
       customers
         ? prisma.invoice.findMany({
-            where: { user: customers, dueDate: { gte: periodStart, lte: periodEnd }, status: { not: 'CANCELLED' } },
+            where: { user: customers, dueDate: { gte: periodStart, lte: periodEnd }, status: { not: 'CANCELLED' }, invoiceType: { not: 'TOPUP' } },
             select: { amount: true, status: true },
           })
         : Promise.resolve([] as { amount: number; status: string }[]),
