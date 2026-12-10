@@ -173,8 +173,8 @@ void main() {
             ],
           ),
           bottomNavigationBar: ActionBar(actions: [
-            ActionSpec('Tandai lunas', Icons.check_rounded, null),
-            ActionSpec('Hapus', Icons.delete_outline_rounded, null, kind: ActionKind.danger),
+            ActionSpec('Tandai lunas', Icons.check_rounded, () {}),
+            ActionSpec('Hapus', Icons.delete_outline_rounded, () {}, kind: ActionKind.danger),
           ]),
         ),
       ));
