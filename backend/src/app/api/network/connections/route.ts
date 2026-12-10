@@ -27,7 +27,7 @@ const CONNECTION_COLORS: Record<string, string> = {
   'DEFAULT': '#6b7280',                // gray fallback
 };
 
-export async function GET(_request: NextRequest) {
+export async function GET(request: NextRequest) {
   const authCheck = await requirePermission('network.view');
   if (!authCheck.authorized) return authCheck.response;
   try {
@@ -200,6 +200,46 @@ export async function GET(_request: NextRequest) {
         color: CONNECTION_COLORS[`${from.type}:${to.type}`] || CONNECTION_COLORS.DEFAULT,
         derived: true,
       });
+    }
+
+    // ── ODP → customer lines (opt-in: thousands of short lines) ───────────
+    if (request.nextUrl.searchParams.get('customers') === '1') {
+      const assignments = await prisma.odpCustomerAssignment.findMany({
+        where: { customer: { latitude: { not: null }, longitude: { not: null } } },
+        select: { odpId: true, portNumber: true, customer: { select: { id: true, name: true, username: true, latitude: true, longitude: true } } },
+      });
+      for (const a of assignments) {
+        const from = dev.get(a.odpId);
+        if (!from || a.customer.latitude == null || a.customer.longitude == null) continue;
+        connections.push({
+          id: `rel:${a.odpId}:${a.customer.id}`,
+          cableId: '',
+          cableName: 'Drop pelanggan',
+          cableCode: undefined,
+          from: { id: from.id, type: 'ODP', name: from.name, code: from.code, lat: Number(from.lat), lng: Number(from.lng) },
+          to: { id: a.customer.id, type: 'CUSTOMER', name: a.customer.name || a.customer.username, code: a.customer.username, lat: a.customer.latitude, lng: a.customer.longitude },
+          segmentCount: 0,
+          tubeCount: 0,
+          coresPerTube: 0,
+          totalCores: 0,
+          lengthMeters: 0,
+          color: '#f59e0b',
+          derived: true,
+        });
+      }
+    }
+
+    // ── Drawn routes: a saved route replaces the straight line of its pair ─
+    const routes = await prisma.networkRoutePath.findMany({ select: { fromId: true, toId: true, coordinates: true, pathType: true } });
+    const routeByPair = new Map<string, { coordinates: [number, number][]; fromId: string; pathType: string }>();
+    for (const r of routes) {
+      if (Array.isArray(r.coordinates)) routeByPair.set(pairKey(r.fromId, r.toId), { coordinates: r.coordinates as [number, number][], fromId: r.fromId, pathType: r.pathType });
+    }
+    for (const c of connections as any[]) {
+      const r = routeByPair.get(pairKey(c.from.id, c.to.id));
+      if (!r) continue;
+      c.path = r.fromId === c.from.id ? r.coordinates : [...r.coordinates].reverse();
+      c.pathType = r.pathType;
     }
 
     return NextResponse.json({ connections });

@@ -3616,3 +3616,22 @@ model oltOnuRxHourly {
   @@index([hour])
   @@map("olt_onu_rx_hourly")
 }
+
+
+// Bentuk jalur kabel di peta antara dua titik (OLT/OTB/JC/ODC/ODP/pelanggan), digambar atau
+// dibelokkan manual atau otomatis mengikuti jalan. Tanpa baris ini garis lurus antar titik.
+model networkRoutePath {
+  id          String   @id @default(cuid())
+  fromType    String
+  fromId      String
+  toType      String
+  toId        String
+  coordinates Json
+  pathType    String   @default("manual")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([fromId, toId])
+  @@index([toId])
+  @@map("network_route_paths")
+}

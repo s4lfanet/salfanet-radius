@@ -130,3 +130,17 @@ export async function runIncidentEscalation(): Promise<{ escalated: number; remi
   }
   return { escalated, reminded };
 }
+
+/** FCM to the technicians covering the customer's area behind one ONU (no area, nobody covers it, or no customer: nothing is sent). */
+export async function notifyOnuAreaTechnicians(onuStatusId: string, title: string, body: string): Promise<void> {
+  try {
+    const onu = await prisma.oltOnuStatus.findUnique({ where: { id: onuStatusId }, select: { customer: { select: { areaId: true } } } });
+    const areaId = onu?.customer?.areaId;
+    if (!areaId) return;
+    for (const techId of await techniciansForAreas([areaId])) {
+      await sendFcmToTechnician(techId, { title, body, data: { type: 'network_incident' } });
+    }
+  } catch (error) {
+    console.error('[ONU alert] technician push failed:', error instanceof Error ? error.message : error);
+  }
+}
