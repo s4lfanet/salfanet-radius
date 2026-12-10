@@ -16,6 +16,9 @@ import 'package:customer_app/core/theme/theme_controller.dart';
 import 'package:customer_app/core/widgets/state_views.dart';
 import 'package:customer_app/features/auth/auth_provider.dart';
 import 'package:customer_app/features/more/more_screen.dart';
+import 'package:customer_app/features/tickets/ticket_provider.dart';
+import 'package:customer_app/features/tickets/tickets_screen.dart';
+import 'package:customer_app/models/ticket.dart';
 import 'package:customer_app/models/customer.dart';
 
 /// Font asli aplikasi dan ikon Material, supaya tangkapan layar terbaca (bukan kotak font uji).
@@ -35,6 +38,15 @@ void _size(WidgetTester t, double w, double h) {
   t.view.physicalSize = Size(w, h);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
+}
+
+/// Data contoh hanya untuk tangkapan layar; pemuatan dari API dimatikan.
+class _FakeTickets extends TicketProvider {
+  _FakeTickets(List<Ticket> items) {
+    tickets = items;
+  }
+  @override
+  Future<void> loadTickets() async {}
 }
 
 void main() {
@@ -86,6 +98,24 @@ void main() {
       ));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_status_$mode.png'));
+    });
+  }
+
+  for (final mode in ['terang', 'gelap']) {
+    testWidgets('tiket $mode', (t) async {
+      _size(t, 360, 900);
+      final theme = mode == 'gelap' ? AppTheme.dark() : AppTheme.light();
+      final now = DateTime(2026, 12, 10, 9, 30);
+      await t.pumpWidget(ChangeNotifierProvider<TicketProvider>(
+        create: (_) => _FakeTickets([
+          Ticket(id: '1', ticketNumber: 'TKT-0412', subject: 'Internet putus sejak pagi, lampu LOS merah', description: 'Mati total', status: 'IN_PROGRESS', priority: 'HIGH', createdAt: now, category: const TicketCategory(id: 'c', name: 'Gangguan'), assignedToName: 'Andi Teknisi', isAssigned: true),
+          Ticket(id: '2', ticketNumber: 'TKT-0398', subject: 'Minta ganti kata sandi WiFi', description: '', status: 'OPEN', priority: 'LOW', createdAt: now),
+          Ticket(id: '3', ticketNumber: 'TKT-0371', subject: 'Kecepatan lambat malam hari', description: '', status: 'RESOLVED', priority: 'MEDIUM', createdAt: now, resolvedAt: now),
+        ]),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const TicketsScreen()),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_tiket_$mode.png'));
     });
   }
 }
