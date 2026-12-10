@@ -74,9 +74,11 @@ class _MenuTileState extends State<MenuTile> {
             constraints: const BoxConstraints(minHeight: AppSizes.minTouchTarget + 56),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+              // Top-aligned so the icons in one row stay on one line when a neighbour's
+              // label wraps to two or three lines.
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Stack(
                     clipBehavior: Clip.none,

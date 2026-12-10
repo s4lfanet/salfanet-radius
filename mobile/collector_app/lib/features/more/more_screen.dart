@@ -197,7 +197,7 @@ class _MoreScreenState extends State<MoreScreen> {
           SearchField(hint: 'Cari menu, mis. setoran, bukti, ONT', onChanged: (v) => setState(() => _query = v)),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(Gap.page, 0, Gap.page, Gap.page),
+              padding: const EdgeInsets.fromLTRB(Gap.page, Gap.md, Gap.page, Gap.page),
               children: children,
             ),
           ),
