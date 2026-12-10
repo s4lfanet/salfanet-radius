@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (15)
+
+- Build APK di server sendiri: unduhan artefak Android Flutter (gradle wrapper) kini dicoba sampai 3 kali dan file unduhan yang rusak dibersihkan otomatis, jadi error "tar -xzf gradle-wrapper.tgz" tidak berulang. Kalau tetap gagal, log menjelaskan penyebab yang perlu dicek.
+- Versi semua APK naik ke 2.0.4 (build 104).
+
 ## 10 Des 2026 (14)
 
 - APK Kolektor: di Riwayat Pembayaran, keterangan "Dilunasi oleh ..." kini tampil penuh di baris sendiri, tidak terpotong lagi.
