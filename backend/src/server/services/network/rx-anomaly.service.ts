@@ -32,7 +32,7 @@ export async function recordRxSamples(oltId: string): Promise<void> {
     if (chunk.length === 0) continue;
     const rows = chunk.map((o) => Prisma.sql`(${crypto.randomUUID()}, ${o.id}, ${hour}, ${o.rxPower}, 1, ${o.rxPower}, ${o.rxPower})`);
     await prisma.$executeRaw`
-      INSERT INTO olt_onu_rx_hourly (id, onuId, `hour`, sumRx, cnt, minRx, maxRx)
+      INSERT INTO olt_onu_rx_hourly (id, onuId, hour, sumRx, cnt, minRx, maxRx)
       VALUES ${Prisma.join(rows)}
       ON DUPLICATE KEY UPDATE sumRx = sumRx + VALUES(sumRx), cnt = cnt + 1, minRx = LEAST(minRx, VALUES(minRx)), maxRx = GREATEST(maxRx, VALUES(maxRx))`;
   }
