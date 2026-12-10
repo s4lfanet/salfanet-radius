@@ -158,6 +158,8 @@ export async function pollOLTWithOptions(
       await pruneMissingOnus(oltId, discoveredKeys, registeredSerials, (discoveredOnus as any).uncfgAuthoritative === true);
     }
 
+    await import('@/server/services/network/rx-anomaly.service').then((m) => m.recordRxSamples(oltId)).catch((e) => console.error('[RX history]', e?.message || e));
+
     // Count ONU statuses
     const [totalOnu, onlineOnu, offlineOnu] = await Promise.all([
       prisma.oltOnuStatus.count({ where: { oltId } }),

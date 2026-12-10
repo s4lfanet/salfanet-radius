@@ -117,6 +117,8 @@ const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'radpostauth_cleanup',   name: 'RADIUS Auth Log Cleanup', description: 'Hapus log autentikasi RADIUS >30 hari', defaultSchedule: '30 3 * * *' },
   { type: 'telegram_backup',       name: 'Telegram Backup',       description: 'Backup database ke Telegram sesuai jadwal di Pengaturan Telegram', defaultSchedule: '*/5 * * * *' },
   { type: 'acs_alert',             name: 'ACS Alert',             description: 'Deteksi RX degradation & offline ONU via GenieACS', defaultSchedule: '*/3 * * * *' },
+  { type: 'network_incidents',    name: 'Gangguan Jaringan',     description: 'Insiden per node FTTH, eskalasi, pengingat TTR', defaultSchedule: '*/2 * * * *' },
+  { type: 'rx_anomaly',           name: 'Anomali RX ONU',        description: 'Sinyal ONU turun tajam dari kebiasaannya', defaultSchedule: '*/15 * * * *' },
 ]
 
 // ─── Schedule config ────────────────────────────────────────────────────────

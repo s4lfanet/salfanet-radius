@@ -8,12 +8,12 @@ import { prisma } from '@/server/db/client';
  */
 
 export type ImpactNodeType = 'OLT' | 'OTB' | 'JOINT_CLOSURE' | 'ODC' | 'ODP';
-type Ref = { type: ImpactNodeType; id: string };
+export type Ref = { type: ImpactNodeType; id: string };
 
 const MAX_DEPTH = 25;
-const key = (t: string, id: string) => `${t}:${id}`;
+export const key = (t: string, id: string) => `${t}:${id}`;
 
-interface Topology {
+export interface Topology {
   names: Map<string, string>;
   /** child key -> parent ref (first match by precedence) */
   parentOf: Map<string, Ref>;
@@ -21,7 +21,7 @@ interface Topology {
   children: Map<string, Ref[]>;
   customersByOdp: Map<string, Array<{
     portNumber: number; distance: number | null;
-    customer: { id: string; username: string; name: string; phone: string; status: string; expiredAt: Date | null; latitude: number | null; longitude: number | null };
+    customer: { id: string; username: string; name: string; phone: string; status: string; expiredAt: Date | null; latitude: number | null; longitude: number | null; areaId: string | null };
   }>>;
   onuByCustomer: Map<string, { status: string; rxPower: number | null; lastOfflineAt: Date | null }>;
   raw: {
@@ -33,7 +33,7 @@ interface Topology {
   };
 }
 
-async function loadTopology(): Promise<Topology> {
+export async function loadTopology(): Promise<Topology> {
   const [olts, otbs, jcs, odcs, odps, assignments, onus] = await Promise.all([
     prisma.networkOLT.findMany({ select: { id: true, name: true, latitude: true, longitude: true } }),
     prisma.network_otbs.findMany({ select: { id: true, name: true, oltId: true, latitude: true, longitude: true } }),
@@ -48,7 +48,7 @@ async function loadTopology(): Promise<Topology> {
     prisma.odpCustomerAssignment.findMany({
       select: {
         odpId: true, portNumber: true, distance: true,
-        customer: { select: { id: true, username: true, name: true, phone: true, status: true, expiredAt: true, latitude: true, longitude: true } },
+        customer: { select: { id: true, username: true, name: true, phone: true, status: true, expiredAt: true, latitude: true, longitude: true, areaId: true } },
       },
     }),
     prisma.oltOnuStatus.findMany({

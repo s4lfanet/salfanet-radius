@@ -279,6 +279,7 @@ const menuGroups: MenuGroup[] = [
           { titleKey: 'nav.splitterDiagrams', href: '/admin/network/diagrams', requiredPermission: 'network.view' },
           { titleKey: 'nav.networkTrace', href: '/admin/network/trace', requiredPermission: 'network.view' },
           { titleKey: 'nav.networkHealth', href: '/admin/network/health', requiredPermission: 'network.view' },
+          { titleKey: 'nav.networkIncidents', href: '/admin/network/incidents', requiredPermission: 'network.view' },
         ],
       },
       {

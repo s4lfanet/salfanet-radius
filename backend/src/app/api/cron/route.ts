@@ -243,6 +243,17 @@ export async function POST(request: NextRequest) {
         case 'acs_alert':
           result = await runAcsAlert()
           break
+        case 'network_incidents': {
+          const { runOutageCorrelation } = await import('@/server/services/network/outage-correlation.service')
+          const { runIncidentEscalation } = await import('@/server/services/network/incident.service')
+          result = { success: true, ...(await runOutageCorrelation()), ...(await runIncidentEscalation()) }
+          break
+        }
+        case 'rx_anomaly': {
+          const { runRxAnomalyCheck } = await import('@/server/services/network/rx-anomaly.service')
+          result = { success: true, ...(await runRxAnomalyCheck()) }
+          break
+        }
         case 'telegram_backup':
           result = await runTelegramBackup()
           break
