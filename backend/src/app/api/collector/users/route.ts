@@ -166,6 +166,8 @@ export async function GET(req: NextRequest) {
         has_paid_by_collector: paid.some(i => i.paidById === collector.id),
         // Paid by someone else (admin, online, balance): still shown as paid, never the collector's cash.
         last_paid_via_balance: paid.length > 0 && [...paid].sort((a, b) => +new Date(b.paidAt || 0) - +new Date(a.paidAt || 0))[0].paymentMethod === 'balance',
+        // Who settled the latest payment, for the mark next to "Lunas" in lists.
+        last_paid_by_label: paid.length > 0 ? paidByLabel([...paid].sort((a, b) => +new Date(b.paidAt || 0) - +new Date(a.paidAt || 0))[0]) : null,
         paid_by_others: paid.length > 0 && paid.every(i => i.paidById !== collector.id),
       };
     });

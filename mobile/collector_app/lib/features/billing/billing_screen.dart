@@ -50,7 +50,9 @@ class _BillingScreenState extends State<BillingScreen> {
 
   String _lastPaid(Map<String, dynamic> u) {
     final d = DateTime.tryParse('${u['last_paid_at'] ?? ''}');
-    return d == null ? '' : ' · dibayar ${formatDate(d.toLocal())}';
+    if (d == null) return '';
+    final by = u['paid_by_others'] == true ? ' · oleh ${u['last_paid_by_label'] ?? 'admin'}' : '';
+    return ' · dibayar ${formatDate(d.toLocal())}$by';
   }
 
   num get _total => _users.fold(0, (s, u) => s + (num.tryParse('${u['unpaid_amount']}') ?? 0));
