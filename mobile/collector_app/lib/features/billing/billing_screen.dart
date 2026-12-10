@@ -22,6 +22,9 @@ class _BillingScreenState extends State<BillingScreen> {
   String? _error;
   List<Map<String, dynamic>> _users = [];
   String _query = '';
+  String _filter = 'unpaid';
+
+  static const _filters = [('unpaid', 'Belum lunas'), ('paid', 'Lunas'), ('all', 'Semua')];
 
   @override
   void initState() {
@@ -35,7 +38,7 @@ class _BillingScreenState extends State<BillingScreen> {
       _error = null;
     });
     try {
-      final res = await ApiClient.instance.get('/api/collector/users', query: {'filter': 'unpaid'});
+      final res = await ApiClient.instance.get('/api/collector/users', query: {'filter': _filter});
       final list = res is Map ? res['users'] : null;
       setState(() => _users = [for (final u in list is List ? list : const []) Map<String, dynamic>.from(u as Map)]);
     } on ApiException catch (e) {
@@ -43,6 +46,11 @@ class _BillingScreenState extends State<BillingScreen> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  String _lastPaid(Map<String, dynamic> u) {
+    final d = DateTime.tryParse('${u['last_paid_at'] ?? ''}');
+    return d == null ? '' : ' · dibayar ${formatDate(d.toLocal())}';
   }
 
   num get _total => _users.fold(0, (s, u) => s + (num.tryParse('${u['unpaid_amount']}') ?? 0));
@@ -61,6 +69,10 @@ class _BillingScreenState extends State<BillingScreen> {
       body: Column(
         children: [
           SearchField(hint: 'Cari pelanggan…', onChanged: (v) => setState(() => _query = v)),
+          FilterChipRow(options: _filters, selected: _filter, onSelected: (v) {
+            _filter = v;
+            _load();
+          }),
           if (!_loading && users.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, 0),
@@ -70,7 +82,7 @@ class _BillingScreenState extends State<BillingScreen> {
                   const SizedBox(width: Gap.sm),
                   Expanded(
                     child: Text(
-                      '${users.length} pelanggan · total ${formatCurrency(_total)}',
+                      _filter == 'paid' ? '${users.length} pelanggan' : '${users.length} pelanggan · belum dibayar ${formatCurrency(_total)}',
                       style: TextStyle(fontSize: 12.5, color: context.colors.onSurfaceVariant),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -85,8 +97,8 @@ class _BillingScreenState extends State<BillingScreen> {
               error: _error,
               isEmpty: users.isEmpty,
               emptyIcon: Icons.check_circle_outline_rounded,
-              emptyMessage: 'Semua tagihan lunas',
-              emptyHint: 'Tidak ada tagihan terbuka di area Anda.',
+              emptyMessage: _filter == 'unpaid' ? 'Semua tagihan lunas' : 'Tidak ada pelanggan',
+              emptyHint: _filter == 'unpaid' ? 'Tidak ada tagihan terbuka di area Anda.' : 'Coba ubah filter atau kata kunci.',
               onRetry: _load,
               child: RefreshableList(
                 itemCount: users.length,
@@ -94,15 +106,20 @@ class _BillingScreenState extends State<BillingScreen> {
                 itemBuilder: (_, i) {
                   final u = users[i];
                   final count = num.tryParse('${u['unpaid_count']}') ?? 0;
+                  final settled = count == 0;
                   return EntityTile(
-                    icon: Icons.receipt_long_outlined,
-                    tone: u['has_overdue'] == true ? Tone.danger : Tone.warning,
+                    icon: settled ? Icons.check_circle_outline_rounded : Icons.receipt_long_outlined,
+                    tone: settled ? Tone.success : (u['has_overdue'] == true ? Tone.danger : Tone.warning),
                     title: '${i + 1}. ${(u['name'] ?? u['username'] ?? '-').toString()}',
-                    subtitle: '${u['username'] ?? ''} · $count tagihan',
-                    trailing: AmountTrailing(
-                      amount: formatCurrency(num.tryParse('${u['unpaid_amount']}') ?? 0),
-                      pill: StatusPill(label: u['has_overdue'] == true ? 'Terlambat' : 'Belum lunas', tone: u['has_overdue'] == true ? Tone.danger : Tone.warning),
-                    ),
+                    subtitle: settled
+                        ? '${u['username'] ?? ''}${_lastPaid(u)}'
+                        : '${u['username'] ?? ''} · $count tagihan',
+                    trailing: settled
+                        ? const StatusPill(label: 'Lunas', tone: Tone.success)
+                        : AmountTrailing(
+                            amount: formatCurrency(num.tryParse('${u['unpaid_amount']}') ?? 0),
+                            pill: StatusPill(label: u['has_overdue'] == true ? 'Terlambat' : 'Belum lunas', tone: u['has_overdue'] == true ? Tone.danger : Tone.warning),
+                          ),
                     onTap: () => openCustomerSheet(context, u, _load),
                   );
                 },

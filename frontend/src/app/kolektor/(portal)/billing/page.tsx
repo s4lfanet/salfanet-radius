@@ -395,6 +395,11 @@ export default function CollectorBillingPage() {
                   </StatusPill>
                 </div>
                 <p className="mt-0.5 text-xs text-muted-foreground break-words">#{inv.invoiceNumber} · jatuh tempo {fmtDate(inv.dueDate)}</p>
+                {paid && inv.paid_by_label && (
+                  <p className="mt-0.5 text-xs text-muted-foreground break-words">
+                    Dilunasi oleh <span className={cn('font-medium', inv.collected_by_me ? toneText('green') : 'text-foreground')}>{inv.paid_by_label}</span>{inv.paidAt ? <> · {fmtDate(inv.paidAt)}</> : null}
+                  </p>
+                )}
               </div>
 
               {!paid ? (
