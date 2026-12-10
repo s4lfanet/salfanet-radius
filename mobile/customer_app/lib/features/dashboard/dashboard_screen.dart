@@ -661,21 +661,16 @@ class _UnpaidInvoiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final brightness = Theme.of(context).brightness;
     final overdue = invoice.isOverdue;
-    final accentColor = overdue
-        ? StatusColors.danger(brightness)
-        : StatusColors.warning(brightness);
+    final tone = overdue ? context.semanticColors.danger : context.semanticColors.warning;
 
-    // A plain card like the rest of the page: the status reads from the
-    // colored icon and label, and the brand button stays the only filled
-    // color, instead of a tinted panel competing with it.
+    // Tinted warning/danger panel: the only card on this screen that costs the customer something
+    // if missed. Status reads from icon + label too, not color alone.
     return Container(
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
+        color: tone.container,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: scheme.outlineVariant),
+        border: Border.all(color: tone.fg.withValues(alpha: 0.35)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -686,32 +681,45 @@ class _UnpaidInvoiceCard extends StatelessWidget {
               Icon(
                 overdue ? Icons.warning_amber_rounded : Icons.schedule_rounded,
                 size: 18,
-                color: accentColor,
+                color: tone.fg,
               ),
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
                   overdue ? 'Tagihan terlambat' : 'Tagihan belum dibayar',
                   style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(color: accentColor),
+                      ?.copyWith(color: tone.onContainer),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          Text(
-            formatCurrency(invoice.amount),
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(color: scheme.onSurface),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              formatCurrency(invoice.amount),
+              maxLines: 1,
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: tone.onContainer,
+                fontWeight: FontWeight.w800,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
           ),
           const SizedBox(height: 3),
           Text(
             'Jatuh tempo ${formatDate(invoice.dueDate)} · ${invoice.invoiceNumber}',
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: scheme.onSurfaceVariant),
+                ?.copyWith(color: tone.onContainer.withValues(alpha: 0.85)),
           ),
           const SizedBox(height: 14),
           FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: tone.fg,
+              foregroundColor: tone.container,
+              minimumSize: const Size.fromHeight(48),
+            ),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => InvoiceDetailScreen(invoice: invoice),
@@ -732,29 +740,45 @@ class _ConnectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final (label, icon, color) = switch (isOnline) {
-      true => (
-        'Terkoneksi',
-        Icons.wifi_rounded,
-        StatusColors.success(theme.brightness),
-      ),
-      false => (
-        'Terputus',
-        Icons.wifi_off_rounded,
-        StatusColors.danger(theme.brightness),
-      ),
-      null => (
-        'Status belum tersedia',
-        Icons.wifi_find_rounded,
-        theme.colorScheme.onSurfaceVariant,
-      ),
+    final sem = context.semanticColors;
+    // No status from the server means no claim either way: neutral, never a guessed "online".
+    final (label, hint, icon, tone) = switch (isOnline) {
+      true => ('Terkoneksi', 'Internet Anda sedang tersambung', Icons.wifi_rounded, sem.success),
+      false => ('Terputus', 'Cek kabel dan lampu modem, lalu buat tiket bila masih putus', Icons.wifi_off_rounded, sem.danger),
+      null => ('Status belum tersedia', 'Server belum mengirim status koneksi', Icons.wifi_find_rounded, sem.neutral),
     };
-    return Card(
-      child: ListTile(
-        leading: Icon(icon, color: color),
-        title: Text(
-          label,
-          style: theme.textTheme.titleSmall?.copyWith(color: color),
+    return Semantics(
+      container: true,
+      label: 'Status koneksi: $label',
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: tone.container,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: tone.fg.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: tone.fg, borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, color: tone.container, size: 22),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: ExcludeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: theme.textTheme.titleSmall?.copyWith(color: tone.onContainer)),
+                    const SizedBox(height: 2),
+                    Text(hint, style: theme.textTheme.bodySmall?.copyWith(color: tone.onContainer.withValues(alpha: 0.85))),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
