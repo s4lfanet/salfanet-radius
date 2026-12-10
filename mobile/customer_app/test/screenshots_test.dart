@@ -54,6 +54,8 @@ void main() {
   setUpAll(() async {
     await _loadFonts();
     await initializeDateFormatting('id_ID');
+    // Tanpa ini tes mode desktop menggambar sorotan fokus papan ketik pada tombol pertama.
+    FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
   });
 
   for (final mode in ['terang', 'gelap']) {
