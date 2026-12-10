@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (9)
+
+- Penempatan pelanggan ke ODP: pemilih ODP dan port diperbaiki, diadopsi dari Salfanet NMS.
+  - Ada kolom cari ODP/ODC/OLT, daftar ODP urut terdekat dengan jarak dan sisa port, serta kotak port yang menampilkan port terpakai (tidak bisa dipilih).
+  - Tombol Pakai port kosong pertama. Berlaku di Tambah dan Ubah penempatan.
+
 ## 10 Des 2026 (8)
 
 - Menu baru Jaringan > Anggaran Redaman, diadopsi dari Salfanet NMS.

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X, Search, Wifi, MapPin, Users } from 'lucide-react';
 import { apiAdmin, ApiError } from '@/lib/api';
+import OdpPortPicker from './OdpPortPicker';
 
 interface Customer {
   id: string;
@@ -308,73 +309,13 @@ export default function AssignCustomerDialog({
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2 max-h-96 overflow-y-auto">
-                  {nearestODPs.map((odp) => (
-                    <button
-                      key={odp.id}
-                      onClick={() => {
-                        setSelectedODP(odp);
-                        setSelectedPort(null);
-                      }}
-                      disabled={odp.availablePorts.length === 0}
-                      className={`w-full text-left p-4 rounded-lg border-2 transition ${
-                        selectedODP?.id === odp.id
-                          ? 'border-green-500 bg-green-50 dark:bg-green-900/20'
-                          : odp.availablePorts.length === 0
-                          ? 'border-border opacity-50 cursor-not-allowed'
-                          : 'border-border hover:border-green-300 hover:bg-muted'
-                      }`}
-                    >
-                      <div className="flex justify-between items-start mb-2">
-                        <div className="font-medium text-foreground">
-                          {odp.name}
-                        </div>
-                        <div className="text-sm font-semibold text-blue-600 dark:text-blue-400">
-                          {odp.distance} km
-                        </div>
-                      </div>
-                      <div className="text-xs text-muted-foreground space-y-1">
-                        <div>OLT: {odp.olt.name} - PON {odp.ponPort}</div>
-                        {odp.odc && <div>ODC: {odp.odc.name}</div>}
-                        <div className="flex items-center gap-2 mt-2">
-                          <span
-                            className={`px-2 py-1 rounded ${
-                              odp.availablePorts.length > 0
-                                ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
-                                : 'bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300'
-                            }`}
-                          >
-                            {odp.availablePorts.length}/{odp.portCount} ports available
-                          </span>
-                        </div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Port Selection */}
-              {selectedODP && selectedODP.availablePorts.length > 0 && (
-                <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                  <label className="block text-sm font-medium text-muted-foreground mb-2">
-                    Select Port
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {selectedODP.availablePorts.map((port) => (
-                      <button
-                        key={port}
-                        onClick={() => setSelectedPort(port)}
-                        className={`p-2 rounded-lg border-2 font-medium transition ${
-                          selectedPort === port
-                            ? 'border-green-500 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
-                            : 'border-border hover:border-green-300'
-                        }`}
-                      >
-                        Port {port}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <OdpPortPicker
+                  odps={nearestODPs}
+                  selectedOdpId={selectedODP?.id ?? null}
+                  selectedPort={selectedPort}
+                  onSelectOdp={(o) => { setSelectedODP(nearestODPs.find((x) => x.id === o.id) ?? null); setSelectedPort(null); }}
+                  onSelectPort={setSelectedPort}
+                />
               )}
 
               {/* Notes */}
