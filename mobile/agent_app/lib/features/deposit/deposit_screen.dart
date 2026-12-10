@@ -4,7 +4,7 @@ import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show PaymentOutcome, PaymentOutcomeStatus, showPaymentOutcome;
 
 import '../../core/api/api_client.dart';
 import '../../core/formatters.dart';
@@ -12,6 +12,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/filter_grid.dart';
 import '../auth/auth_provider.dart';
+import 'payment_webview_screen.dart';
 
 /// Isi saldo agen: bayar lewat payment gateway (QRIS/VA/e-wallet) atau transfer
 /// manual ke rekening admin dengan bukti transfer — sama dengan portal web agen.
@@ -131,17 +132,40 @@ class _DepositScreenState extends State<DepositScreen> {
         'gateway': _gateway,
         if (_method != null) 'paymentMethod': _method,
       });
-      final url = (res is Map && res['deposit'] is Map) ? (res['deposit'] as Map)['paymentUrl']?.toString() : null;
-      if (url == null || url.isEmpty) throw ApiException('Link pembayaran tidak diterima. Coba lagi.');
-      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      final deposit = (res is Map && res['deposit'] is Map) ? res['deposit'] as Map : null;
+      final url = deposit?['paymentUrl']?.toString();
+      final depositId = deposit?['id']?.toString();
+      if (url == null || url.isEmpty || depositId == null) throw ApiException('Link pembayaran tidak diterima. Coba lagi.');
+      final absolute = Uri.parse(url).hasScheme ? url : '${ApiClient.instance.baseUrl.replaceFirst(RegExp(r'/+$'), '')}$url';
       if (!mounted) return;
-      showToast(context, 'Selesaikan pembayaran di browser. Saldo bertambah otomatis setelah lunas.');
-      Navigator.pop(context, true);
+      await Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => PaymentWebViewScreen(url: absolute, title: 'Isi Saldo')),
+      );
+      if (!mounted) return;
+      await showPaymentOutcome(
+        context,
+        title: 'Isi Saldo',
+        paidMessage: 'Pembayaran berhasil. Saldo sudah bertambah.',
+        check: () => _checkDeposit(depositId),
+      );
+      if (mounted) Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<PaymentOutcome> _checkDeposit(String depositId) async {
+    final res = await ApiClient.instance.get('/api/agent/deposit/check', query: {'orderId': depositId});
+    final deposit = res is Map ? res['deposit'] : null;
+    final status = deposit is Map ? deposit['status']?.toString() : null;
+    if (status == 'PAID') {
+      final balance = deposit is Map ? deposit['newBalance'] : null;
+      return PaymentOutcome(PaymentOutcomeStatus.paid, detail: balance is num ? 'Saldo sekarang ${formatCurrency(balance)}' : null);
+    }
+    if (status == null || status == 'PENDING') return const PaymentOutcome(PaymentOutcomeStatus.pending);
+    return const PaymentOutcome(PaymentOutcomeStatus.failed);
   }
 
   Future<void> _submitManual() async {

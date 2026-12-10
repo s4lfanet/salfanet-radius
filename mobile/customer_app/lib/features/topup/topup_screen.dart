@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show PaymentOutcome, PaymentOutcomeStatus, showPaymentOutcome;
 import '../dashboard/dashboard_provider.dart';
 import '../payment/payment_flow.dart';
 import '../../core/api/api_client.dart';
@@ -70,9 +71,17 @@ class _DirectTopupTabState extends State<_DirectTopupTab> {
     }
     setState(() => _error = null);
     try {
-      final url = await context.read<TopupProvider>().topupDirect(amount: amount, gateway: _selectedGateway!);
+      final provider = context.read<TopupProvider>();
+      final topup = await provider.topupDirect(amount: amount, gateway: _selectedGateway!);
       if (!mounted) return;
-      await openPaymentUrl(context, url, title: 'Top Up Saldo');
+      await openPaymentUrl(context, topup.url, title: 'Top Up Saldo');
+      if (!mounted) return;
+      await showPaymentOutcome(
+        context,
+        title: 'Top Up Saldo',
+        paidMessage: 'Top up berhasil. Saldo Anda sudah bertambah.',
+        check: () => provider.checkTopup(topup.invoiceId),
+      );
       if (mounted) {
         context.read<DashboardProvider>().load(silent: true);
         Navigator.pop(context);
