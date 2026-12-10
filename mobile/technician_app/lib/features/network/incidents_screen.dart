@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/api/api_client.dart';
-import '../../core/formatters.dart';
+import '../../core/formatters.dart' show formatDateTime;
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
 import '../../core/widgets/azure.dart';
