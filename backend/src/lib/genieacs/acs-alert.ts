@@ -196,6 +196,9 @@ export async function runAcsAlert(): Promise<{
 
   let newAlerts = 0;
   let resolved = 0;
+  // One admin-app notice per kind per run, so a mass outage is one push, not hundreds.
+  const newOffline: string[] = [];
+  const newLowSignal: string[] = [];
 
   for (const device of devices) {
     // Skip probe/discovery pseudo-devices
@@ -216,6 +219,7 @@ export async function runAcsAlert(): Promise<{
       );
       if (created) {
         newAlerts++;
+        newOffline.push(d.pppUsername || d.serialNumber);
         if (target) {
           const name = await resolveCustomerName(d.pppUsername);
           const msg = [
@@ -245,6 +249,7 @@ export async function runAcsAlert(): Promise<{
       );
       if (created) {
         newAlerts++;
+        newLowSignal.push(d.pppUsername || d.serialNumber);
         if (target) {
           const name = await resolveCustomerName(d.pppUsername);
           const tingkat = severity === 'critical' ? '🚨 KRITIS' : '⚠️ MEMBURUK';
@@ -261,6 +266,15 @@ export async function runAcsAlert(): Promise<{
       await resolveAcsAlert('low_signal', d.serialNumber);
       resolved++;
     }
+  }
+
+  const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+  const summary = (names: string[]) => `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` dan ${names.length - 3} lainnya` : ''}`;
+  if (newOffline.length > 0) {
+    await notifyAdmins({ type: 'onu_offline', title: `${newOffline.length} ONU Tidak Terpantau`, message: summary(newOffline), link: '/admin/genieacs' });
+  }
+  if (newLowSignal.length > 0) {
+    await notifyAdmins({ type: 'onu_low_signal', title: `Redaman ONU Tinggi (${newLowSignal.length})`, message: summary(newLowSignal), link: '/admin/genieacs' });
   }
 
   return { success: true, checked: devices.length, newAlerts, resolved };

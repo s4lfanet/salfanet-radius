@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (3)
+
+- Notifikasi (web, Firebase/FCM ke aplikasi): melengkapi transaksi yang sebelumnya tidak memberi tahu siapa pun.
+  - Admin menerima notifikasi saat pelanggan mengirim bukti transfer atau pembayaran manual dari aplikasi.
+  - Pelanggan menerima notifikasi saat admin menambah saldo deposit dan saat reward referral dikreditkan.
+  - Admin menerima notifikasi untuk ONU tidak terpantau atau redaman tinggi (satu ringkasan per pengecekan), tugas sinkron RADIUS atau tugas eksternal yang gagal, dan backup otomatis yang gagal. Sebelumnya hanya lewat Telegram.
+  - Notifikasi ke satu akun admin (mis. pendaftaran disetujui) kini juga dikirim lewat FCM.
+
+---
+
 ## 10 Des 2026 (2)
 
 - Aplikasi Agen: isi saldo lewat payment gateway kini dibuka di dalam aplikasi (tidak lagi pindah ke browser). Setelah bayar, aplikasi memeriksa deposit dan menampilkan hasilnya: berhasil dengan saldo terbaru, gagal, atau masih menunggu.

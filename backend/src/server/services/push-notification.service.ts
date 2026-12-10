@@ -891,6 +891,13 @@ export async function sendWebPushToAdmin(
     where: { adminId, isActive: true },
     select: { id: true, endpoint: true, p256dh: true, auth: true, expirationTime: true },
   });
+  // The admin Flutter app gets the same notice through FCM. Best effort.
+  try {
+    const { sendFcmToAdmin } = await import('@/server/services/fcm-push.service');
+    await sendFcmToAdmin(adminId, { title: payload.title, body: payload.body, url: payload.url, tag: payload.tag });
+  } catch (error) {
+    console.error('[Push] admin FCM failed:', error instanceof Error ? error.message : error);
+  }
   return sendToStoredSubscriptions(subscriptions, payload, 'admin');
 }
 

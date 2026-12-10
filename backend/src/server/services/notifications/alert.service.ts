@@ -28,6 +28,14 @@ interface DeadTaskAlertData {
  * Best-effort: silently fails if Telegram is not configured.
  */
 export async function sendDeadTaskAlert(data: DeadTaskAlertData): Promise<void> {
+  // The admin app (bell + FCM) hears about it even when Telegram is not set up.
+  const { notifyAdmins } = await import('./event-notices.service');
+  await notifyAdmins({
+    type: 'dead_task',
+    title: data.taskType === 'external_task' ? 'Tugas Eksternal Gagal' : 'Sinkron RADIUS Gagal',
+    message: `${data.username || data.entityType || data.taskId}: ${(data.error || 'Unknown').slice(0, 120)}`,
+    link: '/admin',
+  });
   try {
     const settings = await prisma.telegramBackupSettings.findFirst({
       where: { enabled: true },

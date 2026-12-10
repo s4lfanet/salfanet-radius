@@ -283,6 +283,14 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+    await notifyAdmins({
+      type: 'manual_payment_submitted',
+      title: 'Pembayaran Manual Baru',
+      message: `${user.name || user.username} membuat pembayaran manual untuk invoice ${payment.invoice?.invoiceNumber || ''}`.trim(),
+      link: '/admin/manual-payments',
+    });
+
     return NextResponse.json({
       success: true,
       message: 'Pembayaran berhasil dibuat. Menunggu konfirmasi admin.',
