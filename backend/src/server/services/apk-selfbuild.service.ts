@@ -104,7 +104,25 @@ export interface Preflight {
   git: boolean;
   freeDiskGb: number | null;
   ramGb: number;
+  swapGb: number;
+  /** Notices about disk or memory; each says how much to add. */
   warnings: string[];
+  /** True when a build cannot succeed with the resources the server has now. */
+  blocked: boolean;
+}
+
+// A build needs about this much RAM plus swap, and disk once the toolchain is installed.
+const NEED_MEM_GB = 6;
+const NEED_DISK_GB = 10;
+const NEED_DISK_FIRST_GB = 15;
+
+function swapGb(): number {
+  try {
+    const m = /SwapTotal:\s+(\d+) kB/.exec(readFileSync('/proc/meminfo', 'utf-8'));
+    return m ? Math.round((parseInt(m[1], 10) / 1024 / 1024) * 10) / 10 : 0;
+  } catch {
+    return 0;
+  }
 }
 
 export function preflight(): Preflight {
@@ -114,10 +132,44 @@ export function preflight(): Preflight {
   const git = hasCommand('git');
   const disk = freeDiskGb();
   const ram = Math.round((totalmem() / 1024 ** 3) * 10) / 10;
+  const swap = swapGb();
+  const ready = flutter && sdk && java !== null && java >= 17 && git;
   const warnings: string[] = [];
-  if (disk !== null && disk < 10) warnings.push(`Ruang disk kosong ${disk} GB; build butuh sekitar 10 GB.`);
-  if (ram < 3.5) warnings.push(`RAM ${ram} GB; build bisa gagal atau mengganggu layanan lain (FreeRADIUS, billing). Tambahkan swap atau build via GitHub.`);
-  return { ready: flutter && sdk && java !== null && java >= 17 && git, flutter, androidSdk: sdk, java17: java !== null && java >= 17, git, freeDiskGb: disk, ramGb: ram, warnings };
+  let blocked = false;
+
+  const needDisk = ready ? NEED_DISK_GB : NEED_DISK_FIRST_GB;
+  if (disk !== null && disk < needDisk) {
+    const add = Math.ceil(needDisk - disk) + 5;
+    warnings.push(`Disk kosong ${disk} GB, build ${ready ? '' : 'pertama '}butuh minimal ${needDisk} GB. Tambahkan disk sekitar ${add} GB atau bersihkan ruang di server.`);
+    if (disk < 5) blocked = true;
+  }
+  const mem = Math.round((ram + swap) * 10) / 10;
+  if (mem < NEED_MEM_GB) {
+    const add = Math.ceil(NEED_MEM_GB - mem);
+    warnings.push(`RAM ${ram} GB + swap ${swap} GB = ${mem} GB, build butuh sekitar ${NEED_MEM_GB} GB. Tambahkan swap atau RAM sekitar ${add} GB, kalau tidak build bisa dimatikan sistem dan mengganggu layanan lain (FreeRADIUS, billing).`);
+    if (mem < 3) blocked = true;
+  }
+  const avail = availableRamGb();
+  if (avail !== null && avail < 1.5) warnings.push(`RAM yang tersedia sekarang hanya ${avail} GB. Tunggu beban server turun sebelum build.`);
+
+  return { ready, flutter, androidSdk: sdk, java17: java !== null && java >= 17, git, freeDiskGb: disk, ramGb: ram, swapGb: swap, warnings, blocked };
+}
+
+function availableRamGb(): number | null {
+  try {
+    const m = /MemAvailable:\s+(\d+) kB/.exec(readFileSync('/proc/meminfo', 'utf-8'));
+    return m ? Math.round((parseInt(m[1], 10) / 1024 / 1024) * 10) / 10 : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Plain-language cause of a failed build, read from the log. */
+export function failureHint(log: string): string | null {
+  if (/No space left on device/i.test(log)) return 'Disk server penuh. Tambahkan ruang disk (minimal 10 GB kosong) lalu coba lagi.';
+  if (/OutOfMemoryError|Cannot allocate memory|\bKilled\b|exit code 137|daemon disappeared|Gradle build daemon/i.test(log)) return 'Build dimatikan karena RAM habis. Tambahkan swap atau RAM (total minimal 6 GB) lalu coba lagi.';
+  if (/storage\.googleapis\.com|Could not resolve|Connection (timed out|reset)|Unable to download/i.test(log)) return 'Unduhan alat build gagal. Cek koneksi server ke internet (storage.googleapis.com, github.com) lalu coba lagi.';
+  return null;
 }
 
 // ── job (one at a time) ────────────────────────────────────────────────────
@@ -315,6 +367,8 @@ export async function startServerBuild(role: string): Promise<{ ok: true; job: J
   if (!(SELFBUILD_ROLES as string[]).includes(role)) return { ok: false, error: 'Aplikasi tidak dikenal.' };
   const running = readJob();
   if (running?.status === 'running') return { ok: false, error: 'Masih ada proses yang berjalan. Tunggu sampai selesai.' };
+  const pre = preflight();
+  if (pre.blocked) return { ok: false, error: pre.warnings.join(' ') };
   const url = await lockedApiUrl();
   if (!url) return { ok: false, error: 'URL server belum terdeteksi. Isi Base URL di Pengaturan Perusahaan atau NEXTAUTH_URL.' };
   return {
@@ -327,9 +381,19 @@ export async function startServerBuild(role: string): Promise<{ ok: true; job: J
 }
 
 export async function selfBuildState() {
+  const job = readJob();
+  const log = logTail();
+  let hint: string | null = null;
+  if (job?.status === 'failed') {
+    try {
+      hint = failureHint(readFileSync(LOG, 'utf-8').slice(-20000));
+    } catch {
+      // no log to read
+    }
+  }
   return {
     lockedUrl: await lockedApiUrl(),
     flutterVersion: FLUTTER_VERSION,
-    server: { preflight: preflight(), job: readJob(), log: logTail(), built: builtApks() },
+    server: { preflight: preflight(), job, log, hint, built: builtApks() },
   };
 }

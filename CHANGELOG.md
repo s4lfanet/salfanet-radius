@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (16)
+
+- Build APK di server sendiri: panel Download APK memberi peringatan kalau RAM, swap, atau disk kurang, lengkap dengan perkiraan berapa yang perlu ditambah (build butuh sekitar 6 GB RAM+swap dan 10 GB disk, 15 GB untuk build pertama). Kalau jauh di bawah batas, tombol build dinonaktifkan.
+- Kalau build gagal karena disk penuh, RAM habis, atau unduhan alat terputus, panel menampilkan penyebab dan langkahnya.
+- Versi semua APK naik ke 2.0.5 (build 105).
+
 ## 10 Des 2026 (15)
 
 - Build APK di server sendiri: unduhan artefak Android Flutter (gradle wrapper) kini dicoba sampai 3 kali dan file unduhan yang rusak dibersihkan otomatis, jadi error "tar -xzf gradle-wrapper.tgz" tidak berulang. Kalau tetap gagal, log menjelaskan penyebab yang perlu dicek.
