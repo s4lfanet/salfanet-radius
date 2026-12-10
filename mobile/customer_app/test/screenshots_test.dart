@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:customer_app/core/theme/app_theme.dart';
 import 'package:customer_app/core/theme/feature_colors.dart';
@@ -50,7 +51,10 @@ class _FakeTickets extends TicketProvider {
 }
 
 void main() {
-  setUpAll(_loadFonts);
+  setUpAll(() async {
+    await _loadFonts();
+    await initializeDateFormatting('id_ID');
+  });
 
   for (final mode in ['terang', 'gelap']) {
     testWidgets('menu $mode', (t) async {
