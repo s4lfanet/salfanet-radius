@@ -8,7 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 10 Des 2026 (13)
 
-- Kolektor: pelanggan yang lunas lewat admin (atau kolektor lain) kini diberi tanda "dilunasi oleh Admin <nama>, bukan setoran Anda" di daftar pelanggan, daftar tagihan, dan APK, bukan hanya tulisan Lunas.
+- Kolektor: pelanggan yang lunas lewat admin (atau kolektor lain) kini diberi tanda "dilunasi oleh <nama role> <nama user>, bukan setoran Anda" (misalnya Keuangan Budi atau Super Admin Andi, sesuai role di manajemen user) di daftar pelanggan, daftar tagihan, dan APK, bukan hanya tulisan Lunas.
 - Versi semua APK naik ke 2.0.2 (build 102).
 
 ## 10 Des 2026 (12)
