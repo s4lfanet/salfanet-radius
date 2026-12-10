@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (8)
+
+- Menu baru Jaringan > Anggaran Redaman, diadopsi dari Salfanet NMS.
+  - Cari pelanggan, lihat hitungan redaman dari OLT sampai ONU (kabel, konektor, splitter), RX perhitungan, dan dibandingkan dengan RX terukur di OLT (toleransi 3 dB).
+  - Nilai yang tidak ada datanya (panjang kabel, splitter, TX OLT) memakai angka umum dan diberi tanda perkiraan.
+  - Hanya membaca data, tidak mengubah perangkat. Tidak ada langkah manual di server.
+
 ## 10 Des 2026 (7)
 
 - Peta jaringan terpadu: jalur kabel bisa diatur manual, diadopsi dari Salfanet NMS.

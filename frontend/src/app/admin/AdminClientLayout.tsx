@@ -280,6 +280,7 @@ const menuGroups: MenuGroup[] = [
           { titleKey: 'nav.networkTrace', href: '/admin/network/trace', requiredPermission: 'network.view' },
           { titleKey: 'nav.networkHealth', href: '/admin/network/health', requiredPermission: 'network.view' },
           { titleKey: 'nav.networkIncidents', href: '/admin/network/incidents', requiredPermission: 'network.view' },
+          { titleKey: 'nav.networkLossBudget', href: '/admin/network/loss-budget', requiredPermission: 'network.view' },
         ],
       },
       {
