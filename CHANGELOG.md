@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (12)
+
+- Kolektor (web dan APK): dashboard hanya menghitung tagihan yang dilunasi kolektor itu sendiri, ditambah yang masih terbuka. Tagihan yang dilunasi admin, online, atau saldo tidak masuk angka dashboard.
+- Detail pelanggan kolektor: ada Riwayat pembayaran (tanggal, nomor tagihan, nominal, dan siapa yang melunasi: Anda, kolektor lain, admin, saldo pelanggan, atau pembayaran online).
+- Tagihan kolektor: baris tagihan yang lunas menampilkan siapa yang melunasi. APK Tagihan sekarang punya filter Belum lunas, Lunas, dan Semua, jadi pelanggan yang sudah lunas tetap bisa dilihat.
+- Versi semua APK naik ke 2.0.1 (build 101).
+
 ## 10 Des 2026 (11)
 
 - Versi semua APK diselaraskan ke 2.0.0 (build 100): Admin, Teknisi, Kolektor, Agen, dan Pelanggan.

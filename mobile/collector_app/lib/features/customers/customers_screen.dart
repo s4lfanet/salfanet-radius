@@ -439,6 +439,7 @@ List<Widget> _customerSections(BuildContext context, Map<String, dynamic> user) 
   final profile = user['profile'] is Map ? user['profile'] : const {};
   final invoices = [for (final i in user['invoices'] is List ? user['invoices'] : const []) Map<String, dynamic>.from(i as Map)];
   final unpaid = invoices.where((i) => ['PENDING', 'OVERDUE', 'pending', 'overdue'].contains('${i['status']}')).toList();
+  final payments = [for (final p in user['payments'] is List ? user['payments'] : const []) Map<String, dynamic>.from(p as Map)];
 
   return [
     DetailSection(
@@ -465,6 +466,26 @@ List<Widget> _customerSections(BuildContext context, Map<String, dynamic> user) 
                 title: Text('${inv['number'] ?? inv['invoiceNumber'] ?? 'Tagihan'}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
                 subtitle: Text('${inv['period'] ?? inv['dueDate'] ?? ''}'.toString(), style: const TextStyle(fontSize: 11.5)),
                 trailing: Text(formatCurrency(num.tryParse('${inv['amount']}') ?? 0), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+              ),
+          ],
+        ),
+      ),
+    if (payments.isNotEmpty)
+      DetailSection(
+        title: 'Riwayat Pembayaran',
+        rows: const [],
+        trailing: Column(
+          children: [
+            for (final p in payments)
+              ListTile(
+                dense: true,
+                leading: Icon(Icons.check_circle_outline_rounded, size: 20, color: context.tone(Tone.success)),
+                title: Text(
+                  DateTime.tryParse('${p['paidAt'] ?? ''}') != null ? formatDate(DateTime.parse('${p['paidAt']}').toLocal()) : '-',
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text('${p['invoiceNumber'] ?? ''} · oleh ${p['paid_by_label'] ?? '-'}', style: const TextStyle(fontSize: 11.5), overflow: TextOverflow.ellipsis),
+                trailing: Text(formatCurrency(num.tryParse('${p['amount']}') ?? 0), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               ),
           ],
         ),

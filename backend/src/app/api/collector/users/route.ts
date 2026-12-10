@@ -69,6 +69,22 @@ export async function GET(req: NextRequest) {
       orderBy: { dueDate: 'desc' },
     });
 
+    // Who settled each paid invoice: this collector, another collector, an admin, or the system.
+    const payerIds = [...new Set(allInvoices.map(i => i.paidById).filter((id): id is string => !!id && id !== collector.id))];
+    const payers = payerIds.length
+      ? await prisma.adminUser.findMany({ where: { id: { in: payerIds } }, select: { id: true, name: true, role: true } })
+      : [];
+    const payerById = new Map(payers.map(p => [p.id, p]));
+    const paidByLabel = (inv: { status: string; paidById: string | null; paymentMethod: string | null }): string | null => {
+      if (inv.status !== 'PAID') return null;
+      if (inv.paidById === collector.id) return 'Anda';
+      const payer = inv.paidById ? payerById.get(inv.paidById) : undefined;
+      if (payer) return `${payer.role === 'COLLECTOR' ? 'Kolektor' : 'Admin'} ${payer.name}`;
+      if (inv.paymentMethod === 'balance') return 'Saldo pelanggan';
+      if (inv.paymentMethod && inv.paymentMethod !== 'cash' && inv.paymentMethod !== 'transfer') return 'Pembayaran online';
+      return 'Admin';
+    };
+
     // For display: filter by the requested filter
     const displayInvoices = allInvoices.filter(inv =>
       filter === 'unpaid'
@@ -134,7 +150,12 @@ export async function GET(req: NextRequest) {
       return {
         ...u,
         wa_message: waMessage,
-        invoices: userDisplayInvoices.map(i => ({ ...i, collected_by_me: i.paidById === collector.id })),
+        invoices: userDisplayInvoices.map(i => ({ ...i, collected_by_me: i.paidById === collector.id, paid_by_label: paidByLabel(i) })),
+        // Payment history, newest first: when, how much, how, and who settled it.
+        payments: [...paid]
+          .sort((a, b) => +new Date(b.paidAt || 0) - +new Date(a.paidAt || 0))
+          .slice(0, 12)
+          .map(i => ({ id: i.id, invoiceNumber: i.invoiceNumber, amount: i.amount, paidAt: i.paidAt, paymentMethod: i.paymentMethod, paid_by_label: paidByLabel(i), collected_by_me: i.paidById === collector.id })),
         unpaid_count: unpaid.length,
         unpaid_amount: unpaid.reduce((s, i) => s + i.amount, 0),
         is_paid: userAllInvoices.length > 0 && unpaid.length === 0,

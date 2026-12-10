@@ -11,7 +11,7 @@ const sum = (rows: { amount: number }[]) => rows.reduce((s, i) => s + i.amount, 
  * optionally narrowed to one area / router (?areaId, ?routerId) within the
  * collector's scope:
  * - collections: what this collector marked paid in that month
- * - billing: invoices due in that month for their customers, paid and unpaid
+ * - billing: invoices due in that month for their customers: still open, or paid by this collector
  */
 export async function GET(req: NextRequest) {
   const collector = await verifyCollector(req);
@@ -52,7 +52,15 @@ export async function GET(req: NextRequest) {
       prisma.invoice.findMany({ where: { ...collected, paidAt: { gte: todayStart, lte: todayEnd } }, select: paidSelect }),
       customers
         ? prisma.invoice.findMany({
-            where: { user: customers, dueDate: { gte: periodStart, lte: periodEnd }, status: { not: 'CANCELLED' }, invoiceType: { not: 'TOPUP' } },
+            // Bills the collector's own collections settle, plus everything still open.
+            // Invoices an admin, online payment or balance settled are not theirs to count.
+            where: {
+              user: customers,
+              dueDate: { gte: periodStart, lte: periodEnd },
+              status: { not: 'CANCELLED' },
+              invoiceType: { not: 'TOPUP' },
+              OR: [{ status: { not: 'PAID' } }, { paidById: collector.id }],
+            },
             select: { amount: true, status: true },
           })
         : Promise.resolve([] as { amount: number; status: string }[]),

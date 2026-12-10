@@ -37,6 +37,7 @@ interface Customer {
   wa_message?: string | null;
   unpaid_amount: number;
   pay_status?: 'paid' | 'unpaid' | 'none';
+  payments?: { id: string; invoiceNumber: string; amount: number; paidAt: string | null; paid_by_label: string | null; collected_by_me: boolean }[];
   has_overdue?: boolean;
   last_paid_at?: string | null;
   paid_by_others?: boolean;
@@ -488,6 +489,26 @@ export default function CollectorCustomersPage() {
                   ? <>Lunas{detail.last_paid_at ? <>, terakhir dibayar {fmtDate(detail.last_paid_at)}</> : null}.</>
                   : 'Belum ada tagihan untuk pelanggan ini.'}
             </p>
+          </section>
+          <section aria-labelledby="pay-history-title" className="mt-4">
+            <h4 id="pay-history-title" className="text-sm font-semibold text-foreground mb-1">Riwayat pembayaran</h4>
+            {(detail.payments?.length ?? 0) > 0 ? (
+              <ul className="divide-y divide-border">
+                {detail.payments!.map((p) => (
+                  <li key={p.id} className="flex items-start justify-between gap-3 py-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground">{fmtDate(p.paidAt)}</p>
+                      <p className="text-xs text-muted-foreground break-words">
+                        #{p.invoiceNumber} · oleh <span className={cn('font-medium', p.collected_by_me ? toneText('green') : 'text-foreground')}>{p.paid_by_label}</span>
+                      </p>
+                    </div>
+                    <p className="text-sm font-semibold tabular-nums text-foreground">{fmtRp(p.amount)}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground">Belum ada pembayaran.</p>
+            )}
           </section>
         </CustomerDetailSheet>
       )}
