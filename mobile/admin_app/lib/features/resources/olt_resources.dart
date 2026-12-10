@@ -11,6 +11,7 @@ import '../../core/widgets/detail.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/result_screen.dart';
+import 'onu_detail_screen.dart';
 
 final _api = ApiClient.instance;
 Json _map(dynamic res) => res is Map ? res.cast<String, dynamic>() : <String, dynamic>{};
@@ -66,7 +67,7 @@ CrudConfig oltDeviceConfig(Json olt) {
           InfoRow('Tx power', o['txPower'] == null ? null : '${o['txPower']} dBm'),
           InfoRow('Jarak', o['distance'] == null ? null : '${o['distance']} m'),
           InfoRow('Pelanggan', str(mapOf(o, 'customer'), 'name')),
-          InfoRow('Terakhir terlihat', formatDateTimeOrNull(dateOf(o, 'lastSeen') ?? dateOf(o, 'updatedAt'))),
+          InfoRow('Terakhir terlihat', formatDateTimeOrNull((dateOf(o, 'lastSeenAt') ?? dateOf(o, 'updatedAt'))?.toLocal())),
         ],
       ),
     ],
@@ -76,13 +77,16 @@ CrudConfig oltDeviceConfig(Json olt) {
         : 'ONU ${o['serialNumber'] ?? ''} dihapus dari konfigurasi OLT. Pelanggan terputus sampai didaftarkan ulang.',
     itemActions: [
       CrudAction('Daftarkan ONU', Icons.app_registration_rounded, (ctx, o) => registerOnu(ctx, olt, o), kind: ActionKind.primary, visible: _unregistered),
-      CommonActions.showResult(
-        'Detail dari OLT',
-        Icons.info_outline_rounded,
-        (o) => '/api/olt/$id/onus/${o['id']}/detail',
-        method: 'GET',
-        visible: (o) => !_unregistered(o),
-      ),
+      CrudAction('Detail dari OLT', Icons.info_outline_rounded, (ctx, o) async {
+        await Navigator.of(ctx).push(MaterialPageRoute(
+          builder: (_) => OnuDetailScreen(
+            oltId: id,
+            onuId: o['id'],
+            title: str(mapOf(o, 'customer'), 'name') ?? str(o, 'serialNumber') ?? 'Detail ONU',
+          ),
+        ));
+        return false;
+      }, visible: (o) => !_unregistered(o)),
       CommonActions.form(
         'Hubungkan ke pelanggan',
         Icons.person_add_alt_rounded,
