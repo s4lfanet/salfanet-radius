@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
 import '../../core/widgets/state_views.dart';
 import '../customers/customers_screen.dart';
+import 'incidents_screen.dart';
 
 /// Who is online, offline, or isolated right now, with the router counts on top.
 class NetworkScreen extends StatelessWidget {
@@ -14,13 +15,13 @@ class NetworkScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Jaringan'),
-          bottom: const TabBar(tabs: [Tab(text: 'Online'), Tab(text: 'Offline'), Tab(text: 'Terisolir')]),
+          bottom: const TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [Tab(text: 'Gangguan'), Tab(text: 'Online'), Tab(text: 'Offline'), Tab(text: 'Terisolir')]),
         ),
-        body: const SafeArea(child: TabBarView(children: [_OnlineTab(), _OfflineTab(), _IsolatedTab()])),
+        body: const SafeArea(child: TabBarView(children: [IncidentsTab(), _OnlineTab(), _OfflineTab(), _IsolatedTab()])),
       ),
     );
   }

@@ -7,7 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/state_views.dart';
 import 'notification_bell.dart';
 
-/// Recent things sent to this technician: tickets assigned to them and ONT removal tasks.
+/// Recent things sent to this technician: tickets assigned to them, ONT removal tasks and FTTH incidents in their areas.
 /// The same list as the web portal's bell, over the last 7 days.
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -70,8 +70,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 final n = _rows[i];
                 final d = DateTime.tryParse('${n['createdAt']}');
                 final ont = '${n['type']}' == 'ont_task';
+                final incident = '${n['type']}' == 'network_incident';
                 return CardTile(
-                  leading: RoleIconTile(icon: ont ? Icons.router_outlined : Icons.confirmation_number_outlined, color: context.tone(ont ? Tone.accent : Tone.primary), size: 40),
+                  leading: RoleIconTile(icon: incident ? Icons.warning_amber_rounded : ont ? Icons.router_outlined : Icons.confirmation_number_outlined, color: context.tone(incident ? Tone.danger : ont ? Tone.accent : Tone.primary), size: 40),
                   title: Text('${n['title']}', style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text('${n['message']}${d == null ? '' : '\n${DateFormat('d MMM, HH:mm', 'id_ID').format(d.toLocal())}'}'),
                   isThreeLine: d != null,

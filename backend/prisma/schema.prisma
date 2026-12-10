@@ -1374,6 +1374,7 @@ model oltOnuStatus {
   olt       networkOLT @relation(fields: [oltId], references: [id], onDelete: Cascade)
   customer  pppoeUser? @relation(fields: [customerId], references: [id])
   oltAlerts oltAlert[]
+  rxHourly  oltOnuRxHourly[]
 
   @@unique([oltId, frame, slot, port, onuId])
   @@index([oltId])
@@ -1522,6 +1523,7 @@ enum OltAlertType {
   high_errors
   dying_gasp
   unauthorized_onu
+  rx_anomaly
 }
 
 enum OltAlertSeverity {
@@ -3541,4 +3543,76 @@ model aiSettings {
   updatedAt       DateTime @updatedAt
 
   @@map("ai_settings")
+}
+
+
+// Gangguan jaringan FTTH: satu insiden per node (ODC/ODP/OTB/JC) yang ONU di bawahnya
+// mati bersamaan, dengan siklus open → diterima → di jalan → di lokasi → selesai.
+enum NetworkIncidentStatus {
+  open
+  acknowledged
+  en_route
+  on_site
+  resolved
+}
+
+model networkIncident {
+  id             String                @id @default(cuid())
+  nodeType       String
+  nodeId         String
+  nodeName       String
+  title          String
+  status         NetworkIncidentStatus @default(open)
+  downCount      Int                   @default(0)
+  totalCount     Int                   @default(0)
+  affectedAreaIds Json?
+  assigneeId     String?
+  assigneeName   String?
+  acknowledgedAt DateTime?
+  resolvedAt     DateTime?
+  resolvedBy     String?
+  autoResolved   Boolean               @default(false)
+  escalatedAt    DateTime?
+  ttrRemindedAt  DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  logs networkIncidentLog[]
+
+  @@index([status])
+  @@index([nodeType, nodeId])
+  @@index([createdAt])
+  @@map("network_incidents")
+}
+
+model networkIncidentLog {
+  id         String          @id @default(cuid())
+  incidentId String
+  action     String
+  note       String?         @db.Text
+  status     String?
+  actorName  String?
+  createdAt  DateTime        @default(now())
+
+  incident networkIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+  @@map("network_incident_logs")
+}
+
+// Rata-rata RX per ONU per jam, dasar deteksi anomali (bandingkan dengan kebiasaan ONU sendiri).
+model oltOnuRxHourly {
+  id    String   @id @default(cuid())
+  onuId String
+  hour  DateTime
+  sumRx Float
+  cnt   Int
+  minRx Float
+  maxRx Float
+
+  onu oltOnuStatus @relation(fields: [onuId], references: [id], onDelete: Cascade)
+
+  @@unique([onuId, hour])
+  @@index([hour])
+  @@map("olt_onu_rx_hourly")
 }

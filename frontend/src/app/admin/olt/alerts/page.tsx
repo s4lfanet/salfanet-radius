@@ -35,6 +35,7 @@ const ALERT_TYPE_LABEL: Record<string, string> = {
   high_errors:      'Error Tinggi',
   dying_gasp:       'Dying Gasp',
   unauthorized_onu: 'ONU Tidak Sah',
+  rx_anomaly:       'Sinyal Turun',
 };
 
 function relativeTime(dateStr: string): string {
@@ -214,6 +215,7 @@ export default function OLTAlertsPage() {
             <option value="low_signal">Signal Lemah</option>
             <option value="dying_gasp">Dying Gasp</option>
             <option value="unauthorized_onu">ONU Tidak Sah</option>
+            <option value="rx_anomaly">Sinyal Turun</option>
           </select>
         </div>
       </div>

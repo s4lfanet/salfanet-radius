@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (6)
+
+- Gangguan FTTH, diadopsi dari Salfanet NMS (web, APK Teknisi 1.10.22).
+  - ONU yang mati bersamaan dikelompokkan per titik (ODP, ODC, OTB, JC) menjadi satu insiden, bukan puluhan alert ONU. Insiden di titik atas menggabungkan insiden ODP di bawahnya, dan menutup sendiri saat ONU kembali online.
+  - Halaman baru Jaringan > Gangguan Jaringan: daftar insiden, pelanggan terdampak, tugaskan teknisi, ubah status (baru, diterima, menuju lokasi, di lokasi, selesai), catatan, dan riwayat.
+  - Teknisi yang wilayahnya terdampak mendapat notifikasi; tab Gangguan di menu Jaringan APK teknisi untuk menerima dan memperbarui status.
+  - Insiden yang belum diterima 10 menit diteruskan ke admin; insiden aktif lebih dari 3 jam mendapat satu pengingat.
+  - Alert baru Sinyal Turun: ONU yang RX-nya turun tajam dibanding median 7 harinya sendiri (bukan hanya batas tetap). Perlu riwayat sekitar sehari sebelum ONU dinilai.
+  - Dua job cron baru: Gangguan Jaringan (tiap 2 menit) dan Anomali RX ONU (tiap 15 menit). Tabel baru dibuat otomatis oleh updater.
+
 ## 10 Des 2026 (5)
 
 - Perpanjang otomatis dari saldo kini ditandai sebagai pembayaran sistem (metode "saldo"), bukan tunai kolektor.

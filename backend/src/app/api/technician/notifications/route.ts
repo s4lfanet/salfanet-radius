@@ -115,6 +115,31 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  // 1c. FTTH incidents still active in this technician's areas (or assigned to them).
+  const [techAreas, activeIncidents] = await Promise.all([
+    prisma.technicianArea.findMany({ where: { technicianId: tech.id }, select: { areaId: true } }),
+    prisma.networkIncident.findMany({
+      where: { status: { in: ['open', 'acknowledged', 'en_route', 'on_site'] }, updatedAt: { gte: sinceDate } },
+      select: { id: true, title: true, status: true, affectedAreaIds: true, assigneeId: true, createdAt: true },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    }),
+  ]);
+  const myAreas = new Set(techAreas.map((a) => a.areaId));
+  for (const i of activeIncidents) {
+    const areaIds = Array.isArray(i.affectedAreaIds) ? (i.affectedAreaIds as unknown[]) : [];
+    if (myAreas.size > 0 && i.assigneeId !== tech.id && !areaIds.some((a) => typeof a === 'string' && myAreas.has(a))) continue;
+    notifications.push({
+      id: `incident-${i.id}`,
+      type: 'network_incident',
+      title: 'Gangguan jaringan',
+      message: i.title,
+      link: `/technician/incidents`,
+      createdAt: i.createdAt.toISOString(),
+      priority: 'HIGH',
+    });
+  }
+
   // 2. ONT removal tasks assigned to this technician
   // Note: ontRemovalTask has no assignedToType — assignedTechnicianId is a
   // plain id resolved against either the technician or adminUser table

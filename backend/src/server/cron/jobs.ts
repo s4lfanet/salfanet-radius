@@ -48,6 +48,8 @@ export const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'radpostauth_cleanup',     name: 'RADIUS Auth Log Cleanup', description: 'Hapus log autentikasi RADIUS >30 hari',                 defaultSchedule: '30 3 * * *',   defaultScheduleLabel: 'Daily at 3:30 AM' },
   { type: 'telegram_backup',         name: 'Telegram Backup',         description: 'Backup database ke Telegram sesuai jadwal di Pengaturan Telegram', defaultSchedule: '*/5 * * * *',  defaultScheduleLabel: 'Every 5 minutes (checks the Telegram schedule)' },
   { type: 'acs_alert',               name: 'ACS Alert',               description: 'Deteksi RX degradation & offline ONU via GenieACS',     defaultSchedule: '*/3 * * * *',  defaultScheduleLabel: 'Every 3 minutes' },
+  { type: 'network_incidents',      name: 'Gangguan Jaringan',       description: 'Kelompokkan ONU mati per node FTTH jadi insiden, eskalasi yang belum diterima, ingatkan target perbaikan', defaultSchedule: '*/2 * * * *',  defaultScheduleLabel: 'Every 2 minutes' },
+  { type: 'rx_anomaly',              name: 'Anomali RX ONU',          description: 'Alert ONU yang sinyalnya turun tajam dibanding kebiasaannya sendiri (median 7 hari)', defaultSchedule: '*/15 * * * *', defaultScheduleLabel: 'Every 15 minutes' },
   { type: 'auto_stop',               name: 'Auto Stop',               description: 'Stop pelanggan yang terisolir lebih dari 30 hari (hapus dari RADIUS). Nonaktif sampai diaktifkan admin.', defaultSchedule: '0 5 * * *',   defaultScheduleLabel: 'Daily at 5 AM', defaultEnabled: false },
 ];
 
