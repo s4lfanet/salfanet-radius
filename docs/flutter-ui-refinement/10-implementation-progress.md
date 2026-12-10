@@ -6,6 +6,6 @@
 | 2 | APK Pelanggan: dashboard (kartu tagihan dan status koneksi tinted semantik); `StatusColors` lokal kini mengambil nilai dari `SemanticColors` bersama (satu sumber warna status untuk 5 APK); status tagihan, detail tagihan, dan tiket memakai `StatusChip` bersama (kontras teks ≥ 8:1, sebelumnya teks berwarna di latar 12%); nominal tagihan tabular | TESTED (CI) |
 | 3 | APK Admin: dashboard satu hero (pendapatan) di atas, statistik pelanggan jadi 3 kartu tinted sama tinggi (2 baris saat teks besar), subjudul generik dihapus, spasi ganda setelah tren dihapus, kartu metrik jaringan sama tinggi | TESTED (CI) |
 | 4 | APK Teknisi: kartu absensi di Beranda jadi panel status (warna semantik + chip teks): Belum absen (amber), Bertugas (hijau), Istirahat (amber), Selesai (biru), Tanpa jadwal / belum ada profil (netral); pelacakan lokasi diberi ikon. Data dan logika absensi tidak diubah | TESTED (CI) |
-| 5 | APK Kolektor: dashboard tanpa subjudul generik, kartu Hari Ini/Terisolir dan Tunai/Transfer sama tinggi, spasi ganda dihapus; filter Tagihan dibungkus (tanpa geser mendatar). Shared: caption `ColoredStatCard` 2 baris agar nominal di kartu sepertiga lebar tidak terpotong | IN PROGRESS |
-| 6 | APK Agen: dashboard tanpa subjudul generik, kartu Voucher terjual/Penjualan sama tinggi | IN PROGRESS |
+| 5 | APK Kolektor: dashboard tanpa subjudul generik, kartu Hari Ini/Terisolir dan Tunai/Transfer sama tinggi, spasi ganda dihapus; filter Tagihan dibungkus (tanpa geser mendatar). Shared: caption `ColoredStatCard` 2 baris agar nominal di kartu sepertiga lebar tidak terpotong | TESTED (CI) |
+| 6 | APK Agen: dashboard tanpa subjudul generik, kartu Voucher terjual/Penjualan sama tinggi | TESTED (CI) |
 | 7 | Menu, form, dialog, detail lintas APK | NOT STARTED |
