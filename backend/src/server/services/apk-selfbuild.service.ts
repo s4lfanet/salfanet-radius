@@ -266,6 +266,19 @@ fi
 . "$BASE/keystore.env"
 printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$BASE/release.keystore" "$storePassword" "$keyAlias" "$keyPassword" > android/key.properties
 
+# Flutter downloads its Android artifacts (gradle wrapper, ...) on first use. A cut-off download leaves a
+# broken .tgz that makes "tar -xzf" fail on every later build, so retry and clear the bad files in between.
+CACHE="$(dirname "$FLUTTER")/cache"
+fetch_ok=0
+for attempt in 1 2 3; do
+  log "Mengunduh artefak Android Flutter (percobaan $attempt/3)"
+  if "$FLUTTER" precache --android --no-ios --no-web --no-linux --no-macos --no-windows --no-fuchsia; then fetch_ok=1; break; fi
+  log "Unduhan artefak gagal, membersihkan file yang rusak"
+  rm -rf "$CACHE/downloads" "$CACHE/artifacts/gradle_wrapper" "$CACHE"/*.stamp
+  sleep 5
+done
+[ "$fetch_ok" = 1 ] || { log "Artefak Android Flutter tidak bisa diunduh. Cek koneksi server ke storage.googleapis.com dan sisa disk (df -h)."; exit 1; }
+
 log "flutter pub get"; "$FLUTTER" pub get || exit 1
 log "flutter build apk (API $API_URL)"
 "$FLUTTER" build apk --release --split-per-abi --android-skip-build-dependency-validation --dart-define=API_BASE_URL="$API_URL" || exit 1
