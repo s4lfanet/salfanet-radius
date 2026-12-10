@@ -3,6 +3,7 @@ import { prisma } from '@/server/db/client';
 import { writeFile } from 'fs/promises';
 import path from 'path';
 import { getUploadDir } from '@/lib/upload-dir';
+import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
 
 async function verifyCustomerToken(request: NextRequest) {
   const token = request.headers.get('authorization')?.replace('Bearer ', '');
@@ -107,6 +108,13 @@ export async function POST(
         receiptImage,
         status: 'PENDING',
       },
+    });
+
+    await notifyAdmins({
+      type: 'manual_payment_submitted',
+      title: 'Pembayaran Manual Baru',
+      message: `${user.name || user.username} mengirim bukti transfer sebesar Rp ${Number(invoice.amount).toLocaleString('id-ID')}`,
+      link: '/admin/manual-payments',
     });
 
     return NextResponse.json({

@@ -78,6 +78,8 @@ export async function runTelegramBackup(opts: { force?: boolean } = {}) {
     backup = await createBackup('auto');
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
+    const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+    await notifyAdmins({ type: 'backup_failed', title: 'Backup Otomatis Gagal', message: msg.slice(0, 160), link: '/admin/settings/database' });
     await sendTelegramMessage(target, `🔴 <b>Backup otomatis gagal</b>\n\n${escapeHtml(msg).slice(0, 500)}`).catch(() => {});
     throw e;
   }
@@ -89,6 +91,13 @@ export async function runTelegramBackup(opts: { force?: boolean } = {}) {
     data: sent.success ? { method: 'telegram' } : { method: 'local', error: `Kirim ke Telegram gagal: ${sent.error ?? '-'}`.slice(0, 1000) },
   });
   if (!sent.success) {
+    const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+    await notifyAdmins({
+      type: 'backup_failed',
+      title: 'Backup Tersimpan, Gagal Dikirim',
+      message: `${backup.backup.filename}: file ada di server tapi gagal dikirim ke Telegram`,
+      link: '/admin/settings/database',
+    });
     await sendTelegramMessage(
       target,
       `🟡 <b>Backup otomatis tersimpan di server, tapi file gagal dikirim</b>\n\n${escapeHtml(backup.backup.filename)}\n${escapeHtml(sent.error ?? '').slice(0, 400)}`,

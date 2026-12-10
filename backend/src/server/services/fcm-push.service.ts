@@ -219,6 +219,13 @@ export async function sendFcmToAdmins(payload: FcmPushPayload): Promise<{ sent: 
   return sendToTokenRows(rows.filter((r) => allowed.has(r.adminId)), { url: '/admin', ...payload }, 'admin');
 }
 
+/** FCM to one admin account's devices (for events meant for a single person). */
+export async function sendFcmToAdmin(adminId: string, payload: FcmPushPayload): Promise<{ sent: number; failed: number }> {
+  if (!getFcmApp()) return { sent: 0, failed: 0 };
+  const rows = await prisma.adminPushToken.findMany({ where: { adminId, admin: { isActive: true } }, select: { id: true, token: true } });
+  return sendToTokenRows(rows, { url: '/admin', ...payload }, 'admin');
+}
+
 // ── Collector Flutter app ─────────────────────────────────────────────────
 
 export async function registerCollectorPushToken(collectorId: string, token: string, platform = 'android') {

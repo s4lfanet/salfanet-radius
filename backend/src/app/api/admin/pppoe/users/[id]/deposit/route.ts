@@ -85,6 +85,13 @@ export async function POST(
 
     console.log(`[Deposit] User ${user.username} balance +${amount}. New balance: ${result.updatedUser.balance}`)
 
+    const { pushToCustomer } = await import('@/server/services/notifications/event-notices.service')
+    await pushToCustomer(
+      id,
+      'Saldo Bertambah',
+      `Saldo Anda bertambah Rp ${Number(amount).toLocaleString('id-ID')}. Saldo sekarang Rp ${Number(result.updatedUser.balance).toLocaleString('id-ID')}.`,
+    )
+
     return NextResponse.json({
       message: 'Top up berhasil',
       data: {

@@ -94,6 +94,13 @@ export async function POST(
         }, { status: 409 });
       }
 
+      const { pushToCustomer } = await import('@/server/services/notifications/event-notices.service');
+      await pushToCustomer(
+        reward.referrerId,
+        'Reward Referral Masuk',
+        `Reward referral Rp ${reward.amount.toLocaleString('id-ID')} sudah masuk ke saldo Anda.`,
+      );
+
       return NextResponse.json({
         success: true,
         message: `Reward Rp ${reward.amount.toLocaleString('id-ID')} berhasil dikreditkan ke ${reward.referrer.name}`,

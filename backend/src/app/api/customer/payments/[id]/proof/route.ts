@@ -114,6 +114,14 @@ export async function POST(
       },
     });
 
+    const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+    await notifyAdmins({
+      type: 'manual_payment_submitted',
+      title: 'Bukti Pembayaran Baru',
+      message: `${user.name || user.username} mengunggah bukti pembayaran`,
+      link: '/admin/manual-payments',
+    });
+
     return NextResponse.json({
       success: true,
       message: 'Bukti pembayaran berhasil diupload. Menunggu konfirmasi admin.',
