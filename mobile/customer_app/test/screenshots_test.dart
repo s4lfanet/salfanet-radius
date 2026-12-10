@@ -109,6 +109,7 @@ void main() {
 
   for (final mode in ['terang', 'gelap']) {
     testWidgets('tiket $mode', (t) async {
+      FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
       _size(t, 360, 900);
       final theme = mode == 'gelap' ? AppTheme.dark() : AppTheme.light();
       final now = DateTime(2026, 12, 10, 9, 30);
