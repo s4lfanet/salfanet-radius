@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 10 Des 2026 (19)
+
+- APK Admin, Detail dari OLT pada ONU: tampilan baru dengan label bahasa Indonesia (Status, Rx, Tx, Jarak, waktu terakhir terlihat/offline dalam jam lokal), dikelompokkan jadi Status, Perangkat, Pelanggan, dan Konfigurasi di OLT. ID internal dan nilai kosong tidak ditampilkan lagi. Rx diberi keterangan Normal/Lemah/Sangat lemah.
+- Untuk OLT selain ZTE atau Telnet mati, ada keterangan bahwa data berasal dari polling terakhir.
+- Versi semua APK naik ke 2.0.8 (build 108).
+
 ## 10 Des 2026 (18)
 
 - Build APK di server sendiri: ada pilihan memakai logo perusahaan (dari Pengaturan Perusahaan) sebagai ikon aplikasi di HP. Logo ditaruh di tengah dengan latar putih, dan versi adaptif Android memakai margin aman. Kalau pilihan mati, ikon bawaan dipakai.
