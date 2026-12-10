@@ -22,6 +22,7 @@ import { apiAdmin } from '@/lib/api';
 import AssignCustomerDialog from '@/components/network/AssignCustomerDialog';
 import EditAssignmentDialog from '@/components/network/EditAssignmentDialog';
 import SplicePointsSection from '@/components/network/SplicePointsSection';
+import NodePhotosSection from '@/components/network/NodePhotosSection';
 import SplitterSection, { SplitterConfig } from '@/components/network/SplitterSection';
 
 interface ODP {
@@ -814,6 +815,7 @@ export default function ODPsPage() {
                 </button>
               </div>
               <div className="p-4 space-y-6">
+                <NodePhotosSection kind="odp" nodeId={fiberDetailOdp.id} nodeName={fiberDetailOdp.name} />
                 <SplicePointsSection
                   deviceType="ODP"
                   deviceId={fiberDetailOdp.id}

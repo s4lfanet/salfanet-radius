@@ -8,6 +8,7 @@ import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import { Plus, Pencil, Trash2, Server, MapPin, Map, RefreshCcw, Activity, Box, HardDrive } from 'lucide-react';
 import MapPicker from '@/components/MapPicker';
 import SplicePointsSection from '@/components/network/SplicePointsSection';
+import NodePhotosSection from '@/components/network/NodePhotosSection';
 import SplitterSection, { SplitterConfig } from '@/components/network/SplitterSection';
 import {
   SimpleModal,
@@ -467,6 +468,7 @@ export default function ODCsPage() {
                 </button>
               </div>
               <div className="p-4 space-y-6">
+                <NodePhotosSection kind="odc" nodeId={fiberDetailOdc.id} nodeName={fiberDetailOdc.name} />
                 <SplicePointsSection
                   deviceType="ODC"
                   deviceId={fiberDetailOdc.id}
