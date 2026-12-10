@@ -38,7 +38,7 @@ void main() {
     testWidgets('menu $mode', (t) async {
       _size(t, 360, 2600);
       final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
-      await t.pumpWidget(MaterialApp(theme: theme, home: const Scaffold(body: MenuScreen())));
+      await t.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const Scaffold(body: MenuScreen())));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/technician_menu_$mode.png'));
     });

@@ -93,7 +93,7 @@ void main() {
       final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
       await t.pumpWidget(ChangeNotifierProvider(
         create: (_) => AuthProvider()..user = AdminUser(id: '1', username: 'admin', name: 'Rina Kartika', role: 'SUPER_ADMIN'),
-        child: MaterialApp(theme: theme, home: const MoreMenuScreen()),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const MoreMenuScreen()),
       ));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/admin_menu_$mode.png'));
@@ -104,7 +104,7 @@ void main() {
     testWidgets('daftar $mode', (t) async {
       _size(t, 360, 1100);
       final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
-      await t.pumpWidget(MaterialApp(theme: theme, home: _listSample()));
+      await t.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: _listSample()));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/admin_daftar_$mode.png'));
     });

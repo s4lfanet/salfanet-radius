@@ -41,7 +41,7 @@ void main() {
   for (final mode in ['terang', 'gelap']) {
     testWidgets('menu $mode', (t) async {
       _size(t, 360, 2600);
-      final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
+      final theme = mode == 'gelap' ? AppTheme.dark() : AppTheme.light();
       await t.pumpWidget(MultiProvider(
         providers: [
           ChangeNotifierProvider(
@@ -59,7 +59,7 @@ void main() {
           ),
           ChangeNotifierProvider(create: (_) => ThemeController()),
         ],
-        child: MaterialApp(theme: theme, home: const MoreScreen()),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const MoreScreen()),
       ));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_menu_$mode.png'));

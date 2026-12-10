@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:agent_app/core/api/api_client.dart';
 import 'package:agent_app/core/theme/app_theme.dart';
 import 'package:agent_app/core/theme/theme_controller.dart';
 import 'package:agent_app/core/widgets/entity_tile.dart';
@@ -86,7 +87,13 @@ Widget _listSample() => Scaffold(
     );
 
 void main() {
-  setUpAll(_loadFonts);
+  setUpAll(() async {
+    await _loadFonts();
+    // init() menyiapkan klien HTTP sebelum membaca penyimpanan; di host tes pembacaan penyimpanan gagal.
+    try {
+      await ApiClient.instance.init();
+    } catch (_) {}
+  });
 
   for (final mode in ['terang', 'gelap']) {
     testWidgets('menu $mode', (t) async {
@@ -97,7 +104,7 @@ void main() {
           ChangeNotifierProvider(create: (_) => AuthProvider()..user = AgentUser(id: '1', name: 'Agen Sukamaju', phone: '0812')),
           ChangeNotifierProvider(create: (_) => ThemeController()),
         ],
-        child: MaterialApp(theme: theme, home: const MoreScreen()),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const MoreScreen()),
       ));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_menu_$mode.png'));
@@ -108,7 +115,7 @@ void main() {
     testWidgets('daftar $mode', (t) async {
       _size(t, 360, 1100);
       final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
-      await t.pumpWidget(MaterialApp(theme: theme, home: _listSample()));
+      await t.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: _listSample()));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_daftar_$mode.png'));
     });
