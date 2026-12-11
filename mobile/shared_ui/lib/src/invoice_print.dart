@@ -218,7 +218,7 @@ String invoiceA4Html(InvoicePrintData d) {
 <div class="content">
 <div class="header">
   <div class="brand-wrap">
-    ${d.logo != null ? '<div class="logo-box"><img src="${_esc(d.logo)}" style="max-height:58px;max-width:58px;width:auto;object-fit:contain" alt="Logo"></div>' : ''}
+    ${d.logo != null ? '<div class="logo-box"><img src="${_esc(d.logo)}" style="max-height:58px;max-width:58px;width:auto;object-fit:contain" alt="" onerror="this.remove()"></div>' : ''}
     <div>
       <div class="company-name">${_esc(d.companyName)}</div>
       <div class="company-sub">
@@ -317,7 +317,7 @@ String invoiceThermalHtml(InvoicePrintData d, {String cashier = 'Administrator'}
   .pay-link { display: block; color: #0f172a; word-break: break-all; margin-top: 4px; }
 </style></head><body>
 <div class="receipt">
-${d.logo != null ? '<img class="logo" src="${_esc(d.logo)}" alt="Logo">' : ''}
+${d.logo != null ? '<img class="logo" src="${_esc(d.logo)}" alt="" onerror="this.remove()">' : ''}
 <div class="center bold big">${_esc(d.companyName)}</div>
 ${d.companyAddress != null ? '<div class="center sm">${_esc(d.companyAddress)}</div>' : ''}
 ${d.companyPhone != null ? '<div class="center sm">Telp: ${_esc(d.companyPhone)}</div>' : ''}
@@ -450,6 +450,11 @@ String invoiceWhatsAppText(InvoicePrintData d) {
     b.writeln();
     b.writeln('Mohon lakukan pembayaran sebelum jatuh tempo.');
   } else {
+    if (d.paymentLink != null) {
+      b.writeln();
+      b.writeln('Invoice elektronik:');
+      b.writeln(d.paymentLink);
+    }
     b.writeln();
     b.writeln('Terima kasih atas pembayaran Anda.');
   }

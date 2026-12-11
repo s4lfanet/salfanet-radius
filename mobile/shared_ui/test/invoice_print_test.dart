@@ -22,7 +22,7 @@ Map<String, dynamic> _json({bool paid = false}) => {
   ],
   'tax': {'hasTax': true, 'baseAmount': 150000, 'taxRate': 11.0, 'taxAmount': 16500},
   'amountFormatted': 'Rp 166.500',
-  'paymentLink': paid ? null : 'https://pay.test/abc',
+  'paymentLink': 'https://pay.test/abc',
   'paidVia': paid ? 'transfer' : null,
 };
 
@@ -89,7 +89,7 @@ void main() {
     final paid = invoiceWhatsAppText(InvoicePrintData.fromJson(_json(paid: true)));
     expect(paid, contains('BUKTI PEMBAYARAN LUNAS'));
     expect(paid, contains('Transfer Manual'));
-    expect(paid, isNot(contains('pay.test')));
+    expect(paid, contains('Invoice elektronik'));
   });
 
   test('nomor WhatsApp dinormalkan ke awalan 62', () {

@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (28)
+
+- Logo di invoice cetak kini ditemukan lebih andal: server mencari file logo di semua lokasi unggahan dan, bila tidak ada, mengambilnya lewat HTTP lalu menanamkannya. Bila logo tetap tidak bisa dimuat, kotak gambar rusak tidak lagi tampil.
+- Pesan WhatsApp manual bukti lunas dari APK Admin dan Kolektor kini menyertakan link invoice elektronik. Link dibuat otomatis bila tagihan belum punya.
+- Versi semua APK naik ke 2.0.17 (build 117).
+
 ## 11 Des 2026 (27)
 
 - Logo perusahaan kini muncul saat cetak invoice di APK Admin dan Kolektor serta di web (admin, pelanggan, kolektor). Logo dikirim server sebagai gambar tertanam, jadi tidak lagi bergantung pada alamat relatif.
