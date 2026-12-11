@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
       data: {
         id: Math.random().toString(36).substring(2, 15),
         type: 'agent_deposit_request',
-        title: 'Permintaan Deposit Agent',
+        title: 'Permintaan Deposit Agen',
         message: `${agent.name} meminta top up manual Rp ${parsedAmount.toLocaleString('id-ID')} ke ${targetBankName} (${targetBankAccountNumber})`,
         link: '/admin/hotspot/agent/deposits',
         createdAt: nowWIB(),

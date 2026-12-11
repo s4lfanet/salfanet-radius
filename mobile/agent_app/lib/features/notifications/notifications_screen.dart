@@ -52,6 +52,30 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (ok) _load();
   }
 
+  Future<void> _deleteRead() async {
+    final ok = await confirmAction(
+      context,
+      title: 'Hapus notifikasi?',
+      message: 'Semua notifikasi yang sudah dibaca dihapus.',
+      confirmLabel: 'Hapus',
+      destructive: true,
+    );
+    if (!ok || !mounted) return;
+    final done = await runAction(context, () => ApiClient.instance.delete('/api/agent/notifications', query: {'read': 'true'}), success: 'Notifikasi dihapus.');
+    if (done) _load();
+  }
+
+  Future<bool> _deleteOne(Map<String, dynamic> n) async {
+    final done = await runAction(context, () => ApiClient.instance.delete('/api/agent/notifications', query: {'id': str(n, 'id')}));
+    if (done && mounted) {
+      setState(() {
+        _items.removeWhere((e) => e['id'] == n['id']);
+        if (n['isRead'] != true && _unread > 0) _unread--;
+      });
+    }
+    return done;
+  }
+
   Future<void> _markOne(Map<String, dynamic> n) async {
     if (n['isRead'] == true) return;
     try {
@@ -80,7 +104,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notifikasi'),
-        actions: [if (_unread > 0) TextButton(onPressed: _markAll, child: const Text('Tandai dibaca'))],
+        actions: [
+          if (_unread > 0) TextButton(onPressed: _markAll, child: const Text('Tandai dibaca')),
+          if (_items.any((n) => n['isRead'] == true))
+            IconButton(tooltip: 'Hapus yang sudah dibaca', icon: const Icon(Icons.delete_sweep_rounded), onPressed: _deleteRead),
+        ],
       ),
       body: DataStateView(
         loading: _loading,
@@ -95,13 +123,23 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           itemBuilder: (context, i) {
             final n = _items[i];
             final unread = n['isRead'] != true;
-            return EntityTile(
-              icon: _icon(str(n, 'type') ?? ''),
-              tone: unread ? Tone.primary : Tone.neutral,
-              title: str(n, 'title') ?? '-',
-              subtitle: str(n, 'message'),
-              meta: formatDateTimeOrNull(dateOf(n, 'createdAt')?.toLocal()),
-              onTap: () => _markOne(n),
+            return Dismissible(
+              key: ValueKey(n['id']),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: Gap.xl),
+                child: Icon(Icons.delete_outline_rounded, color: context.tone(Tone.danger)),
+              ),
+              confirmDismiss: (_) => _deleteOne(n),
+              child: EntityTile(
+                icon: _icon(str(n, 'type') ?? ''),
+                tone: unread ? Tone.primary : Tone.neutral,
+                title: str(n, 'title') ?? '-',
+                subtitle: str(n, 'message'),
+                meta: formatDateTimeOrNull(dateOf(n, 'createdAt')?.toLocal()),
+                onTap: () => _markOne(n),
+              ),
             );
           },
         ),

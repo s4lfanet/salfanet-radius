@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
       data: {
         id: Math.random().toString(36).substring(2, 15),
         type: 'agent_balance_adjustment',
-        title: 'Penyesuaian Saldo Agent',
+        title: 'Penyesuaian Saldo Agen',
         message: `Saldo ${agent.name} ${type === 'add' ? 'ditambah' : 'dikurangi'} Rp ${amount.toLocaleString('id-ID')}. Saldo baru: Rp ${newBalance.toLocaleString('id-ID')}`,
         link: '/admin/hotspot/agent',
         createdAt: nowWIB(),

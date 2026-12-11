@@ -58,6 +58,24 @@ class NotificationsProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> deleteOne(String id) async {
+    try {
+      await ApiClient.instance.delete('/api/collector/notifications', query: {'id': id});
+    } on ApiException {
+      return false;
+    }
+    events = events.where((e) => e['id'] != id).toList();
+    unreadCount = events.where((e) => e['read'] != true).length;
+    notifyListeners();
+    return true;
+  }
+
+  /// Menghapus semua notifikasi yang sudah dibaca (di server dan di daftar).
+  Future<void> deleteRead() async {
+    await ApiClient.instance.delete('/api/collector/notifications', query: {'read': 'true'});
+    await load(quiet: true);
+  }
+
   void clear() {
     events = [];
     unreadCount = 0;

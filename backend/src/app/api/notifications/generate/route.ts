@@ -32,8 +32,8 @@ export async function POST(request: NextRequest) {
     if (type === 'test') {
       await NotificationService.create({
         type: 'system_alert',
-        title: 'Test Notification',
-        message: 'This is a test notification to verify the system is working',
+        title: 'Notifikasi Uji Coba',
+        message: 'Ini notifikasi uji coba untuk memastikan sistem berjalan',
         link: '/admin',
       });
       count = 1;

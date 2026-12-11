@@ -32,12 +32,10 @@ class NotificationsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Clears everything already read — the web's bulk delete over the
-  /// read rows.
+  /// Menghapus semua notifikasi yang sudah dibaca di server, termasuk yang
+  /// belum termuat di daftar ini (daftar hanya memuat 50 terbaru).
   Future<void> deleteRead() async {
-    final ids = notifications.where((n) => n['isRead'] == true).map((n) => n['id'].toString()).toList();
-    if (ids.isEmpty) return;
-    await ApiClient.instance.delete('/api/notifications', query: {'ids': ids.join(',')});
+    await ApiClient.instance.delete('/api/notifications', query: {'read': 'true'});
     await load();
   }
 

@@ -70,10 +70,10 @@ export async function PUT(request: NextRequest) {
         data: { isRead: true },
       });
     } else {
-      return badRequest('Invalid request: supply notificationIds[] or markAll');
+      return badRequest('Permintaan tidak valid: isi notificationIds[] atau markAll');
     }
 
-    return ok({ message: 'Notifications marked as read' });
+    return ok({ message: 'Notifikasi ditandai dibaca' });
   } catch (error: unknown) {
     console.error('Update notifications error:', error);
     return serverError();
@@ -88,20 +88,26 @@ export async function DELETE(request: NextRequest) {
     const id = searchParams.get('id');
     const ids = searchParams.get('ids');
 
+    // Hapus semua yang sudah dibaca, termasuk yang tidak tampil di daftar.
+    if (searchParams.get('read') === 'true') {
+      const result = await prisma.notification.deleteMany({ where: { isRead: true } });
+      return ok({ message: `${result.count} notifikasi dihapus`, count: result.count });
+    }
+
     // Bulk delete
     if (ids) {
       const idArray = ids.split(',').filter(Boolean);
       
-      if (idArray.length === 0) return badRequest('No IDs provided');
+      if (idArray.length === 0) return badRequest('ID notifikasi wajib diisi');
 
       await prisma.notification.deleteMany({ where: { id: { in: idArray } } });
-      return ok({ message: `${idArray.length} notifications deleted`, count: idArray.length });
+      return ok({ message: `${idArray.length} notifikasi dihapus`, count: idArray.length });
     }
 
-    if (!id) return badRequest('Notification ID required');
+    if (!id) return badRequest('ID notifikasi wajib diisi');
 
     await prisma.notification.delete({ where: { id } });
-    return ok({ message: 'Notification deleted' });
+    return ok({ message: 'Notifikasi dihapus' });
   } catch (error: unknown) {
     console.error('Delete notification error:', error);
     return serverError();

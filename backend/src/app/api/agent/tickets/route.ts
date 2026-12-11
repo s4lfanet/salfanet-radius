@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
       await createAdminNotification({
         data: {
           type: 'new_ticket',
-          title: 'Tiket Baru dari Agent',
+          title: 'Tiket Baru dari Agen',
           message: `${agent.name} membuat tiket: "${subject.trim()}" (#${ticketNumber})`,
           link: `/admin/tickets/${ticket.id}`,
         },
@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
     try {
       const { sendWebPushToAllTechnicians } = await import('@/server/services/push-notification.service');
       await sendWebPushToAllTechnicians({
-        title: '🎫 Tiket Baru dari Agent',
+        title: '🎫 Tiket Baru dari Agen',
         body: `${agent.name}: "${subject.trim()}" (#${ticketNumber})`,
         url: '/technician/tickets',
         tag: 'new-ticket',

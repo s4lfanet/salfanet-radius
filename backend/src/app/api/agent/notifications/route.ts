@@ -105,6 +105,12 @@ export async function DELETE(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
 
+    // Hapus semua notifikasi agen ini yang sudah dibaca.
+    if (searchParams.get('read') === 'true') {
+      const result = await prisma.agentNotification.deleteMany({ where: { agentId, isRead: true } });
+      return NextResponse.json({ success: true, deleted: result.count });
+    }
+
     if (!id) {
       return NextResponse.json(
         { error: 'Notification ID is required' },

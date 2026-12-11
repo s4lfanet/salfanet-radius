@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/formatters.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
 import '../ont/ont_screen.dart';
@@ -68,6 +69,21 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           if (provider.unreadCount > 0)
             TextButton(onPressed: provider.markAllRead, child: const Text('Tandai semua dibaca')),
+          if (items.any((e) => e['read'] == true))
+            IconButton(
+              tooltip: 'Hapus yang sudah dibaca',
+              icon: const Icon(Icons.delete_sweep_rounded),
+              onPressed: () async {
+                final ok = await confirmAction(
+                  context,
+                  title: 'Hapus notifikasi?',
+                  message: 'Semua notifikasi yang sudah dibaca dihapus.',
+                  confirmLabel: 'Hapus',
+                  destructive: true,
+                );
+                if (ok && context.mounted) await runAction(context, provider.deleteRead, success: 'Notifikasi dihapus.');
+              },
+            ),
         ],
       ),
       body: DataStateView(
@@ -87,7 +103,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             final (icon, tone) = _style('${n['type'] ?? ''}');
             final when = DateTime.tryParse('${n['timestamp'] ?? ''}');
             final target = _target(n['link']?.toString());
-            return EntityTile(
+            return Dismissible(
+              key: ValueKey(n['id']),
+              direction: DismissDirection.endToStart,
+              background: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: Gap.xl),
+                child: Icon(Icons.delete_outline_rounded, color: context.tone(Tone.danger)),
+              ),
+              confirmDismiss: (_) => provider.deleteOne('${n['id']}'),
+              child: EntityTile(
               icon: icon,
               tone: tone,
               title: (n['title'] ?? 'Notifikasi').toString(),
@@ -98,6 +123,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 provider.markRead('${n['id']}');
                 if (target != null) Navigator.of(context).push(MaterialPageRoute(builder: (_) => target));
               },
+              ),
             );
           },
         ),

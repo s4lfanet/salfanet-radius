@@ -243,8 +243,8 @@ export async function POST(request: NextRequest) {
       data: {
         id: Math.random().toString(36).substring(2, 15),
         type: 'agent_voucher_generated',
-        title: 'Agent Generate Voucher',
-        message: `${agent.name} generate ${quantity} voucher ${profile.name} (Total: Rp ${totalCost.toLocaleString('id-ID')})`,
+        title: 'Agen Membuat Voucher',
+        message: `${agent.name} membuat ${quantity} voucher ${profile.name} (total Rp ${totalCost.toLocaleString('id-ID')})`,
         link: '/admin/hotspot/agent',
         createdAt: nowWIB(),
       },
