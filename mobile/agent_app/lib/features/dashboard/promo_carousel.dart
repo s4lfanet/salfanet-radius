@@ -34,7 +34,8 @@ class _PromoCarouselState extends State<PromoCarousel> {
       setState(() => _banners = list.where((b) => (b['imageUrl']?.toString() ?? '').isNotEmpty).toList());
       if (_banners.length > 1) {
         _timer = Timer.periodic(const Duration(seconds: 5), (_) {
-          if (!mounted || !_controller.hasClients) return;
+          // Pengguna yang meminta animasi dikurangi tidak dipindahkan banner-nya sendiri (WCAG 2.2.2).
+          if (!mounted || !_controller.hasClients || (MediaQuery.maybeOf(context)?.disableAnimations ?? false)) return;
           _controller.animateToPage((_page + 1) % _banners.length, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
         });
       }

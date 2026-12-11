@@ -30,7 +30,8 @@ class _PromoCarouselState extends State<PromoCarousel> {
     super.initState();
     if (widget.banners.length > 1) {
       _timer = Timer.periodic(const Duration(seconds: 5), (_) {
-        if (!mounted) return;
+        // Pengguna yang meminta animasi dikurangi tidak dipindahkan banner-nya sendiri (WCAG 2.2.2).
+        if (!mounted || (MediaQuery.maybeOf(context)?.disableAnimations ?? false)) return;
         final next = (_page + 1) % widget.banners.length;
         _controller.animateToPage(next, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
       });

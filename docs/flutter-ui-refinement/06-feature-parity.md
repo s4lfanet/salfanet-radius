@@ -1,13 +1,22 @@
 # 06 — Paritas fitur
 
-Aturan: perubahan tahap ini hanya tampilan. Tidak ada perubahan API, logika, izin, atau alur.
+Aturan: perubahan penyempurnaan UI hanya tampilan. Tidak ada perubahan API, logika, izin, atau alur.
 
-| Tahap | Cakupan | Fitur terdampak | Cara cek |
-|---|---|---|---|
-| 1 | `shared_ui` (`ColoredStatCard`, `QuickActionTile`, `FadeSlideIn`) | Tidak ada: hanya dekorasi dan offset animasi. API widget tidak berubah. | `flutter analyze` + `flutter test` + build 5 APK di CI |
+## Bukti dari diff (baseline `9b452ee` sampai 2.0.9)
 
-Matriks per fitur (auth, billing, voucher, absensi, OLT, updater, nama/ikon aplikasi, dll.) diisi saat tiap APK dikerjakan.
+File `lib/` yang berubah (selain detail ONU Admin dari PR terpisah): hanya widget bersama (`entity_tile`, `menu_grid`, `premium_components`, `role_icon_tile`, `result_screen`), tema warna status Pelanggan (`feature_colors.dart`), dan layar dashboard/menu/daftar/tagihan/tiket/beranda. **Tidak ada** file di jalur `api/`, `provider`, `models/`, `auth`, `push`, updater, `android/`, `ios/`, gradle, atau keystore yang berubah. ID aplikasi dan penandatanganan tidak tersentuh.
 
-## Status audit (11 Des 2026)
+## Matriks
 
-Matriks per fitur **belum diisi**. Yang ada hanya jaminan umum: perubahan 2.0.9 hanya menyentuh tampilan (warna, tata letak, kolom menu, label), tanpa menyentuh API, logika, izin, ID aplikasi, penandatanganan, atau updater; semua build CI lolos. Alur berikut ditonton lewat rekaman layar HP (Admin, Teknisi, Kolektor, Agen, Pelanggan) dan terlihat berjalan: buka beranda, daftar pelanggan, detail pelanggan, menu Lainnya/Akun, form Buat Tiket, detail OLT/ONU, daftar tagihan, absen. Ini pengamatan sekilas, bukan uji fitur.
+| Fitur | Admin | Teknisi | Kolektor | Agen | Pelanggan | Dasar penilaian |
+|---|---|---|---|---|---|---|
+| Login/auth | tak berubah | tak berubah | tak berubah | tak berubah | tak berubah | tidak ada file auth di diff |
+| Dashboard | tampilan | tampilan | tampilan | tampilan | tampilan | data dan pemanggilan API tak berubah |
+| Menu/navigasi | kolom + badge | tak berubah | spasi | tak berubah | tak berubah | rute tak berubah |
+| Tagihan/pembayaran | tampilan daftar | - | tampilan daftar | - | tampilan kartu/status | logika bayar tak berubah |
+| Tiket | tak berubah | tak berubah | - | - | lencana status | - |
+| Absensi | - | kartu status | tak berubah | - | - | logika absensi tak berubah |
+| Push/updater | tak berubah | tak berubah | tak berubah | tak berubah | tak berubah | tidak ada file push/updater di diff |
+| Nama dan ikon aplikasi | tak berubah | tak berubah | tak berubah | tak berubah | tak berubah | tidak ada file android/ios di diff |
+
+Keterbatasan: dinilai dari diff dan build CI, ditambah rekaman layar HP 11 Des 2026 yang memperlihatkan alur utama berjalan. Bukan uji fungsional per fitur.

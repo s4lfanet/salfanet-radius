@@ -8,3 +8,12 @@ Durasi dari `AppMotion`: tekan 120 ms, masuk 260 ms, standar 250 ms, halaman 300
 - `ProgressCard`: bilah progres beranimasi dari 0 ke nilai.
 
 Belum diaudit: semua `AnimationController` di luar `shared_ui` (tahap berikutnya per APK).
+
+## Audit controller dan reduced motion (11 Des 2026, hasil baca kode)
+
+- Semua `AnimationController` (splash 5 APK, `menu_grid`, `premium_components`, `skeleton`) dibuang di `dispose`.
+- Semua `Timer.periodic` di 5 APK punya `cancel()` di file yang sama.
+- Komponen `shared_ui` (skeleton, kartu, menu, transisi halaman) menghormati `disableAnimations`.
+- Celah ditemukan dan diperbaiki: carousel promo Pelanggan dan Agen berputar otomatis tiap 5 detik tanpa memeriksa reduced motion. Sekarang tidak berputar otomatis bila pengguna meminta animasi dikurangi.
+- Belum diperiksa: splash screen (animasi satu kali, dampak kecil).
+
