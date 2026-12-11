@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (24)
+
+- APK Pelanggan (versi 2.0.13): form Buat Tiket tidak lagi meluap bila nama kategori tiket panjang; pilihan kategori kini selebar layar dan teksnya dipotong rapi.
+- Versi semua APK naik ke 2.0.13 (build 113).
+
 ## 11 Des 2026 (23)
 
 - APK Kolektor (versi 2.0.12): kartu pelanggan di daftar Pelanggan tidak lagi meluap di HP berlayar sempit atau teks diperbesar. Nominal tunggakan dan keterangan "dilunasi oleh …" kini turun ke baris berikutnya bila tidak muat.
