@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (31)
+
+- Pratinjau link invoice elektronik (/pay/...) di WhatsApp tidak lagi memakai deskripsi umum sistem ("Billing & RADIUS management system for ISP/RTRW.NET"). Kartu pratinjau kini berjudul "Invoice elektronik <nama perusahaan>" dan halaman ini tidak diindeks mesin pencari.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
 ## 12 Des 2026 (30)
 
 - Template voucher hotspot: durasi pakai di voucher kini tercetak sesuai satuan di profil. Profil yang diisi 8 Jam sebelumnya tercetak "8 Menit", sekarang "8 Jam" (juga untuk satuan Hari). Berlaku di cetak voucher admin, cetak voucher agen, dan pratinjau template.
