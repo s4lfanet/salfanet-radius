@@ -81,9 +81,13 @@ class _TicketsScreenState extends State<TicketsScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(Gap.page, Gap.page, Gap.page, Gap.sm),
-          child: Row(
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: Gap.md,
+            runSpacing: Gap.sm,
             children: [
-              Expanded(child: Text('Tiket', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800))),
+              Text('Tiket', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
               SegmentedButton<bool>(
                 segments: const [
                   ButtonSegment(value: true, label: Text('Milik saya')),

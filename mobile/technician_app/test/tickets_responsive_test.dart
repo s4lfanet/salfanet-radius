@@ -1,6 +1,5 @@
 // Layar Tiket Teknisi dengan data contoh (adapter HTTP palsu, hanya di tes) pada lebar sempit dan teks besar.
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
