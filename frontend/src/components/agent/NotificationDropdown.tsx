@@ -175,6 +175,16 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
     }
   };
 
+  const deleteRead = async () => {
+    if (!window.confirm('Semua notifikasi yang sudah dibaca akan dihapus. Lanjutkan?')) return;
+    try {
+      await apiAgent('/api/agent/notifications?read=true', { method: 'DELETE' });
+      loadNotifications();
+    } catch (error) {
+      console.error('Delete read notifications error:', error);
+    }
+  };
+
   const getNotificationIcon = (type: string) => {
     const iconClass = 'w-5 h-5';
     switch (type) {
@@ -245,12 +255,20 @@ export default function AgentNotificationDropdown({ agentId, enableToasts = true
           <div className="px-4 py-3 bg-cyan-50 dark:bg-brand-500 border-b border-purple-200 dark:border-cyber-cyan/30 flex items-center justify-between">
             <h3 className="text-base font-bold text-foreground">Notifikasi</h3>
             {notifications.length > 0 && (
-              <button
-                onClick={markAllAsRead}
-                className="text-xs text-cyber-green hover:text-cyber-cyan transition font-bold"
-              >
-                Tandai semua dibaca
-              </button>
+              <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+                <button
+                  onClick={markAllAsRead}
+                  className="text-xs text-cyber-green hover:text-cyber-cyan transition font-bold"
+                >
+                  Tandai semua dibaca
+                </button>
+                <button
+                  onClick={deleteRead}
+                  className="text-xs text-cyber-pink hover:opacity-80 transition font-bold"
+                >
+                  Hapus yang dibaca
+                </button>
+              </div>
             )}
           </div>
 

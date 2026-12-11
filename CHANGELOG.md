@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 11 Des 2026 (26)
+
+- Lonceng notifikasi admin (web): teks kini berbahasa Indonesia dan ada tombol Hapus yang dibaca. Halaman Notifikasi admin juga mendapat tombol yang sama.
+- Hapus yang dibaca kini tersedia di lonceng web agen dan kolektor, serta di APK Agen dan Kolektor (APK Agen dan Kolektor juga bisa geser untuk hapus satu notifikasi). APK Admin menghapus semua yang sudah dibaca di server, bukan hanya 50 yang tampil.
+- Notifikasi dan push admin yang sebelumnya berbahasa Inggris (Tagihan Jatuh Tempo, Pembayaran Diterima, Pendaftaran Baru, Masa Aktif Habis Hari Ini, Deposit Agen, Agen Membuat Voucher) kini berbahasa Indonesia. Istilah Agent diseragamkan menjadi Agen.
+- Versi semua APK naik ke 2.0.15 (build 115).
+
 ## 11 Des 2026 (25)
 
 - APK Admin dan Kolektor: tagihan kini bisa dicetak dari detail tagihan (admin) atau riwayat pembayaran dan tagihan terbuka pelanggan (kolektor). Pilihan: printer biasa A4, struk thermal 80 mm, atau thermal Bluetooth 58/80 mm. Isi cetakannya sama dengan di web.

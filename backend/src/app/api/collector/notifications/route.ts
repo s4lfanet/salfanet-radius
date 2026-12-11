@@ -62,3 +62,21 @@ export async function POST(req: NextRequest) {
   });
   return NextResponse.json({ success: true, updated: result.count });
 }
+
+/** Hapus: `?id=` satu notifikasi, atau `?read=true` semua yang sudah dibaca. */
+export async function DELETE(req: NextRequest) {
+  const collector = await verifyCollector(req);
+  if (!collector) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get('id');
+  if (searchParams.get('read') !== 'true' && !id) {
+    return NextResponse.json({ error: 'id atau read=true wajib diisi' }, { status: 400 });
+  }
+
+  // Dibatasi ke notifikasi milik kolektor ini.
+  const result = await prisma.collectorNotification.deleteMany({
+    where: { collectorId: collector.id, ...(id ? { id } : { readAt: { not: null } }) },
+  });
+  return NextResponse.json({ success: true, deleted: result.count });
+}

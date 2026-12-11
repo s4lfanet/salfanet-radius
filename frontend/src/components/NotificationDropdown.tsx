@@ -5,6 +5,8 @@ import { AlertTriangle, Banknote, Bell, Check, CheckCheck, CreditCard, FileText,
 import { formatWIB } from '@/lib/timezone';
 import Link from 'next/link';
 import { apiAdmin } from '@/lib/api';
+import { useTranslation } from '@/hooks/useTranslation';
+import { showConfirm } from '@/lib/sweetalert';
 
 interface Notification {
   id: string;
@@ -17,6 +19,7 @@ interface Notification {
 }
 
 export default function NotificationDropdown() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -93,6 +96,16 @@ export default function NotificationDropdown() {
     }
   };
 
+  const deleteRead = async () => {
+    if (!(await showConfirm(t('notifications.deleteReadConfirm'), t('notifications.deleteRead'), t('common.delete')))) return;
+    try {
+      await apiAdmin('/api/notifications?read=true', { method: 'DELETE' });
+      loadNotifications();
+    } catch (error) {
+      console.error('Delete read notifications error:', error);
+    }
+  };
+
   const getNotificationIcon = (type: string) => {
     const iconClass = 'w-6 h-6 flex items-center justify-center rounded-full';
     const glyph = 'w-3.5 h-3.5';
@@ -140,22 +153,31 @@ export default function NotificationDropdown() {
           <div className="flex items-center justify-between p-4 border-b border-border">
             <div>
               <h3 className="text-lg font-semibold text-foreground">
-                Notifications
+                {t('notifications.title')}
               </h3>
               {unreadCount > 0 && (
                 <p className="text-xs text-muted-foreground">
-                  {unreadCount} unread
+                  {t('notifications.unreadCount', { count: unreadCount })}
                 </p>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
               {unreadCount > 0 && (
                 <button
                   onClick={markAllAsRead}
                   className="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 flex items-center gap-1"
                 >
                   <CheckCheck className="w-3 h-3" />
-                  Mark all read
+                  {t('notifications.markAllRead')}
+                </button>
+              )}
+              {notifications.length > 0 && (
+                <button
+                  onClick={deleteRead}
+                  className="text-xs text-destructive hover:opacity-80 flex items-center gap-1"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  {t('notifications.deleteRead')}
                 </button>
               )}
               <button
@@ -172,7 +194,7 @@ export default function NotificationDropdown() {
             {notifications.length === 0 ? (
               <div className="py-12 text-center text-muted-foreground">
                 <Bell className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                <p className="text-sm">No notifications</p>
+                <p className="text-sm">{t('notifications.noNotifications')}</p>
               </div>
             ) : (
               notifications.map((notif) => (
@@ -225,7 +247,7 @@ export default function NotificationDropdown() {
                         <button
                           onClick={() => markAsRead([notif.id])}
                           className="p-1 hover:bg-muted rounded"
-                          title="Mark as read"
+                          title={t('notifications.markRead')}
                         >
                           <Check className="w-3 h-3 text-muted-foreground" />
                         </button>
@@ -233,7 +255,7 @@ export default function NotificationDropdown() {
                       <button
                         onClick={() => deleteNotification(notif.id)}
                         className="p-1 hover:bg-destructive/10 rounded"
-                        title="Delete"
+                        title={t('common.delete')}
                       >
                         <Trash2 className="w-3 h-3 text-muted-foreground hover:text-destructive" />
                       </button>
@@ -251,7 +273,7 @@ export default function NotificationDropdown() {
                 className="block text-center text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400"
                 onClick={() => setIsOpen(false)}
               >
-                View all notifications
+                {t('notifications.viewAll')}
               </Link>
             </div>
           )}

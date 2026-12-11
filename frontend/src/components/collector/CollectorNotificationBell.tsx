@@ -109,6 +109,14 @@ export default function CollectorNotificationBell() {
     finally { setMarkingAll(false); }
   };
 
+  const deleteRead = async () => {
+    if (!window.confirm('Semua notifikasi yang sudah dibaca akan dihapus. Lanjutkan?')) return;
+    try {
+      await apiAdmin('/api/collector/notifications?read=true', { method: 'DELETE' });
+    } catch { /* daftar dimuat ulang di bawah */ }
+    void load();
+  };
+
   const openEvent = (n: NotifEvent) => {
     if (!n.read) void markRead([n.id]);
     if (n.link) {
@@ -152,6 +160,11 @@ export default function CollectorNotificationBell() {
                 {unread > 0 && (
                   <button type="button" onClick={markAllRead} disabled={markingAll} className="h-8 px-2.5 rounded-lg text-xs font-medium text-blue-700 dark:text-blue-400 hover:bg-blue-600/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
                     {markingAll ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Tandai semua dibaca'}
+                  </button>
+                )}
+                {events.some((n) => n.read) && (
+                  <button type="button" onClick={deleteRead} className="h-8 px-2.5 rounded-lg text-xs font-medium text-red-700 dark:text-red-400 hover:bg-red-600/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                    Hapus yang dibaca
                   </button>
                 )}
                 <button type="button" onClick={() => setOpen(false)} aria-label="Tutup" className="h-[40px] pointer-coarse:h-[44px] w-[40px] pointer-coarse:w-[44px] flex items-center justify-center rounded-xl hover:bg-muted text-muted-foreground">

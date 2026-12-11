@@ -82,10 +82,10 @@ export const NotificationService = {
         if (!existing) {
           await this.create({
             type: 'invoice_overdue',
-            title: 'Invoice Overdue',
-            message: `Invoice ${invoice.invoiceNumber} for ${
+            title: 'Tagihan Jatuh Tempo',
+            message: `Tagihan ${invoice.invoiceNumber} milik ${
               invoice.customerName || invoice.customerUsername
-            } is overdue`,
+            } sudah lewat jatuh tempo`,
             link: `/admin/invoices?id=${invoice.id}`,
           });
         }
@@ -141,8 +141,8 @@ export const NotificationService = {
         if (!existing) {
           await this.create({
             type: 'user_expired',
-            title: 'User Expiring Today',
-            message: `User ${user.username} (${user.name}) is expiring today`,
+            title: 'Masa Aktif Habis Hari Ini',
+            message: `Masa aktif ${user.username} (${user.name}) habis hari ini`,
             link: `/admin/pppoe/users?id=${user.id}`,
           });
         }
@@ -187,8 +187,8 @@ export const NotificationService = {
         if (!existing) {
           await this.create({
             type: 'new_registration',
-            title: 'New Registration Request',
-            message: `${registration.name} (${registration.phone}) requested service registration`,
+            title: 'Pendaftaran Baru',
+            message: `${registration.name} (${registration.phone}) mengajukan pendaftaran layanan`,
             link: '/admin/pppoe/registrations',
           });
           count++;
@@ -208,8 +208,8 @@ export const NotificationService = {
   async notifyNewRegistration(registration: any) {
     return await this.create({
       type: 'new_registration',
-      title: 'New Registration Request',
-      message: `${registration.name} (${registration.phone}) requested service registration`,
+      title: 'Pendaftaran Baru',
+      message: `${registration.name} (${registration.phone}) mengajukan pendaftaran layanan`,
       link: '/admin/pppoe/registrations',
     });
   },
@@ -227,12 +227,12 @@ export const NotificationService = {
     const messagePrefix = payment.customerName || payment.customerUsername 
       ? `${payment.customerName || payment.customerUsername} - ` 
       : '';
-    const gatewayInfo = payment.gateway ? ` via ${payment.gateway}` : '';
+    const gatewayInfo = payment.gateway ? ` lewat ${payment.gateway}` : '';
     
     return await this.create({
       type: 'payment_received',
-      title: 'Payment Received',
-      message: `${messagePrefix}Payment of Rp ${payment.amount.toLocaleString('id-ID')} received${gatewayInfo}`,
+      title: 'Pembayaran Diterima',
+      message: `${messagePrefix}Pembayaran Rp ${payment.amount.toLocaleString('id-ID')} diterima${gatewayInfo}`,
       link: payment.invoiceId ? `/admin/invoices?id=${payment.invoiceId}` : '/admin/invoices',
     });
   },

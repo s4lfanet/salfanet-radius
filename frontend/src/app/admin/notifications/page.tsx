@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
+import { showConfirm } from '@/lib/sweetalert';
 import { Bell, Check, CheckCheck, Trash2, Loader2, AlertCircle, UserPlus, DollarSign, Clock, AlertTriangle, Briefcase, Wallet, Receipt, CreditCard } from 'lucide-react';
 import { formatWIB } from '@/lib/timezone';
 import Link from 'next/link';
@@ -129,6 +130,19 @@ export default function NotificationsPage() {
         title: "" + t('common.error'),
         description: t('notifications.deleteFailed'),
       });
+    }
+  };
+
+  const deleteRead = async () => {
+    if (!(await showConfirm(t('notifications.deleteReadConfirm'), t('notifications.deleteRead'), t('common.delete')))) return;
+    try {
+      await apiAdmin('/api/notifications?read=true', { method: 'DELETE' });
+      toast({ title: t('notifications.deleted'), description: t('notifications.readDeleted') });
+      setSelectedIds([]);
+      invalidateNotifications();
+    } catch (error: unknown) {
+      console.error('Delete read error:', error);
+      toast({ variant: 'destructive', title: t('common.error'), description: t('notifications.deleteFailed') });
     }
   };
 
@@ -311,6 +325,16 @@ export default function NotificationsPage() {
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-4 pt-4 border-t border-border flex justify-end">
+          <button
+            onClick={deleteRead}
+            className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-destructive border border-destructive/40 rounded-lg hover:bg-destructive/10 transition"
+          >
+            <Trash2 className="w-4 h-4" />
+            {t('notifications.deleteRead')}
+          </button>
         </div>
 
         {/* Tombol Tandai Semua Dibaca (prominent) */}

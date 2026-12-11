@@ -396,8 +396,8 @@ async function handleAgentDeposit(
       data: {
         id: nanoid(),
         type: 'agent_deposit',
-        title: 'Agent Deposit',
-        message: `${deposit.agent.name} deposit Rp ${deposit.amount.toLocaleString('id-ID')} via ${gateway}`,
+        title: 'Deposit Agen',
+        message: `${deposit.agent.name} deposit Rp ${deposit.amount.toLocaleString('id-ID')} lewat ${gateway}`,
         link: '/admin/hotspot/agent',
         createdAt: nowWIB(),
       },

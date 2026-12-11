@@ -163,7 +163,7 @@ export async function PATCH(request: NextRequest) {
         data: {
           id: Math.random().toString(36).substring(2, 15),
           type: 'agent_deposit_approved',
-          title: 'Deposit Agent Disetujui',
+          title: 'Deposit Agen Disetujui',
           message: `Permintaan deposit ${deposit.agent.name} Rp ${deposit.amount.toLocaleString('id-ID')} (${targetBankLabel}) telah disetujui`,
           link: '/admin/hotspot/agent/deposits',
           createdAt: nowWIB(),
@@ -200,7 +200,7 @@ export async function PATCH(request: NextRequest) {
       data: {
         id: Math.random().toString(36).substring(2, 15),
         type: 'agent_deposit_rejected',
-        title: 'Deposit Agent Ditolak',
+        title: 'Deposit Agen Ditolak',
         message: `Permintaan deposit ${deposit.agent.name} Rp ${deposit.amount.toLocaleString('id-ID')} (${targetBankLabel}) ditolak`,
         link: '/admin/hotspot/agent/deposits',
         createdAt: nowWIB(),
