@@ -15,6 +15,8 @@ const LOGO_TYPES: Record<string, string> = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
 };
 
 /**
@@ -22,21 +24,34 @@ const LOGO_TYPES: Record<string, string> = {
  * dimuat jendela cetak tanpa alamat dasar (APK) dan bisa terlambat dimuat saat cetak (web).
  * Tanamkan sebagai data URI; bila gagal, kembalikan nilai asli.
  */
-async function embedLogo(logo: string | null | undefined): Promise<string | null> {
-  if (!logo) return null;
-  const m = logo.match(/^\/api\/uploads\/logos\/([a-zA-Z0-9._-]+)$/);
-  if (!m || m[1].includes('..')) return logo;
-  const type = LOGO_TYPES[path.extname(m[1]).toLowerCase()];
-  if (!type) return logo;
+async function embedLogo(logo: string | null | undefined, origin: string): Promise<string | null> {
+  if (!logo || logo.startsWith('data:')) return logo || null;
+  const clean = logo.split('?')[0];
+  const name = clean.split('/').pop() || '';
+  const type = LOGO_TYPES[path.extname(name).toLowerCase()];
   try {
-    const primary = path.join(UPLOAD_DIR, 'logos', m[1]);
-    const file = existsSync(primary) ? primary : path.join(process.cwd(), 'public', 'uploads', 'logos', m[1]);
-    const buf = await readFile(file);
-    if (buf.length > 1024 * 1024) return logo;
-    return `data:${type};base64,${buf.toString('base64')}`;
+    // File lokal: cari berdasarkan nama berkas di folder unggahan (lokasi baru dan lama).
+    if (type && /^[a-zA-Z0-9._-]+$/.test(name) && !name.includes('..')) {
+      for (const dir of [path.join(UPLOAD_DIR, 'logos'), path.join(process.cwd(), 'public', 'uploads', 'logos'), path.join(process.cwd(), 'public', clean.replace(/^\/+/, '').split('/').slice(0, -1).join('/'))]) {
+        const file = path.join(dir, name);
+        if (existsSync(file)) {
+          const buf = await readFile(file);
+          if (buf.length <= 1024 * 1024) return `data:${type};base64,${buf.toString('base64')}`;
+        }
+      }
+    }
+    // Cadangan: ambil lewat HTTP (alamat relatif ke server ini, atau URL penuh).
+    const url = /^https?:\/\//i.test(clean) ? clean : new URL(clean.startsWith('/') ? clean : `/${clean}`, origin).toString();
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    const ct = (res.headers.get('content-type') || '').split(';')[0];
+    if (res.ok && ct.startsWith('image/')) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length <= 1024 * 1024) return `data:${ct};base64,${buf.toString('base64')}`;
+    }
   } catch {
-    return logo;
+    // jatuh ke nilai asli
   }
+  return logo;
 }
 
 export async function GET(
@@ -114,6 +129,15 @@ export async function GET(
 
     const company = await prisma.company.findFirst();
 
+    // Tautan invoice elektronik (/pay/<token>) dibuat bila belum ada, agar bisa ikut dikirim ke pelanggan.
+    let paymentLink = invoice.paymentLink;
+    if (!paymentLink) {
+      const { randomBytes } = await import('crypto');
+      const paymentToken = invoice.paymentToken || randomBytes(32).toString('hex');
+      paymentLink = `${company?.baseUrl || req.nextUrl.origin}/pay/${paymentToken}`;
+      await prisma.invoice.update({ where: { id: invoice.id }, data: { paymentToken, paymentLink } });
+    }
+
     const bankAccounts = (() => {
       try {
         if (!company?.bankAccounts) return [];
@@ -151,7 +175,7 @@ export async function GET(
         address: company?.address || '',
         phone: company?.phone || '',
         email: company?.email || '',
-        logo: await embedLogo(company?.logo),
+        logo: await embedLogo(company?.logo, company?.baseUrl && /^https?:/.test(company.baseUrl) ? company.baseUrl : req.nextUrl.origin),
         poweredBy: company?.poweredBy || null,
         bankAccounts,
       },
@@ -189,7 +213,7 @@ export async function GET(
       subtotal: baseAmt,
       total: invoice.amount,
       amountFormatted: formatCurrencyExport(invoice.amount),
-      paymentLink: invoice.paymentLink,
+      paymentLink,
       paidVia,
     };
 
