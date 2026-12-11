@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 11 Des 2026 (20)
+
+- Semua APK (versi 2.0.9): penyempurnaan tampilan. Kartu statistik, tombol aksi cepat, dan ikon menu memakai warna solid; menu tampil 3 kolom di HP 360 dp; badge angka di kategori menu Admin dihapus.
+- Chip filter yang dipilih (Admin, Kolektor, Agen) kini terbaca jelas; keterangan baris daftar bisa dua baris sehingga info pembayar tidak terpotong.
+- Pelanggan: kartu tagihan dan koneksi, serta status tagihan dan tiket, memakai warna status yang konsisten di mode terang dan gelap.
+- Teknisi: kartu absensi menampilkan status dengan jelas. Admin: dashboard hanya punya satu kartu utama.
+
 ## 10 Des 2026 (19)
 
 - APK Admin, Detail dari OLT pada ONU: tampilan baru dengan label bahasa Indonesia (Status, Rx, Tx, Jarak, waktu terakhir terlihat/offline dalam jam lokal), dikelompokkan jadi Status, Perangkat, Pelanggan, dan Konfigurasi di OLT. ID internal dan nilai kosong tidak ditampilkan lagi. Rx diberi keterangan Normal/Lemah/Sangat lemah.
