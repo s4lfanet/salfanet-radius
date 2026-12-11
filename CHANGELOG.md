@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 11 Des 2026 (27)
+
+- Logo perusahaan kini muncul saat cetak invoice di APK Admin dan Kolektor serta di web (admin, pelanggan, kolektor). Logo dikirim server sebagai gambar tertanam, jadi tidak lagi bergantung pada alamat relatif.
+- Kirim WhatsApp dari APK Admin dan Kolektor kini manual: membuka WhatsApp Anda dengan pesan siap kirim ke nomor pelanggan, tanpa lewat WA gateway. Isi pesan lengkap: data pelanggan, nomor invoice, status, tanggal, rincian item, biaya, PPN, total, link bayar dan rekening (belum lunas) atau tanggal dan cara bayar (lunas).
+
 ## 11 Des 2026 (26)
 
 - Lonceng notifikasi admin (web): teks kini berbahasa Indonesia dan ada tombol Hapus yang dibaca. Halaman Notifikasi admin juga mendapat tombol yang sama.

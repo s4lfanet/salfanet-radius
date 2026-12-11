@@ -74,4 +74,34 @@ void main() {
       expect(bytes.length, greaterThan(100));
     }
   });
+
+  test('pesan WhatsApp memuat seluruh isi invoice', () {
+    final unpaid = invoiceWhatsAppText(InvoicePrintData.fromJson(_json()));
+    expect(unpaid, contains('INV-1'));
+    expect(unpaid, contains('BELUM BAYAR'));
+    expect(unpaid, contains('Paket Internet - 10 Mbps'));
+    expect(unpaid, contains('Biaya admin'));
+    expect(unpaid, contains('PPN 11%'));
+    expect(unpaid, contains('Rp 166.500'));
+    expect(unpaid, contains('https://pay.test/abc'));
+    expect(unpaid, contains('Bank A 123 a/n PT Contoh'));
+
+    final paid = invoiceWhatsAppText(InvoicePrintData.fromJson(_json(paid: true)));
+    expect(paid, contains('BUKTI PEMBAYARAN LUNAS'));
+    expect(paid, contains('Transfer Manual'));
+    expect(paid, isNot(contains('pay.test')));
+  });
+
+  test('nomor WhatsApp dinormalkan ke awalan 62', () {
+    expect(waNumber('0812-3456-789'), '628123456789');
+    expect(waNumber('+62 812 3456'), '628123456');
+    expect(waNumber('812345'), '62812345');
+    expect(waNumber(''), '');
+  });
+
+  test('logo data URI tetap utuh di HTML cetak', () {
+    final j = _json();
+    (j['company'] as Map)['logo'] = 'data:image/png;base64,AAAA';
+    expect(invoiceA4Html(InvoicePrintData.fromJson(j)), contains('src="data:image/png;base64,AAAA"'));
+  });
 }

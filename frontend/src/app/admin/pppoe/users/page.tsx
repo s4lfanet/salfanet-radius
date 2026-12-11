@@ -722,7 +722,7 @@ export default function PppoeUsersPage() {
       <div class="content">
       <div class="header">
         <div class="brand-wrap">
-          ${inv.company.logo ? `<div class="logo-box"><img src="${inv.company.logo}" style="max-height:58px;max-width:58px;width:auto;object-fit:contain" alt="Logo" loading="lazy"></div>` : ''}
+          ${inv.company.logo ? `<div class="logo-box"><img src="${inv.company.logo}" style="max-height:58px;max-width:58px;width:auto;object-fit:contain" alt="Logo"></div>` : ''}
           <div>
             <div class="company-name">${inv.company.name}</div>
             <div class="company-sub">
@@ -860,7 +860,7 @@ export default function PppoeUsersPage() {
         .btn-close { flex: 1; padding: 10px; background: #6b7280; color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
       </style></head><body>
       <div class="receipt">
-      ${inv.company.logo ? `<img class="logo" src="${inv.company.logo}" alt="Logo" loading="lazy">` : ''}
+      ${inv.company.logo ? `<img class="logo" src="${inv.company.logo}" alt="Logo">` : ''}
       <div class="center bold big">${inv.company.name}</div>
       ${inv.company.address ? `<div class="center sm">${inv.company.address}</div>` : ''}
       ${inv.company.phone ? `<div class="center sm">Telp: ${inv.company.phone}</div>` : ''}

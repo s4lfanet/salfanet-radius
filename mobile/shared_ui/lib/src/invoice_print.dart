@@ -392,3 +392,68 @@ List<int> invoiceReceiptBytes(Generator gen, InvoicePrintData d, {required int c
   out.addAll(gen.cut());
   return out;
 }
+
+/// Nomor WhatsApp untuk tautan wa.me: hanya angka, awalan 0 diganti 62.
+String waNumber(String phone) {
+  var n = phone.replaceAll(RegExp(r'[^0-9]'), '');
+  if (n.startsWith('0')) n = '62${n.substring(1)}';
+  if (n.startsWith('8')) n = '62$n';
+  return n;
+}
+
+/// Pesan WhatsApp berisi seluruh isi invoice. Dikirim manual dari WhatsApp pengguna
+/// (tanpa gateway), jadi teksnya disusun di perangkat dari data invoice yang sama dengan cetak.
+String invoiceWhatsAppText(InvoicePrintData d) {
+  final b = StringBuffer();
+  b.writeln(d.isPaid ? '*BUKTI PEMBAYARAN LUNAS*' : '*TAGIHAN INTERNET*');
+  b.writeln(d.companyName);
+  b.writeln();
+  b.writeln('Yth. *${d.customerName}*');
+  if (d.customerId != null) b.writeln('ID Pelanggan: ${d.customerId}');
+  if (d.username != null) b.writeln('Username: ${d.username}');
+  if (d.area != null) b.writeln('Area: ${d.area}');
+  b.writeln();
+  b.writeln('*No Invoice:* ${d.number}');
+  b.writeln('*Tanggal:* ${d.date}');
+  b.writeln('*Jatuh Tempo:* ${d.dueDate}');
+  b.writeln('*Status:* ${d.isPaid ? 'LUNAS' : d.status.toUpperCase() == 'OVERDUE' ? 'TERLAMBAT' : 'BELUM BAYAR'}');
+  if (d.paidAt != null) {
+    b.writeln('*Tanggal Bayar:* ${d.paidAt}');
+    b.writeln('*Via:* ${_viaLabel(d.paidVia, short: false)}');
+  }
+  b.writeln();
+  b.writeln('*Rincian*');
+  for (final i in d.items) {
+    b.writeln('- ${i.description}: ${_num(i.quantity)} x ${_idr(i.price)} = ${_idr(i.total)}');
+  }
+  for (final f in d.fees) {
+    b.writeln('- ${f.name}: ${_idr(f.amount)}');
+  }
+  if (d.hasTax) {
+    b.writeln('Subtotal: ${_idr(d.taxBase!)}');
+    b.writeln('PPN ${_num(d.taxRate!)}%: ${_idr(d.taxAmount!)}');
+  }
+  b.writeln('*TOTAL: ${d.amountFormatted}*');
+  if (!d.isPaid) {
+    if (d.paymentLink != null) {
+      b.writeln();
+      b.writeln('Bayar online lewat link berikut:');
+      b.writeln(d.paymentLink);
+    }
+    if (d.bankAccounts.isNotEmpty) {
+      b.writeln();
+      b.writeln('Atau transfer manual ke:');
+      for (final a in d.bankAccounts) {
+        b.writeln('- ${a.bank} ${a.number} a/n ${a.name}');
+      }
+    }
+    b.writeln();
+    b.writeln('Mohon lakukan pembayaran sebelum jatuh tempo.');
+  } else {
+    b.writeln();
+    b.writeln('Terima kasih atas pembayaran Anda.');
+  }
+  b.writeln(d.companyName);
+  if (d.companyPhone != null) b.write('Telp: ${d.companyPhone}');
+  return b.toString().trimRight();
+}
