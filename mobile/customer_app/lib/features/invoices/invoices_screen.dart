@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/formatters.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/theme/feature_colors.dart';
 import '../../core/widgets/state_views.dart';
 import '../../models/invoice.dart';
@@ -120,8 +119,7 @@ class _InvoiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final brightness = Theme.of(context).brightness;
-    final status = _statusOf(invoice, brightness);
+    final status = _statusOf(invoice);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -138,7 +136,10 @@ class _InvoiceTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // The amount leads: it is what a customer scans for.
-                    Text(formatCurrency(invoice.amount), style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      formatCurrency(invoice.amount),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       invoice.invoiceNumber,
@@ -155,7 +156,7 @@ class _InvoiceTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              _StatusBadge(label: status.$1, color: status.$2, icon: status.$3),
+              StatusChip(label: status.$1, tone: status.$2, icon: status.$3),
             ],
           ),
         ),
@@ -165,42 +166,11 @@ class _InvoiceTile extends StatelessWidget {
 
   /// Status is carried by an icon and a word as well as a hue, so it still
   /// reads for a customer who cannot tell the greens from the reds.
-  (String, Color, IconData) _statusOf(Invoice invoice, Brightness brightness) {
-    if (invoice.isPaid) {
-      return ('Lunas', StatusColors.success(brightness), Icons.check_circle_rounded);
-    }
-    if (invoice.isPendingReview) {
-      return ('Diperiksa', StatusColors.warning(brightness), Icons.hourglass_top_rounded);
-    }
-    if (invoice.isOverdue) {
-      return ('Terlambat', StatusColors.danger(brightness), Icons.warning_amber_rounded);
-    }
-    return ('Belum bayar', StatusColors.warning(brightness), Icons.schedule_rounded);
+  (String, StatTone, IconData) _statusOf(Invoice invoice) {
+    if (invoice.isPaid) return ('Lunas', StatTone.success, Icons.check_circle_rounded);
+    if (invoice.isPendingReview) return ('Diperiksa', StatTone.info, Icons.hourglass_top_rounded);
+    if (invoice.isOverdue) return ('Terlambat', StatTone.danger, Icons.warning_amber_rounded);
+    return ('Belum bayar', StatTone.warning, Icons.schedule_rounded);
   }
 }
 
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.label, required this.color, required this.icon});
-  final String label;
-  final Color color;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.2 : 0.12),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 13, color: color),
-          const SizedBox(width: 5),
-          Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 11.5)),
-        ],
-      ),
-    );
-  }
-}

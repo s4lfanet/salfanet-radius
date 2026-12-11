@@ -9,7 +9,9 @@ import 'tokens.dart';
 /// 2 kolom pada layar sempit atau teks besar, 3 pada ponsel biasa, lalu 4–6
 /// pada tablet. Murni fungsi, supaya mudah diuji.
 int menuColumnsFor(double width, double textScale) {
-  if (textScale >= 1.3 || width < 340) return 2;
+  // [width] is the grid's own width (page padding already taken off): a 360 dp phone gives
+  // about 328 dp, which fits three tiles; only below 300 dp do labels need two columns.
+  if (textScale >= 1.3 || width < 300) return 2;
   if (width < Breakpoints.medium) return 3;
   if (width < Breakpoints.expanded) return 4;
   if (width < 1100) return 5;
@@ -72,9 +74,11 @@ class _MenuTileState extends State<MenuTile> {
             constraints: const BoxConstraints(minHeight: AppSizes.minTouchTarget + 56),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+              // Top-aligned so the icons in one row stay on one line when a neighbour's
+              // label wraps to two or three lines.
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Stack(
                     clipBehavior: Clip.none,

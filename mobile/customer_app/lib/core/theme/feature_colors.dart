@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show SemanticColors;
 
 /// Per-destination color coding.
 ///
@@ -49,19 +50,10 @@ class FeatureColors {
 class StatusColors {
   StatusColors._();
 
-  static const _successLight = Color(0xFF047857);
-  static const _successDark = Color(0xFF34D399);
-  static const _warningLight = Color(0xFFB45309);
-  static const _warningDark = Color(0xFFFBBF24);
-  static const _dangerLight = Color(0xFFB42318);
-  static const _dangerDark = Color(0xFFFF8A80);
-
-  static Color success(Brightness b) =>
-      b == Brightness.dark ? _successDark : _successLight;
-  static Color warning(Brightness b) =>
-      b == Brightness.dark ? _warningDark : _warningLight;
-  static Color danger(Brightness b) =>
-      b == Brightness.dark ? _dangerDark : _dangerLight;
+  // Same values as the shared SemanticColors, so "lunas" is the same green in all five apps.
+  static Color success(Brightness b) => SemanticColors.of(b).success.fg;
+  static Color warning(Brightness b) => SemanticColors.of(b).warning.fg;
+  static Color danger(Brightness b) => SemanticColors.of(b).danger.fg;
 }
 
 /// Carries a feature's hue into its own screen, so arriving from the quick

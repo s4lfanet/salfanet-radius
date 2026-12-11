@@ -1,0 +1,21 @@
+# 10 — Progres implementasi
+
+| Tahap | Isi | Status |
+|---|---|---|
+| 1 | Audit, inventaris, dokumentasi; `shared_ui`: kartu statistik dan aksi cepat tanpa gradien, offset animasi tetap | TESTED (analyze + test + golden di CI run 48578041102; golden diperiksa, lihat screenshots/compare_*) |
+| 2 | APK Pelanggan: dashboard (kartu tagihan dan status koneksi tinted semantik); `StatusColors` lokal kini mengambil nilai dari `SemanticColors` bersama (satu sumber warna status untuk 5 APK); status tagihan, detail tagihan, dan tiket memakai `StatusChip` bersama (kontras teks ≥ 8:1, sebelumnya teks berwarna di latar 12%); nominal tagihan tabular | TESTED (CI) |
+| 3 | APK Admin: dashboard satu hero (pendapatan) di atas, statistik pelanggan jadi 3 kartu tinted sama tinggi (2 baris saat teks besar), subjudul generik dihapus, spasi ganda setelah tren dihapus, kartu metrik jaringan sama tinggi | TESTED (CI) |
+| 4 | APK Teknisi: kartu absensi di Beranda jadi panel status (warna semantik + chip teks): Belum absen (amber), Bertugas (hijau), Istirahat (amber), Selesai (biru), Tanpa jadwal / belum ada profil (netral); pelacakan lokasi diberi ikon. Data dan logika absensi tidak diubah | TESTED (CI) |
+| 5 | APK Kolektor: dashboard tanpa subjudul generik, kartu Hari Ini/Terisolir dan Tunai/Transfer sama tinggi, spasi ganda dihapus; filter Tagihan dibungkus (tanpa geser mendatar). Shared: caption `ColoredStatCard` 2 baris agar nominal di kartu sepertiga lebar tidak terpotong | TESTED (CI) |
+| 6 | APK Agen: dashboard tanpa subjudul generik, kartu Voucher terjual/Penjualan sama tinggi | TESTED (CI) |
+| 7 | Lintas APK, ditemukan lewat tangkapan layar nyata (workflow `ui-screenshots`, font asli, terang/gelap, 360 dp): chip filter terpilih Admin/Kolektor/Agen berlabel putih di atas isi pucat → isi warna utama; subjudul daftar dipotong 1 baris (keterangan pelunas hilang) → 2 baris; ikon daftar dan menu (`RoleIconTile`) bergradien + bayangan → solid; menu di HP 360 dp hanya 2 kolom karena ambang memakai lebar layar bukan lebar grid → 3 kolom (2 kolom di bawah 300 dp atau teks ≥ 1,3×); badge merah jumlah submenu di kategori Admin (terbaca seperti notifikasi) dihapus, jumlah tetap di hint pembaca layar; ikon menu sebaris rata atas saat label tetangga turun 2–3 baris; jarak di bawah pencarian menu Kolektor | TESTED (CI + tangkapan layar diperiksa) |
+| 8 | Form, dialog, bottom sheet, layar detail per APK | NOT STARTED |
+
+### Tahap 8
+
+- Admin, Kolektor, Agen: tangkapan layar detail, dialog konfirmasi, dan bottom sheet (terang/gelap) dirender di CI dan ditinjau. Tata letak, pil status, tombol aksi, dan kontras terbaca di kedua mode; tidak ada perubahan UI yang diperlukan.
+- Teknisi: detail tiket (NoticeBox, SectionCard, InfoRow, StatusBadge, CardTile) dan dialog reboot ditinjau; terbaca di kedua mode.
+- Pelanggan: layar kosong, error, dan StatBlock ditinjau. Tombol "Coba Lagi" tampak selebar layar di tangkapan karena tes tidak memakai padding `ScrollableCenter` (28 dp) seperti di aplikasi; bukan masalah pada aplikasi.
+- Yang dirender hanya komponen bersama dengan data contoh di kode tes. Layar nyata dengan data API (form pelanggan, tiket, top-up, dll.) belum ada tangkapannya. Status: DITINJAU DARI RENDER CI, belum diuji di perangkat.
+- Pelanggan, daftar tiket (data contoh lewat provider palsu di kode tes): kartu, pil status, dan teks terbaca di kedua mode. Tombol "Tiket Baru" (FloatingActionButton.extended) tergambar dengan bingkai hitam tebal di tangkapan layar terang dan gelap. Tidak ada kode tema atau layar yang membuat bingkai itu, dan mematikan sorotan fokus papan ketik di tes tidak menghilangkannya. **Penyebab belum diketahui**: bisa artefak lingkungan tes, bisa perilaku bawaan Flutter 3.47 yang juga muncul di perangkat. Perlu dicek di HP sungguhan sebelum rilis; tidak diubah karena belum ada bukti.
+

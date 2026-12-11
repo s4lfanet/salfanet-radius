@@ -63,7 +63,7 @@ class EntityTile extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         subtitle!,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontSize: 12.5, color: muted),
                       ),
@@ -169,6 +169,10 @@ class FilterChipRow extends StatelessWidget {
     final chips = [
       for (final (value, label) in options)
         ChoiceChip(
+            // The theme's selected fill is primaryContainer; this label is sized for a primary fill,
+            // so set it here or the white label sits on a pale chip.
+            selectedColor: scheme.primary,
+            checkmarkColor: onColor(scheme.primary),
           label: Text(
             label,
             style: TextStyle(

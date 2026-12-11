@@ -1,0 +1,161 @@
+@Tags(['screenshots'])
+library;
+
+// Tangkapan layar nyata untuk tinjauan UI (docs/flutter-ui-refinement/screenshots/apps).
+// Hanya dijalankan oleh workflow ui-screenshots dengan --update-goldens; build biasa mengecualikan tag ini.
+
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:agent_app/core/api/api_client.dart';
+import 'package:agent_app/core/theme/app_theme.dart';
+import 'package:agent_app/core/theme/theme_controller.dart';
+import 'package:agent_app/core/widgets/detail.dart';
+import 'package:agent_app/core/widgets/dialogs.dart';
+import 'package:agent_app/core/widgets/entity_tile.dart';
+import 'package:agent_app/core/widgets/state_views.dart';
+import 'package:agent_app/features/auth/auth_provider.dart';
+import 'package:agent_app/features/more/more_screen.dart';
+import 'package:agent_app/models/agent_user.dart';
+
+/// Font asli aplikasi dan ikon Material, supaya tangkapan layar terbaca (bukan kotak font uji).
+Future<void> _loadFonts() async {
+  final jakarta = FontLoader('PlusJakartaSans')..addFont(rootBundle.load('assets/fonts/PlusJakartaSans-Variable.ttf'));
+  await jakarta.load();
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (root != null && icons.existsSync()) {
+    final bytes = icons.readAsBytesSync();
+    final loader = FontLoader('MaterialIcons')..addFont(Future.value(ByteData.view(bytes.buffer)));
+    await loader.load();
+  }
+}
+
+void _size(WidgetTester t, double w, double h) {
+  t.view.physicalSize = Size(w, h);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+}
+
+Widget _listSample() => Scaffold(
+      appBar: AppBar(title: const Text('Tagihan')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          FilterChipRow(options: const [('unpaid', 'Belum lunas'), ('paid', 'Lunas'), ('all', 'Semua')], selected: 'unpaid', onSelected: (_) {}),
+          const SizedBox(height: 8),
+          EntityTile(
+            icon: Icons.receipt_long_outlined,
+            tone: Tone.danger,
+            title: 'Budi Santoso Wiryawan',
+            subtitle: 'budi.santoso · 2 tagihan',
+            trailing: const AmountTrailing(amount: 'Rp 1.250.000', pill: StatusPill(label: 'Terlambat', tone: Tone.danger)),
+            onTap: () {},
+          ),
+          EntityTile(
+            icon: Icons.receipt_long_outlined,
+            tone: Tone.warning,
+            title: 'Siti Aminah',
+            subtitle: 'siti.a · 1 tagihan',
+            trailing: const AmountTrailing(amount: 'Rp 175.000', pill: StatusPill(label: 'Belum lunas', tone: Tone.warning)),
+            onTap: () {},
+          ),
+          EntityTile(
+            icon: Icons.check_circle_outline_rounded,
+            tone: Tone.success,
+            title: 'Andi Pratama',
+            subtitle: 'andi.p · dibayar 5 Des 2026 · oleh Keuangan Rina',
+            trailing: const StatusPill(label: 'Lunas', tone: Tone.success),
+            onTap: () {},
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            height: 260,
+            child: DataStateView(
+              loading: false,
+              error: null,
+              isEmpty: true,
+              emptyIcon: Icons.inbox_outlined,
+              emptyMessage: 'Tidak ada tagihan',
+              emptyHint: 'Coba ubah filter atau kata kunci.',
+              child: const SizedBox.shrink(),
+            ),
+          ),
+        ],
+      ),
+    );
+
+void main() {
+  setUpAll(() async {
+    await _loadFonts();
+    // init() menyiapkan klien HTTP sebelum membaca penyimpanan; di host tes pembacaan penyimpanan gagal.
+    try {
+      await ApiClient.instance.init();
+    } catch (_) {}
+  });
+
+  for (final mode in ['terang', 'gelap']) {
+    testWidgets('menu $mode', (t) async {
+      _size(t, 360, 2600);
+      final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
+      await t.pumpWidget(MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => AuthProvider()..user = AgentUser(id: '1', name: 'Agen Sukamaju', phone: '0812')),
+          ChangeNotifierProvider(create: (_) => ThemeController()),
+        ],
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const MoreScreen()),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_menu_$mode.png'));
+    });
+  }
+
+  for (final mode in ['terang', 'gelap']) {
+    testWidgets('daftar $mode', (t) async {
+      _size(t, 360, 1100);
+      final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
+      await t.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: _listSample()));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_daftar_$mode.png'));
+    });
+  }
+
+  for (final mode in ['terang', 'gelap']) {
+    final theme = mode == 'gelap' ? AppTheme.dark : AppTheme.light;
+    Widget app(Widget home) => MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: home);
+
+    testWidgets('detail $mode', (t) async {
+      _size(t, 360, 900);
+      await t.pumpWidget(app(Scaffold(
+        appBar: AppBar(title: const Text('Detail Tagihan')),
+        body: ListView(padding: const EdgeInsets.all(16), children: const [
+          DetailHeader(icon: Icons.receipt_long_outlined, tone: Tone.warning, title: 'Budi Santoso Wiryawan', subtitle: 'INV-2026-12-0042', status: StatusPill(label: 'Belum lunas', tone: Tone.warning), figureLabel: 'Total tagihan', figure: 'Rp 1.250.000'),
+          SizedBox(height: 12),
+          DetailSection(title: 'Rincian', rows: [InfoRow('Paket', 'Home 20 Mbps'), InfoRow('Jatuh tempo', '15 Des 2026'), InfoRow('Dibayar oleh', 'Keuangan Rina Kartika (Kolektor)')]),
+        ]),
+        bottomNavigationBar: ActionBar(actions: [ActionSpec('Terima bayar', Icons.payments_outlined, () {}), ActionSpec('Hubungi', Icons.call_outlined, () {}, kind: ActionKind.neutral)]),
+      )));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_detail_$mode.png'));
+    });
+
+    testWidgets('dialog $mode', (t) async {
+      _size(t, 360, 640);
+      await t.pumpWidget(app(Builder(builder: (c) => Scaffold(body: Center(child: TextButton(onPressed: () => confirmAction(c, title: 'Batalkan pembayaran?', message: 'Pembayaran Rp 175.000 dari Siti Aminah akan dibatalkan dan tagihan kembali belum lunas.', confirmLabel: 'Batalkan', destructive: true), child: const Text('buka')))))));
+      await t.tap(find.text('buka'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_dialog_$mode.png'));
+    });
+
+    testWidgets('sheet $mode', (t) async {
+      _size(t, 360, 740);
+      await t.pumpWidget(app(Builder(builder: (c) => Scaffold(body: Center(child: TextButton(onPressed: () => showDetailSheet(c, header: const DetailHeader(icon: Icons.person_outline_rounded, tone: Tone.primary, title: 'Siti Aminah', subtitle: 'siti.a', status: StatusPill(label: 'Aktif', tone: Tone.success)), sections: const [DetailSection(title: 'Kontak', rows: [InfoRow('WhatsApp', '0812 3456 7890', copyable: true), InfoRow('Alamat', 'Jl. Melati No. 12, RT 03/RW 04')])], actions: (_) => [ActionSpec('Hubungi', Icons.call_outlined, () {}), ActionSpec('Catatan', Icons.edit_note_rounded, () {}, kind: ActionKind.neutral)]), child: const Text('buka')))))));
+      await t.tap(find.text('buka'));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/agent_sheet_$mode.png'));
+    });
+  }
+}

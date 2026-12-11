@@ -1,4 +1,4 @@
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show PremiumBackdrop;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show PremiumBackdrop, SemanticPair, SalfanetThemeContext, StatusChip, StatTone;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -166,35 +166,58 @@ class _AttendanceCard extends StatelessWidget {
     final onBreak = d?['onBreak'] == true;
     final trackingEnabled = (d?['employee'] as Map?)?['trackingEnabled'] == true;
 
-    final (String title, String sub, Color color, IconData icon) = switch (phase) {
+    final sem = context.semanticColors;
+    // Each phase has its own state color and a word on the chip, so the state never rests on hue alone.
+    final (String title, String sub, String chip, StatTone tone, SemanticPair pair, IconData icon) = switch (phase) {
       null => loading
-          ? ('Memuat absensi', '', t.colorScheme.outline, Icons.schedule)
-          : ('Absensi belum tersedia', 'Profil karyawan belum dibuat. Hubungi admin.', t.colorScheme.outline, Icons.badge_outlined),
-      'READY' => ('Belum absen masuk', '${shift['name'] ?? 'Shift'} · ${_hm(shift['start'])} - ${_hm(shift['end'])}', context.tone(Tone.warning), Icons.login),
-      'IN' => (onBreak ? 'Sedang istirahat' : 'Sedang bertugas', 'Masuk ${_hm(cur['checkInAt'])}', onBreak ? context.tone(Tone.warning) : context.tone(Tone.success), onBreak ? Icons.free_breakfast_outlined : Icons.work_outline),
-      'DONE' => ('Absen hari ini selesai', 'Masuk ${_hm(cur['checkInAt'])} · Pulang ${_hm(cur['checkOutAt'])}', t.colorScheme.primary, Icons.check_circle_outline),
-      _ => ('Tidak ada jadwal hari ini', 'Hubungi admin untuk mengatur shift.', t.colorScheme.outline, Icons.event_busy),
+          ? ('Memuat absensi', '', 'Memuat', StatTone.neutral, sem.neutral, Icons.schedule)
+          : ('Absensi belum tersedia', 'Profil karyawan belum dibuat. Hubungi admin.', 'Belum ada profil', StatTone.neutral, sem.neutral, Icons.badge_outlined),
+      'READY' => ('Belum absen masuk', '${shift['name'] ?? 'Shift'} · ${_hm(shift['start'])} - ${_hm(shift['end'])}', 'Belum absen', StatTone.warning, sem.warning, Icons.login),
+      'IN' => onBreak
+          ? ('Sedang istirahat', 'Masuk ${_hm(cur['checkInAt'])}', 'Istirahat', StatTone.warning, sem.warning, Icons.free_breakfast_outlined)
+          : ('Sedang bertugas', 'Masuk ${_hm(cur['checkInAt'])}', 'Bertugas', StatTone.success, sem.success, Icons.work_outline),
+      'DONE' => ('Absen hari ini selesai', 'Masuk ${_hm(cur['checkInAt'])} · Pulang ${_hm(cur['checkOutAt'])}', 'Selesai', StatTone.info, sem.info, Icons.check_circle_outline),
+      _ => ('Tidak ada jadwal hari ini', 'Hubungi admin untuk mengatur shift.', 'Tanpa jadwal', StatTone.neutral, sem.neutral, Icons.event_busy),
     };
 
-    return Card(
+    final radius = BorderRadius.circular(16);
+    return Material(
+      color: pair.container,
+      shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: pair.fg.withValues(alpha: 0.3))),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
-        borderRadius: BorderRadius.circular(12),
         child: Padding(
-          padding: const EdgeInsets.all(Gap.md),
+          padding: const EdgeInsets.all(Gap.lg),
           child: Row(children: [
-            CircleAvatar(backgroundColor: color.withValues(alpha: 0.15), child: Icon(icon, color: color)),
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(color: pair.fg, borderRadius: BorderRadius.circular(14)),
+              child: Icon(icon, color: pair.container, size: 26),
+            ),
             const SizedBox(width: Gap.md),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                if (sub.isNotEmpty) Text(sub, style: t.textTheme.bodySmall),
+                StatusChip(label: chip, tone: tone),
+                const SizedBox(height: 6),
+                Text(title, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: pair.onContainer)),
+                if (sub.isNotEmpty) Text(sub, style: t.textTheme.bodySmall?.copyWith(color: pair.onContainer.withValues(alpha: 0.85))),
                 if (phase == 'IN' && trackingEnabled)
-                  Text(tracking.active ? 'Pelacakan lokasi aktif' : 'Pelacakan lokasi tidak aktif',
-                      style: t.textTheme.bodySmall?.copyWith(color: tracking.active ? context.tone(Tone.success) : t.colorScheme.error)),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(children: [
+                      Icon(tracking.active ? Icons.my_location_rounded : Icons.location_disabled_rounded, size: 14, color: tracking.active ? sem.success.fg : sem.danger.fg),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(tracking.active ? 'Pelacakan lokasi aktif' : 'Pelacakan lokasi tidak aktif',
+                            style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600, color: pair.onContainer)),
+                      ),
+                    ]),
+                  ),
               ]),
             ),
-            const Icon(Icons.chevron_right),
+            Icon(Icons.chevron_right, color: pair.onContainer),
           ]),
         ),
       ),

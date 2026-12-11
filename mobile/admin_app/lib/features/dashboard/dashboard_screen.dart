@@ -186,13 +186,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Kelola jaringan, pelanggan, dan operasional ISP Anda.',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, height: 1.3, color: context.colors.onSurfaceVariant),
-                    ),
                   ],
                 ),
               ),
@@ -200,7 +193,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
           const SizedBox(height: Gap.md),
-          _CustomerHero(
+          // One hero per screen: revenue. Customers follow as tinted stat cards.
+          _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
+          const SizedBox(height: Gap.md),
+          _CustomerStats(
             total: s.totalPppoeUsers,
             active: s.activePppoeUsers,
             inactive: (s.totalPppoeUsers - s.activePppoeUsers).clamp(0, 1 << 30),
@@ -291,10 +287,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
 
-          const SectionHeader('Ringkasan Pendapatan'),
-          _RevenueHero(stats: s, onTap: () => _open(const KeuanganScreen())),
           if (dash.incomeExpense.any((m) => numOf(m, 'income') != 0)) ...[
-            const SizedBox(height: Gap.md),
+            const SectionHeader('Tren Pemasukan'),
             TrendCard(
               title: 'Tren Pemasukan',
               subtitle: '${dash.incomeExpense.length} bulan terakhir, dari buku kas',
@@ -302,7 +296,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               values: [for (final m in dash.incomeExpense) numOf(m, 'income').toDouble()],
             ),
           ],
-          const SizedBox(height: Gap.xl),
 
           if (upcoming.isNotEmpty) ...[
             const SizedBox(height: Gap.xl),
@@ -338,7 +331,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
           const SizedBox(height: Gap.xl),
           const SectionHeader('Jaringan'),
-          Row(
+          IntrinsicHeight(child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 child: _MetricCard(
@@ -362,9 +356,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
             ],
-          ),
+          )),
           const SizedBox(height: Gap.md),
-          Row(
+          IntrinsicHeight(child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 child: _MetricCard(
@@ -388,7 +383,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ),
             ],
-          ),
+          )),
           const SizedBox(height: Gap.md),
           Card(
             child: Padding(
@@ -505,10 +500,10 @@ class _MonthPicker extends StatelessWidget {
   }
 }
 
-/// Kartu utama Beranda: total pelanggan dengan rincian aktif / tidak aktif /
-/// belum bayar. Angka dari data yang sama dengan sebelumnya.
-class _CustomerHero extends StatelessWidget {
-  const _CustomerHero({
+/// Pelanggan di bawah hero pendapatan: total di judul, rincian sebagai kartu
+/// statistik tinted yang sama tinggi. Angka dari data yang sama dengan sebelumnya.
+class _CustomerStats extends StatelessWidget {
+  const _CustomerStats({
     required this.total,
     required this.active,
     required this.inactive,
@@ -525,49 +520,29 @@ class _CustomerHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = context.salfanetBrand.heroForeground;
-    Widget mini(String label, int v, IconData icon, VoidCallback onTap) {
-      return Expanded(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.sm),
-            decoration: BoxDecoration(color: fg.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    // Three across fits from 320 dp; with large text the labels need two rows of cards.
+    final narrow = MediaQuery.textScalerOf(context).scale(12) > 15;
+    final cards = [
+      ColoredStatCard(icon: Icons.check_circle_rounded, tone: StatTone.success, value: '$active', label: 'Aktif', onTap: onCustomers),
+      ColoredStatCard(icon: Icons.pause_circle_rounded, tone: StatTone.neutral, value: '$inactive', label: 'Tidak aktif', onTap: onCustomers),
+      ColoredStatCard(icon: Icons.receipt_long_rounded, tone: StatTone.warning, value: '$unpaid', label: 'Belum bayar', onTap: onUnpaid),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader('Pelanggan · $total', action: 'Lihat semua', onAction: onCustomers),
+        if (narrow)
+          Column(children: [for (final c in cards) Padding(padding: const EdgeInsets.only(bottom: Gap.sm), child: c)])
+        else
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(children: [
-                  Icon(icon, size: 14, color: fg),
-                  const SizedBox(width: 4),
-                  Text('$v', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: fg, height: 1.15)),
-                ]),
-                const SizedBox(height: 2),
-                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: fg.withValues(alpha: 0.92))),
+                for (var i = 0; i < cards.length; i++) ...[if (i > 0) const SizedBox(width: Gap.sm), Expanded(child: cards[i])],
               ],
             ),
           ),
-        ),
-      );
-    }
-
-    return FadeSlideIn(
-      child: HeroCard(
-        title: 'Total Pelanggan',
-        value: '$total',
-        leading: Icon(Icons.groups_rounded, color: fg, size: 22),
-        trailing: Icon(Icons.chevron_right_rounded, color: fg),
-        onTap: onCustomers,
-        footer: Row(
-          children: [
-            mini('Aktif', active, Icons.check_circle_rounded, onCustomers),
-            const SizedBox(width: Gap.sm),
-            mini('Tidak aktif', inactive, Icons.pause_circle_rounded, onCustomers),
-            const SizedBox(width: Gap.sm),
-            mini('Belum bayar', unpaid, Icons.receipt_long_rounded, onUnpaid),
-          ],
-        ),
-      ),
+      ],
     );
   }
 }
@@ -646,7 +621,7 @@ class _RowsCard extends StatelessWidget {
   }
 }
 
-/// The single focal figure: the two-tone brand HeroCard, with today's
+/// The single focal figure (the only hero on Beranda): the two-tone brand HeroCard, with today's
 /// invoice/voucher figures in its footer. All values come from the same
 /// DashboardStats fields as before.
 class _RevenueHero extends StatelessWidget {

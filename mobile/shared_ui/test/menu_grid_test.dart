@@ -23,7 +23,8 @@ Widget _host(double width, {double textScale = 1, bool reduced = false, int coun
 
 void main() {
   test('jumlah kolom mengikuti lebar dan ukuran teks', () {
-    expect(menuColumnsFor(320, 1), 2);
+    expect(menuColumnsFor(288, 1), 2);
+    expect(menuColumnsFor(328, 1), 3);
     expect(menuColumnsFor(390, 1), 3);
     expect(menuColumnsFor(390, 1.5), 2);
     expect(menuColumnsFor(700, 1), 4);

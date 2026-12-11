@@ -125,7 +125,7 @@ jobs:
       - name: Test
         working-directory: ${{ matrix.app_dir }}
         run: |
-          if [ -d test ]; then flutter test --exclude-tags textscale; else echo "no tests"; fi
+          if [ -d test ]; then flutter test --exclude-tags textscale,screenshots; else echo "no tests"; fi
 
       - name: Text scale 1.5x/2.0x (informational)
         working-directory: ${{ matrix.app_dir }}

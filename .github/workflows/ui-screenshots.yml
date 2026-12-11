@@ -1,0 +1,51 @@
+name: UI screenshots
+
+# Tangkapan layar nyata (font aplikasi, terang/gelap) dari test bertag "screenshots",
+# di-commit ke docs/flutter-ui-refinement/screenshots/apps pada branch yang dipilih.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [master]
+    paths:
+      - 'mobile/*/test/screenshots_test.dart'
+      - 'mobile/*/lib/**'
+      - 'mobile/shared_ui/lib/**'
+      - '.github/workflows/ui-screenshots.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ui-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+          cache: true
+      - name: Render
+        run: |
+          export FLUTTER_ROOT="$(dirname "$(dirname "$(command -v flutter)")")"
+          flutter precache --no-android --no-ios --no-web >/dev/null 2>&1 || true
+          status=0
+          for app in admin technician collector agent customer; do
+            dir="mobile/${app}_app"
+            [ -f "$dir/test/screenshots_test.dart" ] || continue
+            (cd "$dir" && flutter pub get >/dev/null && flutter test --tags screenshots --update-goldens test/screenshots_test.dart) || status=1
+            mkdir -p "docs/flutter-ui-refinement/screenshots/apps/$app"
+            cp "$dir"/test/screenshots/*.png "docs/flutter-ui-refinement/screenshots/apps/$app/" 2>/dev/null || true
+          done
+          exit $status
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/flutter-ui-refinement/screenshots/apps
+          if git diff --cached --quiet; then echo "Tidak ada perubahan"; else git commit -m "docs(ui): tangkapan layar aplikasi" && git push; fi
