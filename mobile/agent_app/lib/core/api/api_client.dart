@@ -59,6 +59,13 @@ class ApiClient {
     _ready = true;
   }
 
+  /// Hanya untuk tes: memakai adapter HTTP palsu tanpa membaca penyimpanan.
+  void initForTest(HttpClientAdapter adapter, {String baseUrl = 'https://isp.test'}) {
+    if (!_ready) _dio = Dio(BaseOptions(baseUrl: baseUrl, validateStatus: (_) => true));
+    _dio.httpClientAdapter = adapter;
+    _ready = true;
+  }
+
   Future<void> setBaseUrl(String url) async {
     final normalized = url.trim().replaceAll(RegExp(r'/+$'), '');
     _dio.options.baseUrl = normalized;
