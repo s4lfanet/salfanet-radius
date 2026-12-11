@@ -27,6 +27,8 @@ export async function GET(
       '.jpeg': 'image/jpeg',
       '.svg': 'image/svg+xml',
       '.webp': 'image/webp',
+      '.avif': 'image/avif',
+      '.gif': 'image/gif',
     };
 
     if (!contentTypes[ext]) {
