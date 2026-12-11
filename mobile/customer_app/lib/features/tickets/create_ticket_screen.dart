@@ -314,8 +314,9 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
                 DropdownButtonFormField<String>(
                   key: ValueKey(_categoryId),
                   initialValue: _categoryId,
+                  isExpanded: true,
                   decoration: const InputDecoration(labelText: 'Kategori (opsional)'),
-                  items: categories.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name))).toList(),
+                  items: categories.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis))).toList(),
                   onChanged: (value) => setState(() => _categoryId = value),
                 ),
                 const SizedBox(height: 14),

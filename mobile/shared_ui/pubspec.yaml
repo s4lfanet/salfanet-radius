@@ -1,7 +1,7 @@
 name: salfanet_shared_ui
 description: "Fondasi UI bersama untuk empat APK Salfanet (admin, agen, kolektor, customer): token, navigasi adaptif, skeleton, layout responsif."
 publish_to: 'none'
-version: 2.0.12
+version: 2.0.13
 
 environment:
   sdk: ^3.8.1
