@@ -4,6 +4,40 @@ import { formatCurrencyExport, formatDateExport } from '@/lib/utils/export';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { verifyCollector } from '@/server/auth/collector-auth';
 import { getCollectorScope, inScope } from '@/server/auth/collector-scope';
+import { readFile } from 'fs/promises';
+import { existsSync } from 'fs';
+import path from 'path';
+import { UPLOAD_DIR } from '@/lib/upload-dir';
+
+const LOGO_TYPES: Record<string, string> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+};
+
+/**
+ * Logo perusahaan disimpan sebagai alamat relatif (/api/uploads/logos/...), yang tidak bisa
+ * dimuat jendela cetak tanpa alamat dasar (APK) dan bisa terlambat dimuat saat cetak (web).
+ * Tanamkan sebagai data URI; bila gagal, kembalikan nilai asli.
+ */
+async function embedLogo(logo: string | null | undefined): Promise<string | null> {
+  if (!logo) return null;
+  const m = logo.match(/^\/api\/uploads\/logos\/([a-zA-Z0-9._-]+)$/);
+  if (!m || m[1].includes('..')) return logo;
+  const type = LOGO_TYPES[path.extname(m[1]).toLowerCase()];
+  if (!type) return logo;
+  try {
+    const primary = path.join(UPLOAD_DIR, 'logos', m[1]);
+    const file = existsSync(primary) ? primary : path.join(process.cwd(), 'public', 'uploads', 'logos', m[1]);
+    const buf = await readFile(file);
+    if (buf.length > 1024 * 1024) return logo;
+    return `data:${type};base64,${buf.toString('base64')}`;
+  } catch {
+    return logo;
+  }
+}
 
 export async function GET(
   req: NextRequest,
@@ -117,7 +151,7 @@ export async function GET(
         address: company?.address || '',
         phone: company?.phone || '',
         email: company?.email || '',
-        logo: company?.logo || null,
+        logo: await embedLogo(company?.logo),
         poweredBy: company?.poweredBy || null,
         bankAccounts,
       },

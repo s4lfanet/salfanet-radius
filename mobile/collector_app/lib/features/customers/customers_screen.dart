@@ -517,7 +517,8 @@ Future<void> _invoiceMenu(BuildContext context, String invoiceId, {required bool
           if (hasPhone)
             ListTile(
               leading: const Icon(Icons.chat_outlined),
-              title: Text(paid ? 'Kirim bukti lunas lewat WhatsApp' : 'Kirim pengingat lewat WhatsApp'),
+              title: Text(paid ? 'Kirim bukti lunas lewat WhatsApp' : 'Kirim tagihan lewat WhatsApp'),
+              subtitle: const Text('Dibuka di WhatsApp Anda, kirim manual'),
               onTap: () => Navigator.pop(ctx, 'wa'),
             ),
         ],
@@ -528,7 +529,7 @@ Future<void> _invoiceMenu(BuildContext context, String invoiceId, {required bool
   if (pick == 'print') {
     await showInvoicePrintSheet(context, invoiceId: invoiceId);
   } else {
-    await sendInvoiceStatusWhatsApp(context, invoiceId: invoiceId, paid: paid);
+    await openInvoiceWhatsApp(context, invoiceId: invoiceId);
   }
 }
 
@@ -554,7 +555,7 @@ List<ActionSpec> _customerActions(BuildContext sheetContext, Map<String, dynamic
         kind: ActionKind.warning,
       ),
       ActionSpec(
-        'Kirim Link',
+        'Kirim WA',
         Icons.send_rounded,
         () => _sendInvoice(sheetContext, firstOpen),
         kind: ActionKind.neutral,
@@ -712,14 +713,5 @@ Future<void> _promise(BuildContext context, Map<String, dynamic> user, Map<Strin
 }
 
 Future<void> _sendInvoice(BuildContext context, Map<String, dynamic> inv) async {
-  final ok = await confirmAction(
-    context,
-    title: 'Kirim link pembayaran?',
-    message: 'Invoice ${inv['number'] ?? ''} akan dikirim ke pelanggan via WhatsApp.',
-    confirmLabel: 'Kirim',
-  );
-  if (!ok || !context.mounted) return;
-  await runAction(context, () async {
-    await ApiClient.instance.post('/api/collector/send-invoice', data: {'invoiceId': inv['id']});
-  }, success: 'Link pembayaran dikirim.');
+  await openInvoiceWhatsApp(context, invoiceId: '${inv['id']}');
 }

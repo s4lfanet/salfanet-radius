@@ -4,7 +4,8 @@ import 'package:pdf/pdf.dart' show PdfPageFormat;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
 import 'package:printing/printing.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show InvoicePrintData, invoiceA4Html, invoiceReceiptBytes, invoiceThermalHtml;
+import 'package:url_launcher/url_launcher.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show InvoicePrintData, invoiceA4Html, invoiceReceiptBytes, invoiceThermalHtml, invoiceWhatsAppText, waNumber;
 
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
@@ -29,16 +30,30 @@ Future<void> showInvoicePrintSheet(BuildContext context, {required String invoic
   );
 }
 
-/// Kirim status tagihan ke pelanggan via WhatsApp: bukti lunas bila sudah dibayar,
-/// pengingat tagihan bila belum. Teksnya dibuat server, sama dengan web.
-Future<bool> sendInvoiceStatusWhatsApp(BuildContext context, {required String invoiceId, required bool paid}) {
-  return runAction(
-    context,
-    () async {
-      await ApiClient.instance.post('/api/collector/send-invoice', data: {'invoiceId': invoiceId});
-    },
-    success: paid ? 'Bukti lunas dikirim lewat WhatsApp.' : 'Pengingat tagihan dikirim lewat WhatsApp.',
-  );
+/// Buka WhatsApp pengguna dengan pesan berisi seluruh isi invoice, ditujukan ke nomor pelanggan.
+/// Dikirim manual dari WhatsApp sendiri, tidak lewat gateway server.
+Future<void> openInvoiceWhatsApp(BuildContext context, {required String invoiceId}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  void toast(String m) => messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(m)));
+  try {
+    final res = await ApiClient.instance.get('/api/invoices/$invoiceId/pdf');
+    final data = res is Map ? res['data'] : null;
+    if (data is! Map) throw ApiException('Data tagihan tidak ditemukan.');
+    final d = InvoicePrintData.fromJson(data.cast<String, dynamic>());
+    final number = waNumber(d.customerPhone ?? '');
+    if (number.isEmpty) {
+      toast('Nomor telepon pelanggan belum diisi.');
+      return;
+    }
+    final uri = Uri.parse('https://wa.me/$number?text=${Uri.encodeComponent(invoiceWhatsAppText(d))}');
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) toast('WhatsApp tidak bisa dibuka di HP ini.');
+  } on ApiException catch (e) {
+    toast(e.message);
+  } catch (_) {
+    toast('Pesan WhatsApp tidak bisa disiapkan. Cek koneksi lalu coba lagi.');
+  }
 }
 
 class _InvoicePrintSheet extends StatefulWidget {
