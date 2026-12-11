@@ -17,8 +17,11 @@ import 'package:customer_app/core/theme/theme_controller.dart';
 import 'package:customer_app/core/widgets/state_views.dart';
 import 'package:customer_app/features/auth/auth_provider.dart';
 import 'package:customer_app/features/more/more_screen.dart';
+import 'package:customer_app/features/invoices/invoice_provider.dart';
+import 'package:customer_app/features/invoices/invoices_screen.dart';
 import 'package:customer_app/features/tickets/ticket_provider.dart';
 import 'package:customer_app/features/tickets/tickets_screen.dart';
+import 'package:customer_app/models/invoice.dart';
 import 'package:customer_app/models/ticket.dart';
 import 'package:customer_app/models/customer.dart';
 
@@ -48,6 +51,14 @@ class _FakeTickets extends TicketProvider {
   }
   @override
   Future<void> loadTickets() async {}
+}
+
+class _FakeInvoices extends InvoiceProvider {
+  _FakeInvoices(List<Invoice> items) {
+    invoices = items;
+  }
+  @override
+  Future<void> load({bool force = false}) async {}
 }
 
 void main() {
@@ -123,6 +134,25 @@ void main() {
       ));
       await t.pumpAndSettle();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_tiket_$mode.png'));
+    });
+  }
+
+  for (final mode in ['terang', 'gelap']) {
+    testWidgets('tagihan $mode', (t) async {
+      FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
+      _size(t, 360, 900);
+      final theme = mode == 'gelap' ? AppTheme.dark() : AppTheme.light();
+      final d = DateTime(2026, 12, 10);
+      await t.pumpWidget(ChangeNotifierProvider<InvoiceProvider>(
+        create: (_) => _FakeInvoices([
+          Invoice(id: '1', invoiceNumber: 'INV-2026-12-0042', amount: 200000, status: 'OVERDUE', dueDate: DateTime(2026, 12, 5), createdAt: d, invoiceType: 'MONTHLY', profileName: 'Fiber 30 Mbps'),
+          Invoice(id: '2', invoiceNumber: 'INV-2026-11-0042', amount: 200000, status: 'PAID', dueDate: DateTime(2026, 11, 5), paidAt: DateTime(2026, 11, 3), createdAt: d, invoiceType: 'MONTHLY', profileName: 'Fiber 30 Mbps', paymentSource: 'COLLECTOR'),
+          Invoice(id: '3', invoiceNumber: 'INV-2026-10-0042', amount: 200000, status: 'PENDING', dueDate: DateTime(2026, 12, 25), createdAt: d, invoiceType: 'MONTHLY', manualPaymentStatus: 'PENDING', manualPaymentBank: 'BCA'),
+        ]),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: const InvoicesScreen()),
+      ));
+      await t.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_tagihan_$mode.png'));
     });
   }
 }
