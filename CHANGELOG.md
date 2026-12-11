@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 11 Des 2026 (21)
+
+- APK Pelanggan dan Agen (versi 2.0.10): banner promo di beranda tidak lagi berpindah sendiri bila pengaturan "kurangi animasi" di HP aktif.
+- Versi semua APK naik ke 2.0.10 (build 110).
+
 ## 11 Des 2026 (20)
 
 - Semua APK (versi 2.0.9): penyempurnaan tampilan. Kartu statistik, tombol aksi cepat, dan ikon menu memakai warna solid; menu tampil 3 kolom di HP 360 dp; badge angka di kategori menu Admin dihapus.
