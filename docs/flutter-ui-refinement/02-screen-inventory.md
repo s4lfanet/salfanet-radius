@@ -6,7 +6,7 @@ Dibuat otomatis dari kode sumber master `9b452ee` (pemindaian file `lib/features
 - **Warna hardcode**: jumlah `Color(0x…)` dan `Colors.*` (selain transparent/white/black). Bukan otomatis salah; dicek per kasus.
 - **Status**: NOT STARTED, AUDITED, IN PROGRESS, IMPLEMENTED, TESTED, VERIFIED, BLOCKED. TESTED berarti lolos `flutter analyze` dan build di CI. VERIFIED berarti sudah dilihat di perangkat atau golden; belum ada yang VERIFIED.
 
-Status per 11 Des 2026: **14 dari 124 layar TESTED**, sisanya AUDITED (sudah dipindai, belum disentuh). Layar yang belum diubah tetap memakai widget bersama yang lolos uji lebar dan teks besar (detail, dialog, sheet, form), tetapi layar itu sendiri belum ditinjau satu per satu.
+Status per 11 Des 2026: **20 dari 124 layar TESTED** (termasuk uji layar nyata dengan data contoh), sisanya AUDITED (sudah dipindai, belum disentuh). Layar yang belum diubah tetap memakai widget bersama yang lolos uji lebar dan teks besar (detail, dialog, sheet, form), tetapi layar itu sendiri belum ditinjau satu per satu.
 
 Ringkasan:
 
@@ -29,7 +29,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
 | `features/auth/otp_screen.dart` | OtpScreen | - | 0 | 0 | AUDITED |
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 1 | 0 | AUDITED |
-| `features/dashboard/dashboard_screen.dart` | DashboardScreen | FadeSlideIn, PremiumBackdrop | 14 | 1 | TESTED (CI) |
+| `features/dashboard/dashboard_screen.dart` | DashboardScreen | FadeSlideIn, PremiumBackdrop | 14 | 1 | TESTED (CI, uji lebar 320-600 dp, teks 1x-2x, data contoh online/offline) |
 | `features/dashboard/usage_history_screen.dart` | UsageHistoryScreen | - | 2 | 0 | AUDITED |
 | `features/hub/hub_screens.dart` | PackageHubScreen, HelpHubScreen | - | 8 | 0 | AUDITED |
 | `features/invoices/invoice_detail_screen.dart` | InvoiceDetailScreen | - | 4 | 0 | TESTED (CI) |
@@ -69,7 +69,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/collector_settlements/collector_settlement_screen.dart` | CollectorSettlementScreen | - | 0 | 0 | AUDITED |
 | `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/invoices/invoice_detail_screen.dart` | InvoiceDetailScreen | - | 0 | 0 | AUDITED |
-| `features/invoices/invoice_list_screen.dart` | InvoiceListScreen | - | 0 | 0 | AUDITED |
+| `features/invoices/invoice_list_screen.dart` | InvoiceListScreen | - | 0 | 0 | TESTED (uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 | `features/keuangan/biaya_screen.dart` | BiayaScreen | - | 0 | 0 | AUDITED |
 | `features/keuangan/keuangan_screen.dart` | KeuanganScreen | - | 0 | 0 | AUDITED |
 | `features/manual_payments/manual_payment_detail_screen.dart` | ManualPaymentDetailScreen | - | 0 | 0 | AUDITED |
@@ -103,7 +103,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/splash/splash_screen.dart` | SplashScreen | - | 0 | 1 | AUDITED |
 | `features/suspend_requests/suspend_request_list_screen.dart` | SuspendRequestListScreen, _View | - | 0 | 0 | AUDITED |
 | `features/tickets/ticket_detail_screen.dart` | TicketDetailScreen | - | 0 | 0 | AUDITED |
-| `features/tickets/ticket_list_screen.dart` | TicketListScreen, _View | - | 0 | 0 | AUDITED |
+| `features/tickets/ticket_list_screen.dart` | TicketListScreen, _View | - | 0 | 0 | TESTED (uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 | `features/topup_requests/topup_request_list_screen.dart` | TopupRequestListScreen | - | 0 | 0 | AUDITED |
 
 ## APK Technician (22 file fitur)
@@ -128,7 +128,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/profile/profile_screen.dart` | ProfileScreen | - | 0 | 0 | AUDITED |
 | `features/register/register_screen.dart` | RegisterScreen | - | 0 | 0 | AUDITED |
 | `features/splash/splash_screen.dart` | SplashScreen | - | 0 | 1 | AUDITED |
-| `features/tickets/tickets_screen.dart` | TicketsScreen, TicketDetailScreen | - | 0 | 0 | AUDITED |
+| `features/tickets/tickets_screen.dart` | TicketsScreen, TicketDetailScreen | - | 0 | 0 | TESTED (CI, perbaikan overflow header, uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 
 ## APK Collector (19 file fitur)
 
@@ -140,7 +140,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
 | `features/billing/billing_screen.dart` | BillingScreen | - | 0 | 0 | TESTED (CI) |
 | `features/collections/collections_screen.dart` | CollectionsScreen | - | 0 | 0 | AUDITED |
-| `features/customers/customers_screen.dart` | CustomersScreen | - | 0 | 0 | AUDITED |
+| `features/customers/customers_screen.dart` | CustomersScreen | - | 0 | 0 | TESTED (CI, perbaikan overflow kartu, uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 | `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, ProgressCard | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/isolir/isolir_screen.dart` | IsolirScreen | - | 0 | 0 | AUDITED |
 | `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
@@ -157,7 +157,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 |---|---|---|---|---|---|
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
-| `features/balance/balance_screen.dart` | BalanceScreen | - | 1 | 1 | AUDITED |
+| `features/balance/balance_screen.dart` | BalanceScreen | - | 1 | 1 | TESTED (uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 | `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/deposit/deposit_screen.dart` | DepositScreen | - | 0 | 0 | AUDITED |
 | `features/deposit/payment_webview_screen.dart` | PaymentWebViewScreen | - | 0 | 0 | AUDITED |
