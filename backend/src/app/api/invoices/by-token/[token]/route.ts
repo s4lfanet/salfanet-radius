@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { buildInvoicePrintData, findInvoiceForPrint } from '@/server/services/invoice-print-data';
 
 // GET - Get invoice by payment token
 export async function GET(
@@ -84,7 +85,19 @@ export async function GET(
       },
     });
 
+    // Tagihan lunas: sertakan data bukti pembayaran lengkap (logo, rincian, total) untuk dilihat dan dicetak.
+    let receipt = null;
+    if (invoice.status === 'PAID') {
+      try {
+        const full = await findInvoiceForPrint({ paymentToken: token });
+        if (full) receipt = await buildInvoicePrintData(full, request.nextUrl.origin);
+      } catch (e) {
+        console.error('Build receipt by token error:', e);
+      }
+    }
+
     return NextResponse.json({
+      receipt,
       invoice: {
         ...invoice,
         // Use snapshot if user is deleted
