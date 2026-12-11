@@ -3,11 +3,13 @@ import { prisma } from '@/server/db/client';
 import { verifyCollector } from '@/server/auth/collector-auth';
 import { getCollectorScope, inScope } from '@/server/auth/collector-scope';
 import { WhatsAppService } from '@/server/services/notifications/whatsapp.service';
-import { getCurrentTimezone } from '@/lib/timezone';
+import { randomBytes } from 'crypto';
+import { sendInvoiceReminder } from '@/server/services/notifications/whatsapp-templates.service';
+import { buildPaidInvoiceMessage } from '@/server/services/notifications/invoice-paid-message';
 
 /**
  * POST /api/collector/send-invoice
- * Send paid invoice confirmation to customer via WhatsApp
+ * Kirim status tagihan ke pelanggan via WhatsApp: bukti lunas bila PAID, pengingat tagihan bila belum.
  *
  * Body: { invoiceId: string }
  */
@@ -35,6 +37,7 @@ export async function POST(req: NextRequest) {
             customerId: true,
             areaId: true,
             routerId: true,
+            address: true,
             area: { select: { name: true } },
             profile: { select: { name: true } },
           },
@@ -50,10 +53,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Pelanggan ini bukan di area atau router Anda' }, { status: 403 });
     }
 
-    if (invoice.status !== 'PAID') {
-      return NextResponse.json({ error: 'Invoice belum lunas' }, { status: 400 });
-    }
-
     const customerPhone = invoice.user?.phone || invoice.customerPhone;
     if (!customerPhone) {
       return NextResponse.json({ error: 'Nomor telepon pelanggan tidak ditemukan' }, { status: 400 });
@@ -62,31 +61,6 @@ export async function POST(req: NextRequest) {
     const company = await prisma.company.findFirst();
     const companyName = company?.name || 'SALFANET RADIUS';
     const companyPhone = company?.phone || '';
-
-    const paidDate = invoice.paidAt
-      ? new Date(invoice.paidAt).toLocaleDateString('id-ID', {
-          day: '2-digit',
-          month: 'long',
-          year: 'numeric',
-          timeZone: getCurrentTimezone(),
-        })
-      : '-';
-
-    const amount = `Rp ${invoice.amount.toLocaleString('id-ID')}`;
-
-    const message = `*BUKTI PEMBAYARAN LUNAS*
-
-*Nama:* ${invoice.user?.name || invoice.customerName || '-'}
-*ID Pelanggan:* ${invoice.user?.customerId || '-'}
-*No Invoice:* ${invoice.invoiceNumber}
-*Tanggal Bayar:* ${paidDate}
-*Jumlah:* ${amount}
-*Metode:* ${invoice.paymentMethod || 'Tunai'}
-*Dikumpulkan oleh:* ${collector.name}
-
-Terima kasih atas pembayaran Anda.
-${companyName}
-Telp: ${companyPhone}`;
 
     const activeProviders = await prisma.whatsapp_providers.findMany({
       where: { isActive: true },
@@ -98,6 +72,54 @@ Telp: ${companyPhone}`;
         error: 'Layanan WhatsApp belum dikonfigurasi. Hubungi admin.',
       }, { status: 400 });
     }
+
+    if (invoice.status !== 'PAID') {
+      // Belum lunas: kirim pengingat dengan template yang sama seperti web admin.
+      let paymentLink = invoice.paymentLink || '';
+      if (!paymentLink) {
+        const paymentToken = randomBytes(32).toString('hex');
+        paymentLink = `${company?.baseUrl || 'http://localhost:3000'}/pay/${paymentToken}`;
+        await prisma.invoice.update({ where: { id: invoice.id }, data: { paymentToken, paymentLink } });
+      }
+      const dueDate = new Date(invoice.dueDate);
+      const isOverdue = invoice.status === 'OVERDUE' || dueDate < new Date();
+      const sent = await sendInvoiceReminder({
+        phone: customerPhone,
+        customerName: invoice.user?.name || invoice.customerName || 'Customer',
+        customerId: invoice.user?.customerId || undefined,
+        customerUsername: invoice.user?.username || invoice.customerUsername || undefined,
+        address: invoice.user?.address || undefined,
+        invoiceNumber: invoice.invoiceNumber,
+        amount: invoice.amount,
+        dueDate,
+        paymentLink,
+        companyName,
+        companyPhone,
+        isOverdue,
+        daysOverdue: isOverdue ? Math.ceil((Date.now() - dueDate.getTime()) / 86400000) : 0,
+        profileName: invoice.user?.profile?.name,
+        area: invoice.user?.area?.name,
+      });
+      if (!sent) {
+        return NextResponse.json({ success: false, error: 'Template pengingat tagihan belum aktif. Hubungi admin.' }, { status: 400 });
+      }
+      return NextResponse.json({
+        success: true,
+        message: `Pengingat tagihan terkirim ke ${customerPhone} via WhatsApp`,
+      });
+    }
+
+    const message = buildPaidInvoiceMessage({
+      customerName: invoice.user?.name || invoice.customerName || '-',
+      customerId: invoice.user?.customerId,
+      invoiceNumber: invoice.invoiceNumber,
+      paidAt: invoice.paidAt,
+      amount: invoice.amount,
+      paymentMethod: invoice.paymentMethod,
+      receivedBy: collector.name,
+      companyName,
+      companyPhone,
+    });
 
     await WhatsAppService.sendMessage({
       phone: customerPhone,

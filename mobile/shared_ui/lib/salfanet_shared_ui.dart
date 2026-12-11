@@ -7,6 +7,7 @@ library;
 
 export 'src/adaptive_nav.dart';
 export 'src/design_tokens.dart';
+export 'src/invoice_print.dart';
 export 'src/lazy_indexed_stack.dart';
 export 'src/menu_grid.dart';
 export 'src/page_transitions.dart';

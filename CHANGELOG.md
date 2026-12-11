@@ -6,7 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## 12 Des 2026 (24)
+## 11 Des 2026 (25)
+
+- APK Admin dan Kolektor: tagihan kini bisa dicetak dari detail tagihan (admin) atau riwayat pembayaran dan tagihan terbuka pelanggan (kolektor). Pilihan: printer biasa A4, struk thermal 80 mm, atau thermal Bluetooth 58/80 mm. Isi cetakannya sama dengan di web.
+- Kirim status tagihan ke pelanggan lewat WhatsApp dari kedua APK: bukti lunas bila sudah dibayar, pengingat tagihan bila belum. Teks pesannya sama dengan web.
+- Server: kolektor yang menekan Kirim Link untuk tagihan belum lunas kini mengirim pengingat tagihan (sebelumnya ditolak). Admin mendapat endpoint kirim bukti lunas. Berlaku otomatis lewat update web.
+- Versi semua APK naik ke 2.0.14 (build 114).
+
+## 11 Des 2026 (24)
 
 - APK Pelanggan (versi 2.0.13): form Buat Tiket tidak lagi meluap bila nama kategori tiket panjang; pilihan kategori kini selebar layar dan teksnya dipotong rapi.
 - Versi semua APK naik ke 2.0.13 (build 113).

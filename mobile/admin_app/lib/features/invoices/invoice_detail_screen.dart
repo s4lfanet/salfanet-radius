@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/api/api_client.dart';
@@ -7,6 +8,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/detail.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
+import '../auth/auth_provider.dart';
+import '../print/invoice_print.dart';
 import '../../models/invoice.dart';
 import 'invoice_tools.dart';
 import '../pppoe/pppoe_detail_screen.dart';
@@ -86,6 +89,20 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     );
   }
 
+  Future<void> _sendWhatsApp() async {
+    final paid = _invoice.isPaid;
+    final ok = await confirmAction(
+      context,
+      title: paid ? 'Kirim bukti lunas?' : 'Kirim pengingat tagihan?',
+      message: '${_invoice.invoiceNumber} akan dikirim ke ${_invoice.customerName ?? 'pelanggan'} (${_invoice.customerPhone}) lewat WhatsApp.',
+      confirmLabel: 'Kirim',
+    );
+    if (!ok || !mounted) return;
+    setState(() => _acting = true);
+    await sendInvoiceStatusWhatsApp(context, invoiceId: _invoice.id, paid: paid);
+    if (mounted) setState(() => _acting = false);
+  }
+
   void _shareLink() {
     final link = _invoice.paymentLink;
     if (link == null) return;
@@ -96,6 +113,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   Widget build(BuildContext context) {
     final inv = _invoice;
     final unpaid = !inv.isPaid && inv.status.toUpperCase() != 'CANCELLED';
+    final canWrite = context.watch<AuthProvider>().user?.canWrite ?? false;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: widget.onClose == null,
@@ -132,6 +150,29 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
             figureLabel: 'Total tagihan',
             figure: formatCurrency(inv.amount),
           ),
+          if (inv.status.toUpperCase() != 'CANCELLED')
+            DetailSection(
+              title: 'Cetak dan kirim',
+              rows: const [],
+              trailing: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.print_outlined),
+                    title: const Text('Cetak tagihan'),
+                    subtitle: const Text('Printer biasa, struk thermal, atau Bluetooth'),
+                    onTap: () => showInvoicePrintSheet(context, invoiceId: inv.id),
+                  ),
+                  if (canWrite && (inv.customerPhone ?? '').isNotEmpty)
+                    ListTile(
+                      enabled: !_acting,
+                      leading: const Icon(Icons.chat_outlined),
+                      title: Text(inv.isPaid ? 'Kirim bukti lunas lewat WhatsApp' : 'Kirim pengingat lewat WhatsApp'),
+                      subtitle: Text(inv.isPaid ? 'Status: lunas' : 'Status: belum lunas'),
+                      onTap: _sendWhatsApp,
+                    ),
+                ],
+              ),
+            ),
           DetailSection(
             title: 'Tagihan',
             rows: [
