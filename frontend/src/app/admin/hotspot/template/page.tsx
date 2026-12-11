@@ -216,7 +216,8 @@ export default function VoucherTemplatesPage() {
         validityValue: 3,
         validityUnit: 'HOURS',
         usageQuota: 5 * 1024 * 1024 * 1024, // 5GB
-        usageDuration: 180 // 3 hours
+        usageDuration: 3,
+        usageDurationUnit: 'HOURS'
       },
       router: { name: 'test-mikrotik', shortname: 'TM' }
     },
@@ -229,7 +230,8 @@ export default function VoucherTemplatesPage() {
         validityValue: 1,
         validityUnit: 'DAYS',
         usageQuota: 10 * 1024 * 1024 * 1024, // 10GB
-        usageDuration: 1440 // 24 hours
+        usageDuration: 24,
+        usageDurationUnit: 'HOURS'
       },
       router: { name: 'test-mikrotik', shortname: 'TM' }
     }

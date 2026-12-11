@@ -212,6 +212,7 @@ export async function GET(request: NextRequest) {
         speed: v.profile?.speed ?? null,
         usageQuota: v.profile?.usageQuota != null ? Number(v.profile.usageQuota) : null,
         usageDuration: v.profile?.usageDuration ?? null,
+        usageDurationUnit: v.profile?.usageDurationUnit ?? null,
         firstLoginAt: v.firstLoginAt ? v.firstLoginAt.toISOString() : null,
         expiresAt: v.expiresAt ? v.expiresAt.toISOString() : null,
         createdAt: v.createdAt.toISOString(),

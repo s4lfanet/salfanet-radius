@@ -13,6 +13,7 @@ interface VoucherData {
     validityUnit?: string
     usageQuota?: number | null
     usageDuration?: number | null
+    usageDurationUnit?: string | null
   }
   router?: {
     name?: string
@@ -63,7 +64,7 @@ export function renderVoucherTemplate(
 
     // Replace quota and duration
     const quotaFormatted = formatQuota(vs.profile?.usageQuota)
-    const durationFormatted = formatDuration(vs.profile?.usageDuration)
+    const durationFormatted = formatDuration(vs.profile?.usageDuration, vs.profile?.usageDurationUnit)
     html = html.replace(/\{\$vs\['quota'\]\}/g, quotaFormatted)
     html = html.replace(/\{\$vs\['duration'\]\}/g, durationFormatted)
 
@@ -128,16 +129,21 @@ function formatQuota(bytes: number | null | undefined): string {
 }
 
 /**
- * Format duration display (minutes to hours/minutes)
+ * Format durasi pakai. Nilai disimpan sesuai yang diisi di profil beserta satuannya
+ * (MINUTES/HOURS/DAYS), jadi 8 + HOURS tampil "8 Jam", bukan "8 Menit".
+ * Tanpa satuan dianggap menit (data lama).
  */
-function formatDuration(minutes: number | null | undefined): string {
-  if (!minutes) return 'Unlimited'
-  if (minutes >= 60) {
-    const hours = Math.floor(minutes / 60)
-    const remainingMinutes = minutes % 60
+function formatDuration(value: number | null | undefined, unit?: string | null): string {
+  if (!value) return 'Unlimited'
+  const u = (unit || 'MINUTES').toUpperCase()
+  if (u === 'DAYS') return `${value} Hari`
+  if (u === 'HOURS') return `${value} Jam`
+  if (value >= 60) {
+    const hours = Math.floor(value / 60)
+    const remainingMinutes = value % 60
     return remainingMinutes > 0 ? `${hours}j ${remainingMinutes}m` : `${hours} Jam`
   }
-  return `${minutes} Menit`
+  return `${value} Menit`
 }
 
 /**
