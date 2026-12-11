@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (29)
+
+- Halaman invoice elektronik (link /pay/...) untuk tagihan lunas kini menampilkan bukti pembayaran lengkap: logo dan data perusahaan, data pelanggan, nomor dan tanggal invoice, rincian item, biaya, PPN, total, cara bayar, dan stempel LUNAS. Ada tombol Cetak atau simpan PDF. Sebelumnya hanya menampilkan nomor, jumlah, dan tanggal bayar.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
 ## 12 Des 2026 (28)
 
 - Logo di invoice cetak kini ditemukan lebih andal: server mencari file logo di semua lokasi unggahan dan, bila tidak ada, mengambilnya lewat HTTP lalu menanamkannya. Bila logo tetap tidak bisa dimuat, kotak gambar rusak tidak lagi tampil.

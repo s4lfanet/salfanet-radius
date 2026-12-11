@@ -3,7 +3,7 @@ import { showError } from '@/lib/sweetalert';
 import { formatWIB } from '@/lib/timezone';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { Wifi, CheckCircle, Clock, AlertCircle, CreditCard, Building2, Loader2, User, Phone, Package, Calendar, MapPin, Router, Network, Mail, Hash, Zap, QrCode } from 'lucide-react';
+import { Wifi, CheckCircle, Clock, AlertCircle, CreditCard, Building2, Loader2, User, Phone, Package, Calendar, MapPin, Router, Network, Mail, Hash, Zap, QrCode, Printer } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 
 interface Invoice {
@@ -31,6 +31,16 @@ interface Invoice {
   } | null;
 }
 
+interface Receipt {
+  company: { name: string; logo: string | null; address: string | null; phone: string | null; email: string | null; poweredBy: string | null };
+  customer: { name: string; phone: string; username: string; customerId: string | null; area: string | null };
+  invoice: { number: string; date: string; dueDate: string; paidAt: string | null };
+  items: Array<{ description: string; quantity: number; price: number; total: number }>;
+  additionalFees: Array<{ name: string; amount: number }>;
+  tax: { hasTax: boolean; taxRate: number; baseAmount: number; taxAmount: number } | null;
+  paidVia: 'gateway' | 'transfer' | 'admin' | null;
+}
+
 interface PaymentGateway { id: string; name: string; provider: string; isActive: boolean; }
 interface CompanySetting { name: string; address: string | null; phone: string | null; email: string | null; qrisEnabled?: boolean; qrisMerchantName?: string | null; }
 
@@ -41,6 +51,7 @@ export default function PaymentPage() {
   const [invoice, setInvoice] = useState<Invoice | null>(null);
   const [paymentGateways, setPaymentGateways] = useState<PaymentGateway[]>([]);
   const [company, setCompany] = useState<CompanySetting | null>(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [processing, setProcessing] = useState(false);
   const [duitkuMethods, setDuitkuMethods] = useState<{ code: string; name: string; group: string }[]>([]);
@@ -58,6 +69,7 @@ export default function PaymentPage() {
       setInvoice(data.invoice);
       setPaymentGateways(data.paymentGateways || []);
       setCompany(data.company || null);
+      setReceipt(data.receipt || null);
       // If Duitku is in the list, fetch its payment methods
       if ((data.paymentGateways || []).some((g: PaymentGateway) => g.provider === 'duitku')) {
         fetchDuitkuMethods(data.invoice?.amount || 10000);
@@ -123,22 +135,115 @@ export default function PaymentPage() {
     </div>
   );
 
-  if (invoice.status === 'PAID') return (
-    <div className="min-h-dvh bg-muted relative overflow-hidden flex items-center justify-center p-4">
-      <div className="relative z-10 bg-muted/80 rounded-2xl border border-green-500/50 p-6 max-w-sm w-full text-center ">
-        <div className="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-500/50 ">
-          <CheckCircle className="w-7 h-7 text-green-500" />
-        </div>
-        <h2 className="text-base font-bold text-white mb-1">Pembayaran Diterima</h2>
-        <p className="text-xs text-muted-foreground/70 mb-4">Tagihan ini sudah dibayar</p>
-        <div className="bg-card/50 rounded-xl p-4 text-left space-y-2">
-          <div className="flex justify-between text-xs"><span className="text-muted-foreground/60">Tagihan</span><span className="font-mono font-bold text-white">{invoice.invoiceNumber}</span></div>
-          <div className="flex justify-between text-xs"><span className="text-muted-foreground/60">Jumlah</span><span className="font-bold text-green-500">{formatCurrency(invoice.amount)}</span></div>
-          {invoice.paidAt && <div className="flex justify-between text-xs"><span className="text-muted-foreground/60">Dibayar</span><span className="text-white">{formatDate(invoice.paidAt)}</span></div>}
+  if (invoice.status === 'PAID') {
+    const r = receipt;
+    const viaLabel = r?.paidVia === 'gateway' ? 'Payment Gateway' : r?.paidVia === 'transfer' ? 'Transfer Manual' : 'Dikonfirmasi Admin';
+    return (
+      <div className="min-h-dvh bg-muted py-6 px-4 print:bg-white print:p-0">
+        <div className="max-w-lg mx-auto space-y-4">
+          <div className="bg-white text-slate-900 rounded-2xl border border-green-600/40 overflow-hidden print:border-0 print:rounded-none">
+            <div className="h-1.5 bg-green-600" />
+            <div className="p-5 space-y-4">
+              <div className="flex items-start gap-3">
+                {r?.company.logo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={r.company.logo} alt="" className="h-14 w-14 object-contain shrink-0" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="text-base font-bold text-green-700">{r?.company.name || company?.name}</div>
+                  <div className="text-[11px] leading-snug text-slate-500">
+                    {(r?.company.address || company?.address) && <div>{r?.company.address || company?.address}</div>}
+                    {(r?.company.phone || company?.phone) && <div>Telp: {r?.company.phone || company?.phone}</div>}
+                    {(r?.company.email || company?.email) && <div>{r?.company.email || company?.email}</div>}
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t border-slate-200 pt-4 text-center">
+                <CheckCircle className="w-9 h-9 text-green-600 mx-auto mb-1" />
+                <h2 className="text-lg font-bold">Bukti Pembayaran Lunas</h2>
+                <p className="text-xs text-slate-500">Pembayaran sudah kami terima. Terima kasih.</p>
+              </div>
+
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                <div><dt className="text-slate-500">No. Invoice</dt><dd className="font-mono font-bold">{invoice.invoiceNumber}</dd></div>
+                <div><dt className="text-slate-500">Status</dt><dd className="font-bold text-green-700">LUNAS</dd></div>
+                <div><dt className="text-slate-500">Tanggal Invoice</dt><dd>{r?.invoice.date || formatDate(invoice.createdAt)}</dd></div>
+                <div><dt className="text-slate-500">Jatuh Tempo</dt><dd>{r?.invoice.dueDate || formatDate(invoice.dueDate)}</dd></div>
+                <div><dt className="text-slate-500">Dibayar pada</dt><dd>{r?.invoice.paidAt || (invoice.paidAt ? formatDate(invoice.paidAt) : '-')}</dd></div>
+                <div><dt className="text-slate-500">Cara Bayar</dt><dd>{viaLabel}</dd></div>
+              </dl>
+
+              <div className="rounded-lg bg-slate-50 p-3 text-xs space-y-0.5">
+                <div className="text-slate-500">Pelanggan</div>
+                <div className="font-bold">{r?.customer.name || invoice.customerName}</div>
+                {r?.customer.customerId && <div>ID Pelanggan: {r.customer.customerId}</div>}
+                {r?.customer.username && <div>Username: {r.customer.username}</div>}
+                {(r?.customer.phone || invoice.customerPhone) && <div>Telp: {r?.customer.phone || invoice.customerPhone}</div>}
+                {r?.customer.area && <div>Area: {r.customer.area}</div>}
+              </div>
+
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="bg-green-700 text-white">
+                    <th className="text-left p-2 font-semibold">Deskripsi</th>
+                    <th className="text-center p-2 font-semibold">Qty</th>
+                    <th className="text-right p-2 font-semibold">Harga</th>
+                    <th className="text-right p-2 font-semibold">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(r?.items || []).map((it, i) => (
+                    <tr key={i} className="border-b border-slate-100">
+                      <td className="p-2">{it.description}</td>
+                      <td className="p-2 text-center">{it.quantity}</td>
+                      <td className="p-2 text-right">{formatCurrency(it.price)}</td>
+                      <td className="p-2 text-right">{formatCurrency(it.total)}</td>
+                    </tr>
+                  ))}
+                  {(r?.additionalFees || []).map((f, i) => (
+                    <tr key={`f${i}`} className="border-b border-slate-100">
+                      <td className="p-2">{f.name}</td>
+                      <td className="p-2 text-center">1</td>
+                      <td className="p-2 text-right">{formatCurrency(f.amount)}</td>
+                      <td className="p-2 text-right">{formatCurrency(f.amount)}</td>
+                    </tr>
+                  ))}
+                  {r?.tax?.hasTax && (
+                    <>
+                      <tr><td colSpan={3} className="p-2 text-right text-slate-500">Subtotal</td><td className="p-2 text-right">{formatCurrency(r.tax.baseAmount)}</td></tr>
+                      <tr><td colSpan={3} className="p-2 text-right text-slate-500">PPN {r.tax.taxRate}%</td><td className="p-2 text-right">{formatCurrency(r.tax.taxAmount)}</td></tr>
+                    </>
+                  )}
+                  <tr className="border-t-2 border-green-700">
+                    <td colSpan={3} className="p-2 text-right font-bold">TOTAL DIBAYAR</td>
+                    <td className="p-2 text-right font-bold text-green-700">{formatCurrency(invoice.amount)}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div className="mx-auto w-fit rounded-lg border-2 border-green-600 px-8 py-2 text-center">
+                <div className="text-xl font-bold tracking-[0.3em] text-green-700">LUNAS</div>
+                <div className="text-[11px] text-slate-500">Dibayar pada {r?.invoice.paidAt || (invoice.paidAt ? formatDate(invoice.paidAt) : '-')}</div>
+              </div>
+
+              <p className="border-t border-slate-200 pt-3 text-center text-[10px] text-slate-400">
+                Terima kasih atas kepercayaan Anda — {r?.company.name || company?.name}
+                {r?.company.poweredBy ? <><br />{r.company.poweredBy}</> : null}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="print:hidden w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-white"
+          >
+            <Printer className="w-4 h-4" /> Cetak atau simpan PDF
+          </button>
         </div>
       </div>
-    </div>
-  );
+    );
+  }
 
   return (
     <div className="min-h-dvh bg-muted relative py-6 px-4">
