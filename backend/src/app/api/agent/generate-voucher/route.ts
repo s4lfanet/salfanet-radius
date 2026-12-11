@@ -297,6 +297,7 @@ export async function POST(request: NextRequest) {
         speed: profile.speed,
         usageQuota: profile.usageQuota != null ? Number(profile.usageQuota) : null,
         usageDuration: profile.usageDuration,
+        usageDurationUnit: profile.usageDurationUnit,
         routerName: agent.router?.name ?? null,
       })),
       batchCode,

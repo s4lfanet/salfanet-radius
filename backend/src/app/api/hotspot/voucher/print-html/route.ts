@@ -55,6 +55,7 @@ export async function POST(request: NextRequest) {
           validityUnit: v.profile?.validityUnit,
           usageQuota: v.profile?.usageQuota != null ? Number(v.profile.usageQuota) : null,
           usageDuration: v.profile?.usageDuration,
+          usageDurationUnit: v.profile?.usageDurationUnit,
         },
         router: v.router ? { name: v.router.name, shortname: (v.router as { shortname?: string }).shortname } : undefined,
       })),

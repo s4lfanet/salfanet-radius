@@ -24,7 +24,7 @@ interface Voucher {
   id: string; code: string; password: string | null; batchCode: string | null;
   status: 'WAITING' | 'ACTIVE' | 'EXPIRED'; voucherType: string; codeType: string;
   firstLoginAt: string | null; expiresAt: string | null; lastUsedBy: string | null; createdAt: string;
-  profile: { name: string; sellingPrice: number; validityValue: number; validityUnit: string; usageQuota: number | null; usageDuration: number | null };
+  profile: { name: string; sellingPrice: number; validityValue: number; validityUnit: string; usageQuota: number | null; usageDuration: number | null; usageDurationUnit?: string | null };
   router?: { id: string; name: string; shortname: string } | null;
   agent?: { id: string; name: string; phone: string } | null;
 }
@@ -364,7 +364,8 @@ export default function HotspotVoucherPage() {
         validityValue: v.profile.validityValue,
         validityUnit: v.profile.validityUnit,
         usageQuota: v.profile.usageQuota,
-        usageDuration: v.profile.usageDuration
+        usageDuration: v.profile.usageDuration,
+        usageDurationUnit: v.profile.usageDurationUnit
       },
       router: v.router ? { name: v.router.name, shortname: v.router.shortname } : undefined
     }));

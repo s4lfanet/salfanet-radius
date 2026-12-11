@@ -144,7 +144,7 @@ export async function listVouchers(params: ListVouchersParams) {
     `SELECT v.*,
        p.name as \`profile.name\`, p.sellingPrice as \`profile.sellingPrice\`,
        p.validityValue as \`profile.validityValue\`, p.validityUnit as \`profile.validityUnit\`,
-       p.usageQuota as \`profile.usageQuota\`, p.usageDuration as \`profile.usageDuration\`,
+       p.usageQuota as \`profile.usageQuota\`, p.usageDuration as \`profile.usageDuration\`, p.usageDurationUnit as \`profile.usageDurationUnit\`,
        r.id as \`router.id\`, r.name as \`router.name\`, r.shortname as \`router.shortname\`,
        a.id as \`agent.id\`, a.name as \`agent.name\`, a.phone as \`agent.phone\`
      FROM hotspot_vouchers v
@@ -167,6 +167,7 @@ export async function listVouchers(params: ListVouchersParams) {
       validityUnit: v['profile.validityUnit'],
       usageQuota: v['profile.usageQuota'],
       usageDuration: v['profile.usageDuration'],
+      usageDurationUnit: v['profile.usageDurationUnit'],
     },
     router: v['router.id'] ? { id: v['router.id'], name: v['router.name'], shortname: v['router.shortname'] } : null,
     agent: v['agent.id'] ? { id: v['agent.id'], name: v['agent.name'], phone: v['agent.phone'] } : null,
