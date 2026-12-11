@@ -55,7 +55,7 @@ void main() {
           addTearDown(t.platformDispatcher.clearAllTestValues);
           await t.pumpWidget(MaterialApp(theme: dark ? AppTheme.dark : AppTheme.light, home: const CustomersScreen()));
           await t.pumpAndSettle();
-          expect(find.textContaining('Siti Aminah'), findsWidgets);
+          expect(find.textContaining('Andi Pratama'), findsWidgets);
           expect(t.takeException(), isNull);
         });
       }

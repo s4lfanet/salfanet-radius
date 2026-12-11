@@ -376,19 +376,27 @@ class _CustomerCard extends StatelessWidget {
               if (phone.isNotEmpty) _line(context, Icons.phone_outlined, phone),
               const Padding(padding: EdgeInsets.symmetric(vertical: Gap.md), child: Divider(height: 1)),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   StatusPill(label: payLabel, tone: payTone),
-                  const Spacer(),
-                  if (unpaidCount > 0)
-                    Text.rich(
-                      TextSpan(
-                        text: formatCurrency(unpaid),
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: context.tone(Tone.danger)),
-                        children: [TextSpan(text: ' · ${unpaidCount.toInt()} tagihan', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12, color: muted))],
-                      ),
-                    )
-                  else if (lastPaid != null)
-                    Text('Dibayar ${formatDate(lastPaid.toLocal())}${user['last_paid_via_balance'] == true ? ' · perpanjang otomatis (saldo)' : user['paid_by_others'] == true ? ' · dilunasi oleh ${user['last_paid_by_label'] ?? 'admin'}, bukan setoran Anda' : ''}', style: TextStyle(fontSize: 12, color: muted)),
+                  const SizedBox(width: Gap.sm),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: unpaidCount > 0
+                          ? Text.rich(
+                              TextSpan(
+                                text: formatCurrency(unpaid),
+                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: context.tone(Tone.danger)),
+                                children: [TextSpan(text: ' · ${unpaidCount.toInt()} tagihan', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12, color: muted))],
+                              ),
+                              textAlign: TextAlign.end,
+                            )
+                          : lastPaid != null
+                              ? Text('Dibayar ${formatDate(lastPaid.toLocal())}${user['last_paid_via_balance'] == true ? ' · perpanjang otomatis (saldo)' : user['paid_by_others'] == true ? ' · dilunasi oleh ${user['last_paid_by_label'] ?? 'admin'}, bukan setoran Anda' : ''}', textAlign: TextAlign.end, style: TextStyle(fontSize: 12, color: muted))
+                              : const SizedBox.shrink(),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: Gap.md),

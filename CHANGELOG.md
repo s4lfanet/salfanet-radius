@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 11 Des 2026 (23)
+
+- APK Kolektor (versi 2.0.12): kartu pelanggan di daftar Pelanggan tidak lagi meluap di HP berlayar sempit atau teks diperbesar. Nominal tunggakan dan keterangan "dilunasi oleh …" kini turun ke baris berikutnya bila tidak muat.
+- Versi semua APK naik ke 2.0.12 (build 112).
+
 ## 11 Des 2026 (22)
 
 - APK Teknisi (versi 2.0.11): judul "Tiket" dan tombol "Milik saya / Semua" di layar Tiket tidak lagi meluap di HP berlayar sempit dengan teks diperbesar; keduanya turun ke baris berikutnya bila tidak muat.
