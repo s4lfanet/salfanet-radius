@@ -13,6 +13,7 @@ import '../../core/widgets/detail.dart';
 import '../../core/widgets/dialogs.dart';
 import '../../core/widgets/entity_tile.dart';
 import '../../core/widgets/state_views.dart';
+import '../print/invoice_print.dart';
 import '../print/receipt_print.dart';
 
 /// The collector's working list — mirrors the web portal's customers page:
@@ -474,6 +475,7 @@ List<Widget> _customerSections(BuildContext context, Map<String, dynamic> user) 
                 title: Text('${inv['number'] ?? inv['invoiceNumber'] ?? 'Tagihan'}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
                 subtitle: Text('${inv['period'] ?? inv['dueDate'] ?? ''}'.toString(), style: const TextStyle(fontSize: 11.5)),
                 trailing: Text(formatCurrency(num.tryParse('${inv['amount']}') ?? 0), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                onTap: () => _invoiceMenu(context, '${inv['id']}', paid: false, hasPhone: '${user['phone'] ?? ''}'.trim().isNotEmpty),
               ),
           ],
         ),
@@ -495,11 +497,39 @@ List<Widget> _customerSections(BuildContext context, Map<String, dynamic> user) 
                 isThreeLine: true,
                 subtitle: Text('${p['invoiceNumber'] ?? ''}\nDilunasi oleh ${p['paid_by_label'] ?? '-'}', style: const TextStyle(fontSize: 11.5), maxLines: 3, overflow: TextOverflow.ellipsis),
                 trailing: Text(formatCurrency(num.tryParse('${p['amount']}') ?? 0), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                onTap: () => _invoiceMenu(context, '${p['id']}', paid: true, hasPhone: '${user['phone'] ?? ''}'.trim().isNotEmpty),
               ),
           ],
         ),
       ),
   ];
+}
+
+/// Menu satu tagihan: cetak (A4, thermal, Bluetooth) dan kirim status lewat WhatsApp.
+Future<void> _invoiceMenu(BuildContext context, String invoiceId, {required bool paid, required bool hasPhone}) async {
+  final pick = await showModalBottomSheet<String>(
+    context: context,
+    builder: (ctx) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(leading: const Icon(Icons.print_outlined), title: const Text('Cetak'), subtitle: const Text('Printer biasa, struk thermal, atau Bluetooth'), onTap: () => Navigator.pop(ctx, 'print')),
+          if (hasPhone)
+            ListTile(
+              leading: const Icon(Icons.chat_outlined),
+              title: Text(paid ? 'Kirim bukti lunas lewat WhatsApp' : 'Kirim pengingat lewat WhatsApp'),
+              onTap: () => Navigator.pop(ctx, 'wa'),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (pick == null || !context.mounted) return;
+  if (pick == 'print') {
+    await showInvoicePrintSheet(context, invoiceId: invoiceId);
+  } else {
+    await sendInvoiceStatusWhatsApp(context, invoiceId: invoiceId, paid: paid);
+  }
 }
 
 List<ActionSpec> _customerActions(BuildContext sheetContext, Map<String, dynamic> user, VoidCallback onChanged) {
