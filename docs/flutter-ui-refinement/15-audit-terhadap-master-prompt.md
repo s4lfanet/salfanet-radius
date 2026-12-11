@@ -4,7 +4,7 @@ Pertanyaan: apakah semua tahap sudah dikerjakan sesuai prompt? **Belum semuanya.
 
 | # | Tahap | Status | Catatan |
 |---|---|---|---|
-| 1 | Audit dan inventaris | Sebagian | Audit dan inventaris 124 layar ada, tetapi status per layar di `02` belum diperbarui |
+| 1 | Audit dan inventaris | Selesai | Audit dan inventaris 124 layar ada; status per layar di `02` sudah diperbarui (14 TESTED, 110 AUDITED) |
 | 2 | Penyempurnaan sistem desain | Sebagian | Kartu statistik, aksi cepat, ikon, menu, chip, tile diperbaiki. Tombol, input, dialog, navigasi, dan komponen lain belum ditinjau satu per satu |
 | 3 | Strategi warna | Selesai | Pasangan semantik terpakai di 5 APK, kontras terukur, palet peran dipertahankan |
 | 4 | Dashboard per peran | Selesai (kecuali uji perangkat) | Kelima dashboard dirapikan dan terlihat benar di rekaman HP |
@@ -34,3 +34,6 @@ Pertanyaan: apakah semua tahap sudah dikerjakan sesuai prompt? **Belum semuanya.
 3. Audit AnimationController dan reduced motion.
 4. Isi matriks paritas per fitur.
 5. Profiling di HP oleh Anda (DevTools), hasilnya saya catat di `08`.
+
+
+Pembaruan 11 Des 2026 (siang): uji lebar 320–600 dp dan teks 1–2× kini ada untuk menu 5 APK, tiket dan tagihan Pelanggan, serta detail/dialog/sheet (Admin, Kolektor, Agen) dan form (Admin); semua lolos di CI. Tahap 5, 11, 12 tetap seperti di atas.

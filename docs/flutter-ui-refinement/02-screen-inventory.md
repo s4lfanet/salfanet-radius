@@ -6,6 +6,8 @@ Dibuat otomatis dari kode sumber master `9b452ee` (pemindaian file `lib/features
 - **Warna hardcode**: jumlah `Color(0x…)` dan `Colors.*` (selain transparent/white/black). Bukan otomatis salah; dicek per kasus.
 - **Status**: NOT STARTED, AUDITED, IN PROGRESS, IMPLEMENTED, TESTED, VERIFIED, BLOCKED. TESTED berarti lolos `flutter analyze` dan build di CI. VERIFIED berarti sudah dilihat di perangkat atau golden; belum ada yang VERIFIED.
 
+Status per 11 Des 2026: **14 dari 124 layar TESTED**, sisanya AUDITED (sudah dipindai, belum disentuh). Layar yang belum diubah tetap memakai widget bersama yang lolos uji lebar dan teks besar (detail, dialog, sheet, form), tetapi layar itu sendiri belum ditinjau satu per satu.
+
 Ringkasan:
 
 | APK | Layar | Memakai komponen premium | Warna hardcode |
@@ -27,13 +29,13 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
 | `features/auth/otp_screen.dart` | OtpScreen | - | 0 | 0 | AUDITED |
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 1 | 0 | AUDITED |
-| `features/dashboard/dashboard_screen.dart` | DashboardScreen | FadeSlideIn, PremiumBackdrop | 14 | 1 | AUDITED |
+| `features/dashboard/dashboard_screen.dart` | DashboardScreen | FadeSlideIn, PremiumBackdrop | 14 | 1 | TESTED (CI) |
 | `features/dashboard/usage_history_screen.dart` | UsageHistoryScreen | - | 2 | 0 | AUDITED |
 | `features/hub/hub_screens.dart` | PackageHubScreen, HelpHubScreen | - | 8 | 0 | AUDITED |
-| `features/invoices/invoice_detail_screen.dart` | InvoiceDetailScreen | - | 4 | 0 | AUDITED |
-| `features/invoices/invoices_screen.dart` | InvoicesScreen | - | 5 | 0 | AUDITED |
+| `features/invoices/invoice_detail_screen.dart` | InvoiceDetailScreen | - | 4 | 0 | TESTED (CI) |
+| `features/invoices/invoices_screen.dart` | InvoicesScreen | - | 5 | 0 | TESTED (CI, tangkapan layar, uji lebar 320-600 dp dan teks 2x) |
 | `features/more/guide_screen.dart` | GuideScreen | - | 0 | 0 | AUDITED |
-| `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 8 | 0 | AUDITED |
+| `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 8 | 0 | TESTED (CI, tangkapan layar, uji lebar 320-600 dp dan teks 2x) |
 | `features/more/profile_screen.dart` | ProfileScreen | - | 2 | 0 | AUDITED |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 7 | 0 | AUDITED |
 | `features/payment/manual_transfer_screen.dart` | ManualTransferScreen | - | 1 | 0 | AUDITED |
@@ -47,7 +49,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/suspend/suspend_screen.dart` | SuspendScreen | - | 1 | 0 | AUDITED |
 | `features/tickets/create_ticket_screen.dart` | CreateTicketScreen | - | 10 | 0 | AUDITED |
 | `features/tickets/ticket_detail_screen.dart` | TicketDetailScreen | - | 0 | 0 | AUDITED |
-| `features/tickets/tickets_screen.dart` | TicketsScreen | - | 4 | 0 | AUDITED |
+| `features/tickets/tickets_screen.dart` | TicketsScreen | - | 4 | 0 | TESTED (CI, tangkapan layar, uji lebar 320-600 dp dan teks 2x) |
 | `features/topup/topup_screen.dart` | TopupScreen, _DirectTopupTab, _ManualTopupTab | - | 1 | 0 | AUDITED |
 | `features/upgrade/upgrade_screen.dart` | UpgradeScreen | - | 1 | 0 | AUDITED |
 | `features/wifi/wifi_edit_sheet.dart` | _WifiEditSheet | - | 0 | 0 | AUDITED |
@@ -65,14 +67,14 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
 | `features/auth/two_factor_screen.dart` | TwoFactorScreen | - | 0 | 0 | AUDITED |
 | `features/collector_settlements/collector_settlement_screen.dart` | CollectorSettlementScreen | - | 0 | 0 | AUDITED |
-| `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | AUDITED |
+| `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/invoices/invoice_detail_screen.dart` | InvoiceDetailScreen | - | 0 | 0 | AUDITED |
 | `features/invoices/invoice_list_screen.dart` | InvoiceListScreen | - | 0 | 0 | AUDITED |
 | `features/keuangan/biaya_screen.dart` | BiayaScreen | - | 0 | 0 | AUDITED |
 | `features/keuangan/keuangan_screen.dart` | KeuanganScreen | - | 0 | 0 | AUDITED |
 | `features/manual_payments/manual_payment_detail_screen.dart` | ManualPaymentDetailScreen | - | 0 | 0 | AUDITED |
 | `features/manual_payments/manual_payment_list_screen.dart` | ManualPaymentListScreen, _View | - | 0 | 0 | AUDITED |
-| `features/more/more_menu_screen.dart` | MoreMenuScreen, _CategoryScreen, WhatsappSendScreen | MenuGrid, MenuTile | 0 | 0 | AUDITED |
+| `features/more/more_menu_screen.dart` | MoreMenuScreen, _CategoryScreen, WhatsappSendScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
 | `features/network_hub/network_hub_screen.dart` | NetworkHubScreen | - | 0 | 0 | AUDITED |
 | `features/network_map/network_map_screen.dart` | NetworkMapScreen | - | 0 | 0 | AUDITED |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
@@ -117,8 +119,8 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/customers/customers_screen.dart` | CustomersScreen, CustomerDetailScreen | - | 3 | 0 | AUDITED |
 | `features/genieacs/genieacs_screen.dart` | GenieacsScreen, DeviceScreen | - | 0 | 0 | AUDITED |
 | `features/history/history_screen.dart` | HistoryScreen | - | 0 | 0 | AUDITED |
-| `features/home/home_screen.dart` | HomeScreen | PremiumBackdrop | 0 | 0 | AUDITED |
-| `features/menu/menu_screen.dart` | _Page, MenuScreen | MenuGrid, MenuTile | 0 | 0 | AUDITED |
+| `features/home/home_screen.dart` | HomeScreen | PremiumBackdrop | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
+| `features/menu/menu_screen.dart` | _Page, MenuScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
 | `features/network/incidents_screen.dart` | IncidentsTab, IncidentDetailScreen | - | 4 | 0 | AUDITED |
 | `features/network/network_screen.dart` | NetworkScreen, _OnlineTab, _OfflineTab… | - | 10 | 0 | AUDITED |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
@@ -136,12 +138,12 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/attendance/selfie_capture_screen.dart` | SelfieCaptureScreen | - | 0 | 0 | AUDITED |
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
-| `features/billing/billing_screen.dart` | BillingScreen | - | 0 | 0 | AUDITED |
+| `features/billing/billing_screen.dart` | BillingScreen | - | 0 | 0 | TESTED (CI) |
 | `features/collections/collections_screen.dart` | CollectionsScreen | - | 0 | 0 | AUDITED |
 | `features/customers/customers_screen.dart` | CustomersScreen | - | 0 | 0 | AUDITED |
-| `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, ProgressCard | 0 | 0 | AUDITED |
+| `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, ProgressCard | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/isolir/isolir_screen.dart` | IsolirScreen | - | 0 | 0 | AUDITED |
-| `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | AUDITED |
+| `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
 | `features/ont/ont_screen.dart` | OntScreen | - | 0 | 0 | AUDITED |
 | `features/print/receipt_print.dart` | _ReceiptSheet | - | 0 | 0 | AUDITED |
@@ -156,10 +158,10 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
 | `features/balance/balance_screen.dart` | BalanceScreen | - | 1 | 1 | AUDITED |
-| `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | AUDITED |
+| `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/deposit/deposit_screen.dart` | DepositScreen | - | 0 | 0 | AUDITED |
 | `features/deposit/payment_webview_screen.dart` | PaymentWebViewScreen | - | 0 | 0 | AUDITED |
-| `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | AUDITED |
+| `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar) |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
 | `features/print/voucher_print.dart` | _PrintSheet | - | 0 | 0 | AUDITED |
 | `features/sessions/sessions_screen.dart` | SessionsScreen | - | 0 | 0 | AUDITED |
