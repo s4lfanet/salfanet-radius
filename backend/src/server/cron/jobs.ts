@@ -50,6 +50,7 @@ export const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'acs_alert',               name: 'ACS Alert',               description: 'Deteksi RX degradation & offline ONU via GenieACS',     defaultSchedule: '*/3 * * * *',  defaultScheduleLabel: 'Every 3 minutes' },
   { type: 'network_incidents',      name: 'Gangguan Jaringan',       description: 'Kelompokkan ONU mati per node FTTH jadi insiden, eskalasi yang belum diterima, ingatkan target perbaikan', defaultSchedule: '*/2 * * * *',  defaultScheduleLabel: 'Every 2 minutes' },
   { type: 'connectivity_monitor',  name: 'Monitor Router dan PPPoE', description: 'Notifikasi ke admin saat router MikroTik mati/hidup lagi dan saat pelanggan PPPoE putus/tersambung lagi', defaultSchedule: '*/3 * * * *',  defaultScheduleLabel: 'Every 3 minutes' },
+  { type: 'pppoe_event_flush',     name: 'Notifikasi PPPoE Putus',  description: 'Kirim notifikasi PPPoE putus dari skrip on-down MikroTik setelah masa tunggu reconnect', defaultSchedule: '* * * * *',    defaultScheduleLabel: 'Every minute' },
   { type: 'rx_anomaly',              name: 'Anomali RX ONU',          description: 'Alert ONU yang sinyalnya turun tajam dibanding kebiasaannya sendiri (median 7 hari)', defaultSchedule: '*/15 * * * *', defaultScheduleLabel: 'Every 15 minutes' },
   { type: 'auto_stop',               name: 'Auto Stop',               description: 'Stop pelanggan yang terisolir lebih dari 30 hari (hapus dari RADIUS). Nonaktif sampai diaktifkan admin.', defaultSchedule: '0 5 * * *',   defaultScheduleLabel: 'Daily at 5 AM', defaultEnabled: false },
 ];

@@ -1,0 +1,115 @@
+import 'server-only';
+import { createHmac, timingSafeEqual } from 'crypto';
+import { prisma } from '@/server/db/client';
+import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
+import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
+
+/** Putus yang belum tersambung lagi setelah selama ini baru diberitahukan (menyaring reconnect cepat). */
+export const PPPOE_DOWN_GRACE_MS = 90 * 1000;
+const MAX_NAMES = 3;
+const MAX_TELEGRAM_LINES = 40;
+
+export interface PppoeNoticeItem { name: string | null; username: string; detail?: string }
+
+/** Token tetap yang diturunkan dari rahasia server, tanpa tabel pengaturan baru. */
+export function pppoeEventToken(): string {
+  const secret = process.env.NEXTAUTH_SECRET || 'salfanet-radius-secret-change-in-production';
+  return createHmac('sha256', secret).update('pppoe-event-v1').digest('hex').slice(0, 32);
+}
+
+export function verifyPppoeEventToken(candidate: string | null | undefined): boolean {
+  if (!candidate) return false;
+  const a = Buffer.from(candidate);
+  const b = Buffer.from(pppoeEventToken());
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export function lamaText(from: Date): string {
+  const minutes = Math.max(1, Math.round((Date.now() - from.getTime()) / 60000));
+  if (minutes < 60) return `${minutes} menit`;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m ? `${h} jam ${m} menit` : `${h} jam`;
+}
+
+function label(i: PppoeNoticeItem): string {
+  return i.name ? `${i.name} (${i.username})` : i.username;
+}
+
+/**
+ * Satu pintu untuk pemberitahuan PPPoE putus/tersambung lagi: lonceng dan push FCM ke APK Admin,
+ * bot Telegram, dan WhatsApp ke nomor admin (bila nomor admin diisi).
+ */
+export async function sendPppoeNotice(kind: 'down' | 'up', items: PppoeNoticeItem[]): Promise<void> {
+  if (items.length === 0) return;
+  const down = kind === 'down';
+  const n = items.length;
+
+  const names = items.map(label);
+  const shown = names.slice(0, MAX_NAMES).join(', ') + (n > MAX_NAMES ? ` dan ${n - MAX_NAMES} lainnya` : '');
+  const title = down
+    ? (n === 1 ? 'Pelanggan PPPoE Putus' : `${n} Pelanggan PPPoE Putus`)
+    : (n === 1 ? 'Pelanggan PPPoE Tersambung Lagi' : `${n} Pelanggan PPPoE Tersambung Lagi`);
+  await notifyAdmins({ type: down ? 'pppoe_offline' : 'pppoe_online', title, message: shown, link: '/admin/sessions' });
+
+  const lines = items.slice(0, MAX_TELEGRAM_LINES);
+  const more = n > MAX_TELEGRAM_LINES ? `\n… dan ${n - MAX_TELEGRAM_LINES} lainnya` : '';
+  const tgLines = lines.map((i) => `👤 ${esc(i.name || '-')} · 🔑 ${esc(i.username)}${i.detail ? ` · ${esc(i.detail)}` : ''}`).join('\n');
+  await sendHealthTelegram(`${down ? '🔴' : '🟢'} <b>PPPoE ${down ? 'PUTUS' : 'TERSAMBUNG LAGI'}${n > 1 ? ` (${n})` : ''}</b>\n${tgLines}${more}`);
+
+  try {
+    const { notifyAdminsViaWhatsApp } = await import('@/server/services/notifications/whatsapp-templates.service');
+    const waLines = lines.map((i) => `• ${i.name ? `${i.name} — ` : ''}${i.username}${i.detail ? ` (${i.detail})` : ''}`).join('\n');
+    await notifyAdminsViaWhatsApp(`${down ? '🔴 *PPPoE PUTUS*' : '🟢 *PPPoE TERSAMBUNG LAGI*'}${n > 1 ? ` (${n})` : ''}\n${waLines}${more}`);
+  } catch (error) {
+    console.error('[PPPoE notice] WhatsApp admin gagal:', error instanceof Error ? error.message : error);
+  }
+}
+
+/**
+ * Kejadian dari skrip on-up / on-down di profil PPPoE MikroTik. Putus ditahan dulu selama masa tunggu
+ * (flushPppoeDown); tersambung kembali sebelum itu membatalkannya tanpa notifikasi.
+ */
+export async function handlePppoeEvent(event: 'up' | 'down', username: string): Promise<'ignored' | 'pending' | 'cancelled' | 'recovered' | 'noop'> {
+  const user = await prisma.pppoeUser.findFirst({ where: { username }, select: { name: true, status: true } });
+  if (!user) return 'ignored';
+  const existing = await prisma.deviceStatusState.findUnique({ where: { kind_refId: { kind: 'pppoe', refId: username } } });
+
+  if (event === 'down') {
+    if (user.status !== 'active') return 'ignored'; // isolir, suspend: putus yang disengaja
+    if (existing) return 'noop';
+    await prisma.deviceStatusState.create({ data: { kind: 'pppoe', refId: username, name: user.name, downSince: new Date() } }).catch(() => {});
+    return 'pending';
+  }
+
+  if (!existing) return 'noop';
+  await prisma.deviceStatusState.delete({ where: { id: existing.id } }).catch(() => {});
+  if (!existing.notifiedAt) return 'cancelled';
+  await sendPppoeNotice('up', [{ name: user.name, username, detail: `putus ${lamaText(existing.downSince)}` }]);
+  return 'recovered';
+}
+
+/** Putus yang masa tunggunya habis dan belum tersambung lagi diberitahukan; tiap siklus satu gabungan. */
+export async function flushPppoeDown(): Promise<{ pending: number; notified: number; cancelled: number }> {
+  const due = await prisma.deviceStatusState.findMany({
+    where: { kind: 'pppoe', notifiedAt: null, downSince: { lte: new Date(Date.now() - PPPOE_DOWN_GRACE_MS) } },
+    take: 500,
+  });
+  if (due.length === 0) return { pending: 0, notified: 0, cancelled: 0 };
+
+  const reconnected = new Set(
+    (await prisma.radacct.findMany({ where: { username: { in: due.map((d) => d.refId) }, acctstoptime: null }, select: { username: true, acctstarttime: true } }))
+      .filter((r) => r.acctstarttime && due.some((d) => d.refId === r.username && r.acctstarttime! >= new Date(d.downSince.getTime() - 5000)))
+      .map((r) => r.username),
+  );
+  const active = new Set((await prisma.pppoeUser.findMany({ where: { username: { in: due.map((d) => d.refId) }, status: 'active' }, select: { username: true } })).map((u) => u.username));
+
+  const toNotify = due.filter((d) => !reconnected.has(d.refId) && active.has(d.refId));
+  const dropIds = due.filter((d) => !toNotify.includes(d)).map((d) => d.id);
+  if (dropIds.length > 0) await prisma.deviceStatusState.deleteMany({ where: { id: { in: dropIds } } });
+  if (toNotify.length > 0) {
+    await prisma.deviceStatusState.updateMany({ where: { id: { in: toNotify.map((d) => d.id) } }, data: { notifiedAt: new Date() } });
+    await sendPppoeNotice('down', toNotify.map((d) => ({ name: d.name, username: d.refId })));
+  }
+  return { pending: due.length, notified: toNotify.length, cancelled: dropIds.length };
+}
