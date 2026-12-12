@@ -7,6 +7,7 @@ import { prisma } from '@/server/db/client';
 import { logActivity } from '@/server/services/activity-log.service';
 import {
   removeVoucherFromRadius,
+  syncVoucherToRadius,
 } from '@/server/services/radius/hotspot-sync.service';
 import { createAgentNotificationAndPush } from '@/server/services/agent-notification.service';
 import {
@@ -401,6 +402,94 @@ export async function generateVouchers(data: GenerateVouchersInput, session: Ses
   }
 
   return { count: result.count, batchCode, syncCount };
+}
+
+export interface ManualHotspotUserInput {
+  username: string;
+  password?: string;
+  profileId: string;
+  routerId?: string;
+  agentId?: string;
+}
+
+/**
+ * Tambah satu user hotspot dengan username/password sendiri (bukan hasil generate).
+ * Masuk ke RADIUS, dan ke MikroTik lewat API bila router bermode lokal.
+ */
+export async function createManualHotspotUser(data: ManualHotspotUserInput, session: Session | null) {
+  const username = (data.username || '').trim();
+  const password = (data.password || '').trim();
+  if (!/^[A-Za-z0-9._@-]{3,64}$/.test(username)) {
+    throw Object.assign(new Error('Username 3-64 karakter: huruf, angka, titik, garis bawah, @ atau tanda minus'), { code: 'VALIDATION' });
+  }
+  if (password && (password.length < 3 || password.length > 64 || /\s/.test(password))) {
+    throw Object.assign(new Error('Password 3-64 karakter tanpa spasi'), { code: 'VALIDATION' });
+  }
+
+  const profile = await prisma.hotspotProfile.findUnique({ where: { id: data.profileId } });
+  if (!profile) throw Object.assign(new Error('Profile not found'), { code: 'NOT_FOUND' });
+  if (data.routerId && !(await prisma.router.findUnique({ where: { id: data.routerId }, select: { id: true } }))) {
+    throw Object.assign(new Error('Router not found'), { code: 'NOT_FOUND' });
+  }
+  if (data.agentId && !(await prisma.agent.findUnique({ where: { id: data.agentId }, select: { id: true } }))) {
+    throw Object.assign(new Error('Agent not found'), { code: 'NOT_FOUND' });
+  }
+
+  const taken =
+    (await prisma.hotspotVoucher.findUnique({ where: { code: username }, select: { id: true } })) ||
+    (await prisma.radcheck.findFirst({ where: { username }, select: { id: true } })) ||
+    (await prisma.pppoeUser.findFirst({ where: { username }, select: { id: true } }));
+  if (taken) throw Object.assign(new Error(`Username "${username}" sudah dipakai`), { code: 'VALIDATION' });
+
+  const separate = password && password !== username;
+  const voucher = await prisma.hotspotVoucher.create({
+    data: {
+      id: crypto.randomUUID(),
+      code: username,
+      password: separate ? password : null,
+      profileId: data.profileId,
+      routerId: data.routerId || null,
+      agentId: data.agentId || null,
+      voucherType: separate ? 'different' : 'same',
+      codeType: 'manual',
+      batchCode: `MANUAL-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`,
+      status: 'WAITING',
+    },
+  });
+
+  let radiusSynced = true;
+  try {
+    await syncVoucherToRadius(voucher.id);
+  } catch (error) {
+    radiusSynced = false;
+    console.error(`RADIUS sync error for manual hotspot user ${username}:`, error);
+  }
+
+  let routerSynced: boolean | null = null; // null = tidak ada router lokal yang perlu disinkron
+  try {
+    const result = await syncVoucherToAssignedRouter(voucher.id);
+    routerSynced = result.total === 0 ? null : result.failed === 0;
+  } catch (error) {
+    routerSynced = false;
+    console.error(`MikroTik sync error for manual hotspot user ${username}:`, error);
+  }
+
+  try {
+    await logActivity({
+      userId: (session?.user as never as { id: string })?.id,
+      username: (session?.user as never as { username: string })?.username || 'Admin',
+      userRole: (session?.user as never as { role: string })?.role,
+      action: 'CREATE_MANUAL_HOTSPOT_USER',
+      description: `Menambah user hotspot manual ${username} (${profile.name})`,
+      module: 'hotspot',
+      status: radiusSynced ? 'success' : 'warning',
+      metadata: { voucherId: voucher.id, profileId: data.profileId, routerId: data.routerId || null },
+    });
+  } catch (logError) {
+    console.error('Activity log error:', logError);
+  }
+
+  return { id: voucher.id, username, radiusSynced, routerSynced };
 }
 
 // ─── Delete ───────────────────────────────────────────────────────────────────

@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Pagination } from "@/components/Pagination"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
-import { Plus, Loader2, Trash2, Ticket, Printer, Check, Download, Upload, FileSpreadsheet, MessageCircle, Wifi, Pencil, Search, X } from "lucide-react"
+import { Plus, Loader2, Trash2, Ticket, Printer, Check, Download, Upload, FileSpreadsheet, MessageCircle, Wifi, Pencil, Search, X, UserPlus } from "lucide-react"
 import { renderVoucherTemplate, getPrintableHtml } from '@/lib/utils/templateRenderer'
 import { Switch } from "@/components/ui/switch"
 import { useTranslation } from '@/hooks/useTranslation'
@@ -92,6 +92,9 @@ export default function HotspotVoucherPage() {
   const [editMode, setEditMode] = useState<'single' | 'batch'>('single')
   const [editForm, setEditForm] = useState({ profileId: '', routerId: '', agentId: '', clearAgent: false, clearRouter: false })
   const [editSaving, setEditSaving] = useState(false)
+  const [isManualDialogOpen, setIsManualDialogOpen] = useState(false)
+  const [manualForm, setManualForm] = useState({ username: '', password: '', profileId: '', routerId: '' })
+  const [manualSaving, setManualSaving] = useState(false)
   const [isImportDialogOpen, setIsImportDialogOpen] = useState(false)
   const [importFile, setImportFile] = useState<File | null>(null)
   const [importProfileId, setImportProfileId] = useState('')
@@ -292,6 +295,31 @@ export default function HotspotVoucherPage() {
       if (totalGenerated > 0) queryClient.invalidateQueries({ queryKey: ['/api/hotspot/voucher'] });
     } finally {
       setGenerating(false);
+    }
+  }
+
+  const handleManualCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setManualSaving(true);
+    try {
+      const data = await apiAdmin<{ message: string; routerSynced: boolean | null; radiusSynced: boolean }>('/api/hotspot/voucher/manual', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: manualForm.username,
+          password: manualForm.password,
+          profileId: manualForm.profileId,
+          routerId: manualForm.routerId && manualForm.routerId !== 'none' ? manualForm.routerId : undefined,
+        }),
+      });
+      setIsManualDialogOpen(false);
+      setManualForm({ username: '', password: '', profileId: '', routerId: '' });
+      queryClient.invalidateQueries({ queryKey: ['/api/hotspot/voucher'] });
+      if (data.radiusSynced && data.routerSynced !== false) await showSuccess(data.message);
+      else await showError(data.message);
+    } catch (err: unknown) {
+      await showError((err instanceof Error ? err.message : String(err)) || t('common.failed'));
+    } finally {
+      setManualSaving(false);
     }
   }
 
@@ -681,6 +709,7 @@ export default function HotspotVoucherPage() {
           <Button variant="outline" size="sm" onClick={handleExportPDFList} className="h-7 text-[11px] px-2 border-destructive text-destructive hover:bg-destructive/10"><Download className="h-3 w-3 mr-1" />PDF</Button>
           <Button variant="outline" size="sm" onClick={handleExportVoucherCards} className="h-7 text-[11px] px-2 border-primary text-primary hover:bg-primary/10"><Printer className="h-3 w-3 mr-1" />Cards</Button>
           <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)} className="h-7 text-[11px] px-2"><Upload className="h-3 w-3 mr-1" />{t('common.import')}</Button>
+          <Button variant="outline" size="sm" onClick={() => setIsManualDialogOpen(true)} className="h-7 text-[11px] px-2"><UserPlus className="h-3 w-3 mr-1" />Tambah User</Button>
           <Dialog open={isGenerateDialogOpen} onOpenChange={setIsGenerateDialogOpen} modal={false}>
             <DialogTrigger asChild><Button size="sm" className="h-7 text-[11px] px-2"><Plus className="h-3 w-3 mr-1" />{t('hotspot.generateVoucher')}</Button></DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -1186,6 +1215,20 @@ export default function HotspotVoucherPage() {
           <div><Label className="text-[11px]">{t('nav.template')}</Label><Select value={selectedTemplate} onValueChange={setSelectedTemplate}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{templates.map(t => <SelectItem key={t.id} value={t.id}>{t.name} {t.isDefault && '(Default)'}</SelectItem>)}</SelectContent></Select></div>
           {templates.length === 0 && <p className="text-xs text-warning">{t('common.noData')}</p>}
           <DialogFooter className="gap-2"><Button variant="outline" size="sm" onClick={() => setIsPrintDialogOpen(false)} className="h-7 text-xs">{t('common.cancel')}</Button><Button size="sm" onClick={handlePrint} disabled={!selectedTemplate} className="h-7 text-xs"><Printer className="h-3 w-3 mr-1" />{t('common.print')}</Button></DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Tambah User Manual */}
+      <Dialog open={isManualDialogOpen} onOpenChange={setIsManualDialogOpen} modal={false}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader><DialogTitle className="text-sm">Tambah User Hotspot</DialogTitle><DialogDescription className="text-xs">Buat satu user dengan username dan password sendiri. Otomatis masuk ke RADIUS, dan ke MikroTik bila router memakai mode lokal.</DialogDescription></DialogHeader>
+          <form onSubmit={handleManualCreate} className="space-y-3">
+            <div><Label className="text-[11px]">Username *</Label><Input value={manualForm.username} onChange={(e) => setManualForm({ ...manualForm, username: e.target.value })} className="h-8 text-xs" autoComplete="off" required /></div>
+            <div><Label className="text-[11px]">Password</Label><Input value={manualForm.password} onChange={(e) => setManualForm({ ...manualForm, password: e.target.value })} className="h-8 text-xs" autoComplete="off" placeholder="Kosongkan bila sama dengan username" /></div>
+            <div><Label className="text-[11px]">{t('hotspot.profile')} *</Label><Select value={manualForm.profileId} onValueChange={(v) => setManualForm({ ...manualForm, profileId: v })}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{profiles.map(p => <SelectItem key={p.id} value={p.id}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}</SelectContent></Select></div>
+            <div><Label className="text-[11px]">Router</Label><Select value={manualForm.routerId || 'none'} onValueChange={(v) => setManualForm({ ...manualForm, routerId: v })}><SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Semua router</SelectItem>{routers.map(r => <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>)}</SelectContent></Select></div>
+            <DialogFooter className="gap-2"><Button type="button" variant="outline" size="sm" onClick={() => setIsManualDialogOpen(false)} className="h-7 text-xs">{t('common.cancel')}</Button><Button type="submit" size="sm" disabled={manualSaving || !manualForm.username || !manualForm.profileId} className="h-7 text-xs">{manualSaving ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" />{t('common.loading')}</> : t('common.save')}</Button></DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
 
