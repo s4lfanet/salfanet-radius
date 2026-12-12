@@ -2,6 +2,7 @@ import 'server-only';
 import { prisma } from '@/server/db/client';
 import { listPppActiveStrict } from '@/server/services/mikrotik/active-sessions.service';
 import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
+import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
 
 /** Router dianggap mati setelah gagal dihubungi sebanyak ini berturut-turut (menyaring gangguan sesaat). */
 const ROUTER_FAILS_TO_ALERT = 2;
@@ -12,6 +13,12 @@ const PPPOE_LOOKBACK_MS = 90 * 60 * 1000;
 /** Pemutusan oleh sistem atau admin sendiri bukan gangguan. */
 const SYSTEM_CAUSES = new Set(['Admin-Reset', 'Admin-Reboot', 'NAS-Reboot']);
 const MAX_NAMES = 3;
+const MAX_TELEGRAM_LINES = 40;
+
+function tgList(lines: string[]): string {
+  const shown = lines.slice(0, MAX_TELEGRAM_LINES).join('\n');
+  return lines.length > MAX_TELEGRAM_LINES ? `${shown}\n… dan ${lines.length - MAX_TELEGRAM_LINES} lainnya` : shown;
+}
 
 function summary(names: string[]): string {
   return `${names.slice(0, MAX_NAMES).join(', ')}${names.length > MAX_NAMES ? ` dan ${names.length - MAX_NAMES} lainnya` : ''}`;
@@ -75,9 +82,11 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
   if (staleRouterStates.length > 0) await prisma.deviceStatusState.deleteMany({ where: { id: { in: staleRouterStates } } });
 
   for (const name of routersWentDown) {
+    await sendHealthTelegram(`🔴 <b>ROUTER OFFLINE</b>\n🖥️ ${esc(name)}\n⚠️ Tidak bisa dihubungi dari server (gagal ${ROUTER_FAILS_TO_ALERT}x berturut-turut).`);
     await notifyAdmins({ type: 'router_offline', title: 'Router Offline', message: `${name} tidak bisa dihubungi dari server.`, link: '/admin/network/routers' });
   }
   if (routersRecovered.length > 0) {
+    await sendHealthTelegram(`🟢 <b>ROUTER ONLINE KEMBALI</b>\n${tgList(routersRecovered.map((r) => `🖥️ ${esc(r)}`))}`);
     await notifyAdmins({ type: 'router_online', title: routersRecovered.length === 1 ? 'Router Online Kembali' : `${routersRecovered.length} Router Online Kembali`, message: summary(routersRecovered), link: '/admin/network/routers' });
   }
 
@@ -103,6 +112,7 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
     : new Set<string>();
 
   const wentDown: string[] = [];
+  const wentDownLines: string[] = [];
   for (const u of candidateUsers) {
     const stop = lastStop.get(u.username)!;
     if (openNow.has(u.username)) continue;
@@ -110,9 +120,11 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
     if (SYSTEM_CAUSES.has(stop.acctterminatecause)) continue;
     await prisma.deviceStatusState.create({ data: { kind: 'pppoe', refId: u.username, name: u.name, downSince: stop.acctstoptime ?? new Date(), notifiedAt: new Date() } }).catch(() => {});
     wentDown.push(u.name || u.username);
+    wentDownLines.push(`👤 ${esc(u.name)} (${esc(u.username)}) · putus ${esc(stop.acctstoptime ? lamaText(stop.acctstoptime) : '-')} lalu`);
   }
 
   const recovered: string[] = [];
+  const recoveredLines: string[] = [];
   const dropIds: string[] = [];
   if (pppoeStates.size > 0) {
     const names = [...pppoeStates.keys()];
@@ -121,6 +133,7 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
     for (const [username, s] of pppoeStates) {
       if (online.has(username)) {
         recovered.push(`${s.name || username} (putus ${lamaText(s.downSince)})`);
+        recoveredLines.push(`👤 ${esc(s.name)} (${esc(username)}) · putus ${esc(lamaText(s.downSince))}`);
         dropIds.push(s.id);
       } else if (!stillActive.has(username) || now - s.downSince.getTime() > 7 * 24 * 60 * 60 * 1000) {
         dropIds.push(s.id); // diisolir atau dihapus, atau terlalu lama: berhenti dilacak tanpa pemberitahuan
@@ -130,9 +143,11 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
   }
 
   if (wentDown.length > 0) {
+    await sendHealthTelegram(`🔴 <b>PPPoE PUTUS (${wentDown.length})</b>\n${tgList(wentDownLines)}`);
     await notifyAdmins({ type: 'pppoe_offline', title: wentDown.length === 1 ? 'Pelanggan PPPoE Putus' : `${wentDown.length} Pelanggan PPPoE Putus`, message: summary(wentDown), link: '/admin/sessions' });
   }
   if (recovered.length > 0) {
+    await sendHealthTelegram(`🟢 <b>PPPoE TERSAMBUNG LAGI (${recovered.length})</b>\n${tgList(recoveredLines)}`);
     await notifyAdmins({ type: 'pppoe_online', title: recovered.length === 1 ? 'Pelanggan PPPoE Tersambung Lagi' : `${recovered.length} Pelanggan PPPoE Tersambung Lagi`, message: summary(recovered), link: '/admin/sessions' });
   }
 

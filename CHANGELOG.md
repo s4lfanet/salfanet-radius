@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (33)
+
+- Pemantauan perangkat kini juga dikirim lewat bot Telegram, seperti notifikasi ONU/ACS yang sudah ada: ke grup yang diatur di Pengaturan Telegram, topik Health bila diisi. Pesan dikirim saat perangkat mati dan saat hidup lagi: Router Offline / Online Kembali, PPPoE Putus / Tersambung Lagi (daftar pelanggan dengan username), OLT Offline / Online Kembali, dan ONU Terpantau Lagi (ACS).
+- Tidak perlu pengaturan baru: memakai Telegram yang sudah aktif. Bila Telegram belum diaktifkan, hanya lonceng dan push FCM yang terkirim.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
 ## 12 Des 2026 (32)
 
 - Audit monitoring: notifikasi admin (lonceng dan push FCM ke APK Admin) kini dikirim saat perangkat mati dan juga saat hidup lagi.

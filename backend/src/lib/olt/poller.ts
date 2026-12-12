@@ -567,6 +567,8 @@ async function handleOltReachability(olt: { id: string; name: string; ipAddress:
     if (olt.isOnline) return; // baru gagal sekali, tunggu polling berikutnya
     const created = await createAlertIfNotExists(olt.id, null, 'olt_offline', 'critical', `OLT ${olt.name} (${olt.ipAddress}) offline`);
     if (created) {
+      const { sendHealthTelegram, escapeTelegramHtml } = await import('@/server/services/notifications/telegram.service');
+      await sendHealthTelegram(`🔴 <b>OLT OFFLINE</b>\n🏢 ${escapeTelegramHtml(olt.name)} (${escapeTelegramHtml(olt.ipAddress)})\n⚠️ Tidak bisa dihubungi dari server.`);
       await notifyAdmins({ type: 'olt_offline', title: 'OLT Offline', message: `${olt.name} (${olt.ipAddress}) tidak bisa dihubungi.`, link: '/admin/olt/alerts' });
     }
     return;
@@ -574,5 +576,7 @@ async function handleOltReachability(olt: { id: string; name: string; ipAddress:
   const open = await prisma.oltAlert.findMany({ where: { oltId: olt.id, onuId: null, alertType: 'olt_offline', isResolved: false }, select: { id: true } });
   if (open.length === 0) return;
   await prisma.oltAlert.updateMany({ where: { id: { in: open.map((a) => a.id) } }, data: { isResolved: true, resolvedAt: new Date(), resolvedBy: 'olt-poller' } });
+  const { sendHealthTelegram, escapeTelegramHtml } = await import('@/server/services/notifications/telegram.service');
+  await sendHealthTelegram(`🟢 <b>OLT ONLINE KEMBALI</b>\n🏢 ${escapeTelegramHtml(olt.name)} (${escapeTelegramHtml(olt.ipAddress)})`);
   await notifyAdmins({ type: 'olt_online', title: 'OLT Online Kembali', message: `${olt.name} (${olt.ipAddress}) sudah bisa dihubungi lagi.`, link: '/admin/olt/alerts' });
 }
