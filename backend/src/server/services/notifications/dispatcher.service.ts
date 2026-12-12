@@ -270,14 +270,14 @@ export const NotificationService = {
         type: 'session_disconnect',
         title: 'Session Terputus',
         message: `${data.count} session telah diputus${data.reason ? ` - ${data.reason}` : ''}`,
-        link: '/admin/session',
+        link: '/admin/sessions',
       });
     } else {
       return await this.create({
         type: 'session_disconnect',
         title: 'Session Terputus',
         message: `Session ${data.username} telah diputus${data.reason ? ` - ${data.reason}` : ''}`,
-        link: '/admin/session',
+        link: '/admin/sessions',
       });
     }
   },
@@ -359,7 +359,7 @@ export const NotificationService = {
         type: 'bulk_disconnect',
         title: 'Session Terputus Massal',
         message: `${count} session expired telah diputus secara otomatis`,
-        link: '/admin/session',
+        link: '/admin/sessions',
       });
     }
     return null;

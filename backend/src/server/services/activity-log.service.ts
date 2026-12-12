@@ -88,7 +88,7 @@ export async function logActivity(params: LogActivityParams) {
             type: 'system_alert',
             title: 'Peringatan Sistem',
             message: description,
-            link: '/admin/settings/system',
+            link: '/admin/logs/activity',
             createdAt: nowWIB(),
           },
         });

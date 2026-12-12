@@ -59,6 +59,10 @@ const nextConfig: NextConfig = {
       { source: '/collector/:path*', destination: '/kolektor/:path*', permanent: true },
       { source: '/customer/:path*', destination: '/pelanggan/:path*', permanent: true },
       { source: '/agent/:path*', destination: '/agen/:path*', permanent: true },
+      // Tautan notifikasi lama yang tersimpan di database dan menuju halaman yang tidak ada.
+      { source: '/admin/genieacs', destination: '/admin/genieacs/devices', permanent: false },
+      { source: '/admin/session', destination: '/admin/sessions', permanent: false },
+      { source: '/admin/settings/system', destination: '/admin/logs/activity', permanent: false },
     ];
   },
 
