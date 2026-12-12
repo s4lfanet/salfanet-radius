@@ -164,13 +164,14 @@ async function createAcsAlert(
   return { created: true, alert };
 }
 
-async function resolveAcsAlert(alertType: 'low_signal' | 'onu_offline', serialNumber: string) {
+async function resolveAcsAlert(alertType: 'low_signal' | 'onu_offline', serialNumber: string): Promise<boolean> {
   const existing = await findUnresolvedAlert(alertType, serialNumber);
-  if (!existing) return;
+  if (!existing) return false;
   await prisma.oltAlert.update({
     where: { id: existing.id },
     data: { isResolved: true, resolvedAt: new Date(), resolvedBy: 'acs-alert-cron' },
   });
+  return true;
 }
 
 /**
@@ -199,6 +200,7 @@ export async function runAcsAlert(): Promise<{
   // One admin-app notice per kind per run, so a mass outage is one push, not hundreds.
   const newOffline: string[] = [];
   const newLowSignal: string[] = [];
+  const backOnline: string[] = [];
 
   for (const device of devices) {
     // Skip probe/discovery pseudo-devices
@@ -235,7 +237,7 @@ export async function runAcsAlert(): Promise<{
     }
 
     // Recovered from offline
-    await resolveAcsAlert('onu_offline', d.serialNumber);
+    if (await resolveAcsAlert('onu_offline', d.serialNumber)) backOnline.push(d.pppUsername || d.serialNumber);
 
     // RX degradation (only while online)
     if (d.rxPower !== null && d.rxPower <= RX_WARN) {
@@ -272,6 +274,9 @@ export async function runAcsAlert(): Promise<{
   const summary = (names: string[]) => `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` dan ${names.length - 3} lainnya` : ''}`;
   if (newOffline.length > 0) {
     await notifyAdmins({ type: 'onu_offline', title: `${newOffline.length} ONU Tidak Terpantau`, message: summary(newOffline), link: '/admin/genieacs' });
+  }
+  if (backOnline.length > 0) {
+    await notifyAdmins({ type: 'onu_online', title: `${backOnline.length} ONU Terpantau Lagi`, message: summary(backOnline), link: '/admin/genieacs' });
   }
   if (newLowSignal.length > 0) {
     await notifyAdmins({ type: 'onu_low_signal', title: `Redaman ONU Tinggi (${newLowSignal.length})`, message: summary(newLowSignal), link: '/admin/genieacs' });

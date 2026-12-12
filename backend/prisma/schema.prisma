@@ -3635,3 +3635,20 @@ model networkRoutePath {
   @@index([toId])
   @@map("network_route_paths")
 }
+
+// Status terakhir perangkat/pelanggan yang sudah diberitahukan ke admin (router offline, PPPoE putus),
+// supaya notifikasi hanya dikirim saat berubah (mati dan hidup lagi), tidak berulang tiap siklus.
+model deviceStatusState {
+  id         String    @id @default(cuid())
+  kind       String    @db.VarChar(16) // router | pppoe
+  refId      String    @db.VarChar(64)
+  name       String?   @db.VarChar(128)
+  failCount  Int       @default(0)
+  downSince  DateTime  @default(now())
+  notifiedAt DateTime?
+  updatedAt  DateTime  @updatedAt
+
+  @@unique([kind, refId])
+  @@index([kind])
+  @@map("device_status_states")
+}
