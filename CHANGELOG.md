@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (38)
+
+- Notifikasi ONU dari ACS (Tidak Terpantau, Terpantau Lagi, Redaman Tinggi) kini menyebut pelanggannya: "Nama (username PPPoE)", bukan hanya nomor seri. Bila ACS tidak melaporkan username (umum pada ONU yang mati), pelanggan dicari lewat nomor seri ONU di data OLT. Pesan Telegram juga memuat baris Nama dan PPPoE. Bila nomor seri belum tertaut ke pelanggan, tampil "SN <nomor seri>".
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 12 Des 2026 (37)
 
 - Halaman Voucher Hotspot punya tombol "Tambah User" untuk membuat satu user hotspot dengan username dan password sendiri, tanpa generate voucher. User otomatis masuk ke RADIUS, dan ke MikroTik lewat API bila router bermode lokal. Username yang sudah dipakai (voucher, RADIUS, atau PPPoE) ditolak.

@@ -105,13 +105,35 @@ function summarize(device: GenieDevice): DeviceSummary {
   };
 }
 
-async function resolveCustomerName(pppUsername: string | null): Promise<string | null> {
-  if (!pppUsername) return null;
-  const user = await prisma.pppoeUser.findFirst({
-    where: { username: { equals: pppUsername } },
-    select: { name: true },
-  });
-  return user?.name ?? null;
+interface CustomerInfo { name: string | null; username: string | null; label: string }
+
+/**
+ * Siapa pelanggan di balik perangkat ini. Username PPPoE dari ACS dipakai bila ada; bila ACS tidak
+ * melaporkannya (sering terjadi pada ONU yang mati), dicari lewat nomor seri ONU di data OLT.
+ */
+async function resolveCustomer(pppUsername: string | null, serialNumber: string): Promise<CustomerInfo> {
+  let name: string | null = null;
+  let username: string | null = pppUsername;
+  try {
+    if (pppUsername) {
+      const user = await prisma.pppoeUser.findFirst({ where: { username: { equals: pppUsername } }, select: { name: true } });
+      name = user?.name ?? null;
+    } else {
+      const serial = serialNumber.replace(/[^A-Za-z0-9]/g, '');
+      const onu = serial
+        ? await prisma.oltOnuStatus.findFirst({
+            where: { serialNumber: { in: [serialNumber, serial, serial.toUpperCase()] }, customerId: { not: null } },
+            select: { customer: { select: { name: true, username: true } } },
+          })
+        : null;
+      name = onu?.customer?.name ?? null;
+      username = onu?.customer?.username ?? null;
+    }
+  } catch {
+    // tanpa data pelanggan, pesan tetap memuat nomor seri
+  }
+  const label = name && username ? `${name} (${username})` : name || username || `SN ${serialNumber}`;
+  return { name, username, label };
 }
 
 interface TelegramTarget {
@@ -221,12 +243,13 @@ export async function runAcsAlert(): Promise<{
       );
       if (created) {
         newAlerts++;
-        newOffline.push(d.pppUsername || d.serialNumber);
+        const who = await resolveCustomer(d.pppUsername, d.serialNumber);
+        newOffline.push(who.label);
         if (target) {
-          const name = await resolveCustomerName(d.pppUsername);
           const msg = [
             '🔴 <b>ONU TIDAK TERPANTAU (ACS)</b>',
-            `👤 ${esc(name || d.pppUsername || d.serialNumber)}`,
+            `👤 ${esc(who.name || '-')}`,
+            `🔑 PPPoE: ${esc(who.username || '-')}`,
             `📡 SN: ${esc(d.serialNumber)} · ${esc(d.manufacturer)} ${esc(d.productClass)}`,
             `⚠️ Tidak Inform ke ACS &gt; 15 menit — kemungkinan mati/putus.`,
           ].join('\n');
@@ -238,12 +261,13 @@ export async function runAcsAlert(): Promise<{
 
     // Recovered from offline
     if (await resolveAcsAlert('onu_offline', d.serialNumber)) {
-      backOnline.push(d.pppUsername || d.serialNumber);
+      const who = await resolveCustomer(d.pppUsername, d.serialNumber);
+      backOnline.push(who.label);
       if (target) {
-        const name = await resolveCustomerName(d.pppUsername);
         const msg = [
           '🟢 <b>ONU TERPANTAU LAGI (ACS)</b>',
-          `👤 ${esc(name || d.pppUsername || d.serialNumber)}`,
+          `👤 ${esc(who.name || '-')}`,
+          `🔑 PPPoE: ${esc(who.username || '-')}`,
           `📡 SN: ${esc(d.serialNumber)} · ${esc(d.manufacturer)} ${esc(d.productClass)}`,
         ].join('\n');
         await sendTelegramMessage({ botToken: target.botToken, chatId: target.chatId, topicId: target.topicId }, msg).catch(() => {});
@@ -262,13 +286,14 @@ export async function runAcsAlert(): Promise<{
       );
       if (created) {
         newAlerts++;
-        newLowSignal.push(d.pppUsername || d.serialNumber);
+        const who = await resolveCustomer(d.pppUsername, d.serialNumber);
+        newLowSignal.push(who.label);
         if (target) {
-          const name = await resolveCustomerName(d.pppUsername);
           const tingkat = severity === 'critical' ? '🚨 KRITIS' : '⚠️ MEMBURUK';
           const msg = [
             `${tingkat} — <b>REDAMAN ONU TINGGI</b>`,
-            `👤 ${esc(name || d.pppUsername || d.serialNumber)}`,
+            `👤 ${esc(who.name || '-')}`,
+            `🔑 PPPoE: ${esc(who.username || '-')}`,
             `📡 SN: ${esc(d.serialNumber)} · ${esc(d.manufacturer)} ${esc(d.productClass)}`,
             `⬇️ RX Power: <b>${d.rxPower} dBm</b> (ambang ${RX_WARN} dBm)`,
           ].join('\n');
