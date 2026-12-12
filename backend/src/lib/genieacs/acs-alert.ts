@@ -237,7 +237,18 @@ export async function runAcsAlert(): Promise<{
     }
 
     // Recovered from offline
-    if (await resolveAcsAlert('onu_offline', d.serialNumber)) backOnline.push(d.pppUsername || d.serialNumber);
+    if (await resolveAcsAlert('onu_offline', d.serialNumber)) {
+      backOnline.push(d.pppUsername || d.serialNumber);
+      if (target) {
+        const name = await resolveCustomerName(d.pppUsername);
+        const msg = [
+          '🟢 <b>ONU TERPANTAU LAGI (ACS)</b>',
+          `👤 ${esc(name || d.pppUsername || d.serialNumber)}`,
+          `📡 SN: ${esc(d.serialNumber)} · ${esc(d.manufacturer)} ${esc(d.productClass)}`,
+        ].join('\n');
+        await sendTelegramMessage({ botToken: target.botToken, chatId: target.chatId, topicId: target.topicId }, msg).catch(() => {});
+      }
+    }
 
     // RX degradation (only while online)
     if (d.rxPower !== null && d.rxPower <= RX_WARN) {

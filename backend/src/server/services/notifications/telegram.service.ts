@@ -290,3 +290,24 @@ export async function sendBackupToTelegram(
   
   return result;
 }
+
+/** Escape teks untuk parse_mode HTML Telegram. */
+export function escapeTelegramHtml(s: string | null | undefined): string {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/**
+ * Kirim pesan pemantauan (perangkat mati/hidup) ke grup Telegram yang diatur di Pengaturan Telegram,
+ * ke topik Health bila ada. Diam bila Telegram belum diaktifkan; tidak pernah melempar error.
+ */
+export async function sendHealthTelegram(text: string): Promise<void> {
+  try {
+    const { prisma } = await import('@/server/db/client');
+    const cfg = await prisma.telegramBackupSettings.findFirst();
+    if (!cfg || !cfg.enabled || !cfg.botToken || !cfg.chatId) return;
+    const result = await sendTelegramMessage({ botToken: cfg.botToken, chatId: cfg.chatId, topicId: cfg.healthTopicId ?? undefined }, text.slice(0, 4000));
+    if (!result.success) console.error('[Telegram] Pesan pemantauan gagal:', result.error);
+  } catch (error) {
+    console.error('[Telegram] Pesan pemantauan gagal:', error instanceof Error ? error.message : error);
+  }
+}
