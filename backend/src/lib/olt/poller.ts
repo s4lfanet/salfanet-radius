@@ -203,6 +203,7 @@ export async function pollOLTWithOptions(
 
     // Run alert checks
     const onus = await prisma.oltOnuStatus.findMany({ where: { oltId } });
+    await handleOltReachability(olt, isOnline);
     await checkAlerts(olt, onus, temperature, cpuUsage, memoryUsage);
 
     await prisma.oltMonitoringLog.create({
@@ -224,6 +225,7 @@ export async function pollOLTWithOptions(
       where: { id: oltId },
       data: { isOnline: false, lastPollAt: now, updatedAt: now },
     }).catch(() => {});
+    await handleOltReachability(olt, false).catch((e) => console.error('[OLT Poller] reachability notice failed:', e?.message || e));
 
     await prisma.oltMonitoringLog.create({
       data: {
@@ -425,11 +427,6 @@ async function checkAlerts(
 ): Promise<void> {
   const oltId = olt.id;
 
-  // Alert: OLT offline
-  if (!olt.isOnline) {
-    await createAlertIfNotExists(oltId, null, 'olt_offline', 'critical', `OLT ${olt.name} (${olt.ipAddress}) is offline`);
-  }
-
   // Alert: High temperature
   if (temperature !== null && temperature > 65) {
     await createAlertIfNotExists(oltId, null, 'olt_high_temp', 'warning', `OLT ${olt.name} temperature is ${temperature}°C`);
@@ -527,7 +524,7 @@ async function createAlertIfNotExists(
   alertType: string,
   severity: string,
   message: string
-): Promise<void> {
+): Promise<boolean> {
   const existing = await prisma.oltAlert.findFirst({
     where: {
       oltId,
@@ -554,5 +551,28 @@ async function createAlertIfNotExists(
       const { notifyOnuAreaTechnicians } = await import('@/server/services/network/incident.service');
       await notifyOnuAreaTechnicians(onuId, 'Sinyal ONU lemah', message);
     }
+    return true;
   }
+  return false;
+}
+
+/**
+ * OLT mati dan hidup lagi. Notifikasi ke admin (lonceng dan push FCM) hanya saat status berubah:
+ * alert dibuat setelah dua polling gagal berturut-turut (menyaring gangguan sesaat) dan ditutup
+ * otomatis saat OLT terjangkau lagi, dengan pemberitahuan pulih.
+ */
+async function handleOltReachability(olt: { id: string; name: string; ipAddress: string; isOnline: boolean }, isOnlineNow: boolean): Promise<void> {
+  const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+  if (!isOnlineNow) {
+    if (olt.isOnline) return; // baru gagal sekali, tunggu polling berikutnya
+    const created = await createAlertIfNotExists(olt.id, null, 'olt_offline', 'critical', `OLT ${olt.name} (${olt.ipAddress}) offline`);
+    if (created) {
+      await notifyAdmins({ type: 'olt_offline', title: 'OLT Offline', message: `${olt.name} (${olt.ipAddress}) tidak bisa dihubungi.`, link: '/admin/olt/alerts' });
+    }
+    return;
+  }
+  const open = await prisma.oltAlert.findMany({ where: { oltId: olt.id, onuId: null, alertType: 'olt_offline', isResolved: false }, select: { id: true } });
+  if (open.length === 0) return;
+  await prisma.oltAlert.updateMany({ where: { id: { in: open.map((a) => a.id) } }, data: { isResolved: true, resolvedAt: new Date(), resolvedBy: 'olt-poller' } });
+  await notifyAdmins({ type: 'olt_online', title: 'OLT Online Kembali', message: `${olt.name} (${olt.ipAddress}) sudah bisa dihubungi lagi.`, link: '/admin/olt/alerts' });
 }

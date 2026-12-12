@@ -249,6 +249,11 @@ export async function POST(request: NextRequest) {
           result = { success: true, ...(await runOutageCorrelation()), ...(await runIncidentEscalation()) }
           break
         }
+        case 'connectivity_monitor': {
+          const { runConnectivityMonitor } = await import('@/server/services/network/connectivity-monitor.service')
+          result = { success: true, ...(await runConnectivityMonitor()) }
+          break
+        }
         case 'rx_anomaly': {
           const { runRxAnomalyCheck } = await import('@/server/services/network/rx-anomaly.service')
           result = { success: true, ...(await runRxAnomalyCheck()) }

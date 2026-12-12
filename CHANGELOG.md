@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (32)
+
+- Audit monitoring: notifikasi admin (lonceng dan push FCM ke APK Admin) kini dikirim saat perangkat mati dan juga saat hidup lagi.
+- Baru: pemantau Router MikroTik dan PPPoE (cron "Monitor Router dan PPPoE", tiap 3 menit). Router yang gagal dihubungi 2 kali berturut-turut memicu "Router Offline" dan "Router Online Kembali" saat pulih. Pelanggan PPPoE aktif yang sesinya berhenti lebih dari 6 menit dan belum tersambung lagi memicu "Pelanggan PPPoE Putus", lalu "Tersambung Lagi". Digabung satu notifikasi per siklus agar tidak membanjiri. Putus karena router mati, isolir, atau reset admin tidak dihitung per pelanggan.
+- OLT: notifikasi "OLT Offline" kini ikut dikirim ke admin (sebelumnya hanya tercatat di halaman alert dan terlambat satu siklus polling), alert ditutup otomatis dan ada "OLT Online Kembali" saat terjangkau lagi.
+- ONU via ACS: ada notifikasi "ONU Terpantau Lagi" saat ONU yang sempat tidak terpantau kembali Inform.
+- Skema database: tabel baru `device_status_states` (hanya tabel, dibuat otomatis oleh updater lewat `prisma db push`).
+
 ## 12 Des 2026 (31)
 
 - Pratinjau link invoice elektronik (/pay/...) di WhatsApp tidak lagi memakai deskripsi umum sistem ("Billing & RADIUS management system for ISP/RTRW.NET"). Kartu pratinjau kini berjudul "Invoice elektronik <nama perusahaan>" dan halaman ini tidak diindeks mesin pencari.
