@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { useTranslation } from '@/hooks/useTranslation';
-import { Server, Plus, Trash2, Edit, MapPin, Map as MapIcon, CheckCircle, XCircle, Copy, Loader2, Shield, Radio, Wifi, Activity, RefreshCw, X, ChevronDown, ChevronUp, Info, ArrowRightCircle, RefreshCcw } from 'lucide-react';
+import { Server, Plus, Trash2, Edit, MapPin, Map as MapIcon, CheckCircle, XCircle, Copy, Loader2, Shield, Radio, Wifi, Activity, RefreshCw, X, ChevronDown, ChevronUp, Info, ArrowRightCircle, RefreshCcw, BellRing } from 'lucide-react';
 import { PageHeader, ActionButton, StatCard } from '@/components/ao';
 import { apiAdmin } from '@/lib/api';
 import { pppoeApi } from '@/lib/api/pppoe';
@@ -130,6 +130,7 @@ export default function RouterPage() {
   const [settingUpRadius, setSettingUpRadius] = useState<string | null>(null)
   const [migratingRouter, setMigratingRouter] = useState<string | null>(null)
   const [syncingRadius, setSyncingRadius] = useState<string | null>(null)
+  const [monitorBusy, setMonitorBusy] = useState<string | null>(null)
   const [showScriptModal, setShowScriptModal] = useState(false)
   const [showTutorial, setShowTutorial] = useState(true)
   const [scriptModalData, setScriptModalData] = useState<{ script: string; scriptRos6?: string; scriptRos7?: string; config: ScriptConfig } | null>(null)
@@ -414,6 +415,41 @@ export default function RouterPage() {
     }
   };
 
+  const handlePppoeMonitor = async (routerId: string, routerName: string) => {
+    setMonitorBusy(routerId);
+    try {
+      const url = `/api/network/routers/${routerId}/pppoe-monitor`;
+      const status = await apiAdmin<{ profiles: number; installed: number }>(url);
+      const aktif = status.installed > 0;
+      const confirmed = await showConfirm(
+        aktif ? `Pemantau PPPoE sudah terpasang di ${status.installed} dari ${status.profiles} profil. Pasang ulang?` : `Pasang pemantau PPPoE di router "${routerName}"?`,
+        'Pemantau PPPoE',
+        'Skrip on-up dan on-down ditambahkan ke semua profil PPPoE, di belakang skrip yang sudah ada (tidak ditimpa). Saat pelanggan putus atau tersambung lagi, notifikasi langsung dikirim ke aplikasi admin, Telegram, dan WhatsApp admin.'
+      );
+      if (!confirmed) return;
+      const result = await apiAdmin<{ profiles: number; installed: number }>(url, { method: 'POST' });
+      await showSuccess(`Terpasang di ${result.installed} dari ${result.profiles} profil PPPoE`);
+    } catch (error: unknown) {
+      showError((error instanceof Error ? error.message : String(error)) || 'Gagal memasang pemantau PPPoE');
+    } finally {
+      setMonitorBusy(null);
+    }
+  };
+
+  const handleRemovePppoeMonitor = async (routerId: string, routerName: string) => {
+    const confirmed = await showConfirm(`Lepas pemantau PPPoE dari router "${routerName}"?`, 'Lepas pemantau', 'Hanya blok skrip milik sistem ini yang dihapus; skrip lain di profil tidak diubah.');
+    if (!confirmed) return;
+    setMonitorBusy(routerId);
+    try {
+      await apiAdmin(`/api/network/routers/${routerId}/pppoe-monitor`, { method: 'DELETE' });
+      await showSuccess('Pemantau PPPoE dilepas');
+    } catch (error: unknown) {
+      showError((error instanceof Error ? error.message : String(error)) || 'Gagal melepas pemantau PPPoE');
+    } finally {
+      setMonitorBusy(null);
+    }
+  };
+
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text)
     showSuccess(t('network.copiedToClipboard').replace('{label}', label))
@@ -656,6 +692,15 @@ export default function RouterPage() {
                             title="Re-sync semua pelanggan ke RADIUS"
                           >
                             {syncingRadius === routerData.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCcw className="w-5 h-5" />}
+                          </button>
+                          <button
+                            onClick={() => handlePppoeMonitor(routerData.id, routerData.name)}
+                            onContextMenu={(e) => { e.preventDefault(); handleRemovePppoeMonitor(routerData.id, routerData.name) }}
+                            disabled={monitorBusy === routerData.id}
+                            className="p-2.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 rounded-xl hover:bg-emerald-500/20 transition disabled:opacity-50"
+                            title="Pasang pemantau PPPoE (notifikasi putus/tersambung). Klik kanan: lepas"
+                          >
+                            {monitorBusy === routerData.id ? <Loader2 className="w-5 h-5 animate-spin" /> : <BellRing className="w-5 h-5" />}
                           </button>
                           <button
                             onClick={() => handleEdit(routerData)}

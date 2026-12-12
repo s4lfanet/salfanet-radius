@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (36)
+
+- Notifikasi PPPoE putus kini aktual: router mengirim kejadian langsung lewat skrip on-up/on-down di profil PPPoE (seperti skrip Telegram biasa), tanpa menunggu pengecekan berkala. Pelanggan yang putus lalu tersambung lagi dalam 90 detik tidak dinotifikasi (reconnect cepat).
+- Notifikasi putus dan tersambung lagi dikirim ke aplikasi admin (lonceng + push FCM), bot Telegram, dan WhatsApp ke nomor admin. Nama pelanggan dan username PPPoE ikut tampil.
+- Halaman Router punya tombol lonceng hijau untuk memasang pemantau di semua profil PPPoE sekali klik (skrip yang sudah ada di profil tidak ditimpa; klik kanan untuk melepas). Beban router dan server kecil: satu permintaan ringan per kejadian.
+- Pengecekan berkala lama tetap berjalan sebagai cadangan bila skrip belum dipasang.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 12 Des 2026 (34)
 
 - Notifikasi yang bila diklik membuka halaman 404 sudah diperbaiki: "ONU Terpantau Lagi", "ONU Tidak Terpantau" dan "Redaman ONU Tinggi" kini membuka Perangkat GenieACS; notifikasi sesi mencurigakan membuka Sesi; "Peringatan Sistem" membuka Log Aktivitas. Notifikasi lama yang sudah tersimpan ikut diarahkan ke halaman yang benar.

@@ -254,6 +254,11 @@ export async function POST(request: NextRequest) {
           result = { success: true, ...(await runConnectivityMonitor()) }
           break
         }
+        case 'pppoe_event_flush': {
+          const { flushPppoeDown } = await import('@/server/services/network/pppoe-event.service')
+          result = { success: true, ...(await flushPppoeDown()) }
+          break
+        }
         case 'rx_anomaly': {
           const { runRxAnomalyCheck } = await import('@/server/services/network/rx-anomaly.service')
           result = { success: true, ...(await runRxAnomalyCheck()) }

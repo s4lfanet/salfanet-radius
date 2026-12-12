@@ -3,6 +3,7 @@ import { prisma } from '@/server/db/client';
 import { listPppActiveStrict } from '@/server/services/mikrotik/active-sessions.service';
 import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
 import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
+import { sendPppoeNotice, type PppoeNoticeItem } from '@/server/services/network/pppoe-event.service';
 
 /** Router dianggap mati setelah gagal dihubungi sebanyak ini berturut-turut (menyaring gangguan sesaat). */
 const ROUTER_FAILS_TO_ALERT = 2;
@@ -111,20 +112,17 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
     ? new Set((await prisma.radacct.findMany({ where: { username: { in: candidateUsers.map((u) => u.username) }, acctstoptime: null }, select: { username: true } })).map((r) => r.username))
     : new Set<string>();
 
-  const wentDown: string[] = [];
-  const wentDownLines: string[] = [];
+  const wentDown: PppoeNoticeItem[] = [];
   for (const u of candidateUsers) {
     const stop = lastStop.get(u.username)!;
     if (openNow.has(u.username)) continue;
     if (unreachableNas.has(stop.nasipaddress)) continue; // router mati: sudah diberitahukan terpisah
     if (SYSTEM_CAUSES.has(stop.acctterminatecause)) continue;
     await prisma.deviceStatusState.create({ data: { kind: 'pppoe', refId: u.username, name: u.name, downSince: stop.acctstoptime ?? new Date(), notifiedAt: new Date() } }).catch(() => {});
-    wentDown.push(u.name || u.username);
-    wentDownLines.push(`👤 ${esc(u.name)} (${esc(u.username)}) · putus ${esc(stop.acctstoptime ? lamaText(stop.acctstoptime) : '-')} lalu`);
+    wentDown.push({ name: u.name, username: u.username, detail: `putus ${stop.acctstoptime ? lamaText(stop.acctstoptime) : '-'} lalu` });
   }
 
-  const recovered: string[] = [];
-  const recoveredLines: string[] = [];
+  const recovered: PppoeNoticeItem[] = [];
   const dropIds: string[] = [];
   if (pppoeStates.size > 0) {
     const names = [...pppoeStates.keys()];
@@ -132,8 +130,8 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
     const stillActive = new Set((await prisma.pppoeUser.findMany({ where: { username: { in: names }, status: 'active' }, select: { username: true } })).map((u) => u.username));
     for (const [username, s] of pppoeStates) {
       if (online.has(username)) {
-        recovered.push(`${s.name || username} (putus ${lamaText(s.downSince)})`);
-        recoveredLines.push(`👤 ${esc(s.name)} (${esc(username)}) · putus ${esc(lamaText(s.downSince))}`);
+        // Putus yang belum sempat diberitahukan (masih masa tunggu) pulih diam-diam.
+        if (s.notifiedAt) recovered.push({ name: s.name, username, detail: `putus ${lamaText(s.downSince)}` });
         dropIds.push(s.id);
       } else if (!stillActive.has(username) || now - s.downSince.getTime() > 7 * 24 * 60 * 60 * 1000) {
         dropIds.push(s.id); // diisolir atau dihapus, atau terlalu lama: berhenti dilacak tanpa pemberitahuan
@@ -142,14 +140,8 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
     if (dropIds.length > 0) await prisma.deviceStatusState.deleteMany({ where: { id: { in: dropIds } } });
   }
 
-  if (wentDown.length > 0) {
-    await sendHealthTelegram(`🔴 <b>PPPoE PUTUS (${wentDown.length})</b>\n${tgList(wentDownLines)}`);
-    await notifyAdmins({ type: 'pppoe_offline', title: wentDown.length === 1 ? 'Pelanggan PPPoE Putus' : `${wentDown.length} Pelanggan PPPoE Putus`, message: summary(wentDown), link: '/admin/sessions' });
-  }
-  if (recovered.length > 0) {
-    await sendHealthTelegram(`🟢 <b>PPPoE TERSAMBUNG LAGI (${recovered.length})</b>\n${tgList(recoveredLines)}`);
-    await notifyAdmins({ type: 'pppoe_online', title: recovered.length === 1 ? 'Pelanggan PPPoE Tersambung Lagi' : `${recovered.length} Pelanggan PPPoE Tersambung Lagi`, message: summary(recovered), link: '/admin/sessions' });
-  }
+  await sendPppoeNotice('down', wentDown);
+  await sendPppoeNotice('up', recovered);
 
   return { routersChecked: routers.length, routersDown: routersWentDown.length, pppoeDown: wentDown.length, pppoeRecovered: recovered.length };
 }
