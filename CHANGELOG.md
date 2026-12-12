@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (39)
+
+- Notifikasi "ONU Tidak Terpantau" dan "ONU Terpantau Lagi" yang muncul berulang untuk ONU yang sebenarnya online sudah diperbaiki. Penyebabnya batas 15 menit tanpa Inform dari ACS dipakai untuk semua ONU, padahal sebagian ONU melapor lebih jarang.
+- Batas kini mengikuti interval Inform tiap ONU (3 kali interval, minimal 15 menit), dan ONU yang sesi PPPoE-nya masih aktif tidak dianggap mati.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 12 Des 2026 (38)
 
 - Notifikasi ONU dari ACS (Tidak Terpantau, Terpantau Lagi, Redaman Tinggi) kini menyebut pelanggannya: "Nama (username PPPoE)", bukan hanya nomor seri. Bila ACS tidak melaporkan username (umum pada ONU yang mati), pelanggan dicari lewat nomor seri ONU di data OLT. Pesan Telegram juga memuat baris Nama dan PPPoE. Bila nomor seri belum tertaut ke pelanggan, tampil "SN <nomor seri>".

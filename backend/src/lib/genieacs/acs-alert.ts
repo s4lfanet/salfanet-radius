@@ -22,7 +22,9 @@ import type { GenieDevice } from './types';
 
 const RX_WARN = -30; // dBm
 const RX_CRIT = -32; // dBm
-const OFFLINE_MS = 15 * 60 * 1000; // 15 minutes without Inform = offline
+const OFFLINE_MIN_MS = 15 * 60 * 1000; // batas bawah: 15 menit tanpa Inform
+const OFFLINE_MAX_MS = 3 * 60 * 60 * 1000;
+const DEFAULT_INFORM_MS = 5 * 60 * 1000; // bila ONU tidak melaporkan interval Inform-nya
 
 function safeString(val: unknown): string | null {
   if (val === null || val === undefined) return null;
@@ -80,6 +82,19 @@ const SERIAL_PATHS = [
   'Device.DeviceInfo.SerialNumber',
 ];
 
+const INFORM_INTERVAL_PATHS = [
+  'InternetGatewayDevice.ManagementServer.PeriodicInformInterval',
+  'Device.ManagementServer.PeriodicInformInterval',
+];
+
+/** Batas "tidak terpantau" mengikuti interval Inform ONU sendiri (3x interval), bukan angka tetap. */
+function offlineThresholdMs(device: GenieDevice): number {
+  const raw = getParam(device, INFORM_INTERVAL_PATHS);
+  const sec = raw !== null ? parseInt(raw, 10) : NaN;
+  const intervalMs = Number.isFinite(sec) && sec > 0 ? sec * 1000 : DEFAULT_INFORM_MS;
+  return Math.min(OFFLINE_MAX_MS, Math.max(OFFLINE_MIN_MS, intervalMs * 3));
+}
+
 interface DeviceSummary {
   id: string;
   serialNumber: string;
@@ -134,6 +149,17 @@ async function resolveCustomer(pppUsername: string | null, serialNumber: string)
   }
   const label = name && username ? `${name} (${username})` : name || username || `SN ${serialNumber}`;
   return { name, username, label };
+}
+
+async function hasOpenPppoeSession(pppUsername: string | null, serialNumber: string): Promise<boolean> {
+  try {
+    const username = pppUsername ?? (await resolveCustomer(null, serialNumber)).username;
+    if (!username) return false;
+    const open = await prisma.radacct.findFirst({ where: { username, acctstoptime: null }, select: { radacctid: true } });
+    return !!open;
+  } catch {
+    return false;
+  }
 }
 
 interface TelegramTarget {
@@ -231,7 +257,10 @@ export async function runAcsAlert(): Promise<{
 
     const d = summarize(device);
     const informAge = d.lastInform ? Date.now() - d.lastInform.getTime() : Infinity;
-    const isOffline = informAge > OFFLINE_MS;
+    let isOffline = informAge > offlineThresholdMs(device);
+
+    // ACS jarang Inform bukan berarti ONU mati: bila sesi PPPoE-nya masih terbuka, ONU online.
+    if (isOffline && (await hasOpenPppoeSession(d.pppUsername, d.serialNumber))) isOffline = false;
 
     if (isOffline) {
       const { created } = await createAcsAlert(
@@ -251,7 +280,7 @@ export async function runAcsAlert(): Promise<{
             `👤 ${esc(who.name || '-')}`,
             `🔑 PPPoE: ${esc(who.username || '-')}`,
             `📡 SN: ${esc(d.serialNumber)} · ${esc(d.manufacturer)} ${esc(d.productClass)}`,
-            `⚠️ Tidak Inform ke ACS &gt; 15 menit — kemungkinan mati/putus.`,
+            `⚠️ Tidak Inform ke ACS melebihi batas dan sesi PPPoE tidak aktif — kemungkinan mati/putus.`,
           ].join('\n');
           await sendTelegramMessage({ botToken: target.botToken, chatId: target.chatId, topicId: target.topicId }, msg).catch(() => {});
         }
