@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (40)
+
+- Notifikasi perangkat naik/turun (PPPoE putus/tersambung, router, OLT, ONU tidak terpantau/terpantau lagi) kini hanya dikirim ke Telegram dan WhatsApp admin. Lonceng dan push FCM ke aplikasi admin untuk kejadian ini dimatikan.
+- Notifikasi redaman ONU tinggi dan insiden jaringan tidak berubah.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 12 Des 2026 (39)
 
 - Notifikasi "ONU Tidak Terpantau" dan "ONU Terpantau Lagi" yang muncul berulang untuk ONU yang sebenarnya online sudah diperbaiki. Penyebabnya batas 15 menit tanpa Inform dari ACS dipakai untuk semua ONU, padahal sebagian ONU melapor lebih jarang.

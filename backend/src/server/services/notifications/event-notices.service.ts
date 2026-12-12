@@ -17,6 +17,16 @@ export async function notifyAdmins(notice: { type: string; title: string; messag
   }
 }
 
+/** WhatsApp ke nomor admin, untuk pemberitahuan naik/turun perangkat (tanpa lonceng dan FCM). */
+export async function whatsappAdmins(message: string): Promise<void> {
+  try {
+    const { notifyAdminsViaWhatsApp } = await import('@/server/services/notifications/whatsapp-templates.service');
+    await notifyAdminsViaWhatsApp(message);
+  } catch (error) {
+    console.error('[EventNotice] WhatsApp admin gagal:', error instanceof Error ? error.message : error);
+  }
+}
+
 /** Web push and FCM to one customer's devices. */
 export async function pushToCustomer(userId: string, title: string, body: string): Promise<void> {
   try {

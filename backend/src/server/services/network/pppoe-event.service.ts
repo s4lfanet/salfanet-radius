@@ -1,12 +1,11 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { prisma } from '@/server/db/client';
-import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
+import { whatsappAdmins } from '@/server/services/notifications/event-notices.service';
 import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
 
 /** Putus yang belum tersambung lagi setelah selama ini baru diberitahukan (menyaring reconnect cepat). */
 export const PPPOE_DOWN_GRACE_MS = 90 * 1000;
-const MAX_NAMES = 3;
 const MAX_TELEGRAM_LINES = 40;
 
 export interface PppoeNoticeItem { name: string | null; username: string; detail?: string }
@@ -37,33 +36,20 @@ function label(i: PppoeNoticeItem): string {
 }
 
 /**
- * Satu pintu untuk pemberitahuan PPPoE putus/tersambung lagi: lonceng dan push FCM ke APK Admin,
- * bot Telegram, dan WhatsApp ke nomor admin (bila nomor admin diisi).
+ * Satu pintu untuk pemberitahuan PPPoE putus/tersambung lagi: bot Telegram dan WhatsApp ke nomor admin.
  */
 export async function sendPppoeNotice(kind: 'down' | 'up', items: PppoeNoticeItem[]): Promise<void> {
   if (items.length === 0) return;
   const down = kind === 'down';
   const n = items.length;
 
-  const names = items.map(label);
-  const shown = names.slice(0, MAX_NAMES).join(', ') + (n > MAX_NAMES ? ` dan ${n - MAX_NAMES} lainnya` : '');
-  const title = down
-    ? (n === 1 ? 'Pelanggan PPPoE Putus' : `${n} Pelanggan PPPoE Putus`)
-    : (n === 1 ? 'Pelanggan PPPoE Tersambung Lagi' : `${n} Pelanggan PPPoE Tersambung Lagi`);
-  await notifyAdmins({ type: down ? 'pppoe_offline' : 'pppoe_online', title, message: shown, link: '/admin/sessions' });
-
   const lines = items.slice(0, MAX_TELEGRAM_LINES);
   const more = n > MAX_TELEGRAM_LINES ? `\n… dan ${n - MAX_TELEGRAM_LINES} lainnya` : '';
   const tgLines = lines.map((i) => `👤 ${esc(i.name || '-')} · 🔑 ${esc(i.username)}${i.detail ? ` · ${esc(i.detail)}` : ''}`).join('\n');
   await sendHealthTelegram(`${down ? '🔴' : '🟢'} <b>PPPoE ${down ? 'PUTUS' : 'TERSAMBUNG LAGI'}${n > 1 ? ` (${n})` : ''}</b>\n${tgLines}${more}`);
 
-  try {
-    const { notifyAdminsViaWhatsApp } = await import('@/server/services/notifications/whatsapp-templates.service');
-    const waLines = lines.map((i) => `• ${i.name ? `${i.name} — ` : ''}${i.username}${i.detail ? ` (${i.detail})` : ''}`).join('\n');
-    await notifyAdminsViaWhatsApp(`${down ? '🔴 *PPPoE PUTUS*' : '🟢 *PPPoE TERSAMBUNG LAGI*'}${n > 1 ? ` (${n})` : ''}\n${waLines}${more}`);
-  } catch (error) {
-    console.error('[PPPoE notice] WhatsApp admin gagal:', error instanceof Error ? error.message : error);
-  }
+  const waLines = lines.map((i) => `• ${i.name ? `${i.name} — ` : ''}${i.username}${i.detail ? ` (${i.detail})` : ''}`).join('\n');
+  await whatsappAdmins(`${down ? '🔴 *PPPoE PUTUS*' : '🟢 *PPPoE TERSAMBUNG LAGI*'}${n > 1 ? ` (${n})` : ''}\n${waLines}${more}`);
 }
 
 /**

@@ -557,19 +557,19 @@ async function createAlertIfNotExists(
 }
 
 /**
- * OLT mati dan hidup lagi. Notifikasi ke admin (lonceng dan push FCM) hanya saat status berubah:
+ * OLT mati dan hidup lagi. Notifikasi ke admin (Telegram dan WhatsApp) hanya saat status berubah:
  * alert dibuat setelah dua polling gagal berturut-turut (menyaring gangguan sesaat) dan ditutup
  * otomatis saat OLT terjangkau lagi, dengan pemberitahuan pulih.
  */
 async function handleOltReachability(olt: { id: string; name: string; ipAddress: string; isOnline: boolean }, isOnlineNow: boolean): Promise<void> {
-  const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+  const { whatsappAdmins } = await import('@/server/services/notifications/event-notices.service');
   if (!isOnlineNow) {
     if (olt.isOnline) return; // baru gagal sekali, tunggu polling berikutnya
     const created = await createAlertIfNotExists(olt.id, null, 'olt_offline', 'critical', `OLT ${olt.name} (${olt.ipAddress}) offline`);
     if (created) {
       const { sendHealthTelegram, escapeTelegramHtml } = await import('@/server/services/notifications/telegram.service');
       await sendHealthTelegram(`🔴 <b>OLT OFFLINE</b>\n🏢 ${escapeTelegramHtml(olt.name)} (${escapeTelegramHtml(olt.ipAddress)})\n⚠️ Tidak bisa dihubungi dari server.`);
-      await notifyAdmins({ type: 'olt_offline', title: 'OLT Offline', message: `${olt.name} (${olt.ipAddress}) tidak bisa dihubungi.`, link: '/admin/olt/alerts' });
+      await whatsappAdmins(`🔴 *OLT OFFLINE*\n${olt.name} (${olt.ipAddress})\nTidak bisa dihubungi dari server.`);
     }
     return;
   }
@@ -578,5 +578,5 @@ async function handleOltReachability(olt: { id: string; name: string; ipAddress:
   await prisma.oltAlert.updateMany({ where: { id: { in: open.map((a) => a.id) } }, data: { isResolved: true, resolvedAt: new Date(), resolvedBy: 'olt-poller' } });
   const { sendHealthTelegram, escapeTelegramHtml } = await import('@/server/services/notifications/telegram.service');
   await sendHealthTelegram(`🟢 <b>OLT ONLINE KEMBALI</b>\n🏢 ${escapeTelegramHtml(olt.name)} (${escapeTelegramHtml(olt.ipAddress)})`);
-  await notifyAdmins({ type: 'olt_online', title: 'OLT Online Kembali', message: `${olt.name} (${olt.ipAddress}) sudah bisa dihubungi lagi.`, link: '/admin/olt/alerts' });
+  await whatsappAdmins(`🟢 *OLT ONLINE KEMBALI*\n${olt.name} (${olt.ipAddress})`);
 }
