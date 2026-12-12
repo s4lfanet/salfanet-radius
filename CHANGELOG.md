@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (37)
+
+- Halaman Voucher Hotspot punya tombol "Tambah User" untuk membuat satu user hotspot dengan username dan password sendiri, tanpa generate voucher. User otomatis masuk ke RADIUS, dan ke MikroTik lewat API bila router bermode lokal. Username yang sudah dipakai (voucher, RADIUS, atau PPPoE) ditolak.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 12 Des 2026 (36)
 
 - Notifikasi PPPoE putus kini aktual: router mengirim kejadian langsung lewat skrip on-up/on-down di profil PPPoE (seperti skrip Telegram biasa), tanpa menunggu pengecekan berkala. Pelanggan yang putus lalu tersambung lagi dalam 90 detik tidak dinotifikasi (reconnect cepat).
