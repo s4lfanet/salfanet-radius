@@ -1,7 +1,7 @@
 import 'server-only';
 import { prisma } from '@/server/db/client';
 import { listPppActiveStrict } from '@/server/services/mikrotik/active-sessions.service';
-import { notifyAdmins } from '@/server/services/notifications/event-notices.service';
+import { whatsappAdmins } from '@/server/services/notifications/event-notices.service';
 import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
 import { sendPppoeNotice, type PppoeNoticeItem } from '@/server/services/network/pppoe-event.service';
 
@@ -19,10 +19,6 @@ const MAX_TELEGRAM_LINES = 40;
 function tgList(lines: string[]): string {
   const shown = lines.slice(0, MAX_TELEGRAM_LINES).join('\n');
   return lines.length > MAX_TELEGRAM_LINES ? `${shown}\n… dan ${lines.length - MAX_TELEGRAM_LINES} lainnya` : shown;
-}
-
-function summary(names: string[]): string {
-  return `${names.slice(0, MAX_NAMES).join(', ')}${names.length > MAX_NAMES ? ` dan ${names.length - MAX_NAMES} lainnya` : ''}`;
 }
 
 function lamaText(from: Date): string {
@@ -84,11 +80,11 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
 
   for (const name of routersWentDown) {
     await sendHealthTelegram(`🔴 <b>ROUTER OFFLINE</b>\n🖥️ ${esc(name)}\n⚠️ Tidak bisa dihubungi dari server (gagal ${ROUTER_FAILS_TO_ALERT}x berturut-turut).`);
-    await notifyAdmins({ type: 'router_offline', title: 'Router Offline', message: `${name} tidak bisa dihubungi dari server.`, link: '/admin/network/routers' });
+    await whatsappAdmins(`🔴 *ROUTER OFFLINE*\n${name}\nTidak bisa dihubungi dari server.`);
   }
   if (routersRecovered.length > 0) {
     await sendHealthTelegram(`🟢 <b>ROUTER ONLINE KEMBALI</b>\n${tgList(routersRecovered.map((r) => `🖥️ ${esc(r)}`))}`);
-    await notifyAdmins({ type: 'router_online', title: routersRecovered.length === 1 ? 'Router Online Kembali' : `${routersRecovered.length} Router Online Kembali`, message: summary(routersRecovered), link: '/admin/network/routers' });
+    await whatsappAdmins(`🟢 *ROUTER ONLINE KEMBALI*\n${routersRecovered.map((r) => `• ${r}`).join('\n')}`);
   }
 
   // --- PPPoE putus dan tersambung lagi ---

@@ -335,14 +335,12 @@ export async function runAcsAlert(): Promise<{
     }
   }
 
-  const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
+  const { notifyAdmins, whatsappAdmins } = await import('@/server/services/notifications/event-notices.service');
   const summary = (names: string[]) => `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` dan ${names.length - 3} lainnya` : ''}`;
-  if (newOffline.length > 0) {
-    await notifyAdmins({ type: 'onu_offline', title: `${newOffline.length} ONU Tidak Terpantau`, message: summary(newOffline), link: '/admin/genieacs/devices' });
-  }
-  if (backOnline.length > 0) {
-    await notifyAdmins({ type: 'onu_online', title: `${backOnline.length} ONU Terpantau Lagi`, message: summary(backOnline), link: '/admin/genieacs/devices' });
-  }
+  const daftar = (names: string[]) => `${names.slice(0, 20).map((n) => `• ${n}`).join('\n')}${names.length > 20 ? `\n… dan ${names.length - 20} lainnya` : ''}`;
+  // Naik/turun hanya lewat Telegram (di atas) dan WhatsApp; lonceng + FCM khusus redaman.
+  if (newOffline.length > 0) await whatsappAdmins(`🔴 *ONU TIDAK TERPANTAU (ACS)* (${newOffline.length})\n${daftar(newOffline)}`);
+  if (backOnline.length > 0) await whatsappAdmins(`🟢 *ONU TERPANTAU LAGI (ACS)* (${backOnline.length})\n${daftar(backOnline)}`);
   if (newLowSignal.length > 0) {
     await notifyAdmins({ type: 'onu_low_signal', title: `Redaman ONU Tinggi (${newLowSignal.length})`, message: summary(newLowSignal), link: '/admin/genieacs/devices' });
   }
