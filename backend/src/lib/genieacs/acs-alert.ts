@@ -284,13 +284,13 @@ export async function runAcsAlert(): Promise<{
   const { notifyAdmins } = await import('@/server/services/notifications/event-notices.service');
   const summary = (names: string[]) => `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` dan ${names.length - 3} lainnya` : ''}`;
   if (newOffline.length > 0) {
-    await notifyAdmins({ type: 'onu_offline', title: `${newOffline.length} ONU Tidak Terpantau`, message: summary(newOffline), link: '/admin/genieacs' });
+    await notifyAdmins({ type: 'onu_offline', title: `${newOffline.length} ONU Tidak Terpantau`, message: summary(newOffline), link: '/admin/genieacs/devices' });
   }
   if (backOnline.length > 0) {
-    await notifyAdmins({ type: 'onu_online', title: `${backOnline.length} ONU Terpantau Lagi`, message: summary(backOnline), link: '/admin/genieacs' });
+    await notifyAdmins({ type: 'onu_online', title: `${backOnline.length} ONU Terpantau Lagi`, message: summary(backOnline), link: '/admin/genieacs/devices' });
   }
   if (newLowSignal.length > 0) {
-    await notifyAdmins({ type: 'onu_low_signal', title: `Redaman ONU Tinggi (${newLowSignal.length})`, message: summary(newLowSignal), link: '/admin/genieacs' });
+    await notifyAdmins({ type: 'onu_low_signal', title: `Redaman ONU Tinggi (${newLowSignal.length})`, message: summary(newLowSignal), link: '/admin/genieacs/devices' });
   }
 
   return { success: true, checked: devices.length, newAlerts, resolved };

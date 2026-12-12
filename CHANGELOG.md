@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 12 Des 2026 (34)
+
+- Notifikasi yang bila diklik membuka halaman 404 sudah diperbaiki: "ONU Terpantau Lagi", "ONU Tidak Terpantau" dan "Redaman ONU Tinggi" kini membuka Perangkat GenieACS; notifikasi sesi mencurigakan membuka Sesi; "Peringatan Sistem" membuka Log Aktivitas. Notifikasi lama yang sudah tersimpan ikut diarahkan ke halaman yang benar.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
 ## 12 Des 2026 (33)
 
 - Pemantauan perangkat kini juga dikirim lewat bot Telegram, seperti notifikasi ONU/ACS yang sudah ada: ke grup yang diatur di Pengaturan Telegram, topik Health bila diisi. Pesan dikirim saat perangkat mati dan saat hidup lagi: Router Offline / Online Kembali, PPPoE Putus / Tersambung Lagi (daftar pelanggan dengan username), OLT Offline / Online Kembali, dan ONU Terpantau Lagi (ACS).
