@@ -126,7 +126,11 @@ class AuthProvider extends ChangeNotifier {
     } catch (_) {
       // Best-effort — pembersihan token push tidak boleh menahan keluar.
     }
-    await ApiClient.instance.signOut();
+    try {
+      await ApiClient.instance.signOut();
+    } catch (_) {
+      // Sesi lokal sudah dianggap berakhir; server akan mengakhiri sesinya sendiri.
+    }
   }
 
   /// Called by ApiClient when any request comes back 401 (expired/revoked session).
