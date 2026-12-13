@@ -19,3 +19,24 @@
 - Yang dirender hanya komponen bersama dengan data contoh di kode tes. Layar nyata dengan data API (form pelanggan, tiket, top-up, dll.) belum ada tangkapannya. Status: DITINJAU DARI RENDER CI, belum diuji di perangkat.
 - Pelanggan, daftar tiket (data contoh lewat provider palsu di kode tes): kartu, pil status, dan teks terbaca di kedua mode. Tombol "Tiket Baru" (FloatingActionButton.extended) tergambar dengan bingkai hitam tebal di tangkapan layar terang dan gelap. Tidak ada kode tema atau layar yang membuat bingkai itu, dan mematikan sorotan fokus papan ketik di tes tidak menghilangkannya. **Terjawab dari rekaman layar HP (11 Des 2026, APK 2.0.9)**: tombol "+ Tiket Baru" Pelanggan tampil normal (pil terang berbayangan lembut, tanpa bingkai hitam), begitu juga FAB "+ Pelanggan" dan "+ Tiket" di Admin. Bingkai hitam adalah artefak render tes, bukan masalah di aplikasi. Tidak ada perubahan kode.
 
+## Phase 2 (production hardening), mulai 13 Des 2026
+
+Baseline: master `12190280`, APK 2.0.17+117, branch `feature/flutter-ui-production-hardening`. Lingkungan kerja ini tidak punya Flutter SDK, perangkat, atau emulator: `flutter analyze`, `flutter test`, golden, profiling, dan TalkBack tidak bisa dijalankan di sini. Semua itu diserahkan ke CI atau ditandai BLOCKED. Belum ada layar yang VERIFIED.
+
+Pemeriksaan statis (hasil nyata, tanpa benchmark):
+
+- Inventaris dipindai ulang: 13 file layar yang belum tercatat ditambahkan ke `02-screen-inventory.md` (AUDITED).
+- `Timer.periodic`: 21 pemakaian di kelima APK dan layanan push diperiksa. Semua timer layar dibatalkan di `dispose`. Tidak ada temuan.
+- Reduced motion: carousel promo (Pelanggan, Agen) sudah berhenti bila animasi dikurangi. Komponen bersama memakai `AppMotion`/`disableAnimations`. Teknisi dan Kolektor belum punya pemeriksaan sendiri karena tidak memakai animasi mandiri; belum dibuktikan lewat uji.
+- `IntrinsicHeight`: 9 pemakaian (Admin 3, Kolektor 3, Agen 2, shared_ui 1). Dibiarkan; mengubahnya butuh bukti profiling (BLOCKED).
+
+Perubahan:
+
+| # | Perubahan | Status |
+|---|---|---|
+| 1 | Teknisi: `Pill` memetakan `Colors.blue` ke nada `info` (sebelumnya jatuh ke teks biru mentah dengan kontras rendah di mode terang; dipakai status insiden "lainnya") | IMPLEMENTED (belum dijalankan di CI) |
+| 2 | Agen: tombol hapus lampiran tiket diperbesar ke target 48 dp dan diberi label pembaca layar "Hapus lampiran" (sebelumnya sekitar 20 dp tanpa label) | IMPLEMENTED (belum dijalankan di CI) |
+| 3 | Versi seluruh APK dinaikkan ke 2.0.18+118 dan shared_ui 2.0.18, sesuai aturan rilis | IMPLEMENTED |
+
+Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
+

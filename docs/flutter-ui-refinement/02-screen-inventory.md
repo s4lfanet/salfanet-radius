@@ -170,3 +170,25 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/tickets/create_ticket_screen.dart` | CreateTicketScreen | - | 1 | 0 | AUDITED |
 | `features/tickets/tickets_screen.dart` | TicketsScreen, TicketDetailScreen | - | 0 | 0 | AUDITED |
 | `features/vouchers/vouchers_screen.dart` | VouchersScreen, _GenerateSheet, GeneratedVouchersScreen | - | 0 | 0 | AUDITED |
+
+## Tambahan hasil pemindaian ulang 13 Des 2026 (master `12190280`, APK 2.0.17+117)
+
+Pemindaian ulang `lib/features/**` di kelima APK menemukan file layar yang belum tercatat di atas (hanya file provider, auth_provider, dan `*_provider.dart` yang sengaja tidak dihitung sebagai layar). Baris berikut ditambahkan; statusnya AUDITED karena baru dipindai, belum ditinjau di perangkat.
+
+| APK | File | Widget | Warna hardcode | Gradien | Status |
+|---|---|---|---|---|---|
+| admin | `features/resources/network_resources.dart` | - | 0 | 0 | AUDITED |
+| admin | `features/resources/olt_resources.dart` | - | 0 | 0 | AUDITED |
+| admin | `features/resources/onu_detail_screen.dart` | OnuDetailScreen | 0 | 0 | AUDITED |
+| admin | `features/resources/pppoe_resources.dart` | - | 0 | 0 | AUDITED |
+| admin | `features/resources/team_resources.dart` | LoginLinks | 0 | 0 | AUDITED |
+| admin | `features/print/invoice_print.dart` | _InvoicePrintSheet | 0 | 0 | AUDITED |
+| admin | `features/tickets/ticket_thread.dart` | _DaySeparator, _SystemLine, TicketBubble | 0 | 0 | AUDITED |
+| admin | `features/tickets/ticket_attachments.dart` | TicketAttachments, _Thumb | 0 | 0 | AUDITED |
+| collector | `features/print/invoice_print.dart` | _InvoicePrintSheet | 0 | 0 | AUDITED |
+| customer | `features/tickets/ticket_thread.dart` | _DaySeparator, _SystemLine, _Bubble | 0 | 0 | AUDITED |
+| customer | `features/dashboard/promo_carousel.dart` | PromoCarousel | 0 | 0 | AUDITED |
+| agent | `features/dashboard/promo_carousel.dart` | PromoCarousel | 0 | 0 | AUDITED |
+| technician | `features/notifications/notification_bell.dart` | NotificationBell | 1 | 0 | AUDITED |
+
+Catatan metode: status di dokumen ini berasal dari pemindaian kode dan CI. Belum ada layar yang VERIFIED (tidak ada perangkat, emulator, atau golden yang ditinjau di lingkungan ini).

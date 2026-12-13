@@ -294,9 +294,22 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
                         Positioned(
                           top: 0,
                           right: 0,
-                          child: GestureDetector(
-                            onTap: () => setState(() => _attachments.remove(a)),
-                            child: Container(decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle), padding: const EdgeInsets.all(3), child: const Icon(Icons.close, size: 14, color: Colors.white)),
+                          child: Semantics(
+                            button: true,
+                            label: 'Hapus lampiran',
+                            excludeSemantics: true,
+                            child: InkResponse(
+                              onTap: () => setState(() => _attachments.remove(a)),
+                              radius: 24,
+                              child: SizedBox(
+                                width: 48,
+                                height: 48,
+                                child: Align(
+                                  alignment: Alignment.topRight,
+                                  child: Container(decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle), padding: const EdgeInsets.all(3), child: const Icon(Icons.close, size: 14, color: Colors.white)),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],
