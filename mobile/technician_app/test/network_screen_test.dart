@@ -84,6 +84,7 @@ void main() {
         testWidgets('tab Online dengan data utuh, $tag', (t) async {
           api.fail = false;
           await pump(t);
+          await t.ensureVisible(find.text('Online').first);
           await t.tap(find.text('Online').first);
           await t.pumpAndSettle();
           expect(find.textContaining('Cari nama'), findsOneWidget);
@@ -95,6 +96,7 @@ void main() {
         testWidgets('tab Offline dengan data utuh, $tag', (t) async {
           api.fail = false;
           await pump(t);
+          await t.ensureVisible(find.text('Offline').first);
           await t.tap(find.text('Offline').first);
           await t.pumpAndSettle();
           await _scrollTo(t, find.textContaining('agus.p').first);
@@ -105,6 +107,7 @@ void main() {
         testWidgets('tab Online galat server menampilkan pesan, $tag', (t) async {
           api.fail = true;
           await pump(t);
+          await t.ensureVisible(find.text('Online').first);
           await t.tap(find.text('Online').first);
           await t.pumpAndSettle();
           expect(find.textContaining('Server sedang bermasalah'), findsWidgets);
