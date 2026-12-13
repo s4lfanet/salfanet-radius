@@ -80,3 +80,4 @@ Matriks feature parity (13 Des 2026): bagian baru di `06-feature-parity.md` memu
 
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 
+Test render layar tambahan (13 Des 2026): 8 layar baru di Teknisi, Kolektor, dan Agen (lihat `06-feature-parity.md`), 24 kombinasi viewport/skala/tema per layar, tanpa overflow. Tidak ada perubahan kode produksi dari tahap ini.

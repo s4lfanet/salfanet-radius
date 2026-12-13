@@ -145,3 +145,21 @@ Ringkasan Pelanggan: 11 fitur menu; 8 dengan layar dirender di test, 0 hanya tom
 | Teks besar/responsif | 7 berkas | 5 berkas | 6 berkas | 5 berkas | 6 berkas |
 
 Catatan: hitungan kemampuan memakai pencocokan kata pada isi dan nama berkas test; angka itu perkiraan keberadaan test, bukan cakupan. Login, logout, sesi, CRUD, pembayaran, setoran, absensi, kamera, GPS, dan tracking: tidak ada test fungsional otomatis yang ditemukan untuk alur ujung-ke-ujung; statusnya NOT TESTED sampai ada uji integrasi atau uji manual di perangkat. Pengecualian: logika cetak invoice dan pesan WhatsApp diuji di `shared_ui/test/invoice_print_test.dart` (bukan di tiap APK), sehingga baris "Cetak invoice" di tabel itu bernilai "tidak ada" hanya karena berkasnya berada di paket bersama.
+
+## Test render yang ditambahkan setelah matriks (13 Des 2026)
+
+Semua memakai adapter HTTP palsu dan menguji data utuh, kosong, dan galat server pada 320 dan 412 dp, teks 1x dan 2x, tema terang dan gelap. Lolos di CI (build 5 APK dan shared_ui). Ini bukti layar bisa dirender, bukan bukti alurnya benar.
+
+| Role | Layar | Berkas test |
+|---|---|---|
+| Teknisi | Tugas cabut ONT | `technician_app/test/ont_screen_test.dart` |
+| Teknisi | Jaringan: tab Online, Offline | `network_screen_test.dart` |
+| Teknisi | Jaringan: tab Gangguan, Terisolir | `network_tabs_test.dart` |
+| Teknisi | Riwayat absen | `history_screen_test.dart` |
+| Kolektor | Setoran Saya (harian, bulan ini) | `collector_app/test/settlements_screen_test.dart` |
+| Kolektor | Pelanggan Isolir | `isolir_screen_test.dart` |
+| Agen | Tiket Bantuan (daftar) | `agent_app/test/tickets_screen_test.dart` |
+| Agen | Notifikasi | `notifications_screen_test.dart` |
+
+Status tabel di atas yang berubah: layar-layar ini kini TESTED (render), bukan lagi "tidak ada bukti". Belum diuji: detail tiket, buat tiket, balas, tandai dibaca, hapus, aksi cabut ONT, konfirmasi setoran.
+
