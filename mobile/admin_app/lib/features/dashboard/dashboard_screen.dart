@@ -19,7 +19,7 @@ import '../invoices/invoice_list_screen.dart';
 import '../invoices/invoice_provider.dart';
 import '../keuangan/keuangan_screen.dart';
 import '../manual_payments/manual_payment_list_screen.dart';
-import '../more/more_menu_screen.dart' show MoreMenuScreen, WhatsappSendScreen;
+import '../more/more_menu_screen.dart' show MoreMenuScreen, WhatsappSendScreen, confirmLogout;
 import '../network_hub/network_hub_screen.dart';
 import '../network_map/network_map_screen.dart';
 import '../olt/olt_status_screen.dart';
@@ -126,6 +126,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         title: const Text('Salfanet Admin'),
         actions: [
           const GuideAction(),
+          IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => confirmLogout(context)),
           IconButton(
             tooltip: 'Notifikasi',
             onPressed: () => _open(const NotificationsScreen()),

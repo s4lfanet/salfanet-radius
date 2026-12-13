@@ -24,7 +24,7 @@ class MoreScreen extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Akun'), actions: [IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => _confirmLogout(context))]),
+      appBar: AppBar(title: const Text('Akun'), actions: [IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => confirmLogout(context))]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
@@ -162,7 +162,7 @@ class MoreScreen extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           OutlinedButton.icon(
-            onPressed: () => _confirmLogout(context),
+            onPressed: () => confirmLogout(context),
             icon: Icon(Icons.logout_rounded, size: 18, color: scheme.error),
             label: Text('Keluar', style: TextStyle(color: scheme.error)),
             style: OutlinedButton.styleFrom(side: BorderSide(color: scheme.error.withValues(alpha: 0.5))),
@@ -178,7 +178,7 @@ class MoreScreen extends StatelessWidget {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
   }
 
-  void _confirmLogout(BuildContext context) {
+  static void confirmLogout(BuildContext context) {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(

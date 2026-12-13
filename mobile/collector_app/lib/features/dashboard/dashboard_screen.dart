@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../more/more_screen.dart' show confirmLogout;
 import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone, PremiumBackdrop, HeroCard, FadeSlideIn;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -106,6 +107,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         title: const Text('Salfanet Kolektor'),
         actions: [
+          IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => confirmLogout(context)),
           Builder(
             builder: (context) {
               final unread = context.watch<NotificationsProvider>().unreadCount;

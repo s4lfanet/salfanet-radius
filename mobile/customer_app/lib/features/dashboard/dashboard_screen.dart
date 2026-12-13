@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../more/more_screen.dart' show MoreScreen;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:salfanet_shared_ui/salfanet_shared_ui.dart';
@@ -131,6 +132,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
         actions: [
+          IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => MoreScreen.confirmLogout(context)),
           IconButton(
             icon: Badge(
               label: Text('$unreadCount'),
