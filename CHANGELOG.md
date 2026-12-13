@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 13 Des 2026 (43)
+
+- README di GitHub kini ikut memuat rilis harian terbaru dan versi APK terbaru (sebelumnya berhenti di 7 Des 2026 karena skrip sinkron hanya membaca judul berkurung); panduan build APK menambah penanganan galat "Cannot change ownership"
+
+---
+
 ## 13 Des 2026 (42)
 
 - APK 2.0.19: semua aplikasi, tombol Keluar kini langsung membawa ke halaman login tanpa menunggu server (sebelumnya menunggu pembersihan token notifikasi dan sesi, bisa puluhan detik di jaringan lambat tanpa tanda apa pun)

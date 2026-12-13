@@ -4,6 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.51.0 - Installer Terpisah untuk Debian 12 dan 13
+> **APK terbaru:** 2.0.19 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1128,80 +1129,41 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
-### vBelum dirilis — 7 Des 2026: Nomor urut di daftar pelanggan
+### 13 Des 2026 (43)
 
-- Semua daftar pelanggan kini bernomor urut dan tetap berlanjut antar halaman: admin (Pelanggan, Berhenti), kolektor (Pelanggan, Isolir, Tagihan), teknisi (Pelanggan, Online, Offline, Isolir).
-- APK admin 1.0.65, kolektor 1.5.9, dan teknisi 1.10.11 menampilkan nomor di depan nama pelanggan.
+- README di GitHub kini ikut memuat rilis harian terbaru dan versi APK terbaru (sebelumnya berhenti di 7 Des 2026 karena skrip sinkron hanya membaca judul berkurung); panduan build APK menambah penanganan galat "Cannot change ownership"
 
-### vBelum dirilis — 6 Des 2026: URL portal berbahasa Indonesia
+### 13 Des 2026 (42)
 
-- Alamat portal web kini berbahasa Indonesia: `/teknisi`, `/kolektor`, `/pelanggan`, dan `/agen` (sebelumnya `/technician`, `/collector`, `/customer`, `/agent`).
-- Alamat lama dialihkan otomatis (301) ke alamat baru, termasuk semua sub-halaman, jadi tautan di WhatsApp, bookmark, dan push lama tetap bisa dibuka.
-- Alamat `/api/...` tidak berubah, jadi semua APK lama tetap berfungsi. Manifest PWA memakai alamat baru; aplikasi web yang sudah dipasang di layar utama tetap terbuka lewat pengalihan.
-- Daftar Agen (Hotspot > Agen) di admin tetap di `/admin/hotspot/agent`.
+- APK 2.0.19: semua aplikasi, tombol Keluar kini langsung membawa ke halaman login tanpa menunggu server (sebelumnya menunggu pembersihan token notifikasi dan sesi, bisa puluhan detik di jaringan lambat tanpa tanda apa pun)
+- APK 2.0.19: semua aplikasi, saat keluar atau sesi habis dengan halaman lain sedang terbuka (profil, detail, dsb.), semua halaman ditutup sehingga login tidak tertutup halaman lama
+- APK 2.0.19: semua aplikasi, ada ikon Keluar di bar atas layar Akun/Lainnya (Teknisi: halaman Pengaturan) selain tombol di bawah, tetap dengan konfirmasi
+- APK 2.0.19: login ulang segera setelah keluar menunggu pembersihan sesi lama selesai, agar sesi baru tidak ikut terhapus
 
-### vBelum dirilis — 6 Des 2026: Absensi radius ketat, foto wajah, Kepegawaian baru
+### 13 Des 2026 (41)
 
-**Versi APK:** Teknisi 1.10.9, Kolektor 1.5.7.
+- Build APK di server sendiri: ekstrak artefak Flutter (gradle wrapper, JDK) tidak lagi gagal "Cannot change ownership ... Invalid argument" pada disk dengan pemetaan uid; tar kini dipakai dengan --no-same-owner. Berlaku otomatis lewat update web
+- APK 2.0.18: Teknisi, warna status biru pada label status kini memakai warna tema sehingga terbaca di mode terang dan gelap.
+- APK 2.0.18: Agen, tombol hapus foto lampiran pada tiket kini cukup besar untuk disentuh dan terbaca oleh pembaca layar.
+- APK 2.0.18: Pelanggan, dashboard tidak lagi memuat ulang data di latar belakang saat Anda membuka tab lain atau aplikasi ditutup sementara (hemat baterai dan kuota).
+- APK 2.0.18: Pelanggan, layar Upgrade Paket punya tombol coba lagi saat gagal memuat dan penjelasan bila tidak ada paket yang lebih tinggi.
+- APK 2.0.18: Pelanggan, istilah teknis diganti bahasa awam: "Mulai Ulang Modem" dan "Nama WiFi".
+- APK 2.0.18: semua aplikasi, transisi antarhalaman diperbaiki agar halaman lama dan baru tidak terlihat bertumpuk sesaat (misalnya dari Keuangan ke Pembayaran Manual).
+- APK 2.0.18: Teknisi, angka merah pada lonceng notifikasi lebih kontras. Kolektor, daftar tagihan belum lunas menampilkan jatuh tempo dengan tanggal yang mudah dibaca.
+- APK 2.0.18: Agen dan Pelanggan, halaman pembayaran lebih stabil saat ditutup di tengah pemuatan dan pesan gagal muat lebih jelas. Pelanggan, Speed Test punya pesan dan tombol coba lagi bila tidak bisa dimuat.
+- Semua APK dinaikkan ke versi 2.0.18 agar selaras.
 
-### Absensi
-- Radius berlaku untuk semua karyawan: absen masuk dan pulang dari luar radius lokasi kerja ditolak server. Lokasi palsu ditolak. Shift tanpa lokasi kerja tidak dibatasi dan ditandai "tanpa lokasi kerja" di Absensi.
-- Foto wajah acuan: karyawan mendaftarkannya sekali lewat kamera depan. Absen dengan selfie baru bisa setelah foto terdaftar. Admin melihat dan mereset foto di halaman Karyawan, dan membandingkannya dengan selfie di halaman Absensi. Pencocokan otomatis belum ada. Kolom database baru `face_ref_photo` dan `face_ref_at` (nullable, otomatis lewat update web).
-- APK teknisi dan kolektor menampilkan nama lokasi, jarak, radius, dan akurasi GPS, mengunci tombol absen di luar radius, dan memberi notifikasi saat baru masuk radius.
-- Menu Absensi di portal web teknisi dan kolektor: radius, foto wajah, selfie langsung dari kamera (tanpa unggah), absen masuk dan pulang, riwayat 14 hari.
-- Halaman Shift admin menampilkan radius lokasi kerja dalam meter.
+### 12 Des 2026 (40)
 
-### Kepegawaian
-- Tampilan semua halaman Kepegawaian (Karyawan, Absensi, Pelacakan, Laporan, Gaji, Kasbon, Shift) dirancang ulang untuk HP dan desktop.
-- Tambah Karyawan: bila akun tidak muncul karena profilnya nonaktif, ada petunjuk dan tombol "Tampilkan profil nonaktif".
-- Pelacakan: perbaikan galat 500 pada data langsung, dan popup titik lokasi di peta tidak lagi sempit atau terpotong.
+- Notifikasi perangkat naik/turun (PPPoE putus/tersambung, router, OLT, ONU tidak terpantau/terpantau lagi) kini hanya dikirim ke Telegram dan WhatsApp admin. Lonceng dan push FCM ke aplikasi admin untuk kejadian ini dimatikan.
+- Notifikasi redaman ONU tinggi dan insiden jaringan tidak berubah.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
-### Tiket dan notifikasi
-- Teknisi tidak bisa lagi mengubah status tiket (APK dan portal tanpa tombolnya, server menolak 403). Status hanya diubah admin.
-- Lonceng APK teknisi menghitung tiket yang dikirim admin tanpa penugasan, dan penugasan tiket ke teknisi mengirim push.
+### 12 Des 2026 (39)
 
-### WhatsApp dan OLT
-- Baileys: QR tidak lagi menggantung, nomor hilang setelah terputus, sesi lama dibuang, versi WhatsApp Web usang ditangani, dan tetap memakai 7.0.0-rc14.
-- Update web kini juga me-restart layanan WhatsApp.
-- OLT HSGQ G02ID: jumlah port PON 2 dan suhu dibaca dari modul optik PON.
-- Aplikasi admin: filter tiket 3 kolom dengan total dan jumlah per status.
-
-### Kualitas dan dokumentasi
-- Penyempurnaan tampilan web (kartu, latar, banner, kontras label mode terang), template cetak, aksesibilitas (label tombol ikon, fokus keyboard, target sentuh 48dp), dan tujuh dependency frontend tak terpakai dihapus.
-- Panduan admin diperbarui untuk Kepegawaian, Tiket, dan halaman Dampak & Kualitas Data.
-
-### vBelum dirilis — Jaringan FTTH: dampak gangguan dan kualitas data
-
-- Menu baru Jaringan > Dampak & Kualitas Data. Tab Dampak gangguan: pilih OLT, OTB, JC, ODC, atau ODP untuk melihat ODC, ODP, dan pelanggan di bawahnya yang ikut terputus, lengkap dengan status pelanggan (aktif/isolir), status dan redaman ONU, serta tautan WhatsApp untuk memberi info ke pelanggan.
-- Tab Kualitas data: pemeriksaan otomatis ODP tanpa jalur hulu atau berputar, core yang dipakai lebih dari satu node, port ganda atau melebihi jumlah port, ODC kelebihan ODP, koordinat kosong/0,0, ODP penuh, dan pelanggan di ODP tanpa GPS.
-- API baru baca-saja: `GET /api/network/impact` dan `GET /api/network/quality` (izin network.view). Tanpa perubahan skema database.
-
-### vBelum dirilis — 5 Des 2026: APK teknisi baru, notifikasi lengkap, panduan izin
-
-**Versi APK:** Teknisi 1.10.3, Admin 1.0.60, Agen 1.4.10, Kolektor 1.5.1, Customer 1.2.9.
-
-### APK Teknisi
-- Tampilan baru bertema Azure Ocean di seluruh halaman: Beranda, Absensi, Pelanggan, Tiket, Menu, GenieACS, Jaringan, ONT, Registrasi, Profil, Riwayat, Kasbon, Notifikasi, Akun, dan Login. Ada komponen bersama, tampilan loading/kosong/galat yang seragam, dan mode gelap.
-- Ukuran huruf diperkecil dan skala teks dibatasi agar tidak membesar berlebihan di HP.
-- Detail ONT GenieACS dan halaman pelanggan dirapikan; filter "Menunggu" di Tugas Lepas ONT tampil satu baris.
-- Perbaikan: halaman Absensi kosong; detail perangkat GenieACS galat "routerId or areaId parameter is required" (teknisi tanpa area kini bisa membuka perangkat).
-- Teknisi tidak bisa mengubah koordinat GPS pelanggan (APK dan server menolak, 403).
-- Pelanggan berstatus diblokir tidak bisa dilunasi teknisi; APK menampilkan keterangan bahwa pelunasan oleh admin.
-- Ikon lonceng di Beranda dengan angka notifikasi yang belum dilihat; ketuk untuk membuka daftar notifikasi.
-- Notifikasi FCM teknisi diperiksa: pendaftaran token, channel, dan buka layar saat notifikasi diketuk sudah sesuai.
-
-### Notifikasi (backend, otomatis lewat update web)
-- Lonceng APK Customer kini juga memuat tagihan baru, pengingat, jatuh tempo, isolir, perpanjangan otomatis, invoice ganti paket, dan pengumuman. Sebelumnya hanya terkirim sebagai push sehingga tidak tampil di lonceng. Pembayaran dan tiket tidak dobel.
-- Audit alur notifikasi admin, teknisi, customer, kolektor, dan agen: pengiriman push (FCM dan web push) ke tiap role sudah terhubung.
-
-### Semua APK
-- Pop-up panduan izin setelah cek pembaruan: notifikasi, lokasi, kamera, Bluetooth printer (Admin, Agen, Kolektor), dan abaikan penghemat baterai (Admin, Kolektor, Teknisi), sesuai fitur tiap aplikasi. Ada tombol Izinkan sekarang, Buka Pengaturan (bila ditolak permanen), dan Nanti saja; muncul paling sering sekali sehari.
-- APK Customer menambah paket `permission_handler`.
-- Tidak ada perubahan skema database, API kontrak, atau perhitungan tagihan.
-
-### Catatan
-- Package Firebase APK Teknisi: `id.my.salfa.technician_app`.
-- Belum diuji di perangkat nyata; mohon uji alur izin, lonceng, dan notifikasi di HP.
+- Notifikasi "ONU Tidak Terpantau" dan "ONU Terpantau Lagi" yang muncul berulang untuk ONU yang sebenarnya online sudah diperbaiki. Penyebabnya batas 15 menit tanpa Inform dari ACS dipakai untuk semua ONU, padahal sebagian ONU melapor lebih jarang.
+- Batas kini mengikuti interval Inform tiap ONU (3 kali interval, minimal 15 menit), dan ONU yang sesi PPPoE-nya masih aktif tidak dianggap mati.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->
 

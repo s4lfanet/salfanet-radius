@@ -126,6 +126,16 @@ Output di `build/app/outputs/flutter-apk/app-<abi>-release.apk`.
 Pakai versi Flutter yang sama dengan workflow (lihat bagian 4) agar hasil build di PC
 sama dengan hasil GitHub Actions.
 
+### Build di server sendiri gagal: "Cannot change ownership ... Invalid argument"
+
+Gejalanya: log build memuat `tar: gradle/wrapper/...: Cannot change ownership to uid ..., gid ...: Invalid argument`,
+lalu "Flutter could not download and/or extract ... gradle-wrapper.tgz". Penyebabnya, build berjalan sebagai root dan
+`tar` mencoba memulihkan pemilik berkas dari arsip, sedangkan disk data (mount dengan pemetaan uid) menolaknya.
+
+Sejak 13 Des 2026 skrip build server memakai `tar --no-same-owner` untuk semua pemanggilan (termasuk dari Flutter),
+jadi masalah ini hilang setelah server menerima update web. Bila masih gagal, cek sisa disk (`df -h`) dan koneksi ke
+`storage.googleapis.com`.
+
 ## 4. Build via GitHub Actions (opsional)
 
 Workflow `Build Native APKs` membangun aplikasi admin, pelanggan, kolektor, dan agen, lalu
