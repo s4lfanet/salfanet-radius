@@ -442,6 +442,11 @@ export default function PppoeUsersPage() {
   const [filterStatus, setFilterStatus] = useState('');
   const [filterSession, setFilterSession] = useState('');
   const [filterPaymentStatus, setFilterPaymentStatus] = useState('');
+  // Filter tambahan: area, kolektor penanggung jawab, dan rentang tanggal jatuh tempo tagihan (YYYY-MM-DD).
+  const [filterArea, setFilterArea] = useState('');
+  const [filterCollector, setFilterCollector] = useState('');
+  const [filterDueFrom, setFilterDueFrom] = useState('');
+  const [filterDueTo, setFilterDueTo] = useState('');
   // '' = semua, 'none' = belum ditentukan, else installer id. Can come from a
   // link on the Instalatur page (?installerId=...).
   const [filterInstaller, setFilterInstaller] = useState(() => searchParams.get('installerId') || '');
@@ -524,7 +529,7 @@ export default function PppoeUsersPage() {
   }, [searchQuery]);
 
   // Reset to first page when filters change
-  useEffect(() => { setCurrentPage(1); }, [filterProfile, filterRouter, filterStatus, filterInstaller]);
+  useEffect(() => { setCurrentPage(1); }, [filterProfile, filterRouter, filterStatus, filterInstaller, filterArea, filterCollector, filterDueFrom, filterDueTo, filterPaymentStatus]);
 
   // Users list - server-side pagination, search, filter, sort
   const serverParams: Record<string, string> = {
@@ -538,6 +543,12 @@ export default function PppoeUsersPage() {
   if (filterRouter && filterRouter !== 'global') serverParams.routerId = filterRouter;
   if (filterStatus) serverParams.status = filterStatus;
   if (filterInstaller) serverParams.installerId = filterInstaller;
+  if (filterArea) serverParams.areaId = filterArea;
+  if (filterCollector) serverParams.collectorId = filterCollector;
+  if (filterDueFrom) serverParams.dueFrom = filterDueFrom;
+  if (filterDueTo) serverParams.dueTo = filterDueTo;
+  // Status bayar dihitung server (akurat lintas halaman); 'isolated' tetap disaring di sini.
+  if (filterPaymentStatus && filterPaymentStatus !== 'isolated') serverParams.paymentStatus = filterPaymentStatus;
 
   const usersQuery = useApiQuery<PppoeUserListResponse>('/api/pppoe/users', {
     params: serverParams,
@@ -605,6 +616,12 @@ export default function PppoeUsersPage() {
     staleTime: 300000,
   });
   const areas: Area[] = (areasQuery.data?.areas as unknown as Area[]) || [];
+
+  // Kolektor aktif beserta wilayah tugasnya, untuk filter kolektor.
+  const filterOptionsQuery = useApiQuery<{ collectors: { id: string; name: string; scope: string }[] }>('/api/pppoe/users/filter-options', {
+    staleTime: 300000,
+  });
+  const collectorOptions = filterOptionsQuery.data?.collectors || [];
 
   // Invoice counts for all users - enabled only when users are loaded
   const userIds = useMemo(() => users.map(u => u.id).join(','), [users]);
@@ -1224,6 +1241,10 @@ export default function PppoeUsersPage() {
       if (filterStatus) params.set('status', filterStatus);
       if (filterPaymentStatus) params.set('paymentStatus', filterPaymentStatus);
       if (filterInstaller) params.set('installerId', filterInstaller);
+      if (filterArea) params.set('areaId', filterArea);
+      if (filterCollector) params.set('collectorId', filterCollector);
+      if (filterDueFrom) params.set('dueFrom', filterDueFrom);
+      if (filterDueTo) params.set('dueTo', filterDueTo);
       if (debouncedSearch) params.set('search', debouncedSearch);
       const res = await fetch(buildUrl(`/api/pppoe/users/export?${params}`), { credentials: 'include' });
       const blob = await res.blob();
@@ -1242,6 +1263,10 @@ export default function PppoeUsersPage() {
       if (filterStatus) params.set('status', filterStatus);
       if (filterPaymentStatus) params.set('paymentStatus', filterPaymentStatus);
       if (filterInstaller) params.set('installerId', filterInstaller);
+      if (filterArea) params.set('areaId', filterArea);
+      if (filterCollector) params.set('collectorId', filterCollector);
+      if (filterDueFrom) params.set('dueFrom', filterDueFrom);
+      if (filterDueTo) params.set('dueTo', filterDueTo);
       if (debouncedSearch) params.set('search', debouncedSearch);
       const data = await apiAdmin<ExportPdfResponse>(`/api/pppoe/users/export?${params}`);
       if (data.pdfData) {
@@ -1489,10 +1514,8 @@ export default function PppoeUsersPage() {
   const filteredUsers = usersWithOnline.filter((user) => {
     const matchesRouterGlobal = filterRouter !== 'global' || !user.routerId;
     const matchesSession = filterSession === '' || (filterSession === 'online' ? user.isOnline === true : user.isOnline !== true);
-    const matchesPaymentStatus = filterPaymentStatus === '' ||
-      (filterPaymentStatus === 'unpaid' && (invoiceCounts[user.id] || 0) > 0) ||
-      (filterPaymentStatus === 'paid' && !(invoiceCounts[user.id] > 0)) ||
-      (filterPaymentStatus === 'isolated' && user.status === 'isolated');
+    // unpaid/paid/overdue/none sudah disaring server; hanya 'isolated' disaring di sini.
+    const matchesPaymentStatus = filterPaymentStatus !== 'isolated' || user.status === 'isolated';
     return matchesRouterGlobal && matchesSession && matchesPaymentStatus;
   });
 
@@ -1528,7 +1551,7 @@ export default function PppoeUsersPage() {
     );
   }
 
-  const activeFilterCount = [filterProfile, filterRouter, filterStatus, filterSession, filterPaymentStatus, filterInstaller].filter(Boolean).length;
+  const activeFilterCount = [filterProfile, filterRouter, filterStatus, filterSession, filterPaymentStatus, filterInstaller, filterArea, filterCollector, filterDueFrom || filterDueTo].filter(Boolean).length;
   const hasAnyFilter = Boolean(searchQuery) || activeFilterCount > 0;
   const statusTone = (st: string) => (st === 'active' ? 'emerald' : st === 'isolated' ? 'amber' : st === 'stop' ? 'slate' : 'red') as 'emerald' | 'amber' | 'slate' | 'red';
   const statusLabel = (st: string) => (st === 'active' ? t('pppoe.active') : st === 'isolated' ? t('pppoe.isolir') : st === 'blocked' ? t('pppoe.block') : st === 'stop' ? 'Stop' : st);
@@ -1604,14 +1627,14 @@ export default function PppoeUsersPage() {
               {activeFilterCount > 0 && <span className={`inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[11px] font-bold ${showFilters ? 'bg-white/25 text-white' : 'bg-primary text-primary-foreground'}`}>{activeFilterCount}</span>}
             </ActionButton>
             {hasAnyFilter && (
-              <ActionButton variant="ghost" icon={<X />} onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); }} aria-label={t('common.reset')}>
+              <ActionButton variant="ghost" icon={<X />} onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); setFilterArea(''); setFilterCollector(''); setFilterDueFrom(''); setFilterDueTo(''); }} aria-label={t('common.reset')}>
                 <span className="hidden sm:inline">{t('common.reset')}</span>
               </ActionButton>
             )}
           </div>
 
           {showFilters && (
-            <div className="mx-4 mt-3 grid grid-cols-2 gap-2.5 rounded-2xl border border-border bg-muted/40 p-3 sm:mx-5 md:grid-cols-3 lg:grid-cols-6">
+            <div className="mx-4 mt-3 grid grid-cols-2 gap-2.5 rounded-2xl border border-border bg-muted/40 p-3 sm:mx-5 md:grid-cols-3 lg:grid-cols-5">
               <div>
                 <label className="mb-1 block text-xs font-medium text-muted-foreground">{t('pppoe.profile')}</label>
                 <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className={filterSelectClass}>
@@ -1655,8 +1678,32 @@ export default function PppoeUsersPage() {
                   <option value="">Semua</option>
                   <option value="paid">Sudah Bayar</option>
                   <option value="unpaid">Belum Bayar</option>
+                  <option value="overdue">Lewat Jatuh Tempo</option>
+                  <option value="none">Belum Ada Tagihan</option>
                   <option value="isolated">Isolir</option>
                 </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">Area</label>
+                <select value={filterArea} onChange={(e) => setFilterArea(e.target.value)} className={filterSelectClass}>
+                  <option value="">Semua area</option>
+                  {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">Kolektor</label>
+                <select value={filterCollector} onChange={(e) => setFilterCollector(e.target.value)} className={filterSelectClass}>
+                  <option value="">Semua kolektor</option>
+                  {collectorOptions.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.scope})</option>)}
+                </select>
+              </div>
+              <div className="col-span-2">
+                <label className="mb-1 block text-xs font-medium text-muted-foreground">Jatuh tempo tagihan (dari - sampai)</label>
+                <div className="flex items-center gap-1.5">
+                  <input type="date" aria-label="Jatuh tempo dari tanggal" value={filterDueFrom} max={filterDueTo || undefined} onChange={(e) => setFilterDueFrom(e.target.value)} className={filterSelectClass} />
+                  <span className="text-xs text-muted-foreground">s/d</span>
+                  <input type="date" aria-label="Jatuh tempo sampai tanggal" value={filterDueTo} min={filterDueFrom || undefined} onChange={(e) => setFilterDueTo(e.target.value)} className={filterSelectClass} />
+                </div>
               </div>
               <div>
                 <label htmlFor="filter-installer" className="mb-1 block text-xs font-medium text-muted-foreground">Instalatur</label>

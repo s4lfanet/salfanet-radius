@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { prisma } from '@/server/db/client';
 import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
+import { parseInvoiceFilter, invoiceFilterWhere } from '@/server/services/customer-filters';
 
 async function verifyTechnician(req: NextRequest) {
   const token = req.cookies.get('technician-token')?.value;
@@ -47,6 +48,10 @@ export async function GET(req: NextRequest) {
   if (status) where.status = status;
   if (routerId) where.routerId = routerId;
   if (areaId) where.areaId = areaId;
+  // Teknisi hanya boleh filter status bayar. Rentang tanggal tagihan dan filter
+  // kolektor sengaja diabaikan di sisi server walaupun dikirim klien.
+  const invoiceWhere = invoiceFilterWhere(parseInvoiceFilter(searchParams, { dates: false }));
+  if (invoiceWhere) where.AND = [invoiceWhere];
   if (search) {
     where.OR = [
       { name: { contains: search } },
@@ -122,5 +127,14 @@ export async function GET(req: NextRequest) {
     paymentStatus: paymentMap.get(u.id) ?? 'paid',
   }));
 
-  return NextResponse.json({ users: enriched, total, page, limit, pages: Math.ceil(total / limit) });
+  // Pilihan filter area dan router/NAS, dikirim sekali pada halaman pertama
+  // (nama saja, tanpa alamat IP) agar klien tidak perlu panggilan tambahan.
+  const filters = page === 1
+    ? {
+        areas: await prisma.pppoeArea.findMany({ where: { isActive: true }, select: { id: true, name: true }, orderBy: { name: 'asc' } }),
+        routers: await prisma.router.findMany({ select: { id: true, name: true }, orderBy: { name: 'asc' } }),
+      }
+    : undefined;
+
+  return NextResponse.json({ users: enriched, total, page, limit, pages: Math.ceil(total / limit), ...(filters ? { filters } : {}) });
 }

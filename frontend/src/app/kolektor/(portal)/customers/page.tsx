@@ -9,6 +9,7 @@ import { waLink, collectorWaText } from '@/components/field/whatsapp';
 import { apiAdmin } from '@/lib/api/client';
 import { formatWIB } from '@/lib/timezone';
 import { ScopeFilter, scopeQuery, type ScopeValue } from '@/components/collector/ScopeFilter';
+import { DueDateRangeFilter, dueRangeQuery, EMPTY_DUE_RANGE, type DueRange } from '@/components/DueDateRangeFilter';
 import { PageHeader, StatusPill, customerStatus, chipClass, LoadingState, ErrorState, EmptyState, ui, fmtRp, toneText } from '@/components/collector/ui';
 import { Search, X, Users, Phone, MapPin, Router, Wifi, CalendarDays, MessageCircle, Receipt, ChevronUp, ChevronDown, ChevronsUpDown, ChevronLeft, ChevronRight, Map as MapIcon, List, Navigation } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -87,6 +88,7 @@ export default function CollectorCustomersPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [scope, setScope] = useState<ScopeValue>({ areaId: '', routerId: '' });
+  const [due, setDue] = useState<DueRange>(EMPTY_DUE_RANGE);
   const [status, setStatus] = useState<(typeof STATUS)[number]['key']>('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'name', dir: 1 });
@@ -114,17 +116,17 @@ export default function CollectorCustomersPage() {
     setLoading(true);
     setLoadError(null);
     try {
-      const res = await apiAdmin<{ users: Customer[] }>(`/api/collector/users?filter=all${scopeQuery(scope)}`);
+      const res = await apiAdmin<{ users: Customer[] }>(`/api/collector/users?filter=all${scopeQuery(scope)}${dueRangeQuery(due)}`);
       setCustomers(res.users || []);
     } catch (e: unknown) {
       setLoadError(e instanceof Error ? e.message : 'Daftar pelanggan gagal dimuat');
     } finally {
       setLoading(false);
     }
-  }, [scope]);
+  }, [scope, due]);
 
   useEffect(() => { loadData(); }, [loadData]);
-  useEffect(() => { setPage(1); }, [status, search, scope, pageSize, sort]);
+  useEffect(() => { setPage(1); }, [status, search, scope, due, pageSize, sort]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -252,11 +254,14 @@ export default function CollectorCustomersPage() {
       </div>
 
       <ScopeFilter value={scope} onChange={setScope} />
+      <DueDateRangeFilter value={due} onChange={setDue} />
 
       {loading ? (
         <LoadingState label="Memuat pelanggan..." />
       ) : loadError ? (
         <ErrorState message={loadError} onRetry={loadData} />
+      ) : customers.length === 0 && (due.from || due.to) ? (
+        <EmptyState icon={<Search className="w-5 h-5" />} title="Tidak ada tagihan jatuh tempo di rentang ini" hint="Ubah atau hapus rentang tanggal jatuh tempo." />
       ) : customers.length === 0 ? (
         <EmptyState icon={<Users className="w-5 h-5" />} title="Belum ada pelanggan di wilayah tugas Anda" hint="Minta admin memeriksa area dan router/NAS Anda di Kelola Kolektor." />
       ) : filtered.length === 0 ? (

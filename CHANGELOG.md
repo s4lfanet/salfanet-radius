@@ -18,6 +18,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 14 Des 2026 (1)
+
+- Daftar pelanggan: filter lengkap di web dan APK. Admin: area, router/NAS, status bayar (sudah, belum, lewat jatuh tempo, belum ada tagihan), kolektor, dan rentang tanggal jatuh tempo (dari - sampai, dipilih sendiri). Kolektor: status bayar dan rentang jatuh tempo di dalam wilayah tugasnya. Teknisi: area, router/NAS, dan status bayar.
+- Status bayar kini dihitung di server sehingga akurat lintas halaman dan ikut ke ekspor.
+- Aturan per role dijaga server: kolektor hanya melihat wilayah tugasnya, teknisi tidak bisa memakai filter kolektor dan tanggal. Tanpa perubahan database atau langkah manual di VPS.
+- APK 2.0.22: semua aplikasi naik versi bersama.
+
+---
+
 ## 13 Des 2026 (46)
 
 - APK 2.0.21: warna teks bermerek di mode terang kini lebih gelap (Admin, Pelanggan, Kolektor, Agen) sehingga terbaca jelas di atas latar halaman, bukan hanya di atas kartu putih. Warna isi (hero, ikon menu) tidak berubah. Teknisi tetap Ocean Blue

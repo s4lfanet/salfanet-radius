@@ -4,6 +4,7 @@ import { ok, created, badRequest, unauthorized, notFound, conflict, serverError 
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/server/db/client';
 import { listPppoeUsers, createPppoeUser, updatePppoeUser, deletePppoeUser } from '@/server/services/pppoe.service';
+import { parseInvoiceFilter } from '@/server/services/customer-filters';
 
 // GET - List PPPoE users (server-side pagination, search, filter)
 export async function GET(request: NextRequest) {
@@ -19,6 +20,9 @@ export async function GET(request: NextRequest) {
       routerId: searchParams.get('routerId'),
       areaId: searchParams.get('areaId'),
       installerId: searchParams.get('installerId'),
+      // Admin boleh semua filter: kolektor penanggung jawab, status bayar, rentang jatuh tempo.
+      collectorId: searchParams.get('collectorId'),
+      invoiceFilter: parseInvoiceFilter(searchParams),
       page: searchParams.get('page') ? parseInt(searchParams.get('page')!, 10) : null,
       limit: searchParams.get('limit') ? parseInt(searchParams.get('limit')!, 10) : null,
       sortBy: searchParams.get('sortBy'),

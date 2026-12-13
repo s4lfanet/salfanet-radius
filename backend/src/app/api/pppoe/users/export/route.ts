@@ -4,6 +4,8 @@ import { generateExcelBuffer, formatDateExport } from '@/lib/utils/export';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { formatWIB } from '@/lib/timezone';
 import { installerLabel, installerUserWhere, parseInstallerFilter } from '@/server/services/installer.service';
+import { parseInvoiceFilter, invoiceFilterWhere } from '@/server/services/customer-filters';
+import { getCollectorScope, scopeWhere } from '@/server/auth/collector-scope';
 
 export async function GET(req: NextRequest) {
   // Any signed-in admin could export before; now the same permission as the list.
@@ -62,14 +64,20 @@ export async function GET(req: NextRequest) {
     }
     Object.assign(where, installerUserWhere(installerFilter));
 
-    // Payment status filter via invoice join
-    if (paymentStatus === 'unpaid') {
-      where.invoices = { some: { status: { in: ['PENDING', 'OVERDUE'] } } };
-    } else if (paymentStatus === 'paid') {
-      where.NOT = { invoices: { some: { status: { in: ['PENDING', 'OVERDUE'] } } } };
-    } else if (paymentStatus === 'isolated') {
+    // Status bayar, rentang jatuh tempo, dan kolektor: sama dengan daftar di layar,
+    // supaya berkas ekspor berisi pelanggan yang sama dengan yang difilter.
+    if (paymentStatus === 'isolated') {
       where.status = 'isolated';
     }
+    const andFilters: unknown[] = [];
+    const invoiceWhere = invoiceFilterWhere(parseInvoiceFilter(searchParams));
+    if (invoiceWhere) andFilters.push(invoiceWhere);
+    const collectorId = searchParams.get('collectorId');
+    if (collectorId) {
+      const scope = await getCollectorScope(collectorId);
+      andFilters.push(scope ? scopeWhere(scope) : { id: { in: [] } });
+    }
+    if (andFilters.length) where.AND = andFilters;
 
     // Fetch PPPoE users with relations
     // P0 security: password is only fetched when includePassword=true

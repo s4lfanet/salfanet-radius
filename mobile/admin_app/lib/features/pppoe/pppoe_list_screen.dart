@@ -225,6 +225,30 @@ class _PppoeListScreenState extends State<PppoeListScreen> {
           children: [
             SearchField(hint: 'Cari nama, username, HP, ID pelanggan', onChanged: _onSearchChanged),
             FilterChipRow(options: _filters, selected: p.statusFilter ?? '', onSelected: (v) => p.setStatusFilter(v.isEmpty ? null : v)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Gap.page, 0, Gap.page, Gap.sm),
+              child: Row(
+                children: [
+                  CustomerFilterButton(
+                    count: p.filter.activeCount,
+                    onPressed: () async {
+                      await p.loadFilterOptions();
+                      if (!context.mounted) return;
+                      final v = await showCustomerFilterSheet(
+                        context,
+                        value: p.filter,
+                        areas: p.areaOptions,
+                        routers: p.routerOptions,
+                        collectors: p.collectorOptions,
+                      );
+                      if (v != null) p.setFilter(v);
+                    },
+                  ),
+                  if (!p.filter.isEmpty)
+                    TextButton(onPressed: () => p.setFilter(CustomerFilterValue.empty), child: const Text('Hapus filter')),
+                ],
+              ),
+            ),
             _InstallerFilterBar(value: p.installerFilter, onChanged: p.setInstallerFilter),
             Expanded(
               child: DataStateView(

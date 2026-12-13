@@ -122,6 +122,12 @@ export default function TechnicianCustomersPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
+  // Teknisi: filter area, router/NAS, dan status bayar. Rentang tanggal tagihan dan kolektor hanya untuk admin dan kolektor.
+  const [filterArea, setFilterArea] = useState('');
+  const [filterRouter, setFilterRouter] = useState('');
+  const [filterPay, setFilterPay] = useState('');
+  const [areaOptions, setAreaOptions] = useState<{ id: string; name: string }[]>([]);
+  const [routerOptions, setRouterOptions] = useState<{ id: string; name: string }[]>([]);
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
   const LIMIT = 30;
@@ -132,7 +138,14 @@ export default function TechnicianCustomersPage() {
       const p = new URLSearchParams({ page: String(page), limit: String(LIMIT) });
       if (search) p.set('search', search);
       if (filterStatus) p.set('status', filterStatus);
-      const data = await apiAdmin<{ users: Customer[]; total: number; pages: number }>(`/api/technician/customers?${p}`);
+      if (filterArea) p.set('areaId', filterArea);
+      if (filterRouter) p.set('routerId', filterRouter);
+      if (filterPay) p.set('paymentStatus', filterPay);
+      const data = await apiAdmin<{ users: Customer[]; total: number; pages: number; filters?: { areas: { id: string; name: string }[]; routers: { id: string; name: string }[] } }>(`/api/technician/customers?${p}`);
+      if (data.filters) {
+        setAreaOptions(data.filters.areas ?? []);
+        setRouterOptions(data.filters.routers ?? []);
+      }
       setCustomers(data.users ?? []);
       setTotal(data.total ?? 0);
       setPages(data.pages ?? 1);
@@ -142,9 +155,9 @@ export default function TechnicianCustomersPage() {
       setLoading(false);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, search, filterStatus, addToast]);
+  }, [page, search, filterStatus, filterArea, filterRouter, filterPay, addToast]);
 
-  useEffect(() => { setPage(1); }, [search, filterStatus]);
+  useEffect(() => { setPage(1); }, [search, filterStatus, filterArea, filterRouter, filterPay]);
   useEffect(() => { loadCustomers(); }, [loadCustomers]);
 
   // Map view: all matching customers with coordinates, not just this page.
@@ -161,6 +174,9 @@ export default function TechnicianCustomersPage() {
       const p = new URLSearchParams({ map: '1' });
       if (search) p.set('search', search);
       if (filterStatus) p.set('status', filterStatus);
+      if (filterArea) p.set('areaId', filterArea);
+      if (filterRouter) p.set('routerId', filterRouter);
+      if (filterPay) p.set('paymentStatus', filterPay);
       const data = await apiAdmin<{ points: Customer[] }>(`/api/technician/customers?${p}`);
       setMapCustomers(data.points ?? []);
     } catch (e: unknown) {
@@ -168,7 +184,7 @@ export default function TechnicianCustomersPage() {
     } finally {
       setMapLoading(false);
     }
-  }, [search, filterStatus]);
+  }, [search, filterStatus, filterArea, filterRouter, filterPay]);
 
   useEffect(() => { if (view === 'map') loadMap(); }, [view, loadMap]);
 
@@ -256,6 +272,23 @@ export default function TechnicianCustomersPage() {
           {STATUS_FILTERS.map((s) => (
             <option key={s} value={s}>{STATUS_LABEL[s]}</option>
           ))}
+        </select>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <select aria-label="Filter area" value={filterArea} onChange={(e) => setFilterArea(e.target.value)} className="px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-foreground focus:outline-none focus:border-border transition">
+          <option value="">Semua area</option>
+          {areaOptions.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+        </select>
+        <select aria-label="Filter router atau NAS" value={filterRouter} onChange={(e) => setFilterRouter(e.target.value)} className="px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-foreground focus:outline-none focus:border-border transition">
+          <option value="">Semua router/NAS</option>
+          {routerOptions.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+        </select>
+        <select aria-label="Filter status pembayaran" value={filterPay} onChange={(e) => setFilterPay(e.target.value)} className="px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-foreground focus:outline-none focus:border-border transition">
+          <option value="">Semua pembayaran</option>
+          <option value="unpaid">Belum bayar</option>
+          <option value="overdue">Lewat jatuh tempo</option>
+          <option value="paid">Sudah bayar</option>
         </select>
       </div>
 
