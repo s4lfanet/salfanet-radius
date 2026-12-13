@@ -65,5 +65,14 @@ APK Teknisi dan Kolektor (13 Des 2026, lanjutan):
 
 Audit statis Teknisi: semua layar daftar punya state error/kosong/refresh, tombol lonceng sudah 48 dp dengan label pembaca layar, tidak ada warna hex di luar tema selain lencana di atas. Absensi, GPS, kamera, selfie, dan tracking tidak disentuh. Audit Agen: belum dilakukan.
 
+APK Agen, Pelanggan, dan Kolektor (13 Des 2026, lanjutan):
+
+| # | Perubahan | Status |
+|---|---|---|
+| 10 | WebView pembayaran (Agen dan Pelanggan): callback `onProgress`, `onPageStarted`, dan `onWebResourceError` kini memeriksa `mounted` sebelum `setState` (sebelumnya bisa memicu "setState() called after dispose" bila halaman menutup saat memuat); pesan error tidak lagi menampilkan kode teknis WebView, diganti kalimat tindakan | IMPLEMENTED |
+| 11 | Pelanggan, Speed Test: sebelumnya tanpa penanganan gagal muat (layar kosong bila offline); kini ada `AppErrorState` dengan tombol coba lagi, dan `setState` dijaga `mounted` | IMPLEMENTED |
+
+Audit statis Agen: tombol kirim (isi saldo, generate voucher) sudah menonaktifkan diri saat sibuk; daftar punya state error/kosong/refresh. Audit Kolektor: statcard memakai `ColoredStatCard`/`_Figure` bersama dengan `FittedBox` skala turun dan angka tabular, jadi nominal tidak terpotong; tata letak sudah diuji lebar 320-600 dp dan teks 2x di CI (data contoh). Tidak ada perubahan lain yang terbukti perlu.
+
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 
