@@ -252,7 +252,7 @@ class _Palette {
     borderStrong: Color(0xFF7D8799),
     text: Color(0xFF0F172A),
     textMuted: Color(0xFF4B5768),
-    primary: RoleColorTokens.kolektor.light,
+    primary: RoleColorTokens.kolektor.textLight,
     danger: Color(0xFFB91C1C),
     tones: AppTones.light,
   );
@@ -261,9 +261,9 @@ class _Palette {
     brightness: Brightness.dark,
     background: RoleColorTokens.kolektor.darkBackground,
     surface: RoleColorTokens.kolektor.darkSurface,
-    surfaceMuted: Color(0xFF232C45),
-    border: Color(0xFF33415C),
-    borderStrong: Color(0xFF6B7894),
+    surfaceMuted: RoleColorTokens.kolektor.darkContainer,
+    border: RoleColorTokens.kolektor.darkBorder,
+    borderStrong: RoleColorTokens.kolektor.darkBorderStrong,
     text: Color(0xFFE6EAF2),
     textMuted: Color(0xFFA3AEC2),
     primary: RoleColorTokens.kolektor.dark,
@@ -283,10 +283,10 @@ class AppTones extends ThemeExtension<AppTones> {
   final Map<Tone, Color> colors;
 
   static const light = AppTones({
-    Tone.primary: Color(0xFFB45309),
+    Tone.primary: Color(0xFF994708),
     Tone.accent: Color(0xFF4F46E5),
     Tone.success: Color(0xFF047857),
-    Tone.warning: Color(0xFFB45309),
+    Tone.warning: Color(0xFFAB4F09),
     // red-700: red-600 is 4.8:1 on white and drops below 4.5:1 once it
     // sits on its own pill tint.
     Tone.danger: Color(0xFFB91C1C),

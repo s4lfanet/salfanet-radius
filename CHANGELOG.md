@@ -18,6 +18,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 13 Des 2026 (46)
+
+- APK 2.0.21: warna teks bermerek di mode terang kini lebih gelap (Admin, Pelanggan, Kolektor, Agen) sehingga terbaca jelas di atas latar halaman, bukan hanya di atas kartu putih. Warna isi (hero, ikon menu) tidak berubah. Teknisi tetap Ocean Blue
+- Mode gelap: latar halaman, kartu, wadah, dan garis tepi kini satu rona per peran (sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin). Teks utama dan sekunder terbaca di semua lapisan
+- Peringatan (amber) di mode terang sedikit lebih tua agar terbaca di atas wadah netral
+
+---
+
 ## [5.52.0] - 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
 
 Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:

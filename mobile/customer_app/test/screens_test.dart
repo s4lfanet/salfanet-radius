@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:customer_app/core/theme/theme_controller.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show RoleColorTokens;
 import 'package:customer_app/core/api/api_client.dart';
 import 'package:customer_app/core/company/company_provider.dart';
 import 'package:customer_app/core/theme/app_theme.dart';
@@ -394,7 +395,7 @@ void main() {
     expect(tester.widget<Text>(find.descendant(of: topUp, matching: find.text('Isi Saldo'))).softWrap, isFalse);
     expect(find.text('Unduh 100 Mbps'), findsOneWidget);
     expect(find.text('Unggah 100 Mbps'), findsOneWidget);
-    expect(Theme.of(tester.element(renew)).colorScheme.primary, kBrandSeed);
+    expect(Theme.of(tester.element(renew)).colorScheme.primary, RoleColorTokens.pelanggan.textLight);
     expect(tester.takeException(), isNull);
   });
 

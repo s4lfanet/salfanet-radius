@@ -2,7 +2,7 @@
 
 ## Peran warna
 
-Hijau sukses/aktif/lunas, merah gagal/offline/bahaya, amber peringatan/tertunda, biru informasi, netral pendukung. Palet role tetap: Admin #465FFF, Teknisi #0369A1, Kolektor #B45309, Agen #047857, Pelanggan #465FFF.
+Hijau sukses/aktif/lunas, merah gagal/offline/bahaya, amber peringatan/tertunda, biru informasi, netral pendukung. Palet role tetap: Admin #465FFF, Teknisi #0369A1, Kolektor #B45309, Agen #047857, Pelanggan #465FFF (warna isi). Untuk teks dan ikon di mode terang dipakai nada `textLight`: Admin/Pelanggan #3C51D9, Teknisi #0369A1, Kolektor #994708, Agen #047253. Mode gelap punya tangga surface per role (`darkLow` sampai `darkHighest`, `darkBorder`) yang satu rona dengan surface role itu.
 
 ## Kontras terukur (WCAG, dihitung dari nilai token)
 

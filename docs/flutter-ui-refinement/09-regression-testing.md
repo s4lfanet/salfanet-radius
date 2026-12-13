@@ -30,16 +30,11 @@ Yang lulus (assert 4,5:1 untuk teks, 3:1 untuk komponen non-teks):
 - Teks sekunder `onSurfaceVariant`: terendah 5,36:1 (gelap, `surfaceContainerHigh`).
 - Garis kontrol (`outline`) terhadap kartu dan latar: terendah 3,29:1 (terang, latar halaman); gelap 3,47:1 sampai 3,98:1.
 
-Batas yang diketahui (belum diubah karena menyangkut warna merek yang ditetapkan):
+Pembaruan 13 Des 2026 (malam), APK 2.0.21: batas di bawah 4,5:1 yang dicatat sebelumnya sudah ditangani. Teks bermerek di mode terang kini memakai token `textLight` (Admin/Pelanggan `#3C51D9`, Kolektor `#994708`, Agen `#047253`, Teknisi tetap `#0369A1`), sedangkan warna isi `light` (hero, ikon menu) tidak berubah. Dihitung dari nilai token: terendah 4,59:1 (Agen/Teknisi di `surfaceContainerHighest`), Admin/Pelanggan 4,82:1, Kolektor 4,98:1. Teks peringatan terang `#AB4F09` 4,85:1 di wadah netral. Test `contrast_audit_test.dart` sekarang menegaskan 4,5:1 untuk teks merek di semua lapisan surface, semua role, terang dan gelap.
 
-| Pasangan (mode terang) | Rasio | Batas teks 4,5:1 |
-|---|---|---|
-| Merek Admin/Pelanggan `#465FFF` sebagai teks di latar halaman `#F1F4F9` | 4,39:1 | di bawah |
-| Merek Admin/Pelanggan sebagai teks di wadah netral `#EEF2F7` | 4,30:1 | di bawah |
-| Merek Kolektor `#B45309` sebagai teks di wadah netral | 4,47:1 | di bawah (tipis) |
-| Teks semantik peringatan `#B45309` di wadah netral | 4,47:1 | di bawah (tipis) |
+Mode gelap: tangga surface (low, container, high, highest, garis, tepi kontrol) kini diturunkan dari surface tiap role dan dicatat di `RoleColorTokens`. Sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin. Test menegaskan urutan kecerahan lapisan, selisih rona dengan surface maksimal 12°, teks utama 7:1 dan teks sekunder 4,5:1 di semua lapisan, serta tepi kontrol 3:1.
 
-Dampak: label tombol teks atau tautan bermerek yang diletakkan langsung di latar halaman (bukan di dalam kartu putih) pada Admin/Pelanggan terang bisa terasa sedikit pudar bagi sebagian pengguna. Teks tebal dan besar (batas 3:1) tidak terpengaruh. Pilihan perbaikan yang butuh keputusan desain: pakai nada merek yang sedikit lebih tua untuk teks di luar kartu, atau letakkan aksi bermerek di dalam kartu. Belum dikerjakan.
+Belum diukur: warna kustom per layar di luar token, dan tampilan sebenarnya di perangkat. Baseline golden `premium_*` berubah dan dibuat ulang lewat workflow `update_goldens`.
 
 Cakupan: hanya token tema. Kontras di atas gradien hero diuji di `premium_components_test.dart` (titik awal dan akhir). Kontras di atas gambar atau konten dinamis, serta komponen dengan warna kustom di tiap layar, belum diukur.
 

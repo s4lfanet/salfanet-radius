@@ -14,20 +14,69 @@ double _contrast(Color a, Color b) {
 /// Melengkapi premium_components_test.dart: di sini pasangan yang dipakai di
 /// luar wadah bermerek (teks tombol, tautan, ikon, garis) dan lapisan surface.
 ///
-/// Batas yang diketahui di mode terang (dicatat di docs/flutter-ui-refinement/09-regression-testing.md):
-/// warna merek Admin/Pelanggan (#465FFF) sebagai TEKS di atas latar halaman
-/// (4,39:1) dan wadah netral (4,30:1) sedikit di bawah 4,5:1. Karena itu teks
-/// bermerek di mode terang hanya diuji pada kartu putih, sedangkan untuk
-/// komponen non-teks (ikon, indikator) berlaku batas 3:1 di semua lapisan.
+/// Teks bermerek di mode terang memakai `textLight` (satu nada lebih tua dari
+/// warna isi `light`), jadi lulus 4,5:1 di atas latar halaman, kartu, dan semua
+/// lapisan wadah. Tangga surface mode gelap diturunkan dari surface tiap role,
+/// sehingga latar, wadah, dan tulisan satu rona.
 void main() {
-  List<(String, ColorScheme)> schemes() => [
-        for (final role in SalfanetRole.values)
-          for (final b in Brightness.values) ('${role.name}/${b.name}', buildSalfanetColorScheme(role, b)),
-      ];
+  test('teks merek terbaca (4,5:1) di atas semua lapisan surface, semua role dan mode', () {
+    for (final role in SalfanetRole.values) {
+      for (final b in Brightness.values) {
+        final cs = buildSalfanetColorScheme(role, b);
+        for (final (label, layer) in [
+          ('surface', cs.surface),
+          ('background', salfanetBackground(role, b)),
+          ('low', cs.surfaceContainerLow),
+          ('container', cs.surfaceContainer),
+          ('high', cs.surfaceContainerHigh),
+          ('highest', cs.surfaceContainerHighest),
+        ]) {
+          expect(_contrast(cs.primary, layer), greaterThanOrEqualTo(4.5), reason: 'primary/$label ${role.name}/${b.name}');
+        }
+      }
+    }
+  });
 
-  test('teks merek terbaca (4,5:1) di atas surface kartu, semua role dan mode', () {
-    for (final (name, cs) in schemes()) {
-      expect(_contrast(cs.primary, cs.surface), greaterThanOrEqualTo(4.5), reason: 'primary/surface $name');
+  test('teks putih di atas isi merek (hero, tombol) tetap >= 4,5:1', () {
+    for (final role in SalfanetRole.values) {
+      final t = RoleColorTokens.of(role);
+      expect(_contrast(Colors.white, t.light), greaterThanOrEqualTo(4.5), reason: 'putih/light ${role.name}');
+      expect(_contrast(Colors.white, t.textLight), greaterThanOrEqualTo(4.5), reason: 'putih/textLight ${role.name}');
+    }
+  });
+
+  test('teks utama dan sekunder mode gelap terbaca di semua lapisan tiap role', () {
+    for (final role in SalfanetRole.values) {
+      final cs = buildSalfanetColorScheme(role, Brightness.dark);
+      for (final layer in [
+        salfanetBackground(role, Brightness.dark),
+        cs.surface,
+        cs.surfaceContainerLow,
+        cs.surfaceContainer,
+        cs.surfaceContainerHigh,
+        cs.surfaceContainerHighest,
+      ]) {
+        expect(_contrast(cs.onSurface, layer), greaterThanOrEqualTo(7.0), reason: 'onSurface ${role.name}');
+        expect(_contrast(cs.onSurfaceVariant, layer), greaterThanOrEqualTo(4.5), reason: 'onSurfaceVariant ${role.name}');
+      }
+    }
+  });
+
+  test('tangga surface gelap satu rona dengan surface role dan makin terang', () {
+    for (final role in SalfanetRole.values) {
+      final t = RoleColorTokens.of(role);
+      final steps = [t.darkBackground, t.darkSurface, t.darkContainer, t.darkHigh, t.darkHighest];
+      for (var i = 1; i < steps.length; i++) {
+        expect(steps[i].computeLuminance(), greaterThan(steps[i - 1].computeLuminance()), reason: 'urutan ${role.name} #$i');
+      }
+      final base = HSLColor.fromColor(t.darkSurface);
+      for (final c in [t.darkLow, t.darkContainer, t.darkHigh, t.darkHighest, t.darkBorder]) {
+        final hsl = HSLColor.fromColor(c);
+        var diff = (hsl.hue - base.hue).abs();
+        if (diff > 180) diff = 360 - diff;
+        expect(diff, lessThanOrEqualTo(12), reason: 'rona ${role.name}');
+      }
+      expect(_contrast(t.darkBorderStrong, t.darkSurface), greaterThanOrEqualTo(3.0), reason: 'tepi kontrol ${role.name}');
     }
   });
 
