@@ -473,7 +473,7 @@ List<Widget> _customerSections(BuildContext context, Map<String, dynamic> user) 
                 dense: true,
                 leading: Icon(Icons.receipt_long_outlined, size: 20, color: context.tone('${inv['status']}'.toUpperCase() == 'OVERDUE' ? Tone.danger : Tone.warning)),
                 title: Text('${inv['number'] ?? inv['invoiceNumber'] ?? 'Tagihan'}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
-                subtitle: Text('${inv['period'] ?? inv['dueDate'] ?? ''}'.toString(), style: const TextStyle(fontSize: 11.5)),
+                subtitle: Text(_invoiceSubtitle(inv), style: const TextStyle(fontSize: 11.5)),
                 trailing: Text(formatCurrency(num.tryParse('${inv['amount']}') ?? 0), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                 onTap: () => _invoiceMenu(context, '${inv['id']}', paid: false, hasPhone: '${user['phone'] ?? ''}'.trim().isNotEmpty),
               ),
@@ -714,4 +714,12 @@ Future<void> _promise(BuildContext context, Map<String, dynamic> user, Map<Strin
 
 Future<void> _sendInvoice(BuildContext context, Map<String, dynamic> inv) async {
   await openInvoiceWhatsApp(context, invoiceId: '${inv['id']}');
+}
+
+/// Periode tagihan; bila tidak ada, jatuh tempo dalam format tanggal biasa (bukan teks ISO mentah).
+String _invoiceSubtitle(Map inv) {
+  final period = inv['period']?.toString() ?? '';
+  if (period.isNotEmpty) return period;
+  final due = DateTime.tryParse('${inv['dueDate'] ?? ''}');
+  return due == null ? '' : 'Jatuh tempo ${formatDate(due.toLocal())}';
 }

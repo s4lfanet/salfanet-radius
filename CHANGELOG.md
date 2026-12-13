@@ -14,6 +14,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - APK 2.0.18: Pelanggan, layar Upgrade Paket punya tombol coba lagi saat gagal memuat dan penjelasan bila tidak ada paket yang lebih tinggi.
 - APK 2.0.18: Pelanggan, istilah teknis diganti bahasa awam: "Mulai Ulang Modem" dan "Nama WiFi".
 - APK 2.0.18: semua aplikasi, transisi antarhalaman diperbaiki agar halaman lama dan baru tidak terlihat bertumpuk sesaat (misalnya dari Keuangan ke Pembayaran Manual).
+- APK 2.0.18: Teknisi, angka merah pada lonceng notifikasi lebih kontras. Kolektor, daftar tagihan belum lunas menampilkan jatuh tempo dengan tanggal yang mudah dibaca.
 - Semua APK dinaikkan ke versi 2.0.18 agar selaras.
 
 ---

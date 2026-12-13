@@ -56,5 +56,14 @@ Lintas APK (13 Des 2026, lanjutan, ditemukan saat audit Admin):
 
 Audit statis APK Admin: layar daftar memakai `DataStateView` (loading, error dengan coba lagi, kosong dengan penjelasan) secara konsisten, termasuk Pembayaran Manual. Polling: daftar PPPoE sudah dibatasi `TickerMode`; polling QRIS 5 detik dan status build 10 detik hanya berjalan saat layar terbuka dan dibatalkan di `dispose`. Tidak ada temuan lain yang cukup kuat untuk diubah tanpa melihat layarnya.
 
+APK Teknisi dan Kolektor (13 Des 2026, lanjutan):
+
+| # | Perubahan | Status |
+|---|---|---|
+| 8 | Teknisi: lencana angka notifikasi memakai `#B91C1C` (kontras terukur 6,47:1 dengan teks putih) menggantikan `#EF4444` (3,76:1, di bawah 4,5:1 untuk teks 10 sp) | IMPLEMENTED |
+| 9 | Kolektor: subjudul tagihan belum lunas di detail pelanggan tidak lagi menampilkan teks tanggal ISO mentah bila `period` kosong; kini "Jatuh tempo <tanggal>" | IMPLEMENTED |
+
+Audit statis Teknisi: semua layar daftar punya state error/kosong/refresh, tombol lonceng sudah 48 dp dengan label pembaca layar, tidak ada warna hex di luar tema selain lencana di atas. Absensi, GPS, kamera, selfie, dan tracking tidak disentuh. Audit Agen: belum dilakukan.
+
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 
