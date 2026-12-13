@@ -3,7 +3,7 @@
 Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with FreeRADIUS integration supporting PPPoE and Hotspot authentication.
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
-> **Version:** 5.51.0 - Installer Terpisah untuk Debian 12 dan 13
+> **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
 > **APK terbaru:** 2.0.19 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
@@ -1129,6 +1129,20 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### v5.52.0 — 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
+
+Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:
+
+- Semua APK (Admin, Teknisi, Kolektor, Agen, Pelanggan) disamakan di versi 2.0.19: tampilan Premium Colorful, transisi halaman, kontras warna, tombol Keluar yang langsung ke halaman login, dan ikon Keluar di bar atas.
+- Monitoring perangkat: notifikasi PPPoE putus/tersambung aktual lewat skrip router, notifikasi ONU menyebut nama pelanggan, dan pemberitahuan naik/turun hanya ke Telegram dan WhatsApp admin.
+- Hotspot: tombol "Tambah User" untuk membuat satu user manual tanpa generate voucher.
+- Download APK: pembuatan aplikasi native di server sendiri (nama aplikasi, logo perusahaan, peringatan RAM/disk, ekstrak artefak yang tahan chown).
+- Invoice: cetak dari APK Admin dan Kolektor, logo perusahaan, bukti pembayaran lengkap di halaman /pay, dan pratinjau WhatsApp yang benar.
+- Jaringan: gangguan FTTH, dampak dan kualitas data, anggaran redaman, peta jaringan terpadu, dan foto node (diadopsi dari Salfanet NMS).
+- Portal web berbahasa Indonesia (/teknisi, /kolektor, /pelanggan, /agen) dan absensi dengan radius ketat.
+
+Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update di admin mengenali rilis ini.
+
 ### 13 Des 2026 (43)
 
 - README di GitHub kini ikut memuat rilis harian terbaru dan versi APK terbaru (sebelumnya berhenti di 7 Des 2026 karena skrip sinkron hanya membaca judul berkurung); panduan build APK menambah penanganan galat "Cannot change ownership"
@@ -1157,12 +1171,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Notifikasi perangkat naik/turun (PPPoE putus/tersambung, router, OLT, ONU tidak terpantau/terpantau lagi) kini hanya dikirim ke Telegram dan WhatsApp admin. Lonceng dan push FCM ke aplikasi admin untuk kejadian ini dimatikan.
 - Notifikasi redaman ONU tinggi dan insiden jaringan tidak berubah.
-- Berlaku otomatis lewat update web; tidak ada perubahan APK.
-
-### 12 Des 2026 (39)
-
-- Notifikasi "ONU Tidak Terpantau" dan "ONU Terpantau Lagi" yang muncul berulang untuk ONU yang sebenarnya online sudah diperbaiki. Penyebabnya batas 15 menit tanpa Inform dari ACS dipakai untuk semua ONU, padahal sebagian ONU melapor lebih jarang.
-- Batas kini mengikuti interval Inform tiap ONU (3 kali interval, minimal 15 menit), dan ONU yang sesi PPPoE-nya masih aktif tidak dianggap mati.
 - Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->

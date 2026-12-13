@@ -6,6 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [5.52.0] - 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
+
+Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:
+
+- Semua APK (Admin, Teknisi, Kolektor, Agen, Pelanggan) disamakan di versi 2.0.19: tampilan Premium Colorful, transisi halaman, kontras warna, tombol Keluar yang langsung ke halaman login, dan ikon Keluar di bar atas.
+- Monitoring perangkat: notifikasi PPPoE putus/tersambung aktual lewat skrip router, notifikasi ONU menyebut nama pelanggan, dan pemberitahuan naik/turun hanya ke Telegram dan WhatsApp admin.
+- Hotspot: tombol "Tambah User" untuk membuat satu user manual tanpa generate voucher.
+- Download APK: pembuatan aplikasi native di server sendiri (nama aplikasi, logo perusahaan, peringatan RAM/disk, ekstrak artefak yang tahan chown).
+- Invoice: cetak dari APK Admin dan Kolektor, logo perusahaan, bukti pembayaran lengkap di halaman /pay, dan pratinjau WhatsApp yang benar.
+- Jaringan: gangguan FTTH, dampak dan kualitas data, anggaran redaman, peta jaringan terpadu, dan foto node (diadopsi dari Salfanet NMS).
+- Portal web berbahasa Indonesia (/teknisi, /kolektor, /pelanggan, /agen) dan absensi dengan radius ketat.
+
+Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update di admin mengenali rilis ini.
+
+---
+
 ## 13 Des 2026 (43)
 
 - README di GitHub kini ikut memuat rilis harian terbaru dan versi APK terbaru (sebelumnya berhenti di 7 Des 2026 karena skrip sinkron hanya membaca judul berkurung); panduan build APK menambah penanganan galat "Cannot change ownership"
