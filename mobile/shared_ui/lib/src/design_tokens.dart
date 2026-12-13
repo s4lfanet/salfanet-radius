@@ -19,6 +19,13 @@ class RoleColorTokens {
     required this.onContainerDark,
     required this.darkBackground,
     required this.darkSurface,
+    required this.textLight,
+    required this.darkLow,
+    required this.darkContainer,
+    required this.darkHigh,
+    required this.darkHighest,
+    required this.darkBorder,
+    required this.darkBorderStrong,
   });
 
   /// Warna merek di mode terang (juga latar hero; teks putih di atasnya).
@@ -39,6 +46,24 @@ class RoleColorTokens {
   final Color darkBackground;
   final Color darkSurface;
 
+  /// Warna merek untuk teks dan ikon di mode terang (di atas latar halaman,
+  /// kartu, dan wadah netral). Satu nada lebih tua dari [light] supaya tetap
+  /// >= 4,5:1 sampai di atas surfaceContainerHighest. [light] tetap dipakai
+  /// untuk isi (hero, tombol dengan teks putih).
+  final Color textLight;
+
+  /// Tangga permukaan gelap, diturunkan dari [darkSurface] role yang sama
+  /// supaya latar, kartu, wadah, dan garis tepi satu rona (tidak lagi
+  /// memakai biru Admin untuk semua role).
+  final Color darkLow;
+  final Color darkContainer;
+  final Color darkHigh;
+  final Color darkHighest;
+  final Color darkBorder;
+
+  /// Tepi kontrol (input, tombol outline): >= 3:1 di atas [darkSurface].
+  final Color darkBorderStrong;
+
   static const admin = RoleColorTokens(
     light: Color(0xFF465FFF),
     dark: Color(0xFF98A6FF),
@@ -49,6 +74,13 @@ class RoleColorTokens {
     onContainerDark: Color(0xFFDDE3FF),
     darkBackground: Color(0xFF12182B),
     darkSurface: Color(0xFF1B2339),
+    textLight: Color(0xFF3C51D9),
+    darkLow: Color(0xFF151C30),
+    darkContainer: Color(0xFF232C45),
+    darkHigh: Color(0xFF2B3652),
+    darkHighest: Color(0xFF303C63),
+    darkBorder: Color(0xFF33415C),
+    darkBorderStrong: Color(0xFF6B7894),
   );
 
   static const teknisi = RoleColorTokens(
@@ -61,6 +93,13 @@ class RoleColorTokens {
     onContainerDark: Color(0xFFBAE6FD),
     darkBackground: Color(0xFF0E1A2B),
     darkSurface: Color(0xFF172538),
+    textLight: Color(0xFF0369A1),
+    darkLow: Color(0xFF122032),
+    darkContainer: Color(0xFF233042),
+    darkHigh: Color(0xFF2C394A),
+    darkHighest: Color(0xFF354152),
+    darkBorder: Color(0xFF3C4858),
+    darkBorderStrong: Color(0xFF6F7884),
   );
 
   static const kolektor = RoleColorTokens(
@@ -73,6 +112,13 @@ class RoleColorTokens {
     onContainerDark: Color(0xFFFDE68A),
     darkBackground: Color(0xFF171A20),
     darkSurface: Color(0xFF21252C),
+    textLight: Color(0xFF994708),
+    darkLow: Color(0xFF1C2026),
+    darkContainer: Color(0xFF2C3037),
+    darkHigh: Color(0xFF35393F),
+    darkHighest: Color(0xFF3E4147),
+    darkBorder: Color(0xFF45484E),
+    darkBorderStrong: Color(0xFF75787C),
   );
 
   static const agen = RoleColorTokens(
@@ -85,6 +131,13 @@ class RoleColorTokens {
     onContainerDark: Color(0xFFA7F3D0),
     darkBackground: Color(0xFF0D1B26),
     darkSurface: Color(0xFF152633),
+    textLight: Color(0xFF047253),
+    darkLow: Color(0xFF11202C),
+    darkContainer: Color(0xFF21313D),
+    darkHigh: Color(0xFF2A3A45),
+    darkHighest: Color(0xFF33424E),
+    darkBorder: Color(0xFF3A4954),
+    darkBorderStrong: Color(0xFF6E7881),
   );
 
   static const pelanggan = RoleColorTokens(
@@ -97,6 +150,13 @@ class RoleColorTokens {
     onContainerDark: Color(0xFFDDE3FF),
     darkBackground: Color(0xFF12182B),
     darkSurface: Color(0xFF1B2339),
+    textLight: Color(0xFF3C51D9),
+    darkLow: Color(0xFF151C30),
+    darkContainer: Color(0xFF232C45),
+    darkHigh: Color(0xFF2B3652),
+    darkHighest: Color(0xFF303C63),
+    darkBorder: Color(0xFF33415C),
+    darkBorderStrong: Color(0xFF6B7894),
   );
 
   static RoleColorTokens of(SalfanetRole role) => switch (role) {
@@ -107,7 +167,8 @@ class RoleColorTokens {
         SalfanetRole.pelanggan => pelanggan,
       };
 
-  Color primary(Brightness b) => b == Brightness.dark ? dark : light;
+  /// Warna primer untuk teks, ikon, dan tombol: [textLight] di mode terang.
+  Color primary(Brightness b) => b == Brightness.dark ? dark : textLight;
   Color container(Brightness b) => b == Brightness.dark ? containerDark : containerLight;
   Color onContainer(Brightness b) => b == Brightness.dark ? onContainerDark : onContainerLight;
   Color onPrimary(Brightness b) => b == Brightness.dark ? const Color(0xFF0B1120) : Colors.white;
@@ -148,7 +209,7 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
 
   static const light = SemanticColors(
     success: SemanticPair(Color(0xFF047857), Color(0xFFD1FAE5), Color(0xFF064E3B)),
-    warning: SemanticPair(Color(0xFFB45309), Color(0xFFFEF3C7), Color(0xFF78350F)),
+    warning: SemanticPair(Color(0xFFAB4F09), Color(0xFFFEF3C7), Color(0xFF78350F)),
     danger: SemanticPair(Color(0xFFB91C1C), Color(0xFFFEE2E2), Color(0xFF7F1D1D)),
     info: SemanticPair(Color(0xFF1D4ED8), Color(0xFFDBEAFE), Color(0xFF1E3A8A)),
     neutral: SemanticPair(Color(0xFF475569), Color(0xFFE2E8F0), Color(0xFF1E293B)),
@@ -286,13 +347,8 @@ abstract final class SurfaceTokens {
   static const lightMuted = Color(0xFF4B5768);
   static const lightBorder = Color(0xFFCBD5E1);
 
-  static const darkLow = Color(0xFF151C30);
-  static const darkContainer = Color(0xFF232C45);
-  static const darkHigh = Color(0xFF2B3652);
-  static const darkHighest = Color(0xFF303C63);
   static const darkText = Color(0xFFE6EAF2);
   static const darkMuted = Color(0xFFA3AEC2);
-  static const darkBorder = Color(0xFF33415C);
 }
 
 /// ColorScheme lengkap untuk satu role: hierarki surface berlapis, wadah merek,
@@ -314,12 +370,12 @@ ColorScheme buildSalfanetColorScheme(SalfanetRole role, Brightness b) {
     onSurfaceVariant: dark ? SurfaceTokens.darkMuted : SurfaceTokens.lightMuted,
     surfaceTint: Colors.transparent,
     surfaceContainerLowest: dark ? t.darkSurface : SurfaceTokens.lightSurface,
-    surfaceContainerLow: dark ? SurfaceTokens.darkLow : SurfaceTokens.lightLow,
-    surfaceContainer: dark ? SurfaceTokens.darkContainer : SurfaceTokens.lightContainer,
-    surfaceContainerHigh: dark ? SurfaceTokens.darkHigh : SurfaceTokens.lightHigh,
-    surfaceContainerHighest: dark ? SurfaceTokens.darkHighest : SurfaceTokens.lightHighest,
-    outline: dark ? const Color(0xFF6B7894) : const Color(0xFF7D8799),
-    outlineVariant: dark ? SurfaceTokens.darkBorder : SurfaceTokens.lightBorder,
+    surfaceContainerLow: dark ? t.darkLow : SurfaceTokens.lightLow,
+    surfaceContainer: dark ? t.darkContainer : SurfaceTokens.lightContainer,
+    surfaceContainerHigh: dark ? t.darkHigh : SurfaceTokens.lightHigh,
+    surfaceContainerHighest: dark ? t.darkHighest : SurfaceTokens.lightHighest,
+    outline: dark ? t.darkBorderStrong : const Color(0xFF7D8799),
+    outlineVariant: dark ? t.darkBorder : SurfaceTokens.lightBorder,
     error: sem.danger.fg,
     errorContainer: sem.danger.container,
     onErrorContainer: sem.danger.onContainer,

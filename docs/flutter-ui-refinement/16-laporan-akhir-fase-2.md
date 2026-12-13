@@ -4,7 +4,7 @@ Status jujur pekerjaan master prompt "Flutter UI/UX Phase 2: Completion and Prod
 
 ## Kesimpulan
 
-Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi halaman, audit kontras, matriks parity, audit regresi, dan test render untuk 13 layar tambahan. Yang belum: pemeriksaan visual per layar, golden baru, test fungsional alur, profiling, TalkBack, dan uji di perangkat. Aplikasi **belum bisa dinyatakan siap produksi** dari sisi UI berdasarkan bukti yang ada; rilis APK 2.0.18 sampai 2.0.20 sudah dibuat dan lolos build dan test CI.
+Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi halaman, audit kontras, matriks parity, audit regresi, dan test render untuk 13 layar tambahan. Yang belum: pemeriksaan visual per layar, golden baru, test fungsional alur, profiling, TalkBack, dan uji di perangkat. Aplikasi **belum bisa dinyatakan siap produksi** dari sisi UI berdasarkan bukti yang ada; rilis APK 2.0.18 sampai 2.0.21 sudah dibuat dan lolos build dan test CI.
 
 ## Hitungan layar (inventaris `02-screen-inventory.md`, 124 baris)
 
@@ -59,3 +59,6 @@ Rincian 13 layar yang naik dari AUDITED ke TESTED hari ini: Teknisi (Tugas cabut
 2. Test render untuk sisa layar Admin (Registrasi, Permintaan Suspend, Ajak Teman, Setoran Kolektor, Status OLT, dsb.), lalu test widget untuk lembar cetak invoice.
 3. Putuskan soal nuansa teks merek di mode terang.
 4. Uji manual di HP: logout, pembayaran WebView, cetak Bluetooth, absensi dan kamera.
+
+
+Pembaruan 13 Des 2026 (malam), APK 2.0.21: kontras teks bermerek di mode terang dan sinkronisasi tangga warna mode gelap per role sudah dikerjakan (detail di `09-regression-testing.md`). Keterbatasan kontras yang tercatat di atas tidak berlaku lagi untuk token tema; layar dengan warna kustom belum diukur.
