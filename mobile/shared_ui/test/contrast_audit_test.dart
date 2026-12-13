@@ -19,11 +19,6 @@ double _contrast(Color a, Color b) {
 /// lapisan wadah. Tangga surface mode gelap diturunkan dari surface tiap role,
 /// sehingga latar, wadah, dan tulisan satu rona.
 void main() {
-  List<(String, ColorScheme)> schemes() => [
-        for (final role in SalfanetRole.values)
-          for (final b in Brightness.values) ('${role.name}/${b.name}', buildSalfanetColorScheme(role, b)),
-      ];
-
   test('teks merek terbaca (4,5:1) di atas semua lapisan surface, semua role dan mode', () {
     for (final role in SalfanetRole.values) {
       for (final b in Brightness.values) {
