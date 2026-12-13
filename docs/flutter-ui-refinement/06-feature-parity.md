@@ -38,7 +38,7 @@ Dibuat otomatis dari definisi menu dan navigasi di kode terbaru (APK 2.0.18+118)
 | Tugas Cabut ONT | `OntRemovalScreen` | `features/ont_removal/ont_removal_screen.dart` | /admin/ont-removal-tasks | hanya tombol menu tampil: more_menu_test.dart |
 | Ajak Teman | `ReferralListScreen` | `features/referrals/referral_list_screen.dart` | /admin/referrals | layar dirender: referrals_screen_test.dart |
 | Pembayaran Manual | `ManualPaymentListScreen` | `features/manual_payments/manual_payment_list_screen.dart` | /admin/manual-payments | hanya tombol menu tampil: screens_test.dart |
-| Payment Gateway | `PaymentGatewayScreen` | `features/resources/settings_resources.dart` | /admin/payment-gateway | tidak ada |
+| Payment Gateway | `PaymentGatewayScreen` | `features/resources/settings_resources.dart` | /admin/payment-gateway | layar dirender: payment_gateway_screen_test.dart |
 | Kasir QRIS | `QrisCashierScreen` | `features/qris_cashier/qris_cashier_screen.dart` | settings.payment | layar dirender: qris_cashier_test.dart |
 | Riwayat Transaksi | `KeuanganScreen` | `features/keuangan/keuangan_screen.dart` | /admin/keuangan | hanya tombol menu tampil: more_menu_test.dart |
 | Biaya Operasional | `BiayaScreen` | `features/keuangan/biaya_screen.dart` | /admin/keuangan/pengeluaran | layar dirender: biaya_screen_test.dart |
@@ -49,9 +49,9 @@ Dibuat otomatis dari definisi menu dan navigasi di kode terbaru (APK 2.0.18+118)
 | Laporan | `LaporanScreen` | `features/reports/report_screens.dart` | /admin/laporan | layar dirender: report_screens_test.dart |
 | Rekap Voucher | `RekapVoucherScreen` | `features/reports/report_screens.dart` | /admin/hotspot/rekap-voucher | layar dirender: report_screens_test.dart |
 | Sesi Online | `SessionListScreen` | `features/sessions/session_list_screen.dart` | /admin/sessions/pppoe | hanya tombol menu tampil: screens_test.dart |
-| Status OLT | `OltStatusScreen` | `features/olt/olt_status_screen.dart` | /admin/olt/monitoring | tidak ada |
+| Status OLT | `OltStatusScreen` | `features/olt/olt_status_screen.dart` | /admin/olt/monitoring | layar dirender: olt_status_screen_test.dart |
 | Alert OLT | `OltAlertScreen` | `features/olt_alerts/olt_alert_screen.dart` | /admin/olt/alerts | tidak ada |
-| GenieACS | `GenieacsScreen` | `features/resources/genieacs_resources.dart` | /admin/genieacs/devices | tidak ada |
+| GenieACS | `GenieacsScreen` | `features/resources/genieacs_resources.dart` | /admin/genieacs/devices | layar dirender: genieacs_screen_test.dart |
 | FreeRADIUS | `FreeradiusScreen` | `features/resources/radius_resources.dart` | /admin/freeradius/status | tidak ada |
 | Peta Jaringan | `NetworkMapScreen` | `features/network_map/network_map_screen.dart` | /admin/network/unified-map | layar dirender: screens_test.dart |
 | Trace Fiber | `FiberTraceScreen` | `features/reports/report_screens.dart` | /admin/network/trace | layar dirender: report_screens_test.dart |

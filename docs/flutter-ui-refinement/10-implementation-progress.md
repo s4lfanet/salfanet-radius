@@ -84,4 +84,6 @@ Test render layar tambahan (13 Des 2026): 8 layar baru di Teknisi, Kolektor, dan
 
 Test render tahap 5 (13 Des 2026, malam): 4 layar Admin baru (Registrasi, Permintaan Suspend, Ajak Teman, Setoran Kolektor), 24 kombinasi per layar, lolos di CI. Tidak ada perubahan kode produksi.
 
+Test render tahap 5 (lanjutan): Status OLT, Jaringan, GenieACS, Payment Gateway, Sistem dan Pembaruan; lolos di CI, termasuk menu Jaringan pada teks 2x (tinggi kartu tetap 76 dp tidak overflow). Tidak ada perubahan kode produksi.
+
 Laporan akhir Fase 2 dengan hitungan layar dan bukti: lihat `16-laporan-akhir-fase-2.md`.

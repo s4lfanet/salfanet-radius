@@ -4,19 +4,19 @@ Status jujur pekerjaan master prompt "Flutter UI/UX Phase 2: Completion and Prod
 
 ## Kesimpulan
 
-Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi halaman, audit kontras, matriks parity, audit regresi, dan test render untuk 17 layar tambahan. Yang belum: pemeriksaan visual per layar, golden baru, test fungsional alur, profiling, TalkBack, dan uji di perangkat. Aplikasi **belum bisa dinyatakan siap produksi** dari sisi UI berdasarkan bukti yang ada; rilis APK 2.0.18 sampai 2.0.21 sudah dibuat dan lolos build dan test CI.
+Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi halaman, audit kontras, matriks parity, audit regresi, dan test render untuk 20 layar tambahan. Yang belum: pemeriksaan visual per layar, golden baru, test fungsional alur, profiling, TalkBack, dan uji di perangkat. Aplikasi **belum bisa dinyatakan siap produksi** dari sisi UI berdasarkan bukti yang ada; rilis APK 2.0.18 sampai 2.0.21 sudah dibuat dan lolos build dan test CI.
 
 ## Hitungan layar (inventaris `02-screen-inventory.md`, 124 baris)
 
 | Status | Jumlah | Arti |
 |---|---|---|
 | VERIFIED | 0 | Tidak ada: butuh pemeriksaan di perangkat |
-| TESTED | 36 | Lolos analyze, build, dan test render di CI (data contoh). Bukan bukti fungsi |
+| TESTED | 39 | Lolos analyze, build, dan test render di CI (data contoh). Bukan bukti fungsi |
 | IMPLEMENTED | 2 | Diubah, belum punya test render sendiri |
-| AUDITED | 86 | Dipindai di kode, belum disentuh |
+| AUDITED | 83 | Dipindai di kode, belum disentuh |
 | BLOCKED | 0 baris | Hal yang diblokir ada di bagian bawah (bukan per layar) |
 
-Rincian 17 layar yang naik dari AUDITED ke TESTED pada 13 Des 2026: Teknisi (Tugas cabut ONT, Jaringan, Gangguan, Riwayat), Kolektor (Setoran Saya, Pelanggan Isolir), Agen (Tiket Bantuan, Notifikasi), Admin (Top Up Saldo, Deposit Agent, Bukti Pembayaran Kolektor, Log Aktivitas, Alert OLT, Registrasi, Permintaan Suspend, Ajak Teman, Setoran Kolektor).
+Rincian 20 layar yang naik dari AUDITED ke TESTED pada 13 Des 2026: Teknisi (Tugas cabut ONT, Jaringan, Gangguan, Riwayat), Kolektor (Setoran Saya, Pelanggan Isolir), Agen (Tiket Bantuan, Notifikasi), Admin (Top Up Saldo, Deposit Agent, Bukti Pembayaran Kolektor, Log Aktivitas, Alert OLT, Registrasi, Permintaan Suspend, Ajak Teman, Setoran Kolektor, Status OLT, Jaringan, GenieACS). Payment Gateway dan Sistem dan Pembaruan juga dites, tetapi berada satu berkas dengan layar pengaturan lain yang belum dites, jadi berkasnya tetap AUDITED.
 
 ## Yang diubah (dari kode, bukan klaim)
 
@@ -36,12 +36,12 @@ Rincian 17 layar yang naik dari AUDITED ke TESTED pada 13 Des 2026: Teknisi (Tug
 | Rilis APK | Build rilis: run `49079290830` (2.0.18), `49083837735` (2.0.19), `49088741503` (2.0.20) |
 | shared_ui test dan golden | Lolos di CI |
 | Kontras warna | `shared_ui/test/contrast_audit_test.dart`, 10 test; catatan di `09-regression-testing.md` |
-| Test render layar | 17 layar baru, 24 kombinasi viewport/skala/tema per layar, tanpa overflow |
+| Test render layar | 20 layar baru, 24 kombinasi viewport/skala/tema per layar, tanpa overflow |
 
 ## Kekurangan yang diketahui
 
 - Kontras mode terang untuk token tema sudah ditangani di APK 2.0.21 (teks merek memakai `textLight`). Warna kustom per layar belum diukur.
-- 86 layar masih AUDITED: belum diperiksa visual satu per satu, belum ada test render.
+- 83 layar masih AUDITED: belum diperiksa visual satu per satu, belum ada test render.
 - Alur fungsional tanpa test otomatis: login, simpan, bayar, setor, absensi, kamera, GPS, tracking, cetak Bluetooth.
 - Golden test baru belum dibuat untuk layar Fase 2.
 - Ikon Keluar dan perilaku logout hanya punya test unit di Teknisi; empat APK lain terbukti lewat build dan analyze, bukan test perilaku.
