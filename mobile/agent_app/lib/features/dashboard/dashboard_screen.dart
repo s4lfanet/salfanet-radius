@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../more/more_screen.dart' show confirmLogout;
 import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext, PremiumBackdrop;
 
 import '../../core/api/api_client.dart';
@@ -186,6 +187,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         title: const Text('Salfanet Agen'),
         actions: [
+          IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => confirmLogout(context)),
           IconButton(
             tooltip: 'Notifikasi',
             icon: Badge(

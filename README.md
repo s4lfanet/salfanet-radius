@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.19 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.20 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1129,6 +1129,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 13 Des 2026 (44)
+
+- APK 2.0.20: semua aplikasi, tombol Keluar kini tampil di halaman depan (Admin, Agen, Kolektor, Pelanggan di bar atas dashboard; Teknisi di samping lonceng pada header Beranda), tidak hanya di menu Lainnya. Tetap meminta konfirmasi sebelum keluar
+
 ### v5.52.0 — 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
 
 Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:
@@ -1166,12 +1170,6 @@ Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update d
 - APK 2.0.18: Teknisi, angka merah pada lonceng notifikasi lebih kontras. Kolektor, daftar tagihan belum lunas menampilkan jatuh tempo dengan tanggal yang mudah dibaca.
 - APK 2.0.18: Agen dan Pelanggan, halaman pembayaran lebih stabil saat ditutup di tengah pemuatan dan pesan gagal muat lebih jelas. Pelanggan, Speed Test punya pesan dan tombol coba lagi bila tidak bisa dimuat.
 - Semua APK dinaikkan ke versi 2.0.18 agar selaras.
-
-### 12 Des 2026 (40)
-
-- Notifikasi perangkat naik/turun (PPPoE putus/tersambung, router, OLT, ONU tidak terpantau/terpantau lagi) kini hanya dikirim ke Telegram dan WhatsApp admin. Lonceng dan push FCM ke aplikasi admin untuk kejadian ini dimatikan.
-- Notifikasi redaman ONU tinggi dan insiden jaringan tidak berubah.
-- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->
 

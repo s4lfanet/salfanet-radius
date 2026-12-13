@@ -242,7 +242,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Lainnya'), actions: [IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => _confirmLogout(context))]),
+      appBar: AppBar(title: const Text('Lainnya'), actions: [IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => confirmLogout(context))]),
       body: Column(
         children: [
           SearchField(
@@ -308,7 +308,7 @@ class _LogoutButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final danger = context.tone(Tone.danger);
     return OutlinedButton.icon(
-      onPressed: () => _confirmLogout(context),
+      onPressed: () => confirmLogout(context),
       style: OutlinedButton.styleFrom(
         foregroundColor: danger,
         side: BorderSide(color: danger.withValues(alpha: 0.5)),
@@ -678,7 +678,7 @@ class WhatsappSendScreen extends StatelessWidget {
 }
 
 /// Dipakai tombol Keluar di menu dan ikon di bar atas.
-Future<void> _confirmLogout(BuildContext context) async {
+Future<void> confirmLogout(BuildContext context) async {
   final auth = context.read<AuthProvider>();
   final ok = await confirmAction(
     context,

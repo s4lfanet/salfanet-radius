@@ -8,6 +8,7 @@ import '../../core/location/tracking_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/helpers.dart';
 import '../../core/widgets/azure.dart';
+import '../account/account_screen.dart';
 import '../auth/auth_provider.dart';
 import '../network/network_screen.dart';
 import '../notifications/notification_bell.dart';
@@ -104,7 +105,10 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListView(
         padding: const EdgeInsets.all(Gap.page),
         children: [
-          WelcomeHeader(name: user?.name ?? '', subtitle: 'Portal Teknisi', trailing: const NotificationBell()),
+          WelcomeHeader(name: user?.name ?? '', subtitle: 'Portal Teknisi', trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            const NotificationBell(),
+            IconButton(tooltip: 'Keluar', constraints: const BoxConstraints(minWidth: 48, minHeight: 48), icon: const Icon(Icons.logout_rounded, color: Colors.white, size: 24), onPressed: () => AccountScreen.confirmLogout(context)),
+          ])),
           const SizedBox(height: Gap.md),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: Gap.md), child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
           if (_loading) const Padding(padding: EdgeInsets.only(bottom: Gap.md), child: LinearProgressIndicator()),
