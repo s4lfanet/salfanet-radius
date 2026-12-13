@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.20 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.21 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1137,6 +1137,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 13 Des 2026 (46)
+
+- APK 2.0.21: warna teks bermerek di mode terang kini lebih gelap (Admin, Pelanggan, Kolektor, Agen) sehingga terbaca jelas di atas latar halaman, bukan hanya di atas kartu putih. Warna isi (hero, ikon menu) tidak berubah. Teknisi tetap Ocean Blue
+- Mode gelap: latar halaman, kartu, wadah, dan garis tepi kini satu rona per peran (sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin). Teks utama dan sekunder terbaca di semua lapisan
+- Peringatan (amber) di mode terang sedikit lebih tua agar terbaca di atas wadah netral
+
 ### v5.52.0 — 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
 
 Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:
@@ -1154,13 +1160,6 @@ Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update d
 ### 13 Des 2026 (43)
 
 - README di GitHub kini ikut memuat rilis harian terbaru dan versi APK terbaru (sebelumnya berhenti di 7 Des 2026 karena skrip sinkron hanya membaca judul berkurung); panduan build APK menambah penanganan galat "Cannot change ownership"
-
-### 13 Des 2026 (42)
-
-- APK 2.0.19: semua aplikasi, tombol Keluar kini langsung membawa ke halaman login tanpa menunggu server (sebelumnya menunggu pembersihan token notifikasi dan sesi, bisa puluhan detik di jaringan lambat tanpa tanda apa pun)
-- APK 2.0.19: semua aplikasi, saat keluar atau sesi habis dengan halaman lain sedang terbuka (profil, detail, dsb.), semua halaman ditutup sehingga login tidak tertutup halaman lama
-- APK 2.0.19: semua aplikasi, ada ikon Keluar di bar atas layar Akun/Lainnya (Teknisi: halaman Pengaturan) selain tombol di bawah, tetap dengan konfirmasi
-- APK 2.0.19: login ulang segera setelah keluar menunggu pembersihan sesi lama selesai, agar sesi baru tidak ikut terhapus
 
 <!-- AUTO-CHANGELOG:END -->
 
