@@ -84,6 +84,7 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> verifyOtp(String otpCode) async {
+    await _signOutTask;
     if (pendingPhone == null) throw ApiException('Sesi login tidak valid, ulangi login.');
     loading = true;
     error = null;
@@ -110,16 +111,27 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Pembersihan sesi yang masih berjalan setelah keluar; login berikutnya menunggunya agar tidak menghapus sesi baru.
+  Future<void>? _signOutTask;
+
   Future<void> logout() async {
-    try {
-      await PushService.instance.unregisterToken();
-    } catch (_) {
-      // Best-effort — don't block logout on a push-token cleanup failure.
-    }
-    await SecureStorage.instance.clearToken();
+    // Layar login tampil seketika. Pembersihan token push dan sesi server berjalan sesudahnya,
+    // karena pada jaringan lambat keduanya bisa memakan puluhan detik tanpa umpan balik.
     customer = null;
     status = AuthStatus.unauthenticated;
     notifyListeners();
+    final task = _cleanUpSession();
+    _signOutTask = task;
+    await task;
+  }
+
+  Future<void> _cleanUpSession() async {
+    try {
+      await PushService.instance.unregisterToken().timeout(const Duration(seconds: 8));
+    } catch (_) {
+      // Best-effort — jangan menahan keluar karena pembersihan token push gagal.
+    }
+    await SecureStorage.instance.clearToken();
   }
 
   /// Called by ApiClient when any request comes back 401 (expired/revoked session).
