@@ -33,6 +33,9 @@ class AccountScreen extends StatelessWidget {
     if (done) await tracking.sync();
   }
 
+  /// Dipakai ikon Keluar di bar atas halaman Pengaturan.
+  static Future<void> confirmLogout(BuildContext context) => const AccountScreen()._logout(context);
+
   Future<void> _logout(BuildContext context) async {
     final ok = await confirmAction(
       context,

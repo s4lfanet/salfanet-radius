@@ -14,12 +14,18 @@ import '../register/register_screen.dart';
 
 /// A tab screen shown as its own page, with a back button.
 class _Page extends StatelessWidget {
-  const _Page(this.title, this.child);
+  const _Page(this.title, this.child, {this.withLogout = false});
   final String title;
   final Widget child;
+  final bool withLogout;
 
   @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text(title)), body: SafeArea(child: child));
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(title), actions: [
+          if (withLogout) IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => AccountScreen.confirmLogout(context)),
+        ]),
+        body: SafeArea(child: child),
+      );
 }
 
 /// Everything that is not a bottom tab, as a responsive icon grid.
@@ -51,7 +57,7 @@ class MenuScreen extends StatelessWidget {
         MenuGrid(children: [
           item(Icons.notifications_outlined, 'Notifikasi', 'Tiket dan tugas yang masuk', const NotificationsScreen()),
           item(Icons.person_outline, 'Profil', 'Nama dan email', const ProfileScreen(), tone: Tone.violet),
-          item(Icons.settings_outlined, 'Pengaturan', 'Server, tema, izin, keluar', const _Page('Pengaturan', AccountScreen()), tone: Tone.neutral),
+          item(Icons.settings_outlined, 'Pengaturan', 'Server, tema, izin, keluar', const _Page('Pengaturan', AccountScreen(), withLogout: true), tone: Tone.neutral),
         ]),
       ],
     );

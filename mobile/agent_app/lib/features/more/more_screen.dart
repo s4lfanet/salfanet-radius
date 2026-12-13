@@ -13,6 +13,11 @@ import '../auth/server_settings_screen.dart';
 import '../notifications/notifications_screen.dart';
 import '../tickets/tickets_screen.dart';
 
+Future<void> _logout(BuildContext context) async {
+  final ok = await confirmAction(context, title: 'Keluar?', message: 'Anda harus masuk kembali dengan kode OTP.', confirmLabel: 'Keluar', destructive: true);
+  if (ok && context.mounted) context.read<AuthProvider>().logout();
+}
+
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -59,7 +64,7 @@ class MoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().user;
     return Scaffold(
-      appBar: AppBar(title: const Text('Akun')),
+      appBar: AppBar(title: const Text('Akun'), actions: [IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => _logout(context))]),
       body: ListView(
         padding: EdgeInsets.fromLTRB(Gap.page, Gap.sm, Gap.page, listBottomPadding(context)),
         children: [
@@ -93,10 +98,7 @@ class MoreScreen extends StatelessWidget {
             tone: Tone.danger,
             title: 'Keluar',
             subtitle: 'Akhiri sesi di perangkat ini',
-            onTap: () async {
-              final ok = await confirmAction(context, title: 'Keluar?', message: 'Anda harus masuk kembali dengan kode OTP.', confirmLabel: 'Keluar', destructive: true);
-              if (ok && context.mounted) context.read<AuthProvider>().logout();
-            },
+            onTap: () => _logout(context),
           ),
           const SizedBox(height: Gap.lg),
           const AppVersionFooter(appName: 'Salfanet Agen'),
