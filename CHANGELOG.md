@@ -10,6 +10,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - APK 2.0.18: Teknisi, warna status biru pada label status kini memakai warna tema sehingga terbaca di mode terang dan gelap.
 - APK 2.0.18: Agen, tombol hapus foto lampiran pada tiket kini cukup besar untuk disentuh dan terbaca oleh pembaca layar.
+- APK 2.0.18: Pelanggan, dashboard tidak lagi memuat ulang data di latar belakang saat Anda membuka tab lain atau aplikasi ditutup sementara (hemat baterai dan kuota).
+- APK 2.0.18: Pelanggan, layar Upgrade Paket punya tombol coba lagi saat gagal memuat dan penjelasan bila tidak ada paket yang lebih tinggi.
+- APK 2.0.18: Pelanggan, istilah teknis diganti bahasa awam: "Mulai Ulang Modem" dan "Nama WiFi".
 - Semua APK dinaikkan ke versi 2.0.18 agar selaras.
 
 ---

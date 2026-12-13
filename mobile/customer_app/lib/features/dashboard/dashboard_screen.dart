@@ -59,7 +59,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
     // screen into a loading state while someone is reading it.
     PushService.instance.incoming.addListener(_refreshBell);
     _liveTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) context.read<DashboardProvider>().load(silent: true);
+      if (!mounted) return;
+      // Tab lain sedang dibuka (TickerMode mati di tab tersembunyi) atau aplikasi di latar belakang: tidak perlu ambil data.
+      if (!TickerMode.valuesOf(context).enabled) return;
+      final state = WidgetsBinding.instance.lifecycleState;
+      if (state != null && state != AppLifecycleState.resumed) return;
+      context.read<DashboardProvider>().load(silent: true);
     });
   }
 

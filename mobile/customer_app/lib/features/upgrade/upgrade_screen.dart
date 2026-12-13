@@ -5,6 +5,7 @@ import '../payment/payment_flow.dart';
 import '../../core/api/api_client.dart';
 import '../../core/formatters.dart';
 import '../../core/theme/feature_colors.dart';
+import '../../core/widgets/state_views.dart';
 import '../../models/package_option.dart';
 import '../auth/auth_provider.dart';
 import 'upgrade_provider.dart';
@@ -71,48 +72,57 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
       body: provider.loading
           ? const Center(child: CircularProgressIndicator())
           : provider.error != null
-              ? Center(child: Text(provider.error!))
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-                  children: [
-                    Text('Pilih Paket Baru', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 8),
-                    ...availablePackages.map((pkg) => _PackageTile(
-                          package: pkg,
-                          isCurrent: customer?.profile?.name == pkg.name,
-                          selected: _selectedPackageId == pkg.id,
-                          onTap: () => setState(() => _selectedPackageId = pkg.id),
-                        )),
-                    if (_selectedPackageId != null && provider.gateways.isNotEmpty) ...[
-                      const SizedBox(height: 20),
-                      Text('Metode Pembayaran', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 8),
-                      RadioGroup<String>(
-                        groupValue: _selectedGateway,
-                        onChanged: (value) => setState(() => _selectedGateway = value),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (final gw in provider.gateways) RadioListTile<String>(value: gw.provider, title: Text(gw.name)),
-                          ],
-                        ),
+              ? ScrollableCenter(child: AppErrorState(message: provider.error!, onRetry: provider.load))
+              : availablePackages.isEmpty
+                  ? const ScrollableCenter(
+                      child: AppEmptyState(
+                        icon: Icons.trending_up_rounded,
+                        accent: FeatureColors.upgrade,
+                        title: 'Belum ada paket yang lebih tinggi',
+                        message: 'Paket Anda sudah yang tertinggi, atau belum ada paket lain yang bisa dipilih. Hubungi admin bila Anda ingin paket khusus.',
                       ),
-                    ],
-                    if (_error != null) ...[
-                      const SizedBox(height: 12),
-                      Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                    ],
-                    if (_selectedPackageId != null) ...[
-                      const SizedBox(height: 20),
-                      FilledButton(
-                        onPressed: provider.submitting ? null : _submit,
-                        child: provider.submitting
-                            ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                            : Text(provider.gateways.isEmpty ? 'Buat Invoice' : 'Bayar Sekarang'),
-                      ),
-                    ],
-                  ],
-                ),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+                      children: [
+                        Text('Pilih Paket Baru', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 8),
+                        ...availablePackages.map((pkg) => _PackageTile(
+                              package: pkg,
+                              isCurrent: customer?.profile?.name == pkg.name,
+                              selected: _selectedPackageId == pkg.id,
+                              onTap: () => setState(() => _selectedPackageId = pkg.id),
+                            )),
+                        if (_selectedPackageId != null && provider.gateways.isNotEmpty) ...[
+                          const SizedBox(height: 20),
+                          Text('Metode Pembayaran', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                          const SizedBox(height: 8),
+                          RadioGroup<String>(
+                            groupValue: _selectedGateway,
+                            onChanged: (value) => setState(() => _selectedGateway = value),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final gw in provider.gateways) RadioListTile<String>(value: gw.provider, title: Text(gw.name)),
+                              ],
+                            ),
+                          ),
+                        ],
+                        if (_error != null) ...[
+                          const SizedBox(height: 12),
+                          Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                        ],
+                        if (_selectedPackageId != null) ...[
+                          const SizedBox(height: 20),
+                          FilledButton(
+                            onPressed: provider.submitting ? null : _submit,
+                            child: provider.submitting
+                                ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                                : Text(provider.gateways.isEmpty ? 'Buat Invoice' : 'Bayar Sekarang'),
+                          ),
+                        ],
+                      ],
+                    ),
     );
   }
 }

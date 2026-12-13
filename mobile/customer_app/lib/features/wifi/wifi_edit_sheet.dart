@@ -87,7 +87,7 @@ class _WifiEditSheetState extends State<_WifiEditSheet> {
               const SizedBox(height: 20),
               TextFormField(
                 controller: _ssidController,
-                decoration: const InputDecoration(labelText: 'Nama WiFi (SSID)'),
+                decoration: const InputDecoration(labelText: 'Nama WiFi'),
                 maxLength: 32,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) return 'Nama WiFi tidak boleh kosong';

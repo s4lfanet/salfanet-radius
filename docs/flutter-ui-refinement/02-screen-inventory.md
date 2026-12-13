@@ -36,7 +36,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/invoices/invoices_screen.dart` | InvoicesScreen | - | 5 | 0 | TESTED (CI, tangkapan layar, uji lebar 320-600 dp dan teks 2x) |
 | `features/more/guide_screen.dart` | GuideScreen | - | 0 | 0 | AUDITED |
 | `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 8 | 0 | TESTED (CI, tangkapan layar, uji lebar 320-600 dp dan teks 2x) |
-| `features/more/profile_screen.dart` | ProfileScreen | - | 2 | 0 | AUDITED |
+| `features/more/profile_screen.dart` | ProfileScreen | - | 2 | 0 | IMPLEMENTED (teks bahasa awam; belum diuji) |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 7 | 0 | AUDITED |
 | `features/payment/manual_transfer_screen.dart` | ManualTransferScreen | - | 1 | 0 | AUDITED |
 | `features/payment/payment_flow.dart` | InvoicePaymentScreen | - | 2 | 0 | AUDITED |
@@ -51,7 +51,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/tickets/ticket_detail_screen.dart` | TicketDetailScreen | - | 0 | 0 | AUDITED |
 | `features/tickets/tickets_screen.dart` | TicketsScreen | - | 4 | 0 | TESTED (CI, tangkapan layar, uji lebar 320-600 dp dan teks 2x) |
 | `features/topup/topup_screen.dart` | TopupScreen, _DirectTopupTab, _ManualTopupTab | - | 1 | 0 | AUDITED |
-| `features/upgrade/upgrade_screen.dart` | UpgradeScreen | - | 1 | 0 | AUDITED |
+| `features/upgrade/upgrade_screen.dart` | UpgradeScreen | - | 1 | 0 | IMPLEMENTED (belum diuji di CI/perangkat) |
 | `features/wifi/wifi_edit_sheet.dart` | _WifiEditSheet | - | 0 | 0 | AUDITED |
 | `features/wifi/wifi_screen.dart` | WifiScreen | - | 6 | 0 | AUDITED |
 

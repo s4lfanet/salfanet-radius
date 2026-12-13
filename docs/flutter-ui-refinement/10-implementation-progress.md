@@ -38,5 +38,15 @@ Perubahan:
 | 2 | Agen: tombol hapus lampiran tiket diperbesar ke target 48 dp dan diberi label pembaca layar "Hapus lampiran" (sebelumnya sekitar 20 dp tanpa label) | IMPLEMENTED (belum dijalankan di CI) |
 | 3 | Versi seluruh APK dinaikkan ke 2.0.18+118 dan shared_ui 2.0.18, sesuai aturan rilis | IMPLEMENTED |
 
+APK Pelanggan (13 Des 2026, lanjutan):
+
+| # | Perubahan | Status |
+|---|---|---|
+| 4 | Dashboard: polling 30 detik kini berhenti saat tab lain dibuka (TickerMode) atau aplikasi di latar belakang; sebelumnya jalan terus karena layar tetap hidup di `LazyIndexedStack` | IMPLEMENTED (belum diukur; BLOCKED tanpa perangkat) |
+| 5 | Upgrade Paket: error memakai `AppErrorState` dengan tombol coba lagi (sebelumnya teks polos), dan ada state kosong bila tidak ada paket lebih tinggi (sebelumnya hanya judul) | IMPLEMENTED |
+| 6 | Bahasa awam: "Reboot Perangkat (ONT)" jadi "Mulai Ulang Modem" (dialog, tombol, notifikasi ikut), "Nama WiFi (SSID)" jadi "Nama WiFi", pesan "Gateway tidak memberi halaman pembayaran" diganti kalimat yang bisa ditindaklanjuti | IMPLEMENTED |
+
+Hasil audit statis APK Pelanggan: tidak ada warna Material mentah di UI (hanya `PdfColors` di PDF), tidak ada pesan error mentah di layar (semua lewat `ApiException.message`). Layar tanpa pull-to-refresh: hub, speedtest, upgrade, renewal, topup, referral; belum dinilai perlu atau tidak.
+
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 

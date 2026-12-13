@@ -34,11 +34,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Reboot Perangkat?'),
-        content: const Text('Koneksi internet Anda akan terputus sementara selama perangkat restart.'),
+        title: const Text('Mulai ulang modem?'),
+        content: const Text('Internet Anda akan terputus sebentar selama modem menyala ulang.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Batal')),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Reboot')),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Mulai Ulang')),
         ],
       ),
     );
@@ -48,7 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       await ApiClient.instance.post('/api/customer/ont/reboot');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Perintah reboot berhasil dikirim')));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Perintah mulai ulang sudah dikirim. Tunggu beberapa menit.')));
       }
     } on ApiException catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
@@ -130,8 +130,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 size: 42,
                 radius: 13,
               ),
-              title: const Text('Reboot Perangkat (ONT)'),
-              subtitle: const Text('Restart modem dari jarak jauh saat internet tersendat'),
+              title: const Text('Mulai Ulang Modem'),
+              subtitle: const Text('Nyalakan ulang modem dari jarak jauh saat internet tersendat'),
               trailing: _rebooting
                   ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
                   : Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
