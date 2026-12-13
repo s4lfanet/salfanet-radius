@@ -35,12 +35,12 @@ Rincian 13 layar yang naik dari AUDITED ke TESTED hari ini: Teknisi (Tugas cabut
 | Build 5 APK, analyze, test | Lolos di CI pada PR #252, #254, #257 (detail run ada di tab Actions) |
 | Rilis APK | Build rilis: run `49079290830` (2.0.18), `49083837735` (2.0.19), `49088741503` (2.0.20) |
 | shared_ui test dan golden | Lolos di CI |
-| Kontras warna | `shared_ui/test/contrast_audit_test.dart`, 6 test; keterbatasan di `09-regression-testing.md` |
+| Kontras warna | `shared_ui/test/contrast_audit_test.dart`, 10 test; catatan di `09-regression-testing.md` |
 | Test render layar | 13 layar baru, 24 kombinasi viewport/skala/tema per layar, tanpa overflow |
 
 ## Kekurangan yang diketahui
 
-- Kontras mode terang: teks warna merek `#465FFF` di latar halaman 4,39:1 dan di wadah netral 4,30:1, Kolektor `#B45309` 4,47:1 (di bawah 4,5:1 untuk teks kecil). Tidak diubah karena warna merek ditetapkan; menunggu keputusan pemilik (pakai nuansa lebih gelap untuk teks di luar kartu atau tidak).
+- Kontras mode terang untuk token tema sudah ditangani di APK 2.0.21 (teks merek memakai `textLight`). Warna kustom per layar belum diukur.
 - 90 layar masih AUDITED: belum diperiksa visual satu per satu, belum ada test render.
 - Alur fungsional tanpa test otomatis: login, simpan, bayar, setor, absensi, kamera, GPS, tracking, cetak Bluetooth.
 - Golden test baru belum dibuat untuk layar Fase 2.

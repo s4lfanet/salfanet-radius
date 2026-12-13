@@ -32,7 +32,7 @@ Yang lulus (assert 4,5:1 untuk teks, 3:1 untuk komponen non-teks):
 
 Pembaruan 13 Des 2026 (malam), APK 2.0.21: batas di bawah 4,5:1 yang dicatat sebelumnya sudah ditangani. Teks bermerek di mode terang kini memakai token `textLight` (Admin/Pelanggan `#3C51D9`, Kolektor `#994708`, Agen `#047253`, Teknisi tetap `#0369A1`), sedangkan warna isi `light` (hero, ikon menu) tidak berubah. Dihitung dari nilai token: terendah 4,59:1 (Agen/Teknisi di `surfaceContainerHighest`), Admin/Pelanggan 4,82:1, Kolektor 4,98:1. Teks peringatan terang `#AB4F09` 4,85:1 di wadah netral. Test `contrast_audit_test.dart` sekarang menegaskan 4,5:1 untuk teks merek di semua lapisan surface, semua role, terang dan gelap.
 
-Mode gelap: tangga surface (low, container, high, highest, garis, tepi kontrol) kini diturunkan dari surface tiap role dan dicatat di `RoleColorTokens`. Sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin. Test menegaskan urutan keterangan lapisan, selisih rona dengan surface maksimal 12°, teks utama 7:1 dan teks sekunder 4,5:1 di semua lapisan, serta tepi kontrol 3:1.
+Mode gelap: tangga surface (low, container, high, highest, garis, tepi kontrol) kini diturunkan dari surface tiap role dan dicatat di `RoleColorTokens`. Sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin. Test menegaskan urutan kecerahan lapisan, selisih rona dengan surface maksimal 12°, teks utama 7:1 dan teks sekunder 4,5:1 di semua lapisan, serta tepi kontrol 3:1.
 
 Belum diukur: warna kustom per layar di luar token, dan tampilan sebenarnya di perangkat. Baseline golden `premium_*` berubah dan dibuat ulang lewat workflow `update_goldens`.
 
