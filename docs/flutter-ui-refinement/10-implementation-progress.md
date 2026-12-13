@@ -74,5 +74,7 @@ APK Agen, Pelanggan, dan Kolektor (13 Des 2026, lanjutan):
 
 Audit statis Agen: tombol kirim (isi saldo, generate voucher) sudah menonaktifkan diri saat sibuk; daftar punya state error/kosong/refresh. Audit Kolektor: statcard memakai `ColoredStatCard`/`_Figure` bersama dengan `FittedBox` skala turun dan angka tabular, jadi nominal tidak terpotong; tata letak sudah diuji lebar 320-600 dp dan teks 2x di CI (data contoh). Tidak ada perubahan lain yang terbukti perlu.
 
+Kontras terukur (13 Des 2026): test `contrast_audit_test.dart` ditambahkan di `shared_ui` (6 test, lima role, terang dan gelap). Detail angka dan empat batas yang diketahui ada di `09-regression-testing.md`. Warna merek tidak diubah.
+
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 
