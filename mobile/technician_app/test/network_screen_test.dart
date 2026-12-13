@@ -97,7 +97,7 @@ void main() {
           await pump(t);
           await t.tap(find.text('Offline').first);
           await t.pumpAndSettle();
-          await _scrollTo(t, find.textContaining('agus.p'));
+          await _scrollTo(t, find.textContaining('agus.p').first);
           expect(find.textContaining('agus.p'), findsWidgets);
           expect(t.takeException(), isNull);
         });
