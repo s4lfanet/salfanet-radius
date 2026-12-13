@@ -59,8 +59,8 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 
 | File | Layar (class) | Komponen premium | Warna hardcode | Gradien | Status |
 |---|---|---|---|---|---|
-| `features/activity_log/activity_log_screen.dart` | ActivityLogScreen | - | 0 | 0 | AUDITED |
-| `features/agents/agent_deposit_list_screen.dart` | AgentDepositListScreen | - | 0 | 0 | AUDITED |
+| `features/activity_log/activity_log_screen.dart` | ActivityLogScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
+| `features/agents/agent_deposit_list_screen.dart` | AgentDepositListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/ai_assistant/ai_assistant_screen.dart` | AiAssistantScreen | - | 0 | 0 | AUDITED |
 | `features/approvals/approval_list_screen.dart` | ApprovalListScreen, _View | - | 0 | 0 | AUDITED |
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
@@ -79,9 +79,9 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/network_map/network_map_screen.dart` | NetworkMapScreen | - | 0 | 0 | AUDITED |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
 | `features/olt/olt_status_screen.dart` | OltStatusScreen | - | 0 | 0 | AUDITED |
-| `features/olt_alerts/olt_alert_screen.dart` | OltAlertScreen | - | 0 | 0 | AUDITED |
+| `features/olt_alerts/olt_alert_screen.dart` | OltAlertScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/ont_removal/ont_removal_screen.dart` | OntRemovalScreen, _CreateSheet | - | 0 | 0 | AUDITED |
-| `features/payment_proofs/payment_proof_list_screen.dart` | PaymentProofListScreen | - | 0 | 0 | AUDITED |
+| `features/payment_proofs/payment_proof_list_screen.dart` | PaymentProofListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/pppoe/pppoe_bulk.dart` | _AuditResultScreen | - | 0 | 0 | AUDITED |
 | `features/pppoe/pppoe_detail_screen.dart` | PppoeDetailScreen | - | 0 | 0 | AUDITED |
 | `features/pppoe/pppoe_list_screen.dart` | PppoeListScreen | - | 0 | 0 | AUDITED |
@@ -104,7 +104,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/suspend_requests/suspend_request_list_screen.dart` | SuspendRequestListScreen, _View | - | 0 | 0 | AUDITED |
 | `features/tickets/ticket_detail_screen.dart` | TicketDetailScreen | - | 0 | 0 | AUDITED |
 | `features/tickets/ticket_list_screen.dart` | TicketListScreen, _View | - | 0 | 0 | TESTED (uji lebar 320-600 dp, teks 1x-2x, data contoh) |
-| `features/topup_requests/topup_request_list_screen.dart` | TopupRequestListScreen | - | 0 | 0 | AUDITED |
+| `features/topup_requests/topup_request_list_screen.dart` | TopupRequestListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 
 ## APK Technician (22 file fitur)
 
@@ -118,13 +118,13 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
 | `features/customers/customers_screen.dart` | CustomersScreen, CustomerDetailScreen | - | 3 | 0 | AUDITED |
 | `features/genieacs/genieacs_screen.dart` | GenieacsScreen, DeviceScreen | - | 0 | 0 | AUDITED |
-| `features/history/history_screen.dart` | HistoryScreen | - | 0 | 0 | AUDITED |
+| `features/history/history_screen.dart` | HistoryScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/home/home_screen.dart` | HomeScreen | PremiumBackdrop | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/menu/menu_screen.dart` | _Page, MenuScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
-| `features/network/incidents_screen.dart` | IncidentsTab, IncidentDetailScreen | - | 4 | 0 | AUDITED |
-| `features/network/network_screen.dart` | NetworkScreen, _OnlineTab, _OfflineTab… | - | 10 | 0 | AUDITED |
+| `features/network/incidents_screen.dart` | IncidentsTab, IncidentDetailScreen | - | 4 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
+| `features/network/network_screen.dart` | NetworkScreen, _OnlineTab, _OfflineTab… | - | 10 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
-| `features/ont/ont_screen.dart` | OntScreen | - | 0 | 0 | AUDITED |
+| `features/ont/ont_screen.dart` | OntScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/profile/profile_screen.dart` | ProfileScreen | - | 0 | 0 | AUDITED |
 | `features/register/register_screen.dart` | RegisterScreen | - | 0 | 0 | AUDITED |
 | `features/splash/splash_screen.dart` | SplashScreen | - | 0 | 1 | AUDITED |
@@ -142,13 +142,13 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/collections/collections_screen.dart` | CollectionsScreen | - | 0 | 0 | AUDITED |
 | `features/customers/customers_screen.dart` | CustomersScreen | - | 0 | 0 | TESTED (CI, perbaikan overflow kartu, uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 | `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, ProgressCard | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
-| `features/isolir/isolir_screen.dart` | IsolirScreen | - | 0 | 0 | AUDITED |
+| `features/isolir/isolir_screen.dart` | IsolirScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
 | `features/ont/ont_screen.dart` | OntScreen | - | 0 | 0 | AUDITED |
 | `features/print/receipt_print.dart` | _ReceiptSheet | - | 0 | 0 | AUDITED |
 | `features/proofs/proofs_screen.dart` | ProofsScreen | - | 0 | 0 | AUDITED |
-| `features/settlements/settlements_screen.dart` | SettlementsScreen | - | 0 | 0 | AUDITED |
+| `features/settlements/settlements_screen.dart` | SettlementsScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/splash/splash_screen.dart` | SplashScreen | - | 0 | 1 | AUDITED |
 
 ## APK Agent (18 file fitur)
@@ -162,13 +162,13 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/deposit/deposit_screen.dart` | DepositScreen | - | 0 | 0 | AUDITED |
 | `features/deposit/payment_webview_screen.dart` | PaymentWebViewScreen | - | 0 | 0 | AUDITED |
 | `features/more/more_screen.dart` | MoreScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar) |
-| `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
+| `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/print/voucher_print.dart` | _PrintSheet | - | 0 | 0 | AUDITED |
 | `features/sessions/sessions_screen.dart` | SessionsScreen | - | 0 | 0 | AUDITED |
 | `features/shell/main_shell.dart` | _TransactionsScreen | - | 0 | 0 | AUDITED |
 | `features/splash/splash_screen.dart` | SplashScreen | - | 0 | 1 | AUDITED |
 | `features/tickets/create_ticket_screen.dart` | CreateTicketScreen | - | 1 | 0 | AUDITED |
-| `features/tickets/tickets_screen.dart` | TicketsScreen, TicketDetailScreen | - | 0 | 0 | AUDITED |
+| `features/tickets/tickets_screen.dart` | TicketsScreen, TicketDetailScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/vouchers/vouchers_screen.dart` | VouchersScreen, _GenerateSheet, GeneratedVouchersScreen | - | 0 | 0 | AUDITED |
 
 ## Tambahan hasil pemindaian ulang 13 Des 2026 (master `12190280`, APK 2.0.17+117)
