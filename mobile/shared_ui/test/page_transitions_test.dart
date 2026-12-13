@@ -34,7 +34,9 @@ void main() {
     await t.pump();
     for (var i = 0; i < 20; i++) {
       await t.pump(const Duration(milliseconds: 16));
-      final oldOpacity = _opacity(t, find.text('Buka', skipOffstage: false));
+      // Setelah transisi selesai halaman lama di-offstage (tidak terlihat), jadi tidak dihitung.
+      final oldVisible = find.text('Buka').evaluate().isNotEmpty;
+      final oldOpacity = oldVisible ? _opacity(t, find.text('Buka')) : 0.0;
       final newOpacity = _opacity(t, find.text('Halaman dua', skipOffstage: false));
       expect(oldOpacity > 0.02 && newOpacity > 0.02, isFalse, reason: 'frame $i: lama=$oldOpacity baru=$newOpacity bertumpuk');
     }
