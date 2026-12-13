@@ -50,6 +50,12 @@ class _FakeApi implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+/// Daftar bersifat lazy: pada teks 2x header memenuhi layar, jadi gulir sampai baris terlihat.
+Future<void> _scrollTo(WidgetTester t, Finder item) async {
+  final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).hitTestable().first;
+  await t.scrollUntilVisible(item, 200, scrollable: list);
+}
+
 void main() {
   final api = _FakeApi();
 
@@ -81,6 +87,7 @@ void main() {
           await t.tap(find.text('Online').first);
           await t.pumpAndSettle();
           expect(find.textContaining('Cari nama'), findsOneWidget);
+          await _scrollTo(t, find.textContaining('siti01'));
           expect(find.textContaining('siti01'), findsWidgets);
           expect(t.takeException(), isNull);
         });
@@ -90,6 +97,7 @@ void main() {
           await pump(t);
           await t.tap(find.text('Offline').first);
           await t.pumpAndSettle();
+          await _scrollTo(t, find.textContaining('agus.p'));
           expect(find.textContaining('agus.p'), findsWidgets);
           expect(t.takeException(), isNull);
         });
