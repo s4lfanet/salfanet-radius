@@ -11,9 +11,10 @@ const maxEntries = 5;
 
 function extractEntries(changelogText) {
   const rawSections = changelogText
-    .split('\n## [')
+    // Judul entri bisa "## [5.51.0] - ..." (rilis web) atau "## 13 Des 2026 (42)" (rilis harian).
+    .split('\n## ')
     .slice(1)
-    .map((part) => `## [${part}`)
+    .map((part) => `## ${part}`)
     .map((section) => section.split('\n---\n')[0].trim())
     .filter(Boolean);
 
@@ -52,7 +53,18 @@ if (entries.length === 0) {
 }
 
 const rendered = entries.join('\n\n');
-const nextReadme = updateReadme(readmeText, rendered);
+let nextReadme = updateReadme(readmeText, rendered);
+
+// Versi APK terbaru diambil dari pubspec Admin; kelima aplikasi selalu dinaikkan bersama.
+try {
+  const pubspec = readFileSync(resolve(root, 'mobile/admin_app/pubspec.yaml'), 'utf8');
+  const apk = pubspec.match(/^version:\s*([0-9.]+)\+/m)?.[1];
+  if (apk) {
+    nextReadme = nextReadme.replace(/^> \*\*APK terbaru:\*\*.*$/m, `> **APK terbaru:** ${apk} (Admin, Teknisi, Kolektor, Agen, Pelanggan)`);
+  }
+} catch {
+  // Tanpa pubspec (checkout parsial), biarkan baris APK apa adanya.
+}
 
 if (nextReadme !== readmeText) {
   writeFileSync(readmePath, nextReadme, 'utf8');
