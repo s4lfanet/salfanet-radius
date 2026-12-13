@@ -76,5 +76,7 @@ Audit statis Agen: tombol kirim (isi saldo, generate voucher) sudah menonaktifka
 
 Kontras terukur (13 Des 2026): test `contrast_audit_test.dart` ditambahkan di `shared_ui` (6 test, lima role, terang dan gelap). Detail angka dan empat batas yang diketahui ada di `09-regression-testing.md`. Warna merek tidak diubah.
 
+Matriks feature parity (13 Des 2026): bagian baru di `06-feature-parity.md` memuat 69 fitur menu lintas role dengan layar, berkas sumber, izin API (Admin), dan bukti test otomatis. Hasil: Admin 14 layar dirender di test, 5 hanya tombol menu, 19 tanpa bukti; Pelanggan 8 dari 11 layar dirender; Teknisi, Kolektor, dan Agen hanya punya bukti tombol menu tampil. Tidak ada test fungsional ujung-ke-ujung (login, simpan, bayar, setor, absensi); semuanya NOT TESTED.
+
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 
