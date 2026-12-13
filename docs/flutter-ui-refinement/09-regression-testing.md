@@ -43,3 +43,22 @@ Dampak: label tombol teks atau tautan bermerek yang diletakkan langsung di latar
 
 Cakupan: hanya token tema. Kontras di atas gradien hero diuji di `premium_components_test.dart` (titik awal dan akhir). Kontras di atas gambar atau konten dinamis, serta komponen dengan warna kustom di tiap layar, belum diukur.
 
+
+## Audit regresi fitur terbaru (13 Des 2026)
+
+Cakupan: cetak invoice (A4, thermal, Bluetooth), pesan WhatsApp invoice, logo dan nama perusahaan pada cetakan, pembayaran lewat WebView, dan notifikasi. Dasar audit: daftar berkas yang diubah di PR #252 (36 berkas, 13 berkas kode Dart) dibandingkan dengan lokasi kode fitur, ditambah berkas test yang ada. Tidak ada perangkat atau server uji, jadi tidak ada alur yang dijalankan.
+
+| Fitur | Lokasi kode | Disentuh Phase 2? | Bukti otomatis | Status |
+|---|---|---|---|---|
+| Susunan invoice A4 (link bayar, rekening, escape nama, stempel lunas) | `shared_ui/lib/src/invoice_print.dart` | Tidak | `shared_ui/test/invoice_print_test.dart` (HTML dibangun dari data contoh) | TESTED (unit, bukan cetak nyata) |
+| Struk thermal, perintah ESC/POS 58 dan 80 mm | sama | Tidak | sama | TESTED (byte perintah, bukan printer nyata) |
+| Pesan WhatsApp invoice dan normalisasi nomor 62 | sama | Tidak | sama | TESTED (teks pesan) |
+| Logo data URI pada HTML cetak | sama | Tidak | sama | TESTED (HTML) |
+| Lembar cetak dan kirim WA di Admin | `admin_app/lib/features/print/invoice_print.dart`, `invoices/invoice_detail_screen.dart` | Tidak | tidak ada test widget | NOT TESTED |
+| Lembar cetak dan struk di Kolektor | `collector_app/lib/features/print/*`, `customers/customers_screen.dart`, `collections/collections_screen.dart` | Hanya `customers_screen.dart` (subjudul tagihan) | tidak ada test widget untuk menu cetak | NOT TESTED; perubahan hanya teks subjudul, pemanggil `_invoiceMenu` dan `openInvoiceWhatsApp` tidak berubah (dibaca dari diff) |
+| Printer Bluetooth, izin, dan koneksi | paket cetak | Tidak | tidak mungkin tanpa perangkat | BLOCKED |
+| WebView pembayaran (Agen dan Pelanggan) | `*/payment_webview_screen.dart` | Ya: penjagaan `mounted` dan teks galat | tidak ada | NOT TESTED; risiko perubahan kecil, tetapi tidak dibuktikan |
+| Speedtest Pelanggan | `speedtest_screen.dart` | Ya: status gagal dan tombol coba lagi | tidak ada | NOT TESTED |
+| Nada notifikasi | `res/raw/notif_simple.ogg`, `push_service.dart` | Tidak | tidak ada | Tidak berubah (berkas identik di lima aplikasi, 0,7 detik) |
+
+Kesimpulan jujur: dari diff, Phase 2 tidak mengubah logika cetak, kirim WhatsApp, atau nada notifikasi. Namun "kode tidak berubah" bukan bukti fitur berjalan. Lapisan data dan penyusun dokumen punya unit test; lapisan layar (lembar cetak, menu tagihan, WebView) belum punya test widget dan belum pernah dijalankan di perangkat. Langkah berikutnya yang menutup celah: test widget untuk `showInvoicePrintSheet` dengan penyedia data palsu, dan uji manual cetak Bluetooth di perangkat.
