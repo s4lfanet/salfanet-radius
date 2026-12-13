@@ -82,4 +82,8 @@ Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar bersta
 
 Test render layar tambahan (13 Des 2026): 8 layar baru di Teknisi, Kolektor, dan Agen (lihat `06-feature-parity.md`), 24 kombinasi viewport/skala/tema per layar, tanpa overflow. Tidak ada perubahan kode produksi dari tahap ini.
 
+Test render tahap 5 (13 Des 2026, malam): 4 layar Admin baru (Registrasi, Permintaan Suspend, Ajak Teman, Setoran Kolektor), 24 kombinasi per layar, lolos di CI. Tidak ada perubahan kode produksi.
+
+Test render tahap 5 (lanjutan): Status OLT, Jaringan, GenieACS, Payment Gateway, Sistem dan Pembaruan; lolos di CI, termasuk menu Jaringan pada teks 2x (tinggi kartu tetap 76 dp tidak overflow). Tidak ada perubahan kode produksi.
+
 Laporan akhir Fase 2 dengan hitungan layar dan bukti: lihat `16-laporan-akhir-fase-2.md`.

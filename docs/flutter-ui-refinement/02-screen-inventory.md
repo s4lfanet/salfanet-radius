@@ -66,7 +66,7 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/auth/login_screen.dart` | LoginScreen | - | 0 | 0 | AUDITED |
 | `features/auth/server_settings_screen.dart` | ServerSettingsScreen | - | 0 | 0 | AUDITED |
 | `features/auth/two_factor_screen.dart` | TwoFactorScreen | - | 0 | 0 | AUDITED |
-| `features/collector_settlements/collector_settlement_screen.dart` | CollectorSettlementScreen | - | 0 | 0 | AUDITED |
+| `features/collector_settlements/collector_settlement_screen.dart` | CollectorSettlementScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/dashboard/dashboard_screen.dart` | DashboardScreen | ColoredStatCard, FadeSlideIn, HeroCard, PremiumBackdrop, QuickActionTile | 0 | 0 | TESTED (CI, terlihat di rekaman HP) |
 | `features/invoices/invoice_detail_screen.dart` | InvoiceDetailScreen | - | 0 | 0 | AUDITED |
 | `features/invoices/invoice_list_screen.dart` | InvoiceListScreen | - | 0 | 0 | TESTED (uji lebar 320-600 dp, teks 1x-2x, data contoh) |
@@ -75,10 +75,10 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/manual_payments/manual_payment_detail_screen.dart` | ManualPaymentDetailScreen | - | 0 | 0 | AUDITED |
 | `features/manual_payments/manual_payment_list_screen.dart` | ManualPaymentListScreen, _View | - | 0 | 0 | AUDITED |
 | `features/more/more_menu_screen.dart` | MoreMenuScreen, _CategoryScreen, WhatsappSendScreen | MenuGrid, MenuTile | 0 | 0 | TESTED (CI, tangkapan layar, uji lebar, terlihat di rekaman HP) |
-| `features/network_hub/network_hub_screen.dart` | NetworkHubScreen | - | 0 | 0 | AUDITED |
+| `features/network_hub/network_hub_screen.dart` | NetworkHubScreen | - | 0 | 0 | TESTED (render CI: menu utuh; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/network_map/network_map_screen.dart` | NetworkMapScreen | - | 0 | 0 | AUDITED |
 | `features/notifications/notifications_screen.dart` | NotificationsScreen | - | 0 | 0 | AUDITED |
-| `features/olt/olt_status_screen.dart` | OltStatusScreen | - | 0 | 0 | AUDITED |
+| `features/olt/olt_status_screen.dart` | OltStatusScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/olt_alerts/olt_alert_screen.dart` | OltAlertScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/ont_removal/ont_removal_screen.dart` | OntRemovalScreen, _CreateSheet | - | 0 | 0 | AUDITED |
 | `features/payment_proofs/payment_proof_list_screen.dart` | PaymentProofListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
@@ -90,18 +90,18 @@ Komponen premium baru dipakai di dashboard dan menu. Layar lain masih memakai wi
 | `features/profile/profile_screen.dart` | ProfileScreen | - | 0 | 0 | AUDITED |
 | `features/push_broadcast/push_broadcast_screen.dart` | PushBroadcastScreen | - | 0 | 0 | AUDITED |
 | `features/qris_cashier/qris_cashier_screen.dart` | QrisCashierScreen | - | 0 | 0 | AUDITED |
-| `features/referrals/referral_list_screen.dart` | ReferralListScreen | - | 0 | 0 | AUDITED |
+| `features/referrals/referral_list_screen.dart` | ReferralListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/registrations/registration_detail_screen.dart` | RegistrationDetailScreen | - | 0 | 0 | AUDITED |
-| `features/registrations/registration_list_screen.dart` | RegistrationListScreen | - | 0 | 0 | AUDITED |
+| `features/registrations/registration_list_screen.dart` | RegistrationListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/reports/report_screens.dart` | LaporanScreen, RekapVoucherScreen, AgentReportScreen… | - | 0 | 0 | AUDITED |
-| `features/resources/genieacs_resources.dart` | GenieacsScreen | - | 0 | 0 | AUDITED |
+| `features/resources/genieacs_resources.dart` | GenieacsScreen | - | 0 | 0 | TESTED (render CI: menu utuh; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/resources/hotspot_resources.dart` | AgentHistoryScreen | - | 0 | 0 | AUDITED |
 | `features/resources/messaging_resources.dart` | _QrScreen | - | 1 | 0 | AUDITED |
 | `features/resources/radius_resources.dart` | FreeradiusScreen, RadiusConfigFilesScreen | - | 0 | 0 | AUDITED |
-| `features/resources/settings_resources.dart` | PaymentGatewayScreen, TwoFactorSettingsScreen, CloudflareTunnelScreen… | - | 0 | 0 | AUDITED |
+| `features/resources/settings_resources.dart` | PaymentGatewayScreen, TwoFactorSettingsScreen, CloudflareTunnelScreen… | - | 0 | 0 | AUDITED (render CI hanya PaymentGatewayScreen dan SystemUpdateScreen; sisanya belum) |
 | `features/sessions/session_list_screen.dart` | SessionListScreen | - | 0 | 0 | AUDITED |
 | `features/splash/splash_screen.dart` | SplashScreen | - | 0 | 1 | AUDITED |
-| `features/suspend_requests/suspend_request_list_screen.dart` | SuspendRequestListScreen, _View | - | 0 | 0 | AUDITED |
+| `features/suspend_requests/suspend_request_list_screen.dart` | SuspendRequestListScreen, _View | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
 | `features/tickets/ticket_detail_screen.dart` | TicketDetailScreen | - | 0 | 0 | AUDITED |
 | `features/tickets/ticket_list_screen.dart` | TicketListScreen, _View | - | 0 | 0 | TESTED (uji lebar 320-600 dp, teks 1x-2x, data contoh) |
 | `features/topup_requests/topup_request_list_screen.dart` | TopupRequestListScreen | - | 0 | 0 | TESTED (render CI: data, kosong, galat; 320/412 dp, teks 1x-2x, terang/gelap; fungsi belum diuji) |
