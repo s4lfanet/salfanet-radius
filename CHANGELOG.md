@@ -12,6 +12,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 13 Des 2026 (45)
+
+- Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
+
+---
+
 ## [5.52.0] - 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
 
 Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:

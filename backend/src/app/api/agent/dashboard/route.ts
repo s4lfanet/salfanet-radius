@@ -34,7 +34,12 @@ export async function GET(request: NextRequest) {
       agentId: agentId,
     };
     
-    if (status && status !== 'ALL') {
+    if (status === 'SOLD') {
+      // Tidak ada proses yang menulis status SOLD ke voucher: voucher terjual berjalan WAITING -> ACTIVE (login
+      // pertama) -> EXPIRED. Hitungan statistik dan penjualan harian memakai SOLD/ACTIVE/EXPIRED, jadi tab
+      // "Terjual" memakai himpunan yang sama (sama seperti Rekap Voucher admin); filter SOLD saja selalu kosong.
+      voucherWhere.status = { in: ['SOLD', 'ACTIVE', 'EXPIRED'] };
+    } else if (status && status !== 'ALL') {
       voucherWhere.status = status as any;
     }
     

@@ -1133,6 +1133,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - APK 2.0.20: semua aplikasi, tombol Keluar kini tampil di halaman depan (Admin, Agen, Kolektor, Pelanggan di bar atas dashboard; Teknisi di samping lonceng pada header Beranda), tidak hanya di menu Lainnya. Tetap meminta konfirmasi sebelum keluar
 
+### 13 Des 2026 (45)
+
+- Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
+
 ### v5.52.0 — 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
 
 Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:
@@ -1157,19 +1161,6 @@ Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update d
 - APK 2.0.19: semua aplikasi, saat keluar atau sesi habis dengan halaman lain sedang terbuka (profil, detail, dsb.), semua halaman ditutup sehingga login tidak tertutup halaman lama
 - APK 2.0.19: semua aplikasi, ada ikon Keluar di bar atas layar Akun/Lainnya (Teknisi: halaman Pengaturan) selain tombol di bawah, tetap dengan konfirmasi
 - APK 2.0.19: login ulang segera setelah keluar menunggu pembersihan sesi lama selesai, agar sesi baru tidak ikut terhapus
-
-### 13 Des 2026 (41)
-
-- Build APK di server sendiri: ekstrak artefak Flutter (gradle wrapper, JDK) tidak lagi gagal "Cannot change ownership ... Invalid argument" pada disk dengan pemetaan uid; tar kini dipakai dengan --no-same-owner. Berlaku otomatis lewat update web
-- APK 2.0.18: Teknisi, warna status biru pada label status kini memakai warna tema sehingga terbaca di mode terang dan gelap.
-- APK 2.0.18: Agen, tombol hapus foto lampiran pada tiket kini cukup besar untuk disentuh dan terbaca oleh pembaca layar.
-- APK 2.0.18: Pelanggan, dashboard tidak lagi memuat ulang data di latar belakang saat Anda membuka tab lain atau aplikasi ditutup sementara (hemat baterai dan kuota).
-- APK 2.0.18: Pelanggan, layar Upgrade Paket punya tombol coba lagi saat gagal memuat dan penjelasan bila tidak ada paket yang lebih tinggi.
-- APK 2.0.18: Pelanggan, istilah teknis diganti bahasa awam: "Mulai Ulang Modem" dan "Nama WiFi".
-- APK 2.0.18: semua aplikasi, transisi antarhalaman diperbaiki agar halaman lama dan baru tidak terlihat bertumpuk sesaat (misalnya dari Keuangan ke Pembayaran Manual).
-- APK 2.0.18: Teknisi, angka merah pada lonceng notifikasi lebih kontras. Kolektor, daftar tagihan belum lunas menampilkan jatuh tempo dengan tanggal yang mudah dibaca.
-- APK 2.0.18: Agen dan Pelanggan, halaman pembayaran lebih stabil saat ditutup di tengah pemuatan dan pesan gagal muat lebih jelas. Pelanggan, Speed Test punya pesan dan tombol coba lagi bila tidak bisa dimuat.
-- Semua APK dinaikkan ke versi 2.0.18 agar selaras.
 
 <!-- AUTO-CHANGELOG:END -->
 
