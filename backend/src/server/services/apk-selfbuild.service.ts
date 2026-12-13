@@ -257,6 +257,17 @@ BASE="$SELFBUILD_BASE"
 SRC="$BASE/src"
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 
+# Dijalankan sebagai root, tar mencoba memulihkan pemilik berkas (uid/gid dari arsip). Disk data yang di-mount dengan
+# pemetaan uid (bind/NFS/container) menolaknya: "Cannot change ownership ... Invalid argument", lalu Flutter gagal
+# mengekstrak gradle wrapper. Pembungkus ini membuat semua tar (termasuk yang dipanggil Flutter) memakai --no-same-owner.
+REAL_TAR="$(PATH=/usr/local/bin:/usr/bin:/bin command -v tar || true)"
+if [ -n "$REAL_TAR" ] && "$REAL_TAR" --help 2>&1 | grep -q -- '--no-same-owner'; then
+  mkdir -p "$BASE/bin"
+  { echo '#!/bin/sh'; echo 'exec '"$REAL_TAR"' --no-same-owner "$@"'; } > "$BASE/bin/tar"
+  chmod 755 "$BASE/bin/tar"
+  export PATH="$BASE/bin:$PATH"
+fi
+
 ensure_tools() {
   mkdir -p "$BASE"
   if ! command -v git >/dev/null 2>&1 || ! command -v unzip >/dev/null 2>&1 || ! command -v curl >/dev/null 2>&1; then

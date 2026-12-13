@@ -38,10 +38,16 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
-          onProgress: (p) => setState(() => _progress = p),
-          onPageStarted: (_) => setState(() => _error = null),
+          onProgress: (p) {
+            if (mounted) setState(() => _progress = p);
+          },
+          onPageStarted: (_) {
+            if (mounted) setState(() => _error = null);
+          },
           onWebResourceError: (e) {
-            if (e.isForMainFrame ?? true) setState(() => _error = 'Halaman pembayaran gagal dimuat (${e.description}).');
+            if (mounted && (e.isForMainFrame ?? true)) {
+              setState(() => _error = 'Halaman pembayaran gagal dimuat. Periksa sambungan internet Anda, lalu coba lagi.');
+            }
           },
           onNavigationRequest: _onNavigation,
         ),

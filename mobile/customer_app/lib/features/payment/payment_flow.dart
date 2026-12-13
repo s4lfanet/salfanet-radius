@@ -115,7 +115,7 @@ class _InvoicePaymentScreenState extends State<InvoicePaymentScreen> {
       });
       final url = (res['paymentUrl'] ?? '').toString();
       if (!mounted) return;
-      if (url.isEmpty) throw ApiException(res['error']?.toString() ?? 'Gateway tidak memberi halaman pembayaran.');
+      if (url.isEmpty) throw ApiException(res['error']?.toString() ?? 'Halaman pembayaran belum tersedia. Coba lagi sebentar, atau hubungi admin.');
       final done = await openPaymentUrl(context, url, title: gw.name);
       if (done && mounted) Navigator.of(context).pop(true);
     } on ApiException catch (e) {

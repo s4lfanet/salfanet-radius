@@ -61,7 +61,9 @@ class Pill extends StatelessWidget {
                     ? StatTone.warning
                     : raw == Colors.grey
                         ? StatTone.neutral
-                        : null;
+                        : raw == Colors.blue
+                            ? StatTone.info
+                            : null;
     if (t != null) return StatusChip(label: text, tone: t);
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
