@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.21 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.22 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1137,6 +1137,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 14 Des 2026 (1)
+
+- Daftar pelanggan: filter lengkap di web dan APK. Admin: area, router/NAS, status bayar (sudah, belum, lewat jatuh tempo, belum ada tagihan), kolektor, dan rentang tanggal jatuh tempo (dari - sampai, dipilih sendiri). Kolektor: status bayar dan rentang jatuh tempo di dalam wilayah tugasnya. Teknisi: area, router/NAS, dan status bayar.
+- Status bayar kini dihitung di server sehingga akurat lintas halaman dan ikut ke ekspor.
+- Aturan per role dijaga server: kolektor hanya melihat wilayah tugasnya, teknisi tidak bisa memakai filter kolektor dan tanggal. Tanpa perubahan database atau langkah manual di VPS.
+- APK 2.0.22: semua aplikasi naik versi bersama.
+
 ### 13 Des 2026 (46)
 
 - APK 2.0.21: warna teks bermerek di mode terang kini lebih gelap (Admin, Pelanggan, Kolektor, Agen) sehingga terbaca jelas di atas latar halaman, bukan hanya di atas kartu putih. Warna isi (hero, ikon menu) tidak berubah. Teknisi tetap Ocean Blue
@@ -1156,10 +1163,6 @@ Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nom
 - Portal web berbahasa Indonesia (/teknisi, /kolektor, /pelanggan, /agen) dan absensi dengan radius ketat.
 
 Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update di admin mengenali rilis ini.
-
-### 13 Des 2026 (43)
-
-- README di GitHub kini ikut memuat rilis harian terbaru dan versi APK terbaru (sebelumnya berhenti di 7 Des 2026 karena skrip sinkron hanya membaca judul berkurung); panduan build APK menambah penanganan galat "Cannot change ownership"
 
 <!-- AUTO-CHANGELOG:END -->
 
