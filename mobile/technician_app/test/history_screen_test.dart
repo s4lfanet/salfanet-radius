@@ -34,7 +34,7 @@ class _FakeApi implements HttpClientAdapter {
 /// Daftar bersifat lazy: pada teks 2x header memenuhi layar, jadi gulir sampai baris terlihat.
 Future<void> _scrollTo(WidgetTester t, Finder item) async {
   final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).hitTestable().first;
-  await t.scrollUntilVisible(item.first, 200, scrollable: list);
+  await t.scrollUntilVisible(item, 200, scrollable: list);
 }
 
 class _Api extends _FakeApi {
