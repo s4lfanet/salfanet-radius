@@ -8,6 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 13 Des 2026 (41)
 
+- Build APK di server sendiri: ekstrak artefak Flutter (gradle wrapper, JDK) tidak lagi gagal "Cannot change ownership ... Invalid argument" pada disk dengan pemetaan uid; tar kini dipakai dengan --no-same-owner. Berlaku otomatis lewat update web
 - APK 2.0.18: Teknisi, warna status biru pada label status kini memakai warna tema sehingga terbaca di mode terang dan gelap.
 - APK 2.0.18: Agen, tombol hapus foto lampiran pada tiket kini cukup besar untuk disentuh dan terbaca oleh pembaca layar.
 - APK 2.0.18: Pelanggan, dashboard tidak lagi memuat ulang data di latar belakang saat Anda membuka tab lain atau aplikasi ditutup sementara (hemat baterai dan kuota).
