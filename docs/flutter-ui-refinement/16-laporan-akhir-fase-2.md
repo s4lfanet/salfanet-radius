@@ -11,9 +11,9 @@ Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi
 | Status | Jumlah | Arti |
 |---|---|---|
 | VERIFIED | 0 | Tidak ada: butuh pemeriksaan di perangkat |
-| TESTED | 32 | Lolos analyze, build, dan test render di CI (data contoh). Bukan bukti fungsi |
+| TESTED | 36 | Lolos analyze, build, dan test render di CI (data contoh). Bukan bukti fungsi |
 | IMPLEMENTED | 2 | Diubah, belum punya test render sendiri |
-| AUDITED | 90 | Dipindai di kode, belum disentuh |
+| AUDITED | 86 | Dipindai di kode, belum disentuh |
 | BLOCKED | 0 baris | Hal yang diblokir ada di bagian bawah (bukan per layar) |
 
 Rincian 13 layar yang naik dari AUDITED ke TESTED hari ini: Teknisi (Tugas cabut ONT, Jaringan, Gangguan, Riwayat), Kolektor (Setoran Saya, Pelanggan Isolir), Agen (Tiket Bantuan, Notifikasi), Admin (Top Up Saldo, Deposit Agent, Bukti Pembayaran Kolektor, Log Aktivitas, Alert OLT). Lima layar Admin berada di PR #259 (draft) dan baru dihitung bila PR itu di-merge.
@@ -41,7 +41,7 @@ Rincian 13 layar yang naik dari AUDITED ke TESTED hari ini: Teknisi (Tugas cabut
 ## Kekurangan yang diketahui
 
 - Kontras mode terang untuk token tema sudah ditangani di APK 2.0.21 (teks merek memakai `textLight`). Warna kustom per layar belum diukur.
-- 90 layar masih AUDITED: belum diperiksa visual satu per satu, belum ada test render.
+- 86 layar masih AUDITED: belum diperiksa visual satu per satu, belum ada test render.
 - Alur fungsional tanpa test otomatis: login, simpan, bayar, setor, absensi, kamera, GPS, tracking, cetak Bluetooth.
 - Golden test baru belum dibuat untuk layar Fase 2.
 - Ikon Keluar dan perilaku logout hanya punya test unit di Teknisi; empat APK lain terbukti lewat build dan analyze, bukan test perilaku.
