@@ -21,7 +21,7 @@ Widget _app({bool reduced = false}) {
 
 double _opacity(WidgetTester t, Finder f) {
   var o = 1.0;
-  for (final e in t.elementList(find.ancestor(of: f, matching: find.byType(FadeTransition), skipOffstage: false))) {
+  for (final e in t.elementList(find.ancestor(of: f, matching: find.byType(FadeTransition)))) {
     o *= (e.widget as FadeTransition).opacity.value;
   }
   return o;
