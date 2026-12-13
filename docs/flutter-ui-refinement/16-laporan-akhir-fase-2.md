@@ -4,7 +4,7 @@ Status jujur pekerjaan master prompt "Flutter UI/UX Phase 2: Completion and Prod
 
 ## Kesimpulan
 
-Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi halaman, audit kontras, matriks parity, audit regresi, dan test render untuk 13 layar tambahan. Yang belum: pemeriksaan visual per layar, golden baru, test fungsional alur, profiling, TalkBack, dan uji di perangkat. Aplikasi **belum bisa dinyatakan siap produksi** dari sisi UI berdasarkan bukti yang ada; rilis APK 2.0.18 sampai 2.0.21 sudah dibuat dan lolos build dan test CI.
+Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi halaman, audit kontras, matriks parity, audit regresi, dan test render untuk 17 layar tambahan. Yang belum: pemeriksaan visual per layar, golden baru, test fungsional alur, profiling, TalkBack, dan uji di perangkat. Aplikasi **belum bisa dinyatakan siap produksi** dari sisi UI berdasarkan bukti yang ada; rilis APK 2.0.18 sampai 2.0.21 sudah dibuat dan lolos build dan test CI.
 
 ## Hitungan layar (inventaris `02-screen-inventory.md`, 124 baris)
 
@@ -16,7 +16,7 @@ Fase 2 **belum selesai**. Yang selesai: audit ulang, perbaikan terarah, transisi
 | AUDITED | 86 | Dipindai di kode, belum disentuh |
 | BLOCKED | 0 baris | Hal yang diblokir ada di bagian bawah (bukan per layar) |
 
-Rincian 13 layar yang naik dari AUDITED ke TESTED hari ini: Teknisi (Tugas cabut ONT, Jaringan, Gangguan, Riwayat), Kolektor (Setoran Saya, Pelanggan Isolir), Agen (Tiket Bantuan, Notifikasi), Admin (Top Up Saldo, Deposit Agent, Bukti Pembayaran Kolektor, Log Aktivitas, Alert OLT). Lima layar Admin berada di PR #259 (draft) dan baru dihitung bila PR itu di-merge.
+Rincian 17 layar yang naik dari AUDITED ke TESTED pada 13 Des 2026: Teknisi (Tugas cabut ONT, Jaringan, Gangguan, Riwayat), Kolektor (Setoran Saya, Pelanggan Isolir), Agen (Tiket Bantuan, Notifikasi), Admin (Top Up Saldo, Deposit Agent, Bukti Pembayaran Kolektor, Log Aktivitas, Alert OLT, Registrasi, Permintaan Suspend, Ajak Teman, Setoran Kolektor).
 
 ## Yang diubah (dari kode, bukan klaim)
 
@@ -36,7 +36,7 @@ Rincian 13 layar yang naik dari AUDITED ke TESTED hari ini: Teknisi (Tugas cabut
 | Rilis APK | Build rilis: run `49079290830` (2.0.18), `49083837735` (2.0.19), `49088741503` (2.0.20) |
 | shared_ui test dan golden | Lolos di CI |
 | Kontras warna | `shared_ui/test/contrast_audit_test.dart`, 10 test; catatan di `09-regression-testing.md` |
-| Test render layar | 13 layar baru, 24 kombinasi viewport/skala/tema per layar, tanpa overflow |
+| Test render layar | 17 layar baru, 24 kombinasi viewport/skala/tema per layar, tanpa overflow |
 
 ## Kekurangan yang diketahui
 
