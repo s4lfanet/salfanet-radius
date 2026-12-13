@@ -32,6 +32,7 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> login(String username, String password) async {
+    await _signOutTask;
     loading = true;
     error = null;
     notifyListeners();
@@ -50,13 +51,31 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Pembersihan sesi yang masih berjalan setelah keluar; login berikutnya menunggunya agar tidak menghapus sesi baru.
+  Future<void>? _signOutTask;
+
   Future<void> logout() async {
-    // Before signOut: the token is removed with this session, so the phone stops getting this account's alerts.
-    await PushService.instance.onSigningOut();
-    await ApiClient.instance.signOut();
+    // Layar login tampil seketika. Pembersihan token push dan sesi server berjalan sesudahnya,
+    // karena pada jaringan lambat keduanya bisa memakan puluhan detik tanpa umpan balik.
     user = null;
     status = AuthStatus.unauthenticated;
     notifyListeners();
+    final task = _cleanUpSession();
+    _signOutTask = task;
+    await task;
+  }
+
+  Future<void> _cleanUpSession() async {
+    try {
+      await PushService.instance.onSigningOut().timeout(const Duration(seconds: 8));
+    } catch (_) {
+      // Best-effort — pembersihan token push tidak boleh menahan keluar.
+    }
+    try {
+      await ApiClient.instance.signOut();
+    } catch (_) {
+      // Sesi lokal sudah dianggap berakhir; server akan mengakhiri sesinya sendiri.
+    }
   }
 
   /// Called by ApiClient when any request comes back 401.

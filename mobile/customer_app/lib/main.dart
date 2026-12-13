@@ -89,6 +89,8 @@ class _AuthGate extends StatefulWidget {
 }
 
 class _AuthGateState extends State<_AuthGate> {
+  AuthStatus? _lastStatus;
+
   // Splash stays up this long even when auth resolves instantly, so the
   // opening motion reads once instead of flickering by.
   bool _splashHeld = false;
@@ -107,6 +109,11 @@ class _AuthGateState extends State<_AuthGate> {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    // Keluar atau sesi habis saat ada halaman terbuka di atas beranda: tutup semuanya agar login tidak tertutup halaman lama.
+    if (_lastStatus == AuthStatus.authenticated && auth.status == AuthStatus.unauthenticated) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => PushService.instance.navigatorKey.currentState?.popUntil((r) => r.isFirst));
+    }
+    _lastStatus = auth.status;
     final Widget child;
     if (!_splashHeld || auth.status == AuthStatus.unknown) {
       child = const SplashScreen(key: ValueKey('splash'));

@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 13 Des 2026 (42)
+
+- APK 2.0.19: semua aplikasi, tombol Keluar kini langsung membawa ke halaman login tanpa menunggu server (sebelumnya menunggu pembersihan token notifikasi dan sesi, bisa puluhan detik di jaringan lambat tanpa tanda apa pun)
+- APK 2.0.19: semua aplikasi, saat keluar atau sesi habis dengan halaman lain sedang terbuka (profil, detail, dsb.), semua halaman ditutup sehingga login tidak tertutup halaman lama
+- APK 2.0.19: semua aplikasi, ada ikon Keluar di bar atas layar Akun/Lainnya (Teknisi: halaman Pengaturan) selain tombol di bawah, tetap dengan konfirmasi
+- APK 2.0.19: login ulang segera setelah keluar menunggu pembersihan sesi lama selesai, agar sesi baru tidak ikut terhapus
+
+---
+
 ## 13 Des 2026 (41)
 
 - Build APK di server sendiri: ekstrak artefak Flutter (gradle wrapper, JDK) tidak lagi gagal "Cannot change ownership ... Invalid argument" pada disk dengan pemetaan uid; tar kini dipakai dengan --no-same-owner. Berlaku otomatis lewat update web

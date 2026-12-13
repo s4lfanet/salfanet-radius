@@ -43,6 +43,16 @@ class MoreScreen extends StatefulWidget {
   State<MoreScreen> createState() => _MoreScreenState();
 }
 
+Future<void> _logout(BuildContext context) async {
+  final ok = await confirmAction(context, title: 'Keluar?', message: 'Anda harus masuk kembali untuk menagih.', confirmLabel: 'Keluar', destructive: true);
+  if (ok && context.mounted) {
+    final tracking = context.read<TrackingController>();
+    final auth = context.read<AuthProvider>();
+    await tracking.reset();
+    await auth.logout();
+  }
+}
+
 class _MoreScreenState extends State<MoreScreen> {
   String _query = '';
 
@@ -168,15 +178,7 @@ class _MoreScreenState extends State<MoreScreen> {
           tone: Tone.danger,
           title: 'Keluar',
           subtitle: 'Akhiri sesi di perangkat ini',
-          onTap: () async {
-            final ok = await confirmAction(context, title: 'Keluar?', message: 'Anda harus masuk kembali untuk menagih.', confirmLabel: 'Keluar', destructive: true);
-            if (ok && context.mounted) {
-              final tracking = context.read<TrackingController>();
-              final auth = context.read<AuthProvider>();
-              await tracking.reset();
-              await auth.logout();
-            }
-          },
+          onTap: () => _logout(context),
         ))
         ..add(const SizedBox(height: Gap.lg))
         ..add(FutureBuilder<PackageInfo>(
@@ -191,7 +193,7 @@ class _MoreScreenState extends State<MoreScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Akun')),
+      appBar: AppBar(title: const Text('Akun'), actions: [IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout_rounded), onPressed: () => _logout(context))]),
       body: Column(
         children: [
           SearchField(hint: 'Cari menu, mis. setoran, bukti, ONT', onChanged: (v) => setState(() => _query = v)),
