@@ -6,11 +6,13 @@ import 'dart:typed_data';
 import 'package:admin_app/core/api/api_client.dart';
 import 'package:admin_app/core/theme/app_theme.dart';
 import 'package:admin_app/features/registrations/registration_list_screen.dart';
+import 'package:admin_app/features/registrations/registration_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:provider/provider.dart';
 
 import 'test_support.dart';
 
@@ -61,7 +63,7 @@ void main() {
           addTearDown(t.view.reset);
           t.platformDispatcher.textScaleFactorTestValue = s;
           addTearDown(t.platformDispatcher.clearAllTestValues);
-          await t.pumpWidget(AuthMaterialApp(theme: dark ? AppTheme.dark : AppTheme.light, home: const RegistrationListScreen()));
+          await t.pumpWidget(AuthMaterialApp(theme: dark ? AppTheme.dark : AppTheme.light, home: ChangeNotifierProvider(create: (_) => RegistrationProvider(), child: const RegistrationListScreen())));
           await t.pumpAndSettle();
         }
 
