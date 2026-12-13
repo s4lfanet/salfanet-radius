@@ -57,3 +57,14 @@ Cakupan: cetak invoice (A4, thermal, Bluetooth), pesan WhatsApp invoice, logo da
 | Nada notifikasi | `res/raw/notif_simple.ogg`, `push_service.dart` | Tidak | tidak ada | Tidak berubah (berkas identik di lima aplikasi, 0,7 detik) |
 
 Kesimpulan jujur: dari diff, Phase 2 tidak mengubah logika cetak, kirim WhatsApp, atau nada notifikasi. Namun "kode tidak berubah" bukan bukti fitur berjalan. Lapisan data dan penyusun dokumen punya unit test; lapisan layar (lembar cetak, menu tagihan, WebView) belum punya test widget dan belum pernah dijalankan di perangkat. Langkah berikutnya yang menutup celah: test widget untuk `showInvoicePrintSheet` dengan penyedia data palsu, dan uji manual cetak Bluetooth di perangkat.
+
+
+## Golden komposisi dashboard (13 Des 2026, malam)
+
+`shared_ui/test/dashboard_golden_test.dart` merender komposisi dashboard (hero, dua kartu statistik, progres, tiga aksi cepat, chip status) dari komponen bersama untuk kelima role. Baseline dibuat di CI Linux lewat workflow `update_goldens`, 20 gambar di `shared_ui/test/goldens/dashboard_*`:
+
+- 320 dp, teks 1,5x, terang dan gelap, tiap role (tinggi 1500 dp agar seluruh isi masuk).
+- 412 dp, teks 1x, terang dan gelap, tiap role.
+- Tanpa gambar: pengecekan tanpa overflow di 320, 360, dan 412 dp pada teks 1x, 1,5x, dan 2x, terang dan gelap, tiap role (30 test).
+
+Batas: ini komposisi komponen bersama dengan data contoh, bukan tangkapan dashboard tiap aplikasi dengan data API. Golden dashboard per aplikasi belum ada (workflow `update_goldens` hanya membuat ulang baseline `shared_ui`; golden per aplikasi butuh perluasan workflow). Golden tidak menggantikan pemeriksaan visual di perangkat.
