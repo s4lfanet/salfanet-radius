@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show CustomerFilterButton, CustomerFilterValue, showCustomerFilterSheet;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api/api_client.dart';
@@ -38,6 +39,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
   int _shown = _pageSize;
   String _areaId = '';
   String _routerId = '';
+
+  /// Status bayar dan rentang jatuh tempo; area/router punya pilihan sendiri di bawah.
+  CustomerFilterValue _extra = CustomerFilterValue.empty;
   List<({String id, String name})> _areas = const [];
   List<({String id, String name})> _routers = const [];
   String _company = '';
@@ -87,6 +91,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
         'filter': 'all',
         if (_areaId.isNotEmpty) 'areaId': _areaId,
         if (_routerId.isNotEmpty) 'routerId': _routerId,
+        ..._extra.toQuery(),
       });
       final list = res is Map ? res['users'] : null;
       final users = [for (final u in list is List ? list : const []) Map<String, dynamic>.from(u as Map)]
@@ -167,6 +172,31 @@ class _CustomersScreenState extends State<CustomersScreen> {
                 _filter = v;
                 _shown = _pageSize;
               })),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Gap.page, 0, Gap.page, Gap.sm),
+            child: Row(
+              children: [
+                CustomerFilterButton(
+                  count: _extra.activeCount,
+                  onPressed: () async {
+                    final v = await showCustomerFilterSheet(context, value: _extra);
+                    if (v != null && mounted) {
+                      setState(() => _extra = v);
+                      _load();
+                    }
+                  },
+                ),
+                if (!_extra.isEmpty)
+                  TextButton(
+                    onPressed: () {
+                      setState(() => _extra = CustomerFilterValue.empty);
+                      _load();
+                    },
+                    child: const Text('Hapus filter'),
+                  ),
+              ],
+            ),
+          ),
           if (_areas.isNotEmpty || _routers.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(Gap.page, 0, Gap.page, Gap.sm),

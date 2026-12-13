@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show CustomerFilterButton, CustomerFilterValue, FilterOption, showCustomerFilterSheet;
 
 import '../../core/api/api_client.dart';
 import '../../core/theme/app_theme.dart';
@@ -35,6 +36,11 @@ class _CustomersScreenState extends State<CustomersScreen> {
   int _pages = 1;
   String _status = '';
 
+  /// Teknisi: area, router/NAS, dan status bayar. Rentang jatuh tempo dan kolektor tidak tersedia.
+  CustomerFilterValue _extra = CustomerFilterValue.empty;
+  List<FilterOption> _areas = const [];
+  List<FilterOption> _routers = const [];
+
   @override
   void initState() {
     super.initState();
@@ -57,9 +63,19 @@ class _CustomersScreenState extends State<CustomersScreen> {
         'page': _page,
         'limit': 30,
         if (_status.isNotEmpty) 'status': _status,
+        ..._extra.toQuery(),
         if (_search.text.trim().isNotEmpty) 'search': _search.text.trim(),
       });
       final list = maps(res is Map ? res['users'] : null);
+      final filters = res is Map ? res['filters'] : null;
+      if (filters is Map) {
+        List<FilterOption> pick(dynamic v) => [
+              for (final o in v is List ? v : const [])
+                if (o is Map && o['id'] != null) FilterOption('${o['id']}', '${o['name'] ?? o['id']}'),
+            ];
+        _areas = pick(filters['areas']);
+        _routers = pick(filters['routers']);
+      }
       if (!mounted) return;
       setState(() {
         _rows = reset ? list : [..._rows, ...list];
@@ -94,6 +110,35 @@ class _CustomersScreenState extends State<CustomersScreen> {
                 textInputAction: TextInputAction.search,
                 decoration: const InputDecoration(hintText: 'Cari nama, username, HP, alamat', prefixIcon: Icon(Icons.search)),
                 onSubmitted: (_) => _load(reset: true),
+              ),
+              const SizedBox(height: Gap.sm),
+              Row(
+                children: [
+                  CustomerFilterButton(
+                    count: _extra.activeCount,
+                    onPressed: () async {
+                      final v = await showCustomerFilterSheet(
+                        context,
+                        value: _extra,
+                        areas: _areas,
+                        routers: _routers,
+                        showDueRange: false,
+                      );
+                      if (v != null && mounted) {
+                        setState(() => _extra = v);
+                        _load(reset: true);
+                      }
+                    },
+                  ),
+                  if (!_extra.isEmpty)
+                    TextButton(
+                      onPressed: () {
+                        setState(() => _extra = CustomerFilterValue.empty);
+                        _load(reset: true);
+                      },
+                      child: const Text('Hapus filter'),
+                    ),
+                ],
               ),
               const SizedBox(height: Gap.sm),
               SingleChildScrollView(

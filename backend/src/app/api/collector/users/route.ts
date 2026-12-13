@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { verifyCollector } from '@/server/auth/collector-auth';
 import { getCollectorScope, scopeWhere } from '@/server/auth/collector-scope';
+import { parseInvoiceFilter, matchesInvoiceFilter, hasInvoiceFilter } from '@/server/services/customer-filters';
 import { loadInvoiceReminderContext, renderInvoiceReminderMessage } from '@/server/services/notifications/whatsapp-templates.service';
 
 // Same role names the user management page shows.
@@ -19,6 +20,9 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const rawFilter = searchParams.get('filter') || 'unpaid';
   const filter = ['unpaid', 'all', 'paid'].includes(rawFilter) ? rawFilter : 'unpaid';
+  // Status bayar dan rentang jatuh tempo, di dalam wilayah tugas kolektor ini saja.
+  // Filter kolektor lain tidak ada di sini: daftar ini selalu milik kolektor yang login.
+  const invoiceFilter = parseInvoiceFilter(searchParams);
 
   try {
     const scope = await getCollectorScope(collector.id);
@@ -182,6 +186,11 @@ export async function GET(req: NextRequest) {
       enriched = enriched.filter(u => u.unpaid_count > 0);
     } else if (filter === 'paid') {
       enriched = enriched.filter(u => u.is_paid);
+    }
+
+    if (hasInvoiceFilter(invoiceFilter)) {
+      const now = new Date();
+      enriched = enriched.filter(u => matchesInvoiceFilter(allInvoiceMap.get(u.id) || [], invoiceFilter, now));
     }
 
     return NextResponse.json({ users: enriched });

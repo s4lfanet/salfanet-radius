@@ -5,6 +5,9 @@
 
 import { installerIdForTechnician, installerUserWhere, parseInstallerFilter, validateInstallerId } from '@/server/services/installer.service';
 import { prisma } from '@/server/db/client';
+import type { Prisma } from '@prisma/client';
+import { invoiceFilterWhere, type InvoiceFilter } from '@/server/services/customer-filters';
+import { getCollectorScope, scopeWhere } from '@/server/auth/collector-scope';
 import { logActivity } from '@/server/services/activity-log.service';
 import { shouldCreatePppSecret, getMikrotikProfileName } from '@/server/services/mikrotik/ppp-secret.service';
 import { resolveOnlineUsernames } from '@/server/services/radius/online-status.service';
@@ -139,6 +142,10 @@ export interface ListPppoeUsersParams {
   areaId?: string | null;
   /** '' | 'all' | 'none' | installer id — see installer.service */
   installerId?: string | null;
+  /** Pelanggan dalam wilayah tugas kolektor ini (area dan/atau router yang ditugaskan). */
+  collectorId?: string | null;
+  /** Status bayar dan rentang jatuh tempo tagihan; lihat customer-filters. */
+  invoiceFilter?: InvoiceFilter | null;
   page?: number | null;
   limit?: number | null;
   sortBy?: string | null;
@@ -178,6 +185,17 @@ export async function listPppoeUsers(params: ListPppoeUsersParams) {
     whereClause.areaId = params.areaId;
   }
   Object.assign(whereClause, installerUserWhere(parseInstallerFilter(params.installerId)));
+
+  // Filter kolektor dan tagihan digabung lewat AND agar tidak menimpa filter lain.
+  const and: Prisma.pppoeUserWhereInput[] = [];
+  if (params.collectorId) {
+    const scope = await getCollectorScope(params.collectorId);
+    // Kolektor tanpa wilayah tugas tidak punya pelanggan: hasil kosong, bukan semua pelanggan.
+    and.push(scope ? scopeWhere(scope) : { id: { in: [] } });
+  }
+  const invoiceWhere = params.invoiceFilter ? invoiceFilterWhere(params.invoiceFilter) : null;
+  if (invoiceWhere) and.push(invoiceWhere);
+  if (and.length) whereClause.AND = and;
 
   // Pagination
   const page = Math.max(1, params.page || 1);

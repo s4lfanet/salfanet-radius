@@ -6,6 +6,7 @@
 library;
 
 export 'src/adaptive_nav.dart';
+export 'src/customer_filter.dart';
 export 'src/design_tokens.dart';
 export 'src/invoice_print.dart';
 export 'src/lazy_indexed_stack.dart';
