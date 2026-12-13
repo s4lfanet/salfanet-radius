@@ -19,7 +19,29 @@ Widget _app({bool reduced = false}) {
   );
 }
 
+double _opacity(WidgetTester t, Finder f) {
+  var o = 1.0;
+  for (final e in t.elementList(find.ancestor(of: f, matching: find.byType(FadeTransition), skipOffstage: false))) {
+    o *= (e.widget as FadeTransition).opacity.value;
+  }
+  return o;
+}
+
 void main() {
+  testWidgets('halaman lama dan baru tidak pernah terlihat bersamaan saat transisi', (t) async {
+    await t.pumpWidget(_app());
+    await t.tap(find.text('Buka'));
+    await t.pump();
+    for (var i = 0; i < 20; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+      final oldOpacity = _opacity(t, find.text('Buka', skipOffstage: false));
+      final newOpacity = _opacity(t, find.text('Halaman dua', skipOffstage: false));
+      expect(oldOpacity > 0.02 && newOpacity > 0.02, isFalse, reason: 'frame $i: lama=$oldOpacity baru=$newOpacity bertumpuk');
+    }
+    await t.pumpAndSettle();
+    expect(_opacity(t, find.text('Halaman dua')), 1.0);
+  });
+
   testWidgets('halaman terbuka dan kembali dengan transisi fade-through', (t) async {
     await t.pumpWidget(_app());
     await t.tap(find.text('Buka'));

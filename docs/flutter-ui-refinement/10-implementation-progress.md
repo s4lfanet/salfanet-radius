@@ -48,5 +48,13 @@ APK Pelanggan (13 Des 2026, lanjutan):
 
 Hasil audit statis APK Pelanggan: tidak ada warna Material mentah di UI (hanya `PdfColors` di PDF), tidak ada pesan error mentah di layar (semua lewat `ApiException.message`). Layar tanpa pull-to-refresh: hub, speedtest, upgrade, renewal, topup, referral; belum dinilai perlu atau tidak.
 
+Lintas APK (13 Des 2026, lanjutan, ditemukan saat audit Admin):
+
+| # | Perubahan | Status |
+|---|---|---|
+| 7 | Transisi halaman (`SalfanetPageTransitionsBuilder`, `shared_ui`): akar masalah laporan "judul dan konten bertumpuk" (Keuangan ke Pembayaran Manual) adalah halaman lama memudar (interval 0 sampai 0,5) bersamaan dengan halaman baru muncul (0 sampai 0,85), jadi pada sekitar 25% transisi keduanya semi-transparan sekaligus. Kini berurutan: lama memudar 0 sampai 0,3, baru muncul 0,3 sampai 1. Dampaknya: ada jeda singkat (sekitar 75 ms dari durasi rute bawaan) tanpa konten saat latar saja yang terlihat, sesuai pola fade-through Material | IMPLEMENTED; test regresi baru `halaman lama dan baru tidak pernah terlihat bersamaan` (belum dijalankan lokal, hasilnya menunggu CI). Reproduksi di emulator/perangkat: BLOCKED |
+
+Audit statis APK Admin: layar daftar memakai `DataStateView` (loading, error dengan coba lagi, kosong dengan penjelasan) secara konsisten, termasuk Pembayaran Manual. Polling: daftar PPPoE sudah dibatasi `TickerMode`; polling QRIS 5 detik dan status build 10 detik hanya berjalan saat layar terbuka dan dibatalkan di `dispose`. Tidak ada temuan lain yang cukup kuat untuk diubah tanpa melihat layarnya.
+
 Belum dikerjakan di tahap ini: peninjauan layar per layar untuk 104 layar berstatus AUDITED, kontras terukur, uji text scaling dan viewport baru, golden layar baru, profiling, dan matriks feature parity penuh.
 

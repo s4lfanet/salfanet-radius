@@ -17,3 +17,5 @@ Belum diaudit: semua `AnimationController` di luar `shared_ui` (tahap berikutnya
 - Celah ditemukan dan diperbaiki: carousel promo Pelanggan dan Agen berputar otomatis tiap 5 detik tanpa memeriksa reduced motion. Sekarang tidak berputar otomatis bila pengguna meminta animasi dikurangi.
 - Belum diperiksa: splash screen (animasi satu kali, dampak kecil).
 
+
+- Transisi halaman (13 Des 2026): fade-through kini berurutan, halaman lama memudar pada 0 sampai 0,3 dan halaman baru muncul pada 0,3 sampai 1 dari durasi rute, sehingga tidak ada saat kedua halaman semi-transparan bersamaan (sebelumnya penyebab laporan konten bertumpuk). Dijaga oleh test regresi di `shared_ui/test/page_transitions_test.dart`.

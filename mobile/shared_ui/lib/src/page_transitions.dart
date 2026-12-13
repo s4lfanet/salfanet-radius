@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-/// Transisi halaman fade-through: halaman lama memudar cepat, halaman baru
-/// muncul dengan fade dan geser kecil (8 dp). Selesai sekitar 250 ms dalam
-/// durasi rute bawaan. Gestur kembali sistem Android tidak diubah, dan
-/// reduced motion membuat halaman langsung tampil.
+/// Transisi halaman fade-through: halaman lama memudar lebih dulu, baru
+/// halaman baru muncul dengan fade dan geser kecil (8 dp). Keduanya berurutan,
+/// tidak bersamaan, supaya judul dan isi dua halaman tidak pernah terlihat
+/// bertumpuk (dulu keduanya semi-transparan di waktu yang sama). Gestur kembali
+/// sistem Android tidak diubah, dan reduced motion membuat halaman langsung tampil.
 class SalfanetPageTransitionsBuilder extends PageTransitionsBuilder {
   const SalfanetPageTransitionsBuilder();
+
+  /// Bagian awal transisi untuk halaman lama; halaman baru mulai tepat setelahnya.
+  static const double _exitEnd = 0.3;
 
   @override
   Widget buildTransitions<T>(
@@ -19,8 +23,8 @@ class SalfanetPageTransitionsBuilder extends PageTransitionsBuilder {
     Widget child,
   ) {
     if (AppMotion.reduced(context)) return child;
-    final enter = CurvedAnimation(parent: animation, curve: const Interval(0.0, 0.85, curve: Curves.easeOutCubic));
-    final exit = CurvedAnimation(parent: secondaryAnimation, curve: const Interval(0.0, 0.5, curve: Curves.easeIn));
+    final enter = CurvedAnimation(parent: animation, curve: const Interval(_exitEnd, 1.0, curve: Curves.easeOutCubic));
+    final exit = CurvedAnimation(parent: secondaryAnimation, curve: const Interval(0.0, _exitEnd, curve: Curves.easeIn));
     return FadeTransition(
       opacity: Tween<double>(begin: 1, end: 0).animate(exit),
       child: FadeTransition(
