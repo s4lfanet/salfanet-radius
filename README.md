@@ -1137,6 +1137,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 14 Des 2026 (4)
+
+- Update web kini punya rollback otomatis. Build lama dicadangkan sebelum build baru; bila build gagal, versi lama dipulihkan dan aplikasi tidak ikut mati. Setelah restart, backend dan frontend diperiksa kesehatannya sampai 90 detik; bila tidak menjawab, build dan commit sebelumnya dipulihkan otomatis dan status update menyebutnya. Database tidak dipulihkan (perubahan skema bersifat aditif).
+- Berlaku mulai update berikutnya setelah rilis ini terpasang (skrip updater yang sedang berjalan masih versi lama). Tidak ada perubahan APK dan tidak ada langkah manual di VPS.
+
 ### 14 Des 2026 (3)
 
 - Pelacakan masalah lebih mudah: logger bersama untuk backend (satu baris JSON per kejadian di produksi, level lewat LOG_LEVEL, password/token/cookie otomatis disamarkan). Route yang gagal kini menjawab dengan requestId (juga di header X-Request-Id) sehingga penyebabnya bisa dicari di log dengan satu perintah. Detail error tidak lagi dikirim ke klien. Dipakai dulu di route daftar pelanggan, ekspor, filter, kolektor, dan restart layanan; sisanya bertahap. Panduan: docs/LOGGING.md.
@@ -1147,13 +1152,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - APK 2.0.23: halaman masuk di semua aplikasi (Admin, Teknisi, Kolektor, Agen, Pelanggan) didesain ulang. Blok merek warna solid dengan motif jaringan halus, logo dan nama operator, kalimat singkat yang bergantian seperti di web, lembar formulir yang naik halus saat dibuka, dan keterangan koneksi terenkripsi.
 - Gerak berhenti otomatis bila animasi dimatikan di pengaturan perangkat. Alur masuk (username/password, OTP agen, ID pelanggan) tidak berubah.
-
-### 14 Des 2026 (1)
-
-- Daftar pelanggan: filter lengkap di web dan APK. Admin: area, router/NAS, status bayar (sudah, belum, lewat jatuh tempo, belum ada tagihan), kolektor, dan rentang tanggal jatuh tempo (dari - sampai, dipilih sendiri). Kolektor: status bayar dan rentang jatuh tempo di dalam wilayah tugasnya. Teknisi: area, router/NAS, dan status bayar.
-- Status bayar kini dihitung di server sehingga akurat lintas halaman dan ikut ke ekspor.
-- Aturan per role dijaga server: kolektor hanya melihat wilayah tugasnya, teknisi tidak bisa memakai filter kolektor dan tanggal. Tanpa perubahan database atau langkah manual di VPS.
-- APK 2.0.22: semua aplikasi naik versi bersama.
 
 <!-- AUTO-CHANGELOG:END -->
 
