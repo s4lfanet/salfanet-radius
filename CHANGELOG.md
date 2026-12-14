@@ -18,6 +18,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 14 Des 2026 (3)
+
+- Pelacakan masalah lebih mudah: logger bersama untuk backend (satu baris JSON per kejadian di produksi, level lewat LOG_LEVEL, password/token/cookie otomatis disamarkan). Route yang gagal kini menjawab dengan requestId (juga di header X-Request-Id) sehingga penyebabnya bisa dicari di log dengan satu perintah. Detail error tidak lagi dikirim ke klien. Dipakai dulu di route daftar pelanggan, ekspor, filter, kolektor, dan restart layanan; sisanya bertahap. Panduan: docs/LOGGING.md.
+- CI Check Web Frontend diperbaiki sehingga hijau kembali: langkah build shared-types gagal karena dependensinya tidak terpasang. Tipe profil di halaman perpanjangan pelanggan juga dirapikan.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS.
+
+---
+
 ## 14 Des 2026 (2)
 
 - APK 2.0.23: halaman masuk di semua aplikasi (Admin, Teknisi, Kolektor, Agen, Pelanggan) didesain ulang. Blok merek warna solid dengan motif jaringan halus, logo dan nama operator, kalimat singkat yang bergantian seperti di web, lembar formulir yang naik halus saat dibuka, dan keterangan koneksi terenkripsi.

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { parseRouterIds } from '@/server/auth/collector-scope';
+import { routeError } from '@/lib/route-error';
 
 /**
  * Pilihan untuk filter daftar pelanggan yang tidak dimuat halaman lain:
@@ -28,7 +29,6 @@ export async function GET() {
     });
     return NextResponse.json({ collectors });
   } catch (error) {
-    console.error('Customer filter options error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return routeError('pppoe.filter-options', error, null);
   }
 }

@@ -6,6 +6,7 @@ import { formatWIB } from '@/lib/timezone';
 import { installerLabel, installerUserWhere, parseInstallerFilter } from '@/server/services/installer.service';
 import { parseInvoiceFilter, invoiceFilterWhere } from '@/server/services/customer-filters';
 import { getCollectorScope, scopeWhere } from '@/server/auth/collector-scope';
+import { routeError } from '@/lib/route-error';
 
 export async function GET(req: NextRequest) {
   // Any signed-in admin could export before; now the same permission as the list.
@@ -208,7 +209,6 @@ export async function GET(req: NextRequest) {
     });
 
   } catch (error) {
-    console.error('Export error:', error);
-    return NextResponse.json({ error: 'Export failed' }, { status: 500 });
+    return routeError('pppoe.export', error, req);
   }
 }

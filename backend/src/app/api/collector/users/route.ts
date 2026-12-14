@@ -4,6 +4,7 @@ import { verifyCollector } from '@/server/auth/collector-auth';
 import { getCollectorScope, scopeWhere } from '@/server/auth/collector-scope';
 import { parseInvoiceFilter, matchesInvoiceFilter, hasInvoiceFilter } from '@/server/services/customer-filters';
 import { loadInvoiceReminderContext, renderInvoiceReminderMessage } from '@/server/services/notifications/whatsapp-templates.service';
+import { routeError } from '@/lib/route-error';
 
 // Same role names the user management page shows.
 const ROLE_NAME: Record<string, string> = {
@@ -195,7 +196,6 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({ users: enriched });
   } catch (error) {
-    console.error('Billable users error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return routeError('collector.users', error, req);
   }
 }

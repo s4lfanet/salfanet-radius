@@ -3,6 +3,7 @@ import { requirePermission } from '@/server/middleware/api-auth';
 import { spawn } from 'child_process';
 import { existsSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
+import { createLogger } from '@/lib/logger';
 
 // What each choice restarts. 'app' is what a timezone change needs: the three
 // processes that load the company timezone at start (cron schedules in it).
@@ -136,7 +137,7 @@ export async function POST(req: NextRequest) {
     if (appDir) cleanEnv.APP_DIR = appDir;
 
     const child = spawn('setsid', ['bash', '-c', script], { detached: true, stdio: 'ignore', env: cleanEnv as NodeJS.ProcessEnv });
-    child.on('error', (error) => console.error('Restart dispatch error:', error.message));
+    child.on('error', (error) => createLogger('settings.restart-services').error('Perintah restart gagal dikirim', error));
     child.unref();
 
     return NextResponse.json({
@@ -148,7 +149,7 @@ export async function POST(req: NextRequest) {
     });
 
   } catch (error: any) {
-    console.error('Restart services error:', error);
+    createLogger('settings.restart-services').error('Restart layanan gagal', error);
     return NextResponse.json(
       { error: 'Failed to restart services', details: error.message },
       { status: 500 }

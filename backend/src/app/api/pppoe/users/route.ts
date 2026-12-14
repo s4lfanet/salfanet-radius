@@ -1,10 +1,11 @@
 ﻿import { NextRequest } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
-import { ok, created, badRequest, unauthorized, notFound, conflict, serverError } from '@/lib/api-response';
+import { ok, created, badRequest, unauthorized, notFound, conflict } from '@/lib/api-response';
 import bcrypt from 'bcryptjs';
 import { prisma } from '@/server/db/client';
 import { listPppoeUsers, createPppoeUser, updatePppoeUser, deletePppoeUser } from '@/server/services/pppoe.service';
 import { parseInvoiceFilter } from '@/server/services/customer-filters';
+import { routeError } from '@/lib/route-error';
 
 // GET - List PPPoE users (server-side pagination, search, filter)
 export async function GET(request: NextRequest) {
@@ -30,8 +31,7 @@ export async function GET(request: NextRequest) {
     });
     return ok(users);
   } catch (error) {
-    console.error('Get PPPoE users error:', error);
-    return serverError();
+    return routeError('pppoe.users', error, request);
   }
 }
 
@@ -67,8 +67,7 @@ export async function POST(request: NextRequest) {
     if (err.code === 'DUPLICATE_USERNAME') return conflict(err.message!);
     if (err.code === 'NOT_FOUND') return notFound(err.message);
     if (err.code === 'VALIDATION') return badRequest(err.message!);
-    console.error('Create PPPoE user error:', error);
-    return serverError();
+    return routeError('pppoe.users', error, request);
   }
 }
 
@@ -89,8 +88,7 @@ export async function PUT(request: NextRequest) {
     if (err.code === 'NOT_FOUND') return notFound(err.message);
     if (err.code === 'DUPLICATE_USERNAME') return conflict(err.message!);
     if (err.code === 'VALIDATION') return badRequest(err.message!);
-    console.error('Update PPPoE user error:', error);
-    return serverError();
+    return routeError('pppoe.users', error, request);
   }
 }
 
@@ -137,7 +135,6 @@ export async function DELETE(request: NextRequest) {
   } catch (error: unknown) {
     const err = error as { code?: string; message?: string };
     if (err.code === 'NOT_FOUND') return notFound(err.message);
-    console.error('Delete PPPoE user error:', error);
-    return serverError();
+    return routeError('pppoe.users', error, request);
   }
 }
