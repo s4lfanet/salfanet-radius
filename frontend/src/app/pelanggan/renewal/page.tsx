@@ -24,7 +24,7 @@ interface UserInfo {
   phone: string;
   status: string;
   expiredAt: string | null;
-  profile: { id: string; name: string; downloadSpeed: number; uploadSpeed: number; price: number };
+  profile: PackageOption;
 }
 
 interface PackageOption {
