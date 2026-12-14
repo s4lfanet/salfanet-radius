@@ -2,6 +2,9 @@
 import { prisma } from '@/server/db/client';
 import { checkAuth } from '@/server/middleware/api-auth';
 import { sendDisconnectRequest, applyProfileChangeToActiveSessions, testCoAConnection, testLocalCoA, isRadclientAvailable } from '@/server/services/radius/coa.service';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('radius.coa');
 
 /**
  * RADIUS CoA (Change of Authorization) API
@@ -308,7 +311,7 @@ export async function POST(request: NextRequest) {
         }, { status: 400 });
     }
   } catch (error: any) {
-    console.error('CoA API error:', error);
+    log.error('CoA API error', error);
     return NextResponse.json({
       error: 'Internal server error',
       details: error.message,

@@ -12,6 +12,9 @@ import { syncVoucherToAssignedRouter } from '@/server/services/mikrotik/hotspot-
 import { handleInvoicePayment } from '@/server/services/payment/invoice-payment.service';
 import crypto from 'crypto';
 import { nanoid } from 'nanoid';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.order-settlement.service');
 
 /**
  * Settles any paid order by its orderId: EVC- voucher orders, TOPUP-
@@ -30,32 +33,32 @@ export async function settleOrder(
 ) {
   if (orderId.startsWith('EVC-')) {
     // Handle E-Voucher Order
-    console.log(`[Webhook] Order type: E-Voucher`);
+    log.info(`[Webhook] Order type: E-Voucher`);
     await handleVoucherOrder(orderId, status, gateway, paymentType, paidAt, amount);
   } else if (orderId.startsWith('TOPUP-')) {
     // Handle Customer Top-Up (Balance)
-    console.log(`[Webhook] Order type: Customer Top-Up`);
+    log.info(`[Webhook] Order type: Customer Top-Up`);
     await handleCustomerTopUp(orderId, status, gateway, transactionId, paidAt, amount);
   } else if (orderId.startsWith('INV-')) {
-    console.log(`[Webhook] Order type: Invoice`);
+    log.info(`[Webhook] Order type: Invoice`);
     await handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
   } else {
     // Check if it's an agent deposit (UUID format)
     // UUID format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    console.log(`[Webhook] Checking if order is Agent Deposit...`);
+    log.info(`[Webhook] Checking if order is Agent Deposit...`);
 
     const agentDeposit = await prisma.agentDeposit.findUnique({
       where: { id: orderId }
     });
 
-    console.log(`[Webhook] Agent Deposit lookup result:`, agentDeposit ? `Found (Agent: ${agentDeposit.agentId})` : 'Not found');
+    log.info(`[Webhook] Agent Deposit lookup result`, { detail: agentDeposit ? `Found (Agent: ${agentDeposit.agentId})` : 'Not found' });
 
     if (agentDeposit) {
-      console.log(`[Webhook] Order type: Agent Deposit`);
+      log.info(`[Webhook] Order type: Agent Deposit`);
       await handleAgentDeposit(orderId, status, gateway, transactionId, paidAt, amount);
     } else {
       // Fallback to invoice payment (for legacy orders without INV- prefix)
-      console.log(`[Webhook] Order type: Legacy Invoice (fallback)`);
+      log.info(`[Webhook] Order type: Legacy Invoice (fallback)`);
       await handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
     }
   }
@@ -82,7 +85,7 @@ async function handleVoucherOrder(
     orderNumber = parts.slice(0, 3).join('-'); // EVC-20251028-0001
   }
 
-  console.log(`Looking for voucher order: ${orderNumber} (from orderId: ${orderId})`);
+  log.info(`Looking for voucher order: ${orderNumber} (from orderId: ${orderId})`);
 
   const order = await prisma.voucherOrder.findFirst({
     where: { orderNumber },
@@ -92,8 +95,8 @@ async function handleVoucherOrder(
   });
 
   if (!order) {
-    console.error(`❌ Voucher order not found: ${orderNumber}`);
-    console.error(`Original orderId: ${orderId}`);
+    log.error(`❌ Voucher order not found: ${orderNumber}`);
+    log.error(`Original orderId: ${orderId}`);
 
     // Try to find by partial match as fallback
     const allOrders = await prisma.voucherOrder.findMany({
@@ -105,18 +108,16 @@ async function handleVoucherOrder(
       select: { orderNumber: true, status: true }
     });
 
-    console.log(`Found similar orders:`, allOrders);
+    log.info(`Found similar orders`, { detail: allOrders });
     throw new Error(`Voucher order not found: ${orderNumber}`);
   }
 
-  console.log(`✅ Voucher order found: ${order.orderNumber}`);
+  log.info(`✅ Voucher order found: ${order.orderNumber}`);
 
   if (status === 'settlement' || status === 'capture') {
     // ─── AMOUNT VALIDATION ────────────────────────────────────────────────────
     if (typeof webhookAmount === 'number' && Number.isFinite(webhookAmount) && webhookAmount !== order.totalAmount) {
-      console.error(
-        `[Voucher Order] AMOUNT_MISMATCH for ${order.orderNumber}: expected ${order.totalAmount}, got ${webhookAmount}`
-      );
+      log.error(`[Voucher Order] AMOUNT_MISMATCH for ${order.orderNumber}: expected ${order.totalAmount}, got ${webhookAmount}`);
       throw new Error('AMOUNT_MISMATCH');
     }
 
@@ -132,7 +133,7 @@ async function handleVoucherOrder(
     });
 
     if (markPaid.count === 0) {
-      console.log(`[Voucher Order] ⏭️  Order ${order.orderNumber} already PAID — skipping duplicate settlement`);
+      log.info(`[Voucher Order] ⏭️  Order ${order.orderNumber} already PAID — skipping duplicate settlement`);
       try {
         const { logPaymentIdempotencyHit } = await import('@/server/services/monitoring.service');
         logPaymentIdempotencyHit(gateway, order.orderNumber);
@@ -140,7 +141,7 @@ async function handleVoucherOrder(
       return;
     }
 
-    console.log(`✅ Order ${order.orderNumber} marked as PAID`);
+    log.info(`✅ Order ${order.orderNumber} marked as PAID`);
     try {
       const { logPaymentSettlementSuccess } = await import('@/server/services/monitoring.service');
       logPaymentSettlementSuccess(order.orderNumber, order.totalAmount);
@@ -154,7 +155,7 @@ async function handleVoucherOrder(
         gateway: gateway
       });
     } catch (notifError) {
-      console.error('[Voucher Order] Notification error:', notifError);
+      log.error('[Voucher Order] Notification error', notifError);
     }
 
     // ============================================
@@ -170,7 +171,7 @@ async function handleVoucherOrder(
     const vouchers: { id: string; code: string }[] = [];
 
     if (existingVouchers.length > 0) {
-      console.log(`[Voucher Order] ⏭️  ${existingVouchers.length} vouchers already exist for ${order.orderNumber} — skipping generation`);
+      log.info(`[Voucher Order] ⏭️  ${existingVouchers.length} vouchers already exist for ${order.orderNumber} — skipping generation`);
       vouchers.push(...existingVouchers);
     } else {
       for (let i = 0; i < order.quantity; i++) {
@@ -204,9 +205,9 @@ async function handleVoucherOrder(
         // Sync to RADIUS using proper sync function
         try {
           await syncVoucherToRadius(voucher.id);
-          console.log(`✅ Voucher ${voucherCode} synced to RADIUS`);
+          log.info(`✅ Voucher ${voucherCode} synced to RADIUS`);
         } catch (radiusError) {
-          console.error(`RADIUS sync error for ${voucherCode}:`, radiusError);
+          log.error(`RADIUS sync error for ${voucherCode}`, radiusError);
         }
 
         // Sync to MikroTik local NAS (creates /ip/hotspot/user via API)
@@ -214,16 +215,16 @@ async function handleVoucherOrder(
         try {
           const mtResult = await syncVoucherToAssignedRouter(voucher.id);
           if (mtResult.success > 0) {
-            console.log(`✅ Voucher ${voucherCode} synced to MikroTik (${mtResult.success}/${mtResult.total} routers)`);
+            log.info(`✅ Voucher ${voucherCode} synced to MikroTik (${mtResult.success}/${mtResult.total} routers)`);
           } else if (mtResult.total > 0) {
-            console.error(`❌ Voucher ${voucherCode} failed to sync to MikroTik (${mtResult.failed}/${mtResult.total} failed)`);
+            log.error(`❌ Voucher ${voucherCode} failed to sync to MikroTik (${mtResult.failed}/${mtResult.total} failed)`);
           }
         } catch (mtError) {
-          console.error(`MikroTik sync error for ${voucherCode}:`, mtError);
+          log.error(`MikroTik sync error for ${voucherCode}`, mtError);
         }
       }
 
-      console.log(`✅ Generated ${vouchers.length} vouchers for order ${order.orderNumber}`);
+      log.info(`✅ Generated ${vouchers.length} vouchers for order ${order.orderNumber}`);
     }
 
       // ============================================
@@ -243,10 +244,10 @@ async function handleVoucherOrder(
                     ${order.orderNumber},
                     ${`Auto-synced from voucher order payment`}, NOW(), NOW())
           `;
-          console.log(`✅ Transaction synced to Keuangan: ${order.orderNumber}`);
+          log.info(`✅ Transaction synced to Keuangan: ${order.orderNumber}`);
         }
       } catch (keuanganError) {
-        console.error('Keuangan sync error:', keuanganError);
+        log.error('Keuangan sync error', keuanganError);
       }
 
       // Voucher codes to the buyer, by every contact on the order.
@@ -275,7 +276,7 @@ async function handleAgentDeposit(
   paidAt: Date | null,
   webhookAmount?: number
 ) {
-  console.log(`[Agent Deposit] Processing deposit: ${depositId}, Status: ${status}`);
+  log.info(`[Agent Deposit] Processing deposit: ${depositId}, Status: ${status}`);
 
   const deposit = await prisma.agentDeposit.findUnique({
     where: { id: depositId },
@@ -283,15 +284,15 @@ async function handleAgentDeposit(
   });
 
   if (!deposit) {
-    console.error(`[Agent Deposit] Deposit not found: ${depositId}`);
+    log.error(`[Agent Deposit] Deposit not found: ${depositId}`);
     throw new Error(`Agent deposit not found: ${depositId}`);
   }
 
-  console.log(`[Agent Deposit] Found deposit for agent: ${deposit.agent.name}, Amount: ${deposit.amount}`);
+  log.info(`[Agent Deposit] Found deposit for agent: ${deposit.agent.name}, Amount: ${deposit.amount}`);
 
   // Only process if current status is PENDING
   if (deposit.status !== 'PENDING') {
-    console.log(`[Agent Deposit] Deposit ${depositId} already processed (status: ${deposit.status})`);
+    log.info(`[Agent Deposit] Deposit ${depositId} already processed (status: ${deposit.status})`);
     return;
   }
 
@@ -311,9 +312,7 @@ async function handleAgentDeposit(
   if (depositStatus === 'PAID') {
     // ─── AMOUNT VALIDATION ────────────────────────────────────────────────────
     if (typeof webhookAmount === 'number' && Number.isFinite(webhookAmount) && webhookAmount !== deposit.amount) {
-      console.error(
-        `[Agent Deposit] AMOUNT_MISMATCH for ${depositId}: expected ${deposit.amount}, got ${webhookAmount}`
-      );
+      log.error(`[Agent Deposit] AMOUNT_MISMATCH for ${depositId}: expected ${deposit.amount}, got ${webhookAmount}`);
       throw new Error('AMOUNT_MISMATCH');
     }
 
@@ -328,7 +327,7 @@ async function handleAgentDeposit(
       });
 
       if (markPaid.count === 0) {
-        console.log(`[Agent Deposit] ⏭️  Deposit ${depositId} already processed — skipping`);
+        log.info(`[Agent Deposit] ⏭️  Deposit ${depositId} already processed — skipping`);
         return null;
       }
 
@@ -369,8 +368,8 @@ async function handleAgentDeposit(
       return; // Already processed by a concurrent webhook
     }
     updatedBalance = result;
-    console.log(`[Agent Deposit] ✅ Agent ${deposit.agent.name} balance increased by Rp ${deposit.amount.toLocaleString('id-ID')}`);
-    console.log(`[Agent Deposit] New balance: Rp ${updatedBalance.toLocaleString('id-ID')}`);
+    log.info(`[Agent Deposit] ✅ Agent ${deposit.agent.name} balance increased by Rp ${deposit.amount.toLocaleString('id-ID')}`);
+    log.info(`[Agent Deposit] New balance: Rp ${updatedBalance.toLocaleString('id-ID')}`);
   } else {
     // Non-PAID status: just update deposit status
     await prisma.agentDeposit.updateMany({
@@ -381,7 +380,7 @@ async function handleAgentDeposit(
         paidAt: null,
       },
     });
-    console.log(`[Agent Deposit] Updated deposit status to: ${depositStatus}`);
+    log.info(`[Agent Deposit] Updated deposit status to: ${depositStatus}`);
   }
 
   // If payment successful, send notifications
@@ -390,7 +389,7 @@ async function handleAgentDeposit(
       type: 'deposit_success',
       title: 'Deposit Berhasil',
       message: `Deposit sebesar Rp ${deposit.amount.toLocaleString('id-ID')} berhasil. Saldo baru: Rp ${updatedBalance.toLocaleString('id-ID')}`,
-    }).catch((e) => console.error('[Agent Deposit] Agent push error:', e));
+    }).catch((e) => log.error('[Agent Deposit] Agent push error', e));
 
     await createAdminNotification({
       data: {
@@ -401,7 +400,7 @@ async function handleAgentDeposit(
         link: '/admin/hotspot/agent',
         createdAt: nowWIB(),
       },
-    }).catch((e) => console.error('[Agent Deposit] Admin notification error:', e));
+    }).catch((e) => log.error('[Agent Deposit] Admin notification error', e));
 
     // Log activity
     try {
@@ -422,7 +421,7 @@ async function handleAgentDeposit(
         },
       });
     } catch (logError) {
-      console.error('[Agent Deposit] Activity log error:', logError);
+      log.error('[Agent Deposit] Activity log error', logError);
     }
 
     // ============================================
@@ -437,9 +436,9 @@ async function handleAgentDeposit(
           phone: deposit.agent.phone,
           message: message
         });
-        console.log(`[Agent Deposit] ✅ WhatsApp notification sent to ${deposit.agent.phone}`);
+        log.info(`[Agent Deposit] ✅ WhatsApp notification sent to ${deposit.agent.phone}`);
       } catch (waError) {
-        console.error('[Agent Deposit] WhatsApp error:', waError);
+        log.error('[Agent Deposit] WhatsApp error', waError);
       }
     }
 
@@ -501,14 +500,14 @@ async function handleAgentDeposit(
               status: 'sent',
             },
           });
-          console.log(`[Agent Deposit] ✅ Email notification sent to ${deposit.agent.email}`);
+          log.info(`[Agent Deposit] ✅ Email notification sent to ${deposit.agent.email}`);
         }
       } catch (emailError) {
-        console.error('[Agent Deposit] Email error:', emailError);
+        log.error('[Agent Deposit] Email error', emailError);
       }
     }
   } else if (depositStatus === 'FAILED') {
-    console.log(`[Agent Deposit] ❌ Deposit ${depositId} marked as FAILED`);
+    log.info(`[Agent Deposit] ❌ Deposit ${depositId} marked as FAILED`);
   }
 }
 
@@ -523,7 +522,7 @@ async function handleCustomerTopUp(
   paidAt: Date | null,
   amount?: number
 ) {
-  console.log(`[Customer Top-Up] Processing: ${orderId}, Status: ${status}`);
+  log.info(`[Customer Top-Up] Processing: ${orderId}, Status: ${status}`);
 
   // Try multiple strategies to find the invoice
   let invoice = null;
@@ -539,7 +538,7 @@ async function handleCustomerTopUp(
   // Strategy 2: If orderId is TOPUP-TEMP-xxx, find the most recent PENDING TOPUP invoice
   // This handles the case where payment is created before invoice (topup-direct flow)
   if (!invoice && orderId.startsWith('TOPUP-TEMP-')) {
-    console.log(`[Customer Top-Up] Trying fallback: finding recent PENDING TOPUP invoice`);
+    log.info(`[Customer Top-Up] Trying fallback: finding recent PENDING TOPUP invoice`);
 
     // Extract timestamp from TOPUP-TEMP-{timestamp}
     const timestamp = parseInt(orderId.replace('TOPUP-TEMP-', ''));
@@ -558,25 +557,23 @@ async function handleCustomerTopUp(
     });
 
     if (invoice) {
-      console.log(`[Customer Top-Up] Found matching invoice by timestamp: ${invoice.invoiceNumber}`);
+      log.info(`[Customer Top-Up] Found matching invoice by timestamp: ${invoice.invoiceNumber}`);
     }
   }
 
   if (!invoice) {
-    console.error(`[Customer Top-Up] Invoice not found for orderId: ${orderId}`);
+    log.error(`[Customer Top-Up] Invoice not found for orderId: ${orderId}`);
     // Don't throw error - just log and return gracefully
-    console.log(`[Customer Top-Up] Skipping - will retry on next webhook`);
+    log.info(`[Customer Top-Up] Skipping - will retry on next webhook`);
     return;
   }
 
-  console.log(`[Customer Top-Up] Found invoice: ${invoice.invoiceNumber}, User: ${invoice.user?.username}`);
+  log.info(`[Customer Top-Up] Found invoice: ${invoice.invoiceNumber}, User: ${invoice.user?.username}`);
 
   if (status === 'settlement' || status === 'capture') {
     // ─── AMOUNT VALIDATION ────────────────────────────────────────────────────
     if (typeof amount === 'number' && Number.isFinite(amount) && amount !== invoice.amount) {
-      console.error(
-        `[Customer Top-Up] AMOUNT_MISMATCH for ${invoice.invoiceNumber}: expected ${invoice.amount}, got ${amount}`
-      );
+      log.error(`[Customer Top-Up] AMOUNT_MISMATCH for ${invoice.invoiceNumber}: expected ${invoice.amount}, got ${amount}`);
       // Flag mismatch in payment attempt if exists
       try {
         const attempt = await prisma.paymentAttempt.findFirst({ where: { orderId } });
@@ -603,11 +600,11 @@ async function handleCustomerTopUp(
       });
 
       if (markPaid.count === 0) {
-        console.log(`[Customer Top-Up] ⏭️  Invoice ${invoice.invoiceNumber} already PAID — skipping duplicate notification`);
+        log.info(`[Customer Top-Up] ⏭️  Invoice ${invoice.invoiceNumber} already PAID — skipping duplicate notification`);
         return null;
       }
 
-      console.log(`[Customer Top-Up] ✅ Invoice ${invoice.invoiceNumber} marked as PAID`);
+      log.info(`[Customer Top-Up] ✅ Invoice ${invoice.invoiceNumber} marked as PAID`);
 
       if (invoice.user) {
         topupAmount = amount || invoice.amount;
@@ -620,8 +617,8 @@ async function handleCustomerTopUp(
           }
         });
         updatedUserBalance = updatedUser.balance;
-        console.log(`[Customer Top-Up] ✅ User ${invoice.user.username} balance increased by Rp ${topupAmount.toLocaleString('id-ID')}`);
-        console.log(`[Customer Top-Up] New balance: Rp ${updatedUserBalance.toLocaleString('id-ID')}`);
+        log.info(`[Customer Top-Up] ✅ User ${invoice.user.username} balance increased by Rp ${topupAmount.toLocaleString('id-ID')}`);
+        log.info(`[Customer Top-Up] New balance: Rp ${updatedUserBalance.toLocaleString('id-ID')}`);
       }
 
       return { topupAmount, updatedUserBalance };
@@ -644,7 +641,7 @@ async function handleCustomerTopUp(
           gateway: gateway
         });
       } catch (notifError) {
-        console.error('[Customer Top-Up] Notification error:', notifError);
+        log.error('[Customer Top-Up] Notification error', notifError);
       }
 
       // Log activity
@@ -666,7 +663,7 @@ async function handleCustomerTopUp(
           },
         });
       } catch (logError) {
-        console.error('[Customer Top-Up] Activity log error:', logError);
+        log.error('[Customer Top-Up] Activity log error', logError);
       }
 
       // Sync to Keuangan
@@ -689,10 +686,10 @@ async function handleCustomerTopUp(
                     ${`TOPUP-${invoice.invoiceNumber}`}, 
                     ${`Payment via ${gateway}`}, NOW(), NOW())
           `;
-          console.log(`[Customer Top-Up] ✅ Transaction synced to Keuangan`);
+          log.info(`[Customer Top-Up] ✅ Transaction synced to Keuangan`);
         }
       } catch (keuanganError) {
-        console.error('[Customer Top-Up] Keuangan sync error:', keuanganError);
+        log.error('[Customer Top-Up] Keuangan sync error', keuanganError);
       }
 
       // Send WhatsApp notification for top-up success
@@ -709,9 +706,9 @@ async function handleCustomerTopUp(
           invoiceNumber: invoice.invoiceNumber,
           amount: topupAmount,
         });
-        console.log(`[Customer Top-Up] ✅ WhatsApp notification sent`);
+        log.info(`[Customer Top-Up] ✅ WhatsApp notification sent`);
       } catch (waError) {
-        console.error('[Customer Top-Up] WhatsApp error:', waError);
+        log.error('[Customer Top-Up] WhatsApp error', waError);
       }
 
       // ============================================
@@ -778,10 +775,10 @@ async function handleCustomerTopUp(
                 status: 'sent',
               },
             });
-            console.log(`[Customer Top-Up] ✅ Email notification sent to ${customerEmail}`);
+            log.info(`[Customer Top-Up] ✅ Email notification sent to ${customerEmail}`);
           }
         } catch (emailError) {
-          console.error('[Customer Top-Up] Email error:', emailError);
+          log.error('[Customer Top-Up] Email error', emailError);
         }
       }
     }
@@ -790,6 +787,6 @@ async function handleCustomerTopUp(
       where: { id: invoice.id },
       data: { status: 'CANCELLED' }
     });
-    console.log(`[Customer Top-Up] ❌ Invoice ${invoice.invoiceNumber} marked as CANCELLED`);
+    log.info(`[Customer Top-Up] ❌ Invoice ${invoice.invoiceNumber} marked as CANCELLED`);
   }
 }

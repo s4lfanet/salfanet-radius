@@ -1,5 +1,8 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { rejectNonLocal } from '@/server/middleware/internal-only';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('radius.accounting');
 
 /**
  * RADIUS Accounting Hook
@@ -34,12 +37,10 @@ export async function POST(request: NextRequest) {
     const normalizedStatus = statusType?.toLowerCase();
 
     if (normalizedStatus === "start") {
-      console.log(`[ACCOUNTING] START: ${username} from ${nasIp}`);
+      log.info(`[ACCOUNTING] START: ${username} from ${nasIp}`);
     } else if (normalizedStatus === "stop") {
-      console.log(
-        `[ACCOUNTING] STOP: ${username} | session ${sessionTime}s | ` +
-        `in: ${inputOctets}B out: ${outputOctets}B`
-      );
+      log.info('Kejadian', { detail: `[ACCOUNTING] STOP: ${username} | session ${sessionTime}s | ` +
+        `in: ${inputOctets}B out: ${outputOctets}B` });
     } else if (normalizedStatus === "interim-update" || normalizedStatus === "alive") {
       // FreeRADIUS SQL module handles radacct UPDATE directly — nothing else needed
     }
@@ -47,7 +48,7 @@ export async function POST(request: NextRequest) {
     // HTTP 204: rlm_rest does not log "Server returned no data" for 204 responses
     return new NextResponse(null, { status: 204 });
   } catch (error: any) {
-    console.error("[ACCOUNTING] Error:", error);
+    log.error("[ACCOUNTING] Error", error);
     // HTTP 204 on error: accounting is handled by SQL module, REST failure is non-fatal
     return new NextResponse(null, { status: 204 });
   }

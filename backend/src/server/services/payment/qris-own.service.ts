@@ -2,6 +2,9 @@ import 'server-only'
 import crypto from 'crypto';
 import { prisma } from '@/server/db/client';
 import { staticToDynamic, generateUniqueAmountSafeAsync } from '@/lib/qris';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.qris-own.service');
 
 const QRIS_TTL_MS = 60 * 60 * 1000; // 60 menit
 
@@ -122,7 +125,7 @@ export async function createQrisPayment(params: {
       },
     });
   } catch (e) {
-    console.error('[QRIS] webhook log failed:', e);
+    log.error('[QRIS] webhook log failed', e);
   }
 
   return { orderId: params.orderId, qrString, baseAmount: params.baseAmount, uniqueAmount, expiresAt, paymentUrl: pageUrl(params.orderId) };

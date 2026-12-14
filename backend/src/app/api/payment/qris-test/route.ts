@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { prisma } from '@/server/db/client';
 import { settleOrder } from '@/server/services/payment/order-settlement.service';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.qris-test');
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +72,7 @@ export async function POST(request: NextRequest) {
       paidAt: now.toISOString(),
     });
   } catch (error) {
-    console.error('[QRIS Test] Error:', error);
+    log.error('[QRIS Test] Error', error);
     return NextResponse.json(
       { error: 'Failed to simulate QRIS payment', details: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }

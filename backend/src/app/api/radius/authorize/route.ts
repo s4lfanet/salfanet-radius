@@ -2,6 +2,9 @@
 import { rejectNonLocal } from '@/server/middleware/internal-only';
 import { prisma } from "@/server/db/client";
 import { nowWIB } from "@/lib/timezone";
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('radius.authorize');
 
 /**
  * RADIUS Authorize Hook
@@ -65,7 +68,7 @@ export async function POST(request: NextRequest) {
 
         if (pppoeUser.status === 'blocked' || pppoeUser.status === 'BLOCKED') {
           const message = 'Akun Diblokir - Hubungi Admin';
-          console.log(`[AUTHORIZE] REJECT: PPPoE user ${username} is blocked`);
+          log.info(`[AUTHORIZE] REJECT: PPPoE user ${username} is blocked`);
           await logRejection(username, message);
           return NextResponse.json({
             "control:Auth-Type": "Reject",
@@ -75,7 +78,7 @@ export async function POST(request: NextRequest) {
 
         if (pppoeUser.status === 'stop' || pppoeUser.status === 'suspended' || pppoeUser.status === 'SUSPENDED') {
           const message = 'Langganan Dihentikan - Hubungi Admin';
-          console.log(`[AUTHORIZE] REJECT: PPPoE user ${username} is stopped`);
+          log.info(`[AUTHORIZE] REJECT: PPPoE user ${username} is stopped`);
           await logRejection(username, message);
           return NextResponse.json({
             "control:Auth-Type": "Reject",
@@ -86,7 +89,7 @@ export async function POST(request: NextRequest) {
         // Izinkan user isolated untuk login dengan profile 'isolir' (redirect ke halaman bayar)
         // radusergroup sudah di-set ke 'isolir' oleh auto-isolation job
         if (pppoeUser.status === 'isolated' || pppoeUser.status === 'ISOLATED') {
-          console.log(`[AUTHORIZE] ALLOW (isolated): PPPoE user ${username} in isolir profile`);
+          log.info(`[AUTHORIZE] ALLOW (isolated): PPPoE user ${username} in isolir profile`);
           // HTTP 204: pass-through, radusergroup in radcheck already enforces isolir profile
           return new NextResponse(null, { status: 204 });
         }
@@ -99,23 +102,23 @@ export async function POST(request: NextRequest) {
         //   leaving them fully disconnected instead of isolated.
         if (pppoeUser.expiredAt && now > new Date(pppoeUser.expiredAt)) {
           if (pppoeUser.autoIsolationEnabled === false) {
-            console.log(`[AUTHORIZE] ALLOW (no-action): PPPoE user ${username} expired but autoIsolationEnabled=false`);
+            log.info(`[AUTHORIZE] ALLOW (no-action): PPPoE user ${username} expired but autoIsolationEnabled=false`);
             return new NextResponse(null, { status: 204 });
           }
           // autoIsolationEnabled=true: allow login so isolir profile can be applied
-          console.log(`[AUTHORIZE] ALLOW (expired): PPPoE user ${username} expired, isolir profile will be applied by radusergroup`);
+          log.info(`[AUTHORIZE] ALLOW (expired): PPPoE user ${username} expired, isolir profile will be applied by radusergroup`);
           return new NextResponse(null, { status: 204 });
         }
 
         // PPPoE user found and all status checks passed — allow to proceed to SQL/radcheck auth
-        console.log(`[AUTHORIZE] ALLOW: PPPoE user ${username} is valid (status: ${pppoeUser.status})`);
+        log.info(`[AUTHORIZE] ALLOW: PPPoE user ${username} is valid (status: ${pppoeUser.status})`);
         return new NextResponse(null, { status: 204 });
       }
 
       // PPPoE user not found in database — REJECT.
       // Users not registered in the system (neither in pppoeUser nor hotspotVoucher)
       // must not be allowed to authenticate.
-      console.log(`[AUTHORIZE] REJECT: User ${username} not found in database`);
+      log.info(`[AUTHORIZE] REJECT: User ${username} not found in database`);
       await logRejection(username, 'User Tidak Terdaftar');
       return NextResponse.json({
         "control:Auth-Type": "Reject",
@@ -127,7 +130,7 @@ export async function POST(request: NextRequest) {
 
     // Check 1: Voucher status is EXPIRED
     if (voucher.status === 'EXPIRED') {
-      console.log(`[AUTHORIZE] REJECT: Voucher ${username} is EXPIRED (status)`);
+      log.info(`[AUTHORIZE] REJECT: Voucher ${username} is EXPIRED (status)`);
       
       // Log rejection to radpostauth with descriptive reply
       await logRejection(username, 'Kode Voucher Kadaluarsa');
@@ -140,7 +143,7 @@ export async function POST(request: NextRequest) {
 
     // Check 2: Voucher has expiresAt in the past
     if (voucher.expiresAt && now > voucher.expiresAt) {
-      console.log(`[AUTHORIZE] REJECT: Voucher ${username} expired at ${voucher.expiresAt.toISOString()}`);
+      log.info(`[AUTHORIZE] REJECT: Voucher ${username} expired at ${voucher.expiresAt.toISOString()}`);
       
       // Auto-update status to EXPIRED
       await prisma.hotspotVoucher.update({
@@ -169,7 +172,7 @@ export async function POST(request: NextRequest) {
       });
 
       if (activeSession && now > voucher.expiresAt) {
-        console.log(`[AUTHORIZE] REJECT: Session for ${username} exceeded time limit`);
+        log.info(`[AUTHORIZE] REJECT: Session for ${username} exceeded time limit`);
         
         // Log rejection to radpostauth
         await logRejection(username, 'Waktu Habis - Voucher Kadaluarsa');
@@ -190,7 +193,7 @@ export async function POST(request: NextRequest) {
     // sends the correct remaining time — not a reset full validity duration.
     // The radgroupreply Session-Timeout is also updated by hotspot_sync cronjob,
     // but this REST response provides a real-time override at auth time.
-    console.log(`[AUTHORIZE] ALLOW: Voucher ${username} is valid (status: ${voucher.status})`);
+    log.info(`[AUTHORIZE] ALLOW: Voucher ${username} is valid (status: ${voucher.status})`);
 
     const response: any = {
       "control:Cleartext-Password": username,
@@ -207,7 +210,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(response);
 
   } catch (error: any) {
-    console.error("[AUTHORIZE] Error:", error);
+    log.error("[AUTHORIZE] Error", error);
     
     // On error, allow FreeRADIUS to proceed to SQL/radcheck lookup.
     // Do NOT set Cleartext-Password here — hotspot voucher passwords are stored
@@ -233,8 +236,8 @@ async function logRejection(username: string, replyMessage: string) {
       },
     });
     
-    console.log(`[AUTHORIZE] Logged rejection for ${username}: ${replyMessage}`);
+    log.info(`[AUTHORIZE] Logged rejection for ${username}: ${replyMessage}`);
   } catch (error) {
-    console.error('[AUTHORIZE] Failed to log rejection:', error);
+    log.error('[AUTHORIZE] Failed to log rejection', error);
   }
 }

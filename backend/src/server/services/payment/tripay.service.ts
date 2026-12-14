@@ -1,5 +1,8 @@
 import 'server-only'
 import crypto from 'crypto';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.tripay.service');
 
 interface TripayConfig {
   merchantCode: string;
@@ -113,7 +116,7 @@ export class TripayPayment {
 
       return data;
     } catch (error) {
-      console.error('[Tripay] Get payment channels error:', error);
+      log.error('[Tripay] Get payment channels error', error);
       throw error;
     }
   }
@@ -158,8 +161,8 @@ export class TripayPayment {
     };
 
     try {
-      console.log('[Tripay] Request URL:', `${this.baseUrl}/transaction/create`);
-      console.log('[Tripay] Payload:', JSON.stringify(payload, null, 2));
+      log.info('[Tripay] Request URL', { detail: `${this.baseUrl}/transaction/create` });
+      log.info('[Tripay] Payload', { detail: JSON.stringify(payload, null, 2) });
 
       const response = await fetch(`${this.baseUrl}/transaction/create`, {
         method: 'POST',
@@ -172,7 +175,7 @@ export class TripayPayment {
 
       const data: TripayResponse = await response.json();
 
-      console.log('[Tripay] Response:', JSON.stringify(data, null, 2));
+      log.info('[Tripay] Response', { detail: JSON.stringify(data, null, 2) });
 
       if (!response.ok || !data.success) {
         throw new Error(data.message || 'Failed to create Tripay transaction');
@@ -180,7 +183,7 @@ export class TripayPayment {
 
       return data;
     } catch (error) {
-      console.error('[Tripay] Create transaction error:', error);
+      log.error('[Tripay] Create transaction error', error);
       throw error;
     }
   }
@@ -209,7 +212,7 @@ export class TripayPayment {
 
       return data;
     } catch (error) {
-      console.error('[Tripay] Get transaction detail error:', error);
+      log.error('[Tripay] Get transaction detail error', error);
       throw error;
     }
   }

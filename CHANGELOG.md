@@ -18,6 +18,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 14 Des 2026 (5)
+
+- Log jalur pembayaran dan RADIUS dipindah ke logger bersama: webhook Midtrans, Xendit, Duitku, Tripay, QRIS, pembayaran manual, payment gateway, serta otorisasi dan accounting RADIUS (sekitar 320 baris log di 36 berkas). Setiap baris kini punya waktu, level, dan scope (mis. payment.webhook), error menyertakan stack, dan data sensitif disamarkan, sehingga kegagalan pembayaran bisa dicari dengan grep di log PM2. Perilaku pembayaran dan RADIUS tidak berubah.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 ## 14 Des 2026 (4)
 
 - Update web kini punya rollback otomatis. Build lama dicadangkan sebelum build baru; bila build gagal, versi lama dipulihkan dan aplikasi tidak ikut mati. Setelah restart, backend dan frontend diperiksa kesehatannya sampai 90 detik; bila tidak menjawab, build dan commit sebelumnya dipulihkan otomatis dan status update menyebutnya. Database tidak dipulihkan (perubahan skema bersifat aditif).

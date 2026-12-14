@@ -1,5 +1,8 @@
 import 'server-only';
 import { prisma } from '@/server/db/client';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.radius-reconciliation.service');
 
 /**
  * RADIUS Reconciliation Service
@@ -307,7 +310,7 @@ export async function queueStaleDeletes(usernames: string[]): Promise<{ queued: 
 
     if (existingUser) {
       // User still exists — skip (shouldn't happen, but safety check)
-      console.warn(`[reconciliation] Skipping stale delete for ${username} — user still exists in SalfaNet DB`);
+      log.warn(`[reconciliation] Skipping stale delete for ${username} — user still exists in SalfaNet DB`);
       skipped++;
       continue;
     }

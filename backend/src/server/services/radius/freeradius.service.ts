@@ -3,6 +3,9 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import { writeFile, readFile } from 'fs/promises';
 import { PrismaClient } from '@prisma/client';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.freeradius.service');
 
 const execAsync = promisify(exec);
 const prisma = new PrismaClient();
@@ -134,12 +137,10 @@ export async function syncNasClients(): Promise<boolean> {
         if (gw.secrets.size > 1) {
           // Multiple different secrets — gateway entry would use the wrong secret for some NAS.
           // Skip it and log a warning. A CHR NAT bypass rule for RADIUS (UDP 1812-1813) is required.
-          console.warn(
-            `[FreeRADIUS] VPN gateway ${gw.gatewayIp} skipped: NAS behind it have ` +
+          log.warn('Kejadian', { detail: `[FreeRADIUS] VPN gateway ${gw.gatewayIp} skipped: NAS behind it have ` +
             `${gw.secrets.size} different RADIUS secrets. ` +
             `Add a CHR srcnat accept rule for UDP 1812-1813 to bypass masquerade, ` +
-            `or make all NAS use the same shared secret.`
-          );
+            `or make all NAS use the same shared secret.` });
           lines.push(`# SKIPPED: vpn_gw_${gw.serverName} — NAS secrets differ (${gw.secrets.size} unique secrets).`);
           lines.push(`# Add a CHR NAT bypass rule: srcnat accept, protocol=udp, dst-port=1812-1813, dst=${gw.gatewayIp.replace('.1', '.10')}`);
           lines.push('');
@@ -170,7 +171,7 @@ export async function syncNasClients(): Promise<boolean> {
     }
 
     if (currentContent.trim() === newContent.trim()) {
-      console.log(`[FreeRADIUS] NAS config already in sync (${nasEntries.length} entries)`);
+      log.info(`[FreeRADIUS] NAS config already in sync (${nasEntries.length} entries)`);
       return false;
     }
 
@@ -184,10 +185,10 @@ export async function syncNasClients(): Promise<boolean> {
       await execAsync(`echo '\n$INCLUDE clients.d/' >> /etc/freeradius/3.0/clients.conf`);
     }
 
-    console.log(`[FreeRADIUS] NAS config updated (${nasEntries.length} entries, ${vpnGateways.size} VPN gateways) — reload required`);
+    log.info(`[FreeRADIUS] NAS config updated (${nasEntries.length} entries, ${vpnGateways.size} VPN gateways) — reload required`);
     return true;
   } catch (error: any) {
-    console.error('[FreeRADIUS] Failed to sync NAS clients:', error.message);
+    log.error('[FreeRADIUS] Failed to sync NAS clients', error.message);
     return false;
   }
 }
@@ -199,11 +200,11 @@ async function restartFreeRadiusService(): Promise<void> {
       timeout: 10000, // 10 second timeout
     });
     if (stderr) {
-      console.error('FreeRADIUS restart stderr:', stderr);
+      log.error('FreeRADIUS restart stderr', stderr);
     }
-    console.log('FreeRADIUS restarted successfully');
+    log.info('FreeRADIUS restarted successfully');
   } catch (error: any) {
-    console.error('Failed to restart FreeRADIUS:', error.message);
+    log.error('Failed to restart FreeRADIUS', error.message);
     // Don't throw error - NAS update is more important
     // FreeRADIUS can be restarted manually if needed
   }
@@ -227,7 +228,7 @@ async function restartFreeRadiusService(): Promise<void> {
 export async function reloadFreeRadius(): Promise<void> {
   const configChanged = await syncNasClients();
   if (!configChanged) {
-    console.log('[FreeRADIUS] Config unchanged, skipping restart');
+    log.info('[FreeRADIUS] Config unchanged, skipping restart');
     return;
   }
 
@@ -237,11 +238,11 @@ export async function reloadFreeRadius(): Promise<void> {
     return;
   }
 
-  console.log(`FreeRADIUS restart deferred (cooldown active, ${RESTART_COOLDOWN - elapsed}ms remaining)`);
+  log.info(`FreeRADIUS restart deferred (cooldown active, ${RESTART_COOLDOWN - elapsed}ms remaining)`);
   if (pendingRestartTimer) return; // a catch-up restart is already scheduled
 
   pendingRestartTimer = setTimeout(() => {
     pendingRestartTimer = null;
-    restartFreeRadiusService().catch((e) => console.error('[FreeRADIUS] Deferred restart failed:', e?.message || e));
+    restartFreeRadiusService().catch((e) => log.error('[FreeRADIUS] Deferred restart failed', e?.message || e));
   }, RESTART_COOLDOWN - elapsed);
 }

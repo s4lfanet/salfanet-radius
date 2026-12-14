@@ -4,6 +4,9 @@ import { requirePermission } from '@/server/middleware/api-auth';
 import { startOfDayWIBtoUTC, endOfDayWIBtoUTC, nowWIB } from '@/lib/timezone';
 import { notifyAdminsViaWhatsApp } from '@/server/services/notifications/whatsapp-templates.service';
 import { createAdminNotification } from '@/server/services/notifications/admin-notification.service';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('manual-payments');
 
 // GET - Get all manual payment submissions
 export async function GET(request: NextRequest) {
@@ -66,7 +69,7 @@ export async function GET(request: NextRequest) {
       data: manualPayments,
     });
   } catch (error) {
-    console.error('Get manual payments error:', error);
+    log.error('Get manual payments error', error);
     return NextResponse.json(
       { success: false, error: 'Failed to fetch manual payments' },
       { status: 500 }
@@ -190,7 +193,7 @@ export async function POST(request: NextRequest) {
       data: manualPayment,
     });
   } catch (error) {
-    console.error('Submit manual payment error:', error);
+    log.error('Submit manual payment error', error);
     return NextResponse.json(
       { success: false, error: 'Failed to submit manual payment' },
       { status: 500 }

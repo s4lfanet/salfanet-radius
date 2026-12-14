@@ -1,5 +1,8 @@
 import 'server-only'
 import { prisma } from '@/server/db/client'
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.hotspot-sync.service');
 
 /**
  * Sync hotspot profile to RADIUS radgroupreply table
@@ -42,7 +45,7 @@ export async function syncProfileToRadius(profileId: string) {
 
     return { success: true, groupName }
   } catch (error) {
-    console.error('Sync profile to RADIUS error:', error)
+    log.error('Sync profile to RADIUS error', error)
     throw error
   }
 }
@@ -199,7 +202,7 @@ export async function syncVoucherToRadius(
 
     return { success: true, groupName: uniqueGroupName }
   } catch (error) {
-    console.error('Sync voucher to RADIUS error:', error)
+    log.error('Sync voucher to RADIUS error', error)
     throw error
   }
 }
@@ -234,7 +237,7 @@ export async function removeVoucherFromRadius(code: string) {
 
     return { success: true }
   } catch (error) {
-    console.error('Remove voucher from RADIUS error:', error)
+    log.error('Remove voucher from RADIUS error', error)
     throw error
   }
 }
@@ -397,7 +400,7 @@ export async function syncBatchToRadius(batchCode: string) {
       errors
     }
   } catch (error) {
-    console.error('Sync batch to RADIUS error:', error)
+    log.error('Sync batch to RADIUS error', error)
     throw error
   }
 }

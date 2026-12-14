@@ -3,6 +3,9 @@ import { rejectNonLocal } from '@/server/middleware/internal-only';
 import { prisma } from "@/server/db/client";
 import { nanoid } from "nanoid";
 import { nowWIB } from "@/lib/timezone";
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('radius.post-auth');
 
 /**
  * RADIUS Post-Auth Hook
@@ -132,9 +135,7 @@ export async function POST(request: NextRequest) {
                   notes: `Pendapatan voucher hotspot (Harga Jual: Rp ${incomeAmount}, Harga Modal: Rp ${voucher.profile.costPrice})`,
                 },
               });
-              console.log(
-                `[POST-AUTH] Keuangan synced: ${voucher.code} - Income Rp ${incomeAmount}`,
-              );
+              log.info(`[POST-AUTH] Keuangan synced: ${voucher.code} - Income Rp ${incomeAmount}`);
 
               // If agent voucher, record commission as expense
               // Net profit = sellingPrice - resellerFee
@@ -165,15 +166,13 @@ export async function POST(request: NextRequest) {
                       notes: `Komisi agent untuk voucher ${voucher.profile.name} (Net Profit: Rp ${netProfit})`,
                     },
                   });
-                  console.log(
-                    `[POST-AUTH] Agent commission: ${voucher.code} - Rp ${commissionAmount} (Net: Rp ${netProfit})`,
-                  );
+                  log.info(`[POST-AUTH] Agent commission: ${voucher.code} - Rp ${commissionAmount} (Net: Rp ${netProfit})`);
                 }
               }
             }
           }
         } catch (keuanganError) {
-          console.error("[POST-AUTH] Keuangan sync error:", keuanganError);
+          log.error("[POST-AUTH] Keuangan sync error", keuanganError);
         }
       }
 
@@ -183,7 +182,7 @@ export async function POST(request: NextRequest) {
     // Subsequent logins: just verify not expired
     return new NextResponse(null, { status: 204 });
   } catch (error: any) {
-    console.error("RADIUS post-auth error:", error);
+    log.error("RADIUS post-auth error", error);
     // HTTP 204 on error: authentication already succeeded in FreeRADIUS SQL module,
     // REST failure should not block the user from connecting.
     return new NextResponse(null, { status: 204 });

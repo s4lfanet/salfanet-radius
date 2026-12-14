@@ -1,6 +1,9 @@
 import 'server-only'
 import midtransClient from 'midtrans-client'
 import { prisma } from '@/server/db/client'
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.midtrans.service');
 
 export async function createMidtransPayment(params: {
   orderId: string
@@ -72,7 +75,7 @@ export async function createMidtransPayment(params: {
     const transaction = await snap.createTransaction(parameter)
     return transaction
   } catch (error) {
-    console.error('[Midtrans] Error creating payment:', error)
+    log.error('[Midtrans] Error creating payment', error)
     throw error
   }
 }

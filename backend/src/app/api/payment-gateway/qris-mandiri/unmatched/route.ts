@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment-gateway.qris-mandiri.unmatched');
 
 export const dynamic = 'force-dynamic';
 
@@ -89,7 +92,7 @@ export async function GET() {
 
     return NextResponse.json({ items });
   } catch (error) {
-    console.error('[QRIS unmatched] list error:', error);
+    log.error('[QRIS unmatched] list error', error);
     return NextResponse.json({ error: 'Gagal memuat notifikasi QRIS' }, { status: 500 });
   }
 }

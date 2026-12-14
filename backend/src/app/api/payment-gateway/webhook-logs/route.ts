@@ -1,6 +1,9 @@
 ﻿import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment-gateway.webhook-logs');
 
 export const dynamic = 'force-dynamic';
 
@@ -63,7 +66,7 @@ export async function GET(request: Request) {
       }
     });
   } catch (error) {
-    console.error('Failed to fetch webhook logs:', error);
+    log.error('Failed to fetch webhook logs', error);
     return NextResponse.json(
       { error: 'Failed to fetch webhook logs' },
       { status: 500 }

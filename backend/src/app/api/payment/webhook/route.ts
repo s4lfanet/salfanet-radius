@@ -2,6 +2,9 @@
 import { prisma } from '@/server/db/client';
 import { settleOrder } from '@/server/services/payment/order-settlement.service';
 import crypto from 'crypto';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.webhook');
 
 export const dynamic = 'force-dynamic';
 
@@ -66,10 +69,10 @@ export async function POST(request: Request) {
     const signature = request.headers.get('x-callback-token') || request.headers.get('x-signature') || request.headers.get('x-callback-signature');
 
     // Log webhook receipt — do NOT log raw body (may contain PII) or full signature.
-    console.log('=== PAYMENT WEBHOOK RECEIVED ===');
-    console.log('Timestamp:', new Date().toISOString());
-    console.log('Content-Type:', contentType);
-    console.log('Signature:', signature ? `${signature.substring(0, 16)}...` : 'none');
+    log.info('=== PAYMENT WEBHOOK RECEIVED ===');
+    log.info('Timestamp', { detail: new Date().toISOString() });
+    log.info('Content-Type', { detail: contentType });
+    log.info('Signature', { detail: signature ? `${signature.substring(0, 16)}...` : 'none' });
 
     // Normalize payload (e.g., Xendit invoice events send { event, data })
     const payload: any = (body && body.event && body.data) ? body.data : body;
@@ -122,24 +125,24 @@ export async function POST(request: Request) {
           .update(orderId + payload.status_code + payload.gross_amount + gatewayConfig.midtransServerKey)
           .digest('hex');
 
-        console.log('[Midtrans] Signature validation:', {
+        log.info('[Midtrans] Signature validation', {
           received: signatureKey?.substring(0, 20) + '...',
           expected: expectedSignature.substring(0, 20) + '...',
           match: safeEqual(signatureKey, expectedSignature)
         });
 
         if (!safeEqual(signatureKey, expectedSignature)) {
-          console.error('[Midtrans] Invalid signature');
+          log.error('[Midtrans] Invalid signature');
           return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
         }
       } else if (process.env.NODE_ENV === 'production') {
-        console.error('[Midtrans] Missing server key configuration in production');
+        log.error('[Midtrans] Missing server key configuration in production');
         return NextResponse.json({ error: 'Webhook misconfigured' }, { status: 500 });
       }
 
-      console.log('[Midtrans] Webhook processed - OrderID:', orderId, 'Status:', status);
+      log.info('[Midtrans] Webhook processed - OrderID', { detail: [orderId, 'Status:', status] });
 
-      console.log('[Midtrans] Webhook processed');
+      log.info('[Midtrans] Webhook processed');
     }
     // XENDIT Detection
     else if (payload.external_id && (payload.status || (body.event && payload.status))) {
@@ -170,15 +173,15 @@ export async function POST(request: Request) {
 
       if (gatewayConfig?.xenditWebhookToken && gatewayConfig.xenditWebhookToken.trim() !== '') {
         if (!safeEqual(signature, gatewayConfig.xenditWebhookToken)) {
-          console.error('[Xendit] Invalid or missing webhook token');
+          log.error('[Xendit] Invalid or missing webhook token');
           return NextResponse.json({ error: 'Invalid token' }, { status: 401 });
         }
       } else if (process.env.NODE_ENV === 'production') {
-        console.error('[Xendit] Missing webhook token configuration in production');
+        log.error('[Xendit] Missing webhook token configuration in production');
         return NextResponse.json({ error: 'Webhook misconfigured' }, { status: 500 });
       }
 
-      console.log('[Xendit] Webhook processed');
+      log.info('[Xendit] Webhook processed');
     }
     // XENDIT FVA (Fixed Virtual Account) Detection
     else if (payload.payment_id && payload.external_id && payload.bank_code) {
@@ -199,15 +202,15 @@ export async function POST(request: Request) {
 
       if (gatewayConfig?.xenditWebhookToken && gatewayConfig.xenditWebhookToken.trim() !== '') {
         if (!safeEqual(signature, gatewayConfig.xenditWebhookToken)) {
-          console.error('[Xendit FVA] Invalid or missing webhook token');
+          log.error('[Xendit FVA] Invalid or missing webhook token');
           return NextResponse.json({ error: 'Invalid token' }, { status: 401 });
         }
       } else if (process.env.NODE_ENV === 'production') {
-        console.error('[Xendit FVA] Missing webhook token configuration in production');
+        log.error('[Xendit FVA] Missing webhook token configuration in production');
         return NextResponse.json({ error: 'Webhook misconfigured' }, { status: 500 });
       }
 
-      console.log('[Xendit FVA] Webhook processed');
+      log.info('[Xendit FVA] Webhook processed');
     }
     // DUITKU Detection
     else if (payload.merchantOrderId && payload.resultCode) {
@@ -243,12 +246,12 @@ export async function POST(request: Request) {
           .digest('hex');
 
         if (!safeEqual(receivedSignature, expectedSignature)) {
-          console.error('[Duitku] Invalid signature');
+          log.error('[Duitku] Invalid signature');
           return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
         }
       }
 
-      console.log('[Duitku] Webhook processed');
+      log.info('[Duitku] Webhook processed');
     }
     // TRIPAY Detection - Check for X-Callback-Event header or payload structure
     else if (request.headers.get('x-callback-event') === 'payment_status' || (payload.merchant_ref && payload.reference && payload.status)) {
@@ -284,7 +287,7 @@ export async function POST(request: Request) {
         const receivedSignature = request.headers.get('x-callback-signature');
 
         if (!receivedSignature) {
-          console.error('[Tripay] Missing signature header');
+          log.error('[Tripay] Missing signature header');
           return NextResponse.json({ error: 'Missing signature' }, { status: 401 });
         }
 
@@ -294,26 +297,26 @@ export async function POST(request: Request) {
           .update(rawBody)
           .digest('hex');
 
-        console.log('[Tripay] Signature validation:', {
+        log.info('[Tripay] Signature validation', {
           received: receivedSignature.substring(0, 16) + '...',
           expected: expectedSignature.substring(0, 16) + '...',
           match: safeEqual(receivedSignature, expectedSignature)
         });
 
         if (!safeEqual(receivedSignature, expectedSignature)) {
-          console.error('[Tripay] Invalid signature');
+          log.error('[Tripay] Invalid signature');
           return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
         }
       }
 
-      console.log('[Tripay] Webhook processed - Status:', tripayStatus);
+      log.info('[Tripay] Webhook processed - Status', { detail: tripayStatus });
     }
     else {
-      console.error('Unknown webhook payload format');
+      log.error('Unknown webhook payload format');
       return NextResponse.json({ error: 'Unknown webhook provider' }, { status: 400 });
     }
 
-    console.log(`Processing: ${gateway.toUpperCase()} | Order: ${orderId} | Status: ${status}`);
+    log.info(`Processing: ${gateway.toUpperCase()} | Order: ${orderId} | Status: ${status}`);
 
     // Idempotency guard for successful callbacks.
     // Prevent duplicate webhook replays from re-running payment side-effects.
@@ -338,7 +341,7 @@ export async function POST(request: Request) {
       });
 
       if (duplicateWebhook) {
-        console.log(`[Webhook] Duplicate callback ignored for ${gateway}:${transactionId || orderId}`);
+        log.info(`[Webhook] Duplicate callback ignored for ${gateway}:${transactionId || orderId}`);
         try {
           const { logPaymentDuplicateCallback } = await import('@/server/services/monitoring.service');
           logPaymentDuplicateCallback(gateway, transactionId || orderId);
@@ -371,7 +374,7 @@ export async function POST(request: Request) {
         }
       });
       webhookLogId = webhookLog.id;
-      console.log(`✅ Updated existing webhook log for ${orderId}`);
+      log.info(`✅ Updated existing webhook log for ${orderId}`);
     } else {
       const webhookLog = await prisma.webhookLog.create({
         data: {
@@ -386,14 +389,14 @@ export async function POST(request: Request) {
         }
       });
       webhookLogId = webhookLog.id;
-      console.log(`✅ Created new webhook log for ${orderId}`);
+      log.info(`✅ Created new webhook log for ${orderId}`);
     }
 
     // ============================================
     // DETECT ORDER TYPE (Invoice, Voucher Order, Agent Deposit, or Top-Up)
     // ============================================
 
-    console.log(`[Webhook] Detecting order type for: ${orderId}`);
+    log.info(`[Webhook] Detecting order type for: ${orderId}`);
 
     await settleOrder(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
 
@@ -415,7 +418,7 @@ export async function POST(request: Request) {
     });
 
   } catch (error) {
-    console.error('❌ Webhook processing error:', error);
+    log.error('❌ Webhook processing error', error);
 
     // Log the error in webhook log
     if (webhookLogId) {
@@ -429,7 +432,7 @@ export async function POST(request: Request) {
           }
         });
       } catch (logError) {
-        console.error('Failed to update webhook log:', logError);
+        log.error('Failed to update webhook log', logError);
       }
     }
 

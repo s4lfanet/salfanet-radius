@@ -1,6 +1,9 @@
 ﻿import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment-gateway.config');
 
 export const dynamic = 'force-dynamic';
 
@@ -33,7 +36,7 @@ export async function GET() {
 
     return NextResponse.json(configs);
   } catch (error) {
-    console.error('Get payment gateway configs error:', error);
+    log.error('Get payment gateway configs error', error);
     return NextResponse.json(
       { error: 'Failed to fetch payment gateway configs' },
       { status: 500 }
@@ -49,7 +52,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { provider, ...data } = body;
 
-    console.log('[Payment Gateway Config] Save request for provider:', provider);
+    log.info('[Payment Gateway Config] Save request for provider', { detail: provider });
 
     if (!provider) {
       return NextResponse.json(
@@ -62,19 +65,19 @@ export async function POST(request: Request) {
       where: { provider }
     });
 
-    console.log('[Payment Gateway Config] Existing config:', existing ? 'Found' : 'Not found');
+    log.info('[Payment Gateway Config] Existing config', { detail: existing ? 'Found' : 'Not found' });
 
     let config;
 
     if (existing) {
-      console.log('[Payment Gateway Config] Updating config for:', provider);
+      log.info('[Payment Gateway Config] Updating config for', { detail: provider });
       config = await prisma.paymentGateway.update({
         where: { provider },
         data
       });
-      console.log('[Payment Gateway Config] Updated successfully, isActive:', config.isActive);
+      log.info('[Payment Gateway Config] Updated successfully, isActive', { detail: config.isActive });
     } else {
-      console.log('[Payment Gateway Config] Creating new config for:', provider);
+      log.info('[Payment Gateway Config] Creating new config for', { detail: provider });
       config = await prisma.paymentGateway.create({
         data: {
           id: crypto.randomUUID(),
@@ -83,7 +86,7 @@ export async function POST(request: Request) {
           ...data
         }
       });
-      console.log('[Payment Gateway Config] Created successfully, isActive:', config.isActive);
+      log.info('[Payment Gateway Config] Created successfully, isActive', { detail: config.isActive });
     }
 
     // Verify save
@@ -91,11 +94,11 @@ export async function POST(request: Request) {
       where: { provider },
       select: { id: true, provider: true, isActive: true }
     });
-    console.log('[Payment Gateway Config] Verification after save:', verify);
+    log.info('[Payment Gateway Config] Verification after save', { detail: verify });
 
     return NextResponse.json(config);
   } catch (error) {
-    console.error('Save payment gateway config error:', error);
+    log.error('Save payment gateway config error', error);
     return NextResponse.json(
       { error: 'Failed to save payment gateway config' },
       { status: 500 }

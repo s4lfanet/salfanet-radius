@@ -1,5 +1,8 @@
 import 'server-only';
 import { prisma } from '@/server/db/client';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.stale-sessions');
 
 /**
  * Mark stale radacct sessions as stopped.
@@ -42,11 +45,11 @@ export async function cleanupStaleSessions(): Promise<number> {
     `);
     const total = Number(result);
     if (total > 0) {
-      console.log(`[Sessions] Cleaned up ${total} stale radacct session(s)`);
+      log.info(`[Sessions] Cleaned up ${total} stale radacct session(s)`);
     }
     return total;
   } catch (err) {
-    console.error('[Sessions] Failed to cleanup stale sessions:', err);
+    log.error('[Sessions] Failed to cleanup stale sessions', err);
     return 0;
   }
 }
