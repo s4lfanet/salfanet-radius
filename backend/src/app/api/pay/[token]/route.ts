@@ -1,5 +1,8 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('pay');
 
 export async function GET(
   request: NextRequest,
@@ -38,7 +41,7 @@ export async function GET(
       );
     }
     
-    console.log('[DEBUG] Invoice found:', invoice.invoiceNumber, 'Status:', invoice.status);
+    log.debug('[DEBUG] Invoice found', { detail: [invoice.invoiceNumber, 'Status:', invoice.status] });
 
     // If already paid, block manual confirmation
     if (invoice.status === 'PAID') {
@@ -94,7 +97,7 @@ export async function GET(
       },
     });
   } catch (error: any) {
-    console.error('Get invoice by token error:', error);
+    log.error('Get invoice by token error', error);
     return NextResponse.json(
       { success: false, error: 'Gagal memuat invoice' },
       { status: 500 }

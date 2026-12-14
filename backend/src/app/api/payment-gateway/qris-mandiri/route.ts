@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { validateQris, extractMerchantInfo } from '@/lib/qris';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment-gateway.qris-mandiri');
 
 export const dynamic = 'force-dynamic';
 
@@ -49,7 +52,7 @@ export async function GET() {
       merchantInfo,
     });
   } catch (error) {
-    console.error('Get QRIS Mandiri config error:', error);
+    log.error('Get QRIS Mandiri config error', error);
     return NextResponse.json(
       { error: 'Failed to fetch QRIS Mandiri config' },
       { status: 500 }
@@ -123,7 +126,7 @@ export async function POST(request: Request) {
       qrisDeviceSecret: finalDeviceSecret,
     });
   } catch (error) {
-    console.error('Save QRIS Mandiri config error:', error);
+    log.error('Save QRIS Mandiri config error', error);
     return NextResponse.json(
       { error: 'Failed to save QRIS Mandiri config' },
       { status: 500 }

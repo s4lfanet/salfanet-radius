@@ -1,5 +1,8 @@
 import 'server-only'
 import crypto from 'crypto';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.duitku.service');
 
 interface DuitkuConfig {
   merchantCode: string;
@@ -129,8 +132,8 @@ export class DuitkuPayment {
 
     try {
       // API v2 tidak menggunakan header-based authentication seperti POP
-      console.log('[Duitku] Request URL:', `${this.baseUrl}/v2/inquiry`);
-      console.log('[Duitku] Request payload:', JSON.stringify(payload, null, 2));
+      log.info('[Duitku] Request URL', { detail: `${this.baseUrl}/v2/inquiry` });
+      log.info('[Duitku] Request payload', { detail: JSON.stringify(payload, null, 2) });
       
       const response = await fetch(`${this.baseUrl}/v2/inquiry`, {
         method: 'POST',
@@ -143,10 +146,10 @@ export class DuitkuPayment {
 
       const data = await response.json();
       
-      console.log('[Duitku] API Response:', JSON.stringify(data, null, 2));
-      console.log('[Duitku] Payment URL:', data.paymentUrl);
-      console.log('[Duitku] Payment Method:', paymentMethod);
-      console.log('[Duitku] Reference:', data.reference);
+      log.info('[Duitku] API Response', { detail: JSON.stringify(data, null, 2) });
+      log.info('[Duitku] Payment URL', { detail: data.paymentUrl });
+      log.info('[Duitku] Payment Method', { detail: paymentMethod });
+      log.info('[Duitku] Reference', { detail: data.reference });
 
       if (!response.ok || data.statusCode !== '00') {
         const msg = data.statusMessage || data.Message || JSON.stringify(data);
@@ -155,7 +158,7 @@ export class DuitkuPayment {
 
       return data;
     } catch (error) {
-      console.error('Duitku create invoice error:', error);
+      log.error('Duitku create invoice error', error);
       throw error;
     }
   }
@@ -187,7 +190,7 @@ export class DuitkuPayment {
       const data = await response.json();
       return data;
     } catch (error) {
-      console.error('Duitku check status error:', error);
+      log.error('Duitku check status error', error);
       throw error;
     }
   }
@@ -226,7 +229,7 @@ export class DuitkuPayment {
       const data = await response.json();
       return data;
     } catch (error) {
-      console.error('Duitku get payment methods error:', error);
+      log.error('Duitku get payment methods error', error);
       throw error;
     }
   }

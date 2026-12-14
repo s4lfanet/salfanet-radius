@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.check-order');
 
 function parseInvoiceNumberFromOrder(orderId: string): string {
   let result = orderId;
@@ -137,7 +140,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ error: 'Order not found' }, { status: 404 });
   } catch (error) {
-    console.error('Check order status error:', error);
+    log.error('Check order status error', error);
     return NextResponse.json({ error: 'Failed to check order status' }, { status: 500 });
   }
 }

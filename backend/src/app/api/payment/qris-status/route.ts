@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import QRCode from 'qrcode';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.qris-status');
 
 export const dynamic = 'force-dynamic';
 
@@ -61,7 +64,7 @@ export async function GET(request: NextRequest) {
       sourceApp: pending.sourceApp,
     });
   } catch (error) {
-    console.error('[QRIS Status] Error:', error);
+    log.error('[QRIS Status] Error', error);
     return NextResponse.json(
       { error: 'Failed to check QRIS status' },
       { status: 500 }

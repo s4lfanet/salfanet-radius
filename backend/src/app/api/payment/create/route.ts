@@ -10,6 +10,9 @@ import { createQrisPayment, type QrisPayment } from '@/server/services/payment/q
 import { voucherOrderExpiresAt } from '@/server/services/notifications/voucher-order-notify.service';
 import nodeCrypto from 'crypto';
 import { z } from '@/lib/parse-body';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.create');
 
 // Zod schema for payment creation — validates and prevents mass assignment
 const paymentCreateSchema = z.object({
@@ -82,7 +85,7 @@ export async function POST(request: NextRequest) {
       }
       body = result.data;
     } catch (parseError) {
-      console.error('[Payment Create] Failed to parse request body:', parseError);
+      log.error('[Payment Create] Failed to parse request body', parseError);
       return NextResponse.json(
         { error: 'Invalid request body' },
         { status: 400 }
@@ -192,7 +195,7 @@ export async function POST(request: NextRequest) {
 
     // Warn if paymentToken not provided (backward compat — will be enforced later)
     if (!paymentToken) {
-      console.warn(`[Payment Create] ⚠️  No paymentToken provided for invoice ${invoice.invoiceNumber} — backward compat mode. This will be enforced in a future release.`);
+      log.warn(`[Payment Create] ⚠️  No paymentToken provided for invoice ${invoice.invoiceNumber} — backward compat mode. This will be enforced in a future release.`);
     }
 
     // Generate orderId early — used by qris_own and gateway flows
@@ -229,7 +232,7 @@ export async function POST(request: NextRequest) {
         });
       } catch (paymentError: any) {
         if (paymentError?.code !== 'P2002') {
-          console.error('[Payment Create] Failed to create offline payment record:', paymentError);
+          log.error('[Payment Create] Failed to create offline payment record', paymentError);
         }
       }
 
@@ -249,7 +252,7 @@ export async function POST(request: NextRequest) {
           }
         });
       } catch (logError) {
-        console.error('Failed to create webhook log:', logError);
+        log.error('Failed to create webhook log', logError);
       }
 
       return NextResponse.json({
@@ -325,7 +328,7 @@ export async function POST(request: NextRequest) {
         snapToken = result.token;
         paymentUrl = result.redirect_url || '';
       } catch (error) {
-        console.error('[Midtrans] Payment creation error:', error);
+        log.error('[Midtrans] Payment creation error', error);
         return NextResponse.json(
           { error: 'Failed to create Midtrans payment', details: error instanceof Error ? error.message : 'Unknown error' },
           { status: 500 }
@@ -344,16 +347,16 @@ export async function POST(request: NextRequest) {
           baseUrl: appBaseUrl,
         });
 
-        console.log('[Xendit] Response:', JSON.stringify(result, null, 2));
+        log.info('[Xendit] Response', { detail: JSON.stringify(result, null, 2) });
         
         transactionId = result.id || '';
         paymentUrl = (result as any).invoice_url || result.invoiceUrl || '';
         
         if (!paymentUrl) {
-          console.error('[Xendit] No payment URL in response:', result);
+          log.error('[Xendit] No payment URL in response', result);
         }
       } catch (error) {
-        console.error('[Xendit] Payment creation error:', error);
+        log.error('[Xendit] Payment creation error', error);
         return NextResponse.json(
           { error: 'Failed to create Xendit payment', details: error instanceof Error ? error.message : 'Unknown error' },
           { status: 500 }
@@ -384,9 +387,9 @@ export async function POST(request: NextRequest) {
         paymentUrl = result.paymentUrl;
         qrString = result.qrString || ''; // Store QR string for frontend
         
-        console.log('[Duitku] Payment created:', result.reference);
+        log.info('[Duitku] Payment created', { detail: result.reference });
       } catch (error) {
-        console.error('[Duitku] Payment creation error:', error);
+        log.error('[Duitku] Payment creation error', error);
         const errMsg = error instanceof Error ? error.message : 'Unknown error';
         // Return 400 for Duitku business errors (min amount, channel unavailable)
         const isBusinessError = errMsg.includes('Minimum Payment') || errMsg.includes('not available');
@@ -428,11 +431,11 @@ export async function POST(request: NextRequest) {
           paymentUrl = result.data.checkout_url || result.data.pay_url || '';
           qrString = result.data.qr_code || '';
           
-          console.log('[Tripay] Payment created:', result.data.reference);
-          console.log('[Tripay] Payment URL:', paymentUrl);
+          log.info('[Tripay] Payment created', { detail: result.data.reference });
+          log.info('[Tripay] Payment URL', { detail: paymentUrl });
         }
       } catch (error) {
-        console.error('[Tripay] Payment creation error:', error);
+        log.error('[Tripay] Payment creation error', error);
         return NextResponse.json(
           { error: 'Failed to create Tripay payment', details: error instanceof Error ? error.message : 'Unknown error' },
           { status: 500 }
@@ -461,7 +464,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (!attemptResult.success) {
-      console.error('[Payment Create] Failed to create payment attempt:', attemptResult.error);
+      log.error('[Payment Create] Failed to create payment attempt', attemptResult.error);
       return NextResponse.json(
         { error: 'A payment attempt already exists for this invoice. Please complete or wait for it to expire.' },
         { status: 409 }
@@ -484,11 +487,11 @@ export async function POST(request: NextRequest) {
       // P2002 = unique constraint on invoiceId — payment record already exists
       // This is OK, the PaymentAttempt is the real idempotency guard
       if (paymentError?.code !== 'P2002') {
-        console.error('[Payment Create] Failed to create payment record:', paymentError);
+        log.error('[Payment Create] Failed to create payment record', paymentError);
       }
     }
 
-    console.log(`✅ Payment attempt created: ${orderId} via ${gateway.toUpperCase()}`);
+    log.info(`✅ Payment attempt created: ${orderId} via ${gateway.toUpperCase()}`);
 
     try {
       await prisma.webhookLog.create({
@@ -505,7 +508,7 @@ export async function POST(request: NextRequest) {
         }
       });
     } catch (logError) {
-      console.error('Failed to create webhook log:', logError);
+      log.error('Failed to create webhook log', logError);
     }
 
     return NextResponse.json({
@@ -518,7 +521,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error('❌ Payment creation error:', error);
+    log.error('❌ Payment creation error', error);
     return NextResponse.json(
       { 
         error: 'Failed to create payment',
@@ -591,7 +594,7 @@ async function createVoucherPayment(order: any, gateway: string) {
       snapToken = transaction.token;
       paymentUrl = transaction.redirect_url;
     } catch (error) {
-      console.error('[Midtrans] Payment creation error:', error);
+      log.error('[Midtrans] Payment creation error', error);
       return NextResponse.json(
         { error: 'Failed to create Midtrans payment', details: error instanceof Error ? error.message : 'Unknown error' },
         { status: 500 }
@@ -625,10 +628,10 @@ async function createVoucherPayment(order: any, gateway: string) {
         }
       });
 
-      console.log('[Xendit Voucher] Response:', JSON.stringify(invoice, null, 2));
+      log.info('[Xendit Voucher] Response', { detail: JSON.stringify(invoice, null, 2) });
       paymentUrl = (invoice as any).invoice_url || (invoice as any).invoiceUrl || '';
     } catch (error) {
-      console.error('[Xendit] Payment creation error:', error);
+      log.error('[Xendit] Payment creation error', error);
       return NextResponse.json(
         { error: 'Failed to create Xendit payment', details: error instanceof Error ? error.message : 'Unknown error' },
         { status: 500 }
@@ -657,9 +660,9 @@ async function createVoucherPayment(order: any, gateway: string) {
 
       paymentUrl = result.paymentUrl;
       qrString = result.qrString || '';
-      console.log('[Duitku Voucher] Payment created:', result.reference);
+      log.info('[Duitku Voucher] Payment created', { detail: result.reference });
     } catch (error) {
-      console.error('[Duitku] Payment creation error:', error);
+      log.error('[Duitku] Payment creation error', error);
       return NextResponse.json(
         { error: 'Failed to create Duitku payment', details: error instanceof Error ? error.message : 'Unknown error' },
         { status: 500 }
@@ -697,11 +700,11 @@ async function createVoucherPayment(order: any, gateway: string) {
         paymentUrl = result.data.checkout_url || result.data.pay_url || '';
         qrString = result.data.qr_code || '';
         
-        console.log('[Tripay Voucher] Payment created:', result.data.reference);
-        console.log('[Tripay Voucher] Payment URL:', paymentUrl);
+        log.info('[Tripay Voucher] Payment created', { detail: result.data.reference });
+        log.info('[Tripay Voucher] Payment URL', { detail: paymentUrl });
       }
     } catch (error) {
-      console.error('[Tripay] Payment creation error:', error);
+      log.error('[Tripay] Payment creation error', error);
       return NextResponse.json(
         { error: 'Failed to create Tripay payment', details: error instanceof Error ? error.message : 'Unknown error' },
         { status: 500 }
@@ -714,7 +717,7 @@ async function createVoucherPayment(order: any, gateway: string) {
     );
   }
 
-  console.log(`✅ Voucher payment created: ${orderId} via ${gateway.toUpperCase()}`);
+  log.info(`✅ Voucher payment created: ${orderId} via ${gateway.toUpperCase()}`);
   
   try {
     await prisma.webhookLog.create({
@@ -730,9 +733,9 @@ async function createVoucherPayment(order: any, gateway: string) {
         success: true
       }
     });
-    console.log(`✅ Webhook log created for voucher ${orderId}`);
+    log.info(`✅ Webhook log created for voucher ${orderId}`);
   } catch (logError) {
-    console.error('Failed to create webhook log:', logError);
+    log.error('Failed to create webhook log', logError);
   }
 
   return NextResponse.json({

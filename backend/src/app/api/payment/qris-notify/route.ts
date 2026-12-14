@@ -4,6 +4,9 @@ import { prisma } from '@/server/db/client';
 import { rateLimit, RateLimitPresets } from '@/server/middleware/rate-limit';
 import { verifyQrisSignature, claimNonce } from '@/lib/qris-signature';
 import { settleOrder } from '@/server/services/payment/order-settlement.service';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.qris-notify');
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +72,7 @@ async function logNotification(status: string, amount: number | null, detail: Re
       },
     });
   } catch (e) {
-    console.error('[QRIS Notify] webhook log failed:', e);
+    log.error('[QRIS Notify] webhook log failed', e);
   }
 }
 
@@ -159,7 +162,7 @@ export async function POST(request: NextRequest) {
     }
     const verify = verifyQrisSignature(company.qrisDeviceSecret, device_key, amount, timestamp, nonce || '', signature);
     if (!verify.valid || !claimNonce(device_key, nonce || '')) {
-      console.error('[QRIS Notify] Signature rejected:', verify.valid ? 'nonce_replay' : verify.reason);
+      log.error('[QRIS Notify] Signature rejected', verify.valid ? 'nonce_replay' : verify.reason);
       return NextResponse.json({ error: 'Invalid signature', reason: verify.valid ? 'nonce_replay' : verify.reason }, { status: 401 });
     }
 
@@ -208,13 +211,13 @@ export async function POST(request: NextRequest) {
     try {
       await settleOrder(pending.orderId, 'settlement', 'qris_own', String(source_app || 'listener'), now, pending.id, pending.baseAmount);
     } catch (e) {
-      console.error('[QRIS Notify] Settlement error:', e);
+      log.error('[QRIS Notify] Settlement error', e);
       await logNotification('error', amount, { orderId: pending.orderId, sourceApp: source_app }, false, e instanceof Error ? e.message : String(e));
       return NextResponse.json({ success: false, error: 'Pembayaran diterima tapi gagal diproses; dicatat untuk dicek admin.' }, { status: 500 });
     }
 
     await logNotification('settlement', amount, { orderId: pending.orderId, sourceApp: source_app, invoiceId: pending.invoiceId }, true);
-    console.log('[QRIS Notify] OK invoiceId=' + pending.invoiceId + ' amount=' + amount);
+    log.info('Kejadian', { detail: '[QRIS Notify] OK invoiceId=' + pending.invoiceId + ' amount=' + amount });
 
     return NextResponse.json({
       success: true,
@@ -224,7 +227,7 @@ export async function POST(request: NextRequest) {
       paidAt: now.toISOString(),
     });
   } catch (error) {
-    console.error('[QRIS Notify] Error:', error);
+    log.error('[QRIS Notify] Error', error);
     return NextResponse.json({ error: 'Failed to process QRIS notification' }, { status: 500 });
   }
 }

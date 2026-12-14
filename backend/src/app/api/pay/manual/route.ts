@@ -1,5 +1,8 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('pay.manual');
 
 // GET - Get invoice by payment token for manual payment
 export async function GET(request: NextRequest) {
@@ -48,7 +51,7 @@ export async function GET(request: NextRequest) {
           ? JSON.parse(company.bankAccounts) 
           : company.bankAccounts;
       } catch (e) {
-        console.error('Error parsing bank accounts:', e);
+        log.error('Error parsing bank accounts', e);
       }
     }
     
@@ -93,7 +96,7 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error('Get payment info error:', error);
+    log.error('Get payment info error', error);
     return NextResponse.json(
       { success: false, error: 'Failed to fetch payment information' },
       { status: 500 }

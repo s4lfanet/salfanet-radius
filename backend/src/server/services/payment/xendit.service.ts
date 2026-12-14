@@ -1,6 +1,9 @@
 import 'server-only'
 import { Xendit } from 'xendit-node'
 import { prisma } from '@/server/db/client'
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.xendit.service');
 
 export async function createXenditInvoice(params: {
   externalId: string
@@ -63,7 +66,7 @@ export async function createXenditInvoice(params: {
 
     return invoice
   } catch (error) {
-    console.error('[Xendit] Error creating invoice:', error)
+    log.error('[Xendit] Error creating invoice', error)
     throw error
   }
 }

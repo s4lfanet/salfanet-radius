@@ -27,6 +27,9 @@ import {
   listPppSecrets,
 } from '@/server/services/mikrotik/ppp-secret.service'
 import { disconnectPPPoEUser } from '@/server/services/radius/coa-handler.service'
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.profile-sync-repair.service');
 
 export interface ProfileSyncRepairReport {
   scanned: number
@@ -177,18 +180,18 @@ export async function runProfileSyncRepair(): Promise<ProfileSyncRepairReport> {
               password: user.password,
               profile: expectedGroup,
             })
-            console.log(`[PROFILE_SYNC_REPAIR] PPP secret restored to "${expectedGroup}" for ${user.username}: ${r.message}`)
+            log.info(`[PROFILE_SYNC_REPAIR] PPP secret restored to "${expectedGroup}" for ${user.username}: ${r.message}`)
           } catch (e: any) {
-            console.error(`[PROFILE_SYNC_REPAIR] PPP secret restore failed for ${user.username}:`, e?.message || e)
+            log.error(`[PROFILE_SYNC_REPAIR] PPP secret restore failed for ${user.username}`, e?.message || e)
           }
 
           // 6. Kick active session so user reconnects with correct profile
           try {
             const k = await kickPppoeSession(user.router.id, user.username)
             kicked = k > 0
-            console.log(`[PROFILE_SYNC_REPAIR] Kicked ${k} session(s) for ${user.username}`)
+            log.info(`[PROFILE_SYNC_REPAIR] Kicked ${k} session(s) for ${user.username}`)
           } catch (e: any) {
-            console.error(`[PROFILE_SYNC_REPAIR] Kick failed for ${user.username}:`, e?.message || e)
+            log.error(`[PROFILE_SYNC_REPAIR] Kick failed for ${user.username}`, e?.message || e)
           }
         } else if (connType === 'HOTSPOT') {
           try {
@@ -199,7 +202,7 @@ export async function runProfileSyncRepair(): Promise<ProfileSyncRepairReport> {
             const k = await kickHotspotSession(user.router.id, user.username)
             kicked = k > 0
           } catch (e: any) {
-            console.error(`[PROFILE_SYNC_REPAIR] Hotspot restore failed for ${user.username}:`, e?.message || e)
+            log.error(`[PROFILE_SYNC_REPAIR] Hotspot restore failed for ${user.username}`, e?.message || e)
           }
         }
       }
@@ -218,13 +221,13 @@ export async function runProfileSyncRepair(): Promise<ProfileSyncRepairReport> {
         kicked,
         source,
       })
-      console.log(`[PROFILE_SYNC_REPAIR] Repaired ${user.username}: ${source} "${oldGroup}" → "${expectedGroup}", kicked=${kicked}`)
+      log.info(`[PROFILE_SYNC_REPAIR] Repaired ${user.username}: ${source} "${oldGroup}" → "${expectedGroup}", kicked=${kicked}`)
     } catch (e: any) {
       errors.push(`${user.username}: ${e?.message || e}`)
-      console.error(`[PROFILE_SYNC_REPAIR] Failed for ${user.username}:`, e?.message || e)
+      log.error(`[PROFILE_SYNC_REPAIR] Failed for ${user.username}`, e?.message || e)
     }
   }
 
-  console.log(`[PROFILE_SYNC_REPAIR] Scanned ${activeUsers.length} active users, repaired ${repaired}, errors ${errors.length}`)
+  log.info(`[PROFILE_SYNC_REPAIR] Scanned ${activeUsers.length} active users, repaired ${repaired}, errors ${errors.length}`)
   return { scanned: activeUsers.length, repaired, errors, repairedUsers }
 }

@@ -9,6 +9,9 @@ import { settlePaymentAttempt } from '@/server/services/payment/payment-attempt.
 import crypto from 'crypto';
 import { nanoid } from 'nanoid';
 import { expiryForInvoicePayment } from '@/server/services/billing/first-period';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.invoice-payment.service');
 
 /**
  * Settles a PPPoE invoice paid through any channel: marks it PAID, records
@@ -71,18 +74,16 @@ export async function handleInvoicePayment(
   }
 
   if (!invoice) {
-    console.error('Invoice not found for order:', orderId, 'invoiceNumber:', invoiceNumber);
+    log.error('Invoice not found for order', orderId, { extra: ['invoiceNumber:', invoiceNumber] });
     // Gracefully ignore unknown payments (e.g., fixed-payment-code) to avoid retries
     return;
   }
 
-  console.log(`✅ Invoice found: ${invoice.invoiceNumber}`);
+  log.info(`✅ Invoice found: ${invoice.invoiceNumber}`);
 
   if (status === 'settlement' || status === 'capture') {
     if (typeof webhookAmount === 'number' && Number.isFinite(webhookAmount) && webhookAmount !== invoice.amount) {
-      console.error(
-        `[Webhook] AMOUNT_MISMATCH for ${invoice.invoiceNumber}: expected ${invoice.amount}, got ${webhookAmount}`
-      );
+      log.error(`[Webhook] AMOUNT_MISMATCH for ${invoice.invoiceNumber}: expected ${invoice.amount}, got ${webhookAmount}`);
       // Flag mismatch in payment attempt if exists
       try {
         const attempt = await prisma.paymentAttempt.findFirst({ where: { orderId } });
@@ -111,11 +112,11 @@ export async function handleInvoicePayment(
         throw new Error('AMOUNT_MISMATCH');
       }
       if (attemptResult.reason === 'already_paid') {
-        console.log(`[Webhook] ⏭️  Payment attempt for ${orderId} already settled — skipping`);
+        log.info(`[Webhook] ⏭️  Payment attempt for ${orderId} already settled — skipping`);
         return; // Already processed by concurrent webhook
       }
       // If attempt not found, continue with legacy flow (backward compatibility)
-      console.log(`[Webhook] No payment attempt for ${orderId} — using legacy invoice guard`);
+      log.info(`[Webhook] No payment attempt for ${orderId} — using legacy invoice guard`);
     }
 
     // ─── ATOMIC TRANSACTION: invoice mark-paid + payment record + user update ─
@@ -130,11 +131,11 @@ export async function handleInvoicePayment(
       });
 
       if (markPaid.count === 0) {
-        console.log(`[Webhook] ⏭️  Invoice ${invoice.invoiceNumber} already PAID — skipping duplicate notification`);
+        log.info(`[Webhook] ⏭️  Invoice ${invoice.invoiceNumber} already PAID — skipping duplicate notification`);
         return null;
       }
 
-      console.log(`✅ Invoice ${invoice.invoiceNumber} marked as PAID`);
+      log.info(`✅ Invoice ${invoice.invoiceNumber} marked as PAID`);
 
       // Check if payment already exists (idempotency)
       const existingPayment = await tx.payment.findFirst({
@@ -153,9 +154,9 @@ export async function handleInvoicePayment(
             paidAt: paidAt || new Date()
           }
         });
-        console.log(`✅ Payment record created for invoice ${invoice.invoiceNumber}`);
+        log.info(`✅ Payment record created for invoice ${invoice.invoiceNumber}`);
       } else {
-        console.log(`⚠️ Payment already exists for invoice ${invoice.invoiceNumber}, skipping duplicate`);
+        log.info(`⚠️ Payment already exists for invoice ${invoice.invoiceNumber}, skipping duplicate`);
       }
 
       // ─── ACTIVATE USER & EXTEND EXPIRY ──────────────────────────────────────
@@ -187,7 +188,7 @@ export async function handleInvoicePayment(
               const metadata = upgradeItem.metadata as Record<string, unknown>;
               newProfileId = metadata.newPackageId as string;
               isPackageChange = true;
-              console.log(`📦 Package change detected: ${metadata.oldPackageName} → ${metadata.newPackageName} (expiry PRESERVED)`);
+              log.info(`📦 Package change detected: ${metadata.oldPackageName} → ${metadata.newPackageName} (expiry PRESERVED)`);
             }
           }
         }
@@ -204,11 +205,11 @@ export async function handleInvoicePayment(
           }
         });
 
-        console.log(`✅ User ${user.username} updated:`);
-        console.log(`   - Expiry: ${user.expiredAt?.toISOString() || 'null'} → ${finalExpiredAt?.toISOString() || 'null'} ${isPackageChange ? '(package change, preserved)' : ''}`);
-        console.log(`   - Status: ${user.status} → ${newStatus}`);
+        log.info(`✅ User ${user.username} updated`);
+        log.info(`   - Expiry: ${user.expiredAt?.toISOString() || 'null'} → ${finalExpiredAt?.toISOString() || 'null'} ${isPackageChange ? '(package change, preserved)' : ''}`);
+        log.info(`   - Status: ${user.status} → ${newStatus}`);
         if (newProfileId !== user.profileId) {
-          console.log(`   - Profile: ${user.profileId} → ${newProfileId}`);
+          log.info(`   - Profile: ${user.profileId} → ${newProfileId}`);
         }
 
         userUpdateData = { expiredAt: finalExpiredAt, status: newStatus, profileId: newProfileId ?? '' };
@@ -242,7 +243,7 @@ export async function handleInvoicePayment(
         gateway: gateway
       });
     } catch (notifError) {
-      console.error('[Invoice Payment] Notification error:', notifError);
+      log.error('[Invoice Payment] Notification error', notifError);
     }
 
     // Log activity
@@ -263,7 +264,7 @@ export async function handleInvoicePayment(
         },
       });
     } catch (logError) {
-      console.error('Activity log error:', logError);
+      log.error('Activity log error', logError);
     }
 
     // ============================================
@@ -289,10 +290,10 @@ export async function handleInvoicePayment(
                     ${reference}, 
                     ${`Payment via ${gateway} (${paymentType})`}, NOW(), NOW())
           `;
-        console.log(`✅ Transaction synced to Keuangan: ${invoice.invoiceNumber} (Rp ${invoice.amount})`);
+        log.info(`✅ Transaction synced to Keuangan: ${invoice.invoiceNumber} (Rp ${invoice.amount})`);
       }
     } catch (keuanganError) {
-      console.error('Keuangan sync error:', keuanganError);
+      log.error('Keuangan sync error', keuanganError);
     }
 
     // ─── SEND NOTIFICATIONS TO USER ───────────────────────────────────────────
@@ -315,9 +316,9 @@ export async function handleInvoicePayment(
             amount: invoice.amount,
             newExpiredAt: finalExpiredAt ?? undefined,
           });
-          console.log(`✅ WhatsApp payment success notification sent`);
+          log.info(`✅ WhatsApp payment success notification sent`);
         } catch (waError) {
-          console.error('WhatsApp notification error:', waError);
+          log.error('WhatsApp notification error', waError);
         }
 
         // ============================================
@@ -331,9 +332,9 @@ export async function handleInvoicePayment(
             username: user.username,
             expiredDate: finalExpiredAt ?? undefined,
           });
-          console.log(`✅ Push notification (web/FCM) sent to customer ${user.username}`);
+          log.info(`✅ Push notification (web/FCM) sent to customer ${user.username}`);
         } catch (pushError) {
-          console.error('Push notification error:', pushError);
+          log.error('Push notification error', pushError);
         }
 
         // Collectors of this customer's area/router: no need to collect it now.
@@ -412,11 +413,11 @@ export async function handleInvoicePayment(
                     status: 'sent',
                   },
                 });
-                console.log(`✅ Email payment success notification sent to ${customerEmail}`);
+                log.info(`✅ Email payment success notification sent to ${customerEmail}`);
               }
             }
           } catch (emailError) {
-            console.error('Email payment notification error:', emailError);
+            log.error('Email payment notification error', emailError);
           }
         }
 
@@ -462,17 +463,17 @@ export async function handleInvoicePayment(
                       creditedAt: new Date(),
                     },
                   });
-                  console.log(`✅ Referral reward ${rewardAmount} recorded for referrer ${fullUser.referredById}`);
+                  log.info(`✅ Referral reward ${rewardAmount} recorded for referrer ${fullUser.referredById}`);
                 }
               }
             }
           }
         } catch (referralError) {
-          console.error('Referral bonus error:', referralError);
+          log.error('Referral bonus error', referralError);
         }
 
         if (wasDisabled) {
-          console.log(`   - Status: ${user.status} → ${userUpdateData.status}`);
+          log.info(`   - Status: ${user.status} → ${userUpdateData.status}`);
 
           // ============================================
           // RADIUS SYNC FOR REACTIVATION
@@ -523,7 +524,7 @@ export async function handleInvoicePayment(
                 ...(nasIdentifier ? { nas_identifier: nasIdentifier } : {}),
               }
             });
-            console.log(`✅ Removed isolated message from radreply for ${user.username}`);
+            log.info(`✅ Removed isolated message from radreply for ${user.username}`);
 
             // 4. Restore radreply (if static IP) — with nas_identifier — scoped by nas_identifier
             await prisma.$executeRaw`
@@ -537,7 +538,7 @@ export async function handleInvoicePayment(
                 `;
             }
 
-            console.log(`✅ RADIUS entries restored for ${user.username}`);
+            log.info(`✅ RADIUS entries restored for ${user.username}`);
 
             // 4b. Restore PPP secret / hotspot user in MikroTik (critical for local mode)
             //     Based on connectionType: PPPoE → restore secret profile, Hotspot → re-enable user
@@ -552,16 +553,16 @@ export async function handleInvoicePayment(
                     password: user.password,
                     disabled: false,
                   });
-                  console.log(`✅ [Webhook] Hotspot re-enabled for ${user.username}: ${r.message}`);
+                  log.info(`✅ [Webhook] Hotspot re-enabled for ${user.username}: ${r.message}`);
                 } catch (e: any) {
-                  console.error(`[Webhook] Hotspot re-enable failed for ${user.username}:`, e?.message || e);
+                  log.error(`[Webhook] Hotspot re-enable failed for ${user.username}`, e?.message || e);
                 }
                 try {
                   const { kickHotspotSession } = await import('@/server/services/mikrotik/arp-hotspot.service');
                   const kicked = await kickHotspotSession(user.routerId, user.username);
-                  console.log(`✅ [Webhook] Kicked ${kicked} hotspot session(s) for ${user.username}`);
+                  log.info(`✅ [Webhook] Kicked ${kicked} hotspot session(s) for ${user.username}`);
                 } catch (e: any) {
-                  console.error(`[Webhook] Hotspot kick failed for ${user.username}:`, e?.message || e);
+                  log.error(`[Webhook] Hotspot kick failed for ${user.username}`, e?.message || e);
                 }
               } else {
                 // PPPoE / STATIC_IP: restore PPP secret profile + kick active session
@@ -571,16 +572,16 @@ export async function handleInvoicePayment(
                     password: user.password,
                     profile: profile.groupName,
                   });
-                  console.log(`✅ [Webhook] PPP secret restored to "${profile.groupName}" for ${user.username}: ${r.message}`);
+                  log.info(`✅ [Webhook] PPP secret restored to "${profile.groupName}" for ${user.username}: ${r.message}`);
                 } catch (e: any) {
-                  console.error(`[Webhook] PPP secret restore failed for ${user.username}:`, e?.message || e);
+                  log.error(`[Webhook] PPP secret restore failed for ${user.username}`, e?.message || e);
                 }
 
                 try {
                   const kicked = await kickPppoeSession(user.routerId, user.username);
-                  console.log(`✅ [Webhook] Kicked ${kicked} session(s) for ${user.username}`);
+                  log.info(`✅ [Webhook] Kicked ${kicked} session(s) for ${user.username}`);
                 } catch (e: any) {
-                  console.error(`[Webhook] Kick failed for ${user.username}:`, e?.message || e);
+                  log.error(`[Webhook] Kick failed for ${user.username}`, e?.message || e);
                 }
               }
             }
@@ -598,22 +599,22 @@ export async function handleInvoicePayment(
                 where: { id: registration.id },
                 data: { status: 'ACTIVE' }
               });
-              console.log(`✅ Registration ${registration.id} status updated to ACTIVE`);
+              log.info(`✅ Registration ${registration.id} status updated to ACTIVE`);
             }
 
             // 5. Send CoA Disconnect to force re-authentication
             try {
               const coaResult = await disconnectPPPoEUser(user.username);
               if (coaResult.success) {
-                console.log(`✅ CoA disconnect sent for ${user.username}`);
+                log.info(`✅ CoA disconnect sent for ${user.username}`);
               } else {
-                console.log(`⚠️ CoA disconnect: ${coaResult.error || 'No active session'}`);
+                log.info(`⚠️ CoA disconnect: ${coaResult.error || 'No active session'}`);
               }
             } catch (coaError) {
-              console.error('CoA disconnect failed:', coaError);
+              log.error('CoA disconnect failed', coaError);
             }
           } catch (radiusError) {
-            console.error('RADIUS sync error:', radiusError);
+            log.error('RADIUS sync error', radiusError);
           }
         }
       }
@@ -623,7 +624,7 @@ export async function handleInvoicePayment(
         where: { id: invoice.id },
         data: { status: 'CANCELLED' }
       });
-      console.log(`❌ Invoice ${invoice.invoiceNumber} marked as CANCELLED`);
+      log.info(`❌ Invoice ${invoice.invoiceNumber} marked as CANCELLED`);
     }
   }
 }

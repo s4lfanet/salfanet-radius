@@ -1,5 +1,8 @@
 import 'server-only'
 import { prisma } from '@/server/db/client'
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.payment.payment-attempt.service');
 
 /**
  * Payment Attempt Service — Phase 1 Payment Integrity
@@ -109,9 +112,7 @@ export async function settlePaymentAttempt(params: {
         errorMessage: `Amount mismatch: expected ${attempt.amount}, got ${gatewayAmount}`,
       },
     })
-    console.error(
-      `[PaymentAttempt] AMOUNT_MISMATCH for ${orderId}: expected ${attempt.amount}, got ${gatewayAmount}`
-    )
+    log.error(`[PaymentAttempt] AMOUNT_MISMATCH for ${orderId}: expected ${attempt.amount}, got ${gatewayAmount}`)
     return { settled: false, reason: 'amount_mismatch', attempt }
   }
 

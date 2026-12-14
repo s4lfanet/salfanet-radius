@@ -5,6 +5,9 @@ import { writeFile, unlink } from 'fs/promises'
 import { prisma } from '@/server/db/client'
 import { nowWIB } from '@/lib/timezone'
 import { RouterOSAPI } from 'node-routeros'
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.coa-handler.service');
 
 const execAsync = promisify(exec)
 
@@ -19,7 +22,7 @@ async function markSessionStopped(sessionId: string, username: string, terminate
     })
     
     if (!session || !session.acctstarttime) {
-      console.log(`[CoA] No active session found for ${username} (${sessionId})`)
+      log.info(`[CoA] No active session found for ${username} (${sessionId})`)
       return false
     }
     
@@ -36,10 +39,10 @@ async function markSessionStopped(sessionId: string, username: string, terminate
       }
     })
     
-    console.log(`[CoA] ✓ Session ${username} marked as stopped in database (${sessionDuration}s)`)
+    log.info(`[CoA] ✓ Session ${username} marked as stopped in database (${sessionDuration}s)`)
     return true
   } catch (dbError: any) {
-    console.error(`[CoA] Database update error for ${username}:`, dbError.message)
+    log.error(`[CoA] Database update error for ${username}`, dbError.message)
     return false
   }
 }
@@ -115,7 +118,7 @@ export async function sendCoADisconnect(
     try {
       await writeFile(tmpFile, coaPacket)
     } catch (fsError: any) {
-      console.error(`[CoA] Failed to write temp file:`, fsError.message)
+      log.error(`[CoA] Failed to write temp file`, fsError.message)
       return { 
         success: dbSuccess, 
         message: dbSuccess ? 'Session marked in database' : 'Failed',
@@ -128,7 +131,7 @@ export async function sendCoADisconnect(
     // -t 2 = timeout 2 seconds, -r 1 = retry 1 time (faster, we have DB fallback)
     const command = `radclient -d /usr/share/freeradius -t 2 -r 1 -x ${nasIpAddress}:3799 disconnect ${nasSecret} < ${tmpFile} 2>&1`
     
-    console.log(`[CoA] Sending to ${nasIpAddress}:3799...`)
+    log.info(`[CoA] Sending to ${nasIpAddress}:3799...`)
     
     const { stdout, stderr: _stderr } = await execAsync(command, { timeout: 8000 })
     
@@ -146,9 +149,9 @@ export async function sendCoADisconnect(
                  stdout.includes('code 44')    // Disconnect-ACK numeric code
     
     if (coaSuccess) {
-      console.log(`[CoA] ✓ Mikrotik ACK received for ${username}`)
+      log.info(`[CoA] ✓ Mikrotik ACK received for ${username}`)
     } else {
-      console.log(`[CoA] ⚠ No ACK from Mikrotik (session already marked in DB)`)
+      log.info(`[CoA] ⚠ No ACK from Mikrotik (session already marked in DB)`)
     }
     
     return { 
@@ -162,7 +165,7 @@ export async function sendCoADisconnect(
       dbSuccess
     }
   } catch (error: any) {
-    console.error(`[CoA] Error sending CoA for ${username}:`, error.message)
+    log.error(`[CoA] Error sending CoA for ${username}`, error.message)
     
     // Return success if DB update worked (which we did first)
     return { 
@@ -180,7 +183,7 @@ export async function sendCoADisconnect(
  */
 export async function disconnectExpiredSessions() {
   try {
-    console.log('[CoA] Checking for expired active sessions...')
+    log.info('[CoA] Checking for expired active sessions...')
     
     // Get all active sessions from radacct where user has no stop time
     const activeSessions = await prisma.radacct.findMany({
@@ -222,7 +225,7 @@ export async function disconnectExpiredSessions() {
           continue // Not expired, skip
         }
         
-        console.log(`[CoA] Voucher ${session.username} is expired (status: ${voucher.status}, expiresAt: ${voucher.expiresAt})`)
+        log.info(`[CoA] Voucher ${session.username} is expired (status: ${voucher.status}, expiresAt: ${voucher.expiresAt})`)
         
         // Get NAS - try exact match first, then any NAS with matching secret
         let nas = await prisma.router.findFirst({
@@ -239,10 +242,10 @@ export async function disconnectExpiredSessions() {
           })
           
           if (!nas) {
-            console.log(`[CoA] No NAS found for ${session.nasipaddress}`)
+            log.info(`[CoA] No NAS found for ${session.nasipaddress}`)
             continue
           }
-          console.log(`[CoA] Using NAS ${nas.nasname} for session from ${session.nasipaddress}`)
+          log.info(`[CoA] Using NAS ${nas.nasname} for session from ${session.nasipaddress}`)
         }
         
         // Determine target IP for CoA - use ipAddress (public IP) if different from nasname
@@ -261,7 +264,7 @@ export async function disconnectExpiredSessions() {
         
         if (result.success) {
           disconnectedCount++
-          console.log(`[CoA] Disconnected expired session: ${session.username}`)
+          log.info(`[CoA] Disconnected expired session: ${session.username}`)
           
           // Also update voucher status to EXPIRED if not already
           if (voucher.status !== 'EXPIRED') {
@@ -269,19 +272,19 @@ export async function disconnectExpiredSessions() {
               where: { id: voucher.id },
               data: { status: 'EXPIRED' },
             })
-            console.log(`[CoA] Updated voucher ${session.username} status to EXPIRED`)
+            log.info(`[CoA] Updated voucher ${session.username} status to EXPIRED`)
           }
         }
       } catch (err: any) {
-        console.error(`[CoA] Error processing session ${session.username}:`, err.message)
+        log.error(`[CoA] Error processing session ${session.username}`, err.message)
       }
     }
     
-    console.log(`[CoA] Disconnected ${disconnectedCount} expired sessions`)
+    log.info(`[CoA] Disconnected ${disconnectedCount} expired sessions`)
     
     return { disconnected: disconnectedCount }
   } catch (err) {
-    console.error('[CoA] Disconnect error:', err)
+    log.error('[CoA] Disconnect error', err)
     throw err
   }
 }
@@ -313,7 +316,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
  */
 export async function disconnectPPPoEUser(username: string) {
   try {
-    console.log(`[CoA] Disconnecting PPPoE user: ${username}`)
+    log.info(`[CoA] Disconnecting PPPoE user: ${username}`)
 
     const activeSession = await prisma.radacct.findFirst({
       where: { username, acctstoptime: null },
@@ -321,7 +324,7 @@ export async function disconnectPPPoEUser(username: string) {
     })
 
     if (!activeSession) {
-      console.log(`[CoA] No active radacct session for ${username} — trying MikroTik API kick`)
+      log.info(`[CoA] No active radacct session for ${username} — trying MikroTik API kick`)
 
       // Fallback: user may be connected on MikroTik but missing from radacct
       // (e.g. local-auth routers, after username rename, accounting gap, or
@@ -346,13 +349,13 @@ export async function disconnectPPPoEUser(username: string) {
         if (nas) {
           const { kickPppoeSession } = await import('@/server/services/mikrotik/ppp-secret.service')
           const kicked = await kickPppoeSession(nas.id, username)
-          console.log(`[CoA] MikroTik API kick result for ${username} on router ${nas.name || nas.id}: ${kicked} session(s) removed`)
+          log.info(`[CoA] MikroTik API kick result for ${username} on router ${nas.name || nas.id}: ${kicked} session(s) removed`)
           if (kicked > 0) {
             return { success: true, message: `Disconnected via MikroTik API (${kicked} session(s))` }
           }
         }
       } catch (mtErr: any) {
-        console.error(`[CoA] MikroTik API kick failed for ${username}:`, mtErr?.message)
+        log.error(`[CoA] MikroTik API kick failed for ${username}`, mtErr?.message)
       }
 
       return { success: true, message: 'No active session' }
@@ -369,7 +372,7 @@ export async function disconnectPPPoEUser(username: string) {
       })
     }
     if (!nas) {
-      console.log(`[CoA] NAS not found for ${activeSession.nasipaddress}`)
+      log.info(`[CoA] NAS not found for ${activeSession.nasipaddress}`)
       return { success: false, error: 'NAS not configured' }
     }
 
@@ -396,7 +399,7 @@ export async function disconnectPPPoEUser(username: string) {
       )
       coaSuccess = coaResult.coaSuccess || false
     } catch (coaErr: any) {
-      console.log(`[CoA] CoA failed for ${username}: ${coaErr?.message}`)
+      log.info(`[CoA] CoA failed for ${username}: ${coaErr?.message}`)
     }
 
     // ── STEP 3: MikroTik API disconnect (with hard 15s timeout) ─────
@@ -417,7 +420,7 @@ export async function disconnectPPPoEUser(username: string) {
                 timeout: 10,
               }
               const api = new RouterOSAPI(apiOpts)
-              api.on('error', (e: any) => console.error(`[CoA] RouterOSAPI socket error for ${coaTargetIp}:`, e?.message || e))
+              api.on('error', (e: any) => log.error(`[CoA] RouterOSAPI socket error for ${coaTargetIp}`, e?.message || e))
               await api.connect()
               // Use query filter to only fetch sessions for this user (not all 558 sessions)
               // node-routeros throws UNKNOWNREPLY: !empty when query returns no results
@@ -448,18 +451,18 @@ export async function disconnectPPPoEUser(username: string) {
           )
           if (apiResult) {
             apiSuccess = true
-            console.log(`[CoA] ✓ MikroTik API disconnect OK for ${username} (${coaTargetIp}:${tryPort})`)
+            log.info(`[CoA] ✓ MikroTik API disconnect OK for ${username} (${coaTargetIp}:${tryPort})`)
           } else {
-            console.log(`[CoA] No active PPP found via API for ${username} (port ${tryPort})`)
+            log.info(`[CoA] No active PPP found via API for ${username} (port ${tryPort})`)
           }
         } catch (apiErr: any) {
-          console.log(`[CoA] MikroTik API failed on port ${tryPort}: ${apiErr?.message}`)
+          log.info(`[CoA] MikroTik API failed on port ${tryPort}: ${apiErr?.message}`)
         }
       }
     }
 
     const success = dbSuccess || coaSuccess || apiSuccess
-    console.log(`[CoA] ${username} disconnect result: db=${dbSuccess}, coa=${coaSuccess}, api=${apiSuccess}`)
+    log.info(`[CoA] ${username} disconnect result: db=${dbSuccess}, coa=${coaSuccess}, api=${apiSuccess}`)
 
     return {
       success,
@@ -475,7 +478,7 @@ export async function disconnectPPPoEUser(username: string) {
       dbSuccess,
     }
   } catch (error: any) {
-    console.error(`[CoA] Error disconnecting PPPoE user ${username}:`, error.message)
+    log.error(`[CoA] Error disconnecting PPPoE user ${username}`, error.message)
     return { success: false, error: error.message }
   }
 }
@@ -521,7 +524,7 @@ export async function addToMikrotikAddressList(
     })
   }
   if (!nas || !nas.username || !nas.password) {
-    console.log(`[CoA] addToMikrotikAddressList: no NAS with API credentials for ${nasIpAddress}`)
+    log.info(`[CoA] addToMikrotikAddressList: no NAS with API credentials for ${nasIpAddress}`)
     return false
   }
 
@@ -540,7 +543,7 @@ export async function addToMikrotikAddressList(
             timeout: 10,
           }
           const api = new RouterOSAPI(apiOpts)
-          api.on('error', (e: any) => console.error(`[CoA] RouterOSAPI socket error for ${targetIp}:`, e?.message || e))
+          api.on('error', (e: any) => log.error(`[CoA] RouterOSAPI socket error for ${targetIp}`, e?.message || e))
           await api.connect()
 
           const existing = await api.write('/ip/firewall/address-list/print', [
@@ -564,11 +567,11 @@ export async function addToMikrotikAddressList(
       )
 
       if (result) {
-        console.log(`[CoA] ✓ Added ${framedIp} to address-list '${listName}' on ${targetIp}:${port}`)
+        log.info(`[CoA] ✓ Added ${framedIp} to address-list '${listName}' on ${targetIp}:${port}`)
         return true
       }
     } catch (err: any) {
-      console.log(`[CoA] addToMikrotikAddressList port ${port}: ${err?.message}`)
+      log.info(`[CoA] addToMikrotikAddressList port ${port}: ${err?.message}`)
     }
   }
 

@@ -11,6 +11,9 @@ import { toUTC, nowWIB, getCurrentTimezone } from '@/lib/timezone';
 import { createAdminNotification } from '@/server/services/notifications/admin-notification.service';
 import { expiryAfterPayment } from '@/server/services/billing/invoice-schedule';
 import { expiryForInvoicePayment } from '@/server/services/billing/first-period';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('manual-payments');
 
 function formatBankAccountsWA(bankAccounts: any): string {
   if (!bankAccounts) return '';
@@ -73,7 +76,7 @@ export async function GET(
       data: manualPayment,
     });
   } catch (error) {
-    console.error('Get manual payment error:', error);
+    log.error('Get manual payment error', error);
     return NextResponse.json(
       { success: false, error: 'Failed to fetch manual payment' },
       { status: 500 }
@@ -175,12 +178,12 @@ export async function PATCH(
               const foundProfile = await prisma.pppoeProfile.findUnique({ where: { id: newProfileId as string } });
               if (foundProfile) {
                 newProfileData = foundProfile as any;
-                console.log(`[Manual Payment APPROVE] Package change: ${pkgItem.metadata.oldPackageName} → ${pkgItem.metadata.newPackageName} (expiry PRESERVED)`);
+                log.info(`[Manual Payment APPROVE] Package change: ${pkgItem.metadata.oldPackageName} → ${pkgItem.metadata.newPackageName} (expiry PRESERVED)`);
               }
             }
           }
         } catch (e) {
-          console.error('[Manual Payment APPROVE] Failed to parse additionalFees:', e);
+          log.error('[Manual Payment APPROVE] Failed to parse additionalFees', e);
         }
       }
 
@@ -269,12 +272,9 @@ export async function PATCH(
         select: { password: true },
       });
       if (userAfterTx && userAfterTx.password !== passwordBefore) {
-        console.error(
-          `[Manual Payment APPROVE] BUG DETECTED: pppoe_users.password changed unexpectedly for user ${manualPayment.user.username}!`,
-          { before_length: passwordBefore.length, after_length: userAfterTx.password.length, userId: manualPayment.userId }
-        );
+        log.error(`[Manual Payment APPROVE] BUG DETECTED: pppoe_users.password changed unexpectedly for user ${manualPayment.user.username}!`, { before_length: passwordBefore.length, after_length: userAfterTx.password.length, userId: manualPayment.userId });
       } else {
-        console.log(`[Manual Payment APPROVE] Password integrity OK for ${manualPayment.user.username} (pppoe_users.password unchanged)`);
+        log.info(`[Manual Payment APPROVE] Password integrity OK for ${manualPayment.user.username} (pppoe_users.password unchanged)`);
       }
 
       // ============================================
@@ -328,14 +328,14 @@ export async function PATCH(
               }
             }
           } catch (mkErr) {
-            console.error('[Manual Payment APPROVE] MikroTik restore error:', mkErr);
+            log.error('[Manual Payment APPROVE] MikroTik restore error', mkErr);
           }
           // CoA disconnect to force re-auth
           const coaResult = await disconnectPPPoEUser(manualPayment.user.username);
-          console.log(`[Manual Payment APPROVE] CoA: ${coaResult.success ? 'disconnected for re-auth' : coaResult.error}`);
+          log.info(`[Manual Payment APPROVE] CoA: ${coaResult.success ? 'disconnected for re-auth' : coaResult.error}`);
         }
       } catch (radiusErr) {
-        console.error('[Manual Payment APPROVE] RADIUS sync error:', radiusErr);
+        log.error('[Manual Payment APPROVE] RADIUS sync error', radiusErr);
       }
 
       // ============================================
@@ -357,7 +357,7 @@ export async function PATCH(
         // First bill of a new customer: the service is on now, so they get their account info.
         await (await import('@/server/services/notifications/first-activation.service')).notifyFirstActivation(manualPayment.invoice.id);
       } catch (pushErr) {
-        console.error('[Manual Payment APPROVE] FCM push error:', pushErr);
+        log.error('[Manual Payment APPROVE] FCM push error', pushErr);
       }
       
       const customerName = manualPayment.user.name;
@@ -391,7 +391,7 @@ export async function PATCH(
         try {
           await WhatsAppService.sendMessage({ phone: manualPayment.user.phone, message });
         } catch (error) {
-          console.error('Failed to send WhatsApp notification:', error);
+          log.error('Failed to send WhatsApp notification', error);
         }
       }
       
@@ -432,7 +432,7 @@ export async function PATCH(
               html: emailBody,
             });
           } catch (error) {
-            console.error('Failed to send email notification:', error);
+            log.error('Failed to send email notification', error);
           }
         }
       }
@@ -501,7 +501,7 @@ export async function PATCH(
         try {
           await WhatsAppService.sendMessage({ phone: manualPayment.user.phone, message });
         } catch (error) {
-          console.error('Failed to send WhatsApp notification:', error);
+          log.error('Failed to send WhatsApp notification', error);
         }
       }
       
@@ -542,7 +542,7 @@ export async function PATCH(
               html: emailBody,
             });
           } catch (error) {
-            console.error('Failed to send email notification:', error);
+            log.error('Failed to send email notification', error);
           }
         }
       }
@@ -570,7 +570,7 @@ export async function PATCH(
           companyPhone: company?.phone || '',
         });
       } catch (pushErr) {
-        console.error('[Manual Payment REJECT] FCM push error:', pushErr);
+        log.error('[Manual Payment REJECT] FCM push error', pushErr);
       }
 
       return NextResponse.json({
@@ -579,7 +579,7 @@ export async function PATCH(
       });
     }
   } catch (error) {
-    console.error('Process manual payment error:', error);
+    log.error('Process manual payment error', error);
     return NextResponse.json(
       { success: false, error: 'Failed to process manual payment' },
       { status: 500 }
@@ -606,7 +606,7 @@ export async function DELETE(
       message: 'Manual payment deleted successfully',
     });
   } catch (error) {
-    console.error('Delete manual payment error:', error);
+    log.error('Delete manual payment error', error);
     return NextResponse.json(
       { success: false, error: 'Failed to delete manual payment' },
       { status: 500 }

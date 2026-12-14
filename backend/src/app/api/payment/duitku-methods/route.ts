@@ -1,6 +1,9 @@
 ﻿import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import crypto from 'crypto';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('payment.duitku-methods');
 
 export const dynamic = 'force-dynamic';
 
@@ -58,16 +61,16 @@ export async function GET(request: Request) {
       }
 
       // API returned but no methods — return filtered defaults
-      console.warn('[Duitku Methods] API returned no paymentFee:', data?.Message || data);
+      log.warn('[Duitku Methods] API returned no paymentFee', { detail: data?.Message || data });
     } catch (apiErr) {
-      console.warn('[Duitku Methods] API error, using defaults:', apiErr);
+      log.warn('[Duitku Methods] API error, using defaults', { detail: apiErr });
     }
 
     // Fallback: return safe defaults filtered by amount
     const defaults = getDefaultMethods(amount);
     return NextResponse.json({ methods: defaults });
   } catch (error) {
-    console.error('[Duitku Methods] Error:', error);
+    log.error('[Duitku Methods] Error', error);
     return NextResponse.json({ methods: getDefaultMethods(10000) });
   }
 }

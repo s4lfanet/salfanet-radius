@@ -8,6 +8,9 @@ import {
   logRadiusDead,
   logRadiusBackpressure,
 } from '@/server/services/monitoring.service';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.radius-sync-queue.service');
 
 /**
  * RADIUS Sync Retry Queue Service
@@ -342,7 +345,7 @@ export async function processRetryQueue(batchSize = 50): Promise<{
     // Remaining entries will be retried on the next cron tick (with backoff)
     if (consecutiveFailures >= BACKPRESSURE_FAILURE_THRESHOLD) {
       logRadiusBackpressure(consecutiveFailures, dueEntries.length - i);
-      console.warn(`[radius-sync-queue] Backpressure: ${consecutiveFailures} consecutive failures — pausing processing (${dueEntries.length - i} entries deferred)`);
+      log.warn(`[radius-sync-queue] Backpressure: ${consecutiveFailures} consecutive failures — pausing processing (${dueEntries.length - i} entries deferred)`);
       paused = true;
       break;
     }

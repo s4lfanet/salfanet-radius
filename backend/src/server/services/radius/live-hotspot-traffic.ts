@@ -1,5 +1,8 @@
 import 'server-only'
 import { RouterOSAPI } from 'node-routeros';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.live-hotspot-traffic');
 
 export interface HotspotRouterConnection {
   id: string;
@@ -98,10 +101,7 @@ export async function fetchLiveHotspotTrafficMap(
           );
         }
       } catch (error) {
-        console.error(
-          `[live-hotspot] failed to query router ${router.name} (${router.ipAddress || router.nasname})`,
-          error,
-        );
+        log.error(`[live-hotspot] failed to query router ${router.name} (${router.ipAddress || router.nasname})`, error);
       } finally {
         try {
           await api.close();

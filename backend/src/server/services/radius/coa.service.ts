@@ -18,6 +18,9 @@ import 'server-only'
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import { writeFile, unlink } from 'fs/promises';
+import { createLogger } from '@/lib/logger';
+
+const log = createLogger('service.radius.coa.service');
 
 const execAsync = promisify(exec);
 
@@ -25,7 +28,7 @@ const execAsync = promisify(exec);
 const DEFAULT_COA_PORT = process.env.RADIUS_COA_PORT || '3799';
 const DEFAULT_COA_SECRET = process.env.RADIUS_COA_SECRET || '';
 if (!DEFAULT_COA_SECRET) {
-  console.warn('[CoA] RADIUS_COA_SECRET env var not set — CoA will use empty secret (ensure this matches NAS config)');
+  log.warn('[CoA] RADIUS_COA_SECRET env var not set — CoA will use empty secret (ensure this matches NAS config)');
 }
 
 interface CoAResult {
@@ -77,12 +80,12 @@ async function executeRadclient(
     // Without it, Mikrotik-Rate-Limit is sent as unknown attribute and MikroTik rejects it
     const command = `radclient -x -d /usr/share/freeradius -t 3 -r 1 ${host}:${port} ${type} ${secret} < ${tmpFile}`;
     
-    console.log(`[CoA] Sending ${type} to NAS ${host}:${port}`);
+    log.info(`[CoA] Sending ${type} to NAS ${host}:${port}`);
     
     const { stdout, stderr } = await execAsync(command, { timeout: 10000 });
     
     const output = stdout + stderr;
-    console.log(`[CoA] Response from ${host}: ${output}`);
+    log.info(`[CoA] Response from ${host}: ${output}`);
     
     if (output.includes('CoA-ACK') || output.includes('Disconnect-ACK')) {
       return {
@@ -114,7 +117,7 @@ async function executeRadclient(
       targetHost: host,
     };
   } catch (error: any) {
-    console.error(`[CoA] Error sending to ${host}:`, error);
+    log.error(`[CoA] Error sending to ${host}`, error);
     return {
       success: false,
       error: error.message || 'Failed to execute radclient',
@@ -185,7 +188,7 @@ export async function sendDisconnectRequest(
   
   const attributes = attributeLines.join('\n');
   
-  console.log(`[CoA] Sending Disconnect-Request to NAS ${host} for user: ${session.username}`);
+  log.info(`[CoA] Sending Disconnect-Request to NAS ${host} for user: ${session.username}`);
   
   return executeRadclient(host, port, 'disconnect', secret, attributes);
 }
@@ -263,7 +266,7 @@ export async function sendCoARequest(
   
   const attributes = attributeLines.join('\n');
   
-  console.log(`[CoA] Sending CoA-Request to NAS ${host} for user: ${session.username}`);
+  log.info(`[CoA] Sending CoA-Request to NAS ${host} for user: ${session.username}`);
   
   return executeRadclient(host, port, 'coa', secret, attributes);
 }
@@ -351,7 +354,7 @@ export async function applyProfileChangeToActiveSessions(
   // If CoA failed and fallback is enabled, disconnect instead
   // User will reconnect and get new attributes
   if (!anySuccess && options?.fallbackToDisconnect && sessions.length > 0) {
-    console.log(`[CoA] CoA failed, falling back to disconnect for user: ${username}`);
+    log.info(`[CoA] CoA failed, falling back to disconnect for user: ${username}`);
     
     const disconnectResults = await disconnectUserSessions(username, sessions, options);
     
@@ -400,7 +403,7 @@ export async function testCoAConnection(options: {
   const port = options.port || DEFAULT_COA_PORT;
   const secret = options.secret || DEFAULT_COA_SECRET;
   
-  console.log(`[CoA] Testing connection to NAS ${options.host}:${port}`);
+  log.info(`[CoA] Testing connection to NAS ${options.host}:${port}`);
   
   // Send a test CoA with dummy user - this will likely get NAK but proves connectivity
   return executeRadclient(options.host, port, 'coa', secret, 'User-Name=__coa_test__');
@@ -410,6 +413,6 @@ export async function testCoAConnection(options: {
  * Test CoA to localhost (FreeRADIUS) - for basic radclient testing only
  */
 export async function testLocalCoA(): Promise<CoAResult> {
-  console.log(`[CoA] Testing local FreeRADIUS CoA (127.0.0.1:3799)`);
+  log.info(`[CoA] Testing local FreeRADIUS CoA (127.0.0.1:3799)`);
   return executeRadclient('127.0.0.1', '3799', 'coa', DEFAULT_COA_SECRET, 'User-Name=__test__');
 }
