@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.22 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.23 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1137,6 +1137,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 14 Des 2026 (2)
+
+- APK 2.0.23: halaman masuk di semua aplikasi (Admin, Teknisi, Kolektor, Agen, Pelanggan) didesain ulang. Blok merek warna solid dengan motif jaringan halus, logo dan nama operator, kalimat singkat yang bergantian seperti di web, lembar formulir yang naik halus saat dibuka, dan keterangan koneksi terenkripsi.
+- Gerak berhenti otomatis bila animasi dimatikan di pengaturan perangkat. Alur masuk (username/password, OTP agen, ID pelanggan) tidak berubah.
+
 ### 14 Des 2026 (1)
 
 - Daftar pelanggan: filter lengkap di web dan APK. Admin: area, router/NAS, status bayar (sudah, belum, lewat jatuh tempo, belum ada tagihan), kolektor, dan rentang tanggal jatuh tempo (dari - sampai, dipilih sendiri). Kolektor: status bayar dan rentang jatuh tempo di dalam wilayah tugasnya. Teknisi: area, router/NAS, dan status bayar.
@@ -1149,20 +1154,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - APK 2.0.21: warna teks bermerek di mode terang kini lebih gelap (Admin, Pelanggan, Kolektor, Agen) sehingga terbaca jelas di atas latar halaman, bukan hanya di atas kartu putih. Warna isi (hero, ikon menu) tidak berubah. Teknisi tetap Ocean Blue
 - Mode gelap: latar halaman, kartu, wadah, dan garis tepi kini satu rona per peran (sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin). Teks utama dan sekunder terbaca di semua lapisan
 - Peringatan (amber) di mode terang sedikit lebih tua agar terbaca di atas wadah netral
-
-### v5.52.0 — 2026-12-13 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-
-Rilis ini menandai semua perubahan bertanggal 1 sampai 13 Des 2026 di bawah (nomor harian tetap sebagai rincian). Ringkasannya:
-
-- Semua APK (Admin, Teknisi, Kolektor, Agen, Pelanggan) disamakan di versi 2.0.19: tampilan Premium Colorful, transisi halaman, kontras warna, tombol Keluar yang langsung ke halaman login, dan ikon Keluar di bar atas.
-- Monitoring perangkat: notifikasi PPPoE putus/tersambung aktual lewat skrip router, notifikasi ONU menyebut nama pelanggan, dan pemberitahuan naik/turun hanya ke Telegram dan WhatsApp admin.
-- Hotspot: tombol "Tambah User" untuk membuat satu user manual tanpa generate voucher.
-- Download APK: pembuatan aplikasi native di server sendiri (nama aplikasi, logo perusahaan, peringatan RAM/disk, ekstrak artefak yang tahan chown).
-- Invoice: cetak dari APK Admin dan Kolektor, logo perusahaan, bukti pembayaran lengkap di halaman /pay, dan pratinjau WhatsApp yang benar.
-- Jaringan: gangguan FTTH, dampak dan kualitas data, anggaran redaman, peta jaringan terpadu, dan foto node (diadopsi dari Salfanet NMS).
-- Portal web berbahasa Indonesia (/teknisi, /kolektor, /pelanggan, /agen) dan absensi dengan radius ketat.
-
-Versi paket (root, frontend, backend) naik ke 5.52.0 sehingga pemeriksa update di admin mengenali rilis ini.
 
 <!-- AUTO-CHANGELOG:END -->
 
