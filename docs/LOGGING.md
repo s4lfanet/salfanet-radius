@@ -60,3 +60,18 @@ Detail error hanya masuk log server, tidak dikirim ke klien.
 
 Route lain masih memakai `console.error`. Ganti bertahap saat menyentuh route tersebut,
 mulai dari jalur pembayaran, RADIUS, dan pembaruan sistem.
+
+## Rollback saat update web gagal
+
+Updater (Pengaturan > Pembaruan Sistem) kini mencadangkan build yang sedang berjalan ke
+`backend/.next.prev` dan `frontend/.next.prev` sebelum membangun yang baru.
+
+- Build gagal: build lama dipulihkan, aplikasi tetap berjalan di versi sebelumnya.
+- Setelah restart, backend (`/api/health`) dan frontend (`/`) diperiksa sampai 90 detik. Bila tidak
+  menjawab, build dan commit sebelumnya dipulihkan, PM2 dimuat ulang, dan status update menjadi
+  galat dengan keterangan "Versi sebelumnya dipulihkan".
+- Database tidak dipulihkan (prisma db push bersifat aditif).
+- Rincian langkah ada di log update: `/var/www/salfanet-radius/.update/update.log` atau lihat
+  tombol log di halaman Pembaruan Sistem.
+- Berlaku mulai update berikutnya setelah rilis ini terpasang, karena skrip updater yang sedang
+  berjalan masih milik versi lama.

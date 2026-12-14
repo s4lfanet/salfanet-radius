@@ -265,6 +265,9 @@ retry_clean_build() {
 
 log "=== UPDATE STARTED ==="
 
+# Commit yang sedang berjalan, untuk memulihkan bila aplikasi tidak sehat setelah update.
+PREV_COMMIT=$(git rev-parse HEAD 2>/dev/null)
+
 # A build needs a few GB of free disk; stop before touching anything when it
 # is not there, instead of failing halfway with ENOSPC.
 FREE_MB=$(( $(df -Pk "${appDir}" | awk 'NR==2 {print $4}') / 1024 ))
@@ -285,6 +288,16 @@ if [ $? -ne 0 ]; then
 fi
 log "Git pull OK"
 
+# Pembantu rollback (backup/restore build, cek kesehatan) ikut datang lewat git pull.
+APP_DIR="${appDir}"
+[ -f "${appDir}/deploy/update-lib.sh" ] && source "${appDir}/deploy/update-lib.sh"
+type backup_builds >/dev/null 2>&1 || {
+  backup_builds() { return 0; }
+  restore_builds() { return 1; }
+  discard_backups() { return 0; }
+  wait_healthy() { return 0; }
+}
+
 # Step 2: Prisma generate + db push
 write_status '{"phase":"running","step":"Prisma db push"}'
 log "Step 2: Prisma generate + db push"
@@ -293,6 +306,9 @@ PRISMA_BIN=$(find /var/www/salfanet-radius/node_modules/.pnpm -path "*/prisma/bu
 node $PRISMA_BIN generate >> "$LOG_FILE" 2>&1
 node $PRISMA_BIN db push >> "$LOG_FILE" 2>&1
 log "Prisma OK (warnings ignored)"
+
+# Cadangkan build yang sedang berjalan, supaya build gagal atau aplikasi tidak sehat bisa dipulihkan.
+backup_builds && log "Cadangan build lama dibuat" || log "Peringatan: cadangan build lama gagal dibuat, rollback tidak tersedia"
 
 # Step 3: Backend build
 write_status '{"phase":"running","step":"Backend build"}'
@@ -305,8 +321,10 @@ cd "${appDir}/backend"
 node $PRISMA_BIN generate >> "$LOG_FILE" 2>&1
 NODE_OPTIONS="--max-old-space-size=1536" pnpm build >> "$LOG_FILE" 2>&1 || retry_clean_build backend
 if [ $? -ne 0 ]; then
-  write_status '{"phase":"error","step":"Backend build","error":"backend build failed","finishedAt":'$(date +%s)'}'
-  log "ERROR: Backend build failed"
+  RB=""
+  restore_builds && RB=" Versi lama dipulihkan."
+  write_status '{"phase":"error","step":"Backend build","error":"backend build failed.'"$RB"'","finishedAt":'$(date +%s)'}'
+  log "ERROR: Backend build failed.$RB"
   exit 1
 fi
 cd "${appDir}"
@@ -319,8 +337,10 @@ log "Step 4: Frontend build"
 cd "${appDir}/frontend"
 pnpm build >> "$LOG_FILE" 2>&1 || retry_clean_build frontend
 if [ $? -ne 0 ]; then
-  write_status '{"phase":"error","step":"Frontend build","error":"frontend build failed","finishedAt":'$(date +%s)'}'
-  log "ERROR: Frontend build failed"
+  RB=""
+  restore_builds && RB=" Versi lama dipulihkan."
+  write_status '{"phase":"error","step":"Frontend build","error":"frontend build failed.'"$RB"'","finishedAt":'$(date +%s)'}'
+  log "ERROR: Frontend build failed.$RB"
   exit 1
 fi
 cd "${appDir}"
@@ -360,6 +380,33 @@ pm2_apply salfanet-wa || pm2 restart salfanet-wa --update-env >> "$LOG_FILE" 2>&
 log "WhatsApp service restarted"
 pm2 save >> "$LOG_FILE" 2>&1
 log "PM2 restart OK"
+
+# Pastikan backend dan frontend benar-benar menjawab. Bila tidak, pulihkan build dan
+# commit sebelumnya (database tidak dipulihkan; prisma db push bersifat aditif).
+write_status '{"phase":"running","step":"Pemeriksaan kesehatan"}'
+log "Pemeriksaan kesehatan setelah restart"
+if wait_healthy http://127.0.0.1:3001/api/health http://127.0.0.1:3000/; then
+  log "Aplikasi sehat"
+  discard_backups
+else
+  log "ERROR: aplikasi tidak sehat setelah update, memulihkan versi sebelumnya"
+  if restore_builds; then
+    [ -n "$PREV_COMMIT" ] && git reset --hard "$PREV_COMMIT" >> "$LOG_FILE" 2>&1
+    pm2_apply salfanet-frontend || true
+    pm2_apply salfanet-backend || true
+    pm2_apply salfanet-cron || true
+    pm2_apply salfanet-wa || true
+    if wait_healthy http://127.0.0.1:3001/api/health http://127.0.0.1:3000/; then
+      log "Versi sebelumnya berjalan lagi"
+    else
+      log "ERROR: versi sebelumnya juga belum sehat, periksa pm2 logs salfanet-backend"
+    fi
+    write_status '{"phase":"error","step":"Pemeriksaan kesehatan","error":"Aplikasi tidak sehat setelah update. Versi sebelumnya dipulihkan.","rolledBack":true,"finishedAt":'$(date +%s)'}'
+  else
+    write_status '{"phase":"error","step":"Pemeriksaan kesehatan","error":"Aplikasi tidak sehat setelah update dan tidak ada cadangan untuk dipulihkan. Periksa pm2 logs salfanet-backend.","finishedAt":'$(date +%s)'}'
+  fi
+  exit 1
+fi
 
 # Backend memory limit in the installed ecosystem.config.js.
 if [ -f "${appDir}/deploy/fix-pm2-limits.sh" ]; then

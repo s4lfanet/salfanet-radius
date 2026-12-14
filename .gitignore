@@ -192,3 +192,4 @@ skills-lock.json
 # Sesi WhatsApp native (Baileys)
 .baileys_auth/
 backend/.baileys_auth/
+.next.prev/

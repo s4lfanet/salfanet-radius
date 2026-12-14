@@ -18,6 +18,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 14 Des 2026 (4)
+
+- Update web kini punya rollback otomatis. Build lama dicadangkan sebelum build baru; bila build gagal, versi lama dipulihkan dan aplikasi tidak ikut mati. Setelah restart, backend dan frontend diperiksa kesehatannya sampai 90 detik; bila tidak menjawab, build dan commit sebelumnya dipulihkan otomatis dan status update menyebutnya. Database tidak dipulihkan (perubahan skema bersifat aditif).
+- Berlaku mulai update berikutnya setelah rilis ini terpasang (skrip updater yang sedang berjalan masih versi lama). Tidak ada perubahan APK dan tidak ada langkah manual di VPS.
+
+---
+
 ## 14 Des 2026 (3)
 
 - Pelacakan masalah lebih mudah: logger bersama untuk backend (satu baris JSON per kejadian di produksi, level lewat LOG_LEVEL, password/token/cookie otomatis disamarkan). Route yang gagal kini menjawab dengan requestId (juga di header X-Request-Id) sehingga penyebabnya bisa dicari di log dengan satu perintah. Detail error tidak lagi dikirim ke klien. Dipakai dulu di route daftar pelanggan, ekspor, filter, kolektor, dan restart layanan; sisanya bertahap. Panduan: docs/LOGGING.md.
