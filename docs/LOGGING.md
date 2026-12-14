@@ -71,7 +71,7 @@ Updater (Pengaturan > Pembaruan Sistem) kini mencadangkan build yang sedang berj
   menjawab, build dan commit sebelumnya dipulihkan, PM2 dimuat ulang, dan status update menjadi
   galat dengan keterangan "Versi sebelumnya dipulihkan".
 - Database tidak dipulihkan (prisma db push bersifat aditif).
-- Rincian langkah ada di log update: `/var/www/salfanet-radius/.update/update.log` atau lihat
+- Rincian langkah ada di log update: `/tmp/salfanet-update/update.log` atau lihat
   tombol log di halaman Pembaruan Sistem.
 - Berlaku mulai update berikutnya setelah rilis ini terpasang, karena skrip updater yang sedang
   berjalan masih milik versi lama.
