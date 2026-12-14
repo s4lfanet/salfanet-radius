@@ -18,6 +18,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 14 Des 2026 (2)
+
+- APK 2.0.23: halaman masuk di semua aplikasi (Admin, Teknisi, Kolektor, Agen, Pelanggan) didesain ulang. Blok merek warna solid dengan motif jaringan halus, logo dan nama operator, kalimat singkat yang bergantian seperti di web, lembar formulir yang naik halus saat dibuka, dan keterangan koneksi terenkripsi.
+- Gerak berhenti otomatis bila animasi dimatikan di pengaturan perangkat. Alur masuk (username/password, OTP agen, ID pelanggan) tidak berubah.
+
+---
+
 ## 14 Des 2026 (1)
 
 - Daftar pelanggan: filter lengkap di web dan APK. Admin: area, router/NAS, status bayar (sudah, belum, lewat jatuh tempo, belum ada tagihan), kolektor, dan rentang tanggal jatuh tempo (dari - sampai, dipilih sendiri). Kolektor: status bayar dan rentang jatuh tempo di dalam wilayah tugasnya. Teknisi: area, router/NAS, dan status bayar.
