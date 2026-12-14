@@ -1137,6 +1137,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 14 Des 2026 (3)
+
+- Pelacakan masalah lebih mudah: logger bersama untuk backend (satu baris JSON per kejadian di produksi, level lewat LOG_LEVEL, password/token/cookie otomatis disamarkan). Route yang gagal kini menjawab dengan requestId (juga di header X-Request-Id) sehingga penyebabnya bisa dicari di log dengan satu perintah. Detail error tidak lagi dikirim ke klien. Dipakai dulu di route daftar pelanggan, ekspor, filter, kolektor, dan restart layanan; sisanya bertahap. Panduan: docs/LOGGING.md.
+- CI Check Web Frontend diperbaiki sehingga hijau kembali: langkah build shared-types gagal karena dependensinya tidak terpasang. Tipe profil di halaman perpanjangan pelanggan juga dirapikan.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS.
+
 ### 14 Des 2026 (2)
 
 - APK 2.0.23: halaman masuk di semua aplikasi (Admin, Teknisi, Kolektor, Agen, Pelanggan) didesain ulang. Blok merek warna solid dengan motif jaringan halus, logo dan nama operator, kalimat singkat yang bergantian seperti di web, lembar formulir yang naik halus saat dibuka, dan keterangan koneksi terenkripsi.
@@ -1148,12 +1154,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Status bayar kini dihitung di server sehingga akurat lintas halaman dan ikut ke ekspor.
 - Aturan per role dijaga server: kolektor hanya melihat wilayah tugasnya, teknisi tidak bisa memakai filter kolektor dan tanggal. Tanpa perubahan database atau langkah manual di VPS.
 - APK 2.0.22: semua aplikasi naik versi bersama.
-
-### 13 Des 2026 (46)
-
-- APK 2.0.21: warna teks bermerek di mode terang kini lebih gelap (Admin, Pelanggan, Kolektor, Agen) sehingga terbaca jelas di atas latar halaman, bukan hanya di atas kartu putih. Warna isi (hero, ikon menu) tidak berubah. Teknisi tetap Ocean Blue
-- Mode gelap: latar halaman, kartu, wadah, dan garis tepi kini satu rona per peran (sebelumnya Teknisi, Kolektor, dan Agen memakai lapisan bernuansa biru Admin). Teks utama dan sekunder terbaca di semua lapisan
-- Peringatan (amber) di mode terang sedikit lebih tua agar terbaca di atas wadah netral
 
 <!-- AUTO-CHANGELOG:END -->
 
