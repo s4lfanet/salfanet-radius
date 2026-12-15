@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     if (!authCheck.authorized) return authCheck.response;
 
     const body = await request.json();
-    const { name, type, apiKey, apiUrl, senderNumber, description, isActive, priority } = body;
+    const { name, type, apiKey, apiUrl, senderNumber, description, isActive, priority, templateName, templateLang } = body;
 
     if (!name || !type || !apiKey || !apiUrl) {
       return NextResponse.json(
@@ -47,6 +47,8 @@ export async function POST(request: NextRequest) {
         apiUrl,
         senderNumber: senderNumber || null,
         description: description || null,
+        templateName: ['meta', '360dialog', 'twilio', 'qiscus', 'qontak'].includes(type) ? (templateName || '').trim() || null : null,
+        templateLang: ['meta', '360dialog', 'twilio', 'qiscus', 'qontak'].includes(type) ? (templateLang || '').trim() || 'id' : null,
         isActive: isActive ?? true,
         priority: priority ?? 0,
       },

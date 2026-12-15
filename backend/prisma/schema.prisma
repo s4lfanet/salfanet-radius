@@ -900,6 +900,9 @@ model whatsapp_providers {
   isActive     Boolean  @default(true)
   priority     Int      @default(0)
   description  String?  @db.Text
+  // Hanya tipe 'meta': template Meta yang dipakai di luar jendela 24 jam, dan kode bahasanya.
+  templateName String?  @db.VarChar(191)
+  templateLang String?  @db.VarChar(16)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

@@ -26,6 +26,8 @@ interface Provider {
   apiUrl: string;
   apiKey: string | null;
   senderNumber?: string | null;
+  templateName?: string | null;
+  templateLang?: string | null;
   priority: number;
   isActive: boolean;
   description: string | null;
@@ -83,6 +85,8 @@ export default function WhatsAppProvidersPage() {
     apiUrl: '',
     apiKey: '',
     senderNumber: '',
+    templateName: '',
+    templateLang: 'id',
     priority: 0,
     description: ''
   });
@@ -93,6 +97,11 @@ export default function WhatsAppProvidersPage() {
     fonnte: 'https://api.fonnte.com/send',
     wablas: 'https://wa.wablas.com',
     kirimi: 'https://api.kirimi.id',
+    meta: 'https://graph.facebook.com/v22.0',
+    '360dialog': 'https://waba-v2.360dialog.io',
+    twilio: 'https://api.twilio.com',
+    qiscus: 'https://omnichannel.qiscus.com',
+    qontak: 'https://service-chat.qontak.com',
     baileys: 'internal',
   };
 
@@ -162,6 +171,44 @@ export default function WhatsAppProvidersPage() {
     if ((formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi') && !formData.apiKey) {
       addToast({ type: 'error', title: 'Error!', description: t('whatsapp.apiKeyRequiredFor').replace('{type}', formData.type.toUpperCase()) });
       return;
+    }
+
+    if (formData.type === 'meta') {
+      if (!formData.apiKey) {
+        addToast({ type: 'error', title: 'Error!', description: 'Access token wajib diisi untuk WhatsApp Cloud API' });
+        return;
+      }
+      if (!/^\d{8,20}$/.test(formData.senderNumber.trim())) {
+        addToast({ type: 'error', title: 'Error!', description: 'Phone Number ID harus berupa angka (bukan nomor telepon)' });
+        return;
+      }
+    }
+
+    if (formData.type === '360dialog' && !formData.apiKey) {
+      addToast({ type: 'error', title: 'Error!', description: 'API key wajib diisi untuk 360dialog' });
+      return;
+    }
+
+    if (formData.type === 'qiscus' || formData.type === 'qontak') {
+      if (!formData.apiKey || !formData.senderNumber.trim()) {
+        addToast({ type: 'error', title: 'Error!', description: formData.type === 'qiscus' ? 'API Key (AppID:SecretKey) dan Channel ID wajib diisi untuk Qiscus' : 'Token dan Channel Integration ID wajib diisi untuk Qontak' });
+        return;
+      }
+      if (formData.type === 'qontak' && !formData.templateName.trim()) {
+        addToast({ type: 'error', title: 'Error!', description: 'Qontak hanya mengirim lewat template: isi Message Template ID' });
+        return;
+      }
+    }
+
+    if (formData.type === 'twilio') {
+      if (!/^AC[0-9a-fA-F]{32}:.+/.test(formData.apiKey.trim())) {
+        addToast({ type: 'error', title: 'Error!', description: 'API Key Twilio harus format AccountSid:AuthToken' });
+        return;
+      }
+      if (!formData.senderNumber.replace(/\D/g, '')) {
+        addToast({ type: 'error', title: 'Error!', description: 'Nomor pengirim WhatsApp Twilio wajib diisi' });
+        return;
+      }
     }
 
     if (formData.type === 'kirimi' && !formData.senderNumber) {
@@ -243,6 +290,8 @@ export default function WhatsAppProvidersPage() {
       apiUrl: provider.apiUrl,
       apiKey: provider.apiKey || '',
       senderNumber: provider.senderNumber || '',
+      templateName: provider.templateName || '',
+      templateLang: provider.templateLang || 'id',
       priority: provider.priority,
       description: provider.description || ''
     });
@@ -256,6 +305,8 @@ export default function WhatsAppProvidersPage() {
       apiUrl: '',
       apiKey: '',
       senderNumber: '',
+      templateName: '',
+      templateLang: 'id',
       priority: 0,
       description: ''
     });
@@ -272,6 +323,11 @@ export default function WhatsAppProvidersPage() {
       case 'gowa': return 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400';
       case 'wablast': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
       case 'kirimi': return 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400';
+      case 'meta': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
+      case '360dialog': return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400';
+      case 'twilio': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
+      case 'qiscus': return 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-400';
+      case 'qontak': return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400';
       case 'baileys': return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400';
       default: return 'bg-gray-100 text-foreground dark:bg-gray-800 dark:text-muted-foreground';
     }
@@ -635,6 +691,11 @@ export default function WhatsAppProvidersPage() {
                     <option value="fonnte" className="dark:bg-card">Fonnte</option>
                     <option value="wablas" className="dark:bg-card">Wablas</option>
                     <option value="kirimi" className="dark:bg-card">Kirimi.id</option>
+                    <option value="meta" className="dark:bg-card">WhatsApp Cloud API (Meta resmi)</option>
+                    <option value="360dialog" className="dark:bg-card">360dialog (BSP resmi)</option>
+                    <option value="twilio" className="dark:bg-card">Twilio WhatsApp (BSP resmi)</option>
+                    <option value="qiscus" className="dark:bg-card">Qiscus (BSP resmi)</option>
+                    <option value="qontak" className="dark:bg-card">Mekari Qontak (BSP resmi)</option>
                   </ModalSelect>
                 </div>
               </div>
@@ -697,8 +758,13 @@ export default function WhatsAppProvidersPage() {
                   )}
                 </div>
                 <div>
-                  <ModalLabel required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi')}>{t('whatsapp.apiKey')}</ModalLabel>
-                  <ModalInput type="text" value={formData.type === 'baileys' ? 'internal' : formData.apiKey} onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })} placeholder={formData.type === 'gowa' ? 'username:password' : formData.type === 'kirimi' ? 'user_code:secret' : 'API Key or Token'} required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi')} disabled={formData.type === 'baileys'} />
+                  <ModalLabel required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'meta' || formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak')}>{formData.type === 'meta' ? 'Access Token' : t('whatsapp.apiKey')}</ModalLabel>
+                  <ModalInput type="text" value={formData.type === 'baileys' ? 'internal' : formData.apiKey} onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })} placeholder={formData.type === 'gowa' ? 'username:password' : formData.type === 'kirimi' ? 'user_code:secret' : 'API Key or Token'} required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'meta' || formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak')} disabled={formData.type === 'baileys'} />
+                  {formData.type === 'qiscus' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: AppID:SecretKey (dari dashboard Qiscus Omnichannel)</p>}
+                  {formData.type === 'qontak' && <p className="text-[11px] text-muted-foreground mt-0.5">Access token API Qontak (Bearer)</p>}
+                  {formData.type === '360dialog' && <p className="text-[11px] text-muted-foreground mt-0.5">D360-API-KEY dari 360dialog Hub (nomor sudah terhubung ke WhatsApp)</p>}
+                  {formData.type === 'twilio' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: AccountSid:AuthToken (dari Twilio Console)</p>}
+                  {formData.type === 'meta' && <p className="text-[11px] text-muted-foreground mt-0.5">Token permanen dari System User di Meta Business (izin whatsapp_business_messaging)</p>}
                   {formData.type === 'gowa' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: username:password</p>}
                   {formData.type === 'kirimi' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: user_code:secret (dari dashboard kirimi.id)</p>}
                   {formData.type === 'wablas' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: <b>token.secret_key</b> (dari Device → Settings di dashboard Wablas)</p>}
@@ -709,6 +775,53 @@ export default function WhatsAppProvidersPage() {
                   <ModalLabel required>{t('whatsapp.senderNumber')}</ModalLabel>
                   <ModalInput type="text" value={formData.senderNumber} onChange={(e) => setFormData({ ...formData, senderNumber: e.target.value })} placeholder="0816104997" required />
                 </div>
+              )}
+              {formData.type === 'twilio' && (
+                <div>
+                  <ModalLabel required>Nomor pengirim WhatsApp</ModalLabel>
+                  <ModalInput type="text" value={formData.senderNumber} onChange={(e) => setFormData({ ...formData, senderNumber: e.target.value })} placeholder="+14155238886" required />
+                </div>
+              )}
+              {(formData.type === 'qiscus' || formData.type === 'qontak') && (
+                <div>
+                  <ModalLabel required>{formData.type === 'qiscus' ? 'Channel ID' : 'Channel Integration ID'}</ModalLabel>
+                  <ModalInput type="text" value={formData.senderNumber} onChange={(e) => setFormData({ ...formData, senderNumber: e.target.value })} placeholder={formData.type === 'qiscus' ? 'mis. 12345' : 'UUID channel WhatsApp'} required />
+                </div>
+              )}
+              {(formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak') && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="sm:col-span-2">
+                    <ModalLabel required={formData.type === 'qontak'}>{formData.type === 'twilio' ? 'Content SID template (HX...)' : formData.type === 'qontak' ? 'Message Template ID' : formData.type === 'qiscus' ? 'Template (namespace/nama_template)' : 'Nama template (di luar jendela 24 jam)'}</ModalLabel>
+                    <ModalInput type="text" value={formData.templateName} onChange={(e) => setFormData({ ...formData, templateName: e.target.value })} placeholder={formData.type === 'twilio' ? 'HXxxxxxxxx' : formData.type === 'qontak' ? 'UUID template yang disetujui' : formData.type === 'qiscus' ? 'namespace/salfanet_notifikasi' : 'mis. salfanet_notifikasi'} />
+                  </div>
+                  {formData.type !== 'twilio' && (
+                    <div>
+                      <ModalLabel>Bahasa</ModalLabel>
+                      <ModalInput type="text" value={formData.templateLang} onChange={(e) => setFormData({ ...formData, templateLang: e.target.value })} placeholder="id" />
+                    </div>
+                  )}
+                  <p className="text-[11px] text-muted-foreground sm:col-span-3">Di luar 24 jam setelah pelanggan membalas, pesan dikirim lewat template yang sudah disetujui, dengan satu variabel {'{{1}}'} berisi isi pesan.</p>
+                </div>
+              )}
+              {formData.type === 'meta' && (
+                <>
+                  <div>
+                    <ModalLabel required>Phone Number ID</ModalLabel>
+                    <ModalInput type="text" inputMode="numeric" value={formData.senderNumber} onChange={(e) => setFormData({ ...formData, senderNumber: e.target.value })} placeholder="mis. 109876543210987" required />
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Ada di Meta Business: WhatsApp Manager, Phone numbers. Bukan nomor telepon.</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="sm:col-span-2">
+                      <ModalLabel>Nama template (di luar jendela 24 jam)</ModalLabel>
+                      <ModalInput type="text" value={formData.templateName} onChange={(e) => setFormData({ ...formData, templateName: e.target.value })} placeholder="mis. salfanet_notifikasi" />
+                    </div>
+                    <div>
+                      <ModalLabel>Bahasa</ModalLabel>
+                      <ModalInput type="text" value={formData.templateLang} onChange={(e) => setFormData({ ...formData, templateLang: e.target.value })} placeholder="id" />
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground -mt-2">Meta hanya mengizinkan pesan bebas dalam 24 jam setelah pelanggan membalas. Di luar itu pesan dikirim lewat template yang sudah disetujui Meta, dengan satu variabel {'{{1}}'} berisi isi pesan. Tanpa template, pengingat tagihan dan OTP akan ditolak Meta.</p>
+                </>
               )}
               {formData.type === 'kirimi' && (
                 <div>
