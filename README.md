@@ -1137,6 +1137,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 15 Des 2026 (3)
+
+- Xendit dimigrasikan dari Invoice API (legacy) ke Payment Session. Xendit mengenakan Monthly Maintenance Fee USD 250 per bulan untuk akun yang masih memakai API lama sejak 1 Okt 2026. Tautan bayar kini dibuat lewat /sessions dengan masa berlaku 24 jam; semua jalur (tagihan, voucher, top-up, upgrade, deposit agen) memakai cara yang sama.
+- Webhook menerima payment_session.completed dan payment_session.expired, diverifikasi dengan x-callback-token. Invoice lama yang sudah terbit tetap diproses.
+- Perlu sekali di Dashboard Xendit (bukan di VPS): Settings, Webhooks, isi URL /api/payment/webhook untuk notifikasi Payment Session (Completed dan Expired). Detail di docs/PAYMENT-GATEWAY-AUDIT.md.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
 ### 15 Des 2026 (2)
 
 - Audit payment gateway: Midtrans, Xendit, Duitku, Tripay, dan QRIS Mandiri dicek terhadap dokumentasi resmi (hasil di docs/PAYMENT-GATEWAY-AUDIT.md). Temuan: Xendit menandai Invoice API sebagai legacy (masih berfungsi, tanpa tanggal penghentian), selebihnya tidak ada perubahan yang memaksa.
@@ -1151,11 +1158,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Dua BSP resmi Indonesia: Qiscus (teks dulu, template bila ditolak) dan Mekari Qontak (selalu lewat template).
 - Belum termasuk webhook status terkirim dan balasan pelanggan.
 - Berlaku otomatis lewat update web (dua kolom tambahan di tabel provider dibuat otomatis); tidak ada perubahan APK.
-
-### 14 Des 2026 (5)
-
-- Log jalur pembayaran dan RADIUS dipindah ke logger bersama: webhook Midtrans, Xendit, Duitku, Tripay, QRIS, pembayaran manual, payment gateway, serta otorisasi dan accounting RADIUS (sekitar 320 baris log di 36 berkas). Setiap baris kini punya waktu, level, dan scope (mis. payment.webhook), error menyertakan stack, dan data sensitif disamarkan, sehingga kegagalan pembayaran bisa dicari dengan grep di log PM2. Perilaku pembayaran dan RADIUS tidak berubah.
-- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->
 
