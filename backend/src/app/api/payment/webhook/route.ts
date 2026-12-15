@@ -3,6 +3,7 @@ import { prisma } from '@/server/db/client';
 import { settleOrder } from '@/server/services/payment/order-settlement.service';
 import crypto from 'crypto';
 import { createLogger } from '@/lib/logger';
+import { parseSessionWebhook } from '@/lib/xendit-session';
 
 const log = createLogger('payment.webhook');
 
@@ -144,7 +145,35 @@ export async function POST(request: Request) {
 
       log.info('[Midtrans] Webhook processed');
     }
-    // XENDIT Detection
+    // XENDIT Payment Session (payment_session.completed / payment_session.expired)
+    else if (parseSessionWebhook(body)) {
+      const session = parseSessionWebhook(body)!;
+      gateway = 'xendit';
+      orderId = session.orderId;
+      transactionId = session.transactionId;
+      paymentType = session.paymentType;
+      amount = session.amount;
+      status = session.status;
+      paidAt = session.paidAt;
+
+      // Xendit tidak menandatangani body; yang diverifikasi adalah x-callback-token.
+      const gatewayConfig = await prisma.paymentGateway.findUnique({
+        where: { provider: 'xendit' }
+      });
+
+      if (gatewayConfig?.xenditWebhookToken && gatewayConfig.xenditWebhookToken.trim() !== '') {
+        if (!safeEqual(signature, gatewayConfig.xenditWebhookToken)) {
+          log.error('[Xendit Session] Invalid or missing webhook token');
+          return NextResponse.json({ error: 'Invalid token' }, { status: 401 });
+        }
+      } else if (process.env.NODE_ENV === 'production') {
+        log.error('[Xendit Session] Missing webhook token configuration in production');
+        return NextResponse.json({ error: 'Webhook misconfigured' }, { status: 500 });
+      }
+
+      log.info('[Xendit Session] Webhook processed');
+    }
+    // XENDIT Detection (Invoice legacy; tetap diterima untuk invoice yang sudah terbit sebelum migrasi)
     else if (payload.external_id && (payload.status || (body.event && payload.status))) {
       gateway = 'xendit';
       orderId = payload.external_id;
