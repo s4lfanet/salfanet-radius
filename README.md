@@ -1137,6 +1137,14 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 15 Des 2026 (1)
+
+- WhatsApp API resmi dari Meta: tipe provider baru "WhatsApp Cloud API (Meta resmi)" di Admin, WhatsApp, Providers. Mengirim langsung lewat WhatsApp Business Platform tanpa SMS dan tanpa BSP. Teks bebas dikirim lebih dulu; bila Meta menolak karena di luar jendela 24 jam, pesan otomatis dikirim ulang memakai template yang disetujui Meta. Pesan galat berbahasa Indonesia dengan petunjuk perbaikan. Bisa disusun berprioritas dengan provider lain (failover). Panduan: docs/WHATSAPP-META.md.
+- Dua penyedia resmi (BSP) tambahan: 360dialog dan Twilio WhatsApp, dengan alur yang sama (teks dulu, template bila di luar 24 jam).
+- Dua BSP resmi Indonesia: Qiscus (teks dulu, template bila ditolak) dan Mekari Qontak (selalu lewat template).
+- Belum termasuk webhook status terkirim dan balasan pelanggan.
+- Berlaku otomatis lewat update web (dua kolom tambahan di tabel provider dibuat otomatis); tidak ada perubahan APK.
+
 ### 14 Des 2026 (5)
 
 - Log jalur pembayaran dan RADIUS dipindah ke logger bersama: webhook Midtrans, Xendit, Duitku, Tripay, QRIS, pembayaran manual, payment gateway, serta otorisasi dan accounting RADIUS (sekitar 320 baris log di 36 berkas). Setiap baris kini punya waktu, level, dan scope (mis. payment.webhook), error menyertakan stack, dan data sensitif disamarkan, sehingga kegagalan pembayaran bisa dicari dengan grep di log PM2. Perilaku pembayaran dan RADIUS tidak berubah.
@@ -1146,12 +1154,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Update web kini punya rollback otomatis. Build lama dicadangkan sebelum build baru; bila build gagal, versi lama dipulihkan dan aplikasi tidak ikut mati. Setelah restart, backend dan frontend diperiksa kesehatannya sampai 90 detik; bila tidak menjawab, build dan commit sebelumnya dipulihkan otomatis dan status update menyebutnya. Database tidak dipulihkan (perubahan skema bersifat aditif).
 - Berlaku mulai update berikutnya setelah rilis ini terpasang (skrip updater yang sedang berjalan masih versi lama). Tidak ada perubahan APK dan tidak ada langkah manual di VPS.
-
-### 14 Des 2026 (3)
-
-- Pelacakan masalah lebih mudah: logger bersama untuk backend (satu baris JSON per kejadian di produksi, level lewat LOG_LEVEL, password/token/cookie otomatis disamarkan). Route yang gagal kini menjawab dengan requestId (juga di header X-Request-Id) sehingga penyebabnya bisa dicari di log dengan satu perintah. Detail error tidak lagi dikirim ke klien. Dipakai dulu di route daftar pelanggan, ekspor, filter, kolektor, dan restart layanan; sisanya bertahap. Panduan: docs/LOGGING.md.
-- CI Check Web Frontend diperbaiki sehingga hijau kembali: langkah build shared-types gagal karena dependensinya tidak terpasang. Tipe profil di halaman perpanjangan pelanggan juga dirapikan.
-- Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS.
 
 <!-- AUTO-CHANGELOG:END -->
 
