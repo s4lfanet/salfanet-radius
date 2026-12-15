@@ -1137,6 +1137,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
 
+### 15 Des 2026 (2)
+
+- Audit payment gateway: Midtrans, Xendit, Duitku, Tripay, dan QRIS Mandiri dicek terhadap dokumentasi resmi (hasil di docs/PAYMENT-GATEWAY-AUDIT.md). Temuan: Xendit menandai Invoice API sebagai legacy (masih berfungsi, tanpa tanggal penghentian), selebihnya tidak ada perubahan yang memaksa.
+- Keamanan webhook: Duitku dan Tripay kini ditolak di produksi bila kunci verifikasinya belum diisi, sama seperti Midtrans dan Xendit. Respons error webhook tidak lagi memuat detail galat internal.
+- Duitku: alamat cek status transaksi diperbaiki, dan jam pada daftar metode pembayaran memakai WIB sehingga tidak bergantung zona waktu server.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS. Gateway yang sudah dikonfigurasi lengkap tidak terpengaruh.
+
 ### 15 Des 2026 (1)
 
 - WhatsApp API resmi dari Meta: tipe provider baru "WhatsApp Cloud API (Meta resmi)" di Admin, WhatsApp, Providers. Mengirim langsung lewat WhatsApp Business Platform tanpa SMS dan tanpa BSP. Teks bebas dikirim lebih dulu; bila Meta menolak karena di luar jendela 24 jam, pesan otomatis dikirim ulang memakai template yang disetujui Meta. Pesan galat berbahasa Indonesia dengan petunjuk perbaikan. Bisa disusun berprioritas dengan provider lain (failover). Panduan: docs/WHATSAPP-META.md.
@@ -1149,11 +1156,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Log jalur pembayaran dan RADIUS dipindah ke logger bersama: webhook Midtrans, Xendit, Duitku, Tripay, QRIS, pembayaran manual, payment gateway, serta otorisasi dan accounting RADIUS (sekitar 320 baris log di 36 berkas). Setiap baris kini punya waktu, level, dan scope (mis. payment.webhook), error menyertakan stack, dan data sensitif disamarkan, sehingga kegagalan pembayaran bisa dicari dengan grep di log PM2. Perilaku pembayaran dan RADIUS tidak berubah.
 - Berlaku otomatis lewat update web; tidak ada perubahan APK.
-
-### 14 Des 2026 (4)
-
-- Update web kini punya rollback otomatis. Build lama dicadangkan sebelum build baru; bila build gagal, versi lama dipulihkan dan aplikasi tidak ikut mati. Setelah restart, backend dan frontend diperiksa kesehatannya sampai 90 detik; bila tidak menjawab, build dan commit sebelumnya dipulihkan otomatis dan status update menyebutnya. Database tidak dipulihkan (perubahan skema bersifat aditif).
-- Berlaku mulai update berikutnya setelah rilis ini terpasang (skrip updater yang sedang berjalan masih versi lama). Tidak ada perubahan APK dan tidak ada langkah manual di VPS.
 
 <!-- AUTO-CHANGELOG:END -->
 
