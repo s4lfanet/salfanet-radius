@@ -1,6 +1,7 @@
 import 'server-only'
 import crypto from 'crypto';
 import { createLogger } from '@/lib/logger';
+import { formatJakartaDatetime } from '@/lib/jakarta-time';
 
 const log = createLogger('service.payment.duitku.service');
 
@@ -173,7 +174,7 @@ export class DuitkuPayment {
 
     try {
       const response = await fetch(
-        `${this.baseUrl}/merchant/transactionStatus`,
+        `${this.baseUrl}/transactionStatus`, // baseUrl sudah berakhir di /merchant
         {
           method: 'POST',
           headers: {
@@ -200,9 +201,8 @@ export class DuitkuPayment {
    */
   async getPaymentMethods(amount: number): Promise<any> {
     // Duitku v2 requires datetime in signature: MD5(merchantCode + amount + datetime + apiKey)
-    const now = new Date();
-    const pad = (n: number) => n.toString().padStart(2, '0');
-    const datetime = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    // Jam WIB eksplisit; jam lokal server bisa berbeda (VPS umumnya UTC).
+    const datetime = formatJakartaDatetime(new Date());
 
     const signature = crypto
       .createHash('md5')

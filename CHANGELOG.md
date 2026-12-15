@@ -18,6 +18,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 15 Des 2026 (2)
+
+- Audit payment gateway: Midtrans, Xendit, Duitku, Tripay, dan QRIS Mandiri dicek terhadap dokumentasi resmi (hasil di docs/PAYMENT-GATEWAY-AUDIT.md). Temuan: Xendit menandai Invoice API sebagai legacy (masih berfungsi, tanpa tanggal penghentian), selebihnya tidak ada perubahan yang memaksa.
+- Keamanan webhook: Duitku dan Tripay kini ditolak di produksi bila kunci verifikasinya belum diisi, sama seperti Midtrans dan Xendit. Respons error webhook tidak lagi memuat detail galat internal.
+- Duitku: alamat cek status transaksi diperbaiki, dan jam pada daftar metode pembayaran memakai WIB sehingga tidak bergantung zona waktu server.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS. Gateway yang sudah dikonfigurasi lengkap tidak terpengaruh.
+
+---
+
 ## 15 Des 2026 (1)
 
 - WhatsApp API resmi dari Meta: tipe provider baru "WhatsApp Cloud API (Meta resmi)" di Admin, WhatsApp, Providers. Mengirim langsung lewat WhatsApp Business Platform tanpa SMS dan tanpa BSP. Teks bebas dikirim lebih dulu; bila Meta menolak karena di luar jendela 24 jam, pesan otomatis dikirim ulang memakai template yang disetujui Meta. Pesan galat berbahasa Indonesia dengan petunjuk perbaikan. Bisa disusun berprioritas dengan provider lain (failover). Panduan: docs/WHATSAPP-META.md.
