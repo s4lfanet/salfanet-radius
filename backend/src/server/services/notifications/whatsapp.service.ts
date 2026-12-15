@@ -1,11 +1,12 @@
 import 'server-only'
 import { prisma } from '@/server/db/client';
 import { sendViaMetaCloud } from './meta-cloud';
+import { sendVia360dialog, sendViaTwilio } from './wa-bsp';
 
 interface WhatsAppProvider {
   id: string;
   name: string;
-  type: 'fonnte' | 'waha' | 'mpwa' | 'wablas' | 'gowa' | 'wablast' | 'kirimi' | 'baileys' | 'meta';
+  type: 'fonnte' | 'waha' | 'mpwa' | 'wablas' | 'gowa' | 'wablast' | 'kirimi' | 'baileys' | 'meta' | '360dialog' | 'twilio';
   apiKey: string;
   apiUrl: string;
   isActive: boolean;
@@ -314,6 +315,10 @@ export class WhatsAppService {
         return await this.sendViaBaileys(provider, phone, message);
       case 'meta':
         return await sendViaMetaCloud(provider, phone, message);
+      case '360dialog':
+        return await sendVia360dialog(provider, phone, message);
+      case 'twilio':
+        return await sendViaTwilio(provider, phone, message);
       default:
         throw new Error(`Unsupported provider type: ${provider.type}`);
     }

@@ -5,6 +5,7 @@ import { nanoid } from 'nanoid';
 import { formatWIB } from '@/lib/timezone';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { sendViaMetaCloud } from '@/server/services/notifications/meta-cloud';
+import { sendVia360dialog, sendViaTwilio } from '@/server/services/notifications/wa-bsp';
 
 interface RouteParams {
   params: Promise<{ id: string }>;
@@ -145,6 +146,15 @@ If you receive this message, the provider is working correctly! ✅`;
           // WhatsApp Cloud API resmi Meta. Di luar jendela 24 jam pesan memakai template provider.
           const metaRes = await sendViaMetaCloud(provider, phone, testMessage);
           responseData = metaRes;
+          success = true;
+          break;
+        }
+
+        case '360dialog':
+        case 'twilio': {
+          responseData = provider.type === 'twilio'
+            ? await sendViaTwilio(provider, phone, testMessage)
+            : await sendVia360dialog(provider, phone, testMessage);
           success = true;
           break;
         }

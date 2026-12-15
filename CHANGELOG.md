@@ -21,6 +21,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## 15 Des 2026 (1)
 
 - WhatsApp API resmi dari Meta: tipe provider baru "WhatsApp Cloud API (Meta resmi)" di Admin, WhatsApp, Providers. Mengirim langsung lewat WhatsApp Business Platform tanpa SMS dan tanpa BSP. Teks bebas dikirim lebih dulu; bila Meta menolak karena di luar jendela 24 jam, pesan otomatis dikirim ulang memakai template yang disetujui Meta. Pesan galat berbahasa Indonesia dengan petunjuk perbaikan. Bisa disusun berprioritas dengan provider lain (failover). Panduan: docs/WHATSAPP-META.md.
+- Dua penyedia resmi (BSP) tambahan: 360dialog dan Twilio WhatsApp, dengan alur yang sama (teks dulu, template bila di luar 24 jam).
 - Belum termasuk webhook status terkirim dan balasan pelanggan.
 - Berlaku otomatis lewat update web (dua kolom tambahan di tabel provider dibuat otomatis); tidak ada perubahan APK.
 

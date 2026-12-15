@@ -51,3 +51,17 @@ bila Meta gagal, Salfanet lanjut ke provider berikutnya.
 - Template memakai satu variabel berisi seluruh pesan, bukan template terpisah per jenis pesan.
   Meta dapat menolak atau menurunkan kualitas template yang terlalu umum.
 - Template kategori *Authentication* (OTP dengan tombol salin) belum didukung; OTP dikirim lewat template Utility.
+
+## BSP resmi lain: 360dialog dan Twilio
+
+Keduanya penyedia resmi (BSP) WhatsApp Business API dengan cara kerja yang sama: teks bebas dulu,
+lalu template bila di luar jendela 24 jam. Pilih tipe di Admin, WhatsApp, Providers.
+
+| | 360dialog | Twilio |
+|---|---|---|
+| API Key | D360-API-KEY dari 360dialog Hub | `AccountSid:AuthToken` |
+| Nomor pengirim | tidak perlu | nomor WhatsApp, mis. `+14155238886` |
+| Template | nama template + bahasa | Content SID (`HX...`) |
+
+Alamat server dikunci ke host resmi masing-masing agar kunci tidak terkirim ke tempat lain.
+Biaya mengikuti tarif BSP ditambah tarif Meta.
