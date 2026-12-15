@@ -157,3 +157,128 @@ export async function sendViaTwilio(
   }
   return { mode, messageId: res.json?.sid };
 }
+
+// ─── Qiscus Omnichannel ───────────────────────────────────────────────────────
+
+const QISCUS_HOSTS = ['https://omnichannel.qiscus.com', 'https://omnichannel-my.qiscus.com'];
+
+/** Hanya dua host resmi Qiscus (Indonesia dan Malaysia) yang diterima. */
+export function qiscusBaseUrl(apiUrl?: string | null): string {
+  const u = (apiUrl || '').trim().replace(/\/+$/, '');
+  return QISCUS_HOSTS.includes(u) ? u : QISCUS_HOSTS[0];
+}
+
+function errorText(json: any, status: number): string {
+  const e = json?.error;
+  return String(
+    (typeof e === 'string' ? e : e?.message) || json?.message || json?.errors?.[0]?.message || json?.errors?.[0] || `HTTP ${status}`,
+  );
+}
+
+/**
+ * Qiscus: API Key = "AppID:SecretKey", Nomor Pengirim = Channel ID,
+ * nama template = "namespace/nama_template" (dari Outbound, WhatsApp Broadcast Template).
+ */
+export async function sendViaQiscus(
+  provider: BspProviderConfig,
+  phone: string,
+  message: string,
+  fetchImpl: FetchLike = fetch as unknown as FetchLike,
+): Promise<BspSendResult> {
+  const idx = (provider.apiKey || '').indexOf(':');
+  const appId = idx > 0 ? provider.apiKey.slice(0, idx).trim() : '';
+  const secret = idx > 0 ? provider.apiKey.slice(idx + 1).trim() : '';
+  const channelId = (provider.senderNumber || '').trim();
+  if (!appId || !secret) throw new Error('Qiscus: API Key harus berformat "AppID:SecretKey".');
+  if (!/^[\w-]+$/.test(channelId) || !/^[\w-]+$/.test(appId)) {
+    throw new Error('Qiscus membutuhkan Channel ID di kolom Nomor Pengirim.');
+  }
+  const url = `${qiscusBaseUrl(provider.apiUrl)}/whatsapp/v1/${appId}/${channelId}/messages`;
+  const headers = { 'Qiscus-App-Id': appId, 'Qiscus-Secret-Key': secret, 'Content-Type': 'application/json' };
+  const to = toMetaPhone(phone);
+
+  let mode: BspSendResult['mode'] = 'text';
+  let res = await postJson(
+    fetchImpl, url, headers,
+    JSON.stringify({ recipient_type: 'individual', to, type: 'text', text: { body: message } }),
+  );
+
+  if (!res.ok) {
+    const tpl = provider.templateName?.trim() || '';
+    const [namespace, name] = tpl.split('/').map((s) => s.trim());
+    // Dokumentasi Qiscus tidak mencantumkan kode galat di luar 24 jam, jadi semua galat 4xx selain
+    // kredensial/batas kirim dicoba ulang sebagai template (pesan yang gagal tidak terkirim).
+    const retryable = res.status >= 400 && res.status < 500 && ![401, 403, 429].includes(res.status);
+    if (retryable && namespace && name) {
+      log.info('Pesan teks ditolak Qiscus, kirim ulang memakai template', { template: name, status: res.status });
+      mode = 'template';
+      res = await postJson(
+        fetchImpl, url, headers,
+        JSON.stringify({
+          recipient_type: 'individual',
+          to,
+          type: 'template',
+          template: {
+            namespace,
+            name,
+            language: { policy: 'deterministic', code: provider.templateLang?.trim() || 'id' },
+            components: [{ type: 'body', parameters: [{ type: 'text', text: flattenForTemplate(message) }] }],
+          },
+        }),
+      );
+    }
+  }
+  if (!res.ok) {
+    log.warn('Qiscus menolak pesan', { status: res.status });
+    if (res.status === 401 || res.status === 403) throw new Error('Qiscus menolak kredensial. Periksa AppID dan Secret Key.');
+    if (!provider.templateName?.includes('/')) {
+      throw new Error(`Qiscus: ${errorText(res.json, res.status)}. Bila pelanggan belum membalas dalam 24 jam, isi template dengan format namespace/nama_template.`);
+    }
+    throw new Error(`Qiscus: ${errorText(res.json, res.status)}`);
+  }
+  return { mode, messageId: res.json?.messages?.[0]?.id };
+}
+
+// ─── Mekari Qontak ────────────────────────────────────────────────────────────
+
+const QONTAK_URL = 'https://service-chat.qontak.com/api/open/v1/broadcasts/whatsapp/direct';
+
+/**
+ * Qontak hanya mengirim lewat template (broadcast direct), tanpa teks bebas.
+ * API Key = access token, Nomor Pengirim = Channel Integration ID, nama template = Message Template ID.
+ * Template perlu satu variabel body {{1}} yang berisi seluruh pesan.
+ */
+export async function sendViaQontak(
+  provider: BspProviderConfig,
+  phone: string,
+  message: string,
+  fetchImpl: FetchLike = fetch as unknown as FetchLike,
+): Promise<BspSendResult> {
+  const token = (provider.apiKey || '').trim();
+  const channelId = (provider.senderNumber || '').trim();
+  const templateId = (provider.templateName || '').trim();
+  if (!token) throw new Error('Qontak membutuhkan access token di kolom API Key.');
+  if (!channelId) throw new Error('Qontak membutuhkan Channel Integration ID di kolom Nomor Pengirim.');
+  if (!templateId) throw new Error('Qontak hanya mengirim lewat template. Isi Message Template ID yang sudah disetujui.');
+
+  const to = toMetaPhone(phone);
+  const res = await postJson(
+    fetchImpl,
+    QONTAK_URL, // host dikunci agar token tidak terkirim ke alamat lain
+    { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    JSON.stringify({
+      to_name: to,
+      to_number: to,
+      message_template_id: templateId,
+      channel_integration_id: channelId,
+      language: { code: provider.templateLang?.trim() || 'id' },
+      parameters: { body: [{ key: '1', value: 'pesan', value_text: flattenForTemplate(message) }] },
+    }),
+  );
+  if (!res.ok) {
+    log.warn('Qontak menolak pesan', { status: res.status });
+    if (res.status === 401 || res.status === 403) throw new Error('Qontak menolak access token. Periksa token di kolom API Key.');
+    throw new Error(`Qontak: ${errorText(res.json, res.status)}`);
+  }
+  return { mode: 'template', messageId: res.json?.data?.id || res.json?.id };
+}

@@ -62,3 +62,50 @@ async function main() {
   console.log('wa-bsp.test.ts: semua lolos');
 }
 main().catch((e) => { console.error(e); process.exit(1); });
+
+async function qiscusQontak() {
+  const { qiscusBaseUrl, sendViaQiscus, sendViaQontak } = await import('../src/server/services/notifications/wa-bsp');
+  assert.equal(qiscusBaseUrl('https://evil.example.com'), 'https://omnichannel.qiscus.com');
+  assert.equal(qiscusBaseUrl('https://omnichannel-my.qiscus.com/'), 'https://omnichannel-my.qiscus.com');
+
+  let calls: any[] = [];
+  let r = await sendViaQiscus({ apiKey: 'app1:sec', senderNumber: '123' }, '0812111', 'Halo', async (u, i) => {
+    calls.push({ u, i });
+    return resp(200, { messages: [{ id: 'w1' }] });
+  });
+  assert.equal(calls[0].u, 'https://omnichannel.qiscus.com/whatsapp/v1/app1/123/messages');
+  assert.equal(calls[0].i.headers['Qiscus-Secret-Key'], 'sec');
+  assert.equal(JSON.parse(calls[0].i.body).text.body, 'Halo');
+  assert.equal(r.messageId, 'w1');
+
+  calls = [];
+  r = await sendViaQiscus({ apiKey: 'app1:sec', senderNumber: '123', templateName: 'ns1/tagihan' }, '0812111', 'a\nb', async (_u, i) => {
+    calls.push(JSON.parse(i.body));
+    return calls.length === 1 ? resp(400, { error: { message: 'outside window' } }) : resp(200, { messages: [{ id: 'w2' }] });
+  });
+  assert.equal(r.mode, 'template');
+  assert.equal(calls[1].template.namespace, 'ns1');
+  assert.equal(calls[1].template.name, 'tagihan');
+  assert.equal(calls[1].template.components[0].parameters[0].text, 'a | b');
+
+  await assert.rejects(sendViaQiscus({ apiKey: 'app1:sec', senderNumber: '123' }, '0812111', 'x', async () => resp(400, { message: 'gagal' })), /namespace\/nama_template/);
+  await assert.rejects(sendViaQiscus({ apiKey: 'app1:sec', senderNumber: '123', templateName: 'a/b' }, '0812111', 'x', async () => resp(401, {})), /kredensial/);
+  await assert.rejects(sendViaQiscus({ apiKey: 'salah', senderNumber: '1' }, '0812111', 'x'), /AppID:SecretKey/);
+  await assert.rejects(sendViaQiscus({ apiKey: 'a:b' }, '0812111', 'x'), /Channel ID/);
+
+  calls = [];
+  r = await sendViaQontak({ apiKey: 'tok', senderNumber: 'ch-1', templateName: 'tpl-1' }, '0812111', 'a\nb', async (u, i) => {
+    calls.push({ u, i });
+    return resp(201, { data: { id: 'q1' } });
+  });
+  assert.equal(calls[0].u, 'https://service-chat.qontak.com/api/open/v1/broadcasts/whatsapp/direct');
+  assert.equal(calls[0].i.headers.Authorization, 'Bearer tok');
+  const b = JSON.parse(calls[0].i.body);
+  assert.equal(b.to_number, '62812111');
+  assert.equal(b.parameters.body[0].value_text, 'a | b');
+  assert.equal(r.messageId, 'q1');
+  await assert.rejects(sendViaQontak({ apiKey: 'tok', senderNumber: 'c' }, '0812111', 'x'), /template/);
+  await assert.rejects(sendViaQontak({ apiKey: 'tok', senderNumber: 'c', templateName: 't' }, '0812111', 'x', async () => resp(401, {})), /token/);
+  console.log('qiscus+qontak: semua lolos');
+}
+qiscusQontak().catch((e) => { console.error(e); process.exit(1); });

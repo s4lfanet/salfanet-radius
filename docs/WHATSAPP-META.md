@@ -65,3 +65,20 @@ lalu template bila di luar jendela 24 jam. Pilih tipe di Admin, WhatsApp, Provid
 
 Alamat server dikunci ke host resmi masing-masing agar kunci tidak terkirim ke tempat lain.
 Biaya mengikuti tarif BSP ditambah tarif Meta.
+
+## Qiscus dan Mekari Qontak
+
+| | Qiscus | Mekari Qontak |
+|---|---|---|
+| API Key | `AppID:SecretKey` | access token API |
+| Nomor Pengirim | Channel ID | Channel Integration ID |
+| Template | `namespace/nama_template` (opsional, untuk di luar 24 jam) | Message Template ID (wajib) |
+| Cara kirim | teks bebas dulu, template bila ditolak | selalu template |
+
+- **Qiscus**: dokumentasi Qiscus tidak mencantumkan kode galat untuk pesan di luar 24 jam, jadi
+  galat 4xx selain kredensial dicoba ulang sebagai template. Namespace dan nama ada di
+  Outbound, WhatsApp Broadcast Template.
+- **Qontak**: hanya mendukung kirim lewat template (broadcast direct), tanpa teks bebas, sehingga
+  setiap pesan memakai template dan tarifnya mengikuti kategori template. Template butuh satu
+  variabel body `{{1}}`. Alamat dikunci ke `service-chat.qontak.com` dengan token Bearer;
+  akun yang memakai gerbang Mekari (HMAC) belum didukung.
