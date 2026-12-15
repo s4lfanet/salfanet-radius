@@ -350,7 +350,7 @@ export async function POST(request: NextRequest) {
         log.info('[Xendit] Response', { detail: JSON.stringify(result, null, 2) });
         
         transactionId = result.id || '';
-        paymentUrl = (result as any).invoice_url || result.invoiceUrl || '';
+        paymentUrl = result.invoiceUrl || '';
         
         if (!paymentUrl) {
           log.error('[Xendit] No payment URL in response', result);
@@ -602,34 +602,19 @@ async function createVoucherPayment(order: any, gateway: string) {
     }
   } else if (gateway === 'xendit') {
     try {
-      const { Xendit } = await import('xendit-node');
-      const xendit = new Xendit({ secretKey: gatewayConfig.xenditApiKey! });
-      const { Invoice } = xendit;
-      
-      const invoice = await Invoice.createInvoice({
-        data: {
-          externalId: orderId,
-          amount: order.totalAmount,
-          payerEmail: customerEmail,
-          description: `Payment for Voucher Order ${order.orderNumber}`,
-          customer: {
-            givenNames: customerName,
-            mobileNumber: customerPhone
-          },
-          invoiceDuration: 86400,
-          currency: 'IDR',
-          reminderTime: 1,
-          successRedirectUrl: `${baseUrl}/evoucher/pay/${order.paymentToken}?status=success`,
-          failureRedirectUrl: `${baseUrl}/evoucher/pay/${order.paymentToken}?status=failed`,
-          // xendit-node v7's CreateInvoiceRequest has no per-invoice callback/webhook
-          // URL field — Xendit only supports a single account-level webhook URL,
-          // configured in the Xendit Dashboard → Settings → Webhooks, pointed at
-          // /api/payment/webhook (which already verifies x-callback-token).
-        }
+      // Payment Session (Invoice API sudah legacy). Webhook memakai URL tingkat akun di Dashboard Xendit.
+      const { createXenditSession } = await import('@/lib/xendit-session');
+      const session = await createXenditSession(gatewayConfig.xenditApiKey || '', {
+        referenceId: orderId,
+        amount: order.totalAmount,
+        description: `Payment for Voucher Order ${order.orderNumber}`,
+        customerName,
+        successUrl: `${baseUrl}/evoucher/pay/${order.paymentToken}?status=success`,
+        cancelUrl: `${baseUrl}/evoucher/pay/${order.paymentToken}?status=failed`,
       });
 
-      log.info('[Xendit Voucher] Response', { detail: JSON.stringify(invoice, null, 2) });
-      paymentUrl = (invoice as any).invoice_url || (invoice as any).invoiceUrl || '';
+      log.info('[Xendit Voucher] Session created', { detail: session.id });
+      paymentUrl = session.invoiceUrl;
     } catch (error) {
       log.error('[Xendit] Payment creation error', error);
       return NextResponse.json(

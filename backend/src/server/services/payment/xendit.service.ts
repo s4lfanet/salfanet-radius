@@ -1,10 +1,17 @@
 import 'server-only'
-import { Xendit } from 'xendit-node'
 import { prisma } from '@/server/db/client'
 import { createLogger } from '@/lib/logger';
+import { createXenditSession } from '@/lib/xendit-session'
 
 const log = createLogger('service.payment.xendit.service');
 
+/**
+ * Membuat tautan bayar Xendit lewat Payment Session (mode PAYMENT_LINK).
+ * Nama fungsi dan bentuk hasil (`id`, `invoiceUrl`) dipertahankan dari versi Invoice API
+ * yang sudah legacy, sehingga pemanggil tidak perlu berubah.
+ * `payerEmail` dan `customerPhone` tidak dikirim: Xendit memvalidasi formatnya dan tidak
+ * mengirim notifikasi dari session ini.
+ */
 export async function createXenditInvoice(params: {
   externalId: string
   amount: number
@@ -36,37 +43,19 @@ export async function createXenditInvoice(params: {
     throw new Error('Xendit API key is not configured')
   }
 
-  const xendit = new Xendit({
-    secretKey: config.xenditApiKey
-  })
-
   try {
-    const { Invoice } = xendit
-    const invoice = await Invoice.createInvoice({
-      data: {
-        externalId: params.externalId,
-        amount: params.amount,
-        payerEmail: params.payerEmail || `${params.externalId}@customer.local`,
-        description: params.description,
-        customer: {
-          givenNames: params.customerName,
-          mobileNumber: params.customerPhone
-        },
-        invoiceDuration: 86400, // 24 hours
-        currency: 'IDR',
-        reminderTime: 1,
-        successRedirectUrl: `${baseUrl}/payment/success?token=${params.invoiceToken}`,
-        failureRedirectUrl: `${baseUrl}/payment/failed?token=${params.invoiceToken}`,
-        // xendit-node v7's CreateInvoiceRequest has no per-invoice callback/webhook
-        // URL field — Xendit only supports a single account-level webhook URL,
-        // configured in the Xendit Dashboard → Settings → Webhooks, pointed at
-        // /api/payment/webhook (which already verifies x-callback-token).
-      }
+    // Webhook Payment Session memakai satu URL tingkat akun yang diatur di Dashboard Xendit
+    // (Settings → Webhooks) dan menuju /api/payment/webhook, diverifikasi lewat x-callback-token.
+    return await createXenditSession(config.xenditApiKey, {
+      referenceId: params.externalId,
+      amount: params.amount,
+      description: params.description,
+      customerName: params.customerName,
+      successUrl: `${baseUrl}/payment/success?token=${params.invoiceToken}`,
+      cancelUrl: `${baseUrl}/payment/failed?token=${params.invoiceToken}`,
     })
-
-    return invoice
   } catch (error) {
-    log.error('[Xendit] Error creating invoice', error)
+    log.error('[Xendit] Error creating payment session', error)
     throw error
   }
 }

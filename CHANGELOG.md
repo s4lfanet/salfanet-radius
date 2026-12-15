@@ -18,6 +18,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 15 Des 2026 (3)
+
+- Xendit dimigrasikan dari Invoice API (legacy) ke Payment Session. Xendit mengenakan Monthly Maintenance Fee USD 250 per bulan untuk akun yang masih memakai API lama sejak 1 Okt 2026. Tautan bayar kini dibuat lewat /sessions dengan masa berlaku 24 jam; semua jalur (tagihan, voucher, top-up, upgrade, deposit agen) memakai cara yang sama.
+- Webhook menerima payment_session.completed dan payment_session.expired, diverifikasi dengan x-callback-token. Invoice lama yang sudah terbit tetap diproses.
+- Perlu sekali di Dashboard Xendit (bukan di VPS): Settings, Webhooks, isi URL /api/payment/webhook untuk notifikasi Payment Session (Completed dan Expired). Detail di docs/PAYMENT-GATEWAY-AUDIT.md.
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 15 Des 2026 (2)
 
 - Audit payment gateway: Midtrans, Xendit, Duitku, Tripay, dan QRIS Mandiri dicek terhadap dokumentasi resmi (hasil di docs/PAYMENT-GATEWAY-AUDIT.md). Temuan: Xendit menandai Invoice API sebagai legacy (masih berfungsi, tanpa tanggal penghentian), selebihnya tidak ada perubahan yang memaksa.
