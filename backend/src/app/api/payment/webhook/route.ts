@@ -249,6 +249,10 @@ export async function POST(request: Request) {
           log.error('[Duitku] Invalid signature');
           return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
         }
+      } else if (process.env.NODE_ENV === 'production') {
+        // Tanpa API key tidak ada yang bisa diverifikasi; tolak agar callback palsu tidak lolos.
+        log.error('[Duitku] Missing API key configuration in production');
+        return NextResponse.json({ error: 'Webhook misconfigured' }, { status: 500 });
       }
 
       log.info('[Duitku] Webhook processed');
@@ -307,6 +311,10 @@ export async function POST(request: Request) {
           log.error('[Tripay] Invalid signature');
           return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
         }
+      } else if (process.env.NODE_ENV === 'production') {
+        // Tanpa private key tidak ada yang bisa diverifikasi; tolak agar callback palsu tidak lolos.
+        log.error('[Tripay] Missing private key configuration in production');
+        return NextResponse.json({ error: 'Webhook misconfigured' }, { status: 500 });
       }
 
       log.info('[Tripay] Webhook processed - Status', { detail: tripayStatus });
@@ -442,7 +450,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error: amountMismatch ? 'Amount mismatch' : 'Webhook processing failed',
-        details: message
+        // Detail galat internal hanya tercatat di log, tidak dikirim ke pemanggil.
+        ...(amountMismatch ? { details: message } : {})
       },
       { status: amountMismatch ? 400 : 500 }
     );
