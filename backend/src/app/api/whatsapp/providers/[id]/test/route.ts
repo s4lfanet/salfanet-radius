@@ -4,6 +4,7 @@ import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { formatWIB } from '@/lib/timezone';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { sendViaMetaCloud } from '@/server/services/notifications/meta-cloud';
 
 interface RouteParams {
   params: Promise<{ id: string }>;
@@ -137,6 +138,14 @@ If you receive this message, the provider is working correctly! ✅`;
           responseData = gowaRes.data;
           success = gowaRes.data.code === 'SUCCESS';
           if (!success) errorMessage = gowaRes.data.message || 'GOWA: failed to send';
+          break;
+        }
+
+        case 'meta': {
+          // WhatsApp Cloud API resmi Meta. Di luar jendela 24 jam pesan memakai template provider.
+          const metaRes = await sendViaMetaCloud(provider, phone, testMessage);
+          responseData = metaRes;
+          success = true;
           break;
         }
 

@@ -1,15 +1,18 @@
 import 'server-only'
 import { prisma } from '@/server/db/client';
+import { sendViaMetaCloud } from './meta-cloud';
 
 interface WhatsAppProvider {
   id: string;
   name: string;
-  type: 'fonnte' | 'waha' | 'mpwa' | 'wablas' | 'gowa' | 'wablast' | 'kirimi' | 'baileys';
+  type: 'fonnte' | 'waha' | 'mpwa' | 'wablas' | 'gowa' | 'wablast' | 'kirimi' | 'baileys' | 'meta';
   apiKey: string;
   apiUrl: string;
   isActive: boolean;
   priority: number;
   senderNumber?: string;
+  templateName?: string | null;
+  templateLang?: string | null;
 }
 
 interface SendMessageParams {
@@ -309,6 +312,8 @@ export class WhatsAppService {
         return await this.sendViaKirimi(provider, phone, message);
       case 'baileys':
         return await this.sendViaBaileys(provider, phone, message);
+      case 'meta':
+        return await sendViaMetaCloud(provider, phone, message);
       default:
         throw new Error(`Unsupported provider type: ${provider.type}`);
     }

@@ -18,6 +18,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 15 Des 2026 (1)
+
+- WhatsApp API resmi dari Meta: tipe provider baru "WhatsApp Cloud API (Meta resmi)" di Admin, WhatsApp, Providers. Mengirim langsung lewat WhatsApp Business Platform tanpa SMS dan tanpa BSP. Teks bebas dikirim lebih dulu; bila Meta menolak karena di luar jendela 24 jam, pesan otomatis dikirim ulang memakai template yang disetujui Meta. Pesan galat berbahasa Indonesia dengan petunjuk perbaikan. Bisa disusun berprioritas dengan provider lain (failover). Panduan: docs/WHATSAPP-META.md.
+- Belum termasuk webhook status terkirim dan balasan pelanggan.
+- Berlaku otomatis lewat update web (dua kolom tambahan di tabel provider dibuat otomatis); tidak ada perubahan APK.
+
+---
+
 ## 14 Des 2026 (5)
 
 - Log jalur pembayaran dan RADIUS dipindah ke logger bersama: webhook Midtrans, Xendit, Duitku, Tripay, QRIS, pembayaran manual, payment gateway, serta otorisasi dan accounting RADIUS (sekitar 320 baris log di 36 berkas). Setiap baris kini punya waktu, level, dan scope (mis. payment.webhook), error menyertakan stack, dan data sensitif disamarkan, sehingga kegagalan pembayaran bisa dicari dengan grep di log PM2. Perilaku pembayaran dan RADIUS tidak berubah.

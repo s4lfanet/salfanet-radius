@@ -14,7 +14,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
     const { id } = await params;
     const body = await request.json();
-    const { name, type, apiKey, apiUrl, senderNumber, description, isActive, priority } = body;
+    const { name, type, apiKey, apiUrl, senderNumber, description, isActive, priority, templateName, templateLang } = body;
 
     const updateData: any = {};
     if (name !== undefined) updateData.name = name;
@@ -23,6 +23,8 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     if (apiUrl !== undefined) updateData.apiUrl = apiUrl;
     if (senderNumber !== undefined) updateData.senderNumber = senderNumber || null;
     if (description !== undefined) updateData.description = description || null;
+    if (templateName !== undefined) updateData.templateName = (templateName || '').trim() || null;
+    if (templateLang !== undefined) updateData.templateLang = (templateLang || '').trim() || null;
     if (isActive !== undefined) updateData.isActive = isActive;
     if (priority !== undefined) updateData.priority = priority;
 
