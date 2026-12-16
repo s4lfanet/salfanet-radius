@@ -1129,6 +1129,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 16 Des 2026 (1)
+
+- Hotspot voucher (web): filter kini saling menyesuaikan. Memilih Agen A membuat dropdown Batch, Profil, dan Router hanya berisi data milik Agen A, dan sebaliknya (memilih Batch atau Router menyaring dropdown lain). Sebelumnya semua dropdown menampilkan seluruh data. Bila pilihan filter tidak lagi cocok setelah data berubah, filter itu kembali ke "Semua".
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
 ### 13 Des 2026 (44)
 
 - APK 2.0.20: semua aplikasi, tombol Keluar kini tampil di halaman depan (Admin, Agen, Kolektor, Pelanggan di bar atas dashboard; Teknisi di samping lonceng pada header Beranda), tidak hanya di menu Lainnya. Tetap meminta konfirmasi sebelum keluar
@@ -1150,14 +1155,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Keamanan webhook: Duitku dan Tripay kini ditolak di produksi bila kunci verifikasinya belum diisi, sama seperti Midtrans dan Xendit. Respons error webhook tidak lagi memuat detail galat internal.
 - Duitku: alamat cek status transaksi diperbaiki, dan jam pada daftar metode pembayaran memakai WIB sehingga tidak bergantung zona waktu server.
 - Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS. Gateway yang sudah dikonfigurasi lengkap tidak terpengaruh.
-
-### 15 Des 2026 (1)
-
-- WhatsApp API resmi dari Meta: tipe provider baru "WhatsApp Cloud API (Meta resmi)" di Admin, WhatsApp, Providers. Mengirim langsung lewat WhatsApp Business Platform tanpa SMS dan tanpa BSP. Teks bebas dikirim lebih dulu; bila Meta menolak karena di luar jendela 24 jam, pesan otomatis dikirim ulang memakai template yang disetujui Meta. Pesan galat berbahasa Indonesia dengan petunjuk perbaikan. Bisa disusun berprioritas dengan provider lain (failover). Panduan: docs/WHATSAPP-META.md.
-- Dua penyedia resmi (BSP) tambahan: 360dialog dan Twilio WhatsApp, dengan alur yang sama (teks dulu, template bila di luar 24 jam).
-- Dua BSP resmi Indonesia: Qiscus (teks dulu, template bila ditolak) dan Mekari Qontak (selalu lewat template).
-- Belum termasuk webhook status terkirim dan balasan pelanggan.
-- Berlaku otomatis lewat update web (dua kolom tambahan di tabel provider dibuat otomatis); tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->
 
