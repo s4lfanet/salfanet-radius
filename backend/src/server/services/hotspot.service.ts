@@ -18,6 +18,7 @@ import {
 import { formatInTimeZone } from 'date-fns-tz';
 import { WIB_TIMEZONE } from '@/lib/timezone';
 import type { Session } from 'next-auth';
+import { buildVoucherWhere } from './voucher-filters';
 
 // ─── Code generation helpers ──────────────────────────────────────────────────
 
@@ -93,17 +94,7 @@ export interface ListVouchersParams {
 export async function listVouchers(params: ListVouchersParams) {
   const { page = 1, limit = 100 } = params;
 
-  const where: Record<string, unknown> = {};
-  if (params.profileId && params.profileId !== 'all') where.profileId = params.profileId;
-  if (params.batchCode && params.batchCode !== 'all') where.batchCode = params.batchCode;
-  if (params.routerId && params.routerId !== 'all') where.routerId = params.routerId;
-  if (params.agentId && params.agentId !== 'all') where.agentId = params.agentId;
-  if (params.status && params.status !== 'all' && ['WAITING', 'ACTIVE', 'EXPIRED'].includes(params.status)) {
-    where.status = params.status;
-  }
-  if (params.search && params.search.trim()) {
-    where.code = { contains: params.search.trim() };
-  }
+  const where = buildVoucherWhere(params);
 
   // Stats use same filters minus status
   const statsWhere = { ...where };
@@ -174,11 +165,30 @@ export async function listVouchers(params: ListVouchersParams) {
     agent: v['agent.id'] ? { id: v['agent.id'], name: v['agent.name'], phone: v['agent.phone'] } : null,
   }));
 
-  const batches = await prisma.hotspotVoucher.findMany({
-    select: { batchCode: true },
-    distinct: ['batchCode'],
-    orderBy: { batchCode: 'desc' },
-  });
+  // Pilihan dropdown filter mengikuti filter lain yang sedang aktif (mis. Agen A -> hanya batch milik Agen A).
+  const [batches, profileOpts, routerOpts, agentOpts] = await Promise.all([
+    prisma.hotspotVoucher.findMany({
+      where: { ...buildVoucherWhere(params, 'batchCode'), batchCode: { not: null } },
+      select: { batchCode: true },
+      distinct: ['batchCode'],
+      orderBy: { batchCode: 'desc' },
+    }),
+    prisma.hotspotVoucher.findMany({
+      where: buildVoucherWhere(params, 'profileId'),
+      select: { profileId: true },
+      distinct: ['profileId'],
+    }),
+    prisma.hotspotVoucher.findMany({
+      where: { ...buildVoucherWhere(params, 'routerId'), routerId: { not: null } },
+      select: { routerId: true },
+      distinct: ['routerId'],
+    }),
+    prisma.hotspotVoucher.findMany({
+      where: { ...buildVoucherWhere(params, 'agentId'), agentId: { not: null } },
+      select: { agentId: true },
+      distinct: ['agentId'],
+    }),
+  ]);
 
   const codeTypes = Object.entries(CODE_TYPES).map(([key, value]) => ({
     value: key,
@@ -200,6 +210,11 @@ export async function listVouchers(params: ListVouchersParams) {
   return {
     vouchers: vouchersWithLocalTime,
     batches: batches.map((b) => b.batchCode).filter(Boolean),
+    filterOptions: {
+      profileIds: profileOpts.map((o) => o.profileId).filter(Boolean),
+      routerIds: routerOpts.map((o) => o.routerId).filter(Boolean),
+      agentIds: agentOpts.map((o) => o.agentId).filter(Boolean),
+    },
     codeTypes,
     total,
     totalPages: Math.ceil(total / limit),
