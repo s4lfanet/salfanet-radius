@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 16 Des 2026 (1)
+
+- Hotspot voucher (web): filter kini saling menyesuaikan. Memilih Agen A membuat dropdown Batch, Profil, dan Router hanya berisi data milik Agen A, dan sebaliknya (memilih Batch atau Router menyaring dropdown lain). Sebelumnya semua dropdown menampilkan seluruh data. Bila pilihan filter tidak lagi cocok setelah data berubah, filter itu kembali ke "Semua".
+- Berlaku otomatis lewat update web; tidak ada perubahan APK.
+
+---
+
 ## 13 Des 2026 (44)
 
 - APK 2.0.20: semua aplikasi, tombol Keluar kini tampil di halaman depan (Admin, Agen, Kolektor, Pelanggan di bar atas dashboard; Teknisi di samping lonceng pada header Beranda), tidak hanya di menu Lainnya. Tetap meminta konfirmasi sebelum keluar

@@ -39,6 +39,8 @@ interface VoucherTemplate { id: string; isActive: boolean; isDefault: boolean; h
 interface VoucherListResponse {
   vouchers: Voucher[];
   batches: string[];
+  /** Pilihan dropdown yang cocok dengan filter lain yang sedang aktif. */
+  filterOptions?: { profileIds: string[]; routerIds: string[]; agentIds: string[] };
   totalPages: number;
   total: number;
   stats: { total: number; waiting: number; active: number; expired: number; totalValue: number };
@@ -128,6 +130,7 @@ export default function HotspotVoucherPage() {
   )
   const vouchers = voucherData?.vouchers || []
   const batches = voucherData?.batches || []
+  const filterOptions = voucherData?.filterOptions
   const totalPages = voucherData?.totalPages || 1
   const totalVouchers = voucherData?.total || 0
 
@@ -142,6 +145,11 @@ export default function HotspotVoucherPage() {
   // ─── React Query: Agents (rarely change - 5min stale) ────────────────────────
   const { data: agentsData } = useApiQuery<AgentsResponse>('/api/hotspot/agents', { staleTime: 5 * 60 * 1000 })
   const agents = agentsData?.agents || []
+
+  // Dropdown filter hanya menampilkan pilihan yang cocok dengan filter lain (mis. Agen A -> batch milik Agen A).
+  const profileFilterOptions = filterOptions ? profiles.filter(p => filterOptions.profileIds.includes(p.id)) : profiles
+  const routerFilterOptions = filterOptions ? routers.filter(r => filterOptions.routerIds.includes(r.id)) : routers
+  const agentFilterOptions = filterOptions ? agents.filter(a => filterOptions.agentIds.includes(a.id)) : agents
 
   // ─── React Query: Voucher templates (rarely change - 5min stale) ─────────────
   const { data: templatesData } = useApiQuery<VoucherTemplate[]>('/api/voucher-templates', { staleTime: 5 * 60 * 1000 })
@@ -246,6 +254,15 @@ export default function HotspotVoucherPage() {
     }, 300)
     return () => clearTimeout(timer)
   }, [searchQuery])
+
+  // Bila pilihan sebuah filter tidak lagi cocok dengan filter lain (data berubah), kembalikan ke "Semua".
+  useEffect(() => {
+    if (!filterOptions) return
+    if (filterProfile && filterProfile !== 'all' && !filterOptions.profileIds.includes(filterProfile)) setFilterProfile('')
+    if (filterRouter && filterRouter !== 'all' && !filterOptions.routerIds.includes(filterRouter)) setFilterRouter('')
+    if (filterAgent && filterAgent !== 'all' && !filterOptions.agentIds.includes(filterAgent)) setFilterAgent('')
+    if (filterBatch && filterBatch !== 'all' && !batches.includes(filterBatch)) setFilterBatch('')
+  }, [filterOptions, batches, filterProfile, filterRouter, filterAgent, filterBatch])
 
   // Reset to page 1 when filters change (React Query auto-refetches on param change)
   useEffect(() => { setCurrentPage(1); }, [filterProfile, filterBatch, filterStatus, filterRouter, filterAgent])
@@ -942,9 +959,9 @@ export default function HotspotVoucherPage() {
             <input type="text" placeholder={t('common.search')} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-7 pr-6 py-1.5 text-xs bg-card border border-border rounded focus:outline-none focus:ring-4 focus:ring-primary/15 hover:border-primary/40" />
             {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label="Tutup"><X className="h-3 w-3" /></button>}
           </div>
-          <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.profiles')}</option><option value="all">{t('common.all')} {t('nav.profiles')}</option>{profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-          <select value={filterRouter} onChange={(e) => setFilterRouter(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.routers')}</option><option value="all">{t('common.all')} {t('nav.routers')}</option>{routers.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
-          <select value={filterAgent} onChange={(e) => setFilterAgent(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.agent')}</option><option value="all">{t('common.all')} {t('nav.agent')}</option>{agents.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
+          <select value={filterProfile} onChange={(e) => setFilterProfile(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.profiles')}</option><option value="all">{t('common.all')} {t('nav.profiles')}</option>{profileFilterOptions.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+          <select value={filterRouter} onChange={(e) => setFilterRouter(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.routers')}</option><option value="all">{t('common.all')} {t('nav.routers')}</option>{routerFilterOptions.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
+          <select value={filterAgent} onChange={(e) => setFilterAgent(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('nav.agent')}</option><option value="all">{t('common.all')} {t('nav.agent')}</option>{agentFilterOptions.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
           <select value={filterBatch} onChange={(e) => setFilterBatch(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} Batch</option><option value="all">{t('common.all')} Batch</option>{batches.map(b => <option key={b} value={b}>{b}</option>)}</select>
           <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="px-2 py-1.5 text-xs bg-muted border border-border rounded"><option value="">{t('common.all')} {t('common.status')}</option><option value="all">{t('common.all')} {t('common.status')}</option><option value="ACTIVE">{t('hotspot.active')}</option><option value="EXPIRED">{t('hotspot.expired')}</option><option value="WAITING">{t('hotspot.waiting')}</option></select>
         </div>
