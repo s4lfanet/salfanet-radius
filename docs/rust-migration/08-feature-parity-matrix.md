@@ -761,7 +761,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | permissions | permissions | `GET /api/permissions` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
-| permissions | role-templates | `GET /api/permissions/role-templates` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| permissions | role-templates | `GET /api/permissions/role-templates` | `GET /api/permissions/role-templates` | 1 file | izin `users.permissions` | PARITY VERIFIED | lulus (staging MySQL 8) | lulus (staging MySQL 8) | seri urutan, larik kosong, izin nonaktif, 401/403, galat 500 | Phase 3 | urutan larik = urutan baris tabel (kunci utama), disalin apa adanya |
 | permissions | role | `GET /api/permissions/role/[role]` | — | — | — | NOT STARTED | — | — | — | Phase 3 | — |
 
 ## pppoe
@@ -896,7 +896,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| settings | company | `GET /api/settings/company` | — | — | — | NOT STARTED | — | — | — | Phase 3 | — |
+| settings | company | `GET /api/settings/company` | `GET /api/settings/company` | — | publik | PARITY VERIFIED | lulus (staging MySQL 8) | lulus (staging MySQL 8) | terisi, NULL, string kosong, tanpa baris (5 kunci), galat 500 | Phase 3 | tanpa `||`: string kosong tetap kosong |
 | settings | email | `GET /api/settings/email` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | settings | email | `POST /api/settings/email` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
 | settings | email templates | `GET /api/settings/email/templates` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
