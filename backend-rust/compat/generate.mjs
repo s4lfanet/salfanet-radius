@@ -26,7 +26,9 @@ const url = new URL(DATABASE_URL);
 if (!['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)) {
   throw new Error('Refusing to run against a database that is not on this machine');
 }
-const database = `salfanet_compat_${Date.now()}`;
+// COMPAT_DATABASE names an existing empty database (staging: rs_node); by default a new one is created.
+const database = process.env.COMPAT_DATABASE || `salfanet_compat_${Date.now()}`;
+if (!/^[A-Za-z0-9_]+$/.test(database)) throw new Error('COMPAT_DATABASE may only contain letters, digits and underscores');
 url.pathname = `/${database}`;
 process.env.DATABASE_URL = url.href;
 
