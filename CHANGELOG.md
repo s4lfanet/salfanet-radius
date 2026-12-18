@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 18 Des 2026 (2)
+
+- Keamanan admin: akun admin yang dinonaktifkan atau diturunkan perannya kini langsung berlaku di API, tidak menunggu token 30 hari habis.
+- Keamanan pelanggan: endpoint login lama `/api/customer/login` kini menolak membuat sesi bila OTP WhatsApp aktif (aplikasi pelanggan saat ini memakai jalur OTP, tidak terpengaruh).
+- MikroTik RouterOS 7.18+: daftar pelanggan tidak lagi macet saat router tidak punya sesi PPP aktif.
+
+---
+
 ## 18 Des 2026 (1)
 
 - Semua APK (admin, teknisi, kolektor, agen, pelanggan) naik ke 2.0.24: layar pembuka (splash) kini mengikuti pengaturan "hapus animasi" di HP. Bila animasi dimatikan, logo dan teks langsung tampil tanpa gerakan.
