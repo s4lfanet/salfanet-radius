@@ -115,6 +115,10 @@ fn api_routes() -> Router<Arc<AppState>> {
         .route("/api/pppoe/users/{id}", get(admin::customer))
         .route("/api/company/info", get(public::company_info))
         .route("/api/settings/company", get(public::settings_company))
+        .route(
+            "/api/permissions/role-templates",
+            get(admin::role_templates),
+        )
         .route("/api/public/areas", get(public::areas))
         .route("/api/public/promo-banners", get(public::promo_banners))
         .route("/api/public/company", get(public::public_company));
