@@ -95,3 +95,22 @@ pub async fn public_company(State(state): State<Arc<AppState>>) -> Response {
         });
     Json(json!({ "success": true, "company": company })).into_response()
 }
+
+/// `GET /api/settings/company`: no sign-in, like the legacy route. A failed
+/// read answers 500 with a constant message and the fallback company.
+pub async fn settings_company(State(state): State<Arc<AppState>>) -> Response {
+    match company::settings(&state.pool).await {
+        Ok(company) => Json(json!({ "success": true, "company": company })).into_response(),
+        Err(error) => {
+            tracing::error!(error = ?error, "settings company failed");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({
+                    "error": "Failed to fetch company settings",
+                    "company": company::settings_fallback(),
+                })),
+            )
+                .into_response()
+        }
+    }
+}

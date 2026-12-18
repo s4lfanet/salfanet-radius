@@ -138,3 +138,38 @@ pub async fn public_info(pool: &MySqlPool) -> Result<Option<PublicInfo>, sqlx::E
         bank_accounts: json::column(row.try_get("bankAccounts")?)?,
     }))
 }
+
+/// What the legacy `GET /api/settings/company` answers when there is no row,
+/// and with status 500 when reading fails: five keys, in this order.
+pub fn settings_fallback() -> Value {
+    let mut company = Map::new();
+    company.insert(
+        "name".to_owned(),
+        Value::String("SALFANET RADIUS".to_owned()),
+    );
+    for key in ["logo", "address", "phone", "email"] {
+        company.insert(key.to_owned(), Value::Null);
+    }
+    Value::Object(company)
+}
+
+/// The company row as the legacy settings route selects it (`findFirst`, no
+/// order), or the fallback when the table is empty. Key order follows the
+/// select list; the comparer decides whether Prisma agrees.
+pub async fn settings(pool: &MySqlPool) -> Result<Value, sqlx::Error> {
+    let Some(row) =
+        sqlx::query("SELECT id, name, logo, address, phone, email, baseUrl FROM companies LIMIT 1")
+            .fetch_optional(pool)
+            .await?
+    else {
+        return Ok(settings_fallback());
+    };
+    let mut company = Map::new();
+    company.insert("id".to_owned(), Value::String(row.try_get("id")?));
+    company.insert("name".to_owned(), Value::String(row.try_get("name")?));
+    for key in ["logo", "address", "phone", "email", "baseUrl"] {
+        let value: Option<String> = row.try_get(key)?;
+        company.insert(key.to_owned(), value.map_or(Value::Null, Value::String));
+    }
+    Ok(Value::Object(company))
+}
