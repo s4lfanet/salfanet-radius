@@ -1129,6 +1129,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 18 Des 2026 (2)
+
+- Keamanan admin: akun admin yang dinonaktifkan atau diturunkan perannya kini langsung berlaku di API, tidak menunggu token 30 hari habis.
+- Keamanan pelanggan: endpoint login lama `/api/customer/login` kini menolak membuat sesi bila OTP WhatsApp aktif (aplikasi pelanggan saat ini memakai jalur OTP, tidak terpengaruh).
+- MikroTik RouterOS 7.18+: daftar pelanggan tidak lagi macet saat router tidak punya sesi PPP aktif.
+
 ### 18 Des 2026 (1)
 
 - Semua APK (admin, teknisi, kolektor, agen, pelanggan) naik ke 2.0.24: layar pembuka (splash) kini mengikuti pengaturan "hapus animasi" di HP. Bila animasi dimatikan, logo dan teks langsung tampil tanpa gerakan.
@@ -1147,13 +1153,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 ### 13 Des 2026 (45)
 
 - Agen (web dan APK): tab "Terjual" pada daftar voucher kini menampilkan voucher yang sudah terjual (sudah dipakai login atau sudah kedaluwarsa), sama dengan yang dihitung di penjualan harian. Sebelumnya tab itu selalu kosong karena mencari status "SOLD" yang tidak pernah dipakai oleh sistem. Berlaku otomatis lewat update web, APK tidak perlu diganti
-
-### 15 Des 2026 (3)
-
-- Xendit dimigrasikan dari Invoice API (legacy) ke Payment Session. Xendit mengenakan Monthly Maintenance Fee USD 250 per bulan untuk akun yang masih memakai API lama sejak 1 Okt 2026. Tautan bayar kini dibuat lewat /sessions dengan masa berlaku 24 jam; semua jalur (tagihan, voucher, top-up, upgrade, deposit agen) memakai cara yang sama.
-- Webhook menerima payment_session.completed dan payment_session.expired, diverifikasi dengan x-callback-token. Invoice lama yang sudah terbit tetap diproses.
-- Perlu sekali di Dashboard Xendit (bukan di VPS): Settings, Webhooks, isi URL /api/payment/webhook untuk notifikasi Payment Session (Completed dan Expired). Detail di docs/PAYMENT-GATEWAY-AUDIT.md.
-- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->
 
