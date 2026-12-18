@@ -29,6 +29,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   late final _footIn = CurvedAnimation(parent: _controller, curve: const Interval(0.7, 1.0));
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Hormati pengaturan "hapus animasi" di HP: tampil langsung dalam keadaan akhir.
+    if (MediaQuery.disableAnimationsOf(context)) _controller.value = 1;
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
