@@ -363,6 +363,14 @@ pub async fn delete_notifications(pool: &MySqlPool, ids: &[String]) -> Result<()
     query.build().execute(pool).await.map(|_| ())
 }
 
+/// `deleteMany({ where: { isRead: true } })`: how many rows went.
+pub async fn delete_read_notifications(pool: &MySqlPool) -> Result<u64, sqlx::Error> {
+    sqlx::query("DELETE FROM notifications WHERE isRead = 1")
+        .execute(pool)
+        .await
+        .map(|done| done.rows_affected())
+}
+
 /// `false` when there is no such notification.
 pub async fn delete_notification(pool: &MySqlPool, id: &str) -> Result<bool, sqlx::Error> {
     sqlx::query("DELETE FROM notifications WHERE id = ?")
