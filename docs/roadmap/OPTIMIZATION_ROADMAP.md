@@ -11,7 +11,7 @@ Prasyarat semua langkah: **baseline terukur di staging** (Phase 3). Tanpa itu, t
 | 4 | EXPLAIN kueri teratas; tinjau indeks `radacct` (hanya usulan, tanpa hapus) | `schema.prisma` (expand dulu) | tulis accounting lebih ringan |
 | 5 | Logger terstruktur bertahap (bukan massal) | berkas bertrafik tinggi dulu | log lebih kecil |
 | 6 | Dedup polling frontend lewat react-query | `frontend/src/**` | kurangi request ganda |
-| 7 | Rust: hanya setelah status migrasi lokal terlihat; mulai endpoint read-only di balik flag | - | tidak ada estimasi tanpa baseline |
+| 7 | Rust tahap 1 (SELESAI sebagai kode, belum aktif): `backend-rs/`, lihat `docs/deployment/RUST_STRANGLER.md`; berikutnya endpoint read-only lain | `backend-rs/` | tidak ada estimasi tanpa baseline |
 
 ## Rencana uji dan rollback (ringkas)
 Uji: unit + regresi billing/auth/tenant yang sudah ada, perbandingan respons API lama/baru, soak di staging. Rollback tiap langkah: revert commit atau matikan feature flag; tidak ada migrasi destruktif pada langkah 1–3 dan 5–6.
