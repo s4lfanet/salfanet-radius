@@ -146,3 +146,17 @@ pub async fn hotspot_profiles(pool: &MySqlPool) -> Result<Vec<HotspotProfile>, s
     }
     Ok(profiles)
 }
+
+/// What the public registration form lists.
+#[derive(Serialize, FromRow)]
+pub struct PublicArea {
+    id: String,
+    name: String,
+}
+
+/// Active areas by name, for `GET /api/public/areas`.
+pub async fn public_areas(pool: &MySqlPool) -> Result<Vec<PublicArea>, sqlx::Error> {
+    sqlx::query_as("SELECT id, name FROM pppoe_areas WHERE isActive = 1 ORDER BY name ASC")
+        .fetch_all(pool)
+        .await
+}

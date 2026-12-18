@@ -113,7 +113,8 @@ fn api_routes() -> Router<Arc<AppState>> {
         // Static siblings such as `/api/pppoe/users/export` stay on Node, so
         // the proxy must not forward them here.
         .route("/api/pppoe/users/{id}", get(admin::customer))
-        .route("/api/company/info", get(public::company_info));
+        .route("/api/company/info", get(public::company_info))
+        .route("/api/public/areas", get(public::areas));
     for (name, value) in API_HEADERS {
         routes = routes.route_layer(SetResponseHeaderLayer::overriding(
             name,

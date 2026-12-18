@@ -8,7 +8,7 @@ use axum::{
     http::{HeaderMap, StatusCode, Uri},
     response::{IntoResponse, Response},
 };
-use salfanet_domain::company;
+use salfanet_domain::{catalog, company};
 use serde_json::json;
 
 use crate::{
@@ -51,4 +51,20 @@ pub async fn company_info(
     // The legacy route asks for "public, max-age=300", but next.config.ts sets
     // no-store on every /api response and wins; the layer in lib.rs does the same.
     Ok(Json(json!({ "success": true, "data": info })).into_response())
+}
+
+/// `GET /api/public/areas`: active areas for the registration form. When the
+/// read fails the legacy route answers 500 with an empty list and no message.
+pub async fn areas(State(state): State<Arc<AppState>>) -> Response {
+    match catalog::public_areas(&state.pool).await {
+        Ok(areas) => Json(json!({ "success": true, "areas": areas })).into_response(),
+        Err(error) => {
+            tracing::error!(error = ?error, "public areas failed");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({ "success": false, "areas": [] })),
+            )
+                .into_response()
+        }
+    }
 }

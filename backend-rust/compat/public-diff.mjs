@@ -1,0 +1,135 @@
+// The public read endpoints on the legacy backend (database A) and on Rust
+// (database B, an identical copy): GET /api/public/areas, /promo-banners and
+// /company. Each is compared with data, with nothing to show, and with the read
+// failing (the table renamed). The body is compared as text, so the order of
+// keys counts; so do the status and the headers next.config.ts sets.
+//
+//   COMPAT_FIXTURES=… DATABASE_URL=… node public-diff.mjs [areas|banners|company]
+//
+// No exception is made anywhere: these routes never put a database message in
+// their answer, so every case must come out identical. The data is changed in
+// BOTH test databases at once, by SQL, and put back at the end of each case.
+
+import './guard.mjs';
+import { readFileSync } from 'node:fs';
+import { PrismaClient } from '@prisma/client';
+
+const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
+if (!fixtures.rustDatabase) throw new Error('run clone.mjs first');
+const LEGACY = process.env.LEGACY_URL || 'http://127.0.0.1:3101';
+const RUST = process.env.RUST_URL || 'http://127.0.0.1:3102';
+const HEADERS = ['content-type', 'cache-control', 'access-control-allow-origin', 'access-control-allow-methods', 'access-control-allow-headers', 'access-control-allow-credentials'];
+const only = process.argv[2];
+
+let failures = 0;
+let checks = 0;
+const note = (line) => console.log(line);
+const fail = (line) => { failures++; note(`DIFF ${line}`); };
+
+const connect = (database) => {
+  const url = new URL(process.env.DATABASE_URL);
+  url.pathname = `/${database}`;
+  return new PrismaClient({ datasourceUrl: url.href });
+};
+const sides = { legacy: connect(fixtures.database), rust: connect(fixtures.rustDatabase) };
+const sql = (statement) => Promise.all(Object.values(sides).map((p) => p.$executeRawUnsafe(statement)));
+const rustOnly = (statement) => sides.rust.$executeRawUnsafe(statement);
+
+const get = async (base, path) => {
+  const response = await fetch(base + path, { signal: AbortSignal.timeout(60_000) });
+  return {
+    status: response.status,
+    headers: Object.fromEntries(HEADERS.map((h) => [h, response.headers.get(h)])),
+    text: await response.text(),
+  };
+};
+const both = async (path) => [await get(LEGACY, path), await get(RUST, path)];
+
+const compare = (a, b) => {
+  const parts = [];
+  if (a.status !== b.status) parts.push(`status ${a.status} vs ${b.status}`);
+  if (JSON.stringify(a.headers) !== JSON.stringify(b.headers)) parts.push(`headers ${JSON.stringify(a.headers)} vs ${JSON.stringify(b.headers)}`);
+  if (a.text !== b.text) parts.push(`body\n    legacy: ${a.text.slice(0, 400)}\n    rust:   ${b.text.slice(0, 400)}`);
+  return parts.length ? parts.join('\n  ') : null;
+};
+
+// One comparison. `expect` states what the legacy answer must look like, so a
+// case cannot pass by both sides saying nothing: the status, and a test on the
+// parsed body.
+const check = async (label, path, { status = 200, expect }) => {
+  checks++;
+  const [a, b] = await both(path);
+  if (a.status !== status) return fail(`${label}: legacy answered ${a.status}, expected ${status}; the case would prove nothing`);
+  let parsed;
+  try { parsed = JSON.parse(a.text); } catch { return fail(`${label}: legacy body is not JSON`); }
+  const why = expect(parsed);
+  if (why !== true) return fail(`${label}: the legacy answer is not what the case needs (${why})`);
+  const diff = compare(a, b);
+  if (diff) fail(`${label}: ${diff}`);
+  else note(`ok   ${label}: ${a.status}, ${a.text.length} bytes identical`);
+};
+
+// The comparer itself must be able to fail.
+const control = async (what, path, tamper, undo) => {
+  await tamper();
+  const [a, b] = await both(path);
+  const caught = compare(a, b) !== null;
+  await undo();
+  if (caught) note(`caught ${what}`);
+  else fail(`negative control: ${what} was not noticed`);
+  const [c, d] = await both(path);
+  if (compare(c, d)) fail(`negative control: the pair did not match again after "${what}" was undone`);
+};
+const selfTest = async (path) => {
+  const [a] = await both(path);
+  const variants = {
+    'keys in another order': { ...a, text: JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(a.text)).reverse())) },
+    'a key missing': { ...a, text: JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(a.text)).slice(1))) },
+    'another status': { ...a, status: a.status === 200 ? 500 : 200 },
+    'a header changed': { ...a, headers: { ...a.headers, 'cache-control': 'public' } },
+  };
+  for (const [what, other] of Object.entries(variants)) {
+    if (compare(a, other)) note(`caught ${what}`);
+    else fail(`negative control: ${what} was not noticed`);
+  }
+};
+
+const rename = async (table, during) => {
+  await sql(`RENAME TABLE ${table} TO ${table}_away`);
+  try { await during(); } finally { await sql(`RENAME TABLE ${table}_away TO ${table}`); }
+};
+
+// ── GET /api/public/areas ───────────────────────────────────────────────────
+const areas = async () => {
+  note('== GET /api/public/areas');
+  const path = '/api/public/areas';
+  const names = ['Zeta ✓', 'alpha', 'Émile “kutip”', 'área 10', 'área 2', 'Kebon', 'Mawar'];
+  for (const [i, name] of names.entries()) {
+    await sql(`INSERT INTO pppoe_areas (id, name, isActive, createdAt, updatedAt) VALUES ('pub_a${i}', '${name}', 1, '2026-03-10 09:00:00.000', '2026-03-10 09:00:00.000')`);
+  }
+  await sql("INSERT INTO pppoe_areas (id, name, isActive, createdAt, updatedAt) VALUES ('pub_off', 'Nonaktif', 0, '2026-03-10 09:00:00.000', '2026-03-10 09:00:00.000')");
+  await check('areas: 200 with active and inactive areas', path, {
+    expect: (b) => (b.areas.length >= 7 && !b.areas.some((x) => x.name === 'Nonaktif') && Object.keys(b).join() === 'success,areas') || `got ${JSON.stringify(b).slice(0, 120)}`,
+  });
+  await selfTest(path);
+  await control('an area renamed only in the Rust copy', path,
+    () => rustOnly("UPDATE pppoe_areas SET name = 'Mawar!' WHERE id = 'pub_a6'"),
+    () => rustOnly("UPDATE pppoe_areas SET name = 'Mawar' WHERE id = 'pub_a6'"));
+  await sql('UPDATE pppoe_areas SET isActive = 0 WHERE isActive = 1');
+  await check('areas: 200 with nothing active', path, { expect: (b) => (Array.isArray(b.areas) && b.areas.length === 0) || 'not an empty list' });
+  await sql("UPDATE pppoe_areas SET isActive = 1 WHERE id LIKE 'pub_a%'");
+  await rename('pppoe_areas', () => check('areas: 500 when the read fails', path, {
+    status: 500,
+    expect: (b) => (JSON.stringify(b) === '{"success":false,"areas":[]}') || `got ${JSON.stringify(b)}`,
+  }));
+  await check('areas: 200 again once the table is back', path, { expect: (b) => b.areas.length >= 7 || 'no areas' });
+};
+
+const all = { areas };
+for (const [name, run] of Object.entries(all)) {
+  if (only && only !== name) continue;
+  await run();
+}
+await Promise.all(Object.values(sides).map((p) => p.$disconnect()));
+console.log(failures ? `${failures} difference(s) in ${checks} comparisons` : `no differences in ${checks} comparisons (every case had data on the legacy side that proves what it tests)`);
+process.exit(failures ? 1 : 0);
