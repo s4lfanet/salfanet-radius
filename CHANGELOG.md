@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 18 Des 2026 (3)
+
+- Efisiensi: layanan FreeRADIUS kini memakai koneksi database bersama, tidak lagi membuat kumpulan koneksi MySQL sendiri. Mengurangi koneksi dan memori.
+
+---
+
 ## 18 Des 2026 (2)
 
 - Keamanan admin: akun admin yang dinonaktifkan atau diturunkan perannya kini langsung berlaku di API, tidak menunggu token 30 hari habis.
