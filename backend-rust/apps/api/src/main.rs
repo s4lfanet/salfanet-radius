@@ -2,7 +2,7 @@ use std::{net::SocketAddr, sync::Arc};
 
 use anyhow::Context;
 use metrics_exporter_prometheus::PrometheusBuilder;
-use salfanet_api::{AppState, router};
+use salfanet_api::{AppState, rate_limit::RateLimiter, router};
 use salfanet_auth::Authenticator;
 use salfanet_platform::{config::Config, db, telemetry};
 use tokio::net::TcpListener;
@@ -29,6 +29,7 @@ async fn main() -> anyhow::Result<()> {
                 .context("NEXT_PUBLIC_TIMEZONE is not a known timezone")?,
             None => chrono_tz::Asia::Jakarta,
         },
+        limiter: RateLimiter::default(),
     }));
     let listener = TcpListener::bind(config.bind)
         .await

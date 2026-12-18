@@ -7,6 +7,7 @@ pub mod areas;
 pub mod audit;
 mod calendar;
 pub mod catalog;
+pub mod company;
 pub mod customers;
 pub mod dashboard;
 pub mod installers;
