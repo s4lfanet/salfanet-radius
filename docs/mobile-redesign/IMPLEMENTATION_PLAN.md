@@ -10,7 +10,7 @@
 | 6 Menu Lainnya | Selesai | `MenuGrid` |
 | 7 Navigasi M3 | Selesai | `adaptiveNavScaffold` |
 | 8 List/form/detail | Sebagian | form/filter/dialog belum distandarkan lintas app |
-| 9 Terang/gelap, WCAG | Sebagian | kontras diuji otomatis; `Colors.white/black` belum diaudit satu per satu |
+| 9 Terang/gelap, WCAG | Sebagian | kontras diuji otomatis; `Colors.white/black` sudah diaudit (1 bug diperbaiki) |
 | 10 Motion | Hampir selesai | reduced-motion kini juga di splash (2.0.24) |
 | 11 Performa | **Belum** | butuh profiling di perangkat |
 | 12 Batas perubahan | Dipatuhi | tidak ada perubahan backend/bisnis |
@@ -21,5 +21,4 @@
 1. Keputusan produk: batas `TextScaler` 0,85–1,0 (UI_AUDIT temuan 5).
 2. Profiling di perangkat nyata (oleh Tian) dan screenshot layar sungguhan.
 3. Migrasi `fontSize` literal ke `TextTheme` per app, disertai golden.
-4. Audit `Colors.white/black` di mode gelap.
-5. Matriks paritas fitur (`flutter-ui-refinement/06-feature-parity.md` masih hampir kosong).
+4. Matriks paritas fitur (`flutter-ui-refinement/06-feature-parity.md` masih hampir kosong).
