@@ -407,7 +407,7 @@ export async function POST(request: Request) {
           transactionId,
           amount,
           payload: JSON.stringify(body),
-          success: true
+          success: false
         }
       });
       webhookLogId = webhookLog.id;
@@ -422,7 +422,7 @@ export async function POST(request: Request) {
           transactionId,
           amount,
           payload: JSON.stringify(body),
-          success: true
+          success: false
         }
       });
       webhookLogId = webhookLog.id;
@@ -441,6 +441,9 @@ export async function POST(request: Request) {
       await prisma.webhookLog.update({
         where: { id: webhookLogId },
         data: {
+          // Only now: a log marked successful makes later retries be ignored.
+          success: true,
+          errorMessage: null,
           response: JSON.stringify({ success: true, gateway, status, orderId })
         }
       });
