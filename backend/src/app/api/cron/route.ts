@@ -1,6 +1,5 @@
 ﻿import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/server/auth/config'
+import { getActiveSession } from '@/server/middleware/api-auth'
 import { unauthorized, safeErrorResponse } from '@/lib/api-response'
 import { prisma } from '@/server/db/client'
 import { nowWIB } from '@/lib/timezone'
@@ -49,7 +48,7 @@ function safeCompare(a: string, b: string): boolean {
 
 export async function GET(_request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getActiveSession()
     if (!session) return unauthorized()
 
     const history = await prisma.cronHistory.findMany({
@@ -83,7 +82,7 @@ export async function POST(request: NextRequest) {
 
     let _user = 'system'
     if (!hasCronSecret) {
-      const session = await getServerSession(authOptions)
+      const session = await getActiveSession()
       if (!session || (session as any).user?.role !== 'SUPER_ADMIN') {
         return unauthorized()
       }
