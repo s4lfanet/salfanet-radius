@@ -105,11 +105,14 @@ fn public_profile_blank() -> Map<String, Value> {
 }
 
 /// `findFirst` without an order: the first row the table gives.
+///
+/// `bankAccounts` is read as text: on MySQL 8 the column is a real `JSON` type, which sqlx will not decode as a
+/// string (MariaDB stores it as `LONGTEXT`, so the mistake only shows on MySQL).
 pub async fn public_info(pool: &MySqlPool) -> Result<Option<PublicInfo>, sqlx::Error> {
     let Some(row) = sqlx::query(
         "SELECT name, phone, email, address, logo, poweredBy, timezone, baseUrl, adminPhone,
                 footerAdmin, footerCustomer, footerTechnician, footerAgent, isolationMessage,
-                bankAccounts
+                CAST(bankAccounts AS CHAR) AS bankAccounts
          FROM companies LIMIT 1",
     )
     .fetch_optional(pool)
