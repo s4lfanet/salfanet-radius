@@ -16,7 +16,7 @@ const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/prof
   '/api/pppoe/users/online-status', '/api/notifications', '/api/manual-payments', '/api/admin/registrations',
   '/api/invoices/counts?userIds=cust_1,cust_2,nobody', '/api/admin/users/finance/permissions',
   '/api/dashboard/payment-activity', '/api/dashboard/new-customers?month=2026-01', '/api/dashboard/revenue-trend',
-  '/api/dashboard/stats', '/api/dashboard/analytics'];
+  '/api/dashboard/stats', '/api/dashboard/analytics', '/api/company/info'];
 // Query strings, compared as super admin and as a role-template user.
 const VARIANTS = [
   ...['type=revenue', 'type=users', 'type=hotspot', 'type=sessions', 'type=financial', 'type=bogus', 'type='].map((q) => `/api/dashboard/analytics?${q}`),
@@ -53,12 +53,10 @@ const VARIANTS = [
 const HEADERS = ['cache-control', 'access-control-allow-origin', 'access-control-allow-methods', 'access-control-allow-headers', 'access-control-allow-credentials'];
 const ACTORS = ['anonymous', 'super', 'finance', 'viewer', 'reader_customers', 'reader_hotspot', 'reader_routers', 'reader_vouchers'];
 
-const canonical = (text) => {
-  const sort = (v) => Array.isArray(v) ? v.map(sort)
-    : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sort(v[k])]))
-    : v;
-  return sort(JSON.parse(text, (_, value, context) => typeof value === 'number' ? `number:${context.source}` : value));
-};
+// Numbers are compared as written. Keys are NOT sorted: the order of keys is
+// part of the contract (a client may read an object by position, and the text
+// is what the user sees), so a different order is a difference.
+const canonical = (text) => JSON.parse(text, (_, value, context) => (typeof value === 'number' ? `number:${context.source}` : value));
 
 // "online" and "permissions" are used as sets; "timestamp" is the time of the call.
 const normalise = (url, body) => {

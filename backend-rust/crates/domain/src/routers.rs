@@ -28,13 +28,15 @@ pub struct RouterSummary {
 #[serde(rename_all = "camelCase")]
 #[sqlx(rename_all = "camelCase")]
 pub struct RouterRecord {
-    #[serde(flatten)]
-    #[sqlx(flatten)]
-    summary: RouterSummary,
+    id: String,
+    name: String,
+    nasname: String,
+    shortname: String,
     #[serde(rename = "type")]
     #[sqlx(rename = "type")]
     kind: String,
     auth_mode: String,
+    ip_address: String,
     username: Option<String>,
     password: Option<String>,
     port: i32,
@@ -48,6 +50,7 @@ pub struct RouterRecord {
     #[serde(serialize_with = "json::number_option")]
     longitude: Option<f64>,
     vpn_client_id: Option<String>,
+    is_active: bool,
     #[serde(serialize_with = "json::utc")]
     created_at: NaiveDateTime,
     #[serde(serialize_with = "json::utc")]

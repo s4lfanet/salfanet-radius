@@ -1,7 +1,7 @@
 //! PPPoE customer list and detail (`services/pppoe.service.ts`). Relations are
 //! loaded once per list, not once per row.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 
 use chrono::NaiveDateTime;
 use serde::Serialize;
@@ -610,13 +610,13 @@ pub async fn detail(pool: &MySqlPool, id: &str) -> Result<Option<Value>, sqlx::E
     let mut user = object(found)?;
     attach(&mut user, "profile", &profiles, found.profile_id.as_ref());
     attach(&mut user, "router", &routers, found.router_id.as_ref());
+    user.insert("area".to_owned(), json!(area));
     attach(
         &mut user,
         "installer",
         &installers,
         found.installer_id.as_ref(),
     );
-    user.insert("area".to_owned(), json!(area));
     user.insert("isOnline".to_owned(), is_online.into());
     Ok(Some(json!({ "user": user, "activeSession": session })))
 }
@@ -624,7 +624,7 @@ pub async fn detail(pool: &MySqlPool, id: &str) -> Result<Option<Value>, sqlx::E
 pub struct OnlineStatus {
     pub online: Vec<String>,
     /// Account status by username, stopped customers included.
-    pub statuses: BTreeMap<String, String>,
+    pub statuses: serde_json::Map<String, Value>,
 }
 
 /// For the given usernames, or everyone when the list is empty.
@@ -632,6 +632,7 @@ pub async fn online_status(
     pool: &MySqlPool,
     usernames: Vec<String>,
 ) -> Result<OnlineStatus, sqlx::Error> {
+    let usernames_given = !usernames.is_empty();
     let mut query =
         QueryBuilder::new("SELECT username, status, routerId FROM pppoe_users WHERE 1 = 1");
     if !usernames.is_empty() {
@@ -642,6 +643,13 @@ pub async fn online_status(
         }
         list.push_unseparated(")");
     }
+    // The legacy query has no order. Without a list the table is read in primary
+    // key order; with one, MySQL reads the username index, so rows come by name.
+    query.push(if usernames_given {
+        " ORDER BY username"
+    } else {
+        " ORDER BY id"
+    });
     let rows: Vec<(String, String, Option<String>)> =
         query.build_query_as().fetch_all(pool).await?;
 
@@ -661,9 +669,9 @@ pub async fn online_status(
     online.sort_unstable();
     Ok(OnlineStatus {
         online,
-        statuses: rows
-            .into_iter()
-            .map(|(username, status, _)| (username, status))
-            .collect(),
+        statuses: json::object_in_javascript_order(
+            rows.into_iter()
+                .map(|(username, status, _)| (username, status)),
+        ),
     })
 }

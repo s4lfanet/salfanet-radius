@@ -19,11 +19,11 @@ pub struct Area {
     created_at: NaiveDateTime,
     #[serde(serialize_with = "json::utc")]
     updated_at: NaiveDateTime,
-    user_count: i64,
     /// The legacy response also carries Prisma's `_count` object.
     #[sqlx(skip)]
     #[serde(rename = "_count")]
     count: UserCount,
+    user_count: i64,
 }
 
 #[derive(Serialize, Default)]

@@ -85,7 +85,7 @@ pub async fn areas(
     let areas = catalog::areas(&state.pool)
         .await
         .map_err(failed(INTERNAL))?;
-    Ok(Json(json!({ "count": areas.len(), "areas": areas })))
+    Ok(Json(json!({ "areas": areas, "count": areas.len() })))
 }
 
 pub async fn pppoe_profiles(
@@ -97,7 +97,7 @@ pub async fn pppoe_profiles(
         .await
         .map_err(failed(INTERNAL))?;
     Ok(Json(
-        json!({ "count": profiles.len(), "profiles": profiles }),
+        json!({ "profiles": profiles, "count": profiles.len() }),
     ))
 }
 
@@ -210,7 +210,6 @@ pub async fn invoices(
         "totalPages": paging.total_pages(total),
         "page": paging.page,
         "limit": paging.limit,
-        "stats": stats,
     });
     if by_installer {
         let summary = invoices::by_installer(&state.pool, &filter)
@@ -218,6 +217,7 @@ pub async fn invoices(
             .map_err(&failed)?;
         body["installerSummary"] = json!(summary);
     }
+    body["stats"] = json!(stats);
     Ok(Json(body))
 }
 
@@ -291,9 +291,9 @@ pub async fn customers(
     )
     .map_err(&failed)?;
     Ok(Json(json!({
-        "count": users.len(),
         "users": users,
         "summary": summary,
+        "count": users.len(),
         "total": total,
         "page": page,
         "limit": limit,

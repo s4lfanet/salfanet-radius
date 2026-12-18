@@ -1,7 +1,5 @@
 //! `GET /api/dashboard/analytics`: the chart data behind the dashboard.
 
-use std::collections::HashMap;
-
 use chrono::{DateTime, Datelike, Duration, NaiveDateTime, Timelike, Utc};
 use chrono_tz::Tz;
 use serde_json::{Value, json};
@@ -251,23 +249,27 @@ pub async fn analytics(pool: &MySqlPool, zone: Tz, requested: &str) -> Result<Va
     let local = now.with_timezone(&zone);
     let (year, month) = (local.year(), i64::from(local.month()) - 1);
 
-    let mut data: HashMap<&str, Value> = HashMap::new();
+    // Insertion order is the order in the response.
+    let mut data = serde_json::Map::new();
     if wants(requested, "revenue") {
-        data.insert("revenue", revenue(pool, year, month).await?);
+        data.insert("revenue".to_owned(), revenue(pool, year, month).await?);
     }
     if wants(requested, "users") {
-        data.insert("users", users(pool, year, month).await?);
+        data.insert("users".to_owned(), users(pool, year, month).await?);
     }
     if wants(requested, "hotspot") {
-        data.insert("hotspot", hotspot(pool, year, month).await?);
+        data.insert("hotspot".to_owned(), hotspot(pool, year, month).await?);
     }
     if wants(requested, "sessions") {
-        data.insert("sessions", sessions(pool, now, year, month).await?);
+        data.insert(
+            "sessions".to_owned(),
+            sessions(pool, now, year, month).await?,
+        );
     }
     if wants(requested, "financial") {
-        data.insert("financial", financial(pool, year, month).await?);
+        data.insert("financial".to_owned(), financial(pool, year, month).await?);
     }
-    Ok(json!(data))
+    Ok(Value::Object(data))
 }
 
 #[cfg(test)]
