@@ -1,0 +1,16 @@
+/target
+/compat/node_modules
+/compat/generated
+/compat/package-lock.json.bak
+
+# Test credentials and secrets must never be committed, wherever they are
+# written: the fixtures hold signing secrets and valid tokens.
+fixtures*.json
+*.env
+.env
+.env.*
+!.env.example
+/compat/.tmp-*
+*.pem
+*.key
+*.log

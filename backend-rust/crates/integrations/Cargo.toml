@@ -1,0 +1,21 @@
+[package]
+name = "salfanet-integrations"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+encoding_rs = "0.8.44"
+md-5 = "0.11.0"
+secrecy = "0.10.3"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["net", "io-util", "time", "sync", "rt", "process"] }
+tracing = "0.1.44"
+
+[dev-dependencies]
+secrecy = "0.10.3"
+tokio = { version = "1.54.1", features = ["rt", "macros", "test-util"] }

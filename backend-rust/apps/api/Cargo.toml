@@ -1,0 +1,30 @@
+[package]
+name = "salfanet-api"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+chrono-tz = "0.10.4"
+if-addrs = "0.15.0"
+metrics = "0.25.1"
+metrics-exporter-prometheus = "0.19.0"
+salfanet-auth = { version = "0.1.0", path = "../../crates/auth" }
+salfanet-domain = { version = "0.1.0", path = "../../crates/domain" }
+salfanet-platform = { version = "0.1.0", path = "../../crates/platform" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "mysql"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "signal", "net", "time"] }
+tower = "0.5.3"
+tower-http = { version = "0.7.1", features = ["trace", "timeout", "limit", "request-id", "catch-panic", "set-header"] }
+tracing = "0.1.44"
+url = "2.5.9"
+utoipa = "6.0.0"
