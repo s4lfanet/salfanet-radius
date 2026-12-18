@@ -9,6 +9,28 @@
 | 4/6 API tulis | IN PROGRESS: 6 endpoint (area, notifikasi, instalatur) |
 | 4–10 | NOT STARTED |
 
+## Tahap 0: cadangan dan CI
+
+**Dikerjakan**
+- `.github/workflows/rust.yml`: berjalan hanya bila `backend-rust/**` atau berkas itu sendiri berubah. Urutan: pasang toolchain yang dikunci di `rust-toolchain.toml`, cache cargo, `fmt --check`, `clippy --workspace --all-targets -D warnings`, `test --workspace`, `build --release --workspace`. Izin hanya `contents: read`; tidak memakai secret.
+- `backend-rust/.gitignore` diperketat: `fixtures*.json`, `*.env`, `.env.*` (kecuali `.env.example`), `compat/.tmp-*`, `*.pem`, `*.key`, `*.log`. Sebelumnya hanya `target/`, `compat/node_modules`, dan `compat/generated` yang diabaikan; berkas fixtures (berisi secret uji dan token) aman semata karena disimpan di luar repo.
+- Pemeriksaan isi repo: tidak ada `node_modules`, `target`, fixtures, atau `.env` yang terlacak. Yang terlacak dan cocok pola `.env` hanyalah empat `*.env.example` milik repo aslinya.
+
+**Hasil uji (lokal, lingkungan bersih tanpa `DATABASE_URL` atau fixtures, perintah sama dengan CI)**
+- `cargo fmt --check`: lulus. `clippy -D warnings`: lulus. `cargo test --workspace`: 22 lulus, 0 gagal, 8 dilewati (5 kompatibilitas autentikasi dan 3 router, semuanya `#[ignore]`). `build --release`: berhasil, biner 9,2 MB.
+- YAML workflow terbaca dan strukturnya diperiksa (pemicu, filter jalur, langkah, izin).
+
+**Belum diuji**
+- Workflow belum pernah berjalan di GitHub: belum ada push. Yang terbukti hanya perintahnya di Windows lokal. Linux (runner Ubuntu, glibc), kecocokan versi `rustup toolchain install` tanpa argumen di runner, dan perilaku cache belum terbukti.
+- `actions/checkout@v4` dan `Swatinem/rust-cache@v2` dikunci pada tag mayor, belum pada SHA commit.
+- Masih belum: MySQL asli (hanya MariaDB 10.11), beban, RouterOS 6.
+
+**Perbedaan yang diketahui**: tidak ada perubahan perilaku aplikasi pada tahap ini.
+
+**Rencana rollback**: `git revert` tiga commit tahap ini; workflow dan `.gitignore` tidak memengaruhi kode atau data.
+
+**Status push**: `remote.origin.pushurl` masih `PUSH-DIBLOKIR`. Dibuka hanya setelah ada izin eksplisit, dan hanya untuk branch `feature/rust-backend-migration`.
+
 ## Penulisan
 
 `POST/PUT/DELETE /api/pppoe/areas`, `PUT/DELETE /api/notifications`, `POST /api/pppoe/installers`. Murni database, tanpa MikroTik atau RADIUS.
