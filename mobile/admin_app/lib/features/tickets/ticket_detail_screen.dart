@@ -483,7 +483,7 @@ class _Composer extends StatelessWidget {
                   style: IconButton.styleFrom(
                     minimumSize: const Size(48, 48),
                     backgroundColor: internal ? warning : null,
-                    foregroundColor: internal ? Colors.white : null,
+                    foregroundColor: internal ? (warning.computeLuminance() > 0.4 ? const Color(0xFF1F1300) : Colors.white) : null,
                   ),
                   icon: sending ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.send_rounded),
                 ),
