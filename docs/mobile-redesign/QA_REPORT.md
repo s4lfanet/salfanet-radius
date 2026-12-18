@@ -2,7 +2,7 @@
 
 ## Sudah dijalankan (bukti: CI GitHub Actions, branch `claude/mobile-redesign-docs-motion`, run 50209783245)
 - Job `shared_ui` (analyze + test, termasuk golden dan kontras): **lulus**.
-- Job build lima APK: lihat status akhir di deskripsi PR; hasil dicatat di sana, bukan diklaim di sini.
+- Job build lima APK (admin, teknisi, kolektor, agen, pelanggan): **lulus** pada run yang sama (commit kode; commit dokumen setelahnya tidak mengubah kode).
 
 ## Tidak dijalankan
 - Tidak ada pengujian di perangkat nyata, profiling, TalkBack, maupun screenshot layar sungguhan. Tidak ada klaim performa.
