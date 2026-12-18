@@ -7,6 +7,7 @@
 // Needs mariadb-dump and mariadb; set MARIADB_BIN to their folder if they are
 // not in the default location. Creates a new database, deletes nothing.
 
+import './guard.mjs';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

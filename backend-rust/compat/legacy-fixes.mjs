@@ -4,6 +4,7 @@
 //
 //   DATABASE_URL=… COMPAT_FIXTURES=path.json node legacy-fixes.mjs
 
+import './guard.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { PrismaClient } from '@prisma/client';

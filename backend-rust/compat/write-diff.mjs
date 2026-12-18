@@ -4,6 +4,7 @@
 //
 //   DATABASE_URL=… COMPAT_FIXTURES=path.json node write-diff.mjs
 
+import './guard.mjs';
 import { readFileSync } from 'node:fs';
 import { PrismaClient } from '@prisma/client';
 
@@ -91,39 +92,76 @@ export async function scenario(name, steps) {
   }
 }
 
-// Rows of the given tables, ids and times removed, ids of this run named.
-export async function compareTables(tables) {
+// Largest gap between the same row's createdAt/updatedAt on the two sides. The
+// requests are sent one after the other, so a row made by both is a little
+// apart; an hour (a time zone slip) or a day is far outside this.
+const TIME_TOLERANCE_MS = 60_000;
+
+// Rows of the given tables, ids removed, ids of this run named. Besides the
+// content, three more things are compared:
+//   - createdAt / updatedAt of the same row are within the tolerance,
+//   - a row has been modified (updatedAt after createdAt) on both sides or neither,
+//   - the rows come in the same order when sorted by createdAt.
+export async function compareTables(tables, { tolerance = TIME_TOLERANCE_MS } = {}) {
   const dump = async (side) => {
     const rows = {};
     for (const table of tables) {
       const found = await sides[side].prisma.$queryRawUnsafe(`SELECT * FROM \`${table}\``);
-      rows[table] = found
-        .map((row) => {
-          const clean = {};
-          for (const [column, value] of Object.entries(row)) {
-            if (value instanceof Date) {
-              if (column !== 'createdAt' && column !== 'updatedAt') clean[column] = '<time>';
-              continue;
-            }
-            if (column === 'id') continue;
-            clean[column] = typeof value === 'bigint' ? Number(value) : value;
+      rows[table] = found.map((row) => {
+        const clean = {};
+        let createdAt = null;
+        let updatedAt = null;
+        for (const [column, value] of Object.entries(row)) {
+          if (value instanceof Date) {
+            if (column === 'createdAt') createdAt = value.getTime();
+            else if (column === 'updatedAt') updatedAt = value.getTime();
+            else clean[column] = '<time>';
+            continue;
           }
-          return JSON.stringify(normalise(clean, sides[side].saved));
-        })
-        .sort();
+          if (column === 'id') continue;
+          clean[column] = typeof value === 'bigint' ? Number(value) : value;
+        }
+        return { key: JSON.stringify(normalise(clean, sides[side].saved)), createdAt, updatedAt };
+      });
     }
     return rows;
   };
+  const byKey = (x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : (x.createdAt ?? 0) - (y.createdAt ?? 0));
+  const byCreated = (x, y) => (x.createdAt ?? 0) - (y.createdAt ?? 0) || (x.key < y.key ? -1 : x.key > y.key ? 1 : 0);
   const [a, b] = [await dump('legacy'), await dump('rust')];
   for (const table of tables) {
-    const [x, y] = [a[table], b[table]];
-    if (JSON.stringify(x) === JSON.stringify(y)) console.log(`ok   table ${table}: ${x.length} rows identical`);
-    else {
+    const before = failures;
+    const [x, y] = [[...a[table]].sort(byKey), [...b[table]].sort(byKey)];
+    const [kx, ky] = [x.map((r) => r.key), y.map((r) => r.key)];
+    if (JSON.stringify(kx) !== JSON.stringify(ky)) {
       const only = (from, other) => from.filter((r) => !other.includes(r));
-      fail(`table ${table}\n  only in legacy: ${JSON.stringify(only(x, y)).slice(0, 800)}\n  only in rust:   ${JSON.stringify(only(y, x)).slice(0, 800)}`);
+      fail(`table ${table}\n  only in legacy: ${JSON.stringify(only(kx, ky)).slice(0, 800)}\n  only in rust:   ${JSON.stringify(only(ky, kx)).slice(0, 800)}`);
+      continue;
     }
+    x.forEach((row, i) => {
+      const other = y[i];
+      for (const column of ['createdAt', 'updatedAt']) {
+        if (row[column] === null && other[column] === null) continue;
+        const gap = Math.abs(row[column] - other[column]);
+        if (gap > tolerance) fail(`table ${table} ${column} of ${row.key.slice(0, 120)} differs by ${Math.round(gap / 1000)} s between the sides`);
+      }
+      if (row.updatedAt !== null && other.updatedAt !== null) {
+        const [m1, m2] = [row.updatedAt > row.createdAt, other.updatedAt > other.createdAt];
+        if (m1 !== m2) fail(`table ${table} ${row.key.slice(0, 120)}: modified on ${m1 ? 'legacy' : 'rust'} only`);
+      }
+    });
+    const [ox, oy] = [[...a[table]].sort(byCreated).map((r) => r.key), [...b[table]].sort(byCreated).map((r) => r.key)];
+    const at = ox.findIndex((key, i) => key !== oy[i]);
+    if (at >= 0) fail(`table ${table} order by createdAt differs at row ${at}\n  legacy: ${ox[at].slice(0, 300)}\n  rust:   ${oy[at].slice(0, 300)}`);
+    if (failures === before) console.log(`ok   table ${table}: ${x.length} rows identical, same order, times within ${tolerance / 1000} s`);
   }
 }
+
+// For the negative control: change the Rust copy directly, and take back the
+// differences that were provoked on purpose.
+export const tamper = (sql) => sides.rust.prisma.$executeRawUnsafe(sql);
+export const failureCount = () => failures;
+export const forgive = (count) => { failures -= count; };
 
 // Created and updated rows must carry UTC times, like the legacy ones.
 export async function checkRowTimes(table) {

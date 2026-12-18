@@ -7,6 +7,7 @@
 // Every run creates a new database (salfanet_compat_<time>) on that server and
 // never resets or deletes an existing one. Drop old ones by hand when wanted.
 
+import './guard.mjs';
 import { execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
