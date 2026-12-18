@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.23 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.24 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1129,6 +1129,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 18 Des 2026 (1)
+
+- Semua APK (admin, teknisi, kolektor, agen, pelanggan) naik ke 2.0.24: layar pembuka (splash) kini mengikuti pengaturan "hapus animasi" di HP. Bila animasi dimatikan, logo dan teks langsung tampil tanpa gerakan.
+- APK admin: tombol kirim catatan internal di tiket kini terbaca jelas di mode gelap (ikon sebelumnya putih di atas kuning).
+- Dokumentasi redesain APK dirangkum di `docs/mobile-redesign/` (audit terukur, status fase, sisa pekerjaan).
+
 ### 16 Des 2026 (1)
 
 - Hotspot voucher (web): filter kini saling menyesuaikan. Memilih Agen A membuat dropdown Batch, Profil, dan Router hanya berisi data milik Agen A, dan sebaliknya (memilih Batch atau Router menyaring dropdown lain). Sebelumnya semua dropdown menampilkan seluruh data. Bila pilihan filter tidak lagi cocok setelah data berubah, filter itu kembali ke "Semua".
@@ -1148,13 +1154,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Webhook menerima payment_session.completed dan payment_session.expired, diverifikasi dengan x-callback-token. Invoice lama yang sudah terbit tetap diproses.
 - Perlu sekali di Dashboard Xendit (bukan di VPS): Settings, Webhooks, isi URL /api/payment/webhook untuk notifikasi Payment Session (Completed dan Expired). Detail di docs/PAYMENT-GATEWAY-AUDIT.md.
 - Berlaku otomatis lewat update web; tidak ada perubahan APK.
-
-### 15 Des 2026 (2)
-
-- Audit payment gateway: Midtrans, Xendit, Duitku, Tripay, dan QRIS Mandiri dicek terhadap dokumentasi resmi (hasil di docs/PAYMENT-GATEWAY-AUDIT.md). Temuan: Xendit menandai Invoice API sebagai legacy (masih berfungsi, tanpa tanggal penghentian), selebihnya tidak ada perubahan yang memaksa.
-- Keamanan webhook: Duitku dan Tripay kini ditolak di produksi bila kunci verifikasinya belum diisi, sama seperti Midtrans dan Xendit. Respons error webhook tidak lagi memuat detail galat internal.
-- Duitku: alamat cek status transaksi diperbaiki, dan jam pada daftar metode pembayaran memakai WIB sehingga tidak bergantung zona waktu server.
-- Berlaku otomatis lewat update web; tidak ada perubahan APK dan tidak ada langkah manual di VPS. Gateway yang sudah dikonfigurasi lengkap tidak terpengaruh.
 
 <!-- AUTO-CHANGELOG:END -->
 
