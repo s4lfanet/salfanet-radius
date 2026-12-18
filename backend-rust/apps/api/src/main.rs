@@ -2,7 +2,7 @@ use std::{net::SocketAddr, sync::Arc};
 
 use anyhow::Context;
 use metrics_exporter_prometheus::PrometheusBuilder;
-use salfanet_api::{AppState, rate_limit::RateLimiter, router};
+use salfanet_api::{AppState, cache::Invalidator, rate_limit::RateLimiter, router};
 use salfanet_auth::Authenticator;
 use salfanet_platform::{config::Config, db, telemetry};
 use tokio::net::TcpListener;
@@ -30,6 +30,7 @@ async fn main() -> anyhow::Result<()> {
             None => chrono_tz::Asia::Jakarta,
         },
         limiter: RateLimiter::default(),
+        cache: Invalidator::new(config.redis_host, config.redis_port),
     }));
     let listener = TcpListener::bind(config.bind)
         .await

@@ -7,6 +7,8 @@ use std::net::SocketAddr;
 use secrecy::SecretString;
 
 const DEFAULT_BIND: &str = "127.0.0.1:3002";
+const DEFAULT_REDIS_HOST: &str = "127.0.0.1";
+const DEFAULT_REDIS_PORT: u16 = 6379;
 const MIN_AGENT_SECRET_LEN: usize = 32;
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
@@ -29,6 +31,10 @@ pub struct Config {
     pub radius_server_ip: Option<String>,
     /// Used until the company record names a timezone.
     pub timezone: Option<String>,
+    /// Where the legacy cache lives. Only `REDIS_HOST` and `REDIS_PORT` count: the legacy code never reads
+    /// `REDIS_URL` (ADR 021), and this follows it so both talk to the same Redis.
+    pub redis_host: String,
+    pub redis_port: u16,
 }
 
 #[derive(Debug)]
@@ -67,6 +73,13 @@ impl Config {
             });
         }
 
+        let redis_port = match get("REDIS_PORT") {
+            None => DEFAULT_REDIS_PORT,
+            Some(text) => text.parse().map_err(|_| ConfigError::Invalid {
+                name: "REDIS_PORT",
+                reason: "expected a port number",
+            })?,
+        };
         let nextauth = require("NEXTAUTH_SECRET")?;
         let portal = get("JWT_SECRET").unwrap_or_else(|| nextauth.clone());
         let agent = get("AGENT_JWT_SECRET").unwrap_or_else(|| nextauth.clone());
@@ -80,6 +93,8 @@ impl Config {
         Ok(Self {
             radius_server_ip: get("RADIUS_SERVER_IP").or_else(|| get("VPS_IP")),
             timezone: get("NEXT_PUBLIC_TIMEZONE"),
+            redis_host: get("REDIS_HOST").unwrap_or_else(|| DEFAULT_REDIS_HOST.to_owned()),
+            redis_port,
             bind,
             database_url: require("DATABASE_URL")?.into(),
             auth: AuthSecrets {
@@ -128,6 +143,22 @@ mod tests {
             load(&[("NEXTAUTH_SECRET", "")]).err(),
             Some(ConfigError::Missing("NEXTAUTH_SECRET"))
         );
+    }
+
+    #[test]
+    fn redis_follows_the_legacy_variables_and_ignores_redis_url() -> Result<(), ConfigError> {
+        let defaults = load(&[("REDIS_URL", "redis://elsewhere:7000")])?;
+        assert_eq!(
+            (defaults.redis_host.as_str(), defaults.redis_port),
+            ("127.0.0.1", 6379)
+        );
+        let set = load(&[("REDIS_HOST", "cache.internal"), ("REDIS_PORT", "6390")])?;
+        assert_eq!(
+            (set.redis_host.as_str(), set.redis_port),
+            ("cache.internal", 6390)
+        );
+        assert!(load(&[("REDIS_PORT", "abc")]).is_err());
+        Ok(())
     }
 
     #[test]

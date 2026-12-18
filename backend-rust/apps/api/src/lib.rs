@@ -5,6 +5,7 @@ mod activity;
 mod admin;
 mod areas;
 mod body;
+pub mod cache;
 mod error;
 mod installers;
 mod internal;
@@ -46,6 +47,8 @@ pub struct AppState {
     pub radius_server_ip: Option<String>,
     pub fallback_timezone: Tz,
     pub limiter: rate_limit::RateLimiter,
+    /// Deletes the legacy Redis cache keys that Rust writes make stale (ADR 020).
+    pub cache: cache::Invalidator,
 }
 
 /// Headers `backend/next.config.ts` puts on every `/api` response.
