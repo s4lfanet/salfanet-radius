@@ -19,6 +19,7 @@ use crate::{
     AppState,
     admin::{actor, failed, require_admin},
     body::{Body, text},
+    cache::AREAS_KEY,
     error::ApiError,
     query::Params,
 };
@@ -95,6 +96,8 @@ pub async fn create(
         },
     )
     .await;
+    // Legacy deletes the cached list after the write and the log entry (ADR 020).
+    state.cache.delete(AREAS_KEY).await;
     Ok(Json(json!({ "area": area, "success": true })))
 }
 
@@ -157,6 +160,7 @@ pub async fn update(
         },
     )
     .await;
+    state.cache.delete(AREAS_KEY).await;
     Ok(Json(json!({ "area": area, "success": true })))
 }
 
@@ -202,6 +206,7 @@ pub async fn delete(
         },
     )
     .await;
+    state.cache.delete(AREAS_KEY).await;
     Ok(Json(
         json!({ "success": true, "message": "Area berhasil dihapus" }),
     ))
