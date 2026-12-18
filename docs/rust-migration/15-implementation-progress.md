@@ -46,7 +46,7 @@
 - Unit test Rust: 29 lulus, 0 gagal, 8 dilewati (butuh database/router); enam di antaranya untuk pembatas, satu untuk urutan kunci JavaScript. fmt dan clippy bersih; build release 9,8 MB.
 
 **Perbedaan yang diketahui**
-- Galat database pada `company/info` menjawab 500 `{success:false,error:"Internal server error"}`; kode lama membocorkan pesan Prisma. Disengaja (pesan DB tidak boleh sampai ke klien); tidak diuji.
+- Galat database pada `company/info` menjawab 500 `{success:false,error:"Internal server error"}`; kode lama membocorkan pesan Prisma. Disengaja di sisi Rust; sudah dibandingkan (lihat tabel di bawah).
 - Header `Cache-Control`: kode lama meminta `public, max-age=300`, tetapi `next.config.ts` menimpanya dengan `no-store`; teramati pada backend lama, dan Rust menjawab sama. Kalau suatu hari konfigurasi itu diubah, endpoint ini harus ikut.
 - Pembatas **tidak dibagi** dengan Node: sementara keduanya melayani, tiap proses menghitung sendiri (klien bisa mencapai sampai dua kali batas). Pembatas berbasis Redis (yang dipakai kode lama bila Redis ada) **belum dibuat dan tidak diuji**: tidak ada Redis di mesin ini.
 - Bila Redis ada di produksi, perilaku kode lama berbeda sedikit: kunci kedaluwarsa oleh Redis, bukan oleh jam proses.
@@ -54,9 +54,27 @@
 
 **Tidak dikerjakan sesuai instruksi**: `freeradius/status` dan `system/info` (perlu server Linux); paket PPPoE/hotspot (menunggu staging dengan FreeRADIUS asli).
 
-**Belum teruji**: Linux, MySQL asli, beban, RouterOS 6, Redis, jendela yang berakhir dan mulai lagi pada 60 detik (hanya unit test), galat 404 `Company not found` dan 500 pada endpoint (tidak ada kasus di data uji; kodenya sederhana tetapi belum dibandingkan).
+**Perbandingan `company/info` yang tadinya belum ada** (`compat/company-info-diff.mjs`, 18 Des 2026, lokal, MariaDB 10.11.20, dua salinan database identik berisi data uji; badan respons dibandingkan sebagai teks, jadi urutan kunci ikut; status dan 6 header juga):
 
-**Rollback**: `git revert` commit tahap ini. Rute `/api/company/info` tidak dialihkan ke Rust oleh Nginx; di demo lokal tetap ke Node kecuali `RUST=on`.
+| Kasus | Hasil |
+|---|---|
+| 200, perusahaan terisi (609 byte) | identik |
+| 404, tabel `companies` dikosongkan di kedua sisi (sebelumnya diperiksa 200 berisi) | identik (45 byte) |
+| 500, tabel diganti nama sehingga query gagal | status sama (500); **pesan beda** |
+| 500, MariaDB dimatikan | status sama (500); **pesan beda** (legacy butuh 12 detik untuk dua panggilan) |
+| Jendela 60 detik: permintaan ke-500, ke-501, ke-502 pada detik 55, pertama setelah detik 61,5, ke-500 dan ke-501 jendela baru | identik; 1003 status berurutan sama (1000 x 200, 3 x 429) |
+
+Perbedaan yang tercatat apa adanya: pada galat database, kode lama menjawab pesan Prisma (`Invalid \`prisma.company.findFirst()\` invocation ... The table \`companies\` does not exist` atau `Can't reach database server at \`127.0.0.1:3307\``), yang membocorkan nama tabel serta host dan port database ke klien publik; Rust menjawab `Internal server error`. Itu disengaja di sisi Rust, tetapi **merupakan perubahan kontrak** pada jalur galat sampai Anda memutuskan. Kasus 500 tidak diukur latensinya per sisi. Negative control: pembanding menangkap kunci dengan urutan lain, `success` dipindah ke akhir, satu nilai berubah, status lain, nama perusahaan berubah hanya di salinan Rust, dan urutan status yang bergeser satu.
+
+**Rate limit di memori bisa dua kali lipat.** Selama Node dan Rust sama-sama melayani rute yang sama, tiap proses menghitung sendiri, sehingga satu klien dapat mencapai sampai dua kali batas (hingga 1000 per menit untuk `company/info`). Pembatas bersama (Redis) belum dibuat; selesaikan sebelum cutover rute publik. Rute ini belum dialihkan Nginx, jadi dalam praktik hanya satu proses yang melayaninya.
+
+**Tes compat R-02 butuh PR #276.** Bagian pembayaran dari `compat/legacy-fixes.mjs` akan gagal pada backend Node di `master` sampai draft PR #276 digabung; R-02 tidak ada di branch ini.
+
+**Angka tes** (Windows, Rust 1.100.1, tanpa database/secret, perintah CI): fmt lulus; clippy `-D warnings` bersih; 29 tes lulus, 0 gagal, 8 dilewati (5 database, 3 router CHR); build release berhasil. Pada basis lama yang sama (tanpa Tahap 2) angkanya 22 lulus dan 8 dilewati.
+
+**Belum teruji**: Linux asli (dua uji ini dijalankan di Windows), MySQL asli (hanya MariaDB 10.11.20), beban, RouterOS 6, Redis, workflow CI untuk commit Tahap 2 di branch ini (baru setelah push), latensi galat 500.
+
+**Rollback**: `git revert` tiga commit Tahap 2 (`f736cfa1`, `31b11752`, `b61353bc` di branch `feature/rust-tahap-2`); tidak menyentuh data, Nginx, atau kode Node. Rute `/api/company/info` tidak dialihkan Nginx ke Rust; di demo lokal tetap ke Node kecuali `RUST=on`. Cadangan lokal sebelum rebase: branch `backup-sebelum-merge` (tidak di-push).
 
 ## Penulisan
 
