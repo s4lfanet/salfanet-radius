@@ -83,3 +83,15 @@ pub async fn promo_banners(State(state): State<Arc<AppState>>) -> Response {
         }
     }
 }
+
+/// `GET /api/public/company`: never fails; a read that fails answers 200 with
+/// blank fields, as the legacy route does.
+pub async fn public_company(State(state): State<Arc<AppState>>) -> Response {
+    let company = company::public_profile(&state.pool)
+        .await
+        .unwrap_or_else(|error| {
+            tracing::error!(error = ?error, "public company failed");
+            company::public_profile_unavailable()
+        });
+    Json(json!({ "success": true, "company": company })).into_response()
+}

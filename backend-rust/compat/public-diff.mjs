@@ -168,7 +168,56 @@ const banners = async () => {
   await check('banners: 200 again once the table is back', path, { expect: (b) => b.banners.length === 8 || 'wrong count' });
 };
 
-const all = { areas, banners };
+// ── GET /api/public/company ─────────────────────────────────────────────────
+const company = async () => {
+  note('== GET /api/public/company');
+  const path = '/api/public/company';
+  await sql('CREATE TABLE companies_saved AS SELECT * FROM companies');
+  const saved = await Promise.all(Object.values(sides).map((p) => p.$queryRawUnsafe('SELECT COUNT(*) AS n FROM companies_saved')));
+  if (saved.some((r) => Number(r[0].n) < 1)) throw new Error('no company row to start from');
+  const restore = async () => {
+    await sql('DELETE FROM companies');
+    await sql('INSERT INTO companies SELECT * FROM companies_saved');
+  };
+  try {
+    await check('company: 200, every field set (footerTechnician is "" and footerAgent NULL in the data)', path, {
+      expect: (b) => (b.company.name && b.company.logo && b.company.footerTechnician === null && b.company.footerAgent === null && 'speedtestUrl' in b.company && Object.keys(b.company).join() === 'name,logo,phone,poweredBy,footerAdmin,footerCustomer,footerTechnician,footerAgent,footerCollector,timezone,speedtestUrl') || `got ${JSON.stringify(b).slice(0, 200)}`,
+    });
+    await selfTest(path);
+    await control('a field changed only in the Rust copy', path,
+      () => rustOnly("UPDATE companies SET phone = '1'"),
+      () => sides.rust.$executeRawUnsafe('UPDATE companies SET phone = (SELECT phone FROM companies_saved LIMIT 1)'));
+
+    // The legacy `x || fallback`: an empty string is as good as missing.
+    await sql("UPDATE companies SET name = '', logo = '', phone = '', poweredBy = '', footerAdmin = '', footerCustomer = '', footerTechnician = '', footerAgent = '', footerCollector = '', timezone = '', speedtestUrl = ''");
+    await check('company: empty strings become null or the fallback (JavaScript ||)', path, {
+      expect: (b) => (b.company.name === '' && b.company.poweredBy === '' && b.company.logo === null && b.company.phone === null && b.company.footerAdmin === null && b.company.footerCollector === null && b.company.speedtestUrl === null && b.company.timezone === 'Asia/Jakarta') || `got ${JSON.stringify(b.company)}`,
+    });
+    // Whitespace is not empty; NULL is.
+    await sql("UPDATE companies SET name = ' ', logo = ' ', phone = '0', poweredBy = NULL, footerAdmin = '\\n', footerCustomer = '0', timezone = NULL, speedtestUrl = ' https://speed.example '");
+    await check('company: whitespace stays, NULL takes the fallback', path, {
+      expect: (b) => (b.company.name === ' ' && b.company.logo === ' ' && b.company.poweredBy === '' && b.company.timezone === 'Asia/Jakarta' && b.company.footerAdmin === '\n' && b.company.footerCustomer === '0') || `got ${JSON.stringify(b.company)}`,
+    });
+    await restore();
+
+    // No row at all: still 200, still with speedtestUrl.
+    await sql('DELETE FROM companies');
+    await check('company: 200 with every default when there is no company row', path, {
+      expect: (b) => (b.company.name === '' && b.company.timezone === 'Asia/Jakarta' && 'speedtestUrl' in b.company && b.company.speedtestUrl === null) || `got ${JSON.stringify(b.company)}`,
+    });
+    await restore();
+
+    // The read fails: 200 as well, but the object has no speedtestUrl.
+    await rename('companies', () => check('company: 200 with blanks and NO speedtestUrl key when the read fails', path, {
+      expect: (b) => (b.success === true && !('speedtestUrl' in b.company) && Object.keys(b.company).length === 10 && b.company.timezone === 'Asia/Jakarta') || `got ${JSON.stringify(b).slice(0, 220)}`,
+    }));
+    await check('company: 200 again once the table is back', path, { expect: (b) => ('speedtestUrl' in b.company && b.company.name !== '') || 'company not back' });
+  } finally {
+    await sql('DROP TABLE IF EXISTS companies_saved');
+  }
+};
+
+const all = { areas, banners, company };
 for (const [name, run] of Object.entries(all)) {
   if (only && only !== name) continue;
   await run();
