@@ -2,6 +2,17 @@
 
 Dibuat 18 Des 2026 di atas `master` ce0e5579. **Tidak ada implementasi sebelum Tian memilih opsi pembatas dan daftar endpoint.**
 
+## Keputusan pemilik (Tian, 18 Des 2026)
+
+1. **Pembatas laju: opsi C.** Tetap di memori, tanpa kode baru. **Aturan cutover (ADR 019): satu path + method hanya dilayani SATU backend pada satu waktu, tanpa pembelahan persen.** Opsi A (Redis) dan B (`limit_req` Nginx) tidak dikerjakan sekarang.
+2. **Disetujui, dikerjakan berurutan, satu commit per endpoint:** `GET /api/public/areas`, `GET /api/public/promo-banners`, `GET /api/public/company`.
+3. **`GET /api/public/stats` DITUNDA.** Alasan: salah satu hitungannya membaca tabel voucher hotspot (`hotspotVoucher`, `status = 'ACTIVE'`), yaitu domain hotspot yang tidak boleh disentuh tanpa persetujuan terpisah. Tidak dikerjakan di tahap ini.
+4. Aturan khusus: `public/company` menyalin perilaku lama apa adanya (string kosong menjadi null lewat `||`; jawaban 200 berisian kosong tanpa kunci `speedtestUrl` saat galat); `public/promo-banners` menyalin urutan `order` lalu `createdAt` desc tanpa penentu seri; `public/areas` paritas penuh tanpa pengecualian ADR 018 (galat lama tidak membocorkan pesan database). Fitur flag default OFF: Nginx tidak diubah dan tidak ada trafik ke Rust; di demo lokal proxy tetap ke Node kecuali `RUST=on`.
+
+## Hasil implementasi
+
+Lihat bagian "Tahap 3A" di `15-implementation-progress.md`. Analisis di bawah ini dipertahankan sebagai riwayat keputusan.
+
 ## A. Pembatas laju bersama
 
 ### Fakta yang diperiksa di repo

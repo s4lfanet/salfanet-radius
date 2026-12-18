@@ -16,3 +16,9 @@ Verifikasi rebase (Linux, Rust 1.97 dari sandbox, bukan 1.100.1 yang dikunci rep
 - Peringatan tetap berlaku: rate limit di memori bisa dua kali lipat saat Node dan Rust sama-sama melayani; tes compat R-02 butuh PR #276.
 - Verifikasi Windows (Rust 1.100.1): fmt, clippy bersih; 29 lulus, 0 gagal, 8 dilewati; build release berhasil. Rollback: `git revert` tiga commit di atas.
 - **Pesan galat 500 `company/info`: disetujui pemilik, disengaja** (ADR 018 di dokumen 17). Rust memakai `Internal server error`; backend lama membocorkan pesan Prisma. Catatan sebelumnya tentang perbedaan ini tetap berlaku sebagai riwayat.
+
+## Pembaruan: Tahap 3A (18 Des 2026)
+
+- Branch `feature/rust-tahap-3a` dari `origin/master` ce0e5579. Keputusan pemilik: pembatas laju opsi C (ADR 019, satu path satu backend), tiga endpoint publik disetujui, `public/stats` ditunda (tabel voucher hotspot). Rincian dan hasil di dokumen 15 dan 19.
+- Rate limit di memori masih bisa dua kali lipat bila satu path dilayani Node dan Rust sekaligus; ADR 019 melarangnya sebagai syarat cutover. Tes compat R-02 masih butuh PR #276.
+- Rollback: `git revert` tiga commit endpoint dan satu commit dokumen.
