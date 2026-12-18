@@ -125,7 +125,50 @@ const areas = async () => {
   await check('areas: 200 again once the table is back', path, { expect: (b) => b.areas.length >= 7 || 'no areas' });
 };
 
-const all = { areas };
+// ── GET /api/public/promo-banners ───────────────────────────────────────────
+const banners = async () => {
+  note('== GET /api/public/promo-banners');
+  const path = '/api/public/promo-banners';
+  const rows = [
+    // id, order, createdAt, active, linkUrl, title
+    ['b1', 2, '2026-03-01 10:00:00.000', 1, "'https://x.example/a'", "'Dua'"],
+    ['b2', 1, '2026-03-02 10:00:00.000', 1, 'NULL', 'NULL'],
+    ['b3', 1, '2026-03-05 10:00:00.000', 1, "'/promo?x=1&y=2'", "'Promo “akhir” ✓ 🙂'"],
+    ['b4', 1, '2026-03-05 10:00:00.000', 1, 'NULL', "'Kembar 1'"],   // ties with b3 on order and createdAt
+    ['b5', 1, '2026-03-05 10:00:00.000', 1, 'NULL', "'Kembar 2'"],   // and with b4
+    ['b6', 0, '2026-02-01 10:00:00.000', 1, 'NULL', "''"],
+    ['b7', 0, '2026-02-01 10:00:00.000', 0, "'/hidden'", "'Nonaktif'"],
+    ['b8', -3, '2026-01-01 10:00:00.000', 1, "''", "'Negatif'"],
+    ['b9', 2, '2026-03-01 10:00:00.000', 1, 'NULL', "'Sama dengan Dua'"], // ties with b1
+  ];
+  for (const [id, order, at, active, link, title] of rows) {
+    await sql(`INSERT INTO promo_banners (id, imageUrl, linkUrl, title, \`order\`, isActive, createdAt, updatedAt)
+               VALUES ('${id}', '/uploads/banners/${id}.png', ${link}, ${title}, ${order}, ${active}, '${at}', '${at}')`);
+  }
+  await check('banners: 200 with ties on order and createdAt', path, {
+    expect: (b) => {
+      const ids = b.banners.map((x) => x.id);
+      return (ids.length === 8 && !ids.includes('b7') && Object.keys(b).join() === 'success,banners' && Object.keys(b.banners[0]).join() === 'id,imageUrl,linkUrl,title') || `got ${ids.join()}`;
+    },
+  });
+  await selfTest(path);
+  await control('a banner changed only in the Rust copy', path,
+    () => rustOnly("UPDATE promo_banners SET title = 'Dua!' WHERE id = 'b1'"),
+    () => rustOnly("UPDATE promo_banners SET title = 'Dua' WHERE id = 'b1'"));
+  await control('banners swapped in order only in the Rust copy', path,
+    () => rustOnly("UPDATE promo_banners SET `order` = 5 WHERE id = 'b8'"),
+    () => rustOnly("UPDATE promo_banners SET `order` = -3 WHERE id = 'b8'"));
+  await sql('UPDATE promo_banners SET isActive = 0');
+  await check('banners: 200 with nothing active', path, { expect: (b) => (Array.isArray(b.banners) && b.banners.length === 0) || 'not an empty list' });
+  await sql("UPDATE promo_banners SET isActive = 1 WHERE id <> 'b7'");
+  await rename('promo_banners', () => check('banners: 500 when the read fails', path, {
+    status: 500,
+    expect: (b) => (JSON.stringify(b) === '{"success":false,"error":"Failed to load promo banners"}') || `got ${JSON.stringify(b)}`,
+  }));
+  await check('banners: 200 again once the table is back', path, { expect: (b) => b.banners.length === 8 || 'wrong count' });
+};
+
+const all = { areas, banners };
 for (const [name, run] of Object.entries(all)) {
   if (only && only !== name) continue;
   await run();

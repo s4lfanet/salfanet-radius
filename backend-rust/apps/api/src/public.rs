@@ -8,7 +8,7 @@ use axum::{
     http::{HeaderMap, StatusCode, Uri},
     response::{IntoResponse, Response},
 };
-use salfanet_domain::{catalog, company};
+use salfanet_domain::{banners, catalog, company};
 use serde_json::json;
 
 use crate::{
@@ -63,6 +63,21 @@ pub async fn areas(State(state): State<Arc<AppState>>) -> Response {
             (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 Json(json!({ "success": false, "areas": [] })),
+            )
+                .into_response()
+        }
+    }
+}
+
+/// `GET /api/public/promo-banners`
+pub async fn promo_banners(State(state): State<Arc<AppState>>) -> Response {
+    match banners::active(&state.pool).await {
+        Ok(banners) => Json(json!({ "success": true, "banners": banners })).into_response(),
+        Err(error) => {
+            tracing::error!(error = ?error, "promo banners failed");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({ "success": false, "error": "Failed to load promo banners" })),
             )
                 .into_response()
         }

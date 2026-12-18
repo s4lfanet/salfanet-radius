@@ -114,7 +114,8 @@ fn api_routes() -> Router<Arc<AppState>> {
         // the proxy must not forward them here.
         .route("/api/pppoe/users/{id}", get(admin::customer))
         .route("/api/company/info", get(public::company_info))
-        .route("/api/public/areas", get(public::areas));
+        .route("/api/public/areas", get(public::areas))
+        .route("/api/public/promo-banners", get(public::promo_banners));
     for (name, value) in API_HEADERS {
         routes = routes.route_layer(SetResponseHeaderLayer::overriding(
             name,
