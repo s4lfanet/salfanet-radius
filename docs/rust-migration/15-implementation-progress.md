@@ -37,7 +37,22 @@
 
 Cara menguji berbeda dari pembacaan: dua salinan database yang identik (`compat/clone.mjs`), backend lama menulis ke A dan Rust ke B, lalu respons dan isi tabel dibandingkan (`compat/write-diff.mjs`, skenario di `writes-*.mjs`). Pembanding diuji dengan menambah satu baris hanya di B, dan menangkapnya. Backend lama menulis katalog permission pada permintaan pertamanya, jadi `compat/prime.mjs` menyalinnya ke B.
 
-Hasil: 84 pemeriksaan (respons, tabel `pppoe_areas`, `notifications`, `installers`, `activity_logs`) tanpa perbedaan; pembacaan pada pasangan database yang sama, 466 permintaan, tanpa perbedaan.
+**Angka yang benar** (menggantikan "84 pemeriksaan" yang sebelumnya ditulis tanpa rincian). Angka itu bukan 84 permintaan, dan bukan 84 endpoint; yang ada hanya 6 endpoint tulis.
+| Skenario | Permintaan HTTP (dikirim ke Node dan ke Rust) | Pemeriksaan tabel | Pemeriksaan waktu UTC | Total |
+|---|---|---|---|---|
+| `writes-areas.mjs` (area) | 34 | 2 | 4 | 40 |
+| `writes-notices.mjs` (notifikasi, instalatur) | 37 | 3 | 4 | 44 |
+| Jumlah | 71 | 5 | 8 | 84 |
+Setiap permintaan dikirim dua kali (satu ke tiap backend), jadi 142 panggilan HTTP. Satu "ok" berarti respons (status, header, JSON) sama. Pembacaan memakai pasangan lain: 466 permintaan, tanpa perbedaan. Semua ini **tanpa data produksi dan tanpa MySQL asli**: MariaDB 10.11.20 lokal, data sintetis kecil (area: 5 baris, installers: 11, activity_logs: 13–20).
+
+**Pembanding tabel diperkuat** (`write-diff.mjs`). Selain isi baris (id dibuang, id hasil run dinamai), kini diperiksa juga: (1) `createdAt` dan `updatedAt` baris yang sama selisihnya paling lama 60 detik antar sisi (permintaan dikirim berurutan, jadi tidak mungkin persis sama; selisih satu jam atau satu hari, yaitu salah zona waktu, tertangkap); (2) status "pernah diubah" (updatedAt setelah createdAt) sama di kedua sisi; (3) urutan baris menurut `createdAt` sama. Negative control otomatis (`writes-negative.mjs`), dijalankan pada pasangan setelah `writes-areas.mjs`: pasangan bersih lulus; lalu satu per satu salinan Rust diubah dengan sengaja, dan **setiap perubahan tertangkap**, lalu dikembalikan dan pasangan lulus lagi: updatedAt bergeser satu jam (2 perbedaan dilaporkan), dua baris terbaru bertukar urutan (2), satu kolom berubah (1), satu baris ekstra hanya di Rust (1). Perbedaan yang disengaja itu tidak dihitung sebagai kegagalan; skrip gagal bila ada kontrol yang tidak menangkap.
+
+**Hanya database lokal.** Kode penulisan Rust (`areas`, `notifications`, `installers`, `audit`) hanya menjalankan `INSERT/UPDATE/DELETE` lewat pool ke `DATABASE_URL`; tidak ada panggilan HTTP, MikroTik, RADIUS, berkas, atau proses di jalur ini (diperiksa dengan grep). Pada saat uji, koneksi jaringan proses Rust dan Node hanya ke `127.0.0.1:3307` (diperiksa dengan `Get-NetTCPConnection`). Perkakas `compat/` kini menolak berjalan bila `DATABASE_URL` bukan loopback (`compat/guard.mjs`, diuji dengan host palsu). API Rust sendiri hanya mau mendengarkan di loopback, tetapi **tidak** memeriksa host database: pada produksi memang akan memakai database jaringan, dan itu bukan bagian dari pengujian ini.
+
+**Proxy demo**: bawaannya kini semua ke Node. `RUST=on` mengalihkan 19 pembacaan ke Rust; penulisan baru ikut bila `RUST_WRITES=on` juga diset. Nginx tidak pernah diubah.
+
+**Belum teruji / perbedaan / rollback**: Linux, MySQL asli (bukan MariaDB), beban, dan RouterOS 6 belum diuji; tidak ada perbedaan perilaku yang diketahui pada keenam endpoint tulis. Paket (profile) PPPoE/hotspot **belum dikerjakan**, menunggu persetujuan terpisah karena menyentuh tabel RADIUS dan MikroTik. Perutean tulis di Nginx tetap di Node. Rollback: `git revert` commit tahap ini (hanya perkakas uji dan dokumen; kode API tidak berubah).
+
 
 Yang ditiru dari kode lama, termasuk yang janggal:
 - Waktu `createdAt`/`updatedAt` diisi **UTC oleh aplikasi** (terbukti pada database berzona +07:00: Prisma mengisi 08:05 sedangkan `NOW()` 15:05). Rust mengisinya sendiri; default database akan salah 7 jam.

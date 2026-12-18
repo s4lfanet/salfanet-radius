@@ -49,7 +49,7 @@ cargo test --workspace -- --include-ignored
 ```bash
 (cd compat && node generate.mjs && node clone.mjs)   # database A, dan salinan B untuk Rust
 # jalankan backend lama pada A dan Rust pada B, lalu:
-(cd compat && node prime.mjs && node writes-areas.mjs && node writes-notices.mjs)
+(cd compat && node prime.mjs && node writes-areas.mjs && node writes-negative.mjs && node writes-notices.mjs)
 ```
 
 `clone.mjs` memerlukan `mariadb-dump` dan `mariadb` (set `MARIADB_BIN` bila tidak di lokasi bawaan). Pembacaan dibandingkan dengan `diff.mjs` pada pasangan yang belum ditulisi.
@@ -76,4 +76,4 @@ cargo test -p salfanet-integrations -- --include-ignored
 
 ## Mencoba di browser
 
-Pada database lokal kosong: terapkan skema, jalankan seeder repo (`backend/prisma/seeds/seed-all.ts`), lalu `compat/demo-seed.mjs`. Nyalakan frontend `:3000`, backend Node `:3001`, API Rust `:3002`, lalu `node compat/dev-proxy.mjs` dan buka `http://localhost:8080`. Proxy menandai setiap respons API dengan `x-served-by`; `RUST=off` mengembalikan semuanya ke Node.
+Pada database lokal kosong: terapkan skema, jalankan seeder repo (`backend/prisma/seeds/seed-all.ts`), lalu `compat/demo-seed.mjs`. Nyalakan frontend `:3000`, backend Node `:3001`, API Rust `:3002`, lalu `node compat/dev-proxy.mjs` dan buka `http://localhost:8080`. Proxy menandai setiap respons API dengan `x-served-by`; Bawaannya semua ke Node; `RUST=on` mengalihkan pembacaan yang sudah di Rust, dan penulisan baru ikut bila `RUST_WRITES=on` juga diset.
