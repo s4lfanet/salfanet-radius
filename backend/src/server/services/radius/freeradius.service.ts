@@ -2,13 +2,12 @@ import 'server-only'
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import { writeFile, readFile } from 'fs/promises';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/server/db/client';
 import { createLogger } from '@/lib/logger';
 
 const log = createLogger('service.radius.freeradius.service');
 
 const execAsync = promisify(exec);
-const prisma = new PrismaClient();
 
 // Track last restart time to prevent concurrent restarts
 let lastRestartTime = 0;
