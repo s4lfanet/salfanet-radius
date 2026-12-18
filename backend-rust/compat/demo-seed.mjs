@@ -67,5 +67,39 @@ for (const [n, [username, name, status, due]] of people.entries()) {
     skipDuplicates: true,
   });
 }
+// What the admin shell and the dashboard cards show.
+await prisma.notification.createMany({
+  data: [
+    ['demo_nt_1', 'new_registration', 'Pendaftaran baru', 'Calon pelanggan Hendra Gunawan mendaftar', -1],
+    ['demo_nt_2', 'payment_received', 'Pembayaran diterima', 'Budi Santoso membayar tagihan', -2],
+    ['demo_nt_3', 'invoice_overdue', 'Tagihan jatuh tempo', 'Dewi Lestari menunggak 5 hari', -5],
+  ].map(([id, type, title, message, day]) => ({ id, type, title, message, createdAt: daysFromNow(day) })),
+  skipDuplicates: true,
+});
+await prisma.registrationRequest.createMany({
+  data: [{
+    id: 'demo_reg_1', name: 'Hendra Gunawan', phone: '628130000001', address: 'Jl. Mawar No. 7', profileId: 'demo_plan_20',
+    areaId: 'demo_area_1', installationFee: '150000', createdAt: daysFromNow(-1), updatedAt: daysFromNow(-1),
+  }],
+  skipDuplicates: true,
+});
+await prisma.manualPayment.createMany({
+  data: [{
+    id: 'demo_mp_1', userId: 'demo_cust_3', invoiceId: 'demo_inv_3', amount: '220000', paymentDate: daysFromNow(-1), bankName: 'BCA',
+    accountName: 'Dewi Lestari', createdAt: daysFromNow(-1), updatedAt: daysFromNow(-1),
+  }],
+  skipDuplicates: true,
+});
+await prisma.transactionCategory.createMany({
+  data: [{ id: 'demo_cat_in', name: 'Pembayaran demo', type: 'INCOME' }, { id: 'demo_cat_out', name: 'Operasional demo', type: 'EXPENSE' }],
+  skipDuplicates: true,
+});
+await prisma.transaction.createMany({
+  data: [[0, 'INCOME', 350000], [-1, 'INCOME', 220000], [-2, 'EXPENSE', 120000], [-4, 'INCOME', 150000], [-9, 'INCOME', 350000], [-12, 'EXPENSE', 90000], [-20, 'INCOME', 220000]]
+    .map(([day, type, amount], n) => ({
+      id: `demo_tx_${n}`, categoryId: type === 'INCOME' ? 'demo_cat_in' : 'demo_cat_out', type, amount, description: 'demo', date: daysFromNow(day),
+    })),
+  skipDuplicates: true,
+});
 console.log(`demo data ready: ${people.length} customers, ${plans.length} plans`);
 await prisma.$disconnect();
