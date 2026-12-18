@@ -44,7 +44,7 @@ const normalise = (value, saved) => {
         .replace(GENERATED_ID, '<id>');
     }
     if (Array.isArray(v)) return v.map(walk);
-    if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, walk(v[k])]));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).map((k) => [k, walk(v[k])]));
     return v;
   };
   return walk(value);

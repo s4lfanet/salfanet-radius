@@ -67,6 +67,40 @@ pub(crate) fn number<S: Serializer>(value: &f64, s: S) -> Result<S::Ok, S::Error
     number_option(&Some(*value), s)
 }
 
+/// An object the way JavaScript lists its keys: keys that are array indexes
+/// (`"0"`, `"15"`, no leading zeros, below 2^32 - 1) first and in numeric
+/// order, then the others in the order they were added. A repeated key keeps
+/// its first position and takes the last value.
+pub(crate) fn object_in_javascript_order(
+    entries: impl IntoIterator<Item = (String, String)>,
+) -> serde_json::Map<String, Value> {
+    fn index(key: &str) -> Option<u32> {
+        let digits = !key.is_empty() && key.bytes().all(|b| b.is_ascii_digit());
+        let canonical = key == "0" || !key.starts_with('0');
+        key.parse::<u32>()
+            .ok()
+            .filter(|n| digits && canonical && *n != u32::MAX)
+    }
+    let mut indexed = std::collections::BTreeMap::new();
+    let mut named = serde_json::Map::new();
+    for (key, value) in entries {
+        match index(&key) {
+            Some(n) => {
+                indexed.insert(n, (key, value));
+            }
+            None => {
+                named.insert(key, Value::String(value));
+            }
+        }
+    }
+    let mut map: serde_json::Map<String, Value> = indexed
+        .into_values()
+        .map(|(key, value)| (key, Value::String(value)))
+        .collect();
+    map.extend(named);
+    map
+}
+
 /// A JSON column read as text.
 pub(crate) fn column(text: Option<String>) -> Result<Option<Value>, sqlx::Error> {
     text.map(|t| serde_json::from_str(&t).map(javascript_numbers))
@@ -109,5 +143,17 @@ mod tests {
         assert!(text(Some(-6.25))?.starts_with(r#"{"n":-6.25,"#));
         assert!(text(None)?.starts_with(r#"{"n":null,"#));
         Ok(())
+    }
+
+    #[test]
+    fn lists_keys_like_javascript() {
+        let pairs = ["b", "10", "a", "2", "007", "b", "-1", "4294967295"]
+            .map(|k| (k.to_owned(), k.to_owned() + "!"));
+        let keys: Vec<String> = super::object_in_javascript_order(pairs)
+            .keys()
+            .cloned()
+            .collect();
+        // Indexes by value, then the rest in order; "b" keeps its first place.
+        assert_eq!(keys, ["2", "10", "b", "a", "007", "-1", "4294967295"]);
     }
 }

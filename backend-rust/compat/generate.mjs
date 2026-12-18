@@ -104,7 +104,21 @@ await prisma.customerSession.createMany({
     { userId: 'customer_old', phone: '628300000002', token: 'tok_expired', expiresAt: hours(-1), verified: true },
   ],
 });
-await prisma.company.create({ data: { id: 'co', name: 'Test', email: 'test@example.invalid', phone: '0', address: '-', createdAt: now } });
+// Every field the public company endpoint returns is filled, with awkward values: a JSON column whose keys are not in
+// alphabetical order and whose numbers are written as JavaScript would not, text with accents, emoji and line breaks.
+await prisma.company.create({
+  data: {
+    id: 'co', name: 'Test Émile ✓', email: 'test@example.invalid', phone: '0', address: '-', createdAt: now,
+    logo: '/uploads/logo.png', adminPhone: '628111', baseUrl: 'https://isp.example.invalid', timezone: 'Asia/Jakarta',
+    poweredBy: 'SALFANET RADIUS',
+    footerAdmin: 'Footer admin\nbaris 2', footerCustomer: '© 2026 “kutip” 🙂', footerTechnician: '', footerAgent: null,
+    isolationMessage: 'Silakan bayar\ttagihan',
+    bankAccounts: [
+      { bankName: 'BCA', accountNumber: '0123456789', accountName: 'PT Contoh', priority: 1.0, balance: 12345678901234567, ratio: 0.1, tags: ['a', null, true] },
+      { zeta: 1, alpha: { y: 2, x: 1 } },
+    ],
+  },
+});
 
 const session = (id, maxAge = 3600, secret = secrets.nextauth) =>
   encode({ token: { id, username: id, name: `Name ${id}`, role: 'SUPER_ADMIN' }, secret, maxAge });

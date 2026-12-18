@@ -54,6 +54,8 @@ cargo test --workspace -- --include-ignored
 
 `clone.mjs` memerlukan `mariadb-dump` dan `mariadb` (set `MARIADB_BIN` bila tidak di lokasi bawaan). Pembacaan dibandingkan dengan `diff.mjs` pada pasangan yang belum ditulisi.
 
+Perbandingan peka urutan kunci JSON (urutan adalah bagian kontrak). `compat/order-diff.mjs url…` menunjukkan letak perbedaan urutan; `compat/rate-limit-diff.mjs` membandingkan pembatas (satu menit antar jalan, atau mulai ulang server).
+
 ## Membandingkan dengan backend lama
 
 Jalankan backend Node.js di `:3001` dan API Rust di `:3002` pada database hasil `generate.mjs`, dengan secret dari file fixtures dan `RADIUS_SERVER_IP` yang sama, lalu:

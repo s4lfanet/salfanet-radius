@@ -203,6 +203,7 @@ pub async fn registrations(
             .map_or(0, |(_, n)| *n)
     };
     Ok(Json(json!({
+        "registrations": list,
         "stats": {
             "total": list.len(),
             "pending": of("PENDING"),
@@ -211,7 +212,6 @@ pub async fn registrations(
             "active": of("ACTIVE"),
             "rejected": of("REJECTED"),
         },
-        "registrations": list,
     })))
 }
 
@@ -356,14 +356,19 @@ pub async fn dashboard_stats(
         .get("month")
         .and_then(year_month)
         .map(|(year, month)| (year, i64::from(month) - 1));
-    let mut body = overview::stats(&state.pool, state.fallback_timezone, requested)
+    let body = overview::stats(&state.pool, state.fallback_timezone, requested)
         .await
         .map_err(|error| {
             tracing::error!(error = ?error, "dashboard failed");
             ApiError::Message(error.to_string())
         })?;
-    body["success"] = json!(true);
-    Ok(Json(body))
+    // "success" leads the legacy object.
+    let mut ordered = serde_json::Map::new();
+    ordered.insert("success".to_owned(), json!(true));
+    if let Value::Object(stats) = body {
+        ordered.extend(stats);
+    }
+    Ok(Json(Value::Object(ordered)))
 }
 
 pub async fn dashboard_analytics(

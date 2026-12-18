@@ -9,7 +9,9 @@ mod error;
 mod installers;
 mod internal;
 mod middleware;
+mod public;
 mod query;
+pub mod rate_limit;
 
 use std::{sync::Arc, time::Duration};
 
@@ -43,6 +45,7 @@ pub struct AppState {
     /// `RADIUS_SERVER_IP` or `VPS_IP`; detected from the interfaces if unset.
     pub radius_server_ip: Option<String>,
     pub fallback_timezone: Tz,
+    pub limiter: rate_limit::RateLimiter,
 }
 
 /// Headers `backend/next.config.ts` puts on every `/api` response.
@@ -109,7 +112,8 @@ fn api_routes() -> Router<Arc<AppState>> {
         .route("/api/dashboard/revenue-trend", get(activity::revenue_trend))
         // Static siblings such as `/api/pppoe/users/export` stay on Node, so
         // the proxy must not forward them here.
-        .route("/api/pppoe/users/{id}", get(admin::customer));
+        .route("/api/pppoe/users/{id}", get(admin::customer))
+        .route("/api/company/info", get(public::company_info));
     for (name, value) in API_HEADERS {
         routes = routes.route_layer(SetResponseHeaderLayer::overriding(
             name,

@@ -282,7 +282,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | company | company | `GET /api/company` | — | 5 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | company | company | `POST /api/company` | — | 5 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
-| company | info | `GET /api/company/info` | — | 11 file | agent | NOT STARTED | — | — | — | Phase 3 | — |
+| company | info | `GET /api/company/info` | `GET /api/company/info` | 11 file | publik, rate limit 500/menit | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | rate limit 9 kasus | Phase 3 | galat 500: pesan umum |
 
 ## cron
 

@@ -13,8 +13,12 @@ const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
 if (!fixtures.rustDatabase) throw new Error('run clone.mjs first');
 const legacy = process.env.LEGACY_URL || 'http://127.0.0.1:3101';
 
-const response = await fetch(`${legacy}/api/pppoe/areas`, { headers: { cookie: `next-auth.session-token=${fixtures.tokens.admin.super}` } });
-if (response.status !== 200) throw new Error(`legacy answered ${response.status}`);
+// The legacy backend writes the permission catalogue, and each role's defaults,
+// when it first checks them, so the checks that matter are made before copying.
+for (const path of ['/api/pppoe/areas', '/api/admin/users/finance/permissions', '/api/invoices', '/api/dashboard/stats', '/api/notifications']) {
+  const response = await fetch(legacy + path, { headers: { cookie: `next-auth.session-token=${fixtures.tokens.admin.super}` } });
+  if (response.status !== 200) throw new Error(`legacy answered ${response.status} for ${path}`);
+}
 
 const url = new URL(process.env.DATABASE_URL);
 url.pathname = `/${fixtures.database}`;

@@ -31,6 +31,51 @@
 
 **Status push**: `remote.origin.pushurl` masih `PUSH-DIBLOKIR`. Dibuka hanya setelah ada izin eksplisit, dan hanya untuk branch `feature/rust-backend-migration`.
 
+## Tahap 2: rate limit dan `company/info`
+
+**Dikerjakan**
+- `GET /api/company/info` (publik). Dua kelas hasil diperiksa: 200 dengan semua kolom terisi dan nilai janggal (aksen, emoji, \\n, kolom JSON dengan kunci tidak alfabetis), dan 429.
+- Rate limit (`apps/api/src/rate_limit.rs`): jendela tetap per `ip:path`, preset `veryRelaxed` 500/menit untuk endpoint ini. Meniru kode lama termasuk yang janggal: permintaan ke-501 yang ditolak (bukan ke-500), alamat dari `cf-connecting-ip` lalu `x-real-ip` lalu `x-forwarded-for` pertama lalu alamat koneksi, pemeriksaan alamat ala `isValidIp` (`abc` sah sebagai IPv6, `::ffff:1.2.3.4` tidak), `127.0.0.1` dan `::1` tidak dihitung. Penyimpanan **di memori dan dibatasi** (20.000 kunci; bila penuh, jendela yang selesai dibuang dulu, lalu seperenam belas yang paling dulu berakhir).
+- Rate limit hanya dipakai `company/info` di antara 26 endpoint yang kini di Rust (20 pembacaan, 6 penulisan): tidak satu pun dari 19 pembacaan lain maupun 6 penulisan memakainya di kode lama (diperiksa dengan grep; `rateLimit` di `pppoe/profiles` adalah nama kolom, bukan pembatas).
+
+**Temuan penting: urutan kunci JSON.** Pembanding baca sebelumnya mengurutkan kunci sebelum membandingkan, jadi urutan tidak pernah diuji, padahal aturan proyek menyebutnya bagian kontrak. Saya matikan pengurutan itu (di `diff.mjs` dan `write-diff.mjs`), dan hasilnya **83 perbedaan** pada endpoint yang sebelumnya dinyatakan sama (466 permintaan, "0 perbedaan" itu buta urutan). Perbaikan: urutan field router, `count`/`areas`/`profiles`/`users`/`registrations`/`stats`, `success` di depan pada dashboard stats, urutan bagian `data` analytics (sebelumnya acak: `HashMap`), `area` sebelum `installer` pada detail pelanggan, `_count` sebelum `userCount`, dan `statusMap` online-status memakai urutan kunci JavaScript (kunci berupa angka lebih dulu, sisanya urutan baca: `id` tanpa filter, `username` dengan filter, mengikuti indeks yang dipakai MySQL; **bergantung pada optimizer**). Dukungan: fitur `preserve_order` di `serde_json`. Hasil akhir: **474 permintaan, 0 perbedaan, peka urutan**; penulisan: 40 + 44 pemeriksaan tanpa perbedaan, negative control lulus.
+
+**Hasil uji** (lokal, MariaDB 10.11.20, data sintetis)
+- Baca: 474 permintaan (8 aktor, termasuk `company/info` untuk semua aktor), 0 perbedaan, urutan kunci ikut dibandingkan.
+- Rate limit (`compat/rate-limit-diff.mjs`, 520 permintaan per kasus ke tiap backend): 9 kasus, status setiap permintaan dan isi respons 429 identik: header yang dipakai (5 varian), IPv6, alamat tidak sah, tanpa header, loopback. Pada kasus pertama 500 permintaan lulus dan 20 ditolak, penolakan pertama pada permintaan ke-501 di kedua backend. Uji pertama menemukan **2 perbedaan nyata** (tanpa header, Rust memakai kunci `unknown`; kode lama memakai alamat koneksi, yang loopback dan tidak dihitung); sudah diperbaiki, dan itu sekaligus bukti pembanding bisa gagal.
+- Unit test Rust: 29 lulus, 0 gagal, 8 dilewati (butuh database/router); enam di antaranya untuk pembatas, satu untuk urutan kunci JavaScript. fmt dan clippy bersih; build release 9,8 MB.
+
+**Perbedaan yang diketahui**
+- Galat database pada `company/info` menjawab 500 `{success:false,error:"Internal server error"}`; kode lama membocorkan pesan Prisma. Disengaja di sisi Rust; sudah dibandingkan (lihat tabel di bawah).
+- Header `Cache-Control`: kode lama meminta `public, max-age=300`, tetapi `next.config.ts` menimpanya dengan `no-store`; teramati pada backend lama, dan Rust menjawab sama. Kalau suatu hari konfigurasi itu diubah, endpoint ini harus ikut.
+- Pembatas **tidak dibagi** dengan Node: sementara keduanya melayani, tiap proses menghitung sendiri (klien bisa mencapai sampai dua kali batas). Pembatas berbasis Redis (yang dipakai kode lama bila Redis ada) **belum dibuat dan tidak diuji**: tidak ada Redis di mesin ini.
+- Bila Redis ada di produksi, perilaku kode lama berbeda sedikit: kunci kedaluwarsa oleh Redis, bukan oleh jam proses.
+- Angka JSON di kolom `bankAccounts` di atas 9,2e18 tidak dicetak seperti JavaScript (di bawah itu sama); tidak relevan untuk nomor rekening yang disimpan sebagai teks.
+
+**Tidak dikerjakan sesuai instruksi**: `freeradius/status` dan `system/info` (perlu server Linux); paket PPPoE/hotspot (menunggu staging dengan FreeRADIUS asli).
+
+**Perbandingan `company/info` yang tadinya belum ada** (`compat/company-info-diff.mjs`, 18 Des 2026, lokal, MariaDB 10.11.20, dua salinan database identik berisi data uji; badan respons dibandingkan sebagai teks, jadi urutan kunci ikut; status dan 6 header juga):
+
+| Kasus | Hasil |
+|---|---|
+| 200, perusahaan terisi (609 byte) | identik |
+| 404, tabel `companies` dikosongkan di kedua sisi (sebelumnya diperiksa 200 berisi) | identik (45 byte) |
+| 500, tabel diganti nama sehingga query gagal | status sama (500); **pesan beda** |
+| 500, MariaDB dimatikan | status sama (500); **pesan beda** (legacy butuh 12 detik untuk dua panggilan) |
+| Jendela 60 detik: permintaan ke-500, ke-501, ke-502 pada detik 55, pertama setelah detik 61,5, ke-500 dan ke-501 jendela baru | identik; 1003 status berurutan sama (1000 x 200, 3 x 429) |
+
+Perbedaan yang tercatat apa adanya: pada galat database, kode lama menjawab pesan Prisma (`Invalid \`prisma.company.findFirst()\` invocation ... The table \`companies\` does not exist` atau `Can't reach database server at \`127.0.0.1:3307\``), yang membocorkan nama tabel serta host dan port database ke klien publik; Rust menjawab `Internal server error`. Itu disengaja di sisi Rust, tetapi **merupakan perubahan kontrak** pada jalur galat. **Disetujui pemilik, disengaja** (ADR 018, keputusan Tian, 18 Des 2026): Rust memakai pesan generik; status HTTP tetap sama. Pembanding kini menerima perbedaan pesan hanya untuk kasus 500 (status dan header harus sama, kunci backend lama `success`,`error`, isi Rust persis pesan generik); status lain (mis. 500 lawan 502) atau badan non-500 yang beda tetap terdeteksi, dengan negative control. Kasus 500 tidak diukur latensinya per sisi. Negative control: pembanding menangkap kunci dengan urutan lain, `success` dipindah ke akhir, satu nilai berubah, status lain, nama perusahaan berubah hanya di salinan Rust, dan urutan status yang bergeser satu.
+
+**Rate limit di memori bisa dua kali lipat.** Selama Node dan Rust sama-sama melayani rute yang sama, tiap proses menghitung sendiri, sehingga satu klien dapat mencapai sampai dua kali batas (hingga 1000 per menit untuk `company/info`). Pembatas bersama (Redis) belum dibuat; selesaikan sebelum cutover rute publik. Rute ini belum dialihkan Nginx, jadi dalam praktik hanya satu proses yang melayaninya.
+
+**Tes compat R-02 butuh PR #276.** Bagian pembayaran dari `compat/legacy-fixes.mjs` akan gagal pada backend Node di `master` sampai draft PR #276 digabung; R-02 tidak ada di branch ini.
+
+**Angka tes** (Windows, Rust 1.100.1, tanpa database/secret, perintah CI): fmt lulus; clippy `-D warnings` bersih; 29 tes lulus, 0 gagal, 8 dilewati (5 database, 3 router CHR); build release berhasil. Pada basis lama yang sama (tanpa Tahap 2) angkanya 22 lulus dan 8 dilewati.
+
+**Belum teruji**: Linux asli (dua uji ini dijalankan di Windows), MySQL asli (hanya MariaDB 10.11.20), beban, RouterOS 6, Redis, workflow CI untuk commit Tahap 2 di branch ini (baru setelah push), latensi galat 500.
+
+**Rollback**: `git revert` tiga commit Tahap 2 (`f736cfa1`, `31b11752`, `b61353bc` di branch `feature/rust-tahap-2`); tidak menyentuh data, Nginx, atau kode Node. Rute `/api/company/info` tidak dialihkan Nginx ke Rust; di demo lokal tetap ke Node kecuali `RUST=on`. Cadangan lokal sebelum rebase: branch `backup-sebelum-merge` (tidak di-push).
+
 ## Penulisan
 
 `POST/PUT/DELETE /api/pppoe/areas`, `PUT/DELETE /api/notifications`, `POST /api/pppoe/installers`. Murni database, tanpa MikroTik atau RADIUS.
