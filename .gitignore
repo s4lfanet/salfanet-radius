@@ -193,3 +193,7 @@ skills-lock.json
 .baileys_auth/
 backend/.baileys_auth/
 .next.prev/
+
+# Hasil build Rust (jangan di-commit)
+backend-rs/target/
+backend-rust/target/
