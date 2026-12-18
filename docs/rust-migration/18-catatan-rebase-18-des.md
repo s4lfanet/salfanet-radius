@@ -15,3 +15,4 @@ Verifikasi rebase (Linux, Rust 1.97 dari sandbox, bukan 1.100.1 yang dikunci rep
 - Hasil perbandingan 404, 500, dan jendela 60 detik kini ada di bagian "Tahap 2" dokumen 15 (yang di atas dicatat "belum dikerjakan"). Ringkas: 404 dan jendela identik; pada 500 status sama tetapi pesan beda (Rust tidak membocorkan pesan Prisma).
 - Peringatan tetap berlaku: rate limit di memori bisa dua kali lipat saat Node dan Rust sama-sama melayani; tes compat R-02 butuh PR #276.
 - Verifikasi Windows (Rust 1.100.1): fmt, clippy bersih; 29 lulus, 0 gagal, 8 dilewati; build release berhasil. Rollback: `git revert` tiga commit di atas.
+- **Pesan galat 500 `company/info`: disetujui pemilik, disengaja** (ADR 018 di dokumen 17). Rust memakai `Internal server error`; backend lama membocorkan pesan Prisma. Catatan sebelumnya tentang perbedaan ini tetap berlaku sebagai riwayat.

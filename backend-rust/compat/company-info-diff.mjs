@@ -55,6 +55,29 @@ const check = (label, a, b) => {
   return !diff;
 };
 
+// The owner decided (ADR 018) that on a database error Rust answers
+// {"success":false,"error":"Internal server error"} and not the Prisma message,
+// which names the table or the database host and port. The allowance is only for
+// that: both sides must answer 500 with the same headers, the legacy body must be
+// {success:false,error:<text>} in that key order, and Rust's body must be exactly
+// the generic one. Anything else, any other status, any other body, still differs.
+const GENERIC_500 = '{"success":false,"error":"Internal server error"}';
+const judge = (a, b) => {
+  if (!compare('judge', a, b)) return 'same';
+  let legacyBody;
+  try { legacyBody = JSON.parse(a.text); } catch { return 'different'; }
+  const shape = legacyBody && JSON.stringify(Object.keys(legacyBody)) === '["success","error"]' && legacyBody.success === false && typeof legacyBody.error === 'string';
+  const allowed = a.status === 500 && b.status === 500 && JSON.stringify(a.headers) === JSON.stringify(b.headers) && shape && b.text === GENERIC_500;
+  return allowed ? 'approved' : 'different';
+};
+const judge500 = (label, a, b) => {
+  if (a.status !== 500) { fail(`${label}: legacy answered ${a.status}, not 500`); return; }
+  const verdict = judge(a, b);
+  if (verdict === 'same') note(`ok   ${label}: identical`);
+  else if (verdict === 'approved') known(`${label}: status 500 on both, message differs by the owner's decision (ADR 018)\n    legacy: ${a.text.slice(0, 260)}\n    rust:   ${b.text.slice(0, 260)}`);
+  else fail(`${label}: ${compare(label, a, b)}`);
+};
+
 const connect = (database) => {
   const url = new URL(process.env.DATABASE_URL);
   url.pathname = `/${database}`;
@@ -67,9 +90,7 @@ if (mode === 'down') {
   const [a, b] = await both('203.0.113.60');
   note(`legacy answered ${a.status} after ${Math.round((Date.now() - started) / 1000)} s (both calls): ${a.text.slice(0, 160)}`);
   note(`rust   answered ${b.status}: ${b.text.slice(0, 160)}`);
-  if (a.status !== b.status) fail(`database down: status ${a.status} vs ${b.status}`);
-  else note(`ok   database down: both ${a.status}`);
-  if (a.text !== b.text) known('database down: the body differs (the legacy route returns the Prisma message, Rust a generic one)');
+  judge500('database down', a, b);
   process.exit(failures ? 1 : 0);
 }
 
@@ -89,6 +110,29 @@ note('-- negative control: the comparer');
   for (const [what, other] of [['keys in another order', reordered], ['"success" moved to the end', swapped], ['one value changed', changed], ['another status', statusOff]]) {
     if (compare('control', a, other)) note(`caught ${what}`);
     else { fail(`negative control: ${what} was not noticed`); }
+  }
+}
+
+// The one allowance must not widen: these must all still differ.
+note('-- negative control: the 500 allowance');
+{
+  const legacy500 = { status: 500, headers: {}, text: '{"success":false,"error":"\\nInvalid prisma invocation: table does not exist"}' };
+  const rust500 = { status: 500, headers: {}, text: GENERIC_500 };
+  const cases = [
+    ['the real pair is approved', legacy500, rust500, 'approved'],
+    ['500 against 502', legacy500, { ...rust500, status: 502 }, 'different'],
+    ['502 against 502 with another message', { ...legacy500, status: 502 }, { ...rust500, status: 502 }, 'different'],
+    ['500 against 200', legacy500, { ...rust500, status: 200 }, 'different'],
+    ['Rust message other than the generic one', legacy500, { ...rust500, text: '{"success":false,"error":"boom"}' }, 'different'],
+    ['Rust keys in another order', legacy500, { ...rust500, text: '{"error":"Internal server error","success":false}' }, 'different'],
+    ['headers differ on a 500', legacy500, { ...rust500, headers: { 'cache-control': 'x' } }, 'different'],
+    ['a 200 whose body differs', { status: 200, headers: {}, text: '{"a":1}' }, { status: 200, headers: {}, text: '{"a":2}' }, 'different'],
+    ['identical 200', { status: 200, headers: {}, text: '{"a":1}' }, { status: 200, headers: {}, text: '{"a":1}' }, 'same'],
+  ];
+  for (const [what, x, y, want] of cases) {
+    const got = judge(x, y);
+    if (got === want) note(`caught/held ${what}: ${got}`);
+    else fail(`negative control: ${what} was judged ${got}, expected ${want}`);
   }
 }
 
@@ -136,12 +180,7 @@ note('-- 500: the table is renamed, so the query fails');
   await both_db('RENAME TABLE companies TO companies_away');
   try {
     const [a, b] = await both('203.0.113.7');
-    if (a.status !== 500) fail(`500 case: legacy answered ${a.status}, not 500`);
-    const diff = compare('500', a, b);
-    if (!diff) note(`ok   500 query failed: identical`);
-    else if (a.status === b.status && JSON.stringify(a.headers) === JSON.stringify(b.headers)) {
-      known(`500 query failed: same status ${a.status}, different message\n    legacy: ${a.text.slice(0, 260)}\n    rust:   ${b.text.slice(0, 260)}`);
-    } else fail(`500 query failed: ${diff}`);
+    judge500('500 query failed', a, b);
   } finally {
     await both_db('RENAME TABLE companies_away TO companies');
   }

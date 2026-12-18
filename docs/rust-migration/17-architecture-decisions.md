@@ -21,6 +21,7 @@ Status `Diusulkan` menunggu persetujuan.
 | 015 | Klien RouterOS API ditulis sendiri (`crates/integrations/src/mikrotik`) | Crate Rust yang terawat berlisensi AGPL-3.0/GPL-3.0; project ini MIT. Protokolnya kecil | Diterapkan Phase 2 |
 | 016 | Baris yang dibuat Rust memakai UUID v4 dan waktu UTC yang diisi aplikasi | Kode lama memakai UUID atau cuid dan tidak ada pembaca yang mengurai ID; default waktu database adalah waktu lokal | Diterapkan |
 | 017 | Penulisan diuji dengan dua salinan database dan perbandingan isi tabel | Perubahan data tidak bisa dibandingkan hanya dari respons | Diterapkan |
+| 018 | Jalur galat 500 `GET /api/company/info` memakai pesan generik `{"success":false,"error":"Internal server error"}`. Backend lama membocorkan pesan Prisma (nama tabel, host:port database). Status HTTP sama; hanya isi pesan beda. **Disengaja**, satu-satunya pengecualian paritas pada jalur galat (hanya sisi Rust) | Pesan database tidak boleh sampai ke klien publik. Keputusan pemilik (Tian), 18 Des 2026 | Disetujui pemilik, diterapkan |
 
 ## Keputusan yang dibutuhkan dari pemilik
 
