@@ -12,9 +12,21 @@ const LEGACY = process.env.LEGACY_URL || 'http://127.0.0.1:3001';
 const RUST = process.env.RUST_URL || 'http://127.0.0.1:3002';
 const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
 
-const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers', '/api/pppoe/installers', '/api/invoices', '/api/pppoe/users', '/api/pppoe/users/cust_acct'];
+const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers', '/api/pppoe/installers', '/api/invoices', '/api/pppoe/users', '/api/pppoe/users/cust_acct',
+  '/api/pppoe/users/online-status', '/api/notifications', '/api/manual-payments', '/api/admin/registrations',
+  '/api/invoices/counts?userIds=cust_1,cust_2,nobody', '/api/admin/users/finance/permissions',
+  '/api/dashboard/payment-activity', '/api/dashboard/new-customers?month=2026-01', '/api/dashboard/revenue-trend'];
 // Query strings, compared as super admin and as a role-template user.
 const VARIANTS = [
+  ...['limit=1', 'limit=0', 'limit=abc', 'unreadOnly=true', 'unreadOnly=1', 'type=payment_received', 'type=none', 'since=2026-01-02T03:04:05.678Z', 'since=2026-01-03', 'since=bogus'].map((q) => `/api/notifications?${q}`),
+  ...['status=ALL', 'status=PENDING', 'status=APPROVED', 'status=REJECTED', 'status=bogus', 'userId=cust_2', 'month=2026-01', 'month=2026-02', 'month=x'].map((q) => `/api/manual-payments?${q}`),
+  ...['status=all', 'status=PENDING', 'status=bogus', 'search=Calon+2', 'search=a_b', 'search=%25', 'search=6287'].map((q) => `/api/admin/registrations?${q}`),
+  ...['', '?userIds=', '?userIds=,,', '?userIds=cust_3', '?userIds=nobody'].map((q) => `/api/invoices/counts${q}`),
+  ...['super', 'viewer', 'reader_customers', 'finance_custom', 'disabled', 'nobody', 'undefined', 'null'].map((id) => `/api/admin/users/${id}/permissions`),
+  ...['usernames=user1,acct-online', 'usernames=cust-online', 'usernames=stopped-one', 'usernames=nobody', 'usernames=+user1+,,', 'usernames='].map((q) => `/api/pppoe/users/online-status?${q}`),
+  ...['limit=2', 'limit=0', 'limit=999', 'limit=abc', 'limit=-4'].map((q) => `/api/dashboard/payment-activity?${q}`),
+  ...['', '?month=2026-02', '?month=2026-13', '?month=2025-01', '?month=bad'].map((q) => `/api/dashboard/new-customers${q}`),
+  ...['days=7', 'days=90', 'days=30', 'days=15', 'days=7.0', 'days=abc'].map((q) => `/api/dashboard/revenue-trend?${q}`),
   ...['cust_1', 'cust_2', 'cust_3', 'cust_4', 'cust_live', 'cust_dead', 'cust_stop', 'cust_pending', 'nobody'].map((id) => `/api/pppoe/users/${id}`),
   ...[
     'search=user', 'search=cust-online', 'search=75', 'search=_', 'search=%25',
@@ -45,6 +57,16 @@ const canonical = (text) => {
   return sort(JSON.parse(text, (_, value, context) => typeof value === 'number' ? `number:${context.source}` : value));
 };
 
+// "online" and "permissions" are used as sets; "timestamp" is the time of the call.
+const normalise = (url, body) => {
+  if (url.includes('/online-status') && body.online) {
+    body.online.sort();
+    delete body.timestamp;
+  }
+  if (url.endsWith('/permissions') && body.permissions) body.permissions.sort();
+  return body;
+};
+
 const call = async (base, url, actor) => {
   const token = fixtures.tokens.admin[actor];
   const response = await fetch(base + url, {
@@ -56,7 +78,7 @@ const call = async (base, url, actor) => {
     status: response.status,
     type: response.headers.get('content-type')?.split(';')[0],
     headers: Object.fromEntries(HEADERS.map((h) => [h, response.headers.get(h)])),
-    body: canonical(text),
+    body: normalise(url, canonical(text)),
   };
 };
 

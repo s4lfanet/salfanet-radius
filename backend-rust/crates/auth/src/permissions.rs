@@ -47,6 +47,22 @@ impl Permissions {
         })
     }
 
+    /// Permissions of any admin account, active or not; `None` if there is no
+    /// such account.
+    pub async fn of_user(pool: &MySqlPool, id: &str) -> Result<Option<Self>, AuthError> {
+        let row: Option<(String, String, String)> =
+            sqlx::query_as("SELECT id, username, role FROM admin_users WHERE id = ?")
+                .bind(id)
+                .fetch_optional(pool)
+                .await?;
+        match row {
+            Some((id, username, role)) => {
+                Ok(Some(Self::load(pool, &Admin { id, username, role }).await?))
+            }
+            None => Ok(None),
+        }
+    }
+
     /// Super admin passes even for a key that has no row yet.
     pub fn allows(&self, key: &str) -> bool {
         self.super_admin || self.keys.contains(key)

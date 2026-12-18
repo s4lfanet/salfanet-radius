@@ -15,14 +15,16 @@ const RUST_API = 3002;
 
 const RUST_PATHS = new Set([
   '/api/pppoe/areas', '/api/pppoe/profiles', '/api/pppoe/installers', '/api/pppoe/users',
-  '/api/hotspot/profiles', '/api/network/routers', '/api/invoices',
+  '/api/hotspot/profiles', '/api/network/routers', '/api/invoices', '/api/pppoe/users/online-status',
+  '/api/notifications', '/api/manual-payments', '/api/admin/registrations', '/api/invoices/counts',
+  '/api/dashboard/payment-activity', '/api/dashboard/new-customers', '/api/dashboard/revenue-trend',
 ]);
 // Static routes that share the prefix of the customer detail route. They stay
 // on Node: anything else directly under /api/pppoe/users/ is a customer id.
 // The list is every folder in backend/src/app/api/pppoe/users except [id].
 const NODE_UNDER_USERS = new Set([
   'bulk', 'bulk-migrate-radius', 'bulk-status', 'bulk-sync-radius', 'bulk-update', 'check-isolation', 'export',
-  'migrate-local-auth', 'online-status', 'send-notification', 'status', 'sync-audit', 'sync-check', 'sync-mikrotik',
+  'migrate-local-auth', 'send-notification', 'status', 'sync-audit', 'sync-check', 'sync-mikrotik',
 ]);
 
 function route(method, path) {
@@ -30,6 +32,7 @@ function route(method, path) {
   if (!path.startsWith('/api/')) return [FRONTEND, null];
   if (method === 'GET' && process.env.RUST !== 'off') {
     if (RUST_PATHS.has(path)) return [RUST_API, 'rust'];
+    if (/^\/api\/admin\/users\/[^/]+\/permissions$/.test(path)) return [RUST_API, 'rust'];
     const id = path.match(/^\/api\/pppoe\/users\/([^/]+)$/)?.[1];
     if (id && !NODE_UNDER_USERS.has(id)) return [RUST_API, 'rust'];
   }

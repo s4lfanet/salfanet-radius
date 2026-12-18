@@ -1,6 +1,7 @@
 // Edge cases for the read endpoints: nulls, zero quotas, integral floats,
 // non-ASCII names, shared VPN clients, and roles with partial access.
 
+import { seedActivity } from './seed-activity.mjs';
 import { seedCustomers } from './seed-customers.mjs';
 
 export async function seedCatalog(prisma) {
@@ -72,6 +73,7 @@ export async function seedCatalog(prisma) {
 
   await seedInvoices(prisma, at);
   await seedCustomers(prisma, at);
+  await seedActivity(prisma, at);
 
   return Object.keys(readers);
 }

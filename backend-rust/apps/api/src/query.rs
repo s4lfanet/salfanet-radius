@@ -21,6 +21,11 @@ impl Params {
 }
 
 impl Params {
+    /// The value, unless absent or empty (falsy in the legacy code).
+    pub fn non_empty(&self, name: &str) -> Option<String> {
+        self.get(name).filter(|v| !v.is_empty()).map(str::to_owned)
+    }
+
     /// `parseInt` of a parameter; `None` if absent or not a number.
     pub fn number(&self, name: &str) -> Option<i64> {
         self.get(name).and_then(parse_int)
@@ -35,6 +40,17 @@ fn parse_int(text: &str) -> Option<i64> {
         .find(|c: char| !c.is_ascii_digit())
         .unwrap_or(text.len() - sign);
     text[..sign + digits].parse().ok()
+}
+
+/// `^\d{4}-\d{2}$`, without checking the month's range.
+pub fn year_month(text: &str) -> Option<(i32, u32)> {
+    let (year, month) = text.split_once('-')?;
+    let digits = |s: &str, len| s.len() == len && s.bytes().all(|b| b.is_ascii_digit());
+    if digits(year, 4) && digits(month, 2) {
+        Some((year.parse().ok()?, month.parse().ok()?))
+    } else {
+        None
+    }
 }
 
 #[derive(Debug, PartialEq, Eq)]

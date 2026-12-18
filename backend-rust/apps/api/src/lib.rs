@@ -1,6 +1,7 @@
 //! HTTP surface: migrated `/api` reads, and operational endpoints that nginx
 //! does not route and that refuse callers from other machines.
 
+mod activity;
 mod admin;
 mod error;
 mod internal;
@@ -66,6 +67,24 @@ fn api_routes() -> Router<Arc<AppState>> {
         .route("/api/pppoe/installers", get(admin::installers))
         .route("/api/invoices", get(admin::invoices))
         .route("/api/pppoe/users", get(admin::customers))
+        .route(
+            "/api/pppoe/users/online-status",
+            get(activity::online_status),
+        )
+        .route("/api/notifications", get(activity::notifications))
+        .route("/api/manual-payments", get(activity::manual_payments))
+        .route("/api/admin/registrations", get(activity::registrations))
+        .route(
+            "/api/admin/users/{id}/permissions",
+            get(activity::user_permissions),
+        )
+        .route("/api/invoices/counts", get(activity::invoice_counts))
+        .route(
+            "/api/dashboard/payment-activity",
+            get(activity::payment_activity),
+        )
+        .route("/api/dashboard/new-customers", get(activity::new_customers))
+        .route("/api/dashboard/revenue-trend", get(activity::revenue_trend))
         // Static siblings such as `/api/pppoe/users/export` stay on Node, so
         // the proxy must not forward them here.
         .route("/api/pppoe/users/{id}", get(admin::customer));

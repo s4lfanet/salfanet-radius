@@ -4,6 +4,11 @@ use chrono::NaiveDateTime;
 use serde::Serializer;
 use serde_json::Value;
 
+/// A non-null Prisma `Decimal`.
+pub(crate) fn decimal<S: Serializer>(value: &str, s: S) -> Result<S::Ok, S::Error> {
+    decimal_option(&Some(value.to_owned()), s)
+}
+
 /// Prisma `Decimal` serializes as a string without trailing zeros.
 pub(crate) fn decimal_option<S: Serializer>(
     value: &Option<String>,

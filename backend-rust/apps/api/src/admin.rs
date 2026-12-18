@@ -8,7 +8,7 @@ use axum::{
     extract::{Path, RawQuery, State},
     http::{HeaderMap, header},
 };
-use salfanet_auth::Permissions;
+use salfanet_auth::{Admin, Permissions};
 use salfanet_domain::{
     catalog, customers,
     installers::{self, InstallerFilter},
@@ -21,22 +21,30 @@ use serde_json::{Value, json};
 use crate::{
     AppState,
     error::ApiError,
-    query::{Paging, Params},
+    query::{Paging, Params, year_month},
 };
 
 const INTERNAL: &str = "Internal server error";
 
-/// `requirePermission` / `requireAnyPermission`.
-async fn require(
+/// `checkAuth`: any active admin.
+pub(crate) async fn admin_session(
     state: &AppState,
     headers: &HeaderMap,
-    any_of: &[&str],
-) -> Result<Permissions, ApiError> {
+) -> Result<Admin, ApiError> {
     let cookie = headers
         .get(header::COOKIE)
         .and_then(|v| v.to_str().ok())
         .unwrap_or_default();
-    let admin = state.auth.admin(cookie).await?;
+    Ok(state.auth.admin(cookie).await?)
+}
+
+/// `requirePermission` / `requireAnyPermission`.
+pub(crate) async fn require(
+    state: &AppState,
+    headers: &HeaderMap,
+    any_of: &[&str],
+) -> Result<Permissions, ApiError> {
+    let admin = admin_session(state, headers).await?;
     let permissions = Permissions::load(&state.pool, &admin).await?;
     if any_of.iter().any(|key| permissions.allows(key)) {
         Ok(permissions)
@@ -45,7 +53,7 @@ async fn require(
     }
 }
 
-fn failed(message: &'static str) -> impl Fn(sqlx::Error) -> ApiError {
+pub(crate) fn failed(message: &'static str) -> impl Fn(sqlx::Error) -> ApiError {
     move |error| ApiError::Query { error, message }
 }
 
@@ -195,27 +203,19 @@ pub async fn invoices(
 
 /// `None` for a date range the legacy code would fail on.
 fn invoice_filter(params: &Params, clock: CompanyClock) -> Option<Filter> {
-    let month = params.get("month").and_then(|m| {
-        let (year, month) = m.split_once('-')?;
-        let digits = |s: &str, len| s.len() == len && s.bytes().all(|b| b.is_ascii_digit());
-        (digits(year, 4) && digits(month, 2))
-            .then(|| clock.month(year.parse().ok()?, month.parse().ok()?))?
-    });
+    let month = params
+        .get("month")
+        .and_then(year_month)
+        .and_then(|(year, month)| clock.month(year, month));
     let created = match (params.get("startDate"), params.get("endDate")) {
         (Some(from), Some(to)) if !from.is_empty() && !to.is_empty() => Some(clock.days(from, to)?),
         _ => None,
-    };
-    let non_empty = |name| {
-        params
-            .get(name)
-            .filter(|v| !v.is_empty())
-            .map(str::to_owned)
     };
     Some(Filter {
         status: StatusFilter::parse(params.get("status")),
         month,
         created,
-        user_id: non_empty("userId"),
+        user_id: params.non_empty("userId"),
         search: params
             .get("search")
             .map(str::trim)
@@ -233,23 +233,17 @@ pub async fn customers(
     require(&state, &headers, &["customers.view"]).await?;
     let params = Params::parse(raw.as_deref());
     let failed = failed(INTERNAL);
-    let non_empty = |name| {
-        params
-            .get(name)
-            .filter(|v| !v.is_empty())
-            .map(str::to_owned)
-    };
 
     let filter = customers::Filter {
-        status: non_empty("status"),
+        status: params.non_empty("status"),
         search: params
             .get("search")
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .map(str::to_owned),
-        profile_id: non_empty("profileId"),
-        router_id: non_empty("routerId"),
-        area_id: non_empty("areaId"),
+        profile_id: params.non_empty("profileId"),
+        router_id: params.non_empty("routerId"),
+        area_id: params.non_empty("areaId"),
         installer: InstallerFilter::parse(params.get("installerId")),
     };
     let sort = customers::Sort::parse(params.get("sortBy"), params.get("sortOrder"));

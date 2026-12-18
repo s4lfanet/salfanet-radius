@@ -1,6 +1,8 @@
 //! The invoice list: filters from `billing/invoice-filter.service.ts`, rows,
 //! tab counters, and the per-installer summary.
 
+use std::collections::BTreeMap;
+
 use chrono::NaiveDateTime;
 use serde::Serialize;
 use serde_json::Value;
@@ -331,4 +333,22 @@ pub async fn by_installer(
             })
         })
         .collect()
+}
+
+/// Pending and overdue invoices per customer; customers without any are absent.
+pub async fn unpaid_counts(
+    pool: &MySqlPool,
+    user_ids: Vec<String>,
+) -> Result<BTreeMap<String, i64>, sqlx::Error> {
+    let mut query = QueryBuilder::new(
+        "SELECT userId, COUNT(*) FROM invoices
+         WHERE status IN ('PENDING', 'OVERDUE') AND userId IN (",
+    );
+    let mut list = query.separated(", ");
+    for id in user_ids {
+        list.push_bind(id);
+    }
+    list.push_unseparated(") GROUP BY userId");
+    let rows: Vec<(String, i64)> = query.build_query_as().fetch_all(pool).await?;
+    Ok(rows.into_iter().collect())
 }

@@ -1,7 +1,7 @@
 //! PPPoE customer list and detail (`services/pppoe.service.ts`). Relations are
 //! loaded once per list, not once per row.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 use chrono::NaiveDateTime;
 use serde::Serialize;
@@ -619,4 +619,51 @@ pub async fn detail(pool: &MySqlPool, id: &str) -> Result<Option<Value>, sqlx::E
     user.insert("area".to_owned(), json!(area));
     user.insert("isOnline".to_owned(), is_online.into());
     Ok(Some(json!({ "user": user, "activeSession": session })))
+}
+
+pub struct OnlineStatus {
+    pub online: Vec<String>,
+    /// Account status by username, stopped customers included.
+    pub statuses: BTreeMap<String, String>,
+}
+
+/// For the given usernames, or everyone when the list is empty.
+pub async fn online_status(
+    pool: &MySqlPool,
+    usernames: Vec<String>,
+) -> Result<OnlineStatus, sqlx::Error> {
+    let mut query =
+        QueryBuilder::new("SELECT username, status, routerId FROM pppoe_users WHERE 1 = 1");
+    if !usernames.is_empty() {
+        query.push(" AND username IN (");
+        let mut list = query.separated(", ");
+        for username in usernames {
+            list.push_bind(username);
+        }
+        list.push_unseparated(")");
+    }
+    let rows: Vec<(String, String, Option<String>)> =
+        query.build_query_as().fetch_all(pool).await?;
+
+    // Stopped customers cannot be online, so they are not polled for.
+    let subjects: Vec<Subject<'_>> = rows
+        .iter()
+        .filter(|(_, status, _)| status != "stop")
+        .map(|(username, _, router_id)| Subject {
+            username,
+            router_id: router_id.as_deref(),
+        })
+        .collect();
+    let mut online: Vec<String> = online::usernames(pool, &subjects)
+        .await?
+        .into_iter()
+        .collect();
+    online.sort_unstable();
+    Ok(OnlineStatus {
+        online,
+        statuses: rows
+            .into_iter()
+            .map(|(username, status, _)| (username, status))
+            .collect(),
+    })
 }

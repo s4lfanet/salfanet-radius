@@ -9,7 +9,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 ## Rekap
 
-8 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
+17 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
 
 | Phase | Endpoint | Status |
 |---:|---:|---|
@@ -126,7 +126,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | admin | referrals | `POST /api/admin/referrals/[id]` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | admin | referrals config | `GET /api/admin/referrals/config` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | admin | referrals config | `PUT /api/admin/referrals/config` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
-| admin | registrations | `GET /api/admin/registrations` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| admin | registrations | `GET /api/admin/registrations` | `GET /api/admin/registrations` | 2 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | admin | registrations | `DELETE /api/admin/registrations/[id]` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | admin | registrations approve | `POST /api/admin/registrations/[id]/approve` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | admin | registrations mark-installed | `POST /api/admin/registrations/[id]/mark-installed` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
@@ -167,7 +167,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | admin | users | `DELETE /api/admin/users/[id]` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
 | admin | users | `PUT /api/admin/users/[id]` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
 | admin | users permissions | `DELETE /api/admin/users/[id]/permissions` | — | 4 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
-| admin | users permissions | `GET /api/admin/users/[id]/permissions` | — | 4 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| admin | users permissions | `GET /api/admin/users/[id]/permissions` | `GET /api/admin/users/[id]/permissions` | 4 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | admin | users permissions | `PUT /api/admin/users/[id]/permissions` | — | 4 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
 | admin | users renewal | `POST /api/admin/users/[id]/renewal` | — | 1 file | — | NOT STARTED | — | — | — | Phase 7 | — |
 | admin | work-locations | `GET /api/admin/work-locations` | — | 2 file | — | NOT STARTED | — | — | — | Phase 3 | — |
@@ -368,9 +368,9 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | dashboard | analytics | `GET /api/dashboard/analytics` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
-| dashboard | new-customers | `GET /api/dashboard/new-customers` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
-| dashboard | payment-activity | `GET /api/dashboard/payment-activity` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
-| dashboard | revenue-trend | `GET /api/dashboard/revenue-trend` | — | 1 file | — | NOT STARTED | — | — | — | Phase 3 | — |
+| dashboard | new-customers | `GET /api/dashboard/new-customers` | `GET /api/dashboard/new-customers` | 1 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
+| dashboard | payment-activity | `GET /api/dashboard/payment-activity` | `GET /api/dashboard/payment-activity` | 1 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
+| dashboard | revenue-trend | `GET /api/dashboard/revenue-trend` | `GET /api/dashboard/revenue-trend` | 1 file | — | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | dashboard | stats | `GET /api/dashboard/stats` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | dashboard | traffic | `GET /api/dashboard/traffic` | — | — | — | NOT STARTED | — | — | — | Phase 2 | — |
 
@@ -518,7 +518,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | invoices | pdf | `GET /api/invoices/[id]/pdf` | — | 5 file | customer | NOT STARTED | — | — | — | Phase 3 | — |
 | invoices | by-token | `GET /api/invoices/by-token/[token]` | — | 1 file | — | NOT STARTED | — | — | — | Phase 3 | — |
 | invoices | check | `GET /api/invoices/check` | — | 3 file | — | NOT STARTED | — | — | — | Phase 3 | — |
-| invoices | counts | `GET /api/invoices/counts` | — | 2 file | — | NOT STARTED | — | — | — | Phase 3 | — |
+| invoices | counts | `GET /api/invoices/counts` | `GET /api/invoices/counts` | 2 file | — | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | invoices | export | `GET /api/invoices/export` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | invoices | generate | `POST /api/invoices/generate` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | invoices | send-reminder | `POST /api/invoices/send-reminder` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
@@ -548,7 +548,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| manual-payments | manual-payments | `GET /api/manual-payments` | — | 5 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| manual-payments | manual-payments | `GET /api/manual-payments` | `GET /api/manual-payments` | 5 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | manual-payments | manual-payments | `POST /api/manual-payments` | — | 5 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | manual-payments | manual-payments | `DELETE /api/manual-payments/[id]` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 7 | — |
 | manual-payments | manual-payments | `GET /api/manual-payments/[id]` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
@@ -689,7 +689,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | notifications | notifications | `DELETE /api/notifications` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
-| notifications | notifications | `GET /api/notifications` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| notifications | notifications | `GET /api/notifications` | `GET /api/notifications` | 3 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | notifications | notifications | `PUT /api/notifications` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
 | notifications | generate | `POST /api/notifications/generate` | — | — | — | NOT STARTED | — | — | — | Phase 6 | — |
 
@@ -818,7 +818,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | pppoe | users check-isolation | `GET /api/pppoe/users/check-isolation` | — | 2 file | — | NOT STARTED | — | — | — | Phase 3 | R-07 |
 | pppoe | users export | `GET /api/pppoe/users/export` | — | 2 file | — | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | users migrate-local-auth | `POST /api/pppoe/users/migrate-local-auth` | — | — | — | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | users online-status | `GET /api/pppoe/users/online-status` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| pppoe | users online-status | `GET /api/pppoe/users/online-status` | `GET /api/pppoe/users/online-status` | 2 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | pppoe | users send-notification | `POST /api/pppoe/users/send-notification` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | users status | `PUT /api/pppoe/users/status` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | users sync-audit | `GET /api/pppoe/users/sync-audit` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
