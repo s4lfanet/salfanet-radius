@@ -6,7 +6,28 @@
 | 1 Fondasi | IN PROGRESS: inti selesai dan teruji lokal, sebagian butir ditunda (lihat bawah) |
 | 2 Polling jaringan | IN PROGRESS: klien RouterOS dan `/ppp/active`; OLT, GenieACS, worker belum |
 | 3 API baca | IN PROGRESS: 19 endpoint |
+| 4/6 API tulis | IN PROGRESS: 6 endpoint (area, notifikasi, instalatur) |
 | 4–10 | NOT STARTED |
+
+## Penulisan
+
+`POST/PUT/DELETE /api/pppoe/areas`, `PUT/DELETE /api/notifications`, `POST /api/pppoe/installers`. Murni database, tanpa MikroTik atau RADIUS.
+
+Cara menguji berbeda dari pembacaan: dua salinan database yang identik (`compat/clone.mjs`), backend lama menulis ke A dan Rust ke B, lalu respons dan isi tabel dibandingkan (`compat/write-diff.mjs`, skenario di `writes-*.mjs`). Pembanding diuji dengan menambah satu baris hanya di B, dan menangkapnya. Backend lama menulis katalog permission pada permintaan pertamanya, jadi `compat/prime.mjs` menyalinnya ke B.
+
+Hasil: 84 pemeriksaan (respons, tabel `pppoe_areas`, `notifications`, `installers`, `activity_logs`) tanpa perbedaan; pembacaan pada pasangan database yang sama, 466 permintaan, tanpa perbedaan.
+
+Yang ditiru dari kode lama, termasuk yang janggal:
+- Waktu `createdAt`/`updatedAt` diisi **UTC oleh aplikasi** (terbukti pada database berzona +07:00: Prisma mengisi 08:05 sedangkan `NOW()` 15:05). Rust mengisinya sendiri; default database akan salah 7 jam.
+- Log aktivitas: nama admin dari token sesi (bukan dari database), peran dari database, `ipAddress` dari `x-forwarded-for` lalu `x-real-ip`; instalatur sengaja tanpa alamat (NULL) karena kode lama tidak meneruskan `request`.
+- Body yang rusak, `null`, atau bertipe salah menghasilkan 500 pada area dan notifikasi, tetapi 400 pada instalatur (kode lama menelan error `json()` di sana).
+- Ubah area ke nama yang sama berbeda huruf besar-kecil ditolak (dibandingkan persis, lalu dicari dengan collation database).
+- Hapus notifikasi yang tidak ada menjawab 500; hapus massal melaporkan jumlah yang diminta, bukan yang terhapus.
+- Nama instalatur dirapikan dengan definisi `\s` JavaScript (BOM dihitung spasi, U+0085 bukan) dan batas 100 unit UTF-16.
+
+Perbedaan yang diketahui: baris baru memakai UUID (activity log dan instalatur memakai cuid di kode lama); tidak ada yang membaca format ID. Rust tidak membuang cache Redis (`pppoe:areas`): semua pembaca cache itu sudah dilayani Rust dari database langsung, tetapi bila rute dikembalikan ke Node, daftar area di Node bisa basi sampai 5 menit.
+
+Belum dipindah, dengan alasannya: paket PPPoE (menulis tabel FreeRADIUS dan mengubah rate limit di MikroTik), paket hotspot (sinkron ke RADIUS dan router lokal), dan semua yang menyentuh uang.
 
 ## Perbaikan pada backend Node.js
 
@@ -47,7 +68,7 @@ Kode di [backend-rust/](../../backend-rust/README.md). Hanya lokal; tidak di-pus
 ## Verifikasi (Windows, MariaDB 10.11.20 lokal, zona +07:00)
 
 - `fmt`, `clippy -D warnings`, `build --release` bersih.
-- 27 test lulus (termasuk CHR); gelombang kedua dan dashboard diuji lewat pembanding, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
+- 27 test lulus (termasuk CHR); gelombang kedua, dashboard, dan penulisan diuji lewat pembanding, 5 di antaranya memakai token dari next-auth 4.24.15 dan jose 6.2.8, data tulisan Prisma 6.19.3, dan hasil `permissions.ts` asli.
 - Smoke test HTTP terhadap biner release.
 
 Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi nyata, HTTPS (`__Secure-` cookie), beban.

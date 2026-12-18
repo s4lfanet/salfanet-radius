@@ -56,9 +56,18 @@ impl Permissions {
                 .fetch_optional(pool)
                 .await?;
         match row {
-            Some((id, username, role)) => {
-                Ok(Some(Self::load(pool, &Admin { id, username, role }).await?))
-            }
+            Some((id, username, role)) => Ok(Some(
+                Self::load(
+                    pool,
+                    &Admin {
+                        id,
+                        username,
+                        role,
+                        name: None,
+                    },
+                )
+                .await?,
+            )),
             None => Ok(None),
         }
     }

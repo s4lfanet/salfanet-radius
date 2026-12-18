@@ -106,7 +106,7 @@ await prisma.customerSession.createMany({
 await prisma.company.create({ data: { id: 'co', name: 'Test', email: 'test@example.invalid', phone: '0', address: '-', createdAt: now } });
 
 const session = (id, maxAge = 3600, secret = secrets.nextauth) =>
-  encode({ token: { id, username: id, role: 'SUPER_ADMIN' }, secret, maxAge });
+  encode({ token: { id, username: id, name: `Name ${id}`, role: 'SUPER_ADMIN' }, secret, maxAge });
 const hs256 = (payload, secret, exp = '7d') =>
   new SignJWT(payload).setProtectedHeader({ alg: 'HS256' }).setIssuedAt().setExpirationTime(exp).sign(new TextEncoder().encode(secret));
 // Rows for the read endpoints compared by diff.mjs.

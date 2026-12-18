@@ -19,6 +19,8 @@ Status `Diusulkan` menunggu persetujuan.
 | 013 | Koneksi SQLx mengikuti `time_zone` dan `sql_mode` server, seperti Prisma | Default SQLx menggeser `NOW()` dan menambah `IGNORE_SPACE`; dibuktikan test | Diterapkan Phase 1 |
 | 014 | Phase 1 memakai `sqlx::query` runtime, bukan macro `query!` | Query masih sedikit dan dicakup test terhadap skema asli; tinjau lagi di Phase 3 | Diterapkan Phase 1 |
 | 015 | Klien RouterOS API ditulis sendiri (`crates/integrations/src/mikrotik`) | Crate Rust yang terawat berlisensi AGPL-3.0/GPL-3.0; project ini MIT. Protokolnya kecil | Diterapkan Phase 2 |
+| 016 | Baris yang dibuat Rust memakai UUID v4 dan waktu UTC yang diisi aplikasi | Kode lama memakai UUID atau cuid dan tidak ada pembaca yang mengurai ID; default waktu database adalah waktu lokal | Diterapkan |
+| 017 | Penulisan diuji dengan dua salinan database dan perbandingan isi tabel | Perubahan data tidak bisa dibandingkan hanya dari respons | Diterapkan |
 
 ## Keputusan yang dibutuhkan dari pemilik
 

@@ -38,19 +38,39 @@ pub(crate) async fn admin_session(
     Ok(state.auth.admin(cookie).await?)
 }
 
-/// `requirePermission` / `requireAnyPermission`.
+/// `requirePermission` / `requireAnyPermission`, for handlers that also need
+/// to know who is acting.
+pub(crate) async fn require_admin(
+    state: &AppState,
+    headers: &HeaderMap,
+    any_of: &[&str],
+) -> Result<(Admin, Permissions), ApiError> {
+    let admin = admin_session(state, headers).await?;
+    let permissions = Permissions::load(&state.pool, &admin).await?;
+    if any_of.iter().any(|key| permissions.allows(key)) {
+        Ok((admin, permissions))
+    } else {
+        Err(ApiError::Forbidden)
+    }
+}
+
 pub(crate) async fn require(
     state: &AppState,
     headers: &HeaderMap,
     any_of: &[&str],
 ) -> Result<Permissions, ApiError> {
-    let admin = admin_session(state, headers).await?;
-    let permissions = Permissions::load(&state.pool, &admin).await?;
-    if any_of.iter().any(|key| permissions.allows(key)) {
-        Ok(permissions)
-    } else {
-        Err(ApiError::Forbidden)
-    }
+    require_admin(state, headers, any_of)
+        .await
+        .map(|(_, permissions)| permissions)
+}
+
+/// The name the activity log records for an admin.
+pub(crate) fn actor(admin: &Admin) -> String {
+    admin
+        .name
+        .clone()
+        .filter(|n| !n.is_empty())
+        .unwrap_or_else(|| "System".to_owned())
 }
 
 pub(crate) fn failed(message: &'static str) -> impl Fn(sqlx::Error) -> ApiError {

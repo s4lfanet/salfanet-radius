@@ -3,7 +3,10 @@
 
 mod activity;
 mod admin;
+mod areas;
+mod body;
 mod error;
+mod installers;
 mod internal;
 mod middleware;
 mod query;
@@ -60,18 +63,32 @@ const API_HEADERS: [(HeaderName, &str); 5] = [
 /// Only reads are registered here; nginx keeps every other method on Node.
 fn api_routes() -> Router<Arc<AppState>> {
     let mut routes = Router::new()
-        .route("/api/pppoe/areas", get(admin::areas))
+        .route(
+            "/api/pppoe/areas",
+            get(admin::areas)
+                .post(areas::create)
+                .put(areas::update)
+                .delete(areas::delete),
+        )
         .route("/api/pppoe/profiles", get(admin::pppoe_profiles))
         .route("/api/hotspot/profiles", get(admin::hotspot_profiles))
         .route("/api/network/routers", get(admin::routers))
-        .route("/api/pppoe/installers", get(admin::installers))
+        .route(
+            "/api/pppoe/installers",
+            get(admin::installers).post(installers::create),
+        )
         .route("/api/invoices", get(admin::invoices))
         .route("/api/pppoe/users", get(admin::customers))
         .route(
             "/api/pppoe/users/online-status",
             get(activity::online_status),
         )
-        .route("/api/notifications", get(activity::notifications))
+        .route(
+            "/api/notifications",
+            get(activity::notifications)
+                .put(activity::mark_notifications_read)
+                .delete(activity::delete_notifications),
+        )
         .route("/api/manual-payments", get(activity::manual_payments))
         .route("/api/admin/registrations", get(activity::registrations))
         .route(

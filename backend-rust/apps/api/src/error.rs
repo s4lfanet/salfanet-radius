@@ -17,6 +17,10 @@ pub enum ApiError {
     /// A failed route whose body is `{ success: false, error }` with status 500.
     Unsuccessful(&'static str),
     InvalidUserId,
+    /// A refusal with its own status: `{ error }`.
+    Rejected(StatusCode, String),
+    /// A failure that is not a query: `{ error }` with status 500.
+    Failed(&'static str),
     /// `{ success: false, error }` with a message that reaches the client.
     Message(String),
     Internal(AuthError),
@@ -46,6 +50,16 @@ impl IntoResponse for ApiError {
             Self::Query { error, message } => {
                 tracing::error!(error = ?error, "query failed");
                 // Legacy handlers omit `success` here.
+                return (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({ "error": message })),
+                )
+                    .into_response();
+            }
+            Self::Rejected(status, message) => {
+                return (status, Json(json!({ "error": message }))).into_response();
+            }
+            Self::Failed(message) => {
                 return (
                     StatusCode::INTERNAL_SERVER_ERROR,
                     Json(json!({ "error": message })),

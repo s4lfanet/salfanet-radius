@@ -18,6 +18,8 @@ pub struct Admin {
     pub id: String,
     pub username: String,
     pub role: String,
+    /// Display name from the session token.
+    pub name: Option<String>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -84,8 +86,13 @@ impl Authenticator {
         .bind(&claims.id)
         .fetch_optional(&self.pool)
         .await?;
-        row.map(|(id, username, role)| Admin { id, username, role })
-            .ok_or(AuthError::Unauthenticated)
+        row.map(|(id, username, role)| Admin {
+            id,
+            username,
+            role,
+            name: claims.name,
+        })
+        .ok_or(AuthError::Unauthenticated)
     }
 
     fn portal_claims(&self, cookie_header: &str, cookie: &str) -> Result<PortalClaims, AuthError> {

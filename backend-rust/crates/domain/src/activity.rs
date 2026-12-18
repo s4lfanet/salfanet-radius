@@ -332,3 +332,42 @@ pub async fn registration_statuses(pool: &MySqlPool) -> Result<Vec<(String, i64)
         .fetch_all(pool)
         .await
 }
+
+/// Marks notifications as read: the given ones, or every unread one.
+pub async fn mark_read(pool: &MySqlPool, ids: Option<&[String]>) -> Result<(), sqlx::Error> {
+    let mut query = QueryBuilder::new("UPDATE notifications SET isRead = 1 WHERE ");
+    match ids {
+        None => {
+            query.push("isRead = 0");
+        }
+        Some([]) => return Ok(()),
+        Some(ids) => {
+            query.push("id IN (");
+            let mut list = query.separated(", ");
+            for id in ids {
+                list.push_bind(id.clone());
+            }
+            list.push_unseparated(")");
+        }
+    }
+    query.build().execute(pool).await.map(|_| ())
+}
+
+pub async fn delete_notifications(pool: &MySqlPool, ids: &[String]) -> Result<(), sqlx::Error> {
+    let mut query = QueryBuilder::new("DELETE FROM notifications WHERE id IN (");
+    let mut list = query.separated(", ");
+    for id in ids {
+        list.push_bind(id.clone());
+    }
+    list.push_unseparated(")");
+    query.build().execute(pool).await.map(|_| ())
+}
+
+/// `false` when there is no such notification.
+pub async fn delete_notification(pool: &MySqlPool, id: &str) -> Result<bool, sqlx::Error> {
+    sqlx::query("DELETE FROM notifications WHERE id = ?")
+        .bind(id)
+        .execute(pool)
+        .await
+        .map(|done| done.rows_affected() > 0)
+}

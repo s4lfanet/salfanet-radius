@@ -9,7 +9,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 ## Rekap
 
-19 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
+25 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
 
 | Phase | Endpoint | Status |
 |---:|---:|---|
@@ -688,9 +688,9 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| notifications | notifications | `DELETE /api/notifications` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
+| notifications | notifications | `DELETE /api/notifications` | `DELETE /api/notifications` | 3 file | admin | PARITY VERIFIED | lulus (lokal, 2 database) | lulus (lokal) | otorisasi 8 aktor | Phase 6 | — |
 | notifications | notifications | `GET /api/notifications` | `GET /api/notifications` | 3 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
-| notifications | notifications | `PUT /api/notifications` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 6 | — |
+| notifications | notifications | `PUT /api/notifications` | `PUT /api/notifications` | 3 file | admin | PARITY VERIFIED | lulus (lokal, 2 database) | lulus (lokal) | otorisasi 8 aktor | Phase 6 | — |
 | notifications | generate | `POST /api/notifications/generate` | — | — | — | NOT STARTED | — | — | — | Phase 6 | — |
 
 ## olt
@@ -770,10 +770,10 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | pppoe | approvals | `GET /api/pppoe/approvals` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | approvals | `POST /api/pppoe/approvals` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | areas | `DELETE /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
+| pppoe | areas | `DELETE /api/pppoe/areas` | `DELETE /api/pppoe/areas` | 6 file | admin, collector | PARITY VERIFIED | lulus (lokal, 2 database) | lulus (lokal) | otorisasi 8 aktor | Phase 4 | — |
 | pppoe | areas | `GET /api/pppoe/areas` | `GET /api/pppoe/areas` | 6 file | admin, collector | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
-| pppoe | areas | `POST /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
-| pppoe | areas | `PUT /api/pppoe/areas` | — | 6 file | admin, collector | NOT STARTED | — | — | — | Phase 4 | — |
+| pppoe | areas | `POST /api/pppoe/areas` | `POST /api/pppoe/areas` | 6 file | admin, collector | PARITY VERIFIED | lulus (lokal, 2 database) | lulus (lokal) | otorisasi 8 aktor | Phase 4 | — |
+| pppoe | areas | `PUT /api/pppoe/areas` | `PUT /api/pppoe/areas` | 6 file | admin, collector | PARITY VERIFIED | lulus (lokal, 2 database) | lulus (lokal) | otorisasi 8 aktor | Phase 4 | — |
 | pppoe | customers | `DELETE /api/pppoe/customers` | — | — | — | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | customers | `GET /api/pppoe/customers` | — | — | — | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | customers | `POST /api/pppoe/customers` | — | — | — | NOT STARTED | — | — | — | Phase 4 | — |
@@ -782,7 +782,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | pppoe | customers bulk | `POST /api/pppoe/customers/bulk` | — | — | — | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | customers export | `GET /api/pppoe/customers/export` | — | — | — | NOT STARTED | — | — | — | Phase 3 | R-09 |
 | pppoe | installers | `GET /api/pppoe/installers` | `GET /api/pppoe/installers` | 3 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
-| pppoe | installers | `POST /api/pppoe/installers` | — | 3 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
+| pppoe | installers | `POST /api/pppoe/installers` | `POST /api/pppoe/installers` | 3 file | admin | PARITY VERIFIED | lulus (lokal, 2 database) | lulus (lokal) | otorisasi 8 aktor | Phase 4 | — |
 | pppoe | installers | `PATCH /api/pppoe/installers/[id]` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |
 | pppoe | installers import-technicians | `GET /api/pppoe/installers/import-technicians` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
 | pppoe | installers import-technicians | `POST /api/pppoe/installers/import-technicians` | — | 1 file | admin | NOT STARTED | — | — | — | Phase 4 | — |

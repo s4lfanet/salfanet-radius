@@ -3,6 +3,8 @@
 
 pub mod activity;
 pub mod analytics;
+pub mod areas;
+pub mod audit;
 mod calendar;
 pub mod catalog;
 pub mod customers;

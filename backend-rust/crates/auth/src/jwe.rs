@@ -16,6 +16,8 @@ const CLOCK_TOLERANCE_SECS: i64 = 15;
 #[derive(Debug, Deserialize)]
 pub(crate) struct SessionClaims {
     pub id: String,
+    /// The name at sign-in, which the legacy activity log records.
+    pub name: Option<String>,
     exp: i64,
 }
 

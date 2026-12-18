@@ -44,6 +44,16 @@ export COMPAT_FIXTURES=/path/di/luar/repo/fixtures.json
 cargo test --workspace -- --include-ignored
 ```
 
+## Membandingkan penulisan
+
+```bash
+(cd compat && node generate.mjs && node clone.mjs)   # database A, dan salinan B untuk Rust
+# jalankan backend lama pada A dan Rust pada B, lalu:
+(cd compat && node prime.mjs && node writes-areas.mjs && node writes-notices.mjs)
+```
+
+`clone.mjs` memerlukan `mariadb-dump` dan `mariadb` (set `MARIADB_BIN` bila tidak di lokasi bawaan). Pembacaan dibandingkan dengan `diff.mjs` pada pasangan yang belum ditulisi.
+
 ## Membandingkan dengan backend lama
 
 Jalankan backend Node.js di `:3001` dan API Rust di `:3002` pada database hasil `generate.mjs`, dengan secret dari file fixtures dan `RADIUS_SERVER_IP` yang sama, lalu:

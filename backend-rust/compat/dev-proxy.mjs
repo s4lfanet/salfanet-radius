@@ -27,9 +27,17 @@ const NODE_UNDER_USERS = new Set([
   'migrate-local-auth', 'send-notification', 'status', 'sync-audit', 'sync-check', 'sync-mikrotik',
 ]);
 
+// Writes that Rust has taken over, by path.
+const RUST_WRITES = {
+  '/api/pppoe/areas': ['POST', 'PUT', 'DELETE'],
+  '/api/notifications': ['PUT', 'DELETE'],
+  '/api/pppoe/installers': ['POST'],
+};
+
 function route(method, path) {
   if (path.startsWith('/api/auth/')) return [FRONTEND, null];
   if (!path.startsWith('/api/')) return [FRONTEND, null];
+  if (process.env.RUST !== 'off' && RUST_WRITES[path]?.includes(method)) return [RUST_API, 'rust'];
   if (method === 'GET' && process.env.RUST !== 'off') {
     if (RUST_PATHS.has(path)) return [RUST_API, 'rust'];
     if (/^\/api\/admin\/users\/[^/]+\/permissions$/.test(path)) return [RUST_API, 'rust'];

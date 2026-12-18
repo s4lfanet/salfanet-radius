@@ -4,6 +4,7 @@ use std::{collections::BTreeMap, sync::Arc};
 
 use axum::{
     Json,
+    body::Bytes,
     extract::{Path, RawQuery, State},
     http::HeaderMap,
 };
@@ -19,6 +20,7 @@ use serde_json::{Value, json};
 use crate::{
     AppState,
     admin::{admin_session, failed, require},
+    body::Body,
     error::ApiError,
     query::{Params, year_month},
 };
@@ -76,6 +78,68 @@ fn instant(text: &str) -> Option<NaiveDateTime> {
                 .ok()?
                 .and_hms_opt(0, 0, 0)
         })
+}
+
+/// `PUT /api/notifications`: mark some or all as read.
+pub async fn mark_notifications_read(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    bytes: Bytes,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["notifications.manage"]).await?;
+    let internal = || ApiError::Failed("Internal server error");
+    let body = Body::parse(&bytes).ok_or_else(internal)?;
+
+    let ids = if body.has("markAll") {
+        None
+    } else if let Some(Value::Array(list)) = body.get("notificationIds") {
+        // Prisma rejects anything but strings.
+        let ids: Option<Vec<String>> = list.iter().map(|v| v.as_str().map(str::to_owned)).collect();
+        Some(ids.ok_or_else(internal)?)
+    } else {
+        return Err(ApiError::BadRequest(
+            "Invalid request: supply notificationIds[] or markAll",
+        ));
+    };
+    activity::mark_read(&state.pool, ids.as_deref())
+        .await
+        .map_err(failed("Internal server error"))?;
+    Ok(Json(json!({ "message": "Notifications marked as read" })))
+}
+
+/// `DELETE /api/notifications?id=` or `?ids=a,b`.
+pub async fn delete_notifications(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    RawQuery(raw): RawQuery,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["notifications.manage"]).await?;
+    let params = Params::parse(raw.as_deref());
+    let failed = failed("Internal server error");
+
+    if let Some(ids) = params.non_empty("ids") {
+        let ids = list(Some(&ids));
+        if ids.is_empty() {
+            return Err(ApiError::BadRequest("No IDs provided"));
+        }
+        activity::delete_notifications(&state.pool, &ids)
+            .await
+            .map_err(&failed)?;
+        return Ok(Json(
+            json!({ "message": format!("{} notifications deleted", ids.len()), "count": ids.len() }),
+        ));
+    }
+    let id = params
+        .non_empty("id")
+        .ok_or(ApiError::BadRequest("Notification ID required"))?;
+    // Deleting a notification that is not there is an error in the legacy code.
+    if !activity::delete_notification(&state.pool, &id)
+        .await
+        .map_err(&failed)?
+    {
+        return Err(ApiError::Failed("Internal server error"));
+    }
+    Ok(Json(json!({ "message": "Notification deleted" })))
 }
 
 pub async fn manual_payments(
