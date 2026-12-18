@@ -1,5 +1,5 @@
 // Notification read/delete and installer creation on both backends.
-import { checkRowTimes, compareTables, finish, scenario } from './write-diff.mjs';
+import { checkRowTimes, compareTables, finish, scenario, seed } from './write-diff.mjs';
 
 const notices = (method, body, actor = 'super', extra = {}) => ({ method, path: '/api/notifications', actor, body, ...extra });
 const installer = (body, actor = 'super', extra = {}) => ({ method: 'POST', path: '/api/pppoe/installers', actor, body, ...extra });
@@ -8,6 +8,20 @@ await scenario('notifikasi: akses', [
   notices('PUT', { markAll: true }, null),
   notices('PUT', { markAll: true }, 'reader_customers'),
   { method: 'DELETE', path: '/api/notifications?id=nt_1', actor: 'reader_customers' },
+]);
+
+// DELETE ?read=true (legacy, since #238) removes every notification already read. The data has one (nt_2); two more are
+// added on both copies so the count is more than one. The unread ones must stay.
+for (const n of [1, 2]) {
+  await seed(`INSERT INTO notifications (id, type, title, message, isRead, createdAt) VALUES ('nt_read_${n}', 'payment_received', 'Dibaca ${n}', 'sudah dibaca', 1, '2026-03-0${n} 10:00:00.000')`);
+}
+await scenario('notifikasi: hapus yang sudah dibaca', [
+  { method: 'DELETE', path: '/api/notifications?read=true', actor: null, note: 'tanpa login' },
+  { method: 'DELETE', path: '/api/notifications?read=true', actor: 'reader_customers', note: 'tanpa izin' },
+  { method: 'DELETE', path: '/api/notifications?read=TRUE', actor: 'super', note: 'bukan persis "true": jatuh ke id yang kosong' },
+  { method: 'DELETE', path: '/api/notifications?read=true&ids=nt_1', actor: 'super', note: 'read didahulukan dari ids; 3 yang dibaca terhapus' },
+  { method: 'DELETE', path: '/api/notifications?read=true', actor: 'super', note: 'sudah tidak ada yang dibaca: 0' },
+  { method: 'DELETE', path: '/api/notifications?read=true&id=nt_1', actor: 'super', note: 'read didahulukan dari id' },
 ]);
 
 await scenario('notifikasi: tandai dibaca', [

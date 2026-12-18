@@ -72,7 +72,8 @@ const send = async (name, side, step) => {
     signal: AbortSignal.timeout(60_000),
   };
   if (step.body !== undefined) init.body = typeof step.body === 'string' ? fill(step.body, saved) : JSON.stringify(step.body, (k, v) => (typeof v === 'string' ? fill(v, saved) : v));
-  const response = await fetch(base + fill(step.path, saved), init);
+  // `rustPath` lets a negative control send the Rust side something different, to prove a difference is reported.
+  const response = await fetch(base + fill((side === 'rust' && step.rustPath) || step.path, saved), init);
   const text = await response.text();
   let body;
   try { body = JSON.parse(text); } catch { body = text; }
@@ -160,6 +161,8 @@ export async function compareTables(tables, { tolerance = TIME_TOLERANCE_MS } = 
 // For the negative control: change the Rust copy directly, and take back the
 // differences that were provoked on purpose.
 export const tamper = (sql) => sides.rust.prisma.$executeRawUnsafe(sql);
+// Rows both backends must start from: the same statement on both copies.
+export const seed = (sql) => Promise.all([sides.legacy.prisma.$executeRawUnsafe(sql), sides.rust.prisma.$executeRawUnsafe(sql)]);
 export const failureCount = () => failures;
 export const forgive = (count) => { failures -= count; };
 

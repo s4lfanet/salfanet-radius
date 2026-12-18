@@ -98,16 +98,18 @@ pub async fn mark_notifications_read(
         Some(ids.ok_or_else(internal)?)
     } else {
         return Err(ApiError::BadRequest(
-            "Invalid request: supply notificationIds[] or markAll",
+            "Permintaan tidak valid: isi notificationIds[] atau markAll",
         ));
     };
     activity::mark_read(&state.pool, ids.as_deref())
         .await
         .map_err(failed("Internal server error"))?;
-    Ok(Json(json!({ "message": "Notifications marked as read" })))
+    Ok(Json(json!({ "message": "Notifikasi ditandai dibaca" })))
 }
 
-/// `DELETE /api/notifications?id=` or `?ids=a,b`.
+/// `DELETE /api/notifications?id=`, `?ids=a,b` or `?read=true`.
+///
+/// The messages are Indonesian, as in the legacy handler since #238.
 pub async fn delete_notifications(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
@@ -117,21 +119,30 @@ pub async fn delete_notifications(
     let params = Params::parse(raw.as_deref());
     let failed = failed("Internal server error");
 
+    // Everything already read, including what the list does not show. Checked first, as in the legacy code.
+    if params.get("read") == Some("true") {
+        let count = activity::delete_read_notifications(&state.pool)
+            .await
+            .map_err(&failed)?;
+        return Ok(Json(
+            json!({ "message": format!("{count} notifikasi dihapus"), "count": count }),
+        ));
+    }
     if let Some(ids) = params.non_empty("ids") {
         let ids = list(Some(&ids));
         if ids.is_empty() {
-            return Err(ApiError::BadRequest("No IDs provided"));
+            return Err(ApiError::BadRequest("ID notifikasi wajib diisi"));
         }
         activity::delete_notifications(&state.pool, &ids)
             .await
             .map_err(&failed)?;
         return Ok(Json(
-            json!({ "message": format!("{} notifications deleted", ids.len()), "count": ids.len() }),
+            json!({ "message": format!("{} notifikasi dihapus", ids.len()), "count": ids.len() }),
         ));
     }
     let id = params
         .non_empty("id")
-        .ok_or(ApiError::BadRequest("Notification ID required"))?;
+        .ok_or(ApiError::BadRequest("ID notifikasi wajib diisi"))?;
     // Deleting a notification that is not there is an error in the legacy code.
     if !activity::delete_notification(&state.pool, &id)
         .await
@@ -139,7 +150,7 @@ pub async fn delete_notifications(
     {
         return Err(ApiError::Failed("Internal server error"));
     }
-    Ok(Json(json!({ "message": "Notification deleted" })))
+    Ok(Json(json!({ "message": "Notifikasi dihapus" })))
 }
 
 pub async fn manual_payments(

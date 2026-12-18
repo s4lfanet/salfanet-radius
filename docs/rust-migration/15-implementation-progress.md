@@ -226,3 +226,24 @@ Belum diverifikasi: Linux/Debian, MySQL (selain MariaDB), token dari instalasi n
 | Tidak ada staging, FreeRADIUS, OLT | Sisa Phase 2, uji R-04, baseline |
 | R-03 | Phase 5 |
 | R-12 belum diputuskan | Phase 7 |
+
+## Notifikasi tulis berbahasa Indonesia (feature/rust-notices-id)
+
+Master (#238, `16ede2c9`) mengubah teks `PUT/DELETE /api/notifications` di backend lama menjadi bahasa Indonesia dan menambah `DELETE ?read=true` (hapus semua yang sudah dibaca,
+didahulukan dari `ids` dan `id`). Rust (Tahap 1) tertinggal. Perubahan: enam teks disamakan, urutan kunci tetap (`message`, lalu `count`), dan cabang `read=true` ditambahkan.
+Fitur tulis Rust tetap default OFF, tanpa trafik.
+
+| Teks | Backend lama dan Rust |
+|---|---|
+| PUT tanpa isi valid (400) | `Permintaan tidak valid: isi notificationIds[] atau markAll` |
+| PUT berhasil | `Notifikasi ditandai dibaca` |
+| DELETE tanpa id atau `ids` kosong (400) | `ID notifikasi wajib diisi` |
+| DELETE `ids` | `N notifikasi dihapus` (N = jumlah id yang diminta) |
+| DELETE `id` | `Notifikasi dihapus` |
+| DELETE `read=true` | `N notifikasi dihapus`, `count` = baris yang benar-benar terhapus |
+
+Pengujian di staging Linux + MySQL 8.0.46, pasangan database bersih (`rs_node_c`/`rs_rust_c`): `writes-notices` **0 selisih** (sebelumnya 10, semuanya bahasa pesan), termasuk enam kasus baru `read=true`
+(tanpa login 401, tanpa izin 403, `read=TRUE` 400, `read=true&ids=…` menghapus 3 baris terbaca, ulang 0, `read=true&id=…`); isi respons dicetak terpisah (`3 notifikasi dihapus`, count 3) untuk membuktikan sisi lama berisi data.
+Negative control `notices-negative.mjs`: dua permintaan yang sengaja berbeda di sisi Rust tertangkap, dua permintaan sama lolos. fmt, clippy `-D warnings`, 29 tes lulus (8 dilewati), build release OK.
+
+Belum teruji: `read=true` pada tabel besar, akses bersamaan, dan cache Redis (notifikasi tidak di-cache di backend lama).
