@@ -2,7 +2,10 @@
 // config would use, so the web app can be tried with Rust serving the reads it
 // has taken over. Loopback only; development use.
 //
-//   node dev-proxy.mjs          (PROXY_PORT 8080, RUST=off to send all to Node)
+//   node dev-proxy.mjs                    everything goes to Node (the default)
+//   RUST=on node dev-proxy.mjs            the 19 reads Rust has taken over go to Rust
+//   RUST=on RUST_WRITES=on node …         and the 6 writes too (needs RUST=on as well)
+//   PROXY_PORT sets the port (8080)
 //
 // Every API response carries `x-served-by: rust | node`.
 
@@ -12,6 +15,9 @@ const PORT = Number(process.env.PROXY_PORT || 8080);
 const FRONTEND = 3000;
 const NODE_API = 3001;
 const RUST_API = 3002;
+// Rust serves nothing unless it is switched on here.
+const RUST_ON = process.env.RUST === 'on';
+const RUST_WRITES_ON = RUST_ON && process.env.RUST_WRITES === 'on';
 
 const RUST_PATHS = new Set([
   '/api/pppoe/areas', '/api/pppoe/profiles', '/api/pppoe/installers', '/api/pppoe/users',
@@ -37,8 +43,9 @@ const RUST_WRITES = {
 function route(method, path) {
   if (path.startsWith('/api/auth/')) return [FRONTEND, null];
   if (!path.startsWith('/api/')) return [FRONTEND, null];
-  if (process.env.RUST !== 'off' && RUST_WRITES[path]?.includes(method)) return [RUST_API, 'rust'];
-  if (method === 'GET' && process.env.RUST !== 'off') {
+  if (!RUST_ON) return [NODE_API, 'node'];
+  if (RUST_WRITES_ON && RUST_WRITES[path]?.includes(method)) return [RUST_API, 'rust'];
+  if (method === 'GET') {
     if (RUST_PATHS.has(path)) return [RUST_API, 'rust'];
     if (/^\/api\/admin\/users\/[^/]+\/permissions$/.test(path)) return [RUST_API, 'rust'];
     const id = path.match(/^\/api\/pppoe\/users\/([^/]+)$/)?.[1];
@@ -68,4 +75,4 @@ http.createServer((request, response) => {
     response.end('upstream unavailable');
   });
   request.pipe(upstream);
-}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}  (reads on rust: ${process.env.RUST !== 'off'})`));
+}).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}  (reads on rust: ${RUST_ON}, writes on rust: ${RUST_WRITES_ON})`));
