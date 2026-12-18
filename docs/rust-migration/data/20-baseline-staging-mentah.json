@@ -1,0 +1,1435 @@
+{
+ "when": "2026-12-18T14:53:00.676Z",
+ "cfg": {
+  "servers": [
+   {
+    "name": "node",
+    "port": 3101,
+    "pid": 100418
+   },
+   {
+    "name": "rust",
+    "port": 3102,
+    "pid": 100433
+   }
+  ],
+  "endpoints": [
+   "/api/public/areas",
+   "/api/public/promo-banners",
+   "/api/public/company",
+   "/api/company/info"
+  ],
+  "concurrency": [
+   4,
+   16
+  ],
+  "requests": 4000,
+  "warmup": 400,
+  "reps": 3,
+  "maxBackgroundCpu": 15
+ },
+ "idle": {
+  "node": {
+   "rssMB": 172,
+   "processes": 1
+  },
+  "rust": {
+   "rssMB": 8.4,
+   "processes": 1
+  }
+ },
+ "results": [
+  {
+   "backend": "node",
+   "endpoint": "/api/public/areas",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 7.222,
+   "rps": 554,
+   "ms": {
+    "p50": 6.316,
+    "p95": 12.597,
+    "p99": 18.651,
+    "max": 42.134,
+    "min": 2.429
+   },
+   "serverCpuSeconds": 9,
+   "serverCpuPercentOfOneCore": 124.6,
+   "rssMBBefore": 193.3,
+   "rssMBAfter": 265.7,
+   "rssMBPeak": 265.7,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 17.9,
+   "loadAvg1AtStart": 3.24,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.7
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/areas",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 0.588,
+   "rps": 6806,
+   "ms": {
+    "p50": 0.482,
+    "p95": 1.028,
+    "p99": 2.028,
+    "max": 10.01,
+    "min": 0.226
+   },
+   "serverCpuSeconds": 0.6,
+   "serverCpuPercentOfOneCore": 102.1,
+   "rssMBBefore": 8.9,
+   "rssMBAfter": 9.3,
+   "rssMBPeak": 9.3,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 100.4,
+   "loadAvg1AtStart": 4.33,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 4.78,
+   "rps": 837,
+   "ms": {
+    "p50": 4.397,
+    "p95": 7.53,
+    "p99": 9.659,
+    "max": 15.851,
+    "min": 1.875
+   },
+   "serverCpuSeconds": 6.71,
+   "serverCpuPercentOfOneCore": 140.4,
+   "rssMBBefore": 268.9,
+   "rssMBAfter": 298,
+   "rssMBPeak": 298,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 15.4,
+   "loadAvg1AtStart": 3.82,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 0.461,
+   "rps": 8668,
+   "ms": {
+    "p50": 0.422,
+    "p95": 0.715,
+    "p99": 0.914,
+    "max": 2.057,
+    "min": 0.222
+   },
+   "serverCpuSeconds": 0.54,
+   "serverCpuPercentOfOneCore": 117,
+   "rssMBBefore": 9.3,
+   "rssMBAfter": 9.4,
+   "rssMBPeak": 9.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 76.2,
+   "loadAvg1AtStart": 3.82,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/company",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 4.108,
+   "rps": 974,
+   "ms": {
+    "p50": 3.663,
+    "p95": 6.643,
+    "p99": 8.174,
+    "max": 15.266,
+    "min": 2.211
+   },
+   "serverCpuSeconds": 5.99,
+   "serverCpuPercentOfOneCore": 145.8,
+   "rssMBBefore": 301,
+   "rssMBAfter": 313.4,
+   "rssMBPeak": 313.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 14.7,
+   "loadAvg1AtStart": 3.54,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/company",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 0.541,
+   "rps": 7391,
+   "ms": {
+    "p50": 0.485,
+    "p95": 0.882,
+    "p99": 1.196,
+    "max": 3.116,
+    "min": 0.227
+   },
+   "serverCpuSeconds": 0.66,
+   "serverCpuPercentOfOneCore": 122,
+   "rssMBBefore": 9.4,
+   "rssMBAfter": 9.6,
+   "rssMBPeak": 9.6,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 69,
+   "loadAvg1AtStart": 3.31,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 2.7
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/company/info",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 4.951,
+   "rps": 808,
+   "ms": {
+    "p50": 4.485,
+    "p95": 8.091,
+    "p99": 10.34,
+    "max": 18.214,
+    "min": 2
+   },
+   "serverCpuSeconds": 7.6,
+   "serverCpuPercentOfOneCore": 153.5,
+   "rssMBBefore": 210.4,
+   "rssMBAfter": 271.5,
+   "rssMBPeak": 313.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 14.9,
+   "loadAvg1AtStart": 3.97,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 9
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/company/info",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 0.522,
+   "rps": 7664,
+   "ms": {
+    "p50": 0.484,
+    "p95": 0.774,
+    "p99": 0.965,
+    "max": 1.762,
+    "min": 0.254
+   },
+   "serverCpuSeconds": 0.69,
+   "serverCpuPercentOfOneCore": 132.2,
+   "rssMBBefore": 9.9,
+   "rssMBAfter": 10.1,
+   "rssMBPeak": 10.1,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 68.3,
+   "loadAvg1AtStart": 3.74,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/areas",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 3.804,
+   "rps": 1051,
+   "ms": {
+    "p50": 14.729,
+    "p95": 19.327,
+    "p99": 29.007,
+    "max": 44.218,
+    "min": 6.775
+   },
+   "serverCpuSeconds": 5.73,
+   "serverCpuPercentOfOneCore": 150.6,
+   "rssMBBefore": 283.8,
+   "rssMBAfter": 292.6,
+   "rssMBPeak": 313.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 15,
+   "loadAvg1AtStart": 3.56,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/areas",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 0.341,
+   "rps": 11728,
+   "ms": {
+    "p50": 1.288,
+    "p95": 2.133,
+    "p99": 2.613,
+    "max": 4.582,
+    "min": 0.384
+   },
+   "serverCpuSeconds": 0.46,
+   "serverCpuPercentOfOneCore": 134.9,
+   "rssMBBefore": 10.4,
+   "rssMBAfter": 10.8,
+   "rssMBPeak": 10.8,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 88.4,
+   "loadAvg1AtStart": 3.76,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.9
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 3.634,
+   "rps": 1101,
+   "ms": {
+    "p50": 13.999,
+    "p95": 18.394,
+    "p99": 24.787,
+    "max": 36.088,
+    "min": 7.314
+   },
+   "serverCpuSeconds": 5.33,
+   "serverCpuPercentOfOneCore": 146.7,
+   "rssMBBefore": 293.3,
+   "rssMBAfter": 311.8,
+   "rssMBPeak": 313.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 23.5,
+   "loadAvg1AtStart": 3.92,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 0.44,
+   "rps": 9087,
+   "ms": {
+    "p50": 1.569,
+    "p95": 3.07,
+    "p99": 4.371,
+    "max": 8.781,
+    "min": 0.344
+   },
+   "serverCpuSeconds": 0.51,
+   "serverCpuPercentOfOneCore": 115.9,
+   "rssMBBefore": 10.9,
+   "rssMBAfter": 10.9,
+   "rssMBPeak": 10.9,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 93.8,
+   "loadAvg1AtStart": 3.71,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.8
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/company",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 6.485,
+   "rps": 617,
+   "ms": {
+    "p50": 24.598,
+    "p95": 39.146,
+    "p99": 49.101,
+    "max": 71.312,
+    "min": 9.804
+   },
+   "serverCpuSeconds": 7.49,
+   "serverCpuPercentOfOneCore": 115.5,
+   "rssMBBefore": 321,
+   "rssMBAfter": 331.1,
+   "rssMBPeak": 331.1,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 10.1,
+   "loadAvg1AtStart": 4.06,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.5
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/company",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 0.399,
+   "rps": 10019,
+   "ms": {
+    "p50": 1.46,
+    "p95": 2.678,
+    "p99": 3.841,
+    "max": 6.285,
+    "min": 0.297
+   },
+   "serverCpuSeconds": 0.55,
+   "serverCpuPercentOfOneCore": 137.8,
+   "rssMBBefore": 11,
+   "rssMBAfter": 11.1,
+   "rssMBPeak": 11.1,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 92,
+   "loadAvg1AtStart": 4.42,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/company/info",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 4.572,
+   "rps": 875,
+   "ms": {
+    "p50": 17.434,
+    "p95": 27.557,
+    "p99": 33.682,
+    "max": 42.314,
+    "min": 6.84
+   },
+   "serverCpuSeconds": 6.37,
+   "serverCpuPercentOfOneCore": 139.3,
+   "rssMBBefore": 331.1,
+   "rssMBAfter": 331.4,
+   "rssMBPeak": 331.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 13.9,
+   "loadAvg1AtStart": 3.89,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/company/info",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 0.409,
+   "rps": 9791,
+   "ms": {
+    "p50": 1.538,
+    "p95": 2.625,
+    "p99": 3.159,
+    "max": 5.01,
+    "min": 0.441
+   },
+   "serverCpuSeconds": 0.63,
+   "serverCpuPercentOfOneCore": 154.2,
+   "rssMBBefore": 11.3,
+   "rssMBAfter": 11.4,
+   "rssMBPeak": 11.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 88,
+   "loadAvg1AtStart": 3.29,
+   "rep": 1,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/areas",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 0.584,
+   "rps": 6848,
+   "ms": {
+    "p50": 0.508,
+    "p95": 0.992,
+    "p99": 1.383,
+    "max": 4.882,
+    "min": 0.247
+   },
+   "serverCpuSeconds": 0.62,
+   "serverCpuPercentOfOneCore": 106.1,
+   "rssMBBefore": 11.4,
+   "rssMBAfter": 11.4,
+   "rssMBPeak": 11.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 73.6,
+   "loadAvg1AtStart": 3.03,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 2
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/areas",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 4.044,
+   "rps": 989,
+   "ms": {
+    "p50": 3.683,
+    "p95": 6.496,
+    "p99": 7.704,
+    "max": 12.219,
+    "min": 2.047
+   },
+   "serverCpuSeconds": 5.84,
+   "serverCpuPercentOfOneCore": 144.4,
+   "rssMBBefore": 331.4,
+   "rssMBAfter": 331.4,
+   "rssMBPeak": 331.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 17.9,
+   "loadAvg1AtStart": 3.02,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 0.919,
+   "rps": 4351,
+   "ms": {
+    "p50": 0.781,
+    "p95": 1.737,
+    "p99": 2.981,
+    "max": 6.6,
+    "min": 0.269
+   },
+   "serverCpuSeconds": 0.7,
+   "serverCpuPercentOfOneCore": 76.1,
+   "rssMBBefore": 11.4,
+   "rssMBAfter": 11.4,
+   "rssMBPeak": 11.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 56.7,
+   "loadAvg1AtStart": 3.8,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 2.3
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 3.962,
+   "rps": 1010,
+   "ms": {
+    "p50": 3.474,
+    "p95": 6.574,
+    "p99": 8.572,
+    "max": 15.732,
+    "min": 2.032
+   },
+   "serverCpuSeconds": 5.75,
+   "serverCpuPercentOfOneCore": 145.1,
+   "rssMBBefore": 331.4,
+   "rssMBAfter": 331.3,
+   "rssMBPeak": 331.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 17.5,
+   "loadAvg1AtStart": 3.52,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/company",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 0.488,
+   "rps": 8192,
+   "ms": {
+    "p50": 0.447,
+    "p95": 0.745,
+    "p99": 0.95,
+    "max": 1.367,
+    "min": 0.216
+   },
+   "serverCpuSeconds": 0.61,
+   "serverCpuPercentOfOneCore": 124.9,
+   "rssMBBefore": 11.4,
+   "rssMBAfter": 11.4,
+   "rssMBPeak": 11.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 80.2,
+   "loadAvg1AtStart": 3.51,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.8
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/company",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 4.14,
+   "rps": 966,
+   "ms": {
+    "p50": 3.624,
+    "p95": 6.709,
+    "p99": 8.256,
+    "max": 17.286,
+    "min": 1.728
+   },
+   "serverCpuSeconds": 5.97,
+   "serverCpuPercentOfOneCore": 144.2,
+   "rssMBBefore": 331.3,
+   "rssMBAfter": 331.1,
+   "rssMBPeak": 331.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 17,
+   "loadAvg1AtStart": 3.21,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.7
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/company/info",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 0.668,
+   "rps": 5992,
+   "ms": {
+    "p50": 0.6,
+    "p95": 1.085,
+    "p99": 1.497,
+    "max": 3.737,
+    "min": 0.278
+   },
+   "serverCpuSeconds": 0.79,
+   "serverCpuPercentOfOneCore": 118.3,
+   "rssMBBefore": 11.4,
+   "rssMBAfter": 11.4,
+   "rssMBPeak": 11.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 69.4,
+   "loadAvg1AtStart": 2.72,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.9
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/company/info",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 5.59,
+   "rps": 716,
+   "ms": {
+    "p50": 5.148,
+    "p95": 8.795,
+    "p99": 11.149,
+    "max": 17.844,
+    "min": 2.208
+   },
+   "serverCpuSeconds": 7.52,
+   "serverCpuPercentOfOneCore": 134.5,
+   "rssMBBefore": 331.1,
+   "rssMBAfter": 331.1,
+   "rssMBPeak": 331.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 14.6,
+   "loadAvg1AtStart": 2.45,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/areas",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 1.346,
+   "rps": 2972,
+   "ms": {
+    "p50": 5.064,
+    "p95": 9.463,
+    "p99": 11.396,
+    "max": 16.27,
+    "min": 0.415
+   },
+   "serverCpuSeconds": 0.58,
+   "serverCpuPercentOfOneCore": 43.1,
+   "rssMBBefore": 11.4,
+   "rssMBAfter": 11.8,
+   "rssMBPeak": 11.8,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 34.8,
+   "loadAvg1AtStart": 3.46,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 2.3
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/areas",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 5.05,
+   "rps": 792,
+   "ms": {
+    "p50": 19.59,
+    "p95": 27.792,
+    "p99": 33.418,
+    "max": 40.159,
+    "min": 4.603
+   },
+   "serverCpuSeconds": 6.31,
+   "serverCpuPercentOfOneCore": 124.9,
+   "rssMBBefore": 331.2,
+   "rssMBAfter": 331.5,
+   "rssMBPeak": 331.5,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 12.6,
+   "loadAvg1AtStart": 4.16,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.5
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 0.495,
+   "rps": 8079,
+   "ms": {
+    "p50": 1.712,
+    "p95": 3.779,
+    "p99": 5.048,
+    "max": 8.881,
+    "min": 0.384
+   },
+   "serverCpuSeconds": 0.52,
+   "serverCpuPercentOfOneCore": 105,
+   "rssMBBefore": 11.8,
+   "rssMBAfter": 11.9,
+   "rssMBPeak": 11.9,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 79.2,
+   "loadAvg1AtStart": 4.42,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 4.52,
+   "rps": 885,
+   "ms": {
+    "p50": 17.236,
+    "p95": 26.278,
+    "p99": 35.184,
+    "max": 51.928,
+    "min": 3.402
+   },
+   "serverCpuSeconds": 6.36,
+   "serverCpuPercentOfOneCore": 140.7,
+   "rssMBBefore": 331.5,
+   "rssMBAfter": 331.4,
+   "rssMBPeak": 331.5,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 13.7,
+   "loadAvg1AtStart": 4.06,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/company",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 0.647,
+   "rps": 6187,
+   "ms": {
+    "p50": 2.266,
+    "p95": 5.077,
+    "p99": 6.61,
+    "max": 10.113,
+    "min": 0.334
+   },
+   "serverCpuSeconds": 0.59,
+   "serverCpuPercentOfOneCore": 91.3,
+   "rssMBBefore": 11.9,
+   "rssMBAfter": 12,
+   "rssMBPeak": 12,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 63.5,
+   "loadAvg1AtStart": 3.89,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 2.3
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/company",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 4.406,
+   "rps": 908,
+   "ms": {
+    "p50": 15.597,
+    "p95": 31.221,
+    "p99": 34.59,
+    "max": 44.664,
+    "min": 6.671
+   },
+   "serverCpuSeconds": 5.96,
+   "serverCpuPercentOfOneCore": 135.3,
+   "rssMBBefore": 331.5,
+   "rssMBAfter": 331.6,
+   "rssMBPeak": 331.6,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 13.1,
+   "loadAvg1AtStart": 3.44,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/company/info",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 0.829,
+   "rps": 4823,
+   "ms": {
+    "p50": 2.983,
+    "p95": 6.135,
+    "p99": 8.075,
+    "max": 11.667,
+    "min": 0.481
+   },
+   "serverCpuSeconds": 0.76,
+   "serverCpuPercentOfOneCore": 91.6,
+   "rssMBBefore": 12,
+   "rssMBAfter": 12.3,
+   "rssMBPeak": 12.3,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 56.9,
+   "loadAvg1AtStart": 3.88,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 1.7
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/company/info",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 4.251,
+   "rps": 941,
+   "ms": {
+    "p50": 16.18,
+    "p95": 22.999,
+    "p99": 34.122,
+    "max": 47.543,
+    "min": 4.878
+   },
+   "serverCpuSeconds": 6.64,
+   "serverCpuPercentOfOneCore": 156.2,
+   "rssMBBefore": 279.2,
+   "rssMBAfter": 304.8,
+   "rssMBPeak": 331.6,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 14.2,
+   "loadAvg1AtStart": 4.48,
+   "rep": 2,
+   "containerBackgroundCpuPercentBefore": 5.6
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/areas",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 4.087,
+   "rps": 979,
+   "ms": {
+    "p50": 3.71,
+    "p95": 6.548,
+    "p99": 7.939,
+    "max": 10.264,
+    "min": 2.049
+   },
+   "serverCpuSeconds": 5.93,
+   "serverCpuPercentOfOneCore": 145.1,
+   "rssMBBefore": 304.8,
+   "rssMBAfter": 329.2,
+   "rssMBPeak": 331.6,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 17.7,
+   "loadAvg1AtStart": 4.09,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/areas",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 0.644,
+   "rps": 6211,
+   "ms": {
+    "p50": 0.58,
+    "p95": 1.057,
+    "p99": 1.495,
+    "max": 4.397,
+    "min": 0.227
+   },
+   "serverCpuSeconds": 0.57,
+   "serverCpuPercentOfOneCore": 88.5,
+   "rssMBBefore": 12.3,
+   "rssMBAfter": 12.3,
+   "rssMBPeak": 12.3,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 64.2,
+   "loadAvg1AtStart": 3.61,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 4.207,
+   "rps": 951,
+   "ms": {
+    "p50": 3.792,
+    "p95": 6.876,
+    "p99": 8.975,
+    "max": 13.037,
+    "min": 1.956
+   },
+   "serverCpuSeconds": 5.9,
+   "serverCpuPercentOfOneCore": 140.2,
+   "rssMBBefore": 338.3,
+   "rssMBAfter": 431,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 17,
+   "loadAvg1AtStart": 3.74,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 0.508,
+   "rps": 7880,
+   "ms": {
+    "p50": 0.451,
+    "p95": 0.819,
+    "p99": 1.051,
+    "max": 3.514,
+    "min": 0.22
+   },
+   "serverCpuSeconds": 0.57,
+   "serverCpuPercentOfOneCore": 112.3,
+   "rssMBBefore": 12.3,
+   "rssMBAfter": 12.3,
+   "rssMBPeak": 12.3,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 78.3,
+   "loadAvg1AtStart": 3.46,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/company",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 6.371,
+   "rps": 628,
+   "ms": {
+    "p50": 5.635,
+    "p95": 10.383,
+    "p99": 16.292,
+    "max": 33.763,
+    "min": 2.395
+   },
+   "serverCpuSeconds": 8.96,
+   "serverCpuPercentOfOneCore": 140.6,
+   "rssMBBefore": 372.5,
+   "rssMBAfter": 374.8,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 13.7,
+   "loadAvg1AtStart": 3.17,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 7.4
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/company",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 0.488,
+   "rps": 8195,
+   "ms": {
+    "p50": 0.448,
+    "p95": 0.752,
+    "p99": 0.975,
+    "max": 1.852,
+    "min": 0.219
+   },
+   "serverCpuSeconds": 0.61,
+   "serverCpuPercentOfOneCore": 125,
+   "rssMBBefore": 12.3,
+   "rssMBAfter": 12.3,
+   "rssMBPeak": 12.3,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 79.7,
+   "loadAvg1AtStart": 3.02,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/company/info",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 4.738,
+   "rps": 844,
+   "ms": {
+    "p50": 4.304,
+    "p95": 7.464,
+    "p99": 9.397,
+    "max": 18.08,
+    "min": 1.911
+   },
+   "serverCpuSeconds": 7.11,
+   "serverCpuPercentOfOneCore": 150.1,
+   "rssMBBefore": 374.9,
+   "rssMBAfter": 375.9,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 16.4,
+   "loadAvg1AtStart": 2.94,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/company/info",
+   "concurrency": 4,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 0.611,
+   "rps": 6543,
+   "ms": {
+    "p50": 0.551,
+    "p95": 0.993,
+    "p99": 1.315,
+    "max": 2.683,
+    "min": 0.272
+   },
+   "serverCpuSeconds": 0.75,
+   "serverCpuPercentOfOneCore": 122.7,
+   "rssMBBefore": 12.3,
+   "rssMBAfter": 12.3,
+   "rssMBPeak": 12.3,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 70.1,
+   "loadAvg1AtStart": 2.91,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.1
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/areas",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 3.558,
+   "rps": 1124,
+   "ms": {
+    "p50": 13.589,
+    "p95": 19.583,
+    "p99": 25.098,
+    "max": 39.55,
+    "min": 4.71
+   },
+   "serverCpuSeconds": 5.52,
+   "serverCpuPercentOfOneCore": 155.2,
+   "rssMBBefore": 376.2,
+   "rssMBAfter": 376.4,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 15.9,
+   "loadAvg1AtStart": 2.67,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/areas",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 92,
+   "seconds": 0.338,
+   "rps": 11818,
+   "ms": {
+    "p50": 1.305,
+    "p95": 2.057,
+    "p99": 2.534,
+    "max": 4.101,
+    "min": 0.321
+   },
+   "serverCpuSeconds": 0.43,
+   "serverCpuPercentOfOneCore": 127,
+   "rssMBBefore": 12.3,
+   "rssMBAfter": 12.4,
+   "rssMBPeak": 12.4,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 97.6,
+   "loadAvg1AtStart": 2.41,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 6.615,
+   "rps": 605,
+   "ms": {
+    "p50": 24.726,
+    "p95": 41.338,
+    "p99": 56.997,
+    "max": 132.752,
+    "min": 4.848
+   },
+   "serverCpuSeconds": 7.62,
+   "serverCpuPercentOfOneCore": 115.2,
+   "rssMBBefore": 376.4,
+   "rssMBAfter": 376.7,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 9.9,
+   "loadAvg1AtStart": 2.51,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/promo-banners",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 29,
+   "seconds": 0.579,
+   "rps": 6904,
+   "ms": {
+    "p50": 2.027,
+    "p95": 4.331,
+    "p99": 5.714,
+    "max": 9.628,
+    "min": 0.337
+   },
+   "serverCpuSeconds": 0.54,
+   "serverCpuPercentOfOneCore": 93.2,
+   "rssMBBefore": 12.4,
+   "rssMBAfter": 12.5,
+   "rssMBPeak": 12.5,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 69.4,
+   "loadAvg1AtStart": 3.19,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.3
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/public/company",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 4.15,
+   "rps": 964,
+   "ms": {
+    "p50": 15.895,
+    "p95": 21.81,
+    "p99": 31.712,
+    "max": 38.226,
+    "min": 2.324
+   },
+   "serverCpuSeconds": 6.21,
+   "serverCpuPercentOfOneCore": 149.6,
+   "rssMBBefore": 376.7,
+   "rssMBAfter": 378.4,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 13.9,
+   "loadAvg1AtStart": 3.18,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/public/company",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 316,
+   "seconds": 0.378,
+   "rps": 10587,
+   "ms": {
+    "p50": 1.382,
+    "p95": 2.608,
+    "p99": 3.382,
+    "max": 5.34,
+    "min": 0.356
+   },
+   "serverCpuSeconds": 0.55,
+   "serverCpuPercentOfOneCore": 145.6,
+   "rssMBBefore": 12.6,
+   "rssMBAfter": 12.6,
+   "rssMBPeak": 12.6,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 92.2,
+   "loadAvg1AtStart": 3.03,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.2
+  },
+  {
+   "backend": "node",
+   "endpoint": "/api/company/info",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 4.585,
+   "rps": 872,
+   "ms": {
+    "p50": 16.915,
+    "p95": 31.397,
+    "p99": 38.513,
+    "max": 65.613,
+    "min": 7.34
+   },
+   "serverCpuSeconds": 6.83,
+   "serverCpuPercentOfOneCore": 149,
+   "rssMBBefore": 378.9,
+   "rssMBAfter": 378.9,
+   "rssMBPeak": 431,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 13.8,
+   "loadAvg1AtStart": 3.03,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 1.4
+  },
+  {
+   "backend": "rust",
+   "endpoint": "/api/company/info",
+   "concurrency": 16,
+   "requests": 4000,
+   "statuses": {
+    "200": 4000
+   },
+   "bytesPerResponse": 619,
+   "seconds": 0.427,
+   "rps": 9359,
+   "ms": {
+    "p50": 1.592,
+    "p95": 2.899,
+    "p99": 3.863,
+    "max": 5.919,
+    "min": 0.409
+   },
+   "serverCpuSeconds": 0.63,
+   "serverCpuPercentOfOneCore": 147.4,
+   "rssMBBefore": 12.6,
+   "rssMBAfter": 12.6,
+   "rssMBPeak": 12.6,
+   "processes": 1,
+   "loadgenCpuPercentOfOneCore": 84.2,
+   "loadAvg1AtStart": 3.62,
+   "rep": 3,
+   "containerBackgroundCpuPercentBefore": 3.6
+  }
+ ]
+}
