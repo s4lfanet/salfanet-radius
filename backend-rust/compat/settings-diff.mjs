@@ -115,7 +115,7 @@ const company = async () => {
   try {
     const keys = 'id,name,logo,address,phone,email,baseUrl';
     await check('company: 200 with the row', path, {
-      expect: (b) => (b.success === true && Object.keys(b.company).length >= 7 && b.company.id && b.company.name) || `got ${JSON.stringify(b).slice(0, 200)}`,
+      expect: (b) => (b.success === true && Object.keys(b.company).length >= 7 && Boolean(b.company.id && b.company.name)) || `got ${JSON.stringify(b).slice(0, 200)}`,
     });
     const [first] = await Promise.all([get(LEGACY, path)]);
     note(`     key order the legacy backend gives: ${Object.keys(JSON.parse(first.text).company).join()} (select order is ${keys})`);
@@ -210,8 +210,8 @@ const templates = async () => {
     if (t.COLLECTOR.length !== 0 || t.CUSTOMER_SERVICE.length !== 0 || t.MARKETING.length !== 0) fail('empty roles are not empty arrays');
     if (!t.SUPER_ADMIN.includes(perms[5].key)) fail('the inactive permission is not listed for SUPER_ADMIN');
     await selfTest(path, 'super');
-    await control('two entries swapped only in the Rust copy', path, 'super',
-      () => rustOnly(`UPDATE role_permissions SET permissionId = '${perms[0].id}' WHERE id = 'rt_b'`),
+    await control('an entry changed only in the Rust copy', path, 'super',
+      () => rustOnly(`UPDATE role_permissions SET permissionId = '${perms[3].id}' WHERE id = 'rt_b'`),
       () => rustOnly(`UPDATE role_permissions SET permissionId = '${perms[1].id}' WHERE id = 'rt_b'`));
     await control('a key renamed only in the Rust copy', path, 'super',
       () => rustOnly(`UPDATE permissions SET \`key\` = CONCAT(\`key\`, '!') WHERE id = '${perms[0].id}'`),
