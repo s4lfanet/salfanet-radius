@@ -83,6 +83,11 @@ fn api_routes() -> Router<Arc<AppState>> {
             "/api/dashboard/payment-activity",
             get(activity::payment_activity),
         )
+        .route("/api/dashboard/stats", get(activity::dashboard_stats))
+        .route(
+            "/api/dashboard/analytics",
+            get(activity::dashboard_analytics),
+        )
         .route("/api/dashboard/new-customers", get(activity::new_customers))
         .route("/api/dashboard/revenue-trend", get(activity::revenue_trend))
         // Static siblings such as `/api/pppoe/users/export` stay on Node, so

@@ -3,6 +3,7 @@
 
 import { seedActivity } from './seed-activity.mjs';
 import { seedCustomers } from './seed-customers.mjs';
+import { seedDashboard } from './seed-dashboard.mjs';
 
 export async function seedCatalog(prisma) {
   const at = (day) => new Date(Date.UTC(2026, 0, day, 3, 4, 5, day === 1 ? 0 : 678));
@@ -74,6 +75,7 @@ export async function seedCatalog(prisma) {
   await seedInvoices(prisma, at);
   await seedCustomers(prisma, at);
   await seedActivity(prisma, at);
+  await seedDashboard(prisma, at);
 
   return Object.keys(readers);
 }

@@ -9,7 +9,7 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 ## Rekap
 
-17 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
+19 endpoint berstatus `PARITY VERIFIED` terhadap backend lama dengan data sintetis lokal (`compat/diff.mjs`). Belum ada yang `READY FOR CUTOVER`. Selebihnya `NOT STARTED`.
 
 | Phase | Endpoint | Status |
 |---:|---:|---|
@@ -367,11 +367,11 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| dashboard | analytics | `GET /api/dashboard/analytics` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| dashboard | analytics | `GET /api/dashboard/analytics` | `GET /api/dashboard/analytics` | 2 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | dashboard | new-customers | `GET /api/dashboard/new-customers` | `GET /api/dashboard/new-customers` | 1 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | dashboard | payment-activity | `GET /api/dashboard/payment-activity` | `GET /api/dashboard/payment-activity` | 1 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
 | dashboard | revenue-trend | `GET /api/dashboard/revenue-trend` | `GET /api/dashboard/revenue-trend` | 1 file | — | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | otorisasi 8 aktor | Phase 3 | — |
-| dashboard | stats | `GET /api/dashboard/stats` | — | 2 file | admin | NOT STARTED | — | — | — | Phase 3 | — |
+| dashboard | stats | `GET /api/dashboard/stats` | `GET /api/dashboard/stats` | 2 file | admin | PARITY VERIFIED | lulus (lokal) | lulus (lokal, CHR) | otorisasi 8 aktor | Phase 3 | — |
 | dashboard | traffic | `GET /api/dashboard/traffic` | — | — | — | NOT STARTED | — | — | — | Phase 2 | — |
 
 ## email

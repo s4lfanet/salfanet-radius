@@ -15,9 +15,12 @@ const fixtures = JSON.parse(readFileSync(process.env.COMPAT_FIXTURES, 'utf8'));
 const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/profiles', '/api/network/routers', '/api/pppoe/installers', '/api/invoices', '/api/pppoe/users', '/api/pppoe/users/cust_acct',
   '/api/pppoe/users/online-status', '/api/notifications', '/api/manual-payments', '/api/admin/registrations',
   '/api/invoices/counts?userIds=cust_1,cust_2,nobody', '/api/admin/users/finance/permissions',
-  '/api/dashboard/payment-activity', '/api/dashboard/new-customers?month=2026-01', '/api/dashboard/revenue-trend'];
+  '/api/dashboard/payment-activity', '/api/dashboard/new-customers?month=2026-01', '/api/dashboard/revenue-trend',
+  '/api/dashboard/stats', '/api/dashboard/analytics'];
 // Query strings, compared as super admin and as a role-template user.
 const VARIANTS = [
+  ...['type=revenue', 'type=users', 'type=hotspot', 'type=sessions', 'type=financial', 'type=bogus', 'type='].map((q) => `/api/dashboard/analytics?${q}`),
+  ...['', '?month=2026-01', '?month=2026-02', '?month=2025-12', '?month=2026-13', '?month=2026-00', '?month=bad', '?month=2099-05'].map((q) => `/api/dashboard/stats${q}`),
   ...['limit=1', 'limit=0', 'limit=abc', 'unreadOnly=true', 'unreadOnly=1', 'type=payment_received', 'type=none', 'since=2026-01-02T03:04:05.678Z', 'since=2026-01-03', 'since=bogus'].map((q) => `/api/notifications?${q}`),
   ...['status=ALL', 'status=PENDING', 'status=APPROVED', 'status=REJECTED', 'status=bogus', 'userId=cust_2', 'month=2026-01', 'month=2026-02', 'month=x'].map((q) => `/api/manual-payments?${q}`),
   ...['status=all', 'status=PENDING', 'status=bogus', 'search=Calon+2', 'search=a_b', 'search=%25', 'search=6287'].map((q) => `/api/admin/registrations?${q}`),

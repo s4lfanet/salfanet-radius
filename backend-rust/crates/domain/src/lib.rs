@@ -2,6 +2,8 @@
 //! legacy Prisma queries return, because web and Flutter clients depend on it.
 
 pub mod activity;
+pub mod analytics;
+mod calendar;
 pub mod catalog;
 pub mod customers;
 pub mod dashboard;
@@ -9,5 +11,6 @@ pub mod installers;
 pub mod invoices;
 mod json;
 mod online;
+pub mod overview;
 pub mod period;
 pub mod routers;

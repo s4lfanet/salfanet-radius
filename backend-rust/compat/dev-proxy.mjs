@@ -17,7 +17,7 @@ const RUST_PATHS = new Set([
   '/api/pppoe/areas', '/api/pppoe/profiles', '/api/pppoe/installers', '/api/pppoe/users',
   '/api/hotspot/profiles', '/api/network/routers', '/api/invoices', '/api/pppoe/users/online-status',
   '/api/notifications', '/api/manual-payments', '/api/admin/registrations', '/api/invoices/counts',
-  '/api/dashboard/payment-activity', '/api/dashboard/new-customers', '/api/dashboard/revenue-trend',
+  '/api/dashboard/payment-activity', '/api/dashboard/stats', '/api/dashboard/analytics', '/api/dashboard/new-customers', '/api/dashboard/revenue-trend',
 ]);
 // Static routes that share the prefix of the customer detail route. They stay
 // on Node: anything else directly under /api/pppoe/users/ is a customer id.

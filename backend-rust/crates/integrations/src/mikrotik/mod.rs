@@ -8,6 +8,7 @@ mod wire;
 
 use std::{
     collections::{HashMap, HashSet},
+    future::Future,
     sync::Arc,
     time::Duration,
 };
@@ -23,6 +24,8 @@ use tokio::{
 
 /// Connect, login and one command together; the legacy limit.
 const ROUTER_DEADLINE: Duration = Duration::from_secs(20);
+/// One listing command, as in the legacy `PRINT_TIMEOUT_MS`.
+const PRINT_DEADLINE: Duration = Duration::from_secs(12);
 /// Routers contacted at the same time by one request.
 const MAX_CONCURRENT: usize = 16;
 const MAX_ROWS: usize = 100_000;
@@ -146,19 +149,25 @@ fn challenge_response(password: &SecretString, challenge: &str) -> Result<String
         }))
 }
 
+async fn connect(endpoint: &Endpoint) -> Result<Session<TcpStream>, Error> {
+    let stream = TcpStream::connect((endpoint.host.as_str(), endpoint.port)).await?;
+    Session::login(stream, &endpoint.username, &endpoint.password).await
+}
+
+/// `name`, else `user`; rows with neither are skipped.
+fn first_of(mut row: Record, preferred: &str, other: &str) -> Option<String> {
+    row.remove(preferred)
+        .filter(|v| !v.is_empty())
+        .or_else(|| row.remove(other))
+        .filter(|v| !v.is_empty())
+}
+
 async fn active_ppp_names(endpoint: &Endpoint) -> Result<HashSet<String>, Error> {
     let work = async {
-        let stream = TcpStream::connect((endpoint.host.as_str(), endpoint.port)).await?;
-        let mut session = Session::login(stream, &endpoint.username, &endpoint.password).await?;
-        let rows = session.print("/ppp/active/print").await?;
+        let rows = connect(endpoint).await?.print("/ppp/active/print").await?;
         Ok(rows
             .into_iter()
-            .filter_map(|mut row| {
-                row.remove("name")
-                    .filter(|n| !n.is_empty())
-                    .or_else(|| row.remove("user"))
-            })
-            .filter(|n| !n.is_empty())
+            .filter_map(|row| first_of(row, "name", "user"))
             .collect())
     };
     tokio::time::timeout(ROUTER_DEADLINE, work)
@@ -166,29 +175,132 @@ async fn active_ppp_names(endpoint: &Endpoint) -> Result<HashSet<String>, Error>
         .map_err(|_| Error::Timeout)?
 }
 
-/// Usernames with a live PPP session on any of the routers. A router that
-/// cannot be asked contributes nothing; the others are unaffected.
-pub async fn active_ppp_users(endpoints: Vec<Endpoint>) -> HashSet<String> {
+/// Runs `work` against every router at most `MAX_CONCURRENT` at a time and
+/// returns the answers keyed by router. Dropping the future (client gone,
+/// request timeout) aborts the tasks.
+async fn fan_out<T, F, Fut>(routers: Vec<(String, Endpoint)>, work: F) -> Vec<(String, T)>
+where
+    T: Send + 'static,
+    F: Fn(Endpoint) -> Fut,
+    Fut: Future<Output = T> + Send + 'static,
+{
     let permits = Arc::new(Semaphore::new(MAX_CONCURRENT));
     let mut tasks = JoinSet::new();
-    for endpoint in endpoints {
+    for (router, endpoint) in routers {
         let permits = Arc::clone(&permits);
+        let job = work(endpoint);
         tasks.spawn(async move {
             // The semaphore is never closed.
             let _permit = permits.acquire_owned().await;
-            active_ppp_names(&endpoint).await.inspect_err(|error| {
-                tracing::warn!(host = %endpoint.host, %error, "cannot list PPP sessions");
-            })
+            (router, job.await)
         });
     }
-    // Dropping the future (client gone, request timeout) aborts the tasks.
-    let mut names = HashSet::new();
+    let mut answers = Vec::new();
     while let Some(result) = tasks.join_next().await {
-        if let Ok(Ok(found)) = result {
-            names.extend(found);
+        if let Ok(answer) = result {
+            answers.push(answer);
         }
     }
-    names
+    answers
+}
+
+/// Usernames with a live PPP session on any of the routers. A router that
+/// cannot be asked contributes nothing; the others are unaffected.
+pub async fn active_ppp_users(endpoints: Vec<Endpoint>) -> HashSet<String> {
+    let routers = endpoints
+        .into_iter()
+        .map(|endpoint| (endpoint.host.clone(), endpoint))
+        .collect();
+    fan_out(routers, |endpoint| async move {
+        active_ppp_names(&endpoint)
+            .await
+            .inspect_err(|error| {
+                tracing::warn!(host = %endpoint.host, %error, "cannot list PPP sessions");
+            })
+            .unwrap_or_default()
+    })
+    .await
+    .into_iter()
+    .flat_map(|(_, names)| names)
+    .collect()
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Ppp,
+    Hotspot,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LiveSession {
+    pub router: String,
+    pub kind: Kind,
+    pub username: String,
+}
+
+/// A command that fails (for instance no hotspot package) only loses its own
+/// rows.
+async fn rows_or_empty<S: AsyncRead + AsyncWrite + Unpin>(
+    session: &mut Session<S>,
+    command: &str,
+    host: &str,
+) -> Vec<Record> {
+    match tokio::time::timeout(PRINT_DEADLINE, session.print(command)).await {
+        Ok(Ok(rows)) => rows,
+        Ok(Err(error)) => {
+            tracing::warn!(%host, %error, command, "router command failed");
+            Vec::new()
+        }
+        Err(_) => {
+            tracing::warn!(%host, command, "router command timed out");
+            Vec::new()
+        }
+    }
+}
+
+async fn router_sessions(endpoint: Endpoint) -> Vec<(Kind, String)> {
+    let work = async {
+        let mut session = connect(&endpoint).await?;
+        let ppp = rows_or_empty(&mut session, "/ppp/active/print", &endpoint.host).await;
+        let hotspot = rows_or_empty(&mut session, "/ip/hotspot/active/print", &endpoint.host).await;
+        Ok::<_, Error>(
+            ppp.into_iter()
+                .filter_map(|row| first_of(row, "name", "user").map(|n| (Kind::Ppp, n)))
+                .chain(
+                    hotspot.into_iter().filter_map(|row| {
+                        first_of(row, "user", "name").map(|n| (Kind::Hotspot, n))
+                    }),
+                )
+                .collect(),
+        )
+    };
+    match tokio::time::timeout(ROUTER_DEADLINE, work).await {
+        Ok(Ok(found)) => found,
+        Ok(Err(error)) => {
+            tracing::warn!(host = %endpoint.host, %error, "cannot list sessions");
+            Vec::new()
+        }
+        Err(_) => {
+            tracing::warn!(host = %endpoint.host, "listing sessions timed out");
+            Vec::new()
+        }
+    }
+}
+
+/// Every PPP and hotspot session on the given routers, duplicates included.
+/// A router that cannot be asked contributes nothing.
+pub async fn live_sessions(routers: Vec<(String, Endpoint)>) -> Vec<LiveSession> {
+    fan_out(routers, router_sessions)
+        .await
+        .into_iter()
+        .flat_map(|(router, found)| {
+            found.into_iter().map(move |(kind, username)| LiveSession {
+                router: router.clone(),
+                kind,
+                username,
+            })
+        })
+        .collect()
 }
 
 #[cfg(test)]

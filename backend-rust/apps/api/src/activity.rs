@@ -11,7 +11,7 @@ use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
 use salfanet_auth::Permissions;
 use salfanet_domain::{
     activity::{self, ManualPaymentFilter, NotificationFilter},
-    customers, dashboard, invoices,
+    analytics, customers, dashboard, invoices, overview,
     period::CompanyClock,
 };
 use serde_json::{Value, json};
@@ -279,6 +279,45 @@ pub async fn new_customers(
         "count": customers.len(),
         "customers": customers,
     })))
+}
+
+pub async fn dashboard_stats(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    RawQuery(raw): RawQuery,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["dashboard.view"]).await?;
+    // The legacy handler answers with the error text itself.
+    let requested = Params::parse(raw.as_deref())
+        .get("month")
+        .and_then(year_month)
+        .map(|(year, month)| (year, i64::from(month) - 1));
+    let mut body = overview::stats(&state.pool, state.fallback_timezone, requested)
+        .await
+        .map_err(|error| {
+            tracing::error!(error = ?error, "dashboard failed");
+            ApiError::Message(error.to_string())
+        })?;
+    body["success"] = json!(true);
+    Ok(Json(body))
+}
+
+pub async fn dashboard_analytics(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    RawQuery(raw): RawQuery,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["dashboard.view"]).await?;
+    let requested = Params::parse(raw.as_deref())
+        .non_empty("type")
+        .unwrap_or_else(|| "all".to_owned());
+    let data = analytics::analytics(&state.pool, state.fallback_timezone, &requested)
+        .await
+        .map_err(|error| {
+            tracing::error!(error = ?error, "analytics failed");
+            ApiError::Message(error.to_string())
+        })?;
+    Ok(Json(json!({ "success": true, "data": data })))
 }
 
 pub async fn revenue_trend(

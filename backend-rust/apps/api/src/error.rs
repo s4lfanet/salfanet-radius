@@ -17,6 +17,8 @@ pub enum ApiError {
     /// A failed route whose body is `{ success: false, error }` with status 500.
     Unsuccessful(&'static str),
     InvalidUserId,
+    /// `{ success: false, error }` with a message that reaches the client.
+    Message(String),
     Internal(AuthError),
     /// A query parameter the legacy route fails on; it answers 500.
     BadParameter {
@@ -47,6 +49,13 @@ impl IntoResponse for ApiError {
                 return (
                     StatusCode::INTERNAL_SERVER_ERROR,
                     Json(json!({ "error": message })),
+                )
+                    .into_response();
+            }
+            Self::Message(message) => {
+                return (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({ "success": false, "error": message })),
                 )
                     .into_response();
             }

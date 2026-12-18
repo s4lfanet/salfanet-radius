@@ -52,7 +52,8 @@ pub(crate) async fn usernames(
         router_ids.extend(active);
     }
 
-    let live = mikrotik::active_ppp_users(endpoints(pool, router_ids).await?).await;
+    let routers = endpoints(pool, router_ids).await?;
+    let live = mikrotik::active_ppp_users(routers.into_iter().map(|(_, e)| e).collect()).await;
     online.extend(
         live.into_iter()
             .filter(|name| wanted.contains(name.as_str())),
@@ -60,15 +61,17 @@ pub(crate) async fn usernames(
     Ok(online)
 }
 
-async fn endpoints(
+/// The routers among `router_ids` that have an address and a login.
+pub(crate) async fn endpoints(
     pool: &MySqlPool,
-    router_ids: HashSet<String>,
-) -> Result<Vec<Endpoint>, sqlx::Error> {
+    router_ids: impl IntoIterator<Item = String>,
+) -> Result<Vec<(String, Endpoint)>, sqlx::Error> {
+    let router_ids: Vec<String> = router_ids.into_iter().collect();
     if router_ids.is_empty() {
         return Ok(Vec::new());
     }
     let mut query = QueryBuilder::new(
-        "SELECT nasname, ipAddress, username, password, port FROM nas WHERE id IN (",
+        "SELECT id, nasname, ipAddress, username, password, port FROM nas WHERE id IN (",
     );
     let mut list = query.separated(", ");
     for id in router_ids {
@@ -82,7 +85,7 @@ async fn endpoints(
 }
 
 /// `None` for a router without an address or login, which cannot be asked.
-fn endpoint(row: &MySqlRow) -> Result<Option<Endpoint>, sqlx::Error> {
+fn endpoint(row: &MySqlRow) -> Result<Option<(String, Endpoint)>, sqlx::Error> {
     let filled = |column: &str| -> Result<Option<String>, sqlx::Error> {
         Ok(row
             .try_get::<Option<String>, _>(column)?
@@ -93,12 +96,15 @@ fn endpoint(row: &MySqlRow) -> Result<Option<Endpoint>, sqlx::Error> {
     let port = u16::try_from(if port == 0 { DEFAULT_API_PORT } else { port }).ok();
     Ok(
         match (host, filled("username")?, filled("password")?, port) {
-            (Some(host), Some(username), Some(password), Some(port)) => Some(Endpoint {
-                host,
-                port,
-                username,
-                password: SecretString::from(password),
-            }),
+            (Some(host), Some(username), Some(password), Some(port)) => Some((
+                row.try_get("id")?,
+                Endpoint {
+                    host,
+                    port,
+                    username,
+                    password: SecretString::from(password),
+                },
+            )),
             _ => None,
         },
     )

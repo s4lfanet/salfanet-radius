@@ -50,6 +50,11 @@ impl CompanyClock {
             .checked_sub_signed(self.offset)
     }
 
+    /// Start of the company-local day that `instant` falls on.
+    pub fn start_of_today(&self, instant: DateTime<Utc>) -> Option<NaiveDateTime> {
+        self.start_of(self.local_date(instant))
+    }
+
     /// `YYYY-MM`. Out-of-range months roll over as `Date.UTC` does.
     pub fn month(&self, year: i32, month: u32) -> Option<(NaiveDateTime, NaiveDateTime)> {
         let index = i64::from(year) * 12 + i64::from(month) - 1;
