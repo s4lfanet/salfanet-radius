@@ -16,7 +16,8 @@ const ENDPOINTS = ['/api/pppoe/areas', '/api/pppoe/profiles', '/api/hotspot/prof
   '/api/pppoe/users/online-status', '/api/notifications', '/api/manual-payments', '/api/admin/registrations',
   '/api/invoices/counts?userIds=cust_1,cust_2,nobody', '/api/admin/users/finance/permissions',
   '/api/dashboard/payment-activity', '/api/dashboard/new-customers?month=2026-01', '/api/dashboard/revenue-trend',
-  '/api/dashboard/stats', '/api/dashboard/analytics', '/api/company/info'];
+  '/api/dashboard/stats', '/api/dashboard/analytics', '/api/company/info',
+  '/api/public/areas', '/api/public/promo-banners', '/api/public/company'];
 // Query strings, compared as super admin and as a role-template user.
 const VARIANTS = [
   ...['type=revenue', 'type=users', 'type=hotspot', 'type=sessions', 'type=financial', 'type=bogus', 'type='].map((q) => `/api/dashboard/analytics?${q}`),

@@ -8,7 +8,7 @@ use axum::{
     http::{HeaderMap, StatusCode, Uri},
     response::{IntoResponse, Response},
 };
-use salfanet_domain::company;
+use salfanet_domain::{banners, catalog, company};
 use serde_json::json;
 
 use crate::{
@@ -51,4 +51,47 @@ pub async fn company_info(
     // The legacy route asks for "public, max-age=300", but next.config.ts sets
     // no-store on every /api response and wins; the layer in lib.rs does the same.
     Ok(Json(json!({ "success": true, "data": info })).into_response())
+}
+
+/// `GET /api/public/areas`: active areas for the registration form. When the
+/// read fails the legacy route answers 500 with an empty list and no message.
+pub async fn areas(State(state): State<Arc<AppState>>) -> Response {
+    match catalog::public_areas(&state.pool).await {
+        Ok(areas) => Json(json!({ "success": true, "areas": areas })).into_response(),
+        Err(error) => {
+            tracing::error!(error = ?error, "public areas failed");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({ "success": false, "areas": [] })),
+            )
+                .into_response()
+        }
+    }
+}
+
+/// `GET /api/public/promo-banners`
+pub async fn promo_banners(State(state): State<Arc<AppState>>) -> Response {
+    match banners::active(&state.pool).await {
+        Ok(banners) => Json(json!({ "success": true, "banners": banners })).into_response(),
+        Err(error) => {
+            tracing::error!(error = ?error, "promo banners failed");
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({ "success": false, "error": "Failed to load promo banners" })),
+            )
+                .into_response()
+        }
+    }
+}
+
+/// `GET /api/public/company`: never fails; a read that fails answers 200 with
+/// blank fields, as the legacy route does.
+pub async fn public_company(State(state): State<Arc<AppState>>) -> Response {
+    let company = company::public_profile(&state.pool)
+        .await
+        .unwrap_or_else(|error| {
+            tracing::error!(error = ?error, "public company failed");
+            company::public_profile_unavailable()
+        });
+    Json(json!({ "success": true, "company": company })).into_response()
 }

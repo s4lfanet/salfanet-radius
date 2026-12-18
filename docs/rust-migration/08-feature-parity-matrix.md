@@ -833,11 +833,11 @@ Fitur non-HTTP (cron, worker, konfigurasi FreeRADIUS) dilacak di [05](05-cronjob
 | Module | Feature | Legacy endpoint | Rust endpoint | Web consumer | Flutter consumer | Implementation | Contract test | Integration test | Security test | Migration | Blocker |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | public | apk-releases | `GET /api/public/apk-releases` | — | 1 file | admin, agent, collector, customer, technician | NOT STARTED | — | — | — | Phase 3 | — |
-| public | areas | `GET /api/public/areas` | — | 1 file | — | NOT STARTED | — | — | — | Phase 3 | — |
-| public | company | `GET /api/public/company` | — | 18 file | admin, agent, collector, customer, technician | NOT STARTED | — | — | — | Phase 3 | — |
+| public | areas | `GET /api/public/areas` | `GET /api/public/areas` | 1 file | publik | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | 200, kosong, 500 | Phase 3 | — |
+| public | company | `GET /api/public/company` | `GET /api/public/company` | 18 file | publik | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | 200, string kosong, tanpa baris, galat | Phase 3 | — |
 | public | payment-gateways | `GET /api/public/payment-gateways` | — | 5 file | customer | NOT STARTED | — | — | — | Phase 3 | — |
 | public | profiles | `GET /api/public/profiles` | — | 2 file | customer | NOT STARTED | — | — | — | Phase 3 | — |
-| public | promo-banners | `GET /api/public/promo-banners` | — | 1 file | agent, customer | NOT STARTED | — | — | — | Phase 3 | — |
+| public | promo-banners | `GET /api/public/promo-banners` | `GET /api/public/promo-banners` | 1 file | publik | PARITY VERIFIED | lulus (lokal) | lulus (lokal) | 200 dengan seri, kosong, 500 | Phase 3 | — |
 | public | push-config | `GET /api/public/push-config` | — | — | admin, agent, collector, customer, technician | NOT STARTED | — | — | — | Phase 3 | — |
 | public | stats | `GET /api/public/stats` | — | — | — | NOT STARTED | — | — | — | Phase 3 | — |
 | public | upload-registration | `POST /api/public/upload-registration` | — | 1 file | — | NOT STARTED | — | — | — | Phase 6 | — |

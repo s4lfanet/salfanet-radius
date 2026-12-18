@@ -19,7 +19,11 @@ if (!['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)) throw new Error
 
 const fixtures = JSON.parse(readFileSync(COMPAT_FIXTURES, 'utf8'));
 const bin = process.env.MARIADB_BIN || '';
-const copy = `${fixtures.database}_rust`;
+// COMPAT_RUST_DATABASE names the copy (staging: rs_rust); it may exist but must be empty.
+const copy = process.env.COMPAT_RUST_DATABASE || `${fixtures.database}_rust`;
+if (!/^[A-Za-z0-9_]+$/.test(copy)) throw new Error('COMPAT_RUST_DATABASE may only contain letters, digits and underscores');
+const clientName = process.env.MARIADB_CLIENT || 'mariadb.exe';
+const dumpName = process.env.MARIADB_DUMP || 'mariadb-dump.exe';
 const connection = ['-h', url.hostname, '-P', url.port || '3306', '-u', decodeURIComponent(url.username)];
 const env = { ...process.env, MYSQL_PWD: decodeURIComponent(url.password) };
 const run = (program, args, input) => {
@@ -28,9 +32,11 @@ const run = (program, args, input) => {
   return result.stdout;
 };
 
-run('mariadb.exe', [...connection, '-e', `CREATE DATABASE \`${copy}\``]);
-const dump = run('mariadb-dump.exe', [...connection, '--single-transaction', '--routines', '--triggers', fixtures.database]);
-run('mariadb.exe', [...connection, copy], dump);
+run(clientName, [...connection, '-e', `CREATE DATABASE IF NOT EXISTS \`${copy}\``]);
+const existing = Number(run(clientName, [...connection, '-N', '-e', `SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '${copy}'`]).toString().trim());
+if (existing !== 0) throw new Error(`${copy} already has ${existing} tables; refusing to load into it`);
+const dump = run(dumpName, [...connection, '--single-transaction', '--routines', '--triggers', fixtures.database]);
+run(clientName, [...connection, copy], dump);
 
 fixtures.rustDatabase = copy;
 writeFileSync(COMPAT_FIXTURES, JSON.stringify(fixtures));

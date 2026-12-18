@@ -5,6 +5,7 @@ pub mod activity;
 pub mod analytics;
 pub mod areas;
 pub mod audit;
+pub mod banners;
 mod calendar;
 pub mod catalog;
 pub mod company;

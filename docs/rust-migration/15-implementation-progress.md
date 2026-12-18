@@ -31,6 +31,28 @@
 
 **Status push**: `remote.origin.pushurl` masih `PUSH-DIBLOKIR`. Dibuka hanya setelah ada izin eksplisit, dan hanya untuk branch `feature/rust-backend-migration`.
 
+## Tahap 3A: tiga GET publik (18 Des 2026)
+
+**Dikerjakan** (satu commit per endpoint; Nginx tidak diubah, tidak ada trafik ke Rust; tidak ada penulisan): `GET /api/public/areas`, `GET /api/public/promo-banners`, `GET /api/public/company`. Rencana dan keputusan pemilik: `19-rencana-tahap-3a.md`. Pembatas laju: opsi C (ADR 019, satu path satu backend); tidak ada kode baru. `GET /api/public/stats` ditunda (menyentuh tabel voucher hotspot). Ketiga endpoint tidak memakai pembatas di kode lama.
+
+**Perbandingan** (`compat/public-diff.mjs`, dua salinan MariaDB 10.11.20 lokal berisi data, badan dibandingkan sebagai teks sehingga urutan kunci, status, dan 6 header ikut). Setiap kasus memeriksa dulu bahwa jawaban backend lama berisi data yang membuktikan apa yang diuji, supaya tidak lulus karena kedua sisi kosong. Tidak ada pengecualian: 14 perbandingan, 0 perbedaan.
+
+| Endpoint | Kasus yang identik |
+|---|---|
+| `public/areas` | 200 dengan area aktif dan nonaktif (aksen, huruf besar-kecil, angka `área 10` dan `área 2`, emoji); 200 tanpa area aktif (`areas:[]`); 500 saat tabel diganti nama (`{"success":false,"areas":[]}`, tanpa pesan); 200 setelah tabel kembali |
+| `public/promo-banners` | 200 dengan 8 banner aktif, termasuk **tiga banner yang sama pada `order` dan `createdAt`** (urutan hasil `b8 b6 b3 b4 b5 b2 b1 b9` sama di kedua sisi), nilai NULL, string kosong, emoji; 200 tanpa banner aktif; 500 (`Failed to load promo banners`); 200 setelah tabel kembali |
+| `public/company` | 200 terisi; **string kosong menjadi `null` atau pengganti** (`logo`, `phone`, footer menjadi `null`; `timezone` menjadi `Asia/Jakarta`; `name` dan `poweredBy` menjadi `""`); spasi tetap spasi dan NULL memakai pengganti; **tidak ada baris** = 200 dengan semua pengganti dan `speedtestUrl: null`; **galat baca** = 200 berisian kosong **tanpa kunci `speedtestUrl`** (10 kunci, bukan 11); 200 setelah tabel kembali |
+
+Negative control (tiap endpoint): kunci terbalik, satu kunci hilang, status lain, satu header berubah, satu nilai berubah hanya di salinan Rust; untuk banner juga satu banner berpindah urutan hanya di Rust. Semuanya tertangkap, dan pasangan cocok lagi setelah dikembalikan. Pembanding baca umum (`diff.mjs`) kini memuat ketiga rute untuk 8 aktor: **498 permintaan, 0 perbedaan, peka urutan** (dijalankan juga setelah data uji dimasukkan, karena pada data awal tabel banner masih kosong di kedua sisi; hasil yang berarti hanya yang kedua). Pembanding penulisan area: 0 perbedaan. Satu temuan perkakas, bukan kode: sempat ada 2 perbedaan karena skrip uji mengisi area dengan `NOW(3)` terpisah di dua database (selisih 1 ms); diperbaiki di skrip.
+
+**Angka tes** (Windows, Rust 1.100.1, perintah CI): fmt lulus; clippy `-D warnings` bersih; **29 tes lulus, 0 gagal, 8 dilewati** (sama dengan sebelum tahap ini: tidak ada tes unit Rust baru; paritas dibuktikan oleh pembanding `compat/`); build release berhasil.
+
+**Perbedaan yang diketahui**: tidak ada pada ketiga endpoint. Urutan banner yang seri dan hasil `ORDER BY name` pada area mengikuti MySQL pada kedua sisi (query yang sama dikirim); hasilnya sama di MariaDB 10.11.20, **belum diuji di MySQL asli**, dan penentu seri tidak ada di kode lama.
+
+**Belum teruji**: Linux asli, MySQL asli (hanya MariaDB), beban, RouterOS 6, Redis (tidak dipakai), perilaku di belakang Nginx/Cloudflare sungguhan, tabel besar (data uji kecil: 8 banner dan belasan area), CI GitHub untuk commit tahap ini (setelah push). Aturan satu-path-satu-backend belum dapat diuji sebelum ada cutover.
+
+**Rollback**: `git revert` tiga commit endpoint (`feat(rust): GET /api/public/...`); tidak menyentuh data, Nginx, atau kode Node.
+
 ## Tahap 2: rate limit dan `company/info`
 
 **Dikerjakan**
