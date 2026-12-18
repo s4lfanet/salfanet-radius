@@ -79,7 +79,7 @@ tidak dijamin MySQL.
 2. `compat/generate.mjs` dan `compat/clone.mjs`: nama database dan program klien bisa diatur lewat env (`COMPAT_DATABASE`, `COMPAT_RUST_DATABASE`, `MARIADB_CLIENT`,
    `MARIADB_DUMP`); bawaan tidak berubah; `clone` menolak memuat ke database yang sudah berisi tabel.
 
-**Belum diperbaiki (di luar tugas):** `writes-notices` — legacy (master, commit `16ede2c9`, #238) kini menjawab teks notifikasi admin dalam bahasa Indonesia, sedangkan 6 endpoint
+**Ditindaklanjuti di branch `feature/rust-notices-id`** (lihat docs/15, bagian "Notifikasi tulis berbahasa Indonesia"). Temuan awal: `writes-notices` — legacy (master, commit `16ede2c9`, #238) kini menjawab teks notifikasi admin dalam bahasa Indonesia, sedangkan 6 endpoint
 tulis notifikasi Rust (Tahap 1) masih berbahasa Inggris. Contoh: legacy `Notifikasi ditandai dibaca`, Rust `Notifications marked as read`. Fitur tulis Rust default OFF, jadi tidak ada trafik
 yang terkena, tetapi paritasnya tidak lagi benar.
 
