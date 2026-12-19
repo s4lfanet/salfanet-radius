@@ -423,6 +423,10 @@ if [ -f "${appDir}/deploy/freeradius/fix-runtime-config.sh" ]; then
   bash "${appDir}/deploy/freeradius/fix-runtime-config.sh" >> "$LOG_FILE" 2>&1 || true
 fi
 
+# Rust backend (opt-in: RUST_BACKEND_ENABLED=true in backend/.env, off by default). Runs only after the app is healthy,
+# never fails the update, and while the flag is off it does nothing but read the flag (deploy/update-lib.sh).
+type rust_update_step >/dev/null 2>&1 && { rust_update_step >> "$LOG_FILE" 2>&1 || true; }
+
 # Free the disk the update itself used. Source is in git, so no copy of the
 # old version is kept (database backups live elsewhere and are not touched).
 log "Cleanup: build cache, old source backups, package store"

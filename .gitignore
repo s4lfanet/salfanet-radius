@@ -197,3 +197,6 @@ backend/.baileys_auth/
 # Hasil build Rust (jangan di-commit)
 backend-rs/target/
 backend-rust/target/
+
+# Optional Rust backend: installed binary and its previous version (deploy/update-lib.sh)
+backend-rust/bin/

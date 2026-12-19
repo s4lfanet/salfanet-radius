@@ -1,0 +1,7 @@
+# Version of the Rust backend binary this commit of the application goes with. The web update installs it only when the
+# install has RUST_BACKEND_ENABLED=true and RUST_BACKEND_RELEASES_URL set. Empty on purpose until a release is built
+# and published (docs/rust-migration/26): fill in the tag and the sha256 of salfanet-api-x86_64-linux-musl from the
+# release workflow, in the same commit that is meant to use it.
+#
+# tag=rust-v0.1.0
+# sha256=<64 hex characters>
