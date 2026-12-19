@@ -95,6 +95,25 @@ reset_site() {
 }
 code()  { curl -s -o /dev/null -m 5 -w '%{http_code}' "http://127.0.0.1:$PORT$1"; }
 body()  { curl -s -m 5 "http://127.0.0.1:$PORT$1"; }
+# `nginx -s reload` only signals the master and returns at once; the OLD worker keeps taking connections until the new
+# one has started (measured on the dev VM: a curl ~1 ms after the reload hit the old worker in 9 of 20 trials, and the
+# new config answered 35-60 ms after the reload). So a check that depends on a reload waits for the EXPECTED answer:
+# GET every 0.2 s for up to 5 s. Anything else after 5 s is a real failure and is reported with what was seen last.
+now_ms() { echo $(( $(date +%s%N) / 1000000 )); }
+wait_get() { # path expected_code [expected_body]
+  local p=$1 want=$2 last="" got="" end=$(( $(now_ms) + 5000 ))
+  while :; do
+    last=$(curl -s -o /dev/null -m 1 -w '%{http_code}' "http://127.0.0.1:$PORT$p")
+    if [ "$last" = "$want" ]; then
+      [ $# -lt 3 ] && return 0
+      got=$(curl -s -m 1 "http://127.0.0.1:$PORT$p"); [ "$got" = "$3" ] && return 0
+    fi
+    [ "$(now_ms)" -ge "$end" ] && break
+    sleep 0.2
+  done
+  echo "     timed out after 5 s: GET $p last answered $last${got:+ (body differs from the file)}, wanted $want"
+  return 1
+}
 beside() { ls "$ROOT/nginx/sites" | grep -c 'bak-'; }
 run_new() { env -i HOME=/root PATH=/usr/local/bin:/usr/bin:/bin NGINX_SITE="$SITE" NGINX_CMD="$NGX" NGINX_BACKUP_DIR="$BK" APP_DIR="$ROOT/envapp" bash "$ROOT/files/new-fix.sh" 2>&1; }
 # The old script has no NGINX_CMD hook and calls plain `nginx` and `systemctl reload nginx`. These two wrappers make it
@@ -115,11 +134,12 @@ c0=$(code /uploads/t.png); say "     before: GET /uploads/t.png -> $c0 (the catc
 ORIG=$(sha "$SITE")
 out=$(run_new); rc=$?; echo "$out" | sed 's/^/     /'
 check "R1. exit 0" test "$rc" = 0
-check "R1. GET /uploads/t.png now answers 200 with the file's content (reload really happened)" bash -c "test '$(code /uploads/t.png)' = 200 && test \"$(body /uploads/t.png)\" = \"$(cat "$ROOT/uploads/t.png")\""
+check "R1. GET /uploads/t.png now answers 200 with the file's content (reload really happened)" wait_get /uploads/t.png 200 "$(cat "$ROOT/uploads/t.png")"
 check "R1. the nginx -t is clean" nginx_t
 check "R1. the one backup is in the backup folder, equal to the original; nothing named bak-* beside the site" bash -c "test \$(ls $BK | wc -l) = 1 && test '$ORIG' = \$(sha256sum $BK/salfanet.uploads.* | cut -d' ' -f1) && test $(beside) = 0"
 check "R1. the backup folder is mode 700" test "$(stat -c %a "$BK")" = 700
-check "R1. a script file in uploads is refused (deny rule is in place)" bash -c "echo x > $ROOT/uploads/x.sh; chmod 644 $ROOT/uploads/x.sh; test \$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$PORT/uploads/x.sh) = 403"
+echo x > "$ROOT/uploads/x.sh"; chmod 644 "$ROOT/uploads/x.sh"
+check "R1. a script file in uploads is refused (deny rule is in place)" wait_get /uploads/x.sh 403
 
 say "== R2. again: nothing changes"
 H=$(sha "$SITE"); out=$(run_new); rc=$?; echo "$out" | sed 's/^/     /'
@@ -139,7 +159,7 @@ out=$(run_new); rc=$?; echo "$out" | sed 's/^/     new: /'
 check "R3. NEW script: exit 0" test "$rc" = 0
 check "R3. leftovers are gone from beside the site and are in the backup folder" bash -c "test $(beside) = 0 && ls $BK | grep -q 'bak-uploads' && ls $BK | grep -q 'bak-4c-rollback'"
 check "R3. nginx -t is clean again" nginx_t
-check "R3. /uploads/ works (200)" test "$(code /uploads/t.png)" = 200
+check "R3. /uploads/ works (200)" wait_get /uploads/t.png 200
 check "R3. the new script says it moved them" bash -c "echo '$out' | grep -q 'moved 2 leftover'"
 
 say "== R4. an unrelated broken file named bak-old is not ours: untouched, and the change is refused"
@@ -194,7 +214,8 @@ grep -E '\[nginx\]' "$ROOT/st/update.log" | sed 's/^/     /'
 check "U1. the update finished (phase done)" test "$(phase)" = done
 check "U1. the update log shows the leftovers moved and /uploads/ served" bash -c "grep -q 'moved 3 leftover' $ROOT/st/update.log && grep -q 'now served' $ROOT/st/update.log"
 check "U1. nothing named bak-* beside the site; the three are in the backup folder" bash -c "test $(beside) = 0 && ls $BK | grep -q 'bak-uploads' && ls $BK | grep -q 'bak-4c-' && ls $BK | grep -q 'bak-4a'"
-check "U1. real nginx -t clean and GET /uploads/t.png is 200" bash -c "$NGX -t >/dev/null 2>&1 && test $(code /uploads/t.png) = 200"
+u1_ready() { nginx_t || { echo "     nginx -t fails"; return 1; }; wait_get /uploads/t.png 200; }
+check "U1. real nginx -t clean and GET /uploads/t.png is 200" u1_ready
 H=$(sha "$SITE")
 run_updater
 grep -E '\[nginx\]' "$ROOT/st/update.log" | sed 's/^/     /'
