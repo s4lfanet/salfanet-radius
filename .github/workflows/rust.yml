@@ -3,14 +3,18 @@ name: Rust backend
 # Only when the Rust workspace (or this file) changes. Nothing here needs a
 # database, a router, or a secret: the tests that do are marked #[ignore] and
 # run by hand against local services.
+# `backend/prisma/schema.prisma` is listed on purpose: a Node-side schema change can break the SQL Rust runs, and the
+# schema contract test (crates/domain/tests/schema_contract.rs) must run on that change too.
 on:
   push:
     paths:
       - 'backend-rust/**'
+      - 'backend/prisma/schema.prisma'
       - '.github/workflows/rust.yml'
   pull_request:
     paths:
       - 'backend-rust/**'
+      - 'backend/prisma/schema.prisma'
       - '.github/workflows/rust.yml'
 
 permissions:
@@ -48,6 +52,9 @@ jobs:
 
       - name: Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Schema contract (Rust SQL vs backend/prisma/schema.prisma)
+        run: cargo test -p salfanet-domain --test schema_contract
 
       - name: Test
         run: cargo test --workspace
