@@ -53,7 +53,7 @@ Rute `/api/auth/*` (NextAuth) dilayani frontend; semua `/api/*` lainnya dilayani
 | `salfanet-subdomains.conf` | Contoh server block per subdomain portal |
 | `deploy.sh` | Deploy manual dari sumber di server (lihat di bawah) |
 | `fix-pm2-limits.sh` | Menaikkan `max_memory_restart` backend di server yang sudah terpasang. Dijalankan oleh `deploy.sh` dan Update Sekarang |
-| `fix-nginx-uploads.sh` | Menambahkan blok `/uploads/` ke site Nginx yang sudah ada. Dijalankan oleh Update Sekarang |
+| `fix-nginx-uploads.sh` | Menambahkan blok `/uploads/` ke site Nginx yang sudah ada. Cadangan site disimpan di `/var/backups/salfanet-nginx` (di luar folder yang dimuat Nginx; 5 terbaru), dan sisa cadangan versi lama di sebelah site (`.bak-uploads`, `.bak-4c-*`, `.bak-4a`) dipindahkan ke sana. Dijalankan oleh Update Sekarang pada setiap pembaruan; tes: `bash backend/tests/nginx/fix-nginx-uploads.test.sh` |
 | `frontend.env.example` | Contoh variabel lingkungan frontend |
 | `freeradius/` | Konfigurasi FreeRADIUS: modul `sqlippool`, `cui`, query, dan skrip perbaikan |
 | `REGRESSION_TEST_CHECKLIST.md` | Daftar uji sebelum menyatakan sebuah rilis siap |
