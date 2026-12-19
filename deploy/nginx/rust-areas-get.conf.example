@@ -1,0 +1,63 @@
+# Cutover Nginx untuk GET /api/pppoe/areas ke backend Rust (docs/rust-migration/27). CONTOH: tidak dipasang otomatis,
+# tidak dimuat oleh updater, dan deploy/nginx/salfanet.conf tidak diubah. Dipasang hanya oleh `deploy/rust-cutover.sh
+# apply` yang dijalankan Tian, dan dicabut oleh `deploy/rust-cutover.sh rollback`.
+#
+# Prinsip (doc 24 dan 25):
+#   - GET dan HEAD ke Rust (127.0.0.1:3002). Bila Rust mati atau menjawab 502/503/504, Nginx mengulang ke Node.
+#   - POST, PUT, DELETE, OPTIONS tetap ke Node (127.0.0.1:3001) dan TIDAK punya cadangan: satu penulis per domain.
+#     (Temuan Langkah C: bila metode tulis ada di grup yang punya `backup`, POST berpindah diam-diam ke penulis lain.)
+#   - `proxy_next_upstream` tidak memuat `non_idempotent`.
+#   - Hanya path persis /api/pppoe/areas (location =). Path lain di bawah /api/ tidak berubah.
+#   - Header dan batas waktu disalin dari `location /api/` di salfanet.conf supaya perilaku untuk klien sama.
+#
+# Berkas dibagi dua karena `map` dan `upstream` hanya sah di konteks `http`, sedangkan `location` di dalam `server`:
+#   BAGIAN HTTP   -> /etc/nginx/conf.d/salfanet-rust-areas-http.conf   (dimuat Nginx; tidak berbahaya tanpa BAGIAN SERVER)
+#   BAGIAN SERVER -> /etc/nginx/snippets/salfanet-rust-areas.conf      (dimuat lewat SATU baris include di situs salfanet)
+# Baris include itu satu-satunya hal yang dipasang dan dicabut:
+#   include /etc/nginx/snippets/salfanet-rust-areas.conf; # salfanet-rust-areas (rust-cutover.sh)
+
+#--- begin http ---
+# Dipilih per metode. Metode tulis dan OPTIONS ke Node saja.
+map $request_method $salfanet_areas_upstream {
+    GET      salfanet_areas_read;
+    HEAD     salfanet_areas_read;
+    default  salfanet_areas_node;
+}
+
+# Log khusus path ini untuk pemantauan (doc 27): hanya waktu, metode, status, durasi, hulu. Tanpa cookie, query, alamat IP.
+log_format salfanet_areas '$time_iso8601|$request_method|$status|$request_time|$upstream_addr|$upstream_status|$upstream_response_time';
+
+# Baca: Rust lebih dulu, Node hanya cadangan saat Rust tidak menjawab.
+upstream salfanet_areas_read {
+    server 127.0.0.1:3002;
+    server 127.0.0.1:3001 backup;
+}
+
+# Tulis dan metode lain: hanya Node, tanpa cadangan.
+upstream salfanet_areas_node {
+    server 127.0.0.1:3001;
+}
+#--- end http ---
+
+#--- begin server ---
+location = /api/pppoe/areas {
+    proxy_pass http://$salfanet_areas_upstream;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header CF-Connecting-IP $http_cf_connecting_ip;
+    # Cookie dan Authorization ikut secara bawaan.
+    proxy_next_upstream error timeout http_502 http_503 http_504;
+    proxy_next_upstream_tries 2;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 300s;
+    proxy_send_timeout 300s;
+    # Daftar 500 area sekitar 45-70 KB: tetap di memori, tidak ditulis ke berkas sementara.
+    proxy_buffers 16 64k;
+    proxy_buffer_size 64k;
+    add_header Cache-Control 'no-store, no-cache, must-revalidate' always;
+    access_log /var/log/nginx/salfanet-areas.log salfanet_areas;
+}
+#--- end server ---
