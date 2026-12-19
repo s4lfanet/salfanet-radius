@@ -42,10 +42,10 @@ Status: **terbukti** (dibuktikan dengan uji dan ada di repo), **belum teruji**, 
 | P8 | Tabel area berukuran produksi | **belum teruji** | uji paling besar 500 baris (paritas) dan 60 baris (pengukuran). Tidak diketahui berapa area dan pelanggan per area di produksi |
 | P9 | Versi database produksi | **terbukti sebagian** | installer Ubuntu memasang **MySQL**, installer Debian **MariaDB**; Rust diuji di MySQL 8.0.46 dan MariaDB 10.11.20. Versi persis pada server Tian belum diketahui. Koneksi database lewat TLS tidak didukung klien Rust (sqlx tanpa fitur TLS): hanya koneksi lokal |
 | P10 | Pemantauan: latensi, 5xx, `cache_invalidation_failures_total`, RSS | **belum ada** | Rust punya `/metrics` (Prometheus) di port yang sama dengan API; belum ada pengumpul, dasbor, atau alarm di produksi. `cache_invalidation_failures_total` hanya bergerak bila tulis Rust dirutekan (tidak di 4A) |
-| P11 | Pemasangan Rust otomatis lewat update web (syarat keras) | **belum ada** | lihat bagian 5 |
+| P11 | Pemasangan Rust otomatis lewat update web (syarat keras) | **terbukti di staging dev (opsional, mati bawaan)** | Tahap 4B, doc 26: 54 pemeriksaan lulus dengan skrip updater asli; belum diuji di produksi atau OS lain; belum ada rilis yang dipin |
 | P12 | Rollback diuji di staging untuk konfigurasi 4A | **belum teruji** | doc 24 menguji rollback paket penuh, bukan konfigurasi 4A |
 | P13 | Kecocokan skema: kolom yang dibaca Rust vs `prisma db push` di Node | **belum ada** | Rust membaca kolom secara eksplisit; bila update Node mengubah/menghapus kolom, Rust menjawab 500 dan **tidak** jatuh ke cadangan (cadangan hanya 502/503/504). Perlu uji kontrak di CI atau pemeriksaan skema saat update (K5) |
-| P14 | Biner kompatibel dengan OS yang didukung (Ubuntu 20.04/22.04/24.04, Debian 12/13) | **belum teruji** | CI membangun di `ubuntu-latest`; biner yang dibangun di glibc baru gagal jalan di glibc lama (Ubuntu 20.04 punya glibc 2.31) |
+| P14 | Biner kompatibel dengan OS yang didukung (Ubuntu 20.04/22.04/24.04, Debian 12/13) | **terbukti sebagian** | CI rilis membangun biner musl statis (tanpa glibc; `ldd`: statically linked, diverifikasi di Ubuntu 22.04). Ubuntu 20.04, Debian nyata, dan aarch64 belum diuji; aarch64 ditolak oleh pemasangan |
 
 **Aturan:** produksi tidak disentuh sebelum P2 (konfigurasi 4A), P3, P4, P10, P11, P12, P13, dan P14 tidak lagi "belum" untuk lingkungan staging. P7, P8, P9 boleh menjadi "tercatat dan diterima" bila Tian memutuskan (K3).
 
@@ -229,8 +229,8 @@ Pekerjaan yang diperlukan (bukan bagian dokumen ini, dicatat agar keputusan tida
 | Versi database produksi persis (MySQL atau MariaDB, versi); koneksi database TLS | belum diketahui; TLS tidak didukung |
 | Pengukuran performa yang valid (pagar d gagal; jaringan membatasi) | belum ada; tidak ada klaim |
 | Pemantauan dan alarm di produksi | belum ada |
-| Pemasangan biner otomatis lewat update web (instalasi baru, update, kegagalan di tengah) | belum ada |
-| Kompatibilitas biner dengan Ubuntu 20.04/22.04/24.04 dan Debian 12/13 (glibc, arsitektur) | belum diuji |
+| Pemasangan biner otomatis lewat update web | diuji di dev VM (doc 26); belum di produksi, update bersamaan, PM2 cluster, VPS kecil |
+| Kompatibilitas biner dengan Ubuntu 20.04/22.04/24.04 dan Debian 12/13 | musl statis: jalan di Ubuntu 22.04; sisanya belum diuji |
 | Perubahan skema Node vs kolom yang dibaca Rust | belum ada uji kontrak |
 | Rollback konfigurasi 4A di staging | belum diuji |
 | Aplikasi mobile admin dan halaman web yang memakai daftar area, di depan Rust | belum diuji dengan klien nyata |
