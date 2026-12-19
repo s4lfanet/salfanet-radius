@@ -3,7 +3,7 @@
 //
 //   DATABASE_URL=… COMPAT_FIXTURES=path.json node notices-negative.mjs
 
-import { failureCount, finish, forgive, scenario } from './write-diff.mjs';
+import { failureCount, finish, forgive, scenario, seed } from './write-diff.mjs';
 
 let missed = 0;
 const control = async (label, steps, expectDifferences) => {
@@ -16,6 +16,11 @@ const control = async (label, steps, expectDifferences) => {
   else console.log(`${expectDifferences ? 'caught' : 'clean '} ${label} (${found} difference(s))`);
 };
 
+// The first control needs something to delete: a fresh pair has no read notification (writes-notices used to leave one
+// behind), and with nothing to delete both requests would answer alike and the control would prove nothing.
+for (const n of [1, 2]) {
+  await seed(`INSERT INTO notifications (id, type, title, message, isRead, createdAt) VALUES ('nn_read_${n}', 'payment_received', 'Dibaca ${n}', 'sudah dibaca', 1, '2026-03-0${n} 10:00:00.000')`);
+}
 // Two valid but different requests: the messages differ ("0 notifikasi dihapus" against "Notifikasi dihapus"-style texts).
 await control('control: another request on the Rust side', [
   { method: 'DELETE', path: '/api/notifications?read=true', rustPath: '/api/notifications?ids=nt_none', actor: 'super' },
