@@ -22,7 +22,7 @@ SITE=$ROOT/nginx/sites/salfanet
 LOG=$ROOT/nginx/logs/access.log
 ALOG=$ROOT/nginx/logs/salfanet-areas.log
 export APP_DIR=$ROOT/app NGINX_SITE=$SITE NGINX_HTTP_CONF_DIR=$ROOT/nginx/conf.d NGINX_SNIPPETS_DIR=$ROOT/nginx/snippets
-export NGINX_LOG_DIR=$ROOT/nginx/logs NGINX_CMD="$NGX" RUST_PORT=$RP NODE_PORT=$NP LOCAL_URL=http://127.0.0.1:$XP
+export NGINX_BACKUP_DIR=$ROOT/backups NGINX_LOG_DIR=$ROOT/nginx/logs NGINX_CMD="$NGX" RUST_PORT=$RP NODE_PORT=$NP LOCAL_URL=http://127.0.0.1:$XP
 CUT() { bash "$ROOT/app/deploy/rust-cutover.sh" "$@"; local rc=$?; sleep 1; return $rc; }
 sha()  { sha256sum "$1" | cut -d' ' -f1; }
 nginx_sum() { find /etc/nginx -type f -exec sha256sum {} + 2>/dev/null | sort | sha256sum | cut -d' ' -f1; }
@@ -136,9 +136,9 @@ main() {
   check "2. wrong answer: site unchanged, no files written" bash -c "test '$ORIG' = '$(sha "$SITE")' && test \"\$(find $ROOT/nginx/conf.d $ROOT/nginx/snippets -type f | wc -l)\" = 0"
   echo "PASANG" | CUT apply | sed 's/^/     /'
   check "2. exactly one include line in the site" test "$(grep -c 'salfanet-rust-areas (rust-cutover.sh)' "$SITE")" = 1
-  say "     site diff:"; diff "$ROOT/nginx/sites/salfanet" <(grep -vF 'salfanet-rust-areas (rust-cutover.sh)' "$SITE") >/dev/null; diff <(grep -vF 'salfanet-rust-areas (rust-cutover.sh)' "$SITE") "$(ls -t "$SITE".bak-4c-* | head -1)" >/dev/null && say "     (the site minus the marked line equals the backup)"
+  say "     site diff:"; diff "$ROOT/nginx/sites/salfanet" <(grep -vF 'salfanet-rust-areas (rust-cutover.sh)' "$SITE") >/dev/null; diff <(grep -vF 'salfanet-rust-areas (rust-cutover.sh)' "$SITE") "$(ls -t "$ROOT"/backups/salfanet.bak-4c-* | head -1)" >/dev/null && say "     (the site minus the marked line equals the backup)"
   check "2. site minus the marked line is byte-equal to the original" test "$(grep -vF 'salfanet-rust-areas (rust-cutover.sh)' "$SITE" | sha256sum | cut -d' ' -f1)" = "$ORIG"
-  check "2. the marked line is the only difference (1 line added)" test "$(( $(wc -l < "$SITE") - $(wc -l < "$ROOT"/nginx/sites/salfanet.bak-4c-* | head -1) ))" = 1
+  check "2. the marked line is the only difference (1 line added)" test "$(( $(wc -l < "$SITE") - $(wc -l < "$ROOT"/backups/salfanet.bak-4c-* | head -1) ))" = 1
 
   say "== 3. routing after apply"
   : > "$ROOT/stub/node.log"
@@ -163,9 +163,9 @@ main() {
   CUT status | sed 's/^/     /'
 
   say "== 4. apply again (idempotent)"
-  H1=$(sha "$SITE"); N1=$(ls "$SITE".bak-4c-* | wc -l)
+  H1=$(sha "$SITE"); N1=$(ls "$ROOT"/backups/salfanet.bak-4c-* | wc -l)
   echo "PASANG" | CUT apply | tail -2 | sed 's/^/     /'
-  check "4. site unchanged, no second include, no new backup" bash -c "test '$H1' = '$(sha "$SITE")' && test \"\$(grep -c 'salfanet-rust-areas (rust-cutover.sh)' '$SITE')\" = 1 && test \"\$(ls $SITE.bak-4c-* | wc -l)\" = '$N1'"
+  check "4. site unchanged, no second include, no new backup" bash -c "test '$H1' = '$(sha "$SITE")' && test \"\$(grep -c 'salfanet-rust-areas (rust-cutover.sh)' '$SITE')\" = 1 && test \"\$(ls $ROOT/backups/salfanet.bak-4c-* | wc -l)\" = '$N1'"
 
   say "== 5. Rust down: reads fall back to Node, writes never move"
   stop_rust
@@ -194,6 +194,8 @@ main() {
   via GET /api/pppoe/areas 200 $RP "7. GET to Rust again" -H "$COOKIE"
   CUT rollback --purge | tail -3 | sed 's/^/     /'
   check "7. include, conf.d and snippets files all gone; site byte-equal" bash -c "test '$(sha "$SITE")' = '$ORIG' && test \"\$(find $ROOT/nginx/conf.d $ROOT/nginx/snippets -type f | wc -l)\" = 0"
+  check "7. after --purge the Nginx configuration still tests clean (no leftover copy of the site in a loaded folder)" bash -c "$NGX -t 2>&1 | grep -q 'test is successful'"
+  check "7. the backups are outside every Nginx-loaded folder" bash -c "! ls $ROOT/nginx/sites $ROOT/nginx/conf.d $ROOT/nginx/snippets | grep -q bak-4c"
   via GET /api/pppoe/areas 200 $NP "7. GET on Node" -H "$COOKIE"
 
   say "== 8. nginx -t rejects the change: everything is put back, no reload"
@@ -225,4 +227,4 @@ main() {
   say "passed: $PASS  failed: $FAIL"
   [ "$FAIL" -eq 0 ]
 }
-main
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then main; fi

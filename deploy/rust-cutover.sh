@@ -16,6 +16,8 @@
 #   NGINX_SNIPPETS_DIR    /etc/nginx/snippets
 #   NGINX_CMD             nginx          (instans uji: "nginx -p /opt/x -c /opt/x/conf/nginx.conf")
 #   RUST_PORT / NODE_PORT 3002 (atau RUST_BACKEND_PORT di backend/.env) / 3001
+#   NGINX_BACKUP_DIR      /var/backups/salfanet-rust-cutover (cadangan situs; SENGAJA di luar folder yang dimuat Nginx,
+#                         karena salinan yang tertinggal di sebelah situs ikut dimuat sebagai server kedua)
 #   NGINX_LOG_DIR         /var/log/nginx (folder log khusus salfanet-areas.log)
 #   LOCAL_URL             alamat situs untuk pemeriksaan sesudah reload (opsional), mis. http://127.0.0.1:8080
 
@@ -33,6 +35,7 @@ SNIP_FILE="$SNIP_DIR/salfanet-rust-areas.conf"
 MARK="# salfanet-rust-areas (rust-cutover.sh)"
 INCLUDE_LINE="include $SNIP_FILE; $MARK"
 LOG_DIR="${NGINX_LOG_DIR:-/var/log/nginx}"
+BACKUP_DIR="${NGINX_BACKUP_DIR:-/var/backups/salfanet-rust-cutover}"
 RPORT="${RUST_PORT:-$(rust_port)}"
 NPORT="${NODE_PORT:-3001}"
 FAILS=0
@@ -118,6 +121,7 @@ cmd_preflight() {
   else
     bad "situs Nginx tidak ada: $SITE"
   fi
+  case "$BACKUP_DIR/" in "$(dirname "$SITE")/"*|"$HTTP_DIR/"*|"$SNIP_DIR/"*) bad "folder cadangan $BACKUP_DIR berada di folder konfigurasi Nginx; pindahkan (NGINX_BACKUP_DIR)";; *) okk "cadangan disimpan di $BACKUP_DIR (di luar folder konfigurasi)";; esac
   [ -f "$EXAMPLE" ] && okk "contoh konfigurasi ada" || bad "contoh konfigurasi tidak ada: $EXAMPLE"
   tmperr=$(mktemp); if TMPERR=$tmperr nginx_test; then okk "nginx -t lulus (konfigurasi saat ini)"; else bad "nginx -t gagal pada konfigurasi saat ini: $(tr "\n" " " < "$tmperr" | cut -c1-200)"; fi
   rm -f "${tmperr:-}" 2>/dev/null
@@ -146,7 +150,7 @@ cmd_status() {
 
 cmd_apply() {
   say "== apply: rencana (belum dilakukan apa pun)"
-  say "   1. salin situs $SITE -> $SITE.bak-4c-<waktu>"
+  say "   1. salin situs $SITE -> $BACKUP_DIR/salfanet.bak-4c-<waktu> (di luar folder yang dimuat Nginx)"
   say "   2. tulis $HTTP_FILE dan $SNIP_FILE (sumber: contoh di repo, port Rust $RPORT, Node $NPORT)"
   say "   3. sisipkan SATU baris di situs, sebelum 'location /api/ {':  $INCLUDE_LINE"
   say "   4. nginx -t; bila gagal, situs dikembalikan dan tidak ada reload"
@@ -162,7 +166,8 @@ cmd_apply() {
   local ans; read -r ans
   [ "$ans" = "PASANG" ] || { say "Dibatalkan: tidak ada yang diubah."; return 1; }
 
-  local bak="$SITE.bak-4c-$(date +%Y%m%d-%H%M%S)" hbak="" sbak="" err
+  local bak="$BACKUP_DIR/salfanet.bak-4c-$(date +%Y%m%d-%H%M%S)" hbak="" sbak="" err
+  mkdir -p "$BACKUP_DIR" && chmod 700 "$BACKUP_DIR" || { say "BATAL: folder cadangan $BACKUP_DIR tidak bisa dibuat."; return 1; }
   cp -p "$SITE" "$bak" || { say "BATAL: gagal menyalin situs."; return 1; }
   [ -f "$HTTP_FILE" ] && { hbak=$(mktemp); cp -p "$HTTP_FILE" "$hbak"; }
   [ -f "$SNIP_FILE" ] && { sbak=$(mktemp); cp -p "$SNIP_FILE" "$sbak"; }
@@ -197,7 +202,8 @@ cmd_rollback() {
   say "   2. nginx -t; $NGX -s reload"
   [ $purge = 1 ] && say "   3. hapus $HTTP_FILE dan $SNIP_FILE" || say "   (dua berkas konfigurasi dibiarkan, tidak berbahaya tanpa include; --purge untuk menghapus)"
   if site_has_include; then
-    local bak="$SITE.bak-4c-rollback-$(date +%Y%m%d-%H%M%S)" err
+    local bak="$BACKUP_DIR/salfanet.bak-4c-rollback-$(date +%Y%m%d-%H%M%S)" err
+    mkdir -p "$BACKUP_DIR" && chmod 700 "$BACKUP_DIR" || { say "BATAL: folder cadangan $BACKUP_DIR tidak bisa dibuat."; return 1; }
     cp -p "$SITE" "$bak" || { say "BATAL: gagal menyalin situs."; return 1; }
     grep -vF "$MARK" "$bak" > "$SITE"
     err=$(mktemp)
