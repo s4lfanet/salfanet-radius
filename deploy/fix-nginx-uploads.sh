@@ -17,7 +17,7 @@
 # includes (sites-enabled/*, conf.d/*), that copy is loaded as a SECOND server with the same name: harmless while it is
 # identical, but it breaks `nginx -t` (and so every reload and restart) as soon as anything it refers to disappears.
 # Now: (1) backups go to $NGINX_BACKUP_DIR (default /var/backups/salfanet-nginx), outside every nginx folder, and
-# only the newest 5 are kept; (2) the leftovers of earlier versions and of deploy/rust-cutover.sh
+# only the newest 5 are kept; (2) the leftovers of earlier versions and of the cutover script of the separate Rust repo (.bak-4c-*)
 # (`<site>.bak-uploads`, `<site>.bak-4c-*`, `<site>.bak-4a`) are moved there too, and put back if nginx then rejects
 # the configuration. Other files named `<site>.bak-*` are never touched. Run by Update Sekarang on every update
 # (backend/src/app/api/admin/system/changelog/route.ts) and by hand: `bash deploy/fix-nginx-uploads.sh`.
