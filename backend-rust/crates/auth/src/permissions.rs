@@ -23,6 +23,18 @@ impl Permissions {
     pub async fn load(pool: &MySqlPool, admin: &Admin) -> Result<Self, AuthError> {
         let super_admin = admin.role == SUPER_ADMIN;
         // Not cached: a revoked permission must take effect on the next request.
+        if super_admin {
+            // The legacy route reads only `permissions` for a super admin, so a
+            // damaged `role_permissions` must not fail the request.
+            let keys: Vec<(String,)> =
+                sqlx::query_as("SELECT `key` FROM permissions WHERE isActive = 1")
+                    .fetch_all(pool)
+                    .await?;
+            return Ok(Self {
+                super_admin,
+                keys: keys.into_iter().map(|(k,)| k).collect(),
+            });
+        }
         let keys: Vec<(String,)> = sqlx::query_as(
             "SELECT p.`key` FROM permissions p
              WHERE p.isActive = 1 AND (

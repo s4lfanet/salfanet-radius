@@ -332,3 +332,15 @@ fn radius_server_ip(configured: Option<&str>) -> String {
         })
         .unwrap_or_else(|| "127.0.0.1".to_owned())
 }
+
+/// `GET /api/permissions/role-templates`
+pub async fn role_templates(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, ApiError> {
+    require(&state, &headers, &["users.permissions"]).await?;
+    let templates = salfanet_domain::role_templates::templates(&state.pool)
+        .await
+        .map_err(failed("Failed to fetch role templates"))?;
+    Ok(Json(json!({ "success": true, "templates": templates })))
+}
