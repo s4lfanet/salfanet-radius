@@ -1,0 +1,109 @@
+name: Rust release binary
+
+# Builds the statically linked x86-64 binary the web updater installs when an install turns the Rust backend on
+# (docs/rust-migration/25 option B, docs/rust-migration/26). It is NOT built on every push: only for a tag named
+# `rust-v*`, by hand (workflow_dispatch), or when this file itself changes in a pull request (a dry run, so a broken
+# workflow is seen before it is needed).
+#
+# Nothing is published. The binary and its checksum are kept as a workflow artifact; for a tag a DRAFT release is made
+# as well, which someone with write access has to publish before an install can download it.
+#
+# Limits, on purpose: x86-64 Linux only (musl, static, no shared libraries). The database client has no TLS, so the
+# backend only talks to a database on the same host or a trusted network. Nothing is built on a customer's VPS.
+on:
+  push:
+    tags:
+      - 'rust-v*'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/rust-release.yml'
+      - 'backend-rust/scripts/verify-release-binary.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  TARGET: x86_64-unknown-linux-musl
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: backend-rust
+    steps:
+      - uses: actions/checkout@v4
+
+      # Toolchain and components come from rust-toolchain.toml; the musl target is added to that same toolchain.
+      - name: Install the pinned toolchain and the musl target
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends musl-tools
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend-rust
+          key: musl
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Build the static release binary
+        env:
+          SALFANET_GIT_SHA: ${{ github.sha }}
+        run: cargo build --release --locked -p salfanet-api --target "$TARGET"
+
+      - name: Verify the binary and write the checksum
+        run: |
+          sh scripts/verify-release-binary.sh \
+            "target/$TARGET/release/salfanet-api" "${{ github.sha }}" dist
+
+      - name: Check the checksum file the way an install will
+        working-directory: backend-rust/dist
+        run: sha256sum -c salfanet-api-x86_64-linux-musl.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salfanet-api-x86_64-linux-musl
+          path: |
+            backend-rust/dist/salfanet-api-x86_64-linux-musl
+            backend-rust/dist/salfanet-api-x86_64-linux-musl.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  # A draft only, and only for a tag. It stays invisible until someone publishes it.
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/rust-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: salfanet-api-x86_64-linux-musl
+          path: dist
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Rust backend $TAG" \
+            --notes "Statically linked x86-64 Linux binary of the Rust backend (built from ${GITHUB_SHA}). Draft: publish it to let installs download it. Off by default in every install." \
+            dist/salfanet-api-x86_64-linux-musl dist/salfanet-api-x86_64-linux-musl.sha256

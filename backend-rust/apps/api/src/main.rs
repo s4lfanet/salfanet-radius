@@ -9,6 +9,16 @@ use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    // Answered before anything is read from the environment, so the installer can ask a downloaded binary what it is
+    // without a database or a secret. `SALFANET_GIT_SHA` is set by the release build; a local build prints "unknown".
+    if std::env::args().nth(1).as_deref() == Some("--version") {
+        println!(
+            "salfanet-api {} ({})",
+            env!("CARGO_PKG_VERSION"),
+            option_env!("SALFANET_GIT_SHA").unwrap_or("unknown")
+        );
+        return Ok(());
+    }
     telemetry::init();
     let config = Config::from_env().context("configuration")?;
     let pool = db::pool(&config.database_url).context("DATABASE_URL")?;
