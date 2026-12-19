@@ -4,6 +4,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
+import { execErrorMessage, findEcosystemPath, isFileMissing, isMysqlPrivilegeError } from '@/lib/timezone-apply';
 
 const execFileAsync = promisify(execFile);
 
@@ -98,6 +99,8 @@ export async function POST(req: NextRequest) {
       timezoneLib: false,
       ecosystemConfig: false,
       errors: [] as string[],
+      warnings: [] as string[],
+      skipped: [] as string[],
     };
 
     // 1. Update .env file
@@ -153,12 +156,23 @@ export async function POST(req: NextRequest) {
       await fs.writeFile(timezonePath, timezoneContent, 'utf-8');
       results.timezoneLib = true;
     } catch (error: any) {
-      results.errors.push(`timezone.ts: ${error.message}`);
+      if (isFileMissing(error)) {
+        // A production (standalone) build has no src/ folder; the zone then comes from TZ / NEXT_PUBLIC_TIMEZONE in .env.
+        results.skipped.push('timezoneLib');
+        results.warnings.push('src/lib/timezone.ts tidak ada di instalasi ini (build produksi); dilewati, zona waktu dibaca dari .env');
+      } else {
+        results.errors.push(`timezone.ts: ${error.message}`);
+      }
     }
 
     // 3. Update ecosystem.config.js
     try {
-      const ecosystemPath = path.join(process.cwd(), 'production', 'ecosystem.config.js');
+      const ecosystemPath = findEcosystemPath();
+      if (!ecosystemPath) {
+        const missing: any = new Error('ecosystem.config.js not found');
+        missing.code = 'ENOENT';
+        throw missing;
+      }
       let ecosystemContent = await fs.readFile(ecosystemPath, 'utf-8');
       
       const tzEnvRegex = /TZ:\s*['"].*?['"]/g;
@@ -167,7 +181,12 @@ export async function POST(req: NextRequest) {
       await fs.writeFile(ecosystemPath, ecosystemContent, 'utf-8');
       results.ecosystemConfig = true;
     } catch (error: any) {
-      results.errors.push(`ecosystem.config.js: ${error.message}`);
+      if (isFileMissing(error)) {
+        results.skipped.push('ecosystemConfig');
+        results.warnings.push('ecosystem.config.js tidak ditemukan; dilewati. TZ tetap tersimpan di .env, jalankan restart layanan agar berlaku');
+      } else {
+        results.errors.push(`ecosystem.config.js: ${error.message}`);
+      }
     }
 
     // 4. Update MySQL timezone (Linux only)
@@ -202,18 +221,24 @@ log_bin_trust_function_creators = 1
           dbPassword = process.env.DATABASE_PASSWORD || '';
         }
         
-        const mysqlArgs = [`-u${dbUser}`];
-        if (dbPassword) mysqlArgs.push(`-p${dbPassword}`);
+        // The password goes through MYSQL_PWD, never argv: execFile puts argv into its error message, which ended up in the
+        // API response and in logs.
         await execFileAsync('mysql', [
-          ...mysqlArgs,
+          `-u${dbUser}`,
           '-e',
           `SET GLOBAL time_zone = '${mysqlOffset}';`
-        ]);
+        ], { env: dbPassword ? { ...process.env, MYSQL_PWD: dbPassword } : process.env });
         
         (results as any).mysqlTimezone = true;
         (results as any).mysqlOffset = mysqlOffset;
       } catch (error: any) {
-        results.errors.push(`mysql timezone: ${error.message}`);
+        const detail = execErrorMessage(error);
+        if (isMysqlPrivilegeError(detail)) {
+          // timezone.cnf was already written, so MySQL picks the zone up at its next restart; only the live SET GLOBAL is refused.
+          results.warnings.push('MySQL menolak SET GLOBAL time_zone (user database tidak punya hak SUPER/SYSTEM_VARIABLES_ADMIN). Konfigurasi timezone.cnf sudah ditulis dan berlaku setelah MySQL di-restart.');
+        } else {
+          results.errors.push(`mysql timezone: ${detail}`);
+        }
       }
     }
 
@@ -225,12 +250,13 @@ log_bin_trust_function_creators = 1
         await execFileAsync('sudo', ['timedatectl', 'set-timezone', timezone]);
         (results as any).systemTimezone = true;
       } catch (error: any) {
-        results.errors.push(`system timezone: ${error.message}`);
+        results.errors.push(`system timezone: ${execErrorMessage(error)}`);
       }
     }
 
     // Check if core updates were successful (MySQL and system timezone are optional on non-Linux)
-    const coreSuccess = results.envFile && results.timezoneLib && results.ecosystemConfig;
+    const stepOk = (done: boolean, name: string) => done || results.skipped.includes(name);
+    const coreSuccess = results.envFile && stepOk(results.timezoneLib, 'timezoneLib') && stepOk(results.ecosystemConfig, 'ecosystemConfig');
 
     if (coreSuccess) {
       const mysqlStatus = (results as any).mysqlTimezone ? 
@@ -240,7 +266,7 @@ log_bin_trust_function_creators = 1
       
       return NextResponse.json({
         success: true,
-        message: `Timezone updated to ${timezone}.${mysqlStatus}${systemStatus} Please restart the application.`,
+        message: `Timezone updated to ${timezone}.${mysqlStatus}${systemStatus} Please restart the application.${results.warnings.length ? ` Peringatan: ${results.warnings.join(' | ')}` : ''}`,
         results: {
           ...results,
           mysqlTimezone: (results as any).mysqlTimezone,
