@@ -194,9 +194,5 @@ skills-lock.json
 backend/.baileys_auth/
 .next.prev/
 
-# Hasil build Rust (jangan di-commit)
+# Hasil build lama (jangan di-commit)
 backend-rs/target/
-backend-rust/target/
-
-# Optional Rust backend: installed binary and its previous version (deploy/update-lib.sh)
-backend-rust/bin/
