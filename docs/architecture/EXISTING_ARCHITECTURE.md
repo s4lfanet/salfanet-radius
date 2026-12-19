@@ -15,16 +15,8 @@ Lainnya: MySQL (Prisma `provider = "mysql"`), FreeRADIUS, Redis (opsional, `iore
 ## Stack
 Next.js 16 (frontend dan backend terpisah), Prisma 6 + MySQL, `node-cron` 4, `@tanstack/react-query` di frontend, 5 APK Flutter memakai API backend.
 
-## Status migrasi Rust (dibaca dari laptop Tian, `E:\salfanet-rust`, baca-saja, 18 Des 2026)
-Branch lokal `feature/rust-backend-migration` (dari `c8d1f0f0`), **belum di-push** (`pushurl` sengaja diblokir). Workspace `backend-rust/`: `apps/api` (Axum, loopback `127.0.0.1:3002`), crates `platform`, `auth`, `domain`, `integrations` (klien RouterOS). Dokumen lengkap di `docs/rust-migration/` (00–17).
-
-Menurut `15-implementation-progress.md` (klaim dokumen itu, belum saya jalankan ulang):
-- 16 endpoint baca terdaftar di `apps/api/src/lib.rs` (areas, profiles, routers, installers, invoices, users, online-status, notifications, dashboard, dll.); 8 di antaranya sudah dibandingkan dengan backend Node (226 request, tanpa perbedaan).
-- Verifikasi auth: JWE NextAuth, JWT teknisi/kolektor/agen, sesi pelanggan, permission; 24 tes lulus termasuk CHR; fmt/clippy/build bersih (Windows, MariaDB 10.11 lokal).
-- Belum: Linux/Debian, MySQL asli, beban, baseline performa, CI, Redis, rate limit, worker/cron, billing/payment/RADIUS.
-- Nginx belum diubah; tidak ada trafik ke Rust.
-
-Catatan: `backend-rs/` yang sempat saya buat di PR ini **dihapus** karena duplikat dan lebih lemah dari pekerjaan ini.
+## Migrasi Rust (dipindah)
+Eksperimen backend Rust tidak ada lagi di repo ini (dihapus di PR #293, 20 Des 2026). Proyeknya dilanjutkan di repo terpisah https://github.com/s4lfanet/salfanet-radius-rust, dengan riwayat commit dibawa. Repo ini tetap murni Node.js dan satu-satunya backend yang melayani produksi. Rust belum pernah menerima trafik: Nginx tidak diubah dan bendera updater `RUST_BACKEND_ENABLED` sudah dihapus bersama bagian updaternya.
 
 ## Cron (`backend/cron-runner.ts`)
 35 definisi job; 12 di antaranya berjalan tiap menit sampai tiap 5 menit. Pelindung overlap sudah ada: guard in-process (`runningJobs`) plus kunci DB atomik dengan TTL 30 menit, heartbeat, dan pembersihan baris "running" yatim tiap 15 menit. Jadwal memakai zona waktu perusahaan; ada catch-up untuk job harian yang terlewat.

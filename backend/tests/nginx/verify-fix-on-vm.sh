@@ -1,8 +1,8 @@
 #!/bin/bash
-# Verifies deploy/fix-nginx-uploads.sh (branch feature/rust-fix-nginx-backup) with a REAL Nginx and through the REAL
+# Verifies deploy/fix-nginx-uploads.sh (deploy/fix-nginx-uploads.sh dari master) with a REAL Nginx and through the REAL
 # update script of the web updater. Run as root on the dev VM (never on production):
 #
-#   cd /opt/rust-staging/src && git fetch -q origin feature/rust-fix-nginx-backup \
+#   cd <klon repo di VM dev> && git fetch -q origin master \
 #     && git show FETCH_HEAD:backend/tests/nginx/verify-fix-on-vm.sh > /var/tmp/verify-fix.sh \
 #     && bash /var/tmp/verify-fix.sh 2>&1 | tee /var/tmp/verify-fix.out
 #
