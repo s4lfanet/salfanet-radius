@@ -4,7 +4,7 @@
 # The stand-in imitates the hazard that motivated the fix: when a leftover copy of the site that this project made
 # sits beside the site (`<site>.bak-uploads`, `.bak-4c-*`, `.bak-4a`), `nginx -t` fails, as it does on a server whose
 # site folder is included by nginx and where the copy refers to a file that is gone.
-# The real-Nginx proof is done on the dev VM (docs/rust-migration/29).
+# The real-Nginx proof is done on the dev VM (see PR #292).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 SCRIPT="$HERE/../../../deploy/fix-nginx-uploads.sh"
