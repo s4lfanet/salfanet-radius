@@ -29,3 +29,16 @@ Laptop (10.8.0.2) tidak bisa menjangkau port 8088: `ufw` VM menolak masuk selain
 ## Belum teruji
 
 TLS, Cloudflare Tunnel, lalu lintas nyata, beberapa instance Node (PM2 cluster), tabel besar (hanya 500 area), dan pembatas laju di belakang Nginx.
+
+## Anak-langkah sebelum C: suite `writes-*` setelah perubahan auth (#286)
+
+Dibangun dari master `55b63ac0` digabung dengan cabang `feature/rust-tahap-3b-baca`; satu pasangan database **bersih** per suite (`rs_node_f/g/h/j` dengan salinan `rs_rust_*`), MySQL 8.0.46, Redis uji port tertutup 6399.
+
+| Suite | Hasil |
+|---|---|
+| `writes-areas` | 0 selisih (23 permintaan, tabel `pppoe_areas` dan `activity_logs` identik) |
+| `writes-negative` | semua perusakan tertangkap, pasangan bersih lolos; 0 selisih |
+| `writes-notices` | 0 selisih (tabel `notifications`, `installers`, `activity_logs` identik) |
+| `notices-negative` | **kontrol pertama gagal pada pasangan bersih**, dua kali perbaikan prasyarat (lihat di bawah); sesudah itu: perbedaan sengaja tertangkap, permintaan sama lolos |
+
+Penyebab `notices-negative` gagal: kontrol pertama membandingkan `DELETE ?read=true` (lama) dengan `?ids=nt_none` (Rust) dan hanya berbeda bila ada notifikasi terbaca. Sebelumnya lulus karena tepat ada satu notifikasi terbaca (jumlah 1 = 1, kebetulan sama) setelah `writes-notices` di pasangan yang sama. Kontrolnya sekarang menanam dua baris terbaca sendiri (legacy menjawab 3, Rust 1), jadi tidak lagi bergantung pada sisa suite lain. Ini perbaikan alat uji, bukan kode Rust.
