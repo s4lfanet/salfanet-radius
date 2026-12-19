@@ -208,15 +208,15 @@ Pekerjaan yang diperlukan (bukan bagian dokumen ini, dicatat agar keputusan tida
 | K1 | Cakupan 4A hanya `GET` (dan `HEAD`) `/api/pppoe/areas` | **Setuju**, tulis tetap Node dan OFF |
 | K2 | Urutan: bangun mekanisme pemasangan otomatis (opsi B) dan uji penuh di staging **dulu**, baru produksi; atau ujikan produksi dulu hanya di server Tian secara manual | **Mekanisme dulu**; produksi tidak disentuh sebelum P11 selesai (sesuai syarat Tian). Pemasangan manual di server Tian saja hanya bila Tian menyuruh terpisah dan tetap OFF untuk instalasi lain |
 | K3 | Prasyarat yang boleh "tercatat dan diterima" tanpa uji: P7 (PM2 cluster), P8 (tabel produksi), P9 (versi DB persis) | **P7 dan P9 diterima bila dicatat; P8 tidak**: minta Tian hitungan baris `pppoe_areas` dan rata-rata pelanggan per area (angka saja) lalu uji dengan ukuran serupa |
-| K4 | Jendela waktu dan penanggung jawab pemantauan 24 jam | Dini hari hari kerja biasa, Tian hadir; hindari tanggal penagihan/jatuh tempo |
+| K4 | Jendela waktu dan penanggung jawab pemantauan 24 jam | **DIPUTUSKAN (Tian menyerahkan ke rekomendasi, 19 Des 2026):** dini hari hari kerja biasa, Tian hadir dan memantau 24 jam; hindari tanggal penagihan dan jatuh tempo, update web, dan cron berat. Hari dan jam persisnya ditetapkan Tian saat produksi siap |
 | K5 | Perlindungan kecocokan skema (uji kontrak di CI terhadap `schema.prisma`, atau pemeriksaan saat update) | **Uji kontrak di CI** sebagai syarat rilis biner; pada update gagal-pemeriksaan jangan menyalakan Rust |
 | K6 | Menambahkan `http_500` pada `proxy_next_upstream` untuk GET (cadangan Node saat Rust 500) | **Tidak** pada awalnya: menyembunyikan galat; cukup alarm 5xx. Tinjau ulang setelah masa pengamatan |
 | K7 | Pengumuman perbedaan kesegaran `userCount` (Rust selalu mutakhir; lama bisa basi sampai 5 menit) | **Terima dan umumkan** di changelog sebagai perbedaan kesegaran, bukan kontrak |
 | K8 | Pemantauan minimum (kolektor ringan, alarm 5xx dan restart, log Nginx dengan `$upstream_addr`) | **Wajib sebelum produksi**; bentuknya skrip ringan, bukan tumpukan baru |
 | K9 | Arsitektur target dan OS biner rilis (x86_64 glibc lama atau musl statis; arm64 ditunda) | **musl statis atau build di wadah Ubuntu 20.04 untuk x86_64**; arm64 hanya bila ada pengguna |
 | K10 | Pembangunan di VPS produksi | **Tidak pernah** (opsi A ditolak) |
-| K11 | Bila Nginx pada sebagian instalasi menyimpang: opsi D (proksi dalam Node) sebagai jalur cadangan | **Simpan sebagai cadangan**, jangan dibangun sekarang |
-| K12 | Siapa yang menjalankan pemasangan pertama di produksi dan di mana (hanya server Tian) | Tian sendiri, di server Tian, dengan rollback siap; instalasi lain mengikuti hanya setelah masa pengamatan |
+| K11 | Bila Nginx pada sebagian instalasi menyimpang: opsi D (proksi dalam Node) sebagai jalur cadangan | **DIPUTUSKAN (19 Des 2026):** simpan sebagai cadangan, tidak dibangun sekarang. Ditinjau lagi hanya bila penyuntingan Nginx terbukti rapuh pada instalasi nyata |
+| K12 | Siapa yang menjalankan pemasangan pertama di produksi dan di mana (hanya server Tian) | **DIPUTUSKAN (19 Des 2026):** Tian sendiri, di server Tian, dengan rollback siap; instalasi lain mengikuti hanya setelah masa pengamatan 24 jam lulus. Bendera Rust tetap OFF di semua instalasi lain |
 
 ## 7. Matriks "belum teruji"
 
