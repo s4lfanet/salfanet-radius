@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
-import { exec, spawn } from 'child_process';
+import { exec, spawn, spawnSync } from 'child_process';
 import { promisify } from 'util';
-import { existsSync, readFileSync, writeFileSync, unlinkSync, mkdirSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync, unlinkSync, mkdirSync, statSync } from 'fs';
 import { homedir } from 'os';
 import { getAppDir } from '@/server/app-version';
+import { isUpdateStale, staleStatus } from '@/lib/update-status';
 
 const execAsync = promisify(exec);
 
@@ -77,6 +78,29 @@ function readStatus(): { phase: string; step?: string; steps?: any[]; newCommit?
   }
 }
 
+/** Whether the update script is still running: true/false, or null when pgrep is not available. */
+function updateProcessAlive(): boolean | null {
+  try {
+    const r = spawnSync('pgrep', ['-f', `${STATUS_DIR}/run-update.sh`], { timeout: 3000 });
+    if (r.error) return null;
+    return r.status === 0;
+  } catch {
+    return null;
+  }
+}
+
+/** Reads the status; a "running" one whose script is gone (killed, e.g. by out-of-memory) is turned into an error. */
+function readStatusFresh(): ReturnType<typeof readStatus> {
+  const status = readStatus();
+  if (!status || status.phase !== 'running') return status;
+  let ageSec: number | null = null;
+  try { ageSec = (Date.now() - statSync(STATUS_FILE).mtimeMs) / 1000; } catch { /* unknown */ }
+  if (!isUpdateStale(status, ageSec, updateProcessAlive())) return status;
+  const dead = staleStatus(status, Math.floor(Date.now() / 1000));
+  writeStatus(dead);
+  return readStatus();
+}
+
 /** Last lines of the update log, without terminal colour codes or secrets. */
 function readLogTail(lines: number): string | undefined {
   try {
@@ -106,7 +130,7 @@ export async function GET(req: NextRequest) {
     // Poll update status if requested
     const action = new URL(req.url).searchParams.get('action');
     if (action === 'status') {
-      const status = readStatus();
+      const status = readStatusFresh();
       // On failure, the end of the log says why (the status only names the step).
       if (status?.phase === 'error') status.logTail = readLogTail(40);
       return NextResponse.json({ success: true, status: status || { phase: 'idle' } });
@@ -183,7 +207,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unknown action' }, { status: 400 });
     }
 
-    const current = readStatus();
+    const current = readStatusFresh();
     if (current?.phase === 'running') {
       return NextResponse.json({
         success: false,
