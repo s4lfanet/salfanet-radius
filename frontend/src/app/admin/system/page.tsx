@@ -28,6 +28,8 @@ interface SystemInfo {
   updateRunning: boolean;
   logExists: boolean;
   nodeVersion: string;
+  /** 'rust' bila backend-nya Rust (tanpa Node.js); kosong pada backend Node. */
+  runtime?: string;
   platform: string;
   uptime: number;
 }
@@ -132,6 +134,10 @@ export default function SystemPage() {
   const queryClient = useQueryClient();
 
   const { data: info, isLoading: loading, refetch: refetchInfo } = useApiQuery<SystemInfo>('/api/admin/system/info', { staleTime: 30000 });
+  // Alamat server diambil dari alamat yang dipakai membuka panel ini, bukan ditulis mati di kode.
+  const [host, setHost] = useState('IP-SERVER');
+  useEffect(() => { setHost(window.location.hostname); }, []);
+  const isRust = info?.runtime === 'rust';
 
   const [changelog, setChangelog] = useState<ChangelogResponse | null>(null);
   const [changelogLoading, setChangelogLoading] = useState(false);
@@ -265,7 +271,7 @@ export default function SystemPage() {
           <InfoCard icon={<Package className="w-4 h-4" />}  label={t('system.version')}      value={`v${info.version}`} />
           <InfoCard icon={<GitBranch className="w-4 h-4" />} label="Branch"                    value={info.gitBranch || 'master'} />
           <InfoCard icon={<GitCommit className="w-4 h-4" />} label={t('system.commit')}       value={info.commit} />
-          <InfoCard icon={<Server className="w-4 h-4" />}   label="Node.js"                   value={info.nodeVersion} />
+          <InfoCard icon={<Server className="w-4 h-4" />}   label={isRust ? 'Runtime' : 'Node.js'} value={info.nodeVersion} />
           <InfoCard icon={<Cpu className="w-4 h-4" />}      label="Platform"                  value={info.platform} />
           <InfoCard icon={<Clock className="w-4 h-4" />}    label={t('system.uptime')}        value={formatUptime(info.uptime)} />
         </div>
@@ -458,15 +464,25 @@ export default function SystemPage() {
           <span className="text-sm font-bold text-foreground">Cara Update - via SSH (Manual)</span>
         </div>
         <div className="p-4 space-y-4">
-          <p className="text-xs text-muted-foreground">Update juga bisa dilakukan manual via SSH ke VPS. Jalankan perintah berikut:</p>
+          <p className="text-xs text-muted-foreground">
+            Update juga bisa dilakukan manual via SSH ke server ini ({host}). Masuk sebagai root, lalu jalankan perintah berikut:
+          </p>
           <div className="space-y-1">
-            <p className="text-[11px] font-bold text-muted-foreground">VPS Lokal</p>
-            <CmdBlock>{`plink -ssh -batch -pw seven7890 root@192.168.54.129 "cd /var/www/salfanet-radius && bash vps-install/updater.sh --branch master --skip-backup" 2>&1`}</CmdBlock>
+            <p className="text-[11px] font-bold text-muted-foreground">Masuk ke server</p>
+            <CmdBlock>{`ssh root@${host}`}</CmdBlock>
           </div>
           <div className="space-y-1">
-            <p className="text-[11px] font-bold text-muted-foreground">Pantau log build (live)</p>
-            <CmdBlock>{`plink -ssh -batch -pw seven7890 root@192.168.54.129 "tail -f /tmp/update-manual.log" 2>&1`}</CmdBlock>
+            <p className="text-[11px] font-bold text-muted-foreground">Update</p>
+            <CmdBlock>{isRust
+              ? 'bash /opt/salfanet-rust/deploy/rust-update.sh apply'
+              : 'cd /var/www/salfanet-radius && bash vps-install/updater.sh --branch master --skip-backup 2>&1 | tee /tmp/update-manual.log'}</CmdBlock>
           </div>
+          {!isRust && (
+            <div className="space-y-1">
+              <p className="text-[11px] font-bold text-muted-foreground">Pantau log build (live), dari sesi SSH lain</p>
+              <CmdBlock>{'tail -f /tmp/update-manual.log'}</CmdBlock>
+            </div>
+          )}
         </div>
       </div>
     </div>
