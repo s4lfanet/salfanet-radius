@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     let validatedHost = host;
     try {
       const url = new URL(host);
-      validatedHost = url.origin; // Ensure clean URL
+      validatedHost = url.origin + url.pathname.replace(/\/+$/, ''); // keep sub-path (Native ACS: /api/v1/acs/nbi)
     } catch {
       return NextResponse.json(
         { 

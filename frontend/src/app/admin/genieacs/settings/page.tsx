@@ -17,6 +17,7 @@ interface GenieACSSettings {
   isActive: boolean;
   hasPassword?: boolean;
   nbiSecurityAcknowledged?: boolean;
+  provider?: 'genieacs' | 'native';
 }
 
 interface GenieACSSettingsResponse {
@@ -43,7 +44,8 @@ export default function GenieACSSettingsPage() {
     host: '',
     username: '',
     password: '',
-    isActive: false
+    isActive: false,
+    provider: 'genieacs'
   });
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -60,7 +62,8 @@ export default function GenieACSSettingsPage() {
         password: '',
         isActive: settingsData.settings.isActive ?? false,
         hasPassword: settingsData.settings.hasPassword ?? false,
-        nbiSecurityAcknowledged: settingsData.settings.nbiSecurityAcknowledged ?? false
+        nbiSecurityAcknowledged: settingsData.settings.nbiSecurityAcknowledged ?? false,
+        provider: settingsData.settings.provider === 'native' ? 'native' : 'genieacs'
       });
     }
   }, [settingsData]);
@@ -108,6 +111,7 @@ export default function GenieACSSettingsPage() {
       const payload: Record<string, string | boolean> = {
         host: settings.host,
         username: settings.username,
+        provider: settings.provider === 'native' ? 'native' : 'genieacs',
       };
       if (settings.password) payload.password = settings.password;
       // Belt-and-suspenders: if the admin already acknowledged the NBI
@@ -234,6 +238,34 @@ export default function GenieACSSettingsPage() {
             </div>
           )}
 
+          {/* Penyedia ACS */}
+          <div>
+            <label className="block text-xs font-medium text-foreground mb-1.5">Penyedia ACS</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {([
+                ['genieacs', 'GenieACS asli', 'Server GenieACS sendiri (NBI port 7557).'],
+                ['native', 'Native ACS (Salfanet NMS)', 'ACS bawaan Salfanet NMS lewat API kompatibel NBI.'],
+              ] as const).map(([value, label, desc]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setSettings({ ...settings, provider: value })}
+                  className={`text-left p-3 rounded-lg border text-xs transition-colors ${settings.provider === value ? 'border-primary bg-primary/10' : 'border-border bg-card hover:bg-muted'}`}
+                >
+                  <span className="block font-medium text-foreground">{label}</span>
+                  <span className="block text-muted-foreground mt-0.5">{desc}</span>
+                </button>
+              ))}
+            </div>
+            {settings.provider === 'native' && (
+              <p className="text-xs text-muted-foreground mt-2">
+                Isi URL dengan alamat NMS, contoh <code>http://192.168.54.131:5000/api/v1/acs/nbi</code>. Username bebas (mis. <code>radius</code>),
+                kata sandi diisi <b>token API NMS</b> (NMS → Kustomisasi, kemampuan <code>acs:read,acs:write</code>). Preset, Provision, dan Virtual Parameter
+                tidak dipakai di mode ini — atur lewat tab Provisioning/Preset di NMS. Lihat <Link href="/admin/genieacs/guide" className="text-primary underline">Panduan</Link>.
+              </p>
+            )}
+          </div>
+
           {/* Info Box */}
           <div className="flex items-start gap-2 p-3 bg-primary/10 border border-primary/30 rounded-lg">
             <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
@@ -253,7 +285,7 @@ export default function GenieACSSettingsPage() {
               value={settings.host || ''}
               onChange={(e) => setSettings({ ...settings, host: e.target.value })}
               className="w-full px-3 py-2 text-sm border border-border rounded-lg bg-card focus:ring-2 focus:ring-primary focus:border-primary"
-              placeholder="http://genieacs.local:7557"
+              placeholder={settings.provider === 'native' ? 'http://nms.local/api/v1/acs/nbi' : 'http://genieacs.local:7557'}
               required
             />
           </div>
@@ -269,7 +301,7 @@ export default function GenieACSSettingsPage() {
                 value={settings.username || ''}
                 onChange={(e) => setSettings({ ...settings, username: e.target.value })}
                 className="w-full px-3 py-2 text-sm border border-border rounded-lg bg-card focus:ring-2 focus:ring-primary focus:border-primary"
-                placeholder="admin"
+                placeholder={settings.provider === 'native' ? 'radius' : 'admin'}
                 required
               />
             </div>

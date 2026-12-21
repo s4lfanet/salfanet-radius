@@ -1684,6 +1684,9 @@ model genieacsSettings {
   // NBI actually enforces them. Gates the one-time warning modal on the
   // settings page; does not affect NBI request behavior.
   nbiSecurityAcknowledged Boolean @default(false)
+  // Penyedia ACS: "genieacs" (GenieACS asli) atau "native" (Native ACS Salfanet NMS lewat
+  // /api/v1/acs/nbi; username bebas, password = token API NMS).
+  provider  String   @default("genieacs")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

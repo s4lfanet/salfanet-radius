@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   Cpu,
@@ -11,6 +12,16 @@ import {
   Zap,
   BookOpen,
 } from 'lucide-react';
+
+// Hanya ada di GenieACS asli; Native ACS NMS memakai Provisioning/Preset di NMS sendiri.
+const GENIEACS_ONLY = new Set([
+  '/admin/genieacs/presets',
+  '/admin/genieacs/provisions',
+  '/admin/genieacs/virtual-parameters',
+  '/admin/genieacs/vp-scripts',
+  '/admin/genieacs/config',
+  '/admin/genieacs/parameter-config',
+]);
 
 const NAV_ITEMS = [
   { href: '/admin/genieacs/devices', label: 'Devices', icon: Cpu },
@@ -42,6 +53,16 @@ interface Props {
  */
 export function GenieACSLayout({ children, title }: Props) {
   const pathname = usePathname();
+  const [native, setNative] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/settings/genieacs')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d?.settings?.provider === 'native') setNative(true); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const items = native ? NAV_ITEMS.filter((i) => !GENIEACS_ONLY.has(i.href)) : NAV_ITEMS;
 
   return (
     <div className="flex gap-6">
@@ -51,7 +72,7 @@ export function GenieACSLayout({ children, title }: Props) {
           GenieACS
         </p>
         <nav className="space-y-0.5">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {items.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(href + '/');
             return (
               <Link
