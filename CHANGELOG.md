@@ -14,6 +14,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 22 Des 2026 (1)
+
+- APK admin 2.0.25: status perangkat di menu GenieACS kini sama dengan web. Sebelumnya semua perangkat tampil Offline di APK walau online di web (APK membandingkan status "online" huruf kecil, padahal server mengirim "Online"). Filter Online/Offline ikut diperbaiki.
+- Versi semua APK (admin, teknisi, kolektor, agen, pelanggan) naik bersama ke 2.0.25; hanya APK admin yang berubah perilakunya.
+
+---
+
 ## 18 Des 2026 (3)
 
 - Efisiensi: layanan FreeRADIUS kini memakai koneksi database bersama, tidak lagi membuat kumpulan koneksi MySQL sendiri. Mengurangi koneksi dan memori.
