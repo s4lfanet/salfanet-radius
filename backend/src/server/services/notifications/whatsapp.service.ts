@@ -1,12 +1,13 @@
 import 'server-only'
 import { prisma } from '@/server/db/client';
 import { sendViaMetaCloud } from './meta-cloud';
+import { sendViaGokachat } from './gokachat';
 import { sendVia360dialog, sendViaTwilio, sendViaQiscus, sendViaQontak } from './wa-bsp';
 
 interface WhatsAppProvider {
   id: string;
   name: string;
-  type: 'fonnte' | 'waha' | 'mpwa' | 'wablas' | 'gowa' | 'wablast' | 'kirimi' | 'baileys' | 'meta' | '360dialog' | 'twilio' | 'qiscus' | 'qontak';
+  type: 'fonnte' | 'waha' | 'mpwa' | 'wablas' | 'gowa' | 'wablast' | 'kirimi' | 'gokachat' | 'baileys' | 'meta' | '360dialog' | 'twilio' | 'qiscus' | 'qontak';
   apiKey: string;
   apiUrl: string;
   isActive: boolean;
@@ -311,6 +312,8 @@ export class WhatsAppService {
         return await this.sendViaWABlast(provider, phone, message);
       case 'kirimi':
         return await this.sendViaKirimi(provider, phone, message);
+      case 'gokachat':
+        return await sendViaGokachat(provider, phone, message);
       case 'baileys':
         return await this.sendViaBaileys(provider, phone, message);
       case 'meta':

@@ -36,6 +36,7 @@ const getProviderColor = (type?: string) => {
     case 'gowa': return 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400';
     case 'wablast': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
     case 'kirimi': return 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400';
+    case 'gokachat': return 'bg-lime-100 text-lime-700 dark:bg-lime-900/30 dark:text-lime-400';
     case 'baileys': return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400';
     default: return 'bg-gray-100 text-foreground dark:bg-gray-800 dark:text-muted-foreground';
   }

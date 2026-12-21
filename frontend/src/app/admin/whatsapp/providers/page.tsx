@@ -97,6 +97,7 @@ export default function WhatsAppProvidersPage() {
     fonnte: 'https://api.fonnte.com/send',
     wablas: 'https://wa.wablas.com',
     kirimi: 'https://api.kirimi.id',
+    gokachat: 'https://gokachat.com/api/v1/unofficial',
     meta: 'https://graph.facebook.com/v22.0',
     '360dialog': 'https://waba-v2.360dialog.io',
     twilio: 'https://api.twilio.com',
@@ -168,7 +169,7 @@ export default function WhatsAppProvidersPage() {
       return;
     }
 
-    if ((formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi') && !formData.apiKey) {
+    if ((formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'gokachat') && !formData.apiKey) {
       addToast({ type: 'error', title: 'Error!', description: t('whatsapp.apiKeyRequiredFor').replace('{type}', formData.type.toUpperCase()) });
       return;
     }
@@ -323,6 +324,7 @@ export default function WhatsAppProvidersPage() {
       case 'gowa': return 'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400';
       case 'wablast': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400';
       case 'kirimi': return 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400';
+      case 'gokachat': return 'bg-lime-100 text-lime-700 dark:bg-lime-900/30 dark:text-lime-400';
       case 'meta': return 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400';
       case '360dialog': return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400';
       case 'twilio': return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400';
@@ -691,6 +693,7 @@ export default function WhatsAppProvidersPage() {
                     <option value="fonnte" className="dark:bg-card">Fonnte</option>
                     <option value="wablas" className="dark:bg-card">Wablas</option>
                     <option value="kirimi" className="dark:bg-card">Kirimi.id</option>
+                    <option value="gokachat" className="dark:bg-card">GoKaChat (WhatsApp Unofficial)</option>
                     <option value="meta" className="dark:bg-card">WhatsApp Cloud API (Meta resmi)</option>
                     <option value="360dialog" className="dark:bg-card">360dialog (BSP resmi)</option>
                     <option value="twilio" className="dark:bg-card">Twilio WhatsApp (BSP resmi)</option>
@@ -758,8 +761,8 @@ export default function WhatsAppProvidersPage() {
                   )}
                 </div>
                 <div>
-                  <ModalLabel required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'meta' || formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak')}>{formData.type === 'meta' ? 'Access Token' : t('whatsapp.apiKey')}</ModalLabel>
-                  <ModalInput type="text" value={formData.type === 'baileys' ? 'internal' : formData.apiKey} onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })} placeholder={formData.type === 'gowa' ? 'username:password' : formData.type === 'kirimi' ? 'user_code:secret' : 'API Key or Token'} required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'meta' || formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak')} disabled={formData.type === 'baileys'} />
+                  <ModalLabel required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'gokachat' || formData.type === 'meta' || formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak')}>{formData.type === 'meta' ? 'Access Token' : t('whatsapp.apiKey')}</ModalLabel>
+                  <ModalInput type="text" value={formData.type === 'baileys' ? 'internal' : formData.apiKey} onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })} placeholder={formData.type === 'gowa' ? 'username:password' : formData.type === 'kirimi' ? 'user_code:secret' : formData.type === 'gokachat' ? 'gkc_...' : 'API Key or Token'} required={(formData.type === 'mpwa' || formData.type === 'gowa' || formData.type === 'kirimi' || formData.type === 'meta' || formData.type === '360dialog' || formData.type === 'twilio' || formData.type === 'qiscus' || formData.type === 'qontak')} disabled={formData.type === 'baileys'} />
                   {formData.type === 'qiscus' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: AppID:SecretKey (dari dashboard Qiscus Omnichannel)</p>}
                   {formData.type === 'qontak' && <p className="text-[11px] text-muted-foreground mt-0.5">Access token API Qontak (Bearer)</p>}
                   {formData.type === '360dialog' && <p className="text-[11px] text-muted-foreground mt-0.5">D360-API-KEY dari 360dialog Hub (nomor sudah terhubung ke WhatsApp)</p>}
@@ -767,6 +770,7 @@ export default function WhatsAppProvidersPage() {
                   {formData.type === 'meta' && <p className="text-[11px] text-muted-foreground mt-0.5">Token permanen dari System User di Meta Business (izin whatsapp_business_messaging)</p>}
                   {formData.type === 'gowa' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: username:password</p>}
                   {formData.type === 'kirimi' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: user_code:secret (dari dashboard kirimi.id)</p>}
+                  {formData.type === 'gokachat' && <p className="text-[11px] text-muted-foreground mt-0.5">API token (diawali gkc_) dari dashboard GoKaChat. Nomor harus sudah ditautkan lewat scan QR di WhatsApp Unofficial.</p>}
                   {formData.type === 'wablas' && <p className="text-[11px] text-muted-foreground mt-0.5">Format: <b>token.secret_key</b> (dari Device → Settings di dashboard Wablas)</p>}
                 </div>
               </div>
@@ -822,6 +826,13 @@ export default function WhatsAppProvidersPage() {
                   </div>
                   <p className="text-[11px] text-muted-foreground -mt-2">Meta hanya mengizinkan pesan bebas dalam 24 jam setelah pelanggan membalas. Di luar itu pesan dikirim lewat template yang sudah disetujui Meta, dengan satu variabel {'{{1}}'} berisi isi pesan. Tanpa template, pengingat tagihan dan OTP akan ditolak Meta.</p>
                 </>
+              )}
+              {formData.type === 'gokachat' && (
+                <div>
+                  <ModalLabel>Device ID (opsional)</ModalLabel>
+                  <ModalInput type="text" value={formData.senderNumber} onChange={(e) => setFormData({ ...formData, senderNumber: e.target.value })} placeholder="kosongkan untuk memakai device pertama" />
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Isi hanya bila akun punya beberapa device (lihat GET /account di dokumentasi GoKaChat).</p>
+                </div>
               )}
               {formData.type === 'kirimi' && (
                 <div>
