@@ -783,7 +783,10 @@ export const GUIDES: PageGuide[] = [
       'Cari perangkat dengan nomor seri atau username PPPoE.',
       'Buka detail untuk ganti SSID dan password WiFi, reboot, atau refresh parameter.',
     ],
-    notes: ['Perintah dikirim saat perangkat berkomunikasi dengan GenieACS; perangkat offline baru menjalankannya saat online.'],
+    notes: [
+      'Perintah dikirim saat perangkat berkomunikasi dengan GenieACS; perangkat offline baru menjalankannya saat online.',
+      'Server ACS bisa GenieACS asli atau Native ACS Salfanet NMS — pilih di Pengaturan GenieACS (Penyedia ACS). Langkah lengkap ada di Panduan GenieACS → Native ACS.',
+    ],
     related: [
       { label: 'Pengaturan GenieACS', href: '/admin/genieacs/settings' },
       { label: 'Panduan GenieACS lengkap', href: '/admin/genieacs/guide' },

@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 21 Des 2026 (1)
+
+- Integrasi ACS: server ACS kini bisa dipilih di Pengaturan GenieACS — GenieACS asli atau Native ACS bawaan Salfanet NMS (lewat API kompatibel NBI `/api/v1/acs/nbi`, kata sandi = token API NMS). Perangkat, WiFi pelanggan, portal teknisi, reboot, dan cek ONT bekerja sama di kedua mode. Menu Preset/Provision/Virtual Parameter disembunyikan di mode Native ACS. Kolom `provider` ditambahkan otomatis oleh updater (tanpa langkah manual).
+- Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
+- Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
+
+---
+
 ## 18 Des 2026 (3)
 
 - Efisiensi: layanan FreeRADIUS kini memakai koneksi database bersama, tidak lagi membuat kumpulan koneksi MySQL sendiri. Mengurangi koneksi dan memori.

@@ -7,6 +7,7 @@ import { GenieACSLayout } from '@/components/genieacs/GenieACSLayout';
 type SectionId =
   | 'overview'
   | 'setup'
+  | 'native-acs'
   | 'ont-config'
   | 'devices'
   | 'wifi'
@@ -24,6 +25,7 @@ type SectionId =
 const SECTIONS: { id: SectionId; label: string; icon: typeof BookOpen }[] = [
   { id: 'overview', label: 'Overview', icon: BookOpen },
   { id: 'setup', label: 'Setup GenieACS', icon: Server },
+  { id: 'native-acs', label: 'Native ACS (Salfanet NMS)', icon: Server },
   { id: 'ont-config', label: 'ONT Configuration', icon: Cpu },
   { id: 'devices', label: 'Device Management', icon: Cpu },
   { id: 'wifi', label: 'WiFi Configuration', icon: Wifi },
@@ -112,6 +114,76 @@ function Section({ id }: { id: SectionId }) {
               </tbody>
             </table>
           </div>
+        </div>
+      );
+
+    case 'native-acs':
+      return (
+        <div className="space-y-3 text-sm text-muted-foreground">
+          <p>
+            Selain GenieACS asli, Salfanet Radius bisa memakai <b>Native ACS</b> bawaan Salfanet NMS (ACS berbasis Rust, TR-069/CWMP)
+            sebagai server ACS. Pilih salah satu di <b>Pengaturan → Penyedia ACS</b>. Halaman perangkat, WiFi pelanggan, portal teknisi,
+            reboot, dan cek status ONT tetap sama — hanya server di belakangnya yang berbeda.
+          </p>
+
+          <h4 className="font-semibold text-foreground">Syarat</h4>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Salfanet NMS versi terbaru dengan Native ACS aktif (NMS → ACS Native → Pengaturan) dan modem diarahkan ke URL ACS NMS (port CWMP 7547).</li>
+            <li>Server Radius bisa menjangkau alamat NMS (HTTP/HTTPS) — cek firewall antar server.</li>
+          </ul>
+
+          <h4 className="font-semibold text-foreground">Langkah di Salfanet NMS</h4>
+          <ol className="list-decimal space-y-1 pl-5">
+            <li>Buka <b>Kustomisasi</b> → buat token API baru, mis. nama <code>radius</code>.</li>
+            <li>Isi kemampuan <code>acs:read,acs:write</code>. Tambahkan <code>acs:reset</code> hanya bila Radius perlu factory reset (tanda <code>*</code> tidak mencakup izin ini).</li>
+            <li>Salin token (<code>snms_...</code>) — hanya tampil sekali.</li>
+            <li>Pemilik token wajib punya izin NMS: lihat ONU, kelola GenieACS, dan konfigurasi ONU (untuk ubah parameter).</li>
+          </ol>
+
+          <h4 className="font-semibold text-foreground">Langkah di Salfanet Radius</h4>
+          <ol className="list-decimal space-y-1 pl-5">
+            <li>Buka <b>GenieACS → Pengaturan</b>, pilih <b>Native ACS (Salfanet NMS)</b>.</li>
+            <li>URL: <code>http://IP-NMS:PORT/api/v1/acs/nbi</code> (atau <code>https://domain-nms/api/v1/acs/nbi</code>). Jangan tambah garis miring di akhir.</li>
+            <li>Username: bebas (mis. <code>radius</code>). Password: token NMS tadi.</li>
+            <li>Tekan <b>Tes Koneksi</b>; bila berhasil, <b>Simpan</b>. Perubahan langsung berlaku tanpa restart.</li>
+          </ol>
+
+          <h4 className="font-semibold text-foreground">Yang berbeda dari GenieACS asli</h4>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead><tr className="border-b border-border"><th className="py-2 pr-4">Fitur</th><th className="py-2">Native ACS</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                <tr><td className="py-2 pr-4">Daftar & detail perangkat, status, sinyal, WiFi, WAN</td><td className="py-2">Didukung</td></tr>
+                <tr><td className="py-2 pr-4">Refresh, ubah parameter (maks 20 per tugas), reboot, tambah/hapus objek</td><td className="py-2">Didukung — parameter yang boleh diubah dibatasi daftar di NMS</td></tr>
+                <tr><td className="py-2 pr-4">Factory reset</td><td className="py-2">Hanya jika token punya <code>acs:reset</code></td></tr>
+                <tr><td className="py-2 pr-4">Tugas & fault</td><td className="py-2">Didukung (fault diambil dari tugas gagal)</td></tr>
+                <tr><td className="py-2 pr-4">Preset, Provision, Virtual Parameter, VP Script, Config</td><td className="py-2">Tidak dipakai — menu disembunyikan; atur lewat Provisioning/Preset di NMS</td></tr>
+                <tr><td className="py-2 pr-4">Upgrade firmware (download)</td><td className="py-2">Tidak didukung</td></tr>
+                <tr><td className="py-2 pr-4">Hapus perangkat</td><td className="py-2">Tidak didukung (otomatis hilang bila tidak lagi melapor)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <InfoBox type="info">
+            Pencarian perangkat memakai kueri gaya MongoDB yang didukung sebagian oleh NMS (<code>_id</code>, serial/OUI/model, <code>_lastInform</code>,
+            nilai parameter, <code>$or/$and/$in/$regex</code>). Fitur Radius yang mencari modem berdasarkan username PPPoE tetap jalan.
+          </InfoBox>
+          <InfoBox type="warning">
+            Batas API NMS 100 permintaan/menit per token. Jangan memakai token yang sama untuk banyak aplikasi. Bila pindah penyedia, parameter virtual
+            (mis. <code>VirtualParameters.*</code>) tidak tersedia; Radius otomatis memakai path TR-069 mentah.
+          </InfoBox>
+
+          <h4 className="font-semibold text-foreground">Pindah kembali ke GenieACS asli</h4>
+          <p>Pilih <b>GenieACS asli</b> di pengaturan, isi ulang URL/username/password GenieACS, simpan. Menu Preset/Provision/Virtual Parameter muncul lagi.</p>
+
+          <h4 className="font-semibold text-foreground">Pemecahan masalah</h4>
+          <ul className="list-disc space-y-1 pl-5">
+            <li><b>401</b>: token salah/kedaluwarsa, atau diisi di kolom username (token harus di kolom password).</li>
+            <li><b>403 / izin</b>: token kurang kemampuan, atau pemilik token tidak punya izin NMS yang dibutuhkan.</li>
+            <li><b>429</b>: melewati 100 permintaan/menit; pakai token terpisah.</li>
+            <li><b>Daftar kosong</b>: modem belum melapor ke Native ACS (cek URL ACS di modem dan tab Perangkat di NMS).</li>
+            <li><b>Perintah tertahan</b>: modem offline; tugas dijalankan saat modem melapor lagi.</li>
+          </ul>
         </div>
       );
 

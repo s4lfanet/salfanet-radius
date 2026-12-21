@@ -49,6 +49,7 @@ export async function GET() {
         username: settings.username,
         isActive: settings.isActive,
         hasPassword: !!settings.password,
+        provider: settings.provider === 'native' ? 'native' : 'genieacs',
         nbiSecurityAcknowledged: settings.nbiSecurityAcknowledged,
       },
     });
@@ -68,6 +69,8 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { host, username, password, nbiSecurityAcknowledged } = body;
+    const provider: 'genieacs' | 'native' | undefined =
+      body.provider === 'native' ? 'native' : body.provider === 'genieacs' ? 'genieacs' : undefined;
 
     // Check if settings exist first — password is only required when there's
     // no existing one to fall back to (a fresh setup). On an update, omitting
@@ -101,6 +104,7 @@ export async function POST(request: NextRequest) {
           host,
           username,
           ...(password && { password: encrypt(password) }),
+          ...(provider && { provider }),
           ...(nbiSecurityAcknowledged === true && { nbiSecurityAcknowledged: true }),
         },
       });
@@ -112,6 +116,7 @@ export async function POST(request: NextRequest) {
           username,
           password: encrypt(password),
           isActive: true,
+          provider: provider ?? 'genieacs',
           nbiSecurityAcknowledged: nbiSecurityAcknowledged === true,
         },
       });
@@ -124,6 +129,7 @@ export async function POST(request: NextRequest) {
         host: settings.host,
         username: settings.username,
         isActive: settings.isActive,
+        provider: settings.provider === 'native' ? 'native' : 'genieacs',
         nbiSecurityAcknowledged: settings.nbiSecurityAcknowledged,
       },
     });
@@ -191,6 +197,7 @@ export async function getGenieACSCredentials() {
       host: settings.host,
       username: settings.username,
       password: decryptedPassword,
+      provider: (settings.provider === 'native' ? 'native' : 'genieacs') as 'genieacs' | 'native',
     };
   } catch (error) {
     console.error('Error getting GenieACS credentials:', error);
