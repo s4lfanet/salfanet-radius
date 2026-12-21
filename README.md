@@ -1135,6 +1135,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 22 Des 2026 (1)
+
+- APK admin 2.0.25: status perangkat di menu GenieACS kini sama dengan web. Sebelumnya semua perangkat tampil Offline di APK walau online di web (APK membandingkan status "online" huruf kecil, padahal server mengirim "Online"). Filter Online/Offline ikut diperbaiki.
+- Versi semua APK (admin, teknisi, kolektor, agen, pelanggan) naik bersama ke 2.0.25; hanya APK admin yang berubah perilakunya.
+
 ### 18 Des 2026 (3)
 
 - Efisiensi: layanan FreeRADIUS kini memakai koneksi database bersama, tidak lagi membuat kumpulan koneksi MySQL sendiri. Mengurangi koneksi dan memori.
@@ -1150,11 +1155,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Semua APK (admin, teknisi, kolektor, agen, pelanggan) naik ke 2.0.24: layar pembuka (splash) kini mengikuti pengaturan "hapus animasi" di HP. Bila animasi dimatikan, logo dan teks langsung tampil tanpa gerakan.
 - APK admin: tombol kirim catatan internal di tiket kini terbaca jelas di mode gelap (ikon sebelumnya putih di atas kuning).
 - Dokumentasi redesain APK dirangkum di `docs/mobile-redesign/` (audit terukur, status fase, sisa pekerjaan).
-
-### 16 Des 2026 (1)
-
-- Hotspot voucher (web): filter kini saling menyesuaikan. Memilih Agen A membuat dropdown Batch, Profil, dan Router hanya berisi data milik Agen A, dan sebaliknya (memilih Batch atau Router menyaring dropdown lain). Sebelumnya semua dropdown menampilkan seluruh data. Bila pilihan filter tidak lagi cocok setelah data berubah, filter itu kembali ke "Semua".
-- Berlaku otomatis lewat update web; tidak ada perubahan APK.
 
 <!-- AUTO-CHANGELOG:END -->
 
