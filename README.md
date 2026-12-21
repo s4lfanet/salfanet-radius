@@ -1129,6 +1129,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 21 Des 2026 (1)
+
+- Integrasi ACS: server ACS kini bisa dipilih di Pengaturan GenieACS — GenieACS asli atau Native ACS bawaan Salfanet NMS (lewat API kompatibel NBI `/api/v1/acs/nbi`, kata sandi = token API NMS). Perangkat, WiFi pelanggan, portal teknisi, reboot, dan cek ONT bekerja sama di kedua mode. Menu Preset/Provision/Virtual Parameter disembunyikan di mode Native ACS. Kolom `provider` ditambahkan otomatis oleh updater (tanpa langkah manual).
+- Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
+- Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
+
 ### 18 Des 2026 (3)
 
 - Efisiensi: layanan FreeRADIUS kini memakai koneksi database bersama, tidak lagi membuat kumpulan koneksi MySQL sendiri. Mengurangi koneksi dan memori.
@@ -1149,10 +1155,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Hotspot voucher (web): filter kini saling menyesuaikan. Memilih Agen A membuat dropdown Batch, Profil, dan Router hanya berisi data milik Agen A, dan sebaliknya (memilih Batch atau Router menyaring dropdown lain). Sebelumnya semua dropdown menampilkan seluruh data. Bila pilihan filter tidak lagi cocok setelah data berubah, filter itu kembali ke "Semua".
 - Berlaku otomatis lewat update web; tidak ada perubahan APK.
-
-### 13 Des 2026 (44)
-
-- APK 2.0.20: semua aplikasi, tombol Keluar kini tampil di halaman depan (Admin, Agen, Kolektor, Pelanggan di bar atas dashboard; Teknisi di samping lonceng pada header Beranda), tidak hanya di menu Lainnya. Tetap meminta konfirmasi sebelum keluar
 
 <!-- AUTO-CHANGELOG:END -->
 
