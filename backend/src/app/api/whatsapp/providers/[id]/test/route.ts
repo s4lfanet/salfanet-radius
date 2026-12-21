@@ -5,6 +5,7 @@ import { nanoid } from 'nanoid';
 import { formatWIB } from '@/lib/timezone';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { sendViaMetaCloud } from '@/server/services/notifications/meta-cloud';
+import { sendViaGokachat } from '@/server/services/notifications/gokachat';
 import { sendVia360dialog, sendViaTwilio, sendViaQiscus, sendViaQontak } from '@/server/services/notifications/wa-bsp';
 
 interface RouteParams {
@@ -189,6 +190,12 @@ If you receive this message, the provider is working correctly! ✅`;
           responseData = kirimRes.data;
           success = kirimRes.data.success === true;
           if (!success) errorMessage = kirimRes.data.message || 'Kirimi.id: failed to send';
+          break;
+        }
+
+        case 'gokachat': {
+          responseData = await sendViaGokachat(provider, phone, testMessage);
+          success = true;
           break;
         }
 
