@@ -99,6 +99,10 @@ const _securityModes = [
   ('WPA-WPA2-PSK', 'WPA/WPA2 campuran'),
 ];
 
+/// API mengirim status "Online" / "Offline" / "Unknown" (huruf besar di awal); APK dulu membandingkan
+/// dengan "online" huruf kecil sehingga semua perangkat tampil Offline. Perbandingan tidak peka huruf.
+bool acsIsOnline(Json d) => (str(d, 'status') ?? '').trim().toLowerCase() == 'online';
+
 CrudConfig acsDevicesConfig() {
   String id(Json d) => _enc(d['_id']);
   CrudAction task(String label, IconData icon, String path, {String? confirm, Json? body, ActionKind kind = ActionKind.neutral}) => CommonActions.confirmPost(
@@ -120,15 +124,15 @@ CrudConfig acsDevicesConfig() {
     listKey: 'devices',
     idKey: '_id',
     filters: const [('all', 'Semua'), ('online', 'Online'), ('offline', 'Offline')],
-    filterOf: (d) => str(d, 'status'),
+    filterOf: (d) => acsIsOnline(d) ? 'online' : 'offline',
     initialFilter: 'all',
     searchHint: 'Cari SN, PPPoE, model',
     searchTextOf: (d) => '${d['serialNumber']} ${d['pppoeUsername']} ${d['model']} ${d['manufacturer']} ${d['macAddress']}',
     titleOf: (d) => str(d, 'pppoeUsername') ?? str(d, 'serialNumber') ?? str(d, '_id') ?? '-',
     subtitleOf: (d) => [str(d, 'manufacturer'), str(d, 'model'), str(d, 'serialNumber')].whereType<String>().join(' · '),
     metaOf: (d) => [if (d['rxPower'] != null) 'Rx ${d['rxPower']} dBm', str(d, 'pppoeIP'), str(d, 'ssid')].whereType<String>().join(' · '),
-    toneOf: (d) => d['status'] == 'online' ? Tone.success : Tone.danger,
-    statusOf: (d) => StatusPill(label: d['status'] == 'online' ? 'Online' : 'Offline', tone: d['status'] == 'online' ? Tone.success : Tone.danger),
+    toneOf: (d) => acsIsOnline(d) ? Tone.success : Tone.danger,
+    statusOf: (d) => StatusPill(label: acsIsOnline(d) ? 'Online' : 'Offline', tone: acsIsOnline(d) ? Tone.success : Tone.danger),
     sectionsOf: (context, d) => [
       DetailSection(
         rows: [
