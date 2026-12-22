@@ -1129,6 +1129,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 22 Des 2026 (2)
+
+- Keamanan: login pelanggan tidak lagi mencocokkan teks tanpa angka dengan pelanggan yang nomor HP-nya kosong. Sebelumnya, saat OTP login dimatikan, mengetik misalnya "abc" bisa membuka akun pelanggan tanpa nomor HP. Isian seperti "0" atau "-" di kolom nomor juga tidak lagi cocok. Login dengan nomor HP dan ID pelanggan tidak berubah.
+
 ### 21 Des 2026 (1)
 
 - Integrasi ACS: server ACS kini bisa dipilih di Pengaturan GenieACS — GenieACS asli atau Native ACS bawaan Salfanet NMS (lewat API kompatibel NBI `/api/v1/acs/nbi`, kata sandi = token API NMS). Perangkat, WiFi pelanggan, portal teknisi, reboot, dan cek ONT bekerja sama di kedua mode. Menu Preset/Provision/Virtual Parameter disembunyikan di mode Native ACS. Kolom `provider` ditambahkan otomatis oleh updater (tanpa langkah manual).
@@ -1149,12 +1153,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Keamanan admin: akun admin yang dinonaktifkan atau diturunkan perannya kini langsung berlaku di API, tidak menunggu token 30 hari habis.
 - Keamanan pelanggan: endpoint login lama `/api/customer/login` kini menolak membuat sesi bila OTP WhatsApp aktif (aplikasi pelanggan saat ini memakai jalur OTP, tidak terpengaruh).
 - MikroTik RouterOS 7.18+: daftar pelanggan tidak lagi macet saat router tidak punya sesi PPP aktif.
-
-### 18 Des 2026 (1)
-
-- Semua APK (admin, teknisi, kolektor, agen, pelanggan) naik ke 2.0.24: layar pembuka (splash) kini mengikuti pengaturan "hapus animasi" di HP. Bila animasi dimatikan, logo dan teks langsung tampil tanpa gerakan.
-- APK admin: tombol kirim catatan internal di tiket kini terbaca jelas di mode gelap (ikon sebelumnya putih di atas kuning).
-- Dokumentasi redesain APK dirangkum di `docs/mobile-redesign/` (audit terukur, status fase, sisa pekerjaan).
 
 <!-- AUTO-CHANGELOG:END -->
 
