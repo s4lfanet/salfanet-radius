@@ -1,6 +1,7 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { nanoid } from 'nanoid';
+import { customerLoginConditions } from '@/lib/customer-login-lookup';
 import { rateLimit, RateLimitPresets } from '@/server/middleware/rate-limit';
 
 /**
@@ -48,11 +49,7 @@ export async function POST(request: NextRequest) {
 
     const user = await prisma.pppoeUser.findFirst({
       where: {
-        OR: [
-          { phone: phone },
-          { phone: cleanPhone },
-          { phone: '0' + cleanPhone.substring(2) }, // 08xxx format
-        ],
+        OR: customerLoginConditions(phone, cleanPhone),
       },
       select: {
         id: true,
