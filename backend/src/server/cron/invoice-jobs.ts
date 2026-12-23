@@ -16,6 +16,7 @@ import {
   extendedExpiry,
   isPostpaidGenerateDay,
 } from '@/server/services/billing/invoice-schedule';
+import { AUTO_RENEWAL_BILL_TYPES, autoRenewalCharge } from '@/server/services/billing/auto-renewal-charge';
 import { dueBeforeSignup, hasFirstPeriodInvoice, isInitialInvoice } from '@/server/services/billing/first-period';
 
 /**
@@ -683,10 +684,16 @@ export async function runAutoRenewal(): Promise<{ renewed: number; skipped: numb
       if (!user.profile) { skipped++; continue; }
 
       const baseAmount = Math.max(0, user.profile.price - (user.discount || 0));
-      let amount = baseAmount;
+      let packagePrice = baseAmount;
       if (user.profile.ppnActive && user.profile.ppnRate > 0) {
-        amount = Math.round(baseAmount + (baseAmount * Number(user.profile.ppnRate) / 100));
+        packagePrice = Math.round(baseAmount + (baseAmount * Number(user.profile.ppnRate) / 100));
       }
+
+      const bills = await prisma.invoice.findMany({
+        where: { userId: user.id, status: { in: ['PENDING', 'OVERDUE'] }, invoiceType: { in: [...AUTO_RENEWAL_BILL_TYPES] } },
+        select: { id: true, amount: true, invoiceType: true, createdAt: true },
+      });
+      const amount = autoRenewalCharge(bills, user, packagePrice);
 
       if (user.balance < amount) { skipped++; continue; }
 
@@ -715,10 +722,11 @@ export async function runAutoRenewal(): Promise<{ renewed: number; skipped: numb
             throw new Error('BALANCE_INSUFFICIENT');
           }
 
-          // Mark unpaid invoices as PAID (atomic conditional update)
-          await tx.invoice.updateMany({
+          // Mark exactly the bills that were charged for. One paid or cancelled in
+          // the meantime rolls everything back; the next run works it out again.
+          const settled = await tx.invoice.updateMany({
             where: {
-              userId: user.id,
+              id: { in: bills.map((bill) => bill.id) },
               status: { in: ['PENDING', 'OVERDUE'] },
             },
             data: {
@@ -728,6 +736,7 @@ export async function runAutoRenewal(): Promise<{ renewed: number; skipped: numb
               paymentMethod: 'balance',
             },
           });
+          if (settled.count !== bills.length) throw new Error('BILLS_CHANGED');
 
           // ─── Record in Keuangan ledger (atomic with balance decrement) ────────
           // Ensures auto-renewal balance usage is tracked in financial reports.
@@ -759,7 +768,7 @@ export async function runAutoRenewal(): Promise<{ renewed: number; skipped: numb
           });
         });
       } catch (txError: any) {
-        if (txError?.message === 'BALANCE_INSUFFICIENT') {
+        if (txError?.message === 'BALANCE_INSUFFICIENT' || txError?.message === 'BILLS_CHANGED') {
           skipped++;
           continue;
         }
