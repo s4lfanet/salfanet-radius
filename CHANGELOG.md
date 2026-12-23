@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 23 Des 2026 (1)
+
+- Perpanjangan otomatis dari saldo: tagihan tidak lagi ditandai lunas tanpa dipotong. Sebelumnya semua tagihan belum lunas ikut lunas walau saldo hanya dipotong seharga satu paket, termasuk tagihan top up dan ubah paket. Kini tiap tagihan bulanan, perpanjangan dan pemasangan dipotong sesuai nilainya; bila saldo tidak cukup untuk semuanya, tidak ada yang dipotong dan masa aktif tidak diperpanjang. Tagihan top up dan ubah paket tidak disentuh. Tagihan yang sudah terlanjur lunas tidak diubah.
+
+---
+
 ## 22 Des 2026 (2)
 
 - Keamanan: login pelanggan tidak lagi mencocokkan teks tanpa angka dengan pelanggan yang nomor HP-nya kosong. Sebelumnya, saat OTP login dimatikan, mengetik misalnya "abc" bisa membuka akun pelanggan tanpa nomor HP. Isian seperti "0" atau "-" di kolom nomor juga tidak lagi cocok. Login dengan nomor HP dan ID pelanggan tidak berubah.
