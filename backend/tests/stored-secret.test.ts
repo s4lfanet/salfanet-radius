@@ -35,6 +35,18 @@ assert.equal(decryptStoredSecret(legacy('bawaan', 'default-encryption-key-change
 assert.equal(decryptStoredSecret('kata-sandi-biasa', a), null);
 assert.equal(decryptStoredSecret('abc:def', a), null);
 
+// Muat di kolom VARCHAR(191): kata sandi NBI Native ACS 64 karakter dulu menjadi 193.
+for (const n of [1, 15, 16, 63, 64, 65, 80, 111]) {
+  const plain = 'k'.repeat(n);
+  const s = encryptStoredSecret(plain, a);
+  assert.ok(s.length <= 191, `${n} -> ${s.length}`);
+  assert.equal(s.startsWith('v2:'), n >= 64); // yang pendek tetap format lama
+  assert.equal(decryptStoredSecret(s, a), plain);
+}
+assert.throws(() => encryptStoredSecret('k'.repeat(112), a), /terlalu panjang/);
+assert.equal(decryptStoredSecret(encryptStoredSecret('k'.repeat(64), a), { ...prod, NEXTAUTH_SECRET: 'lain' }), null);
+assert.equal(decryptStoredSecret('v2:bukan-terenkripsi', a), null);
+
 // Alamat server.
 const ok = (i: string, p: 'genieacs' | 'native') => normalizeAcsHost(i, p) as { host: string; note?: string };
 assert.equal(ok('http://10.0.0.1:7557/', 'genieacs').host, 'http://10.0.0.1:7557');

@@ -1,6 +1,8 @@
 /**
  * Enkripsi kata sandi/token yang disimpan di database (pengaturan GenieACS, VPN).
  * Format tersimpan tetap `iv:ciphertext` (AES-256-CBC, hex) agar baris lama tetap terbaca.
+ * Kolomnya VARCHAR(191), dan hex menggandakan panjang: kata sandi 64 karakter (kata sandi NBI
+ * Native ACS) menjadi 193 dan ditolak MySQL. Bila hex tidak muat, dipakai `v2:` + base64(iv+ciphertext).
  *
  * Kunci untuk menulis: ENCRYPTION_KEY bila ada; bila tidak, diturunkan dari JWT_SECRET/NEXTAUTH_SECRET
  * (selalu ada di instalasi produksi). Dulu produksi tanpa ENCRYPTION_KEY menolak menyimpan sama sekali
@@ -11,6 +13,9 @@ import crypto from 'crypto';
 
 const ALGORITHM = 'aes-256-cbc';
 const LEGACY_DEFAULT_KEY = 'default-encryption-key-change-this-32';
+
+const MAX_COLUMN = 191;
+const COMPACT_PREFIX = 'v2:';
 
 type Env = Record<string, string | undefined>;
 
@@ -43,18 +48,32 @@ export function encryptStoredSecret(text: string, env: Env = process.env): strin
   if (!key) throw new Error('ENCRYPTION_KEY atau NEXTAUTH_SECRET harus diisi di .env server');
   const iv = crypto.randomBytes(16);
   const cipher = crypto.createCipheriv(ALGORITHM, key, iv);
-  return `${iv.toString('hex')}:${cipher.update(text, 'utf8', 'hex')}${cipher.final('hex')}`;
+  const data = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
+  const hex = `${iv.toString('hex')}:${data.toString('hex')}`;
+  if (hex.length <= MAX_COLUMN) return hex;
+  const compact = COMPACT_PREFIX + Buffer.concat([iv, data]).toString('base64');
+  if (compact.length <= MAX_COLUMN) return compact;
+  throw new Error('Kata sandi/token terlalu panjang (maksimal 111 karakter)');
+}
+
+function split(stored: string): { iv: Buffer; data: Buffer } | null {
+  if (stored.startsWith(COMPACT_PREFIX)) {
+    const raw = Buffer.from(stored.slice(COMPACT_PREFIX.length), 'base64');
+    return raw.length >= 32 && raw.length % 16 === 0 ? { iv: raw.subarray(0, 16), data: raw.subarray(16) } : null;
+  }
+  const [ivHex, data] = stored.split(':');
+  if (!ivHex || !data || ivHex.length !== 32 || !/^[0-9a-f]+$/i.test(ivHex) || !/^[0-9a-f]+$/i.test(data)) return null;
+  return { iv: Buffer.from(ivHex, 'hex'), data: Buffer.from(data, 'hex') };
 }
 
 /** Hasil null bila bukan format terenkripsi atau tidak ada kunci yang cocok (mis. data lama berupa teks biasa). */
 export function decryptStoredSecret(stored: string, env: Env = process.env): string | null {
-  const [ivHex, data] = stored.split(':');
-  if (!ivHex || !data || ivHex.length !== 32 || !/^[0-9a-f]+$/i.test(ivHex) || !/^[0-9a-f]+$/i.test(data)) return null;
-  const iv = Buffer.from(ivHex, 'hex');
+  const parts = split(stored);
+  if (!parts) return null;
   for (const key of readKeys(env)) {
     try {
-      const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
-      const plain = decipher.update(data, 'hex', 'utf8') + decipher.final('utf8');
+      const decipher = crypto.createDecipheriv(ALGORITHM, key, parts.iv);
+      const plain = Buffer.concat([decipher.update(parts.data), decipher.final()]).toString('utf8');
       if (!plain.includes('\uFFFD')) return plain;
     } catch {
       // kunci salah: coba kandidat berikutnya

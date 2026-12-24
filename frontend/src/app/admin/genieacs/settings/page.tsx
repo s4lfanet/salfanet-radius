@@ -260,7 +260,7 @@ export default function GenieACSSettingsPage() {
             {settings.provider === 'native' && (
               <p className="text-xs text-muted-foreground mt-2">
                 <b>Native ACS mandiri:</b> isi URL <code>https://alamat-acs/nbi</code> (bila hanya domain, <code>/nbi</code> ditambah otomatis), username bebas (mis. <code>radius</code>),
-                kata sandi = <b>kata sandi NBI</b> yang diatur di halaman Pengaturan Native ACS (NBI harus diaktifkan di sana).
+                kata sandi = <b>kata sandi NBI</b> yang diatur di halaman Pengaturan Native ACS (NBI harus diaktifkan di sana).{' '}
                 <b>Native ACS di dalam NMS:</b> URL <code>http://192.168.54.131:5000/api/v1/acs/nbi</code>, kata sandi = <b>token API NMS</b> (NMS → Kustomisasi, kemampuan <code>acs:read,acs:write</code>).{' '}
                 Preset, Provision, dan Virtual Parameter
                 tidak dipakai di mode ini — atur lewat tab Provisioning/Preset di NMS. Lihat <Link href="/admin/genieacs/guide" className="text-primary underline">Panduan</Link>.
@@ -269,13 +269,13 @@ export default function GenieACSSettingsPage() {
           </div>
 
           {/* Info Box */}
-          <div className="flex items-start gap-2 p-3 bg-primary/10 border border-primary/30 rounded-lg">
+          {settings.provider !== 'native' && <div className="flex items-start gap-2 p-3 bg-primary/10 border border-primary/30 rounded-lg">
             <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
             <div className="text-xs text-primary">
               <p className="font-medium mb-1">{t('genieacs.nbiApiInfo')}</p>
               <p>{t('genieacs.nbiApiHelp')}</p>
             </div>
-          </div>
+          </div>}
 
           {/* Server URL */}
           <div>
