@@ -3,25 +3,12 @@ import { requirePermission } from '@/server/middleware/api-auth'
 import { prisma } from '@/server/db/client'
 import { MikroTikConnection } from '@/server/services/mikrotik/client'
 import { generateKeyPairSync, randomUUID } from 'crypto'
-import crypto from 'crypto'
+import { decryptStoredSecret } from '@/lib/stored-secret'
 import { removePeerFromConf } from '@/lib/wg-utils'
-
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || 'default-encryption-key-change-this-32'
-const ALGORITHM = 'aes-256-cbc'
 
 // Decrypt password that was encrypted with encryptPassword() in vpn-server/route.ts
 function decryptPassword(encrypted: string): string {
-  try {
-    const [ivHex, encryptedHex] = encrypted.split(':')
-    if (!ivHex || !encryptedHex) return encrypted // not encrypted, return as-is
-    const iv = Buffer.from(ivHex, 'hex')
-    const decipher = crypto.createDecipheriv(ALGORITHM, Buffer.from(ENCRYPTION_KEY.slice(0, 32)), iv)
-    let decrypted = decipher.update(encryptedHex, 'hex', 'utf8')
-    decrypted += decipher.final('utf8')
-    return decrypted
-  } catch {
-    return encrypted // fallback: return as-is if decryption fails
-  }
+  return decryptStoredSecret(encrypted) ?? encrypted // not encrypted / unreadable: return as-is
 }
 
 // Helper: Generate random password

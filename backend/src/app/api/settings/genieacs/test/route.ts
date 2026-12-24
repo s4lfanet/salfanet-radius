@@ -1,5 +1,7 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { normalizeAcsHost } from '@/lib/genieacs/host';
+import { getGenieACSCredentials } from '../route';
 
 // POST - Test GenieACS connection
 export async function POST(request: NextRequest) {
@@ -7,31 +9,26 @@ export async function POST(request: NextRequest) {
   if (!authCheck.authorized) return authCheck.response;
   try {
     const body = await request.json();
-    const { host, username, password } = body;
+    const { host, username } = body;
+    const provider: 'genieacs' | 'native' = body.provider === 'native' ? 'native' : 'genieacs';
+    // Kata sandi yang sudah tersimpan tidak dikirim ulang oleh form; pakai yang tersimpan bila kosong.
+    const password: string | undefined = body.password || (await getGenieACSCredentials())?.password;
 
     if (!host || !username || !password) {
       return NextResponse.json(
-        { 
+        {
           success: false,
-          error: 'Host, username, and password are required' 
+          error: 'Host, username, and password are required'
         },
         { status: 400 }
       );
     }
 
-    let validatedHost = host;
-    try {
-      const url = new URL(host);
-      validatedHost = url.origin + url.pathname.replace(/\/+$/, ''); // keep sub-path (Native ACS: /api/v1/acs/nbi)
-    } catch {
-      return NextResponse.json(
-        { 
-          success: false,
-          error: 'Invalid host URL format. Please use format like http://192.168.1.100:7557' 
-        },
-        { status: 400 }
-      );
+    const normalized = normalizeAcsHost(host, provider);
+    if ('error' in normalized) {
+      return NextResponse.json({ success: false, error: normalized.error }, { status: 400 });
     }
+    const validatedHost = normalized.host;
 
     // Test connection by fetching devices with timeout
     const controller = new AbortController();
@@ -60,10 +57,32 @@ export async function POST(request: NextRequest) {
             { status: 200 } // Return 200 so frontend can handle properly
           );
         }
+        if (response.status === 404) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: provider === 'native'
+                ? 'Alamat tidak ditemukan (404). Alamat Native ACS berbentuk https://host/nbi. Pastikan NBI sudah diaktifkan dan kata sandi NBI sudah diisi di halaman Pengaturan Native ACS.'
+                : 'Alamat tidak ditemukan (404). Pastikan alamat NBI GenieACS benar, biasanya http://host:7557.'
+            },
+            { status: 200 }
+          );
+        }
         throw new Error(`GenieACS returned status ${response.status}`);
       }
 
-      const data = await response.json();
+      let data: unknown;
+      try {
+        data = await response.json();
+      } catch {
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'Server menjawab tetapi bukan JSON NBI. Periksa alamat (Native ACS: tambahkan /nbi di belakang alamat).'
+          },
+          { status: 200 }
+        );
+      }
       const deviceCount = Array.isArray(data) ? data.length : 0;
 
       return NextResponse.json({

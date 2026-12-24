@@ -295,10 +295,16 @@ async function fetchAndCacheDevices(host: string, username: string, password: st
         if (response.status === 401) {
           return { success: false, error: 'Authentication failed. Invalid username or password.', devices: [], count: 0, statistics: { total: 0, online: 0, offline: 0 }, fromCache: false, cacheAge: 0 };
         }
+        if (response.status === 404) {
+          throw new Error('Alamat NBI tidak ditemukan (404). Periksa alamat di Pengaturan GenieACS; Native ACS memakai https://host/nbi dan NBI harus diaktifkan di Native ACS.');
+        }
         throw new Error(`GenieACS API returned ${response.status}`);
       }
 
-      const devicesRaw = await response.json();
+      const devicesRaw = await response.json().catch(() => null);
+      if (!Array.isArray(devicesRaw)) {
+        throw new Error('Server menjawab tetapi bukan daftar perangkat NBI. Periksa alamat di Pengaturan GenieACS (Native ACS: tambahkan /nbi).');
+      }
 
       // Process devices with parameter extraction
       const devices = devicesRaw.map((device: any) => {

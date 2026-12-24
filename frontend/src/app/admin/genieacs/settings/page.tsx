@@ -143,7 +143,7 @@ export default function GenieACSSettingsPage() {
     try {
       const data = await apiAdmin<GenieACSTestResponse>('/api/settings/genieacs/test', {
         method: 'POST',
-        body: JSON.stringify({ host: settings.host, username: settings.username, password: settings.password })
+        body: JSON.stringify({ host: settings.host, username: settings.username, password: settings.password, provider: settings.provider === 'native' ? 'native' : 'genieacs' })
       });
       if (data.success) {
         addToast({ type: 'success', title: t('genieacs.connectionSuccess'), description: t('genieacs.serverReachable').replace('{count}', String(data.deviceCount || 0)), duration: 3000 });
@@ -259,8 +259,10 @@ export default function GenieACSSettingsPage() {
             </div>
             {settings.provider === 'native' && (
               <p className="text-xs text-muted-foreground mt-2">
-                Isi URL dengan alamat NMS, contoh <code>http://192.168.54.131:5000/api/v1/acs/nbi</code>. Username bebas (mis. <code>radius</code>),
-                kata sandi diisi <b>token API NMS</b> (NMS → Kustomisasi, kemampuan <code>acs:read,acs:write</code>). Preset, Provision, dan Virtual Parameter
+                <b>Native ACS mandiri:</b> isi URL <code>https://alamat-acs/nbi</code> (bila hanya domain, <code>/nbi</code> ditambah otomatis), username bebas (mis. <code>radius</code>),
+                kata sandi = <b>kata sandi NBI</b> yang diatur di halaman Pengaturan Native ACS (NBI harus diaktifkan di sana).
+                <b>Native ACS di dalam NMS:</b> URL <code>http://192.168.54.131:5000/api/v1/acs/nbi</code>, kata sandi = <b>token API NMS</b> (NMS → Kustomisasi, kemampuan <code>acs:read,acs:write</code>).{' '}
+                Preset, Provision, dan Virtual Parameter
                 tidak dipakai di mode ini — atur lewat tab Provisioning/Preset di NMS. Lihat <Link href="/admin/genieacs/guide" className="text-primary underline">Panduan</Link>.
               </p>
             )}
@@ -285,7 +287,7 @@ export default function GenieACSSettingsPage() {
               value={settings.host || ''}
               onChange={(e) => setSettings({ ...settings, host: e.target.value })}
               className="w-full px-3 py-2 text-sm border border-border rounded-lg bg-card focus:ring-2 focus:ring-primary focus:border-primary"
-              placeholder={settings.provider === 'native' ? 'http://nms.local/api/v1/acs/nbi' : 'http://genieacs.local:7557'}
+              placeholder={settings.provider === 'native' ? 'https://acs.contoh.id/nbi' : 'http://genieacs.local:7557'}
               required
             />
           </div>
