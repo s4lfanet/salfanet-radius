@@ -1,33 +1,10 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { nanoid } from 'nanoid';
-import crypto from 'crypto';
 import { requirePermission } from '@/server/middleware/api-auth';
 
-// Simple encryption/decryption for password storage
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || 'default-encryption-key-change-this-32'; // Must be 32 chars
-const ALGORITHM = 'aes-256-cbc';
-
-function encrypt(text: string): string {
-  if (!process.env.ENCRYPTION_KEY && process.env.NODE_ENV === 'production') {
-    throw new Error('ENCRYPTION_KEY is required in production.');
-  }
-  const iv = crypto.randomBytes(16);
-  const cipher = crypto.createCipheriv(ALGORITHM, Buffer.from(ENCRYPTION_KEY.slice(0, 32)), iv);
-  let encrypted = cipher.update(text, 'utf8', 'hex');
-  encrypted += cipher.final('hex');
-  return iv.toString('hex') + ':' + encrypted;
-}
-
-function decrypt(text: string): string {
-  const parts = text.split(':');
-  const iv = Buffer.from(parts[0], 'hex');
-  const encryptedText = parts[1];
-  const decipher = crypto.createDecipheriv(ALGORITHM, Buffer.from(ENCRYPTION_KEY.slice(0, 32)), iv);
-  let decrypted = decipher.update(encryptedText, 'hex', 'utf8');
-  decrypted += decipher.final('utf8');
-  return decrypted;
-}
+import { decryptStoredSecret, encryptStoredSecret } from '@/lib/stored-secret';
+import { normalizeAcsHost } from '@/lib/genieacs/host';
 
 // GET - Get GenieACS settings
 export async function GET() {
@@ -85,13 +62,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    try {
-      new URL(host);
-    } catch {
-      return NextResponse.json(
-        { error: 'Invalid host URL format' },
-        { status: 400 }
-      );
+    const effectiveProvider: 'genieacs' | 'native' = provider ?? (existingSettings?.provider === 'native' ? 'native' : 'genieacs');
+    const normalized = normalizeAcsHost(host, effectiveProvider);
+    if ('error' in normalized) {
+      return NextResponse.json({ error: normalized.error }, { status: 400 });
     }
 
     let settings;
@@ -101,9 +75,9 @@ export async function POST(request: NextRequest) {
       settings = await prisma.genieacsSettings.update({
         where: { id: existingSettings.id },
         data: {
-          host,
+          host: normalized.host,
           username,
-          ...(password && { password: encrypt(password) }),
+          ...(password && { password: encryptStoredSecret(password) }),
           ...(provider && { provider }),
           ...(nbiSecurityAcknowledged === true && { nbiSecurityAcknowledged: true }),
         },
@@ -112,9 +86,9 @@ export async function POST(request: NextRequest) {
       settings = await prisma.genieacsSettings.create({
         data: {
           id: nanoid(),
-          host,
+          host: normalized.host,
           username,
-          password: encrypt(password),
+          password: encryptStoredSecret(password),
           isActive: true,
           provider: provider ?? 'genieacs',
           nbiSecurityAcknowledged: nbiSecurityAcknowledged === true,
@@ -124,6 +98,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
+      note: normalized.note,
       settings: {
         id: settings.id,
         host: settings.host,
@@ -135,8 +110,10 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error('Error saving GenieACS settings:', error);
+    // Pesan galat kripto/DB tidak memuat rahasia; tampilkan agar admin tahu apa yang harus dibenahi.
+    const reason = error instanceof Error ? error.message : '';
     return NextResponse.json(
-      { error: 'Failed to save settings' },
+      { error: reason ? `Gagal menyimpan pengaturan: ${reason}` : 'Failed to save settings' },
       { status: 500 }
     );
   }
@@ -183,18 +160,11 @@ export async function getGenieACSCredentials() {
       return null;
     }
 
-    // Try to decrypt password
-    let decryptedPassword = '';
-    try {
-      decryptedPassword = decrypt(settings.password);
-    } catch (decryptError) {
-      console.error('Error decrypting GenieACS password:', decryptError);
-      // If decryption fails, it might be stored in plain text (legacy)
-      decryptedPassword = settings.password;
-    }
+    // Kata sandi lama yang tersimpan sebagai teks biasa tetap dipakai apa adanya.
+    const decryptedPassword = decryptStoredSecret(settings.password) ?? settings.password;
 
     return {
-      host: settings.host,
+      host: settings.host.trim().replace(/\/+$/, ''),
       username: settings.username,
       password: decryptedPassword,
       provider: (settings.provider === 'native' ? 'native' : 'genieacs') as 'genieacs' | 'native',

@@ -1,20 +1,10 @@
 ﻿import { NextResponse } from 'next/server'
 import { requirePermission } from '@/server/middleware/api-auth'
 import { prisma } from '@/server/db/client'
-import crypto from 'crypto'
-
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || 'default-encryption-key-change-this-32'; // Must be 32 chars
-const ALGORITHM = 'aes-256-cbc';
+import { encryptStoredSecret } from '@/lib/stored-secret'
 
 function encryptPassword(text: string): string {
-  if (!process.env.ENCRYPTION_KEY && process.env.NODE_ENV === 'production') {
-    throw new Error('ENCRYPTION_KEY is required in production.');
-  }
-  const iv = crypto.randomBytes(16);
-  const cipher = crypto.createCipheriv(ALGORITHM, Buffer.from(ENCRYPTION_KEY.slice(0, 32)), iv);
-  let encrypted = cipher.update(text, 'utf8', 'hex');
-  encrypted += cipher.final('hex');
-  return iv.toString('hex') + ':' + encrypted;
+  return encryptStoredSecret(text);
 }
 
 // GET - List all VPN servers
