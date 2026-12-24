@@ -26,6 +26,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 25 Des 2026 (1)
+
+- GenieACS / Native ACS: menyimpan kata sandi NBI yang panjang (kata sandi buatan Native ACS, 64 karakter) tidak lagi gagal dengan "value too long for the column". Kata sandi panjang disimpan dalam format enkripsi yang lebih ringkas; yang sudah tersimpan tetap terbaca. Tanpa perubahan database.
+
+---
+
 ## 24 Des 2026 (1)
 
 - GenieACS / Native ACS: menyimpan pengaturan (URL dan akses NBI) tidak lagi gagal di server yang `.env`-nya belum memuat `ENCRYPTION_KEY`. Kata sandi kini dienkripsi dengan kunci turunan `NEXTAUTH_SECRET` bila `ENCRYPTION_KEY` kosong, dan data lama tetap terbaca. Berlaku otomatis, tanpa langkah manual. Perbaikan yang sama untuk kata sandi VPN server.

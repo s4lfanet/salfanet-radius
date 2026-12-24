@@ -111,7 +111,8 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error saving GenieACS settings:', error);
     // Pesan galat kripto/DB tidak memuat rahasia; tampilkan agar admin tahu apa yang harus dibenahi.
-    const reason = error instanceof Error ? error.message : '';
+    // Galat Prisma berbaris-baris; baris terakhir memuat sebabnya.
+    const reason = error instanceof Error ? error.message.trim().split('\n').pop()!.trim() : '';
     return NextResponse.json(
       { error: reason ? `Gagal menyimpan pengaturan: ${reason}` : 'Failed to save settings' },
       { status: 500 }
