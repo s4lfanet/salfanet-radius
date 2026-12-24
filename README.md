@@ -1143,16 +1143,15 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 25 Des 2026 (1)
+
+- GenieACS / Native ACS: menyimpan kata sandi NBI yang panjang (kata sandi buatan Native ACS, 64 karakter) tidak lagi gagal dengan "value too long for the column". Kata sandi panjang disimpan dalam format enkripsi yang lebih ringkas; yang sudah tersimpan tetap terbaca. Tanpa perubahan database.
+
 ### 24 Des 2026 (1)
 
 - GenieACS / Native ACS: menyimpan pengaturan (URL dan akses NBI) tidak lagi gagal di server yang `.env`-nya belum memuat `ENCRYPTION_KEY`. Kata sandi kini dienkripsi dengan kunci turunan `NEXTAUTH_SECRET` bila `ENCRYPTION_KEY` kosong, dan data lama tetap terbaca. Berlaku otomatis, tanpa langkah manual. Perbaikan yang sama untuk kata sandi VPN server.
 - Alamat server dirapikan saat disimpan (garis miring di akhir dibuang, hanya http/https). Untuk Native ACS mandiri, alamat yang hanya berisi domain ditambah `/nbi` otomatis.
 - Tombol Tes Koneksi memakai kata sandi tersimpan bila kolomnya kosong, dan memberi pesan jelas bila alamat salah (404 atau bukan JSON NBI). Petunjuk Native ACS di halaman pengaturan dibedakan antara Native ACS mandiri dan yang di dalam NMS.
-
-### 22 Des 2026 (1)
-
-- APK admin 2.0.25: status perangkat di menu GenieACS kini sama dengan web. Sebelumnya semua perangkat tampil Offline di APK walau online di web (APK membandingkan status "online" huruf kecil, padahal server mengirim "Online"). Filter Online/Offline ikut diperbaiki.
-- Versi semua APK (admin, teknisi, kolektor, agen, pelanggan) naik bersama ke 2.0.25; hanya APK admin yang berubah perilakunya.
 
 <!-- AUTO-CHANGELOG:END -->
 
