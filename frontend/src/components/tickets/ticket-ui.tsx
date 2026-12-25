@@ -194,7 +194,7 @@ export function TicketThread({ messages, viewer, opening, loading }: ThreadProps
                 </header>
                 {showText && <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{renderWithLinks(body)}</p>}
                 <MessageAttachments attachments={msg.attachments} />
-                <time dateTime={msg.createdAt} className={`mt-1.5 block text-[11px] text-muted-foreground ${own ? 'text-right' : ''}`}>
+                <time dateTime={msg.createdAt} className={`mt-1.5 block text-xs text-muted-foreground ${own ? 'text-right' : ''}`}>
                   {formatWIB(msg.createdAt, 'HH:mm')}
                 </time>
               </article>
@@ -341,7 +341,7 @@ export function ReplyComposer({ onSend, onReject, allowInternal, allowPdf = true
           {files.map((file, index) => (
             <li key={`${file.name}-${index}`} className="relative">
               {file.type === 'application/pdf' ? (
-                <span className="flex h-16 w-16 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-muted text-[11px] text-muted-foreground">
+                <span className="flex h-16 w-16 flex-col items-center justify-center gap-0.5 rounded-lg border border-border bg-muted text-xs text-muted-foreground">
                   <FileText size={18} className="text-red-600 dark:text-red-400" aria-hidden="true" /> PDF
                 </span>
               ) : (

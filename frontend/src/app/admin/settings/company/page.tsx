@@ -270,8 +270,7 @@ export default function CompanySettingsPage() {
         <div className="space-y-3">
           {/* Header */}
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Building2 className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               <span>{t('settings.companySettings')}</span>
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('settings.manageCompanyInfo')}</p>
@@ -282,7 +281,7 @@ export default function CompanySettingsPage() {
             <div className="space-y-3">
               {/* Logo Perusahaan */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   <ImageIcon className="w-3 h-3" />
                   Logo Perusahaan
                 </label>
@@ -326,14 +325,14 @@ export default function CompanySettingsPage() {
                         )}
                       </div>
                     </label>
-                    <p className="text-[11px] text-muted-foreground mt-1">PNG, JPG, SVG, WebP, AVIF, GIF · Maks 2MB</p>
+                    <p className="text-xs text-muted-foreground mt-1">PNG, JPG, SVG, WebP, AVIF, GIF · Maks 2MB</p>
                   </div>
                 </div>
               </div>
 
               {/* Nama Perusahaan */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   <Building2 className="w-3 h-3" />
                   {t('settings.companyName')}
                 </label>
@@ -350,7 +349,7 @@ export default function CompanySettingsPage() {
               {/* Email & Phone - 2 columns on desktop */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                  <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                     <Mail className="w-3 h-3" />
                     Email
                   </label>
@@ -364,7 +363,7 @@ export default function CompanySettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                  <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                     <Phone className="w-3 h-3" />
                     {t('settings.phone')}
                   </label>
@@ -381,7 +380,7 @@ export default function CompanySettingsPage() {
 
               {/* Alamat */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   <MapPin className="w-3 h-3" />
                   {t('settings.address')}
                 </label>
@@ -397,7 +396,7 @@ export default function CompanySettingsPage() {
 
               {/* Base URL */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   <Globe className="w-3 h-3" />
                   Base URL
                 </label>
@@ -409,12 +408,12 @@ export default function CompanySettingsPage() {
                   placeholder="https://billing.domain.com"
                   required
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">{t('settings.baseUrlHelp')}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{t('settings.baseUrlHelp')}</p>
               </div>
 
               {/* Speedtest server */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   URL Speedtest (server terdekat)
                 </label>
                 <input
@@ -424,12 +423,12 @@ export default function CompanySettingsPage() {
                   className="w-full px-2.5 py-1.5 text-sm border border-border rounded-lg bg-card focus:ring-1 focus:ring-ring focus:border-primary"
                   placeholder="https://speedtest.domain.com"
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">Halaman Speed Test pelanggan membuka alamat ini, mis. OpenSpeedTest yang dipasang di server/jaringan Anda sendiri agar hasilnya mengukur kecepatan ke server terdekat. Kosongkan untuk memakai openspeedtest.com.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Halaman Speed Test pelanggan membuka alamat ini, mis. OpenSpeedTest yang dipasang di server/jaringan Anda sendiri agar hasilnya mengukur kecepatan ke server terdekat. Kosongkan untuk memakai openspeedtest.com.</p>
               </div>
 
               {/* Invoice Generate Days */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   {t('settings.invoiceGenerateDays')}
                 </label>
                 <NumberInput
@@ -442,12 +441,12 @@ export default function CompanySettingsPage() {
                   placeholder="7"
                   required
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">{t('settings.invoiceGenerateDaysHelp')}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{t('settings.invoiceGenerateDaysHelp')}</p>
               </div>
 
               {/* Prefix ID Pelanggan */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   Prefix ID Pelanggan
                 </label>
                 <input
@@ -458,12 +457,12 @@ export default function CompanySettingsPage() {
                   placeholder="Contoh: SF- atau ISP"
                   maxLength={8}
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">Awalan yang ditambahkan di depan ID pelanggan baru. Kosongkan untuk tanpa prefix. Contoh prefix "SF-" → ID menjadi SF-12345678</p>
+                <p className="mt-1 text-xs text-muted-foreground">Awalan yang ditambahkan di depan ID pelanggan baru. Kosongkan untuk tanpa prefix. Contoh prefix "SF-" → ID menjadi SF-12345678</p>
               </div>
 
               {/* Powered By / Support by Invoice */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   Powered By (Footer Invoice)
                 </label>
                 <input
@@ -474,12 +473,12 @@ export default function CompanySettingsPage() {
                   placeholder="Contoh: Salfa Net atau nama vendor"
                   maxLength={100}
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">Teks ini akan ditampilkan di footer invoice sebagai "Support by ..." . Kosongkan jika tidak ingin ditampilkan.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Teks ini akan ditampilkan di footer invoice sebagai "Support by ..." . Kosongkan jika tidak ingin ditampilkan.</p>
               </div>
 
               {/* Timezone */}
               <div>
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-foreground mb-1">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-1">
                   Timezone
                 </label>
                 <select
@@ -514,10 +513,10 @@ export default function CompanySettingsPage() {
                   </optgroup>
                 </select>
                 <div className="mt-1.5 p-2 bg-warning/10 border border-warning/30 rounded-lg">
-                  <p className="text-[11px] text-warning">
+                  <p className="text-xs text-warning">
                     <strong>{t('settings.timezoneWarningTitle')}</strong> {t('settings.timezoneWarning1')}
                   </p>
-                  <ul className="mt-1 ml-4 text-[11px] text-warning/80 list-disc space-y-0.5">
+                  <ul className="mt-1 ml-4 text-xs text-warning/80 list-disc space-y-0.5">
                     <li>{t('settings.timezoneWarning1')}</li>
                     <li>{t('settings.timezoneWarning2')}</li>
                     <li>{t('settings.timezoneWarning3')}</li>
@@ -532,7 +531,7 @@ export default function CompanySettingsPage() {
                 <button
                   type="submit"
                   disabled={saving || restarting}
-                  className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
+                  className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
                 >
                   {saving ? (
                     <>
@@ -553,7 +552,7 @@ export default function CompanySettingsPage() {
                     type="button"
                     onClick={handleSaveAndRestart}
                     disabled={saving || restarting}
-                    className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
+                    className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
                   >
                     {restarting ? (
                       <>
@@ -573,7 +572,7 @@ export default function CompanySettingsPage() {
               {/* Timezone change indicator */}
               {timezoneChanged && (
                 <div className="mt-2 p-2 bg-warning/10 border border-warning/30 rounded-lg">
-                  <p className="text-[11px] text-warning">
+                  <p className="text-xs text-warning">
                     {t('settings.timezoneChangedNote')}
                   </p>
                 </div>

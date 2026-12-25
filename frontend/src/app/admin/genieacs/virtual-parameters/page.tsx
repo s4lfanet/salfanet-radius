@@ -192,8 +192,7 @@ export default function VirtualParametersPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Cpu className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               {t('genieacs.virtualParamsTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -202,7 +201,7 @@ export default function VirtualParametersPage() {
           </div>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 shadow"
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:bg-[var(--primary-hover)] shadow"
           >
             <Plus className="w-4 h-4" />
             {t('genieacs.addVirtualParam')}
@@ -228,16 +227,16 @@ export default function VirtualParametersPage() {
                 </summary>
                 <div className="mt-2 space-y-2 pl-4 border-l-2 border-blue-300 dark:border-blue-700">
                   <div>
-                    <p className="font-mono text-[11px] text-blue-900 dark:text-blue-100">VirtualParameters.uptime</p>
-                    <p className="text-[11px] text-primary dark:text-primary">{`\u2192`} {t('genieacs.calcUptimeDesc')}</p>
+                    <p className="font-mono text-xs text-blue-900 dark:text-blue-100">VirtualParameters.uptime</p>
+                    <p className="text-xs text-primary dark:text-primary">{`\u2192`} {t('genieacs.calcUptimeDesc')}</p>
                   </div>
                   <div>
-                    <p className="font-mono text-[11px] text-blue-900 dark:text-blue-100">VirtualParameters.redaman</p>
-                    <p className="text-[11px] text-primary dark:text-primary">{`\u2192`} {t('genieacs.getSignalDesc')}</p>
+                    <p className="font-mono text-xs text-blue-900 dark:text-blue-100">VirtualParameters.redaman</p>
+                    <p className="text-xs text-primary dark:text-primary">{`\u2192`} {t('genieacs.getSignalDesc')}</p>
                   </div>
                   <div>
-                    <p className="font-mono text-[11px] text-blue-900 dark:text-blue-100">VirtualParameters.pppUsername</p>
-                    <p className="text-[11px] text-primary dark:text-primary">{`\u2192`} {t('genieacs.getPppoeDesc')}</p>
+                    <p className="font-mono text-xs text-blue-900 dark:text-blue-100">VirtualParameters.pppUsername</p>
+                    <p className="text-xs text-primary dark:text-primary">{`\u2192`} {t('genieacs.getPppoeDesc')}</p>
                   </div>
                 </div>
               </details>
@@ -279,7 +278,7 @@ export default function VirtualParametersPage() {
               <p className="text-xs text-muted-foreground mb-4">{t('genieacs.createFirstParam')}</p>
               <button
                 onClick={openCreate}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm hover:brightness-110"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm hover:bg-[var(--primary-hover)]"
               >
                 <Plus className="w-4 h-4" />
                 {t('genieacs.addFirstParam')}
@@ -294,7 +293,7 @@ export default function VirtualParametersPage() {
                   <div className="flex items-start justify-between mb-2 min-w-0">
                     <div className="flex-1 min-w-0">
                       <span className="text-sm font-semibold text-foreground">{vp.name}</span>
-                      <span className={`ml-2 px-2 py-0.5 text-[11px] rounded-full font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-gray-300"}`}>
+                      <span className={`ml-2 px-2 py-0.5 text-xs rounded-md font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-gray-300"}`}>
                         {vp.isActive ? t('genieacs.activeCount').charAt(0).toUpperCase() + t('genieacs.activeCount').slice(1) : t('genieacs.inactiveCount').charAt(0).toUpperCase() + t('genieacs.inactiveCount').slice(1)}
                       </span>
                     </div>
@@ -302,7 +301,7 @@ export default function VirtualParametersPage() {
                   <div className="space-y-1 mb-2">
                     <p className="text-xs text-muted-foreground break-all font-mono">{vp.parameter}</p>
                     <p className="text-xs text-muted-foreground line-clamp-2">{vp.expression}</p>
-                    {vp.description && <p className="text-[11px] text-muted-foreground">{vp.description}</p>}
+                    {vp.description && <p className="text-xs text-muted-foreground">{vp.description}</p>}
                   </div>
                   <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
                     <button
@@ -339,13 +338,13 @@ export default function VirtualParametersPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-foreground">{vp.name}</span>
-                      <span className={`px-2 py-0.5 text-[11px] rounded-full font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-inputdark:text-gray-300"}`}>
+                      <span className={`px-2 py-0.5 text-xs rounded-md font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-inputdark:text-gray-300"}`}>
                         {vp.isActive ? t('genieacs.activeCount').charAt(0).toUpperCase() + t('genieacs.activeCount').slice(1) : t('genieacs.inactiveCount').charAt(0).toUpperCase() + t('genieacs.inactiveCount').slice(1)}
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground break-all font-mono">{vp.parameter}</p>
                     <p className="text-xs text-muted-foreground dark:text-muted-foreground line-clamp-2">{vp.expression}</p>
-                    {vp.description && <p className="text-[11px] text-muted-foreground">{vp.description}</p>}
+                    {vp.description && <p className="text-xs text-muted-foreground">{vp.description}</p>}
                   </div>
 
                   <div className="flex items-center gap-2 text-xs">
@@ -418,7 +417,7 @@ export default function VirtualParametersPage() {
                       placeholder={t('genieacs.paramNamePlaceholder')}
                       required
                     />
-                    <p className="text-[11px] text-muted-foreground mt-1">{t('genieacs.paramNameHint')}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t('genieacs.paramNameHint')}</p>
                   </div>
 
               <div>
@@ -430,7 +429,7 @@ export default function VirtualParametersPage() {
                   placeholder="VirtualParameters.signalStrength"
                   required
                 />
-                <p className="text-[11px] text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   {t('genieacs.parameterPathHint')}
                 </p>
               </div>
@@ -446,23 +445,23 @@ export default function VirtualParametersPage() {
                   required
                 />
                 <div className="mt-1 space-y-1">
-                  <p className="text-[11px] text-muted-foreground">{t('genieacs.expressionHint')}</p>
-                  <details className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">{t('genieacs.expressionHint')}</p>
+                  <details className="text-xs text-muted-foreground">
                     <summary className="cursor-pointer text-brand-500 hover:underline">{t('genieacs.viewExpressionExamples')}</summary>
                     <div className="mt-2 p-2 bg-muted/50 dark:bg-card/50 rounded border border-border space-y-2">
                       <div>
                         <p className="font-semibold text-foreground">1. Uptime (detik):</p>
-                        <pre className="text-[11px] overflow-x-auto text-brand-500/80">{`let uptime = declare("Device.DeviceInfo.UpTime", {value: Date.now()}).value[0];
+                        <pre className="text-xs overflow-x-auto text-brand-500/80">{`let uptime = declare("Device.DeviceInfo.UpTime", {value: Date.now()}).value[0];
 return Math.floor((Date.now() - Date.parse(uptime)) / 1000);`}</pre>
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">2. Signal Strength:</p>
-                        <pre className="text-[11px] overflow-x-auto text-brand-500/80">{`let rx = declare("Device.X_HW_WebPonInfo.RxPower", {value: 0}).value[0];
+                        <pre className="text-xs overflow-x-auto text-brand-500/80">{`let rx = declare("Device.X_HW_WebPonInfo.RxPower", {value: 0}).value[0];
 return parseFloat(rx) || 0;`}</pre>
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">3. PPPoE Username:</p>
-                        <pre className="text-[11px] overflow-x-auto text-brand-500/80">{`let user = declare("Device.PPP.Interface.1.Username", {value: ""}).value[0];
+                        <pre className="text-xs overflow-x-auto text-brand-500/80">{`let user = declare("Device.PPP.Interface.1.Username", {value: ""}).value[0];
 return user || "N/A";`}</pre>
                       </div>
                     </div>
@@ -494,7 +493,7 @@ return user || "N/A";`}</pre>
                   {/* Tips Section */}
                   <div className="bg-warn-orange/10 border border-warn-orange/30 rounded-lg p-3">
                     <p className="text-xs font-semibold text-warn-orange mb-2"><Lightbulb className="w-3.5 h-3.5 inline mr-1" />{t('genieacs.tips')}</p>
-                    <ul className="text-[11px] text-warn-orange/80 space-y-1 list-disc list-inside">
+                    <ul className="text-xs text-warn-orange/80 space-y-1 list-disc list-inside">
                       <li>{t('genieacs.tipDeclare')}</li>
                       <li>{t('genieacs.tipDefault')}</li>
                       <li>{t('genieacs.tipTest')}</li>
@@ -527,7 +526,7 @@ return user || "N/A";`}</pre>
                         onChange={(e) => setForm({ ...form, displayOrder: parseInt(e.target.value) || 0 })}
                         placeholder="0"
                       />
-                      <p className="text-[11px] text-muted-foreground mt-0.5">{t('genieacs.displayOrderHint')}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{t('genieacs.displayOrderHint')}</p>
                     </div>
                   </div>
 
@@ -568,7 +567,7 @@ return user || "N/A";`}</pre>
                       onChange={(e) => setForm({ ...form, category: e.target.value })}
                       placeholder="Network, System, Performance, etc"
                     />
-                    <p className="text-[11px] text-muted-foreground mt-0.5">{t('genieacs.categoryHint')}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t('genieacs.categoryHint')}</p>
                   </div>
 
                   <div>
@@ -580,7 +579,7 @@ return user || "N/A";`}</pre>
                       className="font-mono"
                       placeholder="Signal, Wifi, Activity, etc"
                     />
-                    <p className="text-[11px] text-muted-foreground mt-0.5">{t('genieacs.iconHint')}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{t('genieacs.iconHint')}</p>
                   </div>
 
                   <label className="inline-flex items-center gap-2 text-sm text-foreground cursor-pointer">
@@ -595,7 +594,7 @@ return user || "N/A";`}</pre>
 
                   <div className="bg-brand-500/10 border border-brand-500/30 rounded-lg p-3">
                     <p className="text-xs font-semibold text-brand-500 mb-1"><Palette className="w-3.5 h-3.5 inline mr-1" />{t('genieacs.displayOptions')}</p>
-                    <ul className="text-[11px] text-brand-500/80 space-y-0.5">
+                    <ul className="text-xs text-brand-500/80 space-y-0.5">
                       <li><strong>Card:</strong> {t('genieacs.cardDesc')}</li>
                       <li><strong>Badge:</strong> {t('genieacs.badgeDesc')}</li>
                       <li><strong>Meter:</strong> {t('genieacs.meterDesc')}</li>

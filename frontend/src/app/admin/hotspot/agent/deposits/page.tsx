@@ -98,7 +98,7 @@ export default function AgentDepositsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Deposit Agen</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Deposit Agen</h1>
         <p className="text-sm text-muted-foreground mt-1">Verifikasi deposit saldo agen</p>
       </div>
 
@@ -139,13 +139,13 @@ export default function AgentDepositsPage() {
                 <div className="flex items-start justify-between gap-2 min-w-0">
                   <div className="min-w-0">
                     <p className="text-sm font-medium">{deposit.agent.name}</p>
-                    <p className="text-[11px] text-muted-foreground">{deposit.agent.phone}</p>
+                    <p className="text-xs text-muted-foreground">{deposit.agent.phone}</p>
                   </div>
                   <span className={`px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0 ${getStatusClass(deposit.status)}`}>
                     {deposit.status}
                   </span>
                 </div>
-                <div className="space-y-1 text-[11px]">
+                <div className="space-y-1 text-xs">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Jumlah:</span>
                     <span className="font-semibold">Rp {deposit.amount.toLocaleString('id-ID')}</span>
@@ -249,13 +249,13 @@ export default function AgentDepositsPage() {
                         <div className="text-muted-foreground">a/n {deposit.targetBankAccountName}</div>
                       )}
                       {deposit.senderAccountName && (
-                        <div className="mt-1 text-[11px] text-primary">
+                        <div className="mt-1 text-xs text-primary">
                           Pengirim: {deposit.senderAccountName}
                           {deposit.senderAccountNumber ? ` (${deposit.senderAccountNumber})` : ''}
                         </div>
                       )}
                       {deposit.note && (
-                        <div className="mt-1 text-[11px] text-muted-foreground">Catatan: {deposit.note}</div>
+                        <div className="mt-1 text-xs text-muted-foreground">Catatan: {deposit.note}</div>
                       )}
                     </td>
                     <td className="px-4 py-3 text-sm">

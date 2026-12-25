@@ -216,7 +216,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Detail Pelanggan PPPoE</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Detail Pelanggan PPPoE</h1>
           <p className="text-xs text-muted-foreground font-mono">ID: {user.customerId || user.id}</p>
         </div>
         <button onClick={fetchData} className="ml-auto p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground" title="Refresh">
@@ -238,19 +238,19 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${getStatusStyle(user.status)}`}>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border ${getStatusStyle(user.status)}`}>
               {user.status === 'active'   && <Shield className="w-3 h-3" />}
               {user.status === 'isolated' && <ShieldOff className="w-3 h-3" />}
               {user.status === 'blocked'  && <Ban className="w-3 h-3" />}
               {user.status}
             </span>
             {user.syncedToRadius && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-accent/15 text-accent border border-accent/30">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-accent/15 text-accent border border-accent/30">
                 <CheckCircle2 className="w-2.5 h-2.5" /> Tersinkron
               </span>
             )}
             {activeSession && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
                 <Wifi className="w-2.5 h-2.5" /> Online
               </span>
             )}
@@ -263,7 +263,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Phone className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Telepon</div>
+                <div className="text-xs text-muted-foreground">Telepon</div>
                 <div className="text-foreground">{user.phone}</div>
               </div>
             </div>
@@ -272,7 +272,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Mail className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Email</div>
+                <div className="text-xs text-muted-foreground">Email</div>
                 <div className="text-foreground truncate max-w-[160px]">{user.email}</div>
               </div>
             </div>
@@ -281,7 +281,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Alamat</div>
+                <div className="text-xs text-muted-foreground">Alamat</div>
                 <div className="text-foreground line-clamp-2">{user.address}</div>
               </div>
             </div>
@@ -289,11 +289,11 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           <div className="flex items-start gap-2">
             <Activity className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
             <div>
-              <div className="text-[11px] text-muted-foreground">Profil</div>
+              <div className="text-xs text-muted-foreground">Profil</div>
               <div className="text-foreground font-medium">{user.profile?.name}</div>
-              <div className="text-[11px] text-muted-foreground font-mono">{user.profile?.groupName}</div>
+              <div className="text-xs text-muted-foreground font-mono">{user.profile?.groupName}</div>
               {user.profile?.price !== undefined && user.profile.price > 0 && (
-                <div className="text-[11px] text-primary font-semibold">{formatCurrency(user.profile.price)}</div>
+                <div className="text-xs text-primary font-semibold">{formatCurrency(user.profile.price)}</div>
               )}
             </div>
           </div>
@@ -301,9 +301,9 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Server className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Router</div>
+                <div className="text-xs text-muted-foreground">Router</div>
                 <div className="text-foreground">{user.router.name}</div>
-                <div className="text-[11px] font-mono text-muted-foreground">{user.router.nasname}</div>
+                <div className="text-xs font-mono text-muted-foreground">{user.router.nasname}</div>
               </div>
             </div>
           )}
@@ -311,10 +311,10 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Calendar className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Jatuh Tempo</div>
+                <div className="text-xs text-muted-foreground">Jatuh Tempo</div>
                 <div className={isExpired ? 'text-destructive font-semibold' : 'text-foreground'}>
                   {formatDate(user.expiredAt)}
-                  {isExpired && <span className="ml-1 text-[11px] bg-destructive/15 text-destructive px-1 rounded">Expired</span>}
+                  {isExpired && <span className="ml-1 text-xs bg-destructive/15 text-destructive px-1 rounded">Expired</span>}
                 </div>
               </div>
             </div>
@@ -323,7 +323,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Area</div>
+                <div className="text-xs text-muted-foreground">Area</div>
                 <div className="text-foreground">{user.area.name}</div>
               </div>
             </div>
@@ -332,7 +332,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Hash className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Customer ID</div>
+                <div className="text-xs text-muted-foreground">Customer ID</div>
                 <div className="text-foreground font-mono">{user.customerId}</div>
               </div>
             </div>
@@ -341,7 +341,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Laptop className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">IP Statis</div>
+                <div className="text-xs text-muted-foreground">IP Statis</div>
                 <div className="text-foreground font-mono">{user.ipAddress}</div>
               </div>
             </div>
@@ -350,7 +350,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Laptop className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">MAC Address</div>
+                <div className="text-xs text-muted-foreground">MAC Address</div>
                 <div className="text-foreground font-mono text-xs">{user.macAddress}</div>
               </div>
             </div>
@@ -358,14 +358,14 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           <div className="flex items-start gap-2">
             <Clock className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
             <div>
-              <div className="text-[11px] text-muted-foreground">Terdaftar</div>
+              <div className="text-xs text-muted-foreground">Terdaftar</div>
               <div className="text-foreground">{formatDate(user.createdAt)}</div>
             </div>
           </div>
           <div className="flex items-start gap-2">
             <Zap className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
             <div>
-              <div className="text-[11px] text-muted-foreground">Tipe</div>
+              <div className="text-xs text-muted-foreground">Tipe</div>
               <div className="text-foreground">{user.subscriptionType}</div>
             </div>
           </div>
@@ -373,7 +373,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           <div className="flex items-start gap-2">
             <Shield className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
             <div>
-              <div className="text-[11px] text-muted-foreground">Password PPPoE</div>
+              <div className="text-xs text-muted-foreground">Password PPPoE</div>
               <div className="flex items-center gap-2">
                 <span className="text-foreground font-mono text-sm">{showPassword ? user.password : '••••••••'}</span>
                 <button onClick={() => setShowPassword(!showPassword)} className="text-muted-foreground hover:text-foreground transition-colors">
@@ -389,7 +389,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2 col-span-2 md:col-span-3">
               <MessageCircle className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Catatan</div>
+                <div className="text-xs text-muted-foreground">Catatan</div>
                 <div className="text-foreground text-sm">{user.comment}</div>
               </div>
             </div>
@@ -404,7 +404,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
               key={s}
               onClick={() => handleStatusChange(s)}
               disabled={changingStatus || user.status === s}
-              className={`px-2.5 py-1 text-[11px] font-medium rounded border transition disabled:opacity-40 disabled:cursor-not-allowed
+              className={`px-2.5 py-1 text-xs font-medium rounded border transition disabled:opacity-40 disabled:cursor-not-allowed
                 ${user.status === s ? getStatusStyle(s) + ' cursor-default' : 'bg-muted border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'}`}
             >
               {s}
@@ -412,7 +412,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           ))}
           <a
             href={`/admin/pppoe/users?edit=${user.id}`}
-            className="ml-auto px-3 py-1 text-[11px] font-medium rounded border border-primary/30 text-primary bg-primary/10 hover:bg-primary/20 transition"
+            className="ml-auto px-3 py-1 text-xs font-medium rounded border border-primary/30 text-primary bg-primary/10 hover:bg-primary/20 transition"
           >
             Edit Lengkap →
           </a>
@@ -425,7 +425,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <button
               onClick={sendWANotification}
               disabled={sendingWA}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-green-500/10 border border-green-500/30 rounded text-green-600 dark:text-green-400 hover:bg-green-500/20 transition disabled:opacity-50"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-green-500/10 border border-green-500/30 rounded text-green-600 dark:text-green-400 hover:bg-green-500/20 transition disabled:opacity-50"
             >
               {sendingWA ? <RefreshCw className="w-3 h-3 animate-spin" /> : <SendHorizonal className="w-3 h-3" />}
               Kirim Notif WA
@@ -436,7 +436,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
               href={`https://wa.me/${user.phone.replace(/^0/, '62').replace(/\D/g, '')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-green-500/10 border border-green-500/30 rounded text-green-600 dark:text-green-400 hover:bg-green-500/20 transition"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-green-500/10 border border-green-500/30 rounded text-green-600 dark:text-green-400 hover:bg-green-500/20 transition"
             >
               <Phone className="w-3 h-3" />
               Buka WA
@@ -444,7 +444,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           )}
           <a
             href={`/admin/invoices/create?userId=${user.id}`}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-primary/10 border border-primary/30 rounded text-primary hover:bg-primary/20 transition"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-primary/10 border border-primary/30 rounded text-primary hover:bg-primary/20 transition"
           >
             <Plus className="w-3 h-3" />
             Buat Invoice
@@ -453,13 +453,13 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             href={`/isolated?username=${user.username}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-muted border border-border rounded text-muted-foreground hover:border-primary/30 hover:text-foreground transition"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-muted border border-border rounded text-muted-foreground hover:border-primary/30 hover:text-foreground transition"
           >
             <ExternalLink className="w-3 h-3" />
             Portal Bayar
           </a>
           {waResult && (
-            <span className={`text-[11px] px-2 py-1 rounded ${waResult.includes('berhasil') ? 'text-success bg-success/10' : 'text-destructive bg-destructive/10'}`}>
+            <span className={`text-xs px-2 py-1 rounded ${waResult.includes('berhasil') ? 'text-success bg-success/10' : 'text-destructive bg-destructive/10'}`}>
               {waResult}
             </span>
           )}
@@ -479,14 +479,14 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Laptop className="w-3.5 h-3.5 text-emerald-500 mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">IP Aktif</div>
+                <div className="text-xs text-muted-foreground">IP Aktif</div>
                 <div className="text-foreground font-mono">{activeSession.framedipaddress}</div>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <Server className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">NAS</div>
+                <div className="text-xs text-muted-foreground">NAS</div>
                 <div className="text-foreground font-mono">{activeSession.nasipaddress}</div>
               </div>
             </div>
@@ -494,7 +494,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
               <div className="flex items-start gap-2">
                 <Activity className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
                 <div>
-                  <div className="text-[11px] text-muted-foreground">MAC Client</div>
+                  <div className="text-xs text-muted-foreground">MAC Client</div>
                   <div className="text-foreground font-mono text-xs">{activeSession.callingstationid}</div>
                 </div>
               </div>
@@ -502,21 +502,21 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <div className="flex items-start gap-2">
               <Timer className="w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Durasi</div>
+                <div className="text-xs text-muted-foreground">Durasi</div>
                 <div className="text-foreground">{formatDuration(activeSession.acctsessiontime || 0)}</div>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <Download className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Download (RX)</div>
+                <div className="text-xs text-muted-foreground">Download (RX)</div>
                 <div className="text-foreground">{formatBytes(Number(activeSession.acctinputoctets || 0))}</div>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <Upload className="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted-foreground">Upload (TX)</div>
+                <div className="text-xs text-muted-foreground">Upload (TX)</div>
                 <div className="text-foreground">{formatBytes(Number(activeSession.acctoutputoctets || 0))}</div>
               </div>
             </div>
@@ -536,7 +536,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <FileText className="w-4 h-4 text-primary" />
             <span className="font-semibold text-sm text-foreground">Riwayat Invoice</span>
             {unpaidInvoices.length > 0 && (
-              <span className="px-2 py-0.5 bg-destructive/15 text-destructive text-[11px] font-bold rounded-full">
+              <span className="px-2 py-0.5 bg-destructive/15 text-destructive text-xs font-bold rounded-md">
                 {unpaidInvoices.length} belum bayar
               </span>
             )}
@@ -563,7 +563,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-mono font-medium text-foreground">{inv.invoiceNumber}</span>
-                      <span className={`px-2 py-0.5 text-[11px] font-semibold rounded ${getInvStyle(inv.status)}`}>{inv.status}</span>
+                      <span className={`px-2 py-0.5 text-xs font-semibold rounded ${getInvStyle(inv.status)}`}>{inv.status}</span>
                     </div>
                     <div className="flex items-center gap-3 mt-0.5 flex-wrap">
                       <span className="text-xs text-muted-foreground">Jatuh tempo: {formatDate(inv.dueDate)}</span>
@@ -584,7 +584,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
                     </div>
                   )}
                   {isUnpaid && !payPath && (
-                    <span className="text-[11px] text-muted-foreground px-2 py-1 bg-muted rounded shrink-0">No link</span>
+                    <span className="text-xs text-muted-foreground px-2 py-1 bg-muted rounded shrink-0">No link</span>
                   )}
                   {inv.status === 'PAID' && <CheckCircle2 className="w-4 h-4 text-success shrink-0" />}
                 </div>
@@ -603,7 +603,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
                 href={unpaidInvoices[0].paymentToken ? `/pay/${unpaidInvoices[0].paymentToken}` : unpaidInvoices[0].paymentLink!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white text-xs font-semibold rounded hover:brightness-110 transition-colors">
+                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white text-xs font-semibold rounded hover:bg-[var(--primary-hover)] transition-colors">
                 <CreditCard className="w-3.5 h-3.5" />
                 Bayar Sekarang
               </a>

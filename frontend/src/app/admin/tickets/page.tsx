@@ -318,7 +318,7 @@ export default function AdminTicketsPage() {
       />
 
       {summary.length > 0 && (
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-border bg-border shadow-[var(--ao-shadow-sm)] sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-[var(--ao-shadow-sm)] sm:grid-cols-3 lg:grid-cols-6">
           {summary.map((s) => {
             const body = (
               <>
@@ -473,8 +473,8 @@ export default function AdminTicketsPage() {
 
       {/* Dispatch Modal */}
       {showDispatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
-          <div className="bg-card border border-border rounded-[20px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
+          <div className="bg-card border border-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div>
@@ -526,7 +526,7 @@ export default function AdminTicketsPage() {
                               <span className="font-medium text-foreground truncate">{c.name || c.username}</span>
                               <span className="text-muted-foreground">{c.phone} {c.username && c._source === 'pppoe' ? `· @${c.username}` : ''}</span>
                             </div>
-                            <span className={`shrink-0 text-[11px] font-bold px-1.5 py-0.5 rounded-full ${
+                            <span className={`shrink-0 text-xs font-bold px-1.5 py-0.5 rounded-md ${
                               c._source === 'billing' ? 'bg-amber-500/20 text-amber-400' : 'bg-brand-500/15 text-brand-500'
                             }`}>{c._source === 'billing' ? 'Pelanggan' : 'PPPoE'}</span>
                           </button>
@@ -537,7 +537,7 @@ export default function AdminTicketsPage() {
                       <p className="mt-1 text-xs text-muted-foreground px-1">Tidak ada pelanggan ditemukan untuk &quot;{customerSearch}&quot;</p>
                     )}
                     {customerLockedIn && (
-                      <button onClick={() => { setForm(f => ({ ...f, customerId: null })); setCustomerLockedIn(false); setCustomerSearch(''); }} className="mt-1 text-[11px] text-primary hover:underline">
+                      <button onClick={() => { setForm(f => ({ ...f, customerId: null })); setCustomerLockedIn(false); setCustomerSearch(''); }} className="mt-1 text-xs text-primary hover:underline">
                         Ganti pelanggan
                       </button>
                     )}
@@ -586,7 +586,7 @@ export default function AdminTicketsPage() {
                         type="button"
                         onClick={handleGetGPS}
                         disabled={gpsLoading}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] rounded-lg border border-brand-500/40 text-brand-500 bg-brand-500/10 hover:bg-brand-500/20 transition disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-brand-500/40 text-brand-500 bg-brand-500/10 hover:bg-brand-500/20 transition disabled:opacity-50"
                       >
                         {gpsLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Navigation className="w-3 h-3" />}
                         Ambil GPS
@@ -596,7 +596,7 @@ export default function AdminTicketsPage() {
                           href={`https://maps.google.com/?q=${form.latitude},${form.longitude}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] text-brand-500 hover:underline"
+                          className="text-xs text-brand-500 hover:underline"
                         >
                           Lihat di Maps
                         </a>
@@ -628,13 +628,13 @@ export default function AdminTicketsPage() {
                     {uploading ? (
                       <div className="flex flex-col items-center gap-1.5">
                         <Loader2 className="w-5 h-5 animate-spin text-primary" />
-                        <span className="text-[11px] text-primary">Mengupload...</span>
+                        <span className="text-xs text-primary">Mengupload...</span>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center gap-1">
                         <Upload className="w-5 h-5 text-muted-foreground" />
                         <span className="text-xs text-muted-foreground">Klik untuk pilih file</span>
-                        <span className="text-[11px] text-muted-foreground/70">JPG, PNG, WebP, PDF - maks 10MB</span>
+                        <span className="text-xs text-muted-foreground/70">JPG, PNG, WebP, PDF - maks 10MB</span>
                       </div>
                     )}
                   </label>
@@ -775,7 +775,7 @@ export default function AdminTicketsPage() {
                         </div>
                       </div>
                       {recipientMode === 'AREA' && (
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {!areaId ? 'Pilih area gangguan di atas.' : areaTechs.length === 0 ? 'Belum ada teknisi yang bertugas di area ini. Atur area tugas di Kelola Teknisi.' : `Penerima: ${areaTechs.map(t => t.name).join(', ')}`}
                         </p>
                       )}
@@ -793,7 +793,7 @@ export default function AdminTicketsPage() {
                           </div>
                         </div>
                       )}
-                      <p className="text-[11px] text-muted-foreground">Akan dikirim ke <strong className="text-foreground">{count}</strong> teknisi{recipientMode === 'ALL' ? ' aktif' : ''}.{recipientMode !== 'ALL' && ' Hanya mereka yang melihat tiket ini sampai ada yang mengklaim.'}</p>
+                      <p className="text-xs text-muted-foreground">Akan dikirim ke <strong className="text-foreground">{count}</strong> teknisi{recipientMode === 'ALL' ? ' aktif' : ''}.{recipientMode !== 'ALL' && ' Hanya mereka yang melihat tiket ini sampai ada yang mengklaim.'}</p>
                     </div>
                   );
                 })()}

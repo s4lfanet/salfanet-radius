@@ -121,8 +121,7 @@ export default function OLTAlertsPage() {
             </button>
           </Link>
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><AlertCircle className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               OLT Alerts
             </h1>
             <p className="text-xs text-muted-foreground">
@@ -137,7 +136,7 @@ export default function OLTAlertsPage() {
             <button
               onClick={handleResolveAll}
               disabled={resolvingAll}
-              className="inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded disabled:opacity-60"
+              className="inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-60"
             >
               <ShieldCheck className={`h-3 w-3 mr-1 ${resolvingAll ? 'animate-pulse' : ''}`} />
               Selesaikan Semua ({unresolvedCount})
@@ -160,24 +159,24 @@ export default function OLTAlertsPage() {
         }`}>
           <p className="text-xs font-medium text-muted-foreground">Critical</p>
           <p className={`text-2xl font-bold ${criticalCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-foreground'}`}>{criticalCount}</p>
-          <p className="text-[11px] text-slate-400">Aktif</p>
+          <p className="text-xs text-slate-400">Aktif</p>
         </div>
         <div className={`rounded-lg border p-3 ${
           warningCount > 0 ? 'bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800' : 'bg-card border-border'
         }`}>
           <p className="text-xs font-medium text-muted-foreground">Warning</p>
           <p className={`text-2xl font-bold ${warningCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}`}>{warningCount}</p>
-          <p className="text-[11px] text-slate-400">Aktif</p>
+          <p className="text-xs text-slate-400">Aktif</p>
         </div>
         <div className="bg-card rounded-lg border border-border p-3">
           <p className="text-xs font-medium text-muted-foreground">Total</p>
           <p className="text-2xl font-bold text-foreground">{alerts.length}</p>
-          <p className="text-[11px] text-slate-400">Semua waktu</p>
+          <p className="text-xs text-slate-400">Semua waktu</p>
         </div>
         <div className="bg-card rounded-lg border border-border p-3">
           <p className="text-xs font-medium text-muted-foreground">Resolved</p>
           <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{resolvedCount}</p>
-          <p className="text-[11px] text-slate-400">Selesai</p>
+          <p className="text-xs text-slate-400">Selesai</p>
         </div>
       </div>
 
@@ -257,7 +256,7 @@ export default function OLTAlertsPage() {
                         <span className="text-xs font-semibold text-foreground">
                           {ALERT_TYPE_LABEL[alert.alertType] ?? alert.alertType}
                         </span>
-                        <span className={`px-1.5 py-0.5 text-[11px] rounded font-bold uppercase ${
+                        <span className={`px-1.5 py-0.5 text-xs rounded font-bold uppercase ${
                           alert.severity === 'critical'
                             ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'
                             : alert.severity === 'warning'
@@ -267,13 +266,13 @@ export default function OLTAlertsPage() {
                           {alert.severity}
                         </span>
                         {alert.isResolved && (
-                          <span className="px-1.5 py-0.5 text-[11px] rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+                          <span className="px-1.5 py-0.5 text-xs rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
                             ✓ Selesai
                           </span>
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground">{alert.message}</p>
-                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-[11px] text-muted-foreground">
+                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-xs text-muted-foreground">
                         {alert.olt && (
                           <span className="flex items-center gap-0.5">
                             <Wifi className="h-2.5 w-2.5" />
@@ -300,7 +299,7 @@ export default function OLTAlertsPage() {
                     <button
                       onClick={() => handleResolve(alert.id)}
                       disabled={resolving === alert.id || resolvingAll}
-                      className="inline-flex items-center px-2 py-1 text-[11px] border border-border bg-card hover:bg-emerald-50 dark:hover:bg-emerald-950/30 hover:border-emerald-300 dark:hover:border-emerald-700 rounded text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-400 disabled:opacity-50 flex-shrink-0 transition-colors"
+                      className="inline-flex items-center px-2 py-1 text-xs border border-border bg-card hover:bg-emerald-50 dark:hover:bg-emerald-950/30 hover:border-emerald-300 dark:hover:border-emerald-700 rounded text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-400 disabled:opacity-50 flex-shrink-0 transition-colors"
                     >
                       {resolving === alert.id
                         ? <RefreshCw className="h-3 w-3 animate-spin" />

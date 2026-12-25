@@ -60,7 +60,7 @@ export default function GuideHubPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
           Pusat Panduan
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -305,7 +305,7 @@ export default function GuideHubPage() {
                     <GuideBody guide={g} />
                     <Link
                       href={g.path}
-                      className="inline-flex min-h-[40px] items-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      className="inline-flex min-h-[40px] items-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                       Buka {g.title}
                     </Link>

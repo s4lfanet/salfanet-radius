@@ -81,8 +81,7 @@ export default function BankAccountsPage() {
         <div className="space-y-3">
           {/* Header */}
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Building2 className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               <span>{t('settings.bankAccountsTitle') || 'Rekening Bank'}</span>
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -117,7 +116,7 @@ export default function BankAccountsPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                     <div>
-                      <label className="text-[11px] text-muted-foreground mb-1 block">
+                      <label className="text-xs text-muted-foreground mb-1 block">
                         {t('settings.bankName') || 'Nama Bank'}
                       </label>
                       <input
@@ -130,7 +129,7 @@ export default function BankAccountsPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] text-muted-foreground mb-1 block">
+                      <label className="text-xs text-muted-foreground mb-1 block">
                         {t('settings.accountNo') || 'Nomor Rekening'}
                       </label>
                       <input
@@ -143,7 +142,7 @@ export default function BankAccountsPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] text-muted-foreground mb-1 block">
+                      <label className="text-xs text-muted-foreground mb-1 block">
                         {t('settings.ownerName') || 'Nama Pemilik'}
                       </label>
                       <input
@@ -175,7 +174,7 @@ export default function BankAccountsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
+                  className="flex items-center justify-center gap-1.5 px-4 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50"
                 >
                   {saving ? (
                     <>

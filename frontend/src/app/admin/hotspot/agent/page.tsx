@@ -589,7 +589,7 @@ export default function AgentPage() {
           </ModalHeader>
           <ModalBody className="space-y-4">
             <div className="bg-primary/10 rounded-lg p-3 border border-border">
-              <p className="text-[11px] text-muted-foreground">{t('agent.currentBalance')}</p>
+              <p className="text-xs text-muted-foreground">{t('agent.currentBalance')}</p>
               <p className="text-lg font-bold text-brand-500">{selectedAgentForBalance && formatCurrency(selectedAgentForBalance.balance)}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -645,11 +645,11 @@ export default function AgentPage() {
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                     <div>
-                      <p className="text-[11px] text-muted-foreground">{t('agent.totalSales')}</p>
+                      <p className="text-xs text-muted-foreground">{t('agent.totalSales')}</p>
                       <p className="text-sm font-bold text-green-500">{formatCurrency(selectedMonthDetail.total)}</p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-muted-foreground">{t('agent.vouchers')}</p>
+                      <p className="text-xs text-muted-foreground">{t('agent.vouchers')}</p>
                       <p className="text-sm font-bold text-foreground">{selectedMonthDetail.count}</p>
                     </div>
                   </div>
@@ -660,8 +660,8 @@ export default function AgentPage() {
                       <div className="flex justify-between items-start">
                         <div>
                           <p className="font-medium text-xs text-foreground">{sale.voucherCode}</p>
-                          <p className="text-[11px] text-muted-foreground">{sale.profileName}</p>
-                          <p className="text-[11px] text-muted-foreground/40 mt-0.5">{formatDate(sale.createdAt)}</p>
+                          <p className="text-xs text-muted-foreground">{sale.profileName}</p>
+                          <p className="text-xs text-muted-foreground/40 mt-0.5">{formatDate(sale.createdAt)}</p>
                         </div>
                         <p className="font-semibold text-xs text-green-500">{formatCurrency(sale.amount)}</p>
                       </div>
@@ -683,7 +683,7 @@ export default function AgentPage() {
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="font-medium text-xs text-foreground">{month.monthName}</p>
-                          <p className="text-[11px] text-muted-foreground">{month.count} vouchers</p>
+                          <p className="text-xs text-muted-foreground">{month.count} vouchers</p>
                         </div>
                         <div className="text-right">
                           <p className="font-semibold text-xs text-green-500">{formatCurrency(month.total)}</p>

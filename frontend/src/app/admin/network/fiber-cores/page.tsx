@@ -284,8 +284,7 @@ export default function FiberCoresPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Circle className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
             {t('fiberCore.title')}
           </h1>
           <p className="text-xs text-gray-500">{t('fiberCore.subtitle')}</p>
@@ -391,7 +390,7 @@ export default function FiberCoresPage() {
             </select>
           </div>
 
-          <span className="text-[11px] text-gray-500">
+          <span className="text-xs text-gray-500">
             Menampilkan {filteredCores.length} core
           </span>
         </div>
@@ -399,37 +398,37 @@ export default function FiberCoresPage() {
         {/* Bulk Actions */}
         {selectedCores.size > 0 && (
           <div className="mt-3 pt-3 border-t dark:border-gray-700 flex items-center gap-2 flex-wrap">
-            <span className="text-[11px] text-gray-500">
+            <span className="text-xs text-gray-500">
               {selectedCores.size} {t('common.selected').toLowerCase()}:
             </span>
             <button
               onClick={() => openActionDialog('assign')}
               disabled={selectedCores.size !== 1}
-              className="px-2 py-1 text-[11px] ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50"
+              className="px-2 py-1 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-50"
             >
               Assign
             </button>
             <button
               onClick={() => openActionDialog('release')}
-              className="px-2 py-1 text-[11px] bg-gray-600 hover:bg-gray-700 text-white rounded"
+              className="px-2 py-1 text-xs bg-gray-600 hover:bg-gray-700 text-white rounded"
             >
               Release
             </button>
             <button
               onClick={() => openActionDialog('reserve')}
-              className="px-2 py-1 text-[11px] bg-yellow-600 hover:bg-yellow-700 text-white rounded"
+              className="px-2 py-1 text-xs bg-yellow-600 hover:bg-yellow-700 text-white rounded"
             >
               Reserve
             </button>
             <button
               onClick={() => openActionDialog('mark_damaged')}
-              className="px-2 py-1 text-[11px] bg-red-600 hover:bg-red-700 text-white rounded"
+              className="px-2 py-1 text-xs bg-red-600 hover:bg-red-700 text-white rounded"
             >
               {t('fiberCore.markDamaged')}
             </button>
             <button
               onClick={() => setSelectedCores(new Set())}
-              className="px-2 py-1 text-[11px] border dark:border-gray-700 rounded hover:bg-accent"
+              className="px-2 py-1 text-xs border dark:border-gray-700 rounded hover:bg-accent"
             >
               {t('common.cancel')}
             </button>
@@ -462,10 +461,10 @@ export default function FiberCoresPage() {
                       style={{ backgroundColor: FIBER_COLORS[group.tubeColor] || '#888' }}
                     />
                     <span className="text-xs font-medium">Tube {group.tubeNumber}</span>
-                    <span className="text-[11px] text-gray-500">({group.tubeColor})</span>
+                    <span className="text-xs text-gray-500">({group.tubeColor})</span>
                   </div>
                 </div>
-                <span className="text-[11px] text-gray-500">{group.cores.length} cores</span>
+                <span className="text-xs text-gray-500">{group.cores.length} cores</span>
               </div>
 
               {/* Cores Grid */}
@@ -481,7 +480,7 @@ export default function FiberCoresPage() {
                       });
                       setSelectedCores(newSet);
                     }}
-                    className="text-[11px] text-blue-600 hover:underline"
+                    className="text-xs text-blue-600 hover:underline"
                   >
                     {group.cores.every(c => selectedCores.has(c.id)) ? t('fiberCore.deselectGroup') : t('fiberCore.selectGroup')}
                   </button>
@@ -501,7 +500,7 @@ export default function FiberCoresPage() {
                         className="w-2.5 h-2.5 rounded-full border"
                         style={{ backgroundColor: core.colorHex }}
                       />
-                      <span className="text-[11px] font-medium">C{core.coreNumber}</span>
+                      <span className="text-xs font-medium">C{core.coreNumber}</span>
                       {getStatusIcon(core.status)}
                       {selectedCores.has(core.id) && (
                         <Check className="h-3 w-3 text-blue-600 absolute -top-1 -right-1 bg-white rounded-full" />
@@ -528,31 +527,31 @@ export default function FiberCoresPage() {
 
       {/* Legend */}
       <div className="bg-card rounded-lg border dark:border-border p-3">
-        <h3 className="text-[11px] font-semibold text-gray-500 mb-2">{t('fiberCore.statusLegend')}</h3>
+        <h3 className="text-xs font-semibold text-gray-500 mb-2">{t('fiberCore.statusLegend')}</h3>
         <div className="flex flex-wrap gap-3">
           <div className="flex items-center gap-1.5">
-            <div className="px-1.5 py-0.5 rounded text-[11px] bg-green-100 text-green-700 border border-green-300 flex items-center gap-1">
+            <div className="px-1.5 py-0.5 rounded text-xs bg-green-100 text-green-700 border border-green-300 flex items-center gap-1">
               <Check className="h-2.5 w-2.5" /> AVAILABLE
             </div>
-            <span className="text-[11px] text-gray-500">{t('fiberCore.readyToUse')}</span>
+            <span className="text-xs text-gray-500">{t('fiberCore.readyToUse')}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="px-1.5 py-0.5 rounded text-[11px] bg-blue-100 text-blue-700 border border-blue-300 flex items-center gap-1">
+            <div className="px-1.5 py-0.5 rounded text-xs bg-blue-100 text-blue-700 border border-blue-300 flex items-center gap-1">
               <Tag className="h-2.5 w-2.5" /> ASSIGNED
             </div>
-            <span className="text-[11px] text-gray-500">{t('fiberCore.alreadyAssigned')}</span>
+            <span className="text-xs text-gray-500">{t('fiberCore.alreadyAssigned')}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="px-1.5 py-0.5 rounded text-[11px] bg-yellow-100 text-yellow-700 border border-yellow-300 flex items-center gap-1">
+            <div className="px-1.5 py-0.5 rounded text-xs bg-yellow-100 text-yellow-700 border border-yellow-300 flex items-center gap-1">
               <Bookmark className="h-2.5 w-2.5" /> RESERVED
             </div>
-            <span className="text-[11px] text-gray-500">{t('fiberCore.reservedCore')}</span>
+            <span className="text-xs text-gray-500">{t('fiberCore.reservedCore')}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="px-1.5 py-0.5 rounded text-[11px] bg-red-100 text-red-700 border border-red-300 flex items-center gap-1">
+            <div className="px-1.5 py-0.5 rounded text-xs bg-red-100 text-red-700 border border-red-300 flex items-center gap-1">
               <AlertTriangle className="h-2.5 w-2.5" /> DAMAGED
             </div>
-            <span className="text-[11px] text-gray-500">{t('fiberCore.damagedCore')}</span>
+            <span className="text-xs text-gray-500">{t('fiberCore.damagedCore')}</span>
           </div>
         </div>
       </div>
@@ -560,7 +559,7 @@ export default function FiberCoresPage() {
       {/* Action Dialog */}
       {isActionDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-[20px] shadow-lg max-w-md w-full border border-border">
+          <div className="bg-card rounded-2xl shadow-lg max-w-md w-full border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 {actionType === 'assign' && <Tag className="h-4 w-4 text-blue-500" />}

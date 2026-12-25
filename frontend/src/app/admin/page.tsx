@@ -3,7 +3,6 @@
 import MonthYearSelect from '@/components/ui/MonthYearSelect';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSession } from 'next-auth/react';
 import {
   Users,
   Wifi,
@@ -43,13 +42,13 @@ import { useAdminPermissions } from './admin-context';
 
 /** Display label + colour for the raw PPPoE status names the analytics API returns. */
 const STATUS_DISPLAY: Record<string, { label: string; color: string }> = {
-  active: { label: 'Aktif', color: '#10b981' },
-  isolated: { label: 'Isolir', color: '#f59e0b' },
-  suspended: { label: 'Ditangguhkan', color: '#8b5cf6' },
-  stop: { label: 'Berhenti', color: '#ef4444' },
-  blocked: { label: 'Diblokir', color: '#dc2626' },
-  expired: { label: 'Kedaluwarsa', color: '#64748b' },
-  disabled: { label: 'Nonaktif', color: '#94a3b8' },
+  active: { label: 'Aktif', color: 'var(--chart-2)' },
+  isolated: { label: 'Isolir', color: 'var(--chart-3)' },
+  suspended: { label: 'Ditangguhkan', color: 'var(--chart-5)' },
+  stop: { label: 'Berhenti', color: 'var(--chart-4)' },
+  blocked: { label: 'Diblokir', color: 'var(--color-red-700)' },
+  expired: { label: 'Kedaluwarsa', color: 'var(--color-gray-500)' },
+  disabled: { label: 'Nonaktif', color: 'var(--color-gray-400)' },
 };
 
 const fmtIDR = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
@@ -266,7 +265,6 @@ export default function AdminDashboard() {
     setDashboardMonth(next);
   };
 
-  const { data: session } = useSession();
   const permissions = useAdminPermissions();
   const can = (p: string) => permissions.includes(p);
 
@@ -299,20 +297,6 @@ export default function AdminDashboard() {
     return { name: STATUS_DISPLAY[key]?.label ?? String(d.name), value: d.value };
   });
   const statusColors = Object.fromEntries(Object.values(STATUS_DISPLAY).map((v) => [v.label, v.color]));
-  // Sapaan: nama lengkap akun (bukan kata pertama saja, yang membuat
-  // "Super Administrator" tampil sebagai "Super"), cadangan username.
-  const sessionUser = session?.user as { name?: string | null; username?: string; role?: string } | undefined;
-  const displayName = sessionUser?.name?.trim() || sessionUser?.username || 'Admin';
-  const ROLE_LABEL: Record<string, string> = {
-    SUPER_ADMIN: 'Super Admin', FINANCE: 'Keuangan', CUSTOMER_SERVICE: 'Customer Service', TECHNICIAN: 'Teknisi', MARKETING: 'Marketing',
-  };
-  const roleLabel = sessionUser?.role ? ROLE_LABEL[sessionUser.role] ?? sessionUser.role : '';
-  const hour = currentTime ? Number(currentTime.slice(0, 2)) : null;
-  const greeting = hour === null ? 'Selamat datang,'
-    : hour >= 4 && hour < 11 ? 'Selamat pagi,'
-    : hour >= 11 && hour < 15 ? 'Selamat siang,'
-    : hour >= 15 && hour < 18 ? 'Selamat sore,'
-    : 'Selamat malam,';
 
   const quickActions: { label: string; href: string; icon: React.ReactElement<{ className?: string }>; tone: Tone; perm: string }[] = [
     { label: 'Tambah Pelanggan', href: '/admin/pppoe/users/new', icon: <UserPlus />, tone: 'blue', perm: 'customers.create' },
@@ -328,57 +312,44 @@ export default function AdminDashboard() {
 
   const refreshAll = () => { dashboardQuery.refetch(); analyticsQuery.refetch(); newCustomersQuery.refetch(); paymentActivityQuery.refetch(); };
 
-  const methodTone: Record<PaymentActivity['methodLabel'], Tone> = {
-    online: 'sky', collector: 'emerald', transfer: 'amber', admin: 'violet', other: 'slate',
-  };
   const methodLabel: Record<PaymentActivity['methodLabel'], string> = {
     online: 'Online', collector: 'Kolektor', transfer: 'Transfer', admin: 'Admin', other: 'Lainnya',
   };
 
   return (
     <div className="relative mx-auto w-full max-w-[1600px] space-y-5 pb-8">
-      {/* Welcome */}
-      <section className="ao-hero ao-card px-5 py-5 sm:px-6 sm:py-6">
-        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm text-muted-foreground">{greeting}</p>
-            <h1 className="mt-0.5 truncate text-[1.625rem] font-bold leading-tight tracking-tight text-foreground sm:text-3xl" title={displayName}>{displayName}</h1>
-            {(roleLabel || sessionUser?.username) && (
-              <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                {roleLabel && <StatusPill tone="blue" dot={false}>{roleLabel}</StatusPill>}
-                {sessionUser?.username && <span className="font-mono">@{sessionUser.username}</span>}
-              </p>
-            )}
-            <p className="mt-1.5 text-sm text-muted-foreground">Kelola pelanggan, jaringan, tagihan, dan operasional ISP di satu tempat.</p>
-            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />{currentDate}</span>
-              <span aria-hidden>·</span><span className="tabular-nums" title={tzInfo.name}>{currentTime} {tzInfo.abbreviation}</span>
+            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">{t('nav.dashboard')}</h1>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              {currentDate}, <span className="tabular-nums" title={tzInfo.name}>{currentTime.slice(0, 5)} {tzInfo.abbreviation}</span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex h-11 items-center gap-1 rounded-xl border border-border bg-card px-1 shadow-[var(--ao-shadow-sm)]" role="group" aria-label="Periode">
-              <button onClick={() => shiftMonth(-1)} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.prevMonth')}>
+            <div className="flex items-center gap-1 rounded-lg border border-border bg-card p-0.5" role="group" aria-label="Periode">
+              <button onClick={() => shiftMonth(-1)} className="ao-focus flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.prevMonth')}>
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <MonthYearSelect value={dashboardMonth} onChange={setDashboardMonth} />
-              <button onClick={() => shiftMonth(1)} className="ao-focus flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.nextMonth')}>
+              <button onClick={() => shiftMonth(1)} className="ao-focus flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t('dashboard.nextMonth')}>
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
             <button
               onClick={refreshAll}
               disabled={loading || analyticsLoading}
-              className="ao-focus flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold text-foreground shadow-[var(--ao-shadow-sm)] transition-colors hover:border-primary/40 hover:text-primary disabled:opacity-60"
+              className="ao-focus flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:border-[var(--border-strong)] hover:bg-muted disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${(loading || analyticsLoading) ? 'animate-spin' : ''}`} />
               {t('common.refresh')}
             </button>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Key metrics */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <StatCard title="Total Pelanggan" value={stats?.totalPppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Users />} tone="blue" href="/admin/pppoe/users" loading={loading} hint="Semua pelanggan PPPoE" />
         <StatCard title="Pelanggan Aktif" value={stats?.activePppoeUsers.toLocaleString('id-ID') ?? '—'} icon={<Wifi />} tone="emerald" loading={loading} hint="Status PPPoE aktif" />
         <StatCard title="Tagihan Belum Dibayar" value={stats?.unpaidInvoicesCount.toLocaleString('id-ID') ?? '—'} icon={<Receipt />} tone="red" href="/admin/invoices" loading={loading} hint="Pending dan lewat jatuh tempo" />
@@ -407,14 +378,14 @@ export default function AdminDashboard() {
           icon={<LineChartIcon />}
           tone="blue"
           action={
-            <div className="flex rounded-xl border border-border bg-muted/60 p-0.5" role="tablist" aria-label="Periode tren">
+            <div className="flex rounded-lg bg-muted p-0.5" role="tablist" aria-label="Periode tren">
               {TREND_OPTIONS.map((o) => (
                 <button
                   key={String(o.value)}
                   role="tab"
                   aria-selected={trendPeriod === o.value}
                   onClick={() => setTrendPeriod(o.value)}
-                  className={`ao-focus rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${trendPeriod === o.value ? 'ao-gradient-primary text-white shadow-[0_4px_10px_-4px_rgb(70_95_255/0.6)]' : 'text-muted-foreground hover:text-foreground'}`}
+                  className={`ao-focus rounded-md px-2.5 py-1.5 text-table font-medium transition-colors sm:px-3 ${trendPeriod === o.value ? 'border border-border bg-card text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
                 >
                   {o.label}
                 </button>
@@ -451,7 +422,7 @@ export default function AdminDashboard() {
                     <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">{daily ? fmtIDR(daily.totals.income) : '—'}</p>
                     {incomeChange !== null && (
                       <StatusPill tone={incomeChange >= 0 ? 'emerald' : 'red'} dot={false}>
-                        {incomeChange >= 0 ? '▲' : '▼'} {Math.abs(incomeChange).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%
+                        {incomeChange >= 0 ? '+' : '−'} {Math.abs(incomeChange).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%
                       </StatusPill>
                     )}
                   </div>
@@ -481,23 +452,23 @@ export default function AdminDashboard() {
         <SectionCard title="Ringkasan Jaringan" description="Kondisi layanan dari data sesi dan RADIUS" icon={<Network />} tone="sky">
           <ul className="divide-y divide-border">
             <li className="flex items-center gap-3 py-2.5 first:pt-0">
-              <span className="ao-tone-sky ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><Activity className="h-4 w-4" /></span>
+              <span className="flex w-5 shrink-0 items-center justify-center text-muted-foreground" aria-hidden><Activity className="h-4 w-4" /></span>
               <span className="flex-1 text-sm font-medium text-foreground">Sesi PPPoE</span>
               <span className="text-sm tabular-nums text-muted-foreground">{stats?.activeSessionsPPPoE.toLocaleString('id-ID') ?? '—'} online</span>
             </li>
             <li className="flex items-center gap-3 py-2.5">
-              <span className="ao-tone-sky ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><Wifi className="h-4 w-4" /></span>
+              <span className="flex w-5 shrink-0 items-center justify-center text-muted-foreground" aria-hidden><Wifi className="h-4 w-4" /></span>
               <span className="flex-1 text-sm font-medium text-foreground">Sesi Hotspot</span>
               <span className="text-sm tabular-nums text-muted-foreground">{stats?.activeSessionsHotspot.toLocaleString('id-ID') ?? '—'} online</span>
             </li>
             <li className="flex items-center gap-3 py-2.5">
-              <span className="ao-tone-amber ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><ShieldBan className="h-4 w-4" /></span>
+              <span className="flex w-5 shrink-0 items-center justify-center text-muted-foreground" aria-hidden><ShieldBan className="h-4 w-4" /></span>
               <span className="flex-1 text-sm font-medium text-foreground">Pelanggan terisolir</span>
               <span className="text-sm tabular-nums text-muted-foreground">{stats?.isolatedCount.toLocaleString('id-ID') ?? '—'}</span>
             </li>
             {can('settings.view') && (
               <li className="flex items-center gap-3 py-2.5 last:pb-0">
-                <span className="ao-tone-blue ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"><Server className="h-4 w-4" /></span>
+                <span className="flex w-5 shrink-0 items-center justify-center text-muted-foreground" aria-hidden><Server className="h-4 w-4" /></span>
                 <span className="flex-1 text-sm font-medium text-foreground">FreeRADIUS</span>
                 {radiusQuery.isPending ? (
                   <span className="h-5 w-16 animate-pulse rounded-full bg-muted" />
@@ -531,10 +502,7 @@ export default function AdminDashboard() {
             <ul className="-mx-1 max-h-[296px] divide-y divide-border overflow-y-auto px-1">
               {paymentActivities.map((activity) => (
                 <li key={activity.id} className="flex items-center gap-3 py-2.5">
-                  <span className={`ao-tone-${methodTone[activity.methodLabel]} ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg`}>
-                    <Wallet className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0 flex-1">
+                                    <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{activity.customerName}</p>
                     <p className="truncate text-xs text-muted-foreground">{methodLabel[activity.methodLabel]} · {activity.actorLabel}</p>
                   </div>
@@ -554,7 +522,7 @@ export default function AdminDashboard() {
           description={stats?.upcomingInvoices?.length ? `${stats.upcomingInvoices.length} pelanggan (H-7 s/d jatuh tempo)` : 'Pelanggan dengan tagihan mendekati jatuh tempo'}
           icon={<CalendarClock />}
           tone="red"
-          action={<Link href="/admin/invoices" className="ao-focus rounded text-xs font-semibold text-primary hover:underline dark:text-[#a5b4fc]">Lihat semua</Link>}
+          action={<Link href="/admin/invoices" className="ao-focus rounded text-xs font-semibold text-primary hover:underline dark:text-primary">Lihat semua</Link>}
           bodyClassName="pt-2 sm:pt-2"
         >
           {!stats ? (
@@ -591,7 +559,7 @@ export default function AdminDashboard() {
           {visibleActions.length === 0 ? (
             <EmptyState compact icon={<Zap />} title="Belum ada aksi untuk akun ini" />
           ) : (
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-8">
+            <div className="grid grid-cols-1 gap-2 xsm:grid-cols-2 lg:grid-cols-4">
               {visibleActions.map((a) => <QuickActionCard key={a.href} label={a.label} href={a.href} icon={a.icon} tone={a.tone} />)}
             </div>
           )}
@@ -615,7 +583,7 @@ export default function AdminDashboard() {
               <ul className="divide-y divide-border">
                 {agentSales.map((agent, i) => (
                   <li key={agent.agentId} className="flex items-center gap-3 py-2.5">
-                    <span className="ao-gradient-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white">{i + 1}</span>
+                    <span className="w-5 shrink-0 text-sm tabular-nums text-muted-foreground">{i + 1}</span>
                     <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{agent.agentName}</span>
                     <span className="w-16 text-right text-sm tabular-nums text-muted-foreground">{agent.sold.toLocaleString('id-ID')}</span>
                     <span className="w-28 text-right text-sm font-semibold tabular-nums text-foreground">{fmtIDR(agent.revenue)}</span>

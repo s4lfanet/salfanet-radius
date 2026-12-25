@@ -501,11 +501,11 @@ export default function ManualPaymentsPage() {
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <Label className="text-[13px] font-semibold text-foreground">{t('manualPayments.statusLabel')}</Label>
+                  <Label className="text-table font-semibold text-foreground">{t('manualPayments.statusLabel')}</Label>
                   <div className="mt-2">{getStatusBadge(selectedPayment.status)}</div>
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[13px] font-semibold text-foreground">{t('manualPayment.paymentDate')}</Label>
+                  <Label className="text-table font-semibold text-foreground">{t('manualPayment.paymentDate')}</Label>
                   <div className="mt-2 text-sm font-medium text-foreground">
                     {formatWIB(selectedPayment.paymentDate, 'dd MMMM yyyy HH:mm')}
                   </div>
@@ -516,19 +516,19 @@ export default function ManualPaymentsPage() {
                 <h4 className="font-bold text-primary mb-3 text-sm">{t('manualPayment.customerInfo')}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <Label className="text-[13px] font-semibold text-foreground">{t('common.name')}</Label>
+                    <Label className="text-table font-semibold text-foreground">{t('common.name')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.name}</div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[13px] font-semibold text-foreground">{t('auth.username')}</Label>
+                    <Label className="text-table font-semibold text-foreground">{t('auth.username')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.username}</div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[13px] font-semibold text-foreground">{t('common.phone')}</Label>
+                    <Label className="text-table font-semibold text-foreground">{t('common.phone')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.phone}</div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[13px] font-semibold text-foreground">{t('common.email')}</Label>
+                    <Label className="text-table font-semibold text-foreground">{t('common.email')}</Label>
                     <div className="mt-2 text-sm font-medium text-foreground">{selectedPayment.user.email || '-'}</div>
                   </div>
                 </div>
@@ -588,14 +588,14 @@ export default function ManualPaymentsPage() {
 
               {selectedPayment.notes && (
                 <div className="border-t-2 border-primary/20 pt-4">
-                  <Label className="text-[13px] font-semibold text-foreground">{t('common.notes')}</Label>
+                  <Label className="text-table font-semibold text-foreground">{t('common.notes')}</Label>
                   <div className="mt-2 p-3 bg-card rounded-lg border border-primary/20 text-sm text-foreground">{selectedPayment.notes}</div>
                 </div>
               )}
 
               {selectedPayment.receiptImage && (
                 <div className="border-t-2 border-primary/20 pt-4">
-                  <Label className="text-[13px] font-semibold text-foreground">{t('manualPayment.transferReceipt')}</Label>
+                  <Label className="text-table font-semibold text-foreground">{t('manualPayment.transferReceipt')}</Label>
                   <div className="mt-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img

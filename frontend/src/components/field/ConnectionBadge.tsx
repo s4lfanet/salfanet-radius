@@ -13,7 +13,7 @@ export function ConnectionBadge({ state }: { state: ConnectionState }) {
   const s = STATE_STYLE[state];
   const Icon = state === 'online' ? Wifi : state === 'offline' ? WifiOff : HelpCircle;
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold ${s.cls}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold ${s.cls}`}>
       <Icon className="h-3 w-3" />
       {s.label}
     </span>
@@ -27,7 +27,7 @@ export function SourceBadge({ source }: { source?: 'radius' | 'mikrotik' | null 
   return (
     <span
       title={radius ? 'Terdeteksi dari RADIUS (accounting)' : 'Terdeteksi langsung dari router MikroTik (mode lokal)'}
-      className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-bold ${radius ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400'}`}
+      className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-bold ${radius ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400'}`}
     >
       {radius ? 'RADIUS' : 'Lokal'}
     </span>

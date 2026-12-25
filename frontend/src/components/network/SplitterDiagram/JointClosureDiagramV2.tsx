@@ -131,7 +131,7 @@ export function JointClosureDiagramV2({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-foreground">{node.code}</h3>
-              <span className="px-2 py-0.5 text-xs font-medium bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300 rounded-full">
+              <span className="px-2 py-0.5 text-xs font-medium bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300 rounded-md">
                 {getClosureTypeLabel(closureType)}
               </span>
             </div>
@@ -142,7 +142,7 @@ export function JointClosureDiagramV2({
           </div>
           <div className="text-right">
             <span className={cn(
-              'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium',
+              'inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium',
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
               'bg-gray-100 dark:bg-gray-700 text-foreground'

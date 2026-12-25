@@ -93,8 +93,7 @@ export default function AddonTypesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Package className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
             Layanan Tambahan
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Kelola jenis layanan add-on (STB, IPTV, dll.) untuk pelanggan</p>
@@ -126,12 +125,12 @@ export default function AddonTypesPage() {
             <table className="ao-table w-full">
               <thead className="bg-muted/50">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Nama Layanan</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Keterangan</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Harga</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Tipe</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Status</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">Aksi</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Nama Layanan</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">Keterangan</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Harga</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Tipe</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Status</th>
+                  <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border dark:divide-violet-500/20">
@@ -141,7 +140,7 @@ export default function AddonTypesPage() {
                     <td className="px-3 py-2 text-xs text-muted-foreground hidden md:table-cell">{a.description || '-'}</td>
                     <td className="px-3 py-2 text-sm font-bold text-primary dark:text-brand-500">Rp {Number(a.price).toLocaleString('id-ID')}</td>
                     <td className="px-3 py-2">
-                      <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${a.isRecurring ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-primary' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
+                      <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${a.isRecurring ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-primary' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
                         {a.isRecurring ? 'Bulanan' : 'Sekali'}
                       </span>
                     </td>

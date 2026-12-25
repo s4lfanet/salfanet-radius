@@ -102,13 +102,12 @@ export default function AdminPaymentProofsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Inbox className="h-5 w-5" /></span> Verifikasi Bukti Transfer
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"> Verifikasi Bukti Transfer
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Setujui atau tolak bukti transfer yang diupload kolektor.</p>
         </div>
         {filter === 'pending' && proofs.length > 0 && (
-          <span className="bg-red-500 text-white rounded-full font-bold px-3 py-1 text-xs">
+          <span className="bg-red-500 text-white rounded-md font-bold px-3 py-1 text-xs">
             {proofs.length} Pending
           </span>
         )}

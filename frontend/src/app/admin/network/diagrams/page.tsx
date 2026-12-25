@@ -428,7 +428,7 @@ export default function NetworkDiagramsPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('network.diagram.title')}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('network.diagram.title')}</h1>
           <p className="text-muted-foreground mt-2">
             {t('network.diagram.description')}
           </p>
@@ -448,13 +448,13 @@ export default function NetworkDiagramsPage() {
               <div className="flex gap-4 justify-center">
                 <Link
                   href="/admin/network/fiber-joint-closures"
-                  className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors"
+                  className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors"
                 >
                   {t('network.diagram.addJointClosure')}
                 </Link>
                 <Link
                   href="/admin/network/fiber-odcs"
-                  className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors"
+                  className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors"
                 >
                   {t('network.diagram.addODC')}
                 </Link>
@@ -528,7 +528,7 @@ export default function NetworkDiagramsPage() {
                       <p className="text-muted-foreground mb-4">Belum ada OTB yang terdaftar.</p>
                       <Link
                         href="/admin/network/unified-map"
-                        className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors inline-block"
+                        className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors inline-block"
                       >
                         Tambah OTB di Peta
                       </Link>
@@ -648,7 +648,7 @@ export default function NetworkDiagramsPage() {
                                       {seg.toDevice ? seg.toDevice.name : seg.toDeviceId}
                                     </td>
                                     <td className="py-1.5">
-                                      <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${
+                                      <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${
                                         seg.status === 'ACTIVE'
                                           ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
                                           : seg.status === 'DAMAGED'
@@ -707,7 +707,7 @@ export default function NetworkDiagramsPage() {
                           <button
                             onClick={handleAssignTube}
                             disabled={!assignTube || !assignJc || assignSaving}
-                            className="w-full py-1.5 text-xs ao-gradient-primary hover:brightness-110 disabled:bg-gray-400 text-white rounded transition-colors"
+                            className="w-full py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:bg-gray-400 text-white rounded transition-colors"
                           >
                             {assignSaving ? 'Menyimpan...' : 'Simpan Penugasan'}
                           </button>
@@ -726,7 +726,7 @@ export default function NetworkDiagramsPage() {
                       <p className="text-muted-foreground mb-4">{t('network.diagram.noJointClosures')}</p>
                       <Link
                         href="/admin/network/fiber-joint-closures"
-                        className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors inline-block"
+                        className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors inline-block"
                       >
                         {t('network.diagram.addJointClosure')}
                       </Link>
@@ -936,7 +936,7 @@ export default function NetworkDiagramsPage() {
                       <p className="text-muted-foreground mb-4">{t('network.diagram.noODCs')}</p>
                       <Link
                         href="/admin/network/fiber-odcs"
-                        className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors inline-block"
+                        className="px-4 py-2 ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors inline-block"
                       >
                         {t('network.diagram.addODC')}
                       </Link>

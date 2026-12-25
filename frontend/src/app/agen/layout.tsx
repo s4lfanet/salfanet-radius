@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#465fff',
+  themeColor: '#1F5FD6',
 };
 
 export default function AgentLayout({

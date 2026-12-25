@@ -193,21 +193,21 @@ function PaymentSuccessContent() {
           <div className="bg-muted/80 rounded-2xl border border-green-500/50 overflow-hidden ">
             <div className="bg-green-500 px-4 py-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] text-white/80">{t('payment.agentDepositBalance')}</span>
-                {isPaid && <span className="px-2 py-0.5 bg-white/20 rounded-full text-[11px] font-bold text-white">{t('payment.depositSuccessStatus')}</span>}
+                <span className="text-xs text-white/80">{t('payment.agentDepositBalance')}</span>
+                {isPaid && <span className="px-2 py-0.5 bg-white/20 rounded-md text-xs font-bold text-white">{t('payment.depositSuccessStatus')}</span>}
               </div>
               <p className="text-sm font-bold text-white">{deposit.agentName}</p>
             </div>
             <div className="p-5 space-y-4">
               <div className="text-center py-5 bg-green-500/10 rounded-xl border border-green-500/20">
-                <p className="text-[11px] text-muted-foreground/60 mb-1">{t('payment.depositAmount')}</p>
+                <p className="text-xs text-muted-foreground/60 mb-1">{t('payment.depositAmount')}</p>
                 <p className="text-3xl font-bold text-green-500">{formatCurrency(deposit.amount)}</p>
               </div>
               <div className="space-y-3">
                 <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
                   <User className="w-4 h-4 text-primary mt-0.5" />
                   <div>
-                    <p className="text-[11px] text-muted-foreground/60">{t('payment.agent')}</p>
+                    <p className="text-xs text-muted-foreground/60">{t('payment.agent')}</p>
                     <p className="text-xs font-bold text-white">{deposit.agentName}</p>
                   </div>
                 </div>
@@ -215,7 +215,7 @@ function PaymentSuccessContent() {
                   <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
                     <CreditCard className="w-4 h-4 text-brand-500 mt-0.5" />
                     <div>
-                      <p className="text-[11px] text-muted-foreground/60">{t('payment.paymentDate')}</p>
+                      <p className="text-xs text-muted-foreground/60">{t('payment.paymentDate')}</p>
                       <p className="text-xs font-bold text-white">{formatWIB(deposit.paidAt)}</p>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ function PaymentSuccessContent() {
                   <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
                     <Wallet className="w-4 h-4 text-green-500 mt-0.5" />
                     <div>
-                      <p className="text-[11px] text-muted-foreground/60">{t('payment.currentBalanceNow')}</p>
+                      <p className="text-xs text-muted-foreground/60">{t('payment.currentBalanceNow')}</p>
                       <p className="text-xs font-bold text-green-500">{formatCurrency(deposit.newBalance)}</p>
                     </div>
                   </div>
@@ -242,7 +242,7 @@ function PaymentSuccessContent() {
             {t('payment.toDashboard')}<ArrowRight className="w-4 h-4" />
           </button>
 
-          <p className="text-center text-[11px] text-muted-foreground/50">{t('payment.thankYouDeposit')}</p>
+          <p className="text-center text-xs text-muted-foreground/50">{t('payment.thankYouDeposit')}</p>
         </div>
       </div>
     );
@@ -270,30 +270,30 @@ function PaymentSuccessContent() {
         <div className="bg-muted/80 rounded-2xl border border-green-500/50 overflow-hidden ">
           <div className="bg-green-500 px-4 py-3">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] text-white/80">{t('common.invoice')}</span>
-              {isPaid && <span className="px-2 py-0.5 bg-white/20 rounded-full text-[11px] font-bold text-white">{t('customer.paid').toUpperCase()}</span>}
+              <span className="text-xs text-white/80">{t('common.invoice')}</span>
+              {isPaid && <span className="px-2 py-0.5 bg-white/20 rounded-md text-xs font-bold text-white">{t('customer.paid').toUpperCase()}</span>}
             </div>
             <p className="text-sm font-bold text-white">#{invoice?.invoiceNumber}</p>
           </div>
           <div className="p-5 space-y-4">
             <div className="text-center py-5 bg-green-500/10 rounded-xl border border-green-500/20">
-              <p className="text-[11px] text-muted-foreground/60 mb-1">{t('payment.totalPayment')}</p>
+              <p className="text-xs text-muted-foreground/60 mb-1">{t('payment.totalPayment')}</p>
               <p className="text-3xl font-bold text-green-500">{formatCurrency(invoice?.amount || 0)}</p>
             </div>
             <div className="space-y-3">
               <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
                 <User className="w-4 h-4 text-primary mt-0.5" />
                 <div>
-                  <p className="text-[11px] text-muted-foreground/60">{t('payment.customer')}</p>
+                  <p className="text-xs text-muted-foreground/60">{t('payment.customer')}</p>
                   <p className="text-xs font-bold text-white">{customerName}</p>
-                  <p className="text-[11px] text-muted-foreground/60">{customerPhone}</p>
+                  <p className="text-xs text-muted-foreground/60">{customerPhone}</p>
                 </div>
               </div>
               {invoice?.paidAt && (
                 <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
                   <CreditCard className="w-4 h-4 text-brand-500 mt-0.5" />
                   <div>
-                    <p className="text-[11px] text-muted-foreground/60">{t('payment.paymentDate')}</p>
+                    <p className="text-xs text-muted-foreground/60">{t('payment.paymentDate')}</p>
                     <p className="text-xs font-bold text-white">{formatWIB(invoice.paidAt)}</p>
                   </div>
                 </div>
@@ -302,7 +302,7 @@ function PaymentSuccessContent() {
                 <div className="flex items-start gap-3 p-3 bg-card/50 rounded-xl">
                   <Calendar className="w-4 h-4 text-pink-500 mt-0.5" />
                   <div>
-                    <p className="text-[11px] text-muted-foreground/60">{t('payment.activeUntil')}</p>
+                    <p className="text-xs text-muted-foreground/60">{t('payment.activeUntil')}</p>
                     <p className="text-xs font-bold text-green-500">{formatWIB(expiryDate, 'd MMMM yyyy')}</p>
                   </div>
                 </div>
@@ -325,7 +325,7 @@ function PaymentSuccessContent() {
           </button>
         </div>
 
-        <p className="text-center text-[11px] text-muted-foreground/50">{t('payment.thankYouPayment')}</p>
+        <p className="text-center text-xs text-muted-foreground/50">{t('payment.thankYouPayment')}</p>
       </div>
     </div>
   );

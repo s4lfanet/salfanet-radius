@@ -285,19 +285,19 @@ export default function TechnicianMonitorPage() {
                 <table className="ao-table w-full">
                   <thead>
                     <tr className="bg-input/50 border-b border-border/50">
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
+                      <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">
                         Pelanggan / Username
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
+                      <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">
                         IP / Router
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
+                      <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">
                         <Clock className="w-3 h-3 inline mr-1" />Uptime
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
+                      <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">
                         <Download className="w-3 h-3 inline mr-1" />DL
                       </th>
-                      <th className="text-left px-4 py-3 text-[11px] font-bold text-muted-foreground">
+                      <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">
                         <Upload className="w-3 h-3 inline mr-1" />UL
                       </th>
                     </tr>
@@ -390,19 +390,19 @@ export default function TechnicianMonitorPage() {
                   </div>
                   <div className="mt-3 pt-3 border-t border-red-100 dark:border-red-500/10 space-y-1">
                     {c.profile && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Package className="w-3 h-3 flex-shrink-0" />
                         <span>{c.profile.name}</span>
                       </div>
                     )}
                     {c.area && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <MapPin className="w-3 h-3 flex-shrink-0" />
                         <span>{c.area.name}</span>
                       </div>
                     )}
                     {c.expiredAt && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-red-500 dark:text-red-400">
+                      <div className="flex items-center gap-1.5 text-xs text-red-500 dark:text-red-400">
                         <AlertTriangle className="w-3 h-3 flex-shrink-0" />
                         <span>Kadaluarsa: {formatDate(c.expiredAt)}</span>
                       </div>

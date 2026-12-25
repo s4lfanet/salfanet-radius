@@ -145,7 +145,7 @@ export function GenieAcsInfo({ username, panel = false }: { username: string; pa
 
   return (
     <div className={`mt-2 pt-2 border-t ${panel ? 'border-border' : 'border-gray-100'}`}>
-      <p className={`text-[11px] font-semibold uppercase tracking-wide mb-1 ${panel ? 'text-muted-foreground' : 'text-gray-400'}`}>
+      <p className={`text-xs font-semibold mb-1 ${panel ? 'text-muted-foreground' : 'text-gray-400'}`}>
         Perangkat ONT (GenieACS)
       </p>
       {state === 'loading' && (
@@ -576,7 +576,7 @@ export default function UnifiedNetworkMap({
       s === 'isolated' || s === 'damaged' || s === 'offline' ? 'bg-red-100 text-red-800' :
       'bg-gray-100 text-gray-700';
     return (
-      <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${cls}`}>
+      <span className={`inline-flex px-2 py-0.5 rounded-md text-xs font-semibold ${cls}`}>
         {(status || 'unknown').toUpperCase()}
       </span>
     );

@@ -303,7 +303,7 @@ export default function CustomerWiFiPage() {
             <p className="font-bold text-white truncate">{device.model || 'Perangkat ONT'}</p>
             <p className="text-xs text-slate-400">{device.manufacturer || 'Router'}</p>
           </div>
-          <span className={`text-xs font-bold px-2 py-1 rounded-full ${
+          <span className={`text-xs font-bold px-2 py-1 rounded-md ${
             device.status === 'Online'
               ? 'bg-emerald-400/10 text-emerald-600 dark:text-emerald-400 border border-emerald-400/20'
               : 'bg-red-400/10 text-red-600 dark:text-red-400 border border-red-400/20'
@@ -395,7 +395,7 @@ export default function CustomerWiFiPage() {
                 <p className="font-bold text-white text-sm">WiFi {bandLabel}</p>
                 <p className="text-xs text-slate-400 truncate">{wlan.ssid || '(SSID belum dikonfigurasi)'}</p>
               </div>
-              <span className={`text-xs font-bold px-2 py-1 rounded-full border ${
+              <span className={`text-xs font-bold px-2 py-1 rounded-md border ${
                 wlan.enabled
                   ? 'bg-emerald-400/10 text-emerald-600 dark:text-emerald-400 border-emerald-400/20'
                   : 'bg-red-400/10 text-red-600 dark:text-red-400 border-red-400/20'

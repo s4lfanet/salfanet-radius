@@ -167,7 +167,7 @@ export default function PromoBannerPage() {
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
               Promo Banner
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -176,7 +176,7 @@ export default function PromoBannerPage() {
           </div>
           <button
             onClick={() => handleOpenModal()}
-            className="flex items-center gap-2 ao-gradient-primary text-white px-4 py-2 rounded-xl hover:brightness-110 transition-colors"
+            className="flex items-center gap-2 ao-gradient-primary text-white px-4 py-2 rounded-xl hover:bg-[var(--primary-hover)] transition-colors"
           >
             <Plus size={20} />
             Tambah Banner
@@ -188,7 +188,7 @@ export default function PromoBannerPage() {
             <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-brand-500"></div>
           </div>
         ) : banners.length === 0 ? (
-          <div className="bg-card backdrop-blur-sm border border-border rounded-lg p-10 text-center text-muted-foreground">
+          <div className="bg-card border border-border rounded-lg p-10 text-center text-muted-foreground">
             <ImageOff className="mx-auto mb-3 opacity-50" size={40} />
             Belum ada banner. Klik &quot;Tambah Banner&quot; untuk mengunggah banner pertama.
           </div>
@@ -197,11 +197,11 @@ export default function PromoBannerPage() {
             {banners.map((banner) => (
               <div
                 key={banner.id}
-                className="bg-card backdrop-blur-sm border border-border rounded-lg overflow-hidden hover:border-primary/30 dark:hover:border-brand-500/50 transition"
+                className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary/30 dark:hover:border-brand-500/50 transition"
               >
                 <div className="relative aspect-[21/9] bg-black/30">
                   <BannerPreviewImage src={banner.imageUrl} alt={banner.title || 'Banner'} />
-                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-[11px] px-1.5 py-0.5 rounded">
+                  <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 text-white text-xs px-1.5 py-0.5 rounded">
                     <GripVertical size={12} />
                     Urutan {banner.order}
                   </div>
@@ -228,7 +228,7 @@ export default function PromoBannerPage() {
                   )}
                   <button
                     onClick={() => handleToggleActive(banner)}
-                    className={`px-2 py-1 rounded-full text-xs font-medium transition-colors ${
+                    className={`px-2 py-1 rounded-md text-xs font-medium transition-colors ${
                       banner.isActive
                         ? 'bg-brand-500/20 text-brand-500 border border-brand-500/30'
                         : 'bg-gray-500/20 text-gray-400 border border-gray-500/30'
@@ -267,7 +267,7 @@ export default function PromoBannerPage() {
                   />
                   {uploading && <p className="text-xs text-brand-500">Mengunggah &amp; mengompres gambar...</p>}
                   {compressionInfo && <p className="text-xs text-green-500">{compressionInfo}</p>}
-                  <p className="text-[11px] text-muted-foreground">Rasio disarankan 21:9 (contoh 1260x540px) agar mengisi penuh tanpa bilah kosong. Gambar dengan rasio lain tetap ditampilkan utuh tanpa terpotong. Ukuran file bebas (maks 20MB) &mdash; otomatis dikompres ke WebP saat diunggah.</p>
+                  <p className="text-xs text-muted-foreground">Rasio disarankan 21:9 (contoh 1260x540px) agar mengisi penuh tanpa bilah kosong. Gambar dengan rasio lain tetap ditampilkan utuh tanpa terpotong. Ukuran file bebas (maks 20MB) &mdash; otomatis dikompres ke WebP saat diunggah.</p>
                 </div>
               </div>
               <div>

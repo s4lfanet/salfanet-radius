@@ -323,14 +323,14 @@ export default function UnifiedMapPage() {
           {/* Add mode hint */}
           {addMode && (
             <div className="absolute inset-0 z-[500] cursor-crosshair pointer-events-none">
-              <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-sm px-4 py-2 rounded-full shadow-lg font-medium whitespace-nowrap truncate overflow-hidden">
+              <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-sm px-4 py-2 rounded-md shadow-lg font-medium whitespace-nowrap truncate overflow-hidden">
                 Klik lokasi di peta untuk menempatkan node baru
               </div>
             </div>
           )}
 
           {/* Legend - collapsible on mobile, always expanded on desktop */}
-          <div className="absolute bottom-4 left-4 bg-white/95 dark:bg-gray-800/90 backdrop-blur rounded-lg shadow-lg text-xs z-[500] min-w-[180px]">
+          <div className="absolute bottom-4 left-4 bg-white/95 dark:bg-gray-800/90 rounded-lg shadow-lg text-xs z-[500] min-w-[180px]">
             <button
               onClick={() => setShowLegend(v => !v)}
               className="flex items-center justify-between w-full px-3 py-2 gap-2"
@@ -362,7 +362,7 @@ export default function UnifiedMapPage() {
                 ))}
                 {/* Connection line legend */}
                 <div className="border-t border-gray-200/60 dark:border-gray-700/60 mt-1.5 pt-1.5">
-                  <span className="text-muted-foreground/70 font-semibold text-[11px]">Koneksi</span>
+                  <span className="text-muted-foreground/70 font-semibold text-xs">Koneksi</span>
                   {[
                     ['#6366f1', 'OLT → OTB/ODC/ODP'],
                     ['#3b82f6', 'OTB → ODC'],
@@ -378,7 +378,7 @@ export default function UnifiedMapPage() {
                     </div>
                   ))}
                   {connections.length > 0 && (
-                    <p className="text-[11px] text-gray-400 mt-1">{connections.length} koneksi (putus-putus = otomatis dari data)</p>
+                    <p className="text-xs text-gray-400 mt-1">{connections.length} koneksi (putus-putus = otomatis dari data)</p>
                   )}
                 </div>
               </div>

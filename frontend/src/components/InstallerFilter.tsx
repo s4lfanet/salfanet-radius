@@ -32,7 +32,7 @@ export function InstallerFilter({
         aria-label="Filter instalatur"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full pl-8 pr-3 py-2 bg-card border border-border rounded-[10px] text-xs text-foreground focus:outline-none focus:border-primary hover:border-primary/40"
+        className="w-full pl-8 pr-3 py-2 bg-card border border-border rounded-lg text-xs text-foreground focus:outline-none focus:border-primary hover:border-primary/40"
       >
         <option value="">Semua instalatur</option>
         {installers.map((i) => (
@@ -111,8 +111,8 @@ export function InstallerSummaryBar({
   return (
     <div className="border-b border-border">
       <div className="px-3 pt-2.5 pb-1 flex items-baseline justify-between gap-2">
-        <span className="text-[11px] font-medium text-foreground">Per instalatur</span>
-        <span className="text-[11px] text-muted-foreground">{rupiah(total)}</span>
+        <span className="text-xs font-medium text-foreground">Per instalatur</span>
+        <span className="text-xs text-muted-foreground">{rupiah(total)}</span>
       </div>
       <ul className="px-1.5 pb-2 flex flex-wrap gap-1.5">
         {groups.map((g) => {
@@ -135,8 +135,8 @@ export function InstallerSummaryBar({
                 <span className={`block text-xs font-medium truncate max-w-[11rem] ${g.installerId || g.notCustomer ? 'text-foreground' : 'text-muted-foreground'}`}>
                   {g.name}
                 </span>
-                <span className="block text-[11px] text-foreground tabular-nums">{rupiah(g.amount)}</span>
-                <span className="block text-[11px] text-muted-foreground tabular-nums">
+                <span className="block text-xs text-foreground tabular-nums">{rupiah(g.amount)}</span>
+                <span className="block text-xs text-muted-foreground tabular-nums">
                   {g.count} {unit}{share > 0 && !g.notCustomer ? `, ${share}%` : ''}
                 </span>
               </button>

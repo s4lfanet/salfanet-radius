@@ -184,8 +184,8 @@ export default function MapPicker({
   if (!isOpen || !isMounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-2 md:p-4" style={{ zIndex: 10001 }}>
-      <div className="bg-gradient-to-br from-slate-900 to-[#1a0f35] rounded-none sm:rounded-xl md:rounded-2xl border-0 sm:border-2 border-cyber-purple/30 w-full max-w-5xl h-dvh sm:h-auto sm:max-h-[95vh] md:max-h-[90vh] overflow-hidden flex flex-col">
+    <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-0 sm:p-2 md:p-4" style={{ zIndex: 10001 }}>
+      <div className="bg-card rounded-none sm:rounded-xl md:rounded-2xl border-0 sm:border-2 border-cyber-purple/30 w-full max-w-5xl h-dvh sm:h-auto sm:max-h-[95vh] md:max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4 border-b border-cyber-purple/20 bg-brand-500 flex-shrink-0">
           <div className="flex items-center gap-2 sm:gap-3">
@@ -194,7 +194,7 @@ export default function MapPicker({
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white drop-">Pilih Lokasi di Peta</h3>
-              <p className="text-[11px] sm:text-xs text-cyber-lavender/70 hidden sm:block">Klik pada peta untuk menentukan lokasi</p>
+              <p className="text-xs sm:text-xs text-cyber-lavender/70 hidden sm:block">Klik pada peta untuk menentukan lokasi</p>
             </div>
           </div>
           <button
@@ -214,7 +214,7 @@ export default function MapPicker({
               <div className="bg-slate-900/90 rounded-lg sm:rounded-xl  overflow-hidden border border-cyber-purple/30">
                 <button
                   onClick={() => setBasemap('street')}
-                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full ${basemap === 'street'
+                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full ${basemap === 'street'
                       ? 'bg-brand-500 text-black '
                       : 'text-cyber-lavender hover:bg-cyber-purple/20'
                     }`}
@@ -225,7 +225,7 @@ export default function MapPicker({
                 </button>
                 <button
                   onClick={() => setBasemap('satellite')}
-                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full border-t border-cyber-purple/20 ${basemap === 'satellite'
+                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 w-full border-t border-cyber-purple/20 ${basemap === 'satellite'
                       ? 'bg-brand-500 text-black '
                       : 'text-cyber-lavender hover:bg-cyber-purple/20'
                     }`}
@@ -255,7 +255,7 @@ export default function MapPicker({
 
             {/* Loading overlay */}
             {!mapLoaded && (
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-[#1a0f35] flex items-center justify-center">
+              <div className="absolute inset-0 bg-card flex items-center justify-center">
                 <div className="text-center">
                   <div className="relative mx-auto mb-4">
                     <div className="animate-spin h-10 w-10 sm:h-12 sm:w-12 border-4 border-cyber-purple/30 border-t-cyber-cyan rounded-full "></div>
@@ -272,8 +272,8 @@ export default function MapPicker({
               <div className="flex items-center gap-1.5 sm:gap-2 bg-brand-500 border border-cyber-cyan/30 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg flex-1 min-w-0">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-cyber-cyan flex-shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <span className="text-[11px] sm:text-xs text-cyber-lavender/70">Koordinat: </span>
-                  <span className="font-mono font-semibold text-[11px] sm:text-xs text-cyber-cyan drop- break-all">
+                  <span className="text-xs sm:text-xs text-cyber-lavender/70">Koordinat: </span>
+                  <span className="font-mono font-semibold text-xs sm:text-xs text-cyber-cyan drop- break-all">
                     {position[0].toFixed(6)}, {position[1].toFixed(6)}
                   </span>
                 </div>
@@ -281,7 +281,7 @@ export default function MapPicker({
             ) : (
               <div className="text-xs sm:text-sm text-cyber-lavender/60 flex items-center gap-1.5 sm:gap-2">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-cyber-purple" />
-                <span className="text-[11px] sm:text-sm">Klik pada peta untuk memilih lokasi</span>
+                <span className="text-xs sm:text-sm">Klik pada peta untuk memilih lokasi</span>
               </div>
             )}
           </div>

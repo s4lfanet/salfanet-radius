@@ -107,7 +107,7 @@ const CyberCardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'text-lg font-bold tracking-wide text-foreground',
+      'text-lg font-bold text-foreground',
       className
     )}
     {...props}

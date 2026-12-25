@@ -318,7 +318,7 @@ export default function CustomerInvoicesPage() {
                     {/* Invoice number + type */}
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 font-mono">{inv.invoiceNumber}</span>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-400 border border-slate-600/30">
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-slate-700/50 text-slate-400 border border-slate-600/30">
                         {INVOICE_TYPE_LABEL[inv.invoiceType] || inv.invoiceType}
                       </span>
                     </div>
@@ -334,12 +334,12 @@ export default function CustomerInvoicesPage() {
 
                     {/* Dates */}
                     <div className="flex items-center gap-4 mt-2 flex-wrap">
-                      <div className="flex items-center gap-1 text-[11px] text-slate-500">
+                      <div className="flex items-center gap-1 text-xs text-slate-500">
                         <CalendarClock className="w-3 h-3" />
                         Jatuh tempo: {formatWIB(inv.dueDate, 'd MMM yyyy')}
                       </div>
                       {inv.paidAt && (
-                        <div className="flex items-center gap-1 text-[11px] text-green-500">
+                        <div className="flex items-center gap-1 text-xs text-green-500">
                           <CheckCircle className="w-3 h-3" />
                           Lunas: {formatWIB(inv.paidAt, 'd MMM yyyy')}
                         </div>
@@ -349,26 +349,26 @@ export default function CustomerInvoicesPage() {
                     {/* Payment source + manual status */}
                     <div className="flex items-center gap-3 mt-2 flex-wrap">
                       {srcBadge && (
-                        <div className={`flex items-center gap-1 text-[11px] font-medium ${srcBadge.cls}`}>
+                        <div className={`flex items-center gap-1 text-xs font-medium ${srcBadge.cls}`}>
                           <srcBadge.Icon className="w-3 h-3" />
                           {srcBadge.label}
                         </div>
                       )}
                       {inv.manualPaymentStatus === 'pending' && (
-                        <span className="flex items-center gap-1 text-[11px] text-yellow-600 dark:text-yellow-400 animate-pulse font-medium">
+                        <span className="flex items-center gap-1 text-xs text-yellow-600 dark:text-yellow-400 animate-pulse font-medium">
                           <Clock className="w-3 h-3" />
                           Menunggu konfirmasi admin�
                         </span>
                       )}
                       {inv.manualPaymentBank && (
-                        <span className="text-[11px] text-slate-500">via {inv.manualPaymentBank}</span>
+                        <span className="text-xs text-slate-500">via {inv.manualPaymentBank}</span>
                       )}
                     </div>
                   </div>
 
                   {/* Right: status badge + pay button */}
                   <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                    <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border whitespace-nowrap inline-flex items-center gap-1 ${statusBadge.cls}`}>
+                    <span className={`text-xs font-bold px-2.5 py-1 rounded-md border whitespace-nowrap inline-flex items-center gap-1 ${statusBadge.cls}`}>
                       {statusBadge.Icon && <statusBadge.Icon className="w-3 h-3" />}
                       {statusBadge.label}
                     </span>
@@ -445,12 +445,12 @@ export default function CustomerInvoicesPage() {
               setPrintDialogInvoice(null);
               void handlePrintStandard(invoiceId);
             }}
-            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary hover:brightness-110 text-white transition-colors"
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary hover:bg-[var(--primary-hover)] text-white transition-colors"
           >
             <FileText className="w-5 h-5 flex-shrink-0" />
             <div className="text-left">
               <div className="text-sm font-bold">Standar Printer</div>
-              <div className="text-[11px] opacity-80">A4 / Letter - invoice lengkap</div>
+              <div className="text-xs opacity-80">A4 / Letter - invoice lengkap</div>
             </div>
           </button>
           <button
@@ -465,7 +465,7 @@ export default function CustomerInvoicesPage() {
             <Printer className="w-5 h-5 flex-shrink-0" />
             <div className="text-left">
               <div className="text-sm font-bold">Thermal Printer</div>
-              <div className="text-[11px] opacity-80">58mm / 80mm - struk kasir</div>
+              <div className="text-xs opacity-80">58mm / 80mm - struk kasir</div>
             </div>
           </button>
         </ModalBody>
@@ -476,8 +476,8 @@ export default function CustomerInvoicesPage() {
 
       {/* Manual Payment Proof Modal */}
       {manualPayModal && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
-          <div className="bg-card dark:bg-slate-900 border border-border rounded-[20px] w-full max-w-md max-h-[80vh] overflow-y-auto shadow-lg">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
+          <div className="bg-card dark:bg-slate-900 border border-border rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto shadow-lg">
             <div className="p-5 border-b border-border/50 dark:border-slate-700/50 sticky top-0 bg-card dark:bg-slate-900 z-10">
               <div className="flex items-center justify-between">
                 <div>
@@ -519,8 +519,8 @@ export default function CustomerInvoicesPage() {
                       >
                         <div>
                           <p className="text-xs font-bold text-white">{acc.bankName}</p>
-                          <p className="font-mono text-sm text-purple-300 tracking-wider mt-0.5">{acc.accountNumber}</p>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
+                          <p className="font-mono text-sm text-purple-300 mt-0.5">{acc.accountNumber}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
                         </div>
                         {selectedAdminBank === acc && <Check className="w-4 h-4 text-primary flex-shrink-0" />}
                       </button>

@@ -130,7 +130,7 @@ export default function AdminSuspendRequestsPage() {
         <div className="flex items-center gap-3">
           <PauseCircle className="w-7 h-7 text-primary" />
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('suspendRequests.title')}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('suspendRequests.title')}</h1>
             <p className="text-sm text-gray-500">{t('suspendRequests.subtitle')}</p>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function AdminSuspendRequestsPage() {
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={`px-3 py-1.5 text-sm rounded-full border transition-colors ${
+            className={`px-3 py-1.5 text-sm rounded-md border transition-colors ${
               filter === s
                 ? 'bg-primary text-primary-foreground border-primary'
                 : 'border-border text-muted-foreground hover:bg-muted'
@@ -179,18 +179,18 @@ export default function AdminSuspendRequestsPage() {
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{row.user.name}</p>
-                      <p className="text-[11px] font-mono text-muted-foreground">{row.user.username}</p>
-                      <p className="text-[11px] text-muted-foreground">{row.user.phone}</p>
+                      <p className="text-xs font-mono text-muted-foreground">{row.user.username}</p>
+                      <p className="text-xs text-muted-foreground">{row.user.phone}</p>
                     </div>
                     <Badge className={`${sc?.className || ''} text-xs flex-shrink-0`}>
                       {STATUS_LABELS[row.status] || sc?.label || row.status}
                     </Badge>
                   </div>
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                     <div>
                       <span className="text-muted-foreground">Periode:</span>
                       <p className="font-medium">{fmt(row.startDate)} → {fmt(row.endDate)}</p>
-                      <p className="text-[11px] text-muted-foreground">({Math.ceil((new Date(row.endDate).getTime() - new Date(row.startDate).getTime()) / 86400000)} {t('suspendRequests.days')})</p>
+                      <p className="text-xs text-muted-foreground">({Math.ceil((new Date(row.endDate).getTime() - new Date(row.startDate).getTime()) / 86400000)} {t('suspendRequests.days')})</p>
                     </div>
                     <div>
                       <span className="text-muted-foreground">Submitted:</span>

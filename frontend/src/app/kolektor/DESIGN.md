@@ -1,5 +1,7 @@
 # DESIGN.md: Portal Kolektor
 
+> Warna, huruf, dan sudut mengikuti `frontend/DESIGN.md` sejak 25 Des 2026. Bagian di bawah berlaku untuk alur dan isi halaman.
+
 Arah desain untuk `frontend/src/app/collector` (web, dibuka kolektor di HP).
 
 ## Arah yang disepakati pemilik produk

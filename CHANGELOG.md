@@ -26,6 +26,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (1)
+
+- Tampilan web semua portal (admin, teknisi, kolektor, agen, pelanggan) dirapikan dengan satu acuan, `frontend/DESIGN.md`. Teks terkecil kini 12px (sebelumnya sampai 8px di HP) dan ukuran huruf mengikuti satu skala.
+- Warna disederhanakan: satu biru untuk tombol dan tautan; hijau, kuning, merah hanya untuk status. Gradien, bayangan berwarna, dan kaca buram dihapus. Kontras teks memenuhi 4,5:1 di mode terang dan gelap.
+- HP dan tablet: tombol mudah disentuh, isian tidak memicu zoom di iPhone, kepala halaman tablet tidak sesak. 199 halaman diperiksa di lebar 360, 820, dan 1280px: tidak ada yang melebar keluar layar.
+- Halaman isolir pelanggan mengikuti tema terang/gelap dan lebih mudah dibaca.
+- Font disimpan di dalam aplikasi, jadi proses update tidak lagi mengunduh dari Google Fonts.
+
+---
+
 ## 25 Des 2026 (2)
 
 - Native ACS, pelanggan: ganti kata sandi WiFi benar-benar terkirim ke modem. Sebelumnya aplikasi menyatakan berhasil padahal hanya nama WiFi yang berubah. Bila modem tidak mendukung, aplikasi kini menyebut gagal beserta sebabnya. Reboot ONT juga menemukan modem yang parameter virtualnya belum ada.

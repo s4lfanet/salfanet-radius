@@ -208,8 +208,7 @@ export default function FiberJointClosuresPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Link2 className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
             {t('network.jointClosure.title') || 'Joint Closure Management'}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -218,7 +217,7 @@ export default function FiberJointClosuresPage() {
         </div>
         <button
           onClick={openCreateDialog}
-          className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl transition-colors"
         >
           <Plus className="h-4 w-4" />
           {t('network.jointClosure.add') || 'Add Joint Closure'}
@@ -295,7 +294,7 @@ export default function FiberJointClosuresPage() {
             {jointClosures.length === 0 && (
               <button
                 onClick={openCreateDialog}
-                className="mt-4 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
+                className="mt-4 px-4 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl transition-colors"
               >
                 {t('network.jointClosure.add') || 'Add Joint Closure'}
               </button>
@@ -345,7 +344,7 @@ export default function FiberJointClosuresPage() {
                       <p className="text-xs text-gray-400">{jc.spliceTrayCount} trays</p>
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(jc.status)}`}>
+                      <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium ${getStatusColor(jc.status)}`}>
                         <Circle className="h-2 w-2 fill-current" />
                         {jc.status}
                       </span>
@@ -397,8 +396,8 @@ export default function FiberJointClosuresPage() {
 
       {/* Splice points detail */}
       {spliceDetailJC && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-3xl max-h-[85vh] overflow-y-auto border border-border">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-card rounded-2xl shadow-lg w-full max-w-3xl max-h-[85vh] overflow-y-auto border border-border">
             <div className="flex items-center justify-between p-4 border-b border-border sticky top-0 bg-card z-10">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <Link2 className="h-4 w-4 text-blue-600" />

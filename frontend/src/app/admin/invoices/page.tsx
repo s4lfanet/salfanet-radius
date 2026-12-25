@@ -829,15 +829,15 @@ export default function InvoicesPage() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'PAID':
-        return <Badge className="bg-success/10 text-success text-[11px] px-1.5 py-0.5">{t('invoices.paid')}</Badge>;
+        return <Badge className="bg-success/10 text-success text-xs px-1.5 py-0.5">{t('invoices.paid')}</Badge>;
       case 'PENDING':
-        return <Badge className="bg-warning/10 text-warning text-[11px] px-1.5 py-0.5">{t('invoices.pending')}</Badge>;
+        return <Badge className="bg-warning/10 text-warning text-xs px-1.5 py-0.5">{t('invoices.pending')}</Badge>;
       case 'OVERDUE':
-        return <Badge className="bg-destructive/10 text-destructive text-[11px] px-1.5 py-0.5">{t('invoices.overdue')}</Badge>;
+        return <Badge className="bg-destructive/10 text-destructive text-xs px-1.5 py-0.5">{t('invoices.overdue')}</Badge>;
       case 'CANCELLED':
-        return <Badge className="bg-muted text-muted-foreground text-[11px] px-1.5 py-0.5">{t('invoices.cancelled')}</Badge>;
+        return <Badge className="bg-muted text-muted-foreground text-xs px-1.5 py-0.5">{t('invoices.cancelled')}</Badge>;
       default:
-        return <Badge className="text-[11px] px-1.5 py-0.5">{status}</Badge>;
+        return <Badge className="text-xs px-1.5 py-0.5">{status}</Badge>;
     }
   };
 
@@ -853,8 +853,8 @@ export default function InvoicesPage() {
     const h = groupHeading(installerSummary, { installerId });
     return (
       <div className="flex items-baseline justify-between gap-2">
-        <span className={`text-[11px] font-semibold ${installerId ? 'text-foreground' : 'text-muted-foreground'}`}>{h.name}</span>
-        <span className="text-[11px] text-muted-foreground tabular-nums">{h.detail}</span>
+        <span className={`text-xs font-semibold ${installerId ? 'text-foreground' : 'text-muted-foreground'}`}>{h.name}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">{h.detail}</span>
       </div>
     );
   };
@@ -864,7 +864,7 @@ export default function InvoicesPage() {
       <div className="space-y-6" aria-busy="true">
         <div className="space-y-2"><Skeleton className="h-7 w-40" /><Skeleton className="h-4 w-32" /></div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
-          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-2xl" />)}
         </div>
         <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
@@ -900,7 +900,7 @@ export default function InvoicesPage() {
         {/* Daftar tagihan */}
         <div className="ao-card min-w-0 overflow-hidden">
           <div className="flex flex-col gap-3 px-4 pt-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="ao-chip-row flex gap-1 rounded-xl bg-muted p-1" role="tablist">
+            <div className="flex gap-1 rounded-lg bg-muted p-1" role="tablist">
               {[
                 { key: 'unpaid', label: t('invoices.pending'), count: stats.unpaid },
                 { key: 'paid', label: t('invoices.paid'), count: stats.paid },
@@ -911,13 +911,13 @@ export default function InvoicesPage() {
                   role="tab"
                   aria-selected={activeTab === tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`ao-focus inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${activeTab === tab.key
+                  className={`ao-focus inline-flex min-h-8 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 text-table font-medium transition-colors sm:flex-none sm:px-3 ${activeTab === tab.key
                     ? 'bg-card text-primary shadow-[var(--ao-shadow-sm)]'
                     : 'text-muted-foreground hover:text-foreground'
                     }`}
                 >
                   {tab.label}
-                  <span className={`rounded-full px-1.5 text-[11px] tabular-nums ${activeTab === tab.key ? 'bg-primary/10 text-primary' : 'bg-card text-muted-foreground'}`}>{tab.count}</span>
+                  <span className={`rounded-md px-1.5 text-xs tabular-nums ${activeTab === tab.key ? 'bg-primary/10 text-primary' : 'bg-card text-muted-foreground'}`}>{tab.count}</span>
                 </button>
               ))}
             </div>
@@ -976,8 +976,8 @@ export default function InvoicesPage() {
           <div className="overflow-x-auto hidden md:block">
             <Table>
               <TableHeader>
-                <TableRow className="text-[11px]">
-                  <TableHead className="text-[11px] py-2 w-8">
+                <TableRow className="text-xs">
+                  <TableHead className="text-xs py-2 w-8">
                     <input
                       type="checkbox"
                       checked={selectedInvoices.size === getFilteredInvoices().length && getFilteredInvoices().length > 0}
@@ -985,17 +985,17 @@ export default function InvoicesPage() {
                       className="w-3.5 h-3.5 rounded border-gray-300 text-primary focus:ring-primary"
                     />
                   </TableHead>
-                  <TableHead className="text-[11px] py-2">{t('invoices.invoiceNumber')}</TableHead>
-                  <TableHead className="text-[11px] py-2 hidden xl:table-cell">{t('invoices.customerId')}</TableHead>
-                  <TableHead className="text-[11px] py-2">{t('invoices.customer')}</TableHead>
-                  <TableHead className="text-[11px] py-2 hidden lg:table-cell">{t('common.email')}</TableHead>
-                  <TableHead className="text-[11px] py-2 hidden lg:table-cell">{t('nav.profile')}</TableHead>
-                  <TableHead className="text-[11px] py-2 hidden xl:table-cell">{t('common.area')}</TableHead>
-                  {!groupByInstaller && <TableHead className="text-[11px] py-2 hidden lg:table-cell">Instalatur</TableHead>}
-                  <TableHead className="text-[11px] py-2 text-right">{t('invoices.amount')}</TableHead>
-                  <TableHead className="text-[11px] py-2">{t('invoices.status')}</TableHead>
-                  <TableHead className="text-[11px] py-2 hidden sm:table-cell">{t('invoices.dueDate')}</TableHead>
-                  <TableHead className="text-[11px] py-2 text-right">{t('common.actions')}</TableHead>
+                  <TableHead className="text-xs py-2">{t('invoices.invoiceNumber')}</TableHead>
+                  <TableHead className="text-xs py-2 hidden xl:table-cell">{t('invoices.customerId')}</TableHead>
+                  <TableHead className="text-xs py-2">{t('invoices.customer')}</TableHead>
+                  <TableHead className="text-xs py-2 hidden lg:table-cell">{t('common.email')}</TableHead>
+                  <TableHead className="text-xs py-2 hidden lg:table-cell">{t('nav.profile')}</TableHead>
+                  <TableHead className="text-xs py-2 hidden xl:table-cell">{t('common.area')}</TableHead>
+                  {!groupByInstaller && <TableHead className="text-xs py-2 hidden lg:table-cell">Instalatur</TableHead>}
+                  <TableHead className="text-xs py-2 text-right">{t('invoices.amount')}</TableHead>
+                  <TableHead className="text-xs py-2">{t('invoices.status')}</TableHead>
+                  <TableHead className="text-xs py-2 hidden sm:table-cell">{t('invoices.dueDate')}</TableHead>
+                  <TableHead className="text-xs py-2 text-right">{t('common.actions')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -1024,29 +1024,29 @@ export default function InvoicesPage() {
                           className="w-3.5 h-3.5 rounded border-gray-300 text-primary focus:ring-primary"
                         />
                       </TableCell>
-                      <TableCell className="py-2 whitespace-nowrap font-mono font-medium text-[11px]">{invoice.invoiceNumber}</TableCell>
-                      <TableCell className="py-2 hidden xl:table-cell text-[11px] text-muted-foreground">
+                      <TableCell className="py-2 whitespace-nowrap font-mono font-medium text-xs">{invoice.invoiceNumber}</TableCell>
+                      <TableCell className="py-2 hidden xl:table-cell text-xs text-muted-foreground">
                         {invoice.user?.customerId || '-'}
                       </TableCell>
-                      <TableCell className="py-2 text-[11px]">
+                      <TableCell className="py-2 text-xs">
                         <div>
                           <div className="font-medium truncate max-w-[120px]">{invoice.user?.name || invoice.customerName || t('invoices.deleted')}</div>
-                          <div className="text-muted-foreground text-[11px] truncate max-w-[120px]">{invoice.user?.phone || invoice.customerPhone || '-'}</div>
+                          <div className="text-muted-foreground text-xs truncate max-w-[120px]">{invoice.user?.phone || invoice.customerPhone || '-'}</div>
                         </div>
                       </TableCell>
-                      <TableCell className="py-2 hidden lg:table-cell text-[11px] text-muted-foreground truncate max-w-[150px]">{invoice.user?.email || invoice.customerEmail || '-'}</TableCell>
-                      <TableCell className="py-2 hidden lg:table-cell text-[11px] text-muted-foreground">{invoice.user?.profile?.name || '-'}</TableCell>
-                      <TableCell className="py-2 hidden xl:table-cell text-[11px] text-muted-foreground">
+                      <TableCell className="py-2 hidden lg:table-cell text-xs text-muted-foreground truncate max-w-[150px]">{invoice.user?.email || invoice.customerEmail || '-'}</TableCell>
+                      <TableCell className="py-2 hidden lg:table-cell text-xs text-muted-foreground">{invoice.user?.profile?.name || '-'}</TableCell>
+                      <TableCell className="py-2 hidden xl:table-cell text-xs text-muted-foreground">
                         {invoice.user?.area?.name || '-'}
                       </TableCell>
                       {!groupByInstaller && (
-                        <TableCell className="py-2 hidden lg:table-cell text-[11px] text-muted-foreground">
+                        <TableCell className="py-2 hidden lg:table-cell text-xs text-muted-foreground">
                           {invoice.user?.installer?.name || INSTALLER_UNSET_LABEL}
                         </TableCell>
                       )}
                       <TableCell className="py-2 text-right font-medium text-xs">{formatCurrency(Number(invoice.amount))}</TableCell>
                       <TableCell className="py-2">{getStatusBadge(invoice.status)}</TableCell>
-                      <TableCell className="py-2 hidden sm:table-cell text-[11px] text-muted-foreground">{formatDate(invoice.dueDate)}</TableCell>
+                      <TableCell className="py-2 hidden sm:table-cell text-xs text-muted-foreground">{formatDate(invoice.dueDate)}</TableCell>
                       <TableCell className="py-2 text-right">
                         <div className="flex items-center justify-end gap-1">
                           {invoice.paymentLink && (
@@ -1066,7 +1066,7 @@ export default function InvoicesPage() {
                             </button>
                           )}
                           {(invoice.status === 'PENDING' || invoice.status === 'OVERDUE') && (
-                            <button onClick={() => handleMarkAsPaid(invoice)} className="px-1.5 py-0.5 text-[11px] font-medium bg-success text-success-foreground rounded hover:bg-success/90">
+                            <button onClick={() => handleMarkAsPaid(invoice)} className="px-1.5 py-0.5 text-xs font-medium bg-success text-success-foreground rounded hover:bg-success/90">
                               {t('invoices.markAsPaid')}
                             </button>
                           )}
@@ -1105,7 +1105,7 @@ export default function InvoicesPage() {
                         className="w-3.5 h-3.5 rounded border-gray-300 text-primary focus:ring-primary flex-shrink-0"
                       />
                       <div className="min-w-0">
-                        <span className="font-mono text-[11px] font-medium text-foreground">{invoice.invoiceNumber}</span>
+                        <span className="font-mono text-xs font-medium text-foreground">{invoice.invoiceNumber}</span>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           {getStatusBadge(invoice.status)}
                         </div>
@@ -1113,7 +1113,7 @@ export default function InvoicesPage() {
                     </div>
                     <span className="text-sm font-bold text-foreground whitespace-nowrap truncate overflow-hidden">{formatCurrency(Number(invoice.amount))}</span>
                   </div>
-                  <div className="space-y-1 text-[11px] ml-6">
+                  <div className="space-y-1 text-xs ml-6">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">{t('invoices.customer')}:</span>
                       <span className="font-medium text-foreground truncate ml-2">{invoice.user?.name || invoice.customerName || t('invoices.deleted')}</span>
@@ -1169,7 +1169,7 @@ export default function InvoicesPage() {
                       </button>
                     )}
                     {(invoice.status === 'PENDING' || invoice.status === 'OVERDUE') && (
-                      <button onClick={() => handleMarkAsPaid(invoice)} className="px-2 py-1 text-[11px] font-medium bg-success text-success-foreground rounded hover:bg-success/90">
+                      <button onClick={() => handleMarkAsPaid(invoice)} className="px-2 py-1 text-xs font-medium bg-success text-success-foreground rounded hover:bg-success/90">
                         {t('invoices.markAsPaid')}
                       </button>
                     )}
@@ -1210,51 +1210,51 @@ export default function InvoicesPage() {
               <div className="space-y-3 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('invoices.invoiceNumber')}</p>
+                    <p className="text-xs text-muted-foreground">{t('invoices.invoiceNumber')}</p>
                     <p className="font-mono font-medium">{selectedInvoice.invoiceNumber}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('invoices.status')}</p>
+                    <p className="text-xs text-muted-foreground">{t('invoices.status')}</p>
                     <div className="mt-0.5">{getStatusBadge(selectedInvoice.status)}</div>
                   </div>
                 </div>
                 <div className="border-t pt-3 border-border">
-                  <p className="text-[11px] text-muted-foreground">{t('invoices.customer')}</p>
+                  <p className="text-xs text-muted-foreground">{t('invoices.customer')}</p>
                   <p className="font-medium">{selectedInvoice.user?.name || selectedInvoice.customerName || t('invoices.deleted')}</p>
                   <p className="text-muted-foreground">{selectedInvoice.user?.phone || selectedInvoice.customerPhone || '-'}</p>
                   {(selectedInvoice.user?.email || selectedInvoice.customerEmail) && (
-                    <p className="text-muted-foreground text-[11px]">{selectedInvoice.user?.email || selectedInvoice.customerEmail}</p>
+                    <p className="text-muted-foreground text-xs">{selectedInvoice.user?.email || selectedInvoice.customerEmail}</p>
                   )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('nav.profile')}</p>
+                    <p className="text-xs text-muted-foreground">{t('nav.profile')}</p>
                     <p>{selectedInvoice.user?.profile?.name || '-'}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('invoices.amount')}</p>
+                    <p className="text-xs text-muted-foreground">{t('invoices.amount')}</p>
                     <p className="text-base font-bold text-success">{formatCurrency(Number(selectedInvoice.amount))}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('invoices.createdAt')}</p>
+                    <p className="text-xs text-muted-foreground">{t('invoices.createdAt')}</p>
                     <p>{formatDate(selectedInvoice.createdAt)}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('invoices.dueDate')}</p>
+                    <p className="text-xs text-muted-foreground">{t('invoices.dueDate')}</p>
                     <p>{formatDate(selectedInvoice.dueDate)}</p>
                   </div>
                 </div>
                 {selectedInvoice.paymentLink && (
                   <div className="border-t pt-3 border-border">
-                    <p className="text-[11px] text-muted-foreground mb-1.5">{t('invoices.paymentLink')}</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">{t('invoices.paymentLink')}</p>
                     <div className="flex items-center gap-1">
                       <input
                         type="text"
                         value={selectedInvoice.paymentLink}
                         readOnly
-                        className="flex-1 px-2 py-1.5 text-[11px] bg-muted border border-border rounded font-mono truncate"
+                        className="flex-1 px-2 py-1.5 text-xs bg-muted border border-border rounded font-mono truncate"
                       />
                       <button onClick={() => handleCopyPaymentLink(selectedInvoice)} className="p-1.5 hover:bg-muted rounded">
                         {copiedId === selectedInvoice.id ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
@@ -1285,7 +1285,7 @@ export default function InvoicesPage() {
                   </div>
                   <div>
                     <DialogTitle className="text-sm font-bold">Pilih Jenis Printer</DialogTitle>
-                    <DialogDescription className="text-[11px] font-mono mt-0.5">
+                    <DialogDescription className="text-xs font-mono mt-0.5">
                       {printDialogInvoice?.invoiceNumber}
                     </DialogDescription>
                   </div>
@@ -1294,12 +1294,12 @@ export default function InvoicesPage() {
               <div className="flex flex-col gap-3">
                 <button
                   onClick={() => { if (printDialogInvoice) { setPrintDialogInvoice(null); handlePrintStandard(printDialogInvoice); } }}
-                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:brightness-110 transition-colors"
+                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:bg-[var(--primary-hover)] transition-colors"
                 >
                   <FileText className="w-5 h-5 flex-shrink-0" />
                   <div className="text-left">
                     <div className="text-sm font-bold">Standar Printer</div>
-                    <div className="text-[11px] opacity-80">A4 / Letter &mdash; invoice lengkap</div>
+                    <div className="text-xs opacity-80">A4 / Letter &mdash; invoice lengkap</div>
                   </div>
                 </button>
                 <button
@@ -1309,7 +1309,7 @@ export default function InvoicesPage() {
                   <Printer className="w-5 h-5 flex-shrink-0" />
                   <div className="text-left">
                     <div className="text-sm font-bold">Thermal Printer</div>
-                    <div className="text-[11px] opacity-80">58mm / 80mm &mdash; struk kasir</div>
+                    <div className="text-xs opacity-80">58mm / 80mm &mdash; struk kasir</div>
                   </div>
                 </button>
                 <Button
@@ -1339,7 +1339,7 @@ export default function InvoicesPage() {
                   </div>
                   <div>
                     <DialogTitle className="text-sm font-bold">{t('invoices.markAsPaid')}</DialogTitle>
-                    <DialogDescription className="text-[11px] font-mono mt-0.5">
+                    <DialogDescription className="text-xs font-mono mt-0.5">
                       {selectedInvoice?.invoiceNumber}
                     </DialogDescription>
                   </div>
@@ -1349,18 +1349,18 @@ export default function InvoicesPage() {
               <form onSubmit={confirmPayment} className="space-y-3">
                 <div className="rounded-xl border border-border/60 bg-muted/30 divide-y divide-border/40">
                   <div className="flex items-center justify-between px-3.5 py-2.5">
-                    <span className="text-[11px] text-muted-foreground">{t('invoices.customer')}</span>
+                    <span className="text-xs text-muted-foreground">{t('invoices.customer')}</span>
                     <span className="text-xs font-semibold">{selectedInvoice?.user?.name || selectedInvoice?.customerName || t('invoices.deleted')}</span>
                   </div>
                   <div className="flex items-center justify-between px-3.5 py-2.5">
-                    <span className="text-[11px] text-muted-foreground">{t('invoices.amount')}</span>
+                    <span className="text-xs text-muted-foreground">{t('invoices.amount')}</span>
                     <span className="text-sm font-bold text-success">{formatCurrency(Number(selectedInvoice?.amount || 0))}</span>
                   </div>
                 </div>
 
                 {collectors.length > 0 && (
                   <div className="space-y-1.5">
-                    <label htmlFor="pay-collector" className="text-[11px] font-medium text-muted-foreground">{t('invoices.receivedBy')}</label>
+                    <label htmlFor="pay-collector" className="text-xs font-medium text-muted-foreground">{t('invoices.receivedBy')}</label>
                     <select
                       id="pay-collector"
                       value={payCollectorId}
@@ -1385,14 +1385,14 @@ export default function InvoicesPage() {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-[11px] text-muted-foreground leading-snug">{t('invoices.receivedByHint')}</p>
+                      <p className="text-xs text-muted-foreground leading-snug">{t('invoices.receivedByHint')}</p>
                     )}
                   </div>
                 )}
 
                 <div className="flex items-start gap-2 bg-info/10 border border-info/20 rounded-xl px-3 py-2.5">
                   <CheckCircle className="w-3.5 h-3.5 text-info flex-shrink-0 mt-0.5" />
-                  <p className="text-[11px] text-info leading-snug">{t('invoices.expiryExtendedNote')}</p>
+                  <p className="text-xs text-info leading-snug">{t('invoices.expiryExtendedNote')}</p>
                 </div>
 
                 <div className="flex gap-2 pt-1">
@@ -1421,7 +1421,7 @@ export default function InvoicesPage() {
                   </div>
                   <div>
                     <DialogTitle className="text-sm font-bold">Generate Tagihan Manual</DialogTitle>
-                    <DialogDescription className="text-[11px] mt-0.5">
+                    <DialogDescription className="text-xs mt-0.5">
                       Buat tagihan untuk pelanggan POSTPAID dan PREPAID
                     </DialogDescription>
                   </div>
@@ -1436,23 +1436,23 @@ export default function InvoicesPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div className="text-center">
                         <p className="text-lg font-bold text-success">{genResult.generated}</p>
-                        <p className="text-[11px] text-muted-foreground">Dibuat</p>
+                        <p className="text-xs text-muted-foreground">Dibuat</p>
                       </div>
                       <div className="text-center">
                         <p className="text-lg font-bold text-muted-foreground">{genResult.skipped}</p>
-                        <p className="text-[11px] text-muted-foreground">Dilewati</p>
+                        <p className="text-xs text-muted-foreground">Dilewati</p>
                       </div>
                       <div className="text-center">
                         <p className="text-lg font-bold text-destructive">{genResult.errors.length}</p>
-                        <p className="text-[11px] text-muted-foreground">Gagal</p>
+                        <p className="text-xs text-muted-foreground">Gagal</p>
                       </div>
                     </div>
                   </div>
                   {genResult.errors.length > 0 && (
                     <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 max-h-32 overflow-y-auto">
-                      <p className="text-[11px] font-semibold text-destructive mb-1.5">Error detail:</p>
+                      <p className="text-xs font-semibold text-destructive mb-1.5">Error detail:</p>
                       {genResult.errors.map((e, i) => (
-                        <p key={i} className="text-[11px] text-muted-foreground"><span className="font-mono text-foreground">{e.username}</span>: {e.error}</p>
+                        <p key={i} className="text-xs text-muted-foreground"><span className="font-mono text-foreground">{e.username}</span>: {e.error}</p>
                       ))}
                     </div>
                   )}
@@ -1470,7 +1470,7 @@ export default function InvoicesPage() {
                 <div className="space-y-3">
                   {/* Scope toggle */}
                   <div>
-                    <label className="text-[11px] font-medium text-muted-foreground mb-1.5 block">Target</label>
+                    <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Target</label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -1492,7 +1492,7 @@ export default function InvoicesPage() {
                   {/* User search (single mode) */}
                   {genScope === 'single' && (
                     <div>
-                      <label className="text-[11px] font-medium text-muted-foreground mb-1 block">Cari Pelanggan</label>
+                      <label className="text-xs font-medium text-muted-foreground mb-1 block">Cari Pelanggan</label>
                       <div className="relative">
                         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <input
@@ -1503,7 +1503,7 @@ export default function InvoicesPage() {
                           className="w-full pl-8 pr-3 py-2 text-xs bg-muted/50 border border-border rounded-xl focus:outline-none focus:border-primary/60"
                         />
                       </div>
-                      {genLoadingUsers && <p className="text-[11px] text-muted-foreground mt-1">Mencari...</p>}
+                      {genLoadingUsers && <p className="text-xs text-muted-foreground mt-1">Mencari...</p>}
                       {genUsers.length > 0 && !genUserId && (
                         <div className="mt-1 rounded-xl border border-border bg-card shadow-lg max-h-36 overflow-y-auto">
                           {genUsers.map(u => (
@@ -1515,21 +1515,21 @@ export default function InvoicesPage() {
                             >
                               <div className="min-w-0">
                                 <p className="text-xs font-medium truncate">{u.name}</p>
-                                <p className="text-[11px] text-muted-foreground font-mono">{u.username} · {u.profile?.name || '-'}</p>
+                                <p className="text-xs text-muted-foreground font-mono">{u.username} · {u.profile?.name || '-'}</p>
                               </div>
                             </button>
                           ))}
                         </div>
                       )}
                       {genUserId && (
-                        <p className="text-[11px] text-success mt-1">✓ Pelanggan dipilih</p>
+                        <p className="text-xs text-success mt-1">✓ Pelanggan dipilih</p>
                       )}
                     </div>
                   )}
 
                   {/* Month picker */}
                   <div>
-                    <label className="text-[11px] font-medium text-muted-foreground mb-1 block">Bulan Tagihan</label>
+                    <label className="text-xs font-medium text-muted-foreground mb-1 block">Bulan Tagihan</label>
                     <input
                       type="month"
                       value={genMonth}
@@ -1563,7 +1563,7 @@ export default function InvoicesPage() {
                   {genScope === 'all' && (
                     <div className="flex items-start gap-2 bg-primary/10 border border-primary/20 rounded-xl px-3 py-2.5">
                       <AlertCircle className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
-                      <p className="text-[11px] text-primary leading-snug">
+                      <p className="text-xs text-primary leading-snug">
                         Generate untuk <strong>semua pelanggan aktif (POSTPAID &amp; PREPAID)</strong>. Pelanggan yang sudah punya tagihan bulan tersebut akan dilewati secara otomatis.
                       </p>
                     </div>

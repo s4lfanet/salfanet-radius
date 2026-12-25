@@ -120,7 +120,7 @@ export function SimpleModal({
             onClick={handleClick}
         >
             {/* Backdrop with blur and subtle grid */}
-            <div className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm animate-in fade-in-0 duration-200" />
+            <div className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 animate-in fade-in-0 duration-200" />
 
             {/* Modal Container */}
             <div
@@ -131,7 +131,7 @@ export function SimpleModal({
                     // Animation
                     'animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-200',
                     // Base styles - theme aware
-                    'bg-card text-card-foreground rounded-[20px] overflow-hidden',
+                    'bg-card text-card-foreground rounded-2xl overflow-hidden',
                     // Border with glow
                     'border border-border',
                     // Shadow glow effect
@@ -231,7 +231,7 @@ export function ModalInput({ className, ...props }: React.InputHTMLAttributes<HT
         <Field
             className={cn(
                 'w-full px-3 py-2 text-sm',
-                'bg-card border border-border rounded-[10px]',
+                'bg-card border border-border rounded-lg',
                 'text-foreground placeholder-muted-foreground',
                 'focus:border-primary focus:ring-4 focus:ring-primary/15',
                 
@@ -249,7 +249,7 @@ export function ModalSelect({ className, children, ...props }: React.SelectHTMLA
         <select
             className={cn(
                 'w-full px-3 py-2 text-sm',
-                'bg-card border border-border rounded-[10px]',
+                'bg-card border border-border rounded-lg',
                 'text-foreground',
                 'focus:border-primary focus:ring-4 focus:ring-primary/15',
                 'transition outline-none appearance-none cursor-pointer',
@@ -267,7 +267,7 @@ export function ModalTextarea({ className, ...props }: React.TextareaHTMLAttribu
         <textarea
             className={cn(
                 'w-full px-3 py-2 text-sm',
-                'bg-card border border-border rounded-[10px]',
+                'bg-card border border-border rounded-lg',
                 'text-foreground placeholder-muted-foreground',
                 'focus:border-primary focus:ring-4 focus:ring-primary/15',
                 
@@ -296,7 +296,7 @@ export function ModalButton({
     ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'danger' | 'success' }) {
     const variants = {
-        primary: 'ao-gradient-primary text-white font-semibold shadow-sm hover:brightness-110',
+        primary: 'ao-gradient-primary text-white font-semibold shadow-sm hover:bg-[var(--primary-hover)]',
         secondary: 'bg-card border border-border text-foreground hover:border-primary/40 hover:text-primary',
         danger: 'bg-destructive text-white font-semibold hover:bg-destructive/90',
         success: 'bg-emerald-600 text-white font-semibold hover:bg-emerald-700',

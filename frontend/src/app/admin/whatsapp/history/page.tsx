@@ -88,7 +88,7 @@ export default function WhatsAppHistoryPage() {
     let responseData;
     try { responseData = JSON.parse(viewingItem.response); } catch { responseData = viewingItem.response; }
     return createPortal(
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setViewingItem(null)}>
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setViewingItem(null)}>
         <div className="bg-card border border-border dark:border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
             <h2 className="text-lg font-bold text-foreground">{t('whatsapp.messageDetail')}</h2>
@@ -119,7 +119,7 @@ export default function WhatsAppHistoryPage() {
         <div className="max-w-7xl mx-auto space-y-3">
           {/* Header */}
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
               <svg className="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -139,7 +139,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
                 <div>
                   <p className="text-lg font-bold text-foreground">{stats.total}</p>
-                  <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.totalMessages')}</p>
+                  <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.totalMessages')}</p>
                 </div>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
                 <div>
                   <p className="text-lg font-bold text-success">{stats.sent}</p>
-                  <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.sentToday')}</p>
+                  <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.sentToday')}</p>
                 </div>
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
                 <div>
                   <p className="text-lg font-bold text-destructive">{stats.failed}</p>
-                  <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.failedToday')}</p>
+                  <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.failedToday')}</p>
                 </div>
               </div>
             </div>
@@ -178,7 +178,7 @@ export default function WhatsAppHistoryPage() {
                 </div>
                 <div>
                   <p className="text-lg font-bold text-accent">{stats.last24Hours}</p>
-                  <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.activityToday')}</p>
+                  <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.activityToday')}</p>
                 </div>
               </div>
             </div>
@@ -192,7 +192,7 @@ export default function WhatsAppHistoryPage() {
                   <button
                     key={status}
                     onClick={() => { setStatusFilter(status); setPage(1); }}
-                    className={`h-7 px-2.5 text-[11px] font-medium rounded transition-colors ${statusFilter === status
+                    className={`h-7 px-2.5 text-xs font-medium rounded transition-colors ${statusFilter === status
                         ? status === 'sent' ? 'bg-success text-primary-foreground' : status === 'failed' ? 'bg-destructive text-destructive-foreground' : 'bg-primary text-white'
                         : 'bg-muted text-foreground hover:bg-muted'
                       }`}
@@ -212,7 +212,7 @@ export default function WhatsAppHistoryPage() {
                 />
                 <button
                   onClick={handleSearch}
-                  className="h-7 px-2.5 ao-gradient-primary hover:brightness-110 text-white text-xs rounded transition-colors"
+                  className="h-7 px-2.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs rounded transition-colors"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -244,14 +244,14 @@ export default function WhatsAppHistoryPage() {
                       <div className="flex items-center justify-between mb-2 min-w-0">
                         <span className="text-xs font-mono text-foreground">{item.phone}</span>
                         {item.status === 'sent' ? (
-                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-success/20 text-success text-[11px] font-medium rounded">
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-success/20 text-success text-xs font-medium rounded">
                             <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
                             {t('whatsapp.sent')}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-destructive/20 text-destructive text-[11px] font-medium rounded">
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-destructive/20 text-destructive text-xs font-medium rounded">
                             <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
@@ -259,7 +259,7 @@ export default function WhatsAppHistoryPage() {
                           </span>
                         )}
                       </div>
-                      <div className="grid grid-cols-2 gap-1.5 text-[11px] mb-2">
+                      <div className="grid grid-cols-2 gap-1.5 text-xs mb-2">
                         <div>
                           <span className="text-muted-foreground">{t('common.time')}</span>
                           <p className="text-foreground text-xs">
@@ -270,11 +270,11 @@ export default function WhatsAppHistoryPage() {
                           <span className="text-muted-foreground">{t('whatsapp.provider')}</span>
                           <p>
                             {item.providerName ? (
-                              <span className={`inline-flex px-1.5 py-0.5 rounded text-[11px] font-medium ${getProviderColor(item.providerType)}`}>
+                              <span className={`inline-flex px-1.5 py-0.5 rounded text-xs font-medium ${getProviderColor(item.providerType)}`}>
                                 {item.providerName}
                               </span>
                             ) : (
-                              <span className="text-[11px] text-muted-foreground">-</span>
+                              <span className="text-xs text-muted-foreground">-</span>
                             )}
                           </p>
                         </div>
@@ -299,12 +299,12 @@ export default function WhatsAppHistoryPage() {
                   <table className="ao-table w-full">
                     <thead>
                       <tr className="border-b border-border bg-background/50">
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.time')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('whatsapp.number')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden md:table-cell">{t('whatsapp.message')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground hidden sm:table-cell">{t('whatsapp.provider')}</th>
-                        <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.status')}</th>
-                        <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.action')}</th>
+                        <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.time')}</th>
+                        <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground dark:text-muted-foreground">{t('whatsapp.number')}</th>
+                        <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground dark:text-muted-foreground hidden md:table-cell">{t('whatsapp.message')}</th>
+                        <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground dark:text-muted-foreground hidden sm:table-cell">{t('whatsapp.provider')}</th>
+                        <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.status')}</th>
+                        <th className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground dark:text-muted-foreground">{t('common.action')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">
@@ -317,7 +317,7 @@ export default function WhatsAppHistoryPage() {
                                 locale: localeId,
                               })}
                             </div>
-                            <div className="text-[11px] text-muted-foreground dark:text-muted-foreground">
+                            <div className="text-xs text-muted-foreground dark:text-muted-foreground">
                               {formatWIB(item.sentAt, 'dd/MM/yy HH:mm')}
                             </div>
                           </td>
@@ -331,23 +331,23 @@ export default function WhatsAppHistoryPage() {
                           </td>
                           <td className="px-3 py-1.5 hidden sm:table-cell">
                             {item.providerName ? (
-                              <span className={`inline-flex px-1.5 py-0.5 rounded text-[11px] font-medium ${getProviderColor(item.providerType)}`}>
+                              <span className={`inline-flex px-1.5 py-0.5 rounded text-xs font-medium ${getProviderColor(item.providerType)}`}>
                                 {item.providerName}
                               </span>
                             ) : (
-                              <span className="text-[11px] text-muted-foreground">-</span>
+                              <span className="text-xs text-muted-foreground">-</span>
                             )}
                           </td>
                           <td className="px-3 py-1.5">
                             {item.status === 'sent' ? (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-success/20 dark:bg-green-900/30 text-success text-[11px] font-medium rounded">
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-success/20 dark:bg-green-900/30 text-success text-xs font-medium rounded">
                                 <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
                                 {t('whatsapp.sent')}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-destructive/20 dark:bg-red-900/30 text-destructive text-[11px] font-medium rounded">
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-destructive/20 dark:bg-red-900/30 text-destructive text-xs font-medium rounded">
                                 <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                 </svg>

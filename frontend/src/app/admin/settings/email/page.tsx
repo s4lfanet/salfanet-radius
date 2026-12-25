@@ -100,7 +100,7 @@ const templateConfig = {
     variables: ['{{customerId}}', '{{customerName}}', '{{username}}', '{{password}}', '{{phone}}', '{{email}}', '{{address}}', '{{profileName}}', '{{ipAddress}}', '{{expiredAt}}', '{{installationFee}}', '{{subscriptionType}}', '{{invoiceNumber}}', '{{paymentLink}}', '{{paymentToken}}', '{{baseUrl}}', '{{bankAccounts}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
   'admin-create-user': {
-    title: '👤 Admin Create User',
+    title: 'Admin Create User',
     description: 'Dikirim saat admin membuat user manual (tanpa flow registrasi)',
     variables: ['{{customerId}}', '{{customerName}}', '{{username}}', '{{password}}', '{{phone}}', '{{email}}', '{{address}}', '{{profileName}}', '{{area}}', '{{ipAddress}}', '{{expiredDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
@@ -130,12 +130,12 @@ const templateConfig = {
     variables: ['{{customerId}}', '{{customerName}}', '{{username}}', '{{phone}}', '{{email}}', '{{address}}', '{{description}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{baseUrl}}'],
   },
   'voucher-purchase': {
-    title: '🎫 Pembelian Voucher',
+    title: 'Pembelian Voucher',
     description: 'Dikirim otomatis setelah pembayaran e-voucher masuk, berisi kode voucher',
     variables: ['{{customerName}}', '{{phone}}', '{{email}}', '{{orderNumber}}', '{{profileName}}', '{{duration}}', '{{quantity}}', '{{price}}', '{{totalAmount}}', '{{paymentLink}}', '{{expiryTime}}', '{{voucherCodes}}', '{{purchaseDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
   'voucher-payment-link': {
-    title: '💳 Link Pembayaran Voucher',
+    title: 'Link Pembayaran Voucher',
     description: 'Dikirim saat pembeli membuat pesanan e-voucher. Link berlaku 24 jam',
     variables: ['{{customerName}}', '{{phone}}', '{{email}}', '{{orderNumber}}', '{{profileName}}', '{{duration}}', '{{quantity}}', '{{price}}', '{{totalAmount}}', '{{paymentLink}}', '{{expiryTime}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
@@ -165,7 +165,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{profileName}}', '{{area}}', '{{amount}}', '{{expiredDate}}', '{{newBalance}}', '{{invoiceNumber}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'general-broadcast': {
-    title: '📢 Broadcast Umum ke Pelanggan',
+    title: 'Broadcast Umum ke Pelanggan',
     description: 'Template untuk broadcast pengumuman atau informasi umum ke pelanggan',
     variables: ['{{customerName}}', '{{customerUsername}}', '{{message}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
@@ -195,7 +195,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{outageType}}', '{{affectedArea}}', '{{description}}', '{{estimatedTime}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'payment_receipt': {
-    title: '🧾 Bukti Pembayaran',
+    title: 'Bukti Pembayaran',
     description: 'Dikirim sebagai bukti pembayaran yang telah diterima',
     variables: ['{{customerName}}', '{{customerUsername}}', '{{invoiceNumber}}', '{{amount}}', '{{paymentDate}}', '{{paymentMethod}}', '{{receiptNumber}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
@@ -205,7 +205,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{invoiceNumber}}', '{{amount}}', '{{paymentDate}}', '{{expiredDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'payment-reminder-general': {
-    title: '💰 Pengingat Pembayaran Umum',
+    title: 'Pengingat Pembayaran Umum',
     description: 'Template umum untuk mengingatkan pembayaran yang akan jatuh tempo',
     variables: ['{{customerName}}', '{{customerUsername}}', '{{invoiceNumber}}', '{{amount}}', '{{dueDate}}', '{{daysRemaining}}', '{{paymentLink}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
@@ -379,8 +379,7 @@ export default function EmailSettingsPage() {
       <div className="relative z-10 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Mail className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
             {t('emailSettings.title')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -737,7 +736,7 @@ export default function EmailSettingsPage() {
                     <button
                       onClick={handleTest}
                       disabled={testing || !settings.enabled}
-                      className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50 flex items-center gap-2"
+                      className="px-4 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-50 flex items-center gap-2"
                     >
                       {testing ? (
                         <>
@@ -762,7 +761,7 @@ export default function EmailSettingsPage() {
                   <button
                     onClick={handleSave}
                     disabled={saving}
-                    className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50 flex items-center gap-2"
+                    className="px-4 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-50 flex items-center gap-2"
                   >
                     {saving ? (
                       <>
@@ -950,7 +949,7 @@ function TemplatesTab({
                 <button
                   key={type}
                   onClick={() => setActiveTemplateTab(type)}
-                  className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium rounded transition-colors ${activeTemplateTab === type
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-xs font-medium rounded transition-colors ${activeTemplateTab === type
                     ? 'bg-primary/10 dark:bg-primary/20 text-primary dark:text-violet-200'
                     : 'bg-muted text-muted-foreground dark:text-muted-foreground hover:bg-muted'
                     }`}
@@ -976,7 +975,7 @@ function TemplatesTab({
       {/* Preview Modal */}
       {showPreview && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" onClick={() => setShowPreview(false)}>
-          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-4xl w-full max-h-[90vh] flex flex-col border border-border" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card rounded-2xl shadow-lg max-w-[calc(100%-2rem)] sm:max-w-4xl w-full max-h-[90vh] flex flex-col border border-border" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b dark:border-gray-700">
               <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
                 <Eye className="w-5 h-5" />
@@ -1099,7 +1098,7 @@ function TemplateEditor({ type, template, config, savingTemplate, handleUpdateTe
                     key={variable}
                     type="button"
                     onClick={() => insertVariable(variable, 'body')}
-                    className="px-2 py-1 text-[11px] bg-card dark:bg-input hover:bg-primary/10 dark:hover:bg-primary/20 border border-border rounded font-mono transition-colors"
+                    className="px-2 py-1 text-xs bg-card dark:bg-input hover:bg-primary/10 dark:hover:bg-primary/20 border border-border rounded font-mono transition-colors"
                   >
                     {variable}
                   </button>
@@ -1136,7 +1135,7 @@ function TemplateEditor({ type, template, config, savingTemplate, handleUpdateTe
               rows={16}
               placeholder="HTML email body dengan {{variables}}"
             />
-            <p className="text-[11px] text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {htmlBody.length} characters | Gunakan HTML untuk styling
             </p>
           </div>
@@ -1146,7 +1145,7 @@ function TemplateEditor({ type, template, config, savingTemplate, handleUpdateTe
             <button
               onClick={() => onPreview(htmlBody)}
               disabled={!htmlBody}
-              className="px-4 py-2 text-sm font-medium rounded transition-colors flex items-center gap-2 ao-gradient-primary hover:brightness-110 text-white disabled:opacity-50 disabled:text-muted-foreground disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-medium rounded transition-colors flex items-center gap-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white disabled:opacity-50 disabled:text-muted-foreground disabled:cursor-not-allowed"
             >
               <Eye className="w-4 h-4" />
               Preview HTML
@@ -1301,12 +1300,12 @@ function HistoryTab() {
                 <div key={email.id} className="ao-card p-3">
                   <div className="flex items-center justify-between mb-2 min-w-0">
                     {email.status === 'sent' ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/20 dark:bg-green-900/30 text-green-800 dark:text-success">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-success/20 dark:bg-green-900/30 text-green-800 dark:text-success">
                         <CheckCircle2 className="w-3 h-3" />
                         Sent
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive/20 dark:bg-red-900/30 text-red-800 dark:text-destructive">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-destructive/20 dark:bg-red-900/30 text-red-800 dark:text-destructive">
                         <XCircle className="w-3 h-3" />
                         Failed
                       </span>
@@ -1379,12 +1378,12 @@ function HistoryTab() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {email.status === 'sent' ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/20 dark:bg-green-900/30 text-green-800 dark:text-success">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-success/20 dark:bg-green-900/30 text-green-800 dark:text-success">
                             <CheckCircle2 className="w-3 h-3" />
                             Sent
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive/20 dark:bg-red-900/30 text-red-800 dark:text-destructive">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-destructive/20 dark:bg-red-900/30 text-red-800 dark:text-destructive">
                             <XCircle className="w-3 h-3" />
                             Failed
                           </span>
@@ -1421,7 +1420,7 @@ function HistoryTab() {
 
     {/* Email Detail Modal */}
     {viewingEmail && createPortal(
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setViewingEmail(null)}>
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setViewingEmail(null)}>
         <div className="bg-card border border-border rounded-lg max-w-[calc(100%-2rem)] sm:max-w-3xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-5 border-b border-border">
             <h2 className="text-lg font-bold text-foreground truncate pr-4">{viewingEmail.subject}</h2>

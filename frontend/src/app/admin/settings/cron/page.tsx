@@ -120,8 +120,8 @@ function ScheduleEditor({ config, onSave, onClose }: {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card border border-border rounded-[20px] shadow-lg w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={onClose}>
+      <div className="bg-card border border-border rounded-2xl shadow-lg w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-foreground flex items-center gap-2">
@@ -189,7 +189,7 @@ function ScheduleEditor({ config, onSave, onClose }: {
           <button
             onClick={handleSave}
             disabled={saving || (selectedPreset === 'custom' && !customValue.trim())}
-            className="flex-1 px-4 py-2 text-sm font-medium ao-gradient-primary text-white rounded-xl hover:brightness-110 disabled:opacity-50 transition-colors"
+            className="flex-1 px-4 py-2 text-sm font-medium ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] disabled:opacity-50 transition-colors"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Save Schedule'}
           </button>
@@ -338,8 +338,7 @@ export default function CronSettingsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Clock className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               {t('settings.cronTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('settings.cronSubtitle')}</p>
@@ -410,7 +409,7 @@ export default function CronSettingsPage() {
                   <button
                     onClick={() => triggerManual(job.type)}
                     disabled={triggering !== null}
-                    className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium ao-gradient-primary text-white hover:brightness-110 disabled:opacity-50 rounded-xl transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium ao-gradient-primary text-white hover:bg-[var(--primary-hover)] disabled:opacity-50 rounded-xl transition-colors"
                   >
                     {triggering === job.type ? <><Loader2 className="w-3 h-3 animate-spin" />{t('settings.running')}...</> : <><Play className="w-3 h-3" />{t('settings.triggerNow')}</>}
                   </button>

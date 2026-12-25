@@ -187,7 +187,7 @@ export default function EVoucherManagementPage() {
     const c = cfg[status] || cfg.PENDING;
     const Icon = c.icon;
     return (
-      <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium ${c.bg}`}>
+      <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium ${c.bg}`}>
         <Icon className="w-2.5 h-2.5" />
         {status}
       </span>
@@ -200,8 +200,7 @@ export default function EVoucherManagementPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><ShoppingCart className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
             {t('evoucher.title')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('evoucher.subtitle')}</p>
@@ -232,7 +231,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
+              <div className="text-xs font-medium text-muted-foreground">{t('common.total')}</div>
               <div className="text-lg font-bold text-foreground">{stats.total}</div>
             </div>
             <Package className="w-4 h-4 text-muted-foreground" />
@@ -241,7 +240,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-warning">{t('evoucher.pending')}</div>
+              <div className="text-xs font-medium text-warning">{t('evoucher.pending')}</div>
               <div className="text-lg font-bold text-warning">{stats.pending}</div>
             </div>
             <Clock className="w-4 h-4 text-warning" />
@@ -250,7 +249,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-success">{t('evoucher.paid')}</div>
+              <div className="text-xs font-medium text-success">{t('evoucher.paid')}</div>
               <div className="text-lg font-bold text-success">{stats.paid}</div>
             </div>
             <CheckCircle className="w-4 h-4 text-success" />
@@ -259,7 +258,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-destructive">{t('evoucher.cancelled')}</div>
+              <div className="text-xs font-medium text-destructive">{t('evoucher.cancelled')}</div>
               <div className="text-lg font-bold text-destructive">{stats.cancelled}</div>
             </div>
             <Ban className="w-4 h-4 text-destructive" />
@@ -268,7 +267,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-muted-foreground">{t('evoucher.expired')}</div>
+              <div className="text-xs font-medium text-muted-foreground">{t('evoucher.expired')}</div>
               <div className="text-lg font-bold text-muted-foreground">{stats.expired}</div>
             </div>
             <XCircle className="w-4 h-4 text-muted-foreground" />
@@ -277,7 +276,7 @@ export default function EVoucherManagementPage() {
         <div className="bg-card p-2.5 rounded-lg border border-border">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[11px] font-medium text-primary">{t('evoucher.revenue')}</div>
+              <div className="text-xs font-medium text-primary">{t('evoucher.revenue')}</div>
               <div className="text-sm font-bold text-primary">{formatCurrency(stats.revenue)}</div>
             </div>
             <TrendingUp className="w-4 h-4 text-primary" />
@@ -337,27 +336,27 @@ export default function EVoucherManagementPage() {
                   />
                   <div>
                     <div className="font-mono text-xs text-foreground">{order.orderNumber}</div>
-                    <div className="text-[11px] text-muted-foreground">{formatWIB(order.createdAt, 'dd/MM/yyyy HH:mm:ss')}</div>
+                    <div className="text-xs text-muted-foreground">{formatWIB(order.createdAt, 'dd/MM/yyyy HH:mm:ss')}</div>
                   </div>
                 </div>
                 {getStatusBadge(order.status)}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
                 <div>
-                  <div className="text-[11px] text-muted-foreground">{t('evoucher.customer')}</div>
+                  <div className="text-xs text-muted-foreground">{t('evoucher.customer')}</div>
                   <div className="font-medium">{order.customerName}</div>
-                  <div className="text-[11px] text-muted-foreground">{order.customerPhone}</div>
+                  <div className="text-xs text-muted-foreground">{order.customerPhone}</div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-muted-foreground">{t('evoucher.profile')}</div>
+                  <div className="text-xs text-muted-foreground">{t('evoucher.profile')}</div>
                   <div>{order.profile.name}</div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-muted-foreground">{t('evoucher.quantity')}</div>
+                  <div className="text-xs text-muted-foreground">{t('evoucher.quantity')}</div>
                   <div>{order.quantity}x</div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-muted-foreground">{t('evoucher.amount')}</div>
+                  <div className="text-xs text-muted-foreground">{t('evoucher.amount')}</div>
                   <div className="font-medium">{formatCurrency(order.totalAmount)}</div>
                 </div>
               </div>
@@ -399,14 +398,14 @@ export default function EVoucherManagementPage() {
                       className="rounded border-gray-300 text-primary focus:ring-primary"
                     />
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.order')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.customer')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('evoucher.profile')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.quantity')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('evoucher.amount')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('common.date')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('evoucher.order')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('evoucher.customer')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden sm:table-cell">{t('evoucher.profile')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('evoucher.quantity')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('evoucher.amount')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">{t('common.date')}</th>
+                  <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -425,18 +424,18 @@ export default function EVoucherManagementPage() {
                           className="rounded border-gray-300 text-primary focus:ring-primary"
                         />
                       </td>
-                      <td className="px-3 py-2 font-mono text-[11px] text-foreground">{order.orderNumber}</td>
+                      <td className="px-3 py-2 font-mono text-xs text-foreground">{order.orderNumber}</td>
                       <td className="px-3 py-2">
                         <div className="font-medium text-xs text-foreground">{order.customerName}</div>
-                        <div className="text-[11px] text-muted-foreground">{order.customerPhone}</div>
+                        <div className="text-xs text-muted-foreground">{order.customerPhone}</div>
                       </td>
                       <td className="px-3 py-2 text-xs hidden sm:table-cell">{order.profile.name}</td>
                       <td className="px-3 py-2 text-xs">{order.quantity}x</td>
                       <td className="px-3 py-2 text-xs font-medium">{formatCurrency(order.totalAmount)}</td>
                       <td className="px-3 py-2">{getStatusBadge(order.status)}</td>
                       <td className="px-3 py-2 hidden md:table-cell">
-                        <div className="text-[11px]">{formatWIB(order.createdAt, 'dd/MM/yyyy HH:mm:ss')}</div>
-                        {order.paidAt && <div className="text-[11px] text-success">Paid: {formatWIB(order.paidAt, 'dd/MM/yyyy HH:mm:ss')}</div>}
+                        <div className="text-xs">{formatWIB(order.createdAt, 'dd/MM/yyyy HH:mm:ss')}</div>
+                        {order.paidAt && <div className="text-xs text-success">Paid: {formatWIB(order.paidAt, 'dd/MM/yyyy HH:mm:ss')}</div>}
                       </td>
                       <td className="px-3 py-2 text-right">
                         <div className="flex justify-end gap-1">

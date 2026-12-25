@@ -232,10 +232,10 @@ export default function BalanceManagementPage() {
           {t('pppoe.backToUserList')}
         </button>
 
-        <div className="ao-gradient-ocean text-white rounded-[18px] p-6">
+        <div className="ao-gradient-ocean text-white rounded-2xl p-6">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-[1.375rem] sm:text-2xl font-bold mb-1 text-white tracking-tight">{user.name || user.username}</h1>
+              <h1 className="text-xl sm:text-2xl font-bold mb-1 text-white tracking-tight">{user.name || user.username}</h1>
               <p className="text-white/85 text-sm">@{user.username}</p>
               <p className="text-white/85 text-sm">{user.phone || '-'}</p>
             </div>
@@ -319,7 +319,7 @@ export default function BalanceManagementPage() {
       <div className="flex gap-3 mb-6">
         <button
           onClick={() => setIsTopUpModalOpen(true)}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors"
         >
           <Plus className="w-5 h-5" />
           {t('pppoe.topUpBalance')}
@@ -467,7 +467,7 @@ export default function BalanceManagementPage() {
             <div>
               <ModalLabel required>{t('pppoe.topUpAmountLabel')}</ModalLabel>
               <ModalInput type="number" value={topUpData.amount} onChange={(e) => setTopUpData({ ...topUpData, amount: e.target.value })} placeholder="50000" required min={1000} step={1000} />
-              <p className="text-[11px] text-muted-foreground mt-1">{t('pppoe.minAmount')}</p>
+              <p className="text-xs text-muted-foreground mt-1">{t('pppoe.minAmount')}</p>
             </div>
             <div>
               <ModalLabel required>{t('pppoe.paymentMethod')}</ModalLabel>

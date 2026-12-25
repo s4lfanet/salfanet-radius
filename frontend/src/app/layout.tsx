@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ClientProviders } from "@/components/client-providers";
 import { QueryProvider } from "@/components/providers/QueryProvider";
@@ -7,29 +7,23 @@ import { getCompanyInfo } from "@/lib/api/server";
 
 export const dynamic = 'force-dynamic';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  preload: false,
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  preload: false,
-});
-
-const jakarta = Plus_Jakarta_Sans({
+// Font disimpan di repo (OFL 1.1): build tidak lagi bergantung pada Google Fonts.
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans.woff2",
   variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "200 800",
   display: "swap",
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+// Angka serial, IP, MAC, nomor tagihan, dan username.
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400.woff2", weight: "400" },
+    { path: "./fonts/IBMPlexMono-500.woff2", weight: "500" },
+    { path: "./fonts/IBMPlexMono-600.woff2", weight: "600" },
+  ],
+  variable: "--font-plex-mono",
+  display: "swap",
   preload: false,
 });
 
@@ -50,7 +44,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#465fff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#10141B" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: 'cover',
@@ -100,21 +97,20 @@ const themeScript = `(() => {
   }
 })();`;
 
+// Variabel font dipasang di <html>, karena --font-sans dan --font-mono dihitung di :root.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="id" data-scroll-behavior="smooth" className={`${jakarta.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: swScript }} />
         <link rel="apple-touch-icon" href="/api/pwa/icon?size=180&maskable=1" />
       </head>
-      <body
-        className={`${jakarta.variable} ${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased`}
-      >
+      <body className="antialiased">
         <QueryProvider>
           {children}
           <ClientProviders />

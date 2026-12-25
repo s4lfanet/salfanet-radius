@@ -287,7 +287,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -317,7 +317,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold text-gray-800 truncate max-w-[130px]">
                   {companyName}
                 </h1>
                 <p className="text-xs text-muted-foreground">Panel Pelanggan</p>
@@ -346,7 +346,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   if (typeof window !== 'undefined' && window.innerWidth < 1024) setSidebarOpen(false);
                 }}
                 className={cn(
-                  'ao-focus w-full flex items-center gap-3 min-h-11 px-2 py-1.5 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
+                  'ao-focus w-full flex items-center gap-3 min-h-11 px-2 py-1.5 text-sm font-medium rounded-xl transition-colors duration-150 group',
                   active
                       ? 'ao-nav-active border border-transparent'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent'
@@ -393,7 +393,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* â”€â”€ MAIN CONTENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="lg:ml-64 flex flex-col min-h-dvh">
         {/* Desktop Header */}
-        <header className="salfanet-portal-header hidden lg:flex sticky top-0 z-20 bg-background/80 border-b border-border items-center justify-between px-6 py-3">
+        <header className="salfanet-portal-header hidden lg:flex sticky top-0 z-20 border-b border-border items-center justify-between px-6 py-3">
           <div>
             <h2 className="text-sm font-bold text-foreground">Customer Portal</h2>
             <p className="text-xs text-muted-foreground">{companyName}</p>
@@ -413,7 +413,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
               >
                 <Bell className="w-4 h-4 text-primary" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md ">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-md ">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
@@ -421,7 +421,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
               {bellOpen && (
                 <>
                   <div className="fixed inset-0 z-40 touch-none" onClick={() => setBellOpen(false)} />
-                  <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card/95 border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
+                  <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
                     <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                       <span className="text-sm font-semibold text-foreground">Notifikasi</span>
                       <div className="flex items-center gap-1">
@@ -455,8 +455,8 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                                   n.type === 'payment_rejected' ? 'text-red-600 dark:text-red-400' :
                                   n.type === 'package_changed' ? 'text-blue-600 dark:text-blue-400' : 'text-primary'
                                 }`}>{n.title}</p>
-                                <p className="text-[11px] text-muted-foreground leading-tight">{n.message}</p>
-                                <p className="text-[11px] text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
+                                <p className="text-xs text-muted-foreground leading-tight">{n.message}</p>
+                                <p className="text-xs text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
                               </div>
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleDeleteNotification(n.id); }}
@@ -480,7 +480,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile Header */}
-        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 bg-background/80 border-b border-border shadow-sm safe-area-inset-top">
+        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 border-b border-border shadow-sm safe-area-inset-top">
           <div className="px-4 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {/* Menu button (left side) */}
@@ -516,7 +516,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 >
                   <Bell className="w-4 h-4 text-primary" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md ">
+                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-md ">
                       {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                   )}
@@ -524,7 +524,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 {bellOpen && (
                   <>
                     <div className="fixed inset-0 z-40 touch-none" onClick={() => setBellOpen(false)} />
-                    <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-72 bg-card/95 border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
+                    <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-72 bg-card border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
                       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                         <span className="text-sm font-semibold text-foreground">Notifikasi</span>
                         <div className="flex items-center gap-1">
@@ -558,8 +558,8 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                                   n.type === 'payment_rejected' ? 'text-red-600 dark:text-red-400' :
                                   n.type === 'package_changed' ? 'text-blue-600 dark:text-blue-400' : 'text-primary'
                                 }`}>{n.title}</p>
-                                <p className="text-[11px] text-muted-foreground leading-tight">{n.message}</p>
-                                <p className="text-[11px] text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
+                                <p className="text-xs text-muted-foreground leading-tight">{n.message}</p>
+                                <p className="text-xs text-muted-foreground/50 mt-1">{formatWIB(n.timestamp, 'dd MMM yyyy HH:mm')}</p>
                               </div>
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleDeleteNotification(n.id); }}
@@ -589,7 +589,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
         </main>
 
         {/* ── MOBILE BOTTOM NAV ─────────────────────────────────── */}
-        <nav aria-label="Quick navigation" className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-background/95 border-t border-border shadow-sm">
+        <nav aria-label="Quick navigation" className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border">
           <div className="flex items-center justify-around px-1 py-1.5 safe-area-pb">
             {[
               { href: '/pelanggan',          icon: Home,        label: 'Beranda' },
@@ -614,7 +614,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                   )}>
                     <Icon className="w-5 h-5" />
                   </span>
-                  <span className="text-[11px] font-semibold leading-snug text-center">{label}</span>
+                  <span className="text-xs font-semibold leading-snug text-center">{label}</span>
                 </button>
               );
             })}

@@ -120,7 +120,7 @@ function ReleasePanel() {
       <div className="flex items-center gap-2 text-slate-300 text-xs font-semibold mb-1">
         <Upload className="w-3.5 h-3.5 text-cyan-400" /> Rilis APK di Halaman Login
       </div>
-      <p className="text-[11px] text-slate-400 mb-3">
+      <p className="text-xs text-slate-400 mb-3">
         APK yang diunggah di sini muncul sebagai tombol unduh di halaman login pelanggan dan admin, dan ditawarkan sebagai
         update di aplikasi yang sudah terpasang. Gunakan APK release aplikasi native (bukan hasil Build APK di bawah),
         maksimal {formatBytes(maxBytes)}. Nomor build harus lebih tinggi dari yang sekarang dan kunci tanda tangannya
@@ -128,7 +128,7 @@ function ReleasePanel() {
       </p>
       <div className="rounded-lg border border-slate-700/60 bg-slate-800/40 p-3 mb-3">
         <p className="text-xs font-semibold text-white mb-1">Sumber pembaruan di aplikasi</p>
-        <p className="text-[11px] text-slate-400 mb-2">
+        <p className="text-xs text-slate-400 mb-2">
           Dengan GitHub, aplikasi admin, pelanggan, kolektor, dan agen yang terpasang langsung ditawari build terbaru dari rilis
           <span className="font-mono"> apk-latest</span> (sesuai arsitektur HP), tanpa perlu mengunggah APK di sini. Pakai
           Unggahan sendiri bila APK Anda memakai logo, alamat server, atau kunci tanda tangan sendiri; build GitHub bisa
@@ -163,7 +163,7 @@ function ReleasePanel() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-white">{r.label}</p>
                   {r.available ? (
-                    <p className="text-[11px] text-slate-400 mt-0.5 break-words">
+                    <p className="text-xs text-slate-400 mt-0.5 break-words">
                       {r.versionCode !== undefined && (
                         <span className="text-slate-200">
                           Versi {r.versionName ?? '-'} (build {r.versionCode}) ·{' '}
@@ -173,11 +173,11 @@ function ReleasePanel() {
                       <a href={r.url} className="text-cyan-400 hover:underline">unduh untuk cek</a>
                     </p>
                   ) : (
-                    <p className="text-[11px] text-amber-400 mt-0.5">Belum ada APK; tombol unduh di halaman login disembunyikan.</p>
+                    <p className="text-xs text-amber-400 mt-0.5">Belum ada APK; tombol unduh di halaman login disembunyikan.</p>
                   )}
-                  {r.available && r.note && <p className="text-[11px] text-slate-400 mt-0.5 break-words">Catatan: {r.note}</p>}
+                  {r.available && r.note && <p className="text-xs text-slate-400 mt-0.5 break-words">Catatan: {r.note}</p>}
                   {r.available && r.minVersionCode !== undefined && (
-                    <p className="text-[11px] text-amber-300 mt-0.5">Wajib update untuk aplikasi di bawah build {r.minVersionCode}.</p>
+                    <p className="text-xs text-amber-300 mt-0.5">Wajib update untuk aplikasi di bawah build {r.minVersionCode}.</p>
                   )}
                 </div>
                 <label className="shrink-0">
@@ -219,7 +219,7 @@ function ReleasePanel() {
                   Wajib update
                 </label>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 Isi catatan dan centang Wajib update dulu bila perlu, lalu pilih file. Wajib update: aplikasi versi lama tidak
                 bisa dipakai sebelum diperbarui.
               </p>
@@ -228,7 +228,7 @@ function ReleasePanel() {
                   <div className="h-full bg-cyan-500 transition" style={{ width: `${progress[r.target]}%` }} />
                 </div>
               )}
-              {errors[r.target] && <p className="text-[11px] text-red-400 mt-2">{errors[r.target]}</p>}
+              {errors[r.target] && <p className="text-xs text-red-400 mt-2">{errors[r.target]}</p>}
             </div>
           );
         })}
@@ -311,7 +311,7 @@ function FirebasePanel() {
       <div className="flex items-center gap-2 text-slate-300 text-xs font-semibold mb-1">
         <Bell className="w-3.5 h-3.5 text-cyan-400" /> Notifikasi Push Aplikasi (opsional)
       </div>
-      <p className="text-[11px] text-slate-400 mb-3">
+      <p className="text-xs text-slate-400 mb-3">
         Aplikasi native mengambil pengaturan ini dari server, jadi satu APK bisa dipakai di instalasi mana pun. Tanpa
         Firebase, aplikasi tetap menerima notifikasi dengan mengecek server sekitar tiap 15 menit, dan langsung saat
         aplikasi dibuka. Dengan Firebase, notifikasi masuk seketika. Unggah dua file dari project Firebase yang sama.
@@ -326,7 +326,7 @@ function FirebasePanel() {
             {(['customer', 'admin', 'collector', 'agent', 'technician'] as const).map((app) => (
               <span
                 key={app}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] border ${status.ready[app] ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-slate-600 bg-slate-800/60 text-slate-300'}`}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs border ${status.ready[app] ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-slate-600 bg-slate-800/60 text-slate-300'}`}
               >
                 {status.ready[app] ? <CheckCircle2 className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
                 Aplikasi {app === 'admin' ? 'admin' : app === 'collector' ? 'kolektor' : app === 'agent' ? 'agen' : app === 'technician' ? 'teknisi' : 'pelanggan'}: {status.ready[app] ? 'Firebase (seketika)' : 'cek berkala'}
@@ -334,7 +334,7 @@ function FirebasePanel() {
             ))}
           </div>
           {status.projectMismatch && (
-            <p className="text-[11px] text-amber-300 mb-3">
+            <p className="text-xs text-amber-300 mb-3">
               Kedua file berasal dari project Firebase yang berbeda ({status.clientConfig?.projectId} dan{' '}
               {status.serviceAccount?.projectId}). Aplikasi tetap memakai cek berkala sampai keduanya dari project yang sama.
             </p>
@@ -347,8 +347,8 @@ function FirebasePanel() {
                 <div key={kind} className="rounded-lg border border-slate-700/60 bg-slate-800/40 p-3 flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-white">{label}</p>
-                    <p className={`text-[11px] mt-0.5 break-words ${info ? 'text-slate-300' : 'text-slate-500'}`}>{info ?? 'Belum diunggah.'}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{hint}</p>
+                    <p className={`text-xs mt-0.5 break-words ${info ? 'text-slate-300' : 'text-slate-500'}`}>{info ?? 'Belum diunggah.'}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{hint}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {info && !fromEnv && (
@@ -387,12 +387,12 @@ function FirebasePanel() {
             })}
           </div>
           {status.serviceAccount?.source === 'env' && (
-            <p className="text-[11px] text-slate-500 mt-2">
+            <p className="text-xs text-slate-500 mt-2">
               Kunci service account diambil dari FIREBASE_SERVICE_ACCOUNT_JSON di .env backend. Hapus variabel itu bila ingin
               mengaturnya dari sini.
             </p>
           )}
-          {error && <p className="text-[11px] text-red-400 mt-2">{error}</p>}
+          {error && <p className="text-xs text-red-400 mt-2">{error}</p>}
         </>
       )}
     </div>
@@ -403,14 +403,12 @@ export default function DownloadApkPage() {
   return (
     <div className="space-y-5 p-4 sm:p-6 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-slate-900 to-slate-950 p-5">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-5">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center border border-cyan-500/30">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Smartphone className="h-5 w-5" /></span>
           </div>
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-white tracking-tight">Build Aplikasi Android</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Build Aplikasi Android</h1>
             <p className="text-xs text-slate-400 mt-0.5">Unggah rilis APK, atur notifikasi, dan bangun aplikasi native untuk server ini.</p>
           </div>
         </div>

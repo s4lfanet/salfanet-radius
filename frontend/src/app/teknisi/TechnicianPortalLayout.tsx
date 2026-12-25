@@ -175,7 +175,7 @@ function NotificationBell() {
       >
         <Bell className="w-4 h-4 text-muted-foreground" />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md animate-bounce">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-md animate-bounce">
             {count > 9 ? '9+' : count}
           </span>
         )}
@@ -187,7 +187,7 @@ function NotificationBell() {
             <div className="px-3 py-2 border-b border-border flex items-center justify-between">
               <p className="text-xs font-bold text-foreground">Notifikasi</p>
               {notifications.length > 0 && (
-                <button onClick={() => { setNotifications([]); setCount(0); }} className="text-[11px] text-muted-foreground hover:text-foreground transition">
+                <button onClick={() => { setNotifications([]); setCount(0); }} className="text-xs text-muted-foreground hover:text-foreground transition">
                   Bersihkan
                 </button>
               )}
@@ -202,7 +202,7 @@ function NotificationBell() {
                       {!n.isRead && <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-400 flex-shrink-0" />}
                       <div className="min-w-0 flex-1">
                         <p className={cn('text-xs font-semibold truncate', n.isRead ? 'text-muted-foreground' : 'text-foreground')}>{n.title}</p>
-                        {n.message && <p className="text-[11px] text-muted-foreground/70 truncate">{n.message}</p>}
+                        {n.message && <p className="text-xs text-muted-foreground/70 truncate">{n.message}</p>}
                       </div>
                     </div>
                   </Link>
@@ -210,7 +210,7 @@ function NotificationBell() {
               )}
             </div>
             <div className="px-3 py-2 border-t border-border">
-              <Link href="/teknisi/tickets" onClick={() => setOpen(false)} className="text-[11px] text-brand-500 hover:underline font-medium">
+              <Link href="/teknisi/tickets" onClick={() => setOpen(false)} className="text-xs text-brand-500 hover:underline font-medium">
                 Lihat semua tiket →
               </Link>
             </div>
@@ -240,7 +240,7 @@ function TechSidebar({
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -250,7 +250,7 @@ function TechSidebar({
           'salfanet-portal-sidebar',
           'fixed top-0 left-0 h-dvh z-50 transition duration-300 ease-in-out',
           'w-64 bg-sidebar border-r border-sidebar-border',
-          'shadow-[5px_0_20px_rgba(0,0,0,0.25)]',
+          '',
           'overflow-y-auto flex flex-col safe-area-inset-left',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
           'lg:translate-x-0',
@@ -277,7 +277,7 @@ function TechSidebar({
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold text-gray-800 truncate max-w-[130px]">
                   {company.name || t('techPortal.title')}
                 </h1>
                 <p className="text-xs text-muted-foreground">{t('techPortal.subtitle')}</p>
@@ -303,7 +303,7 @@ function TechSidebar({
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-sidebar-foreground truncate">{tech.name}</p>
-                  <p className="text-[11px] text-muted-foreground flex items-center gap-1 truncate">
+                  <p className="text-xs text-muted-foreground flex items-center gap-1 truncate">
                     <Phone className="w-2.5 h-2.5 flex-shrink-0" />
                     {tech.phoneNumber}
                   </p>
@@ -323,7 +323,7 @@ function TechSidebar({
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  'ao-focus flex items-center gap-3 min-h-11 px-2 py-1.5 text-[13.5px] font-medium rounded-xl transition-colors duration-150 group',
+                  'ao-focus flex items-center gap-3 min-h-11 px-2 py-1.5 text-sm font-medium rounded-xl transition-colors duration-150 group',
                   isActive
                     ? 'ao-nav-active border border-transparent'
                     : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent',
@@ -339,7 +339,7 @@ function TechSidebar({
                 >
                   {item.icon}
                 </span>
-                <span className="flex-1 tracking-wide">{t(item.titleKey)}</span>
+                <span className="flex-1">{t(item.titleKey)}</span>
                 {isActive && <ChevronRight className="w-3 h-3 text-brand-500/60 flex-shrink-0" />}
               </Link>
             );
@@ -478,7 +478,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-dvh flex flex-col">
         {/* Desktop Header */}
-        <header className="salfanet-portal-header hidden lg:block sticky top-0 z-20 bg-background/80 border-b border-border shadow-theme-sm">
+        <header className="salfanet-portal-header hidden lg:block sticky top-0 z-20 border-b border-border shadow-theme-sm">
           <div className="px-6 py-3 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-foreground">
@@ -503,7 +503,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile Header */}
-        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 bg-background/95 border-b border-border shadow-theme-sm safe-area-inset-top">
+        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 border-b border-border shadow-theme-sm safe-area-inset-top">
           <div className="px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button
@@ -515,7 +515,7 @@ function TechnicianPortalInner({ children }: { children: React.ReactNode }) {
               </button>
               <div>
                 <h1 className="text-base font-bold text-foreground">{company.name || t('techPortal.title')}</h1>
-                <p className="text-[11px] text-muted-foreground">{tech?.name}</p>
+                <p className="text-xs text-muted-foreground">{tech?.name}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">

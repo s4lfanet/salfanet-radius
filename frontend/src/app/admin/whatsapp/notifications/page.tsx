@@ -138,7 +138,7 @@ export default function NotificationSettingsPage() {
       <div className="max-w-3xl mx-auto space-y-3">
         {/* Header */}
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bell className="h-5 w-5" /></span>{t('whatsapp.notificationsTitle')}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">{t('whatsapp.notificationsTitle')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.notificationsSubtitle')}</p>
         </div>
 
@@ -151,7 +151,7 @@ export default function NotificationSettingsPage() {
               </svg>
               <div>
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.invoiceReminder')}</h3>
-                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.invoiceReminderDesc')}</p>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.invoiceReminderDesc')}</p>
               </div>
             </div>
           </div>
@@ -160,14 +160,14 @@ export default function NotificationSettingsPage() {
             <div className="flex items-center justify-between p-2.5 bg-muted/50 rounded-lg">
               <div>
                 <p className="text-xs font-medium text-foreground">{t('whatsapp.enableAutoReminder')}</p>
-                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.enableAutoReminderDesc')}</p>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.enableAutoReminderDesc')}</p>
               </div>
               <Toggle checked={enabled} onChange={setEnabled} />
             </div>
 
             {/* Reminder Time */}
             <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground dark:text-muted-foreground mb-1">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -179,26 +179,26 @@ export default function NotificationSettingsPage() {
                 onChange={(e) => setReminderTime(e.target.value)}
                 className="w-40 h-8 px-2.5 text-xs bg-card border border-border rounded-md focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
               />
-              <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">{t('whatsapp.sendTimeNote')}</p>
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground mt-0.5">{t('whatsapp.sendTimeNote')}</p>
             </div>
 
             {/* Reminder Days */}
             <div>
-              <label className="block text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1.5">
+              <label className="block text-xs font-medium text-muted-foreground dark:text-muted-foreground mb-1.5">
                 {t('whatsapp.reminderSchedule')}
               </label>
-              <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mb-2">
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-2">
                 {t('whatsapp.reminderScheduleDesc')}
               </p>
 
               <div className="flex flex-wrap gap-1.5 mb-2">
                 {reminderDays.length === 0 ? (
-                  <span className="text-[11px] text-muted-foreground italic">{t('whatsapp.noSchedule')}</span>
+                  <span className="text-xs text-muted-foreground italic">{t('whatsapp.noSchedule')}</span>
                 ) : (
                   reminderDays.map((day) => (
                     <span
                       key={day}
-                      className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium bg-muted text-foreground border border-border rounded"
+                      className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-muted text-foreground border border-border rounded"
                     >
                       {formatDayLabel(day)}
                       <button
@@ -233,7 +233,7 @@ export default function NotificationSettingsPage() {
                   {t('whatsapp.addSchedule')}
                 </button>
               </div>
-              <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-1">
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground mt-1">
                 {t('whatsapp.exampleSchedule')}
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function NotificationSettingsPage() {
               </svg>
               <div>
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.otpLogin')}</h3>
-                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.otpLoginDesc')}</p>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.otpLoginDesc')}</p>
               </div>
             </div>
           </div>
@@ -258,14 +258,14 @@ export default function NotificationSettingsPage() {
             <div className="flex items-center justify-between p-2.5 bg-muted/50 rounded-lg">
               <div>
                 <p className="text-xs font-medium text-foreground">{t('whatsapp.enableOtp')}</p>
-                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.enableOtpDesc')}</p>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.enableOtpDesc')}</p>
               </div>
               <Toggle checked={otpEnabled} onChange={setOtpEnabled} />
             </div>
 
             {/* OTP Expiry */}
             <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground dark:text-muted-foreground mb-1">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -279,7 +279,7 @@ export default function NotificationSettingsPage() {
                 onChange={(e) => setOtpExpiry(parseInt(e.target.value))}
                 className="w-24 h-8 px-2.5 text-xs bg-card border border-border rounded-md focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
               />
-              <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground mt-0.5">
                 {t('whatsapp.otpExpiryNote')} {otpExpiry} {t('whatsapp.minutes')}
               </p>
             </div>
@@ -295,7 +295,7 @@ export default function NotificationSettingsPage() {
                     <p className="text-xs font-semibold text-yellow-800 dark:text-yellow-200 mb-1">
                       OTP Login Dinonaktifkan
                     </p>
-                    <p className="text-[11px] text-yellow-700 dark:text-yellow-300 leading-relaxed">
+                    <p className="text-xs text-yellow-700 dark:text-yellow-300 leading-relaxed">
                       Customer dapat login langsung tanpa kode OTP. Sistem akan membuat session otomatis setelah validasi nomor telepon. 
                       Fitur ini berguna jika layanan WhatsApp sedang bermasalah atau untuk mempercepat akses customer.
                     </p>
@@ -315,14 +315,14 @@ export default function NotificationSettingsPage() {
               </svg>
               <div>
                 <h3 className="text-sm font-semibold text-foreground">{t('whatsapp.batchSendingSettings')}</h3>
-                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.batchSendingDesc')}</p>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.batchSendingDesc')}</p>
               </div>
             </div>
           </div>
           <div className="p-3 space-y-3">
             {/* Batch Size */}
             <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground dark:text-muted-foreground mb-1">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
                 </svg>
@@ -336,14 +336,14 @@ export default function NotificationSettingsPage() {
                 onChange={(e) => setBatchSize(parseInt(e.target.value) || 10)}
                 className="w-24 h-8 px-2.5 text-xs bg-card border border-border rounded-md focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
               />
-              <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground mt-0.5">
                 Kirim {batchSize} pesan sekaligus, lalu jeda sebelum batch berikutnya
               </p>
             </div>
 
             {/* Batch Delay */}
             <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground dark:text-muted-foreground mb-1">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground dark:text-muted-foreground mb-1">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -357,7 +357,7 @@ export default function NotificationSettingsPage() {
                 onChange={(e) => setBatchDelay(parseInt(e.target.value) || 60)}
                 className="w-24 h-8 px-2.5 text-xs bg-card border border-border rounded-md focus:ring-1 focus:ring-primary focus:border-teal-500 text-foreground"
               />
-              <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground mt-0.5">
                 Tunggu {batchDelay} detik sebelum mengirim batch berikutnya
               </p>
             </div>
@@ -366,14 +366,14 @@ export default function NotificationSettingsPage() {
             <div className="flex items-center justify-between p-2.5 bg-muted/50 rounded-lg">
               <div>
                 <p className="text-xs font-medium text-foreground">{t('whatsapp.randomOrder')}</p>
-                <p className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('whatsapp.randomOrderDesc')}</p>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground">{t('whatsapp.randomOrderDesc')}</p>
               </div>
               <Toggle checked={randomize} onChange={setRandomize} />
             </div>
 
             {/* Info Box */}
             <div className="p-2.5 bg-primary/10 border border-primary/30 rounded-lg">
-              <p className="text-[11px] text-blue-800 dark:text-blue-200 leading-relaxed">
+              <p className="text-xs text-blue-800 dark:text-blue-200 leading-relaxed">
                 <strong>Tips:</strong> Untuk menghindari banned WhatsApp, gunakan batch size 10-20 pesan dengan jeda 60-120 detik. 
                 Aktifkan pengacakan urutan untuk menghindari deteksi pattern otomatis.
               </p>
@@ -382,7 +382,7 @@ export default function NotificationSettingsPage() {
             {/* Example Calculation */}
             {batchSize > 0 && batchDelay > 0 && (
               <div className="p-2 bg-muted/50 rounded-lg">
-                <p className="text-[11px] text-foreground">
+                <p className="text-xs text-foreground">
                   <strong>Estimasi:</strong> Untuk 100 reminder, akan dikirim dalam {Math.ceil(100 / batchSize)} batch, 
                   total waktu ~{Math.ceil((100 / batchSize) * batchDelay / 60)} menit
                 </p>
@@ -396,7 +396,7 @@ export default function NotificationSettingsPage() {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="h-8 px-4 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
+            className="h-8 px-4 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
           >
             {saving ? (
               <>

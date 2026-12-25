@@ -183,7 +183,7 @@ export default function BiayaOperasionalPage() {
     <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Biaya Operasional</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Biaya Operasional</h1>
           <p className="mt-1 text-sm text-muted-foreground">Pengeluaran yang dibayar dari pendapatan: bandwidth, gaji, alat, sewa, dan lainnya.</p>
         </div>
         <div className="flex flex-wrap items-end gap-2">
@@ -289,7 +289,7 @@ export default function BiayaOperasionalPage() {
                 <li key={e.id} className="flex items-start gap-3 px-4 py-3">
                   <div className="w-12 shrink-0 text-center">
                     <div className="text-lg font-bold leading-none text-foreground">{formatWIB(e.date, 'd')}</div>
-                    <div className="mt-0.5 text-[11px] text-muted-foreground">{formatWIB(e.date, 'MMM')}</div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">{formatWIB(e.date, 'MMM')}</div>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="break-words text-sm font-medium text-foreground">{e.description}</p>

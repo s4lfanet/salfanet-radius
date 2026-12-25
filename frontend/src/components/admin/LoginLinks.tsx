@@ -56,7 +56,7 @@ export function LoginLinks({ portals, title = 'Alamat login' }: { portals: Porta
           return (
             <div key={key} className="flex items-center gap-2 py-1.5 min-w-0">
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] text-muted-foreground">{label}</p>
+                <p className="text-xs text-muted-foreground">{label}</p>
                 <p className="text-xs font-mono text-foreground break-all">{url}</p>
               </div>
               <button

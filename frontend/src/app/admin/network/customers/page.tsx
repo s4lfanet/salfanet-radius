@@ -261,8 +261,7 @@ export default function CustomerAssignmentPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Link2 className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               Customer - ODP Assignment
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2">
@@ -283,7 +282,7 @@ export default function CustomerAssignmentPage() {
           <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-medium text-muted-foreground">{t('network.totalAssignments')}</p>
+                <p className="text-table font-medium text-muted-foreground">{t('network.totalAssignments')}</p>
                 <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{assignments.length}</p>
               </div>
               <Link2 className="h-8 w-8 text-brand-500" />
@@ -292,7 +291,7 @@ export default function CustomerAssignmentPage() {
           <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-medium text-muted-foreground">{t('network.uniqueOdps')}</p>
+                <p className="text-table font-medium text-muted-foreground">{t('network.uniqueOdps')}</p>
                 <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">
                   {new Set(assignments.map(a => a.odpId)).size}
                 </p>
@@ -303,7 +302,7 @@ export default function CustomerAssignmentPage() {
           <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-medium text-muted-foreground">{t('network.uniqueCustomers')}</p>
+                <p className="text-table font-medium text-muted-foreground">{t('network.uniqueCustomers')}</p>
                 <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">
                   {new Set(assignments.map(a => a.customerId)).size}
                 </p>
@@ -349,22 +348,22 @@ export default function CustomerAssignmentPage() {
                     <User className="h-4 w-4 text-primary" />
                     <div>
                       <span className="text-sm font-medium block">{assignment.customer.name}</span>
-                      <span className="text-[11px] text-muted-foreground">@{assignment.customer.username}</span>
+                      <span className="text-xs text-muted-foreground">@{assignment.customer.username}</span>
                     </div>
                   </div>
-                  <span className="px-1.5 py-0.5 text-[11px] bg-accent/20 text-accent dark:bg-purple-900/30 rounded font-mono">
+                  <span className="px-1.5 py-0.5 text-xs bg-accent/20 text-accent dark:bg-purple-900/30 rounded font-mono">
                     Port {assignment.portNumber}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2">
                   <div>
-                    <span className="text-muted-foreground text-[11px]">ODP</span>
+                    <span className="text-muted-foreground text-xs">ODP</span>
                     <div className="space-y-0.5 mt-0.5">
                       <div className="flex items-center gap-1">
                         <Box className="h-3 w-3 text-primary" />
                         <span className="text-xs">{assignment.odp.name}</span>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
                         <Server className="h-2.5 w-2.5" />
                         {assignment.odp.olt?.name}
                         {assignment.odp.odc && (
@@ -378,7 +377,7 @@ export default function CustomerAssignmentPage() {
                     </div>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[11px]">{t('network.distance')}</span>
+                    <span className="text-muted-foreground text-xs">{t('network.distance')}</span>
                     <p className="mt-0.5">
                       {assignment.distance !== null ? (
                         <span className="flex items-center gap-1 text-xs">
@@ -392,7 +391,7 @@ export default function CustomerAssignmentPage() {
                   </div>
                   {assignment.notes && (
                     <div className="col-span-2">
-                      <span className="text-muted-foreground text-[11px]">{t('common.notes')}</span>
+                      <span className="text-muted-foreground text-xs">{t('common.notes')}</span>
                       <p className="text-xs text-muted-foreground truncate mt-0.5">{assignment.notes}</p>
                     </div>
                   )}
@@ -427,12 +426,12 @@ export default function CustomerAssignmentPage() {
             <table className="ao-table w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('network.customer')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">ODP</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('network.port')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('network.distance')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('common.notes')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"></th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('network.customer')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">ODP</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden sm:table-cell">{t('network.port')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">{t('network.distance')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden lg:table-cell">{t('common.notes')}</th>
+                  <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -450,7 +449,7 @@ export default function CustomerAssignmentPage() {
                           <User className="h-4 w-4 text-primary" />
                           <div>
                             <span className="text-xs font-medium block">{assignment.customer.name}</span>
-                            <span className="text-[11px] text-muted-foreground">@{assignment.customer.username}</span>
+                            <span className="text-xs text-muted-foreground">@{assignment.customer.username}</span>
                           </div>
                         </div>
                       </td>
@@ -460,7 +459,7 @@ export default function CustomerAssignmentPage() {
                             <Box className="h-3 w-3 text-primary" />
                             <span className="text-xs">{assignment.odp.name}</span>
                           </div>
-                          <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                          <div className="flex items-center gap-1 text-xs text-muted-foreground">
                             <Server className="h-2.5 w-2.5" />
                             {assignment.odp.olt?.name}
                             {assignment.odp.odc && (
@@ -474,7 +473,7 @@ export default function CustomerAssignmentPage() {
                         </div>
                       </td>
                       <td className="px-3 py-2 hidden sm:table-cell">
-                        <span className="px-1.5 py-0.5 text-[11px] bg-accent/20 text-accent dark:bg-purple-900/30 rounded font-mono">
+                        <span className="px-1.5 py-0.5 text-xs bg-accent/20 text-accent dark:bg-purple-900/30 rounded font-mono">
                           Port {assignment.portNumber}
                         </span>
                       </td>
@@ -535,19 +534,19 @@ export default function CustomerAssignmentPage() {
                         <User className="h-4 w-4 text-brand-500" />
                         <div>
                           <span className="text-xs font-medium text-foreground">{selectedCustomer.name}</span>
-                          <span className="text-[11px] text-muted-foreground ml-2">@{selectedCustomer.username}</span>
+                          <span className="text-xs text-muted-foreground ml-2">@{selectedCustomer.username}</span>
                         </div>
                       </div>
                       {!editingAssignment && (
-                        <button type="button" onClick={() => { setSelectedCustomer(null); setSelectedCustomerId(''); setNearestOdps([]); }} className="text-[11px] text-red-500 hover:underline">{t('network.change')}</button>
+                        <button type="button" onClick={() => { setSelectedCustomer(null); setSelectedCustomerId(''); setNearestOdps([]); }} className="text-xs text-red-500 hover:underline">{t('network.change')}</button>
                       )}
                     </div>
                     {selectedCustomer.latitude && selectedCustomer.longitude ? (
-                      <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                         <MapPin className="h-2.5 w-2.5" /> GPS: {selectedCustomer.latitude.toFixed(6)}, {selectedCustomer.longitude.toFixed(6)}
                       </div>
                     ) : (
-                      <div className="mt-1 text-[11px] text-warn-orange">{t('network.noGpsCoordinates')}</div>
+                      <div className="mt-1 text-xs text-warn-orange">{t('network.noGpsCoordinates')}</div>
                     )}
                   </div>
                 ) : (
@@ -559,7 +558,7 @@ export default function CustomerAssignmentPage() {
                         {searchResults.map(customer => (
                           <button key={customer.id} type="button" onClick={() => handleCustomerSelect(customer)} className="w-full px-3 py-2 text-left hover:bg-primary/10 transition-colors">
                             <div className="text-xs font-medium text-foreground">{customer.name}</div>
-                            <div className="text-[11px] text-muted-foreground">@{customer.username} • {customer.phone || t('network.noPhone')}</div>
+                            <div className="text-xs text-muted-foreground">@{customer.username} • {customer.phone || t('network.noPhone')}</div>
                           </button>
                         ))}
                       </div>
@@ -584,7 +583,7 @@ export default function CustomerAssignmentPage() {
                             <Box className="h-3 w-3 text-brand-500" />
                             <span className="text-xs font-medium text-foreground">{odp.name}</span>
                           </div>
-                          <div className="flex items-center gap-2 mt-1 text-[11px] text-muted-foreground">
+                          <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
                             <span className="flex items-center gap-0.5"><Navigation className="h-2.5 w-2.5 text-green-500" />{odp.distance?.toFixed(2)} km</span>
                             <span>•</span>
                             <span className={(odp.availablePorts?.length || 0) > 0 ? 'text-green-500' : 'text-red-500'}>{odp.availablePorts?.length || 0}/{odp.portCount} {t('network.portsFree')}</span>

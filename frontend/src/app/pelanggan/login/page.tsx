@@ -160,7 +160,7 @@ export default function CustomerLoginPage() {
           </p>
           <div className="flex flex-wrap gap-2 mt-4">
             {['Tagihan Online', 'Bayar Mudah', 'Notifikasi WA'].map(f => (
-              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-full">{f}</span>
+              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-md">{f}</span>
             ))}
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function CustomerLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
+                className="w-full py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <><Loader2 className="w-4 h-4 animate-spin" />Memproses...</>
@@ -266,7 +266,7 @@ export default function CustomerLoginPage() {
                   required
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').substring(0, 6))}
-                  className="flex-1 px-4 py-4 text-center text-xl font-mono tracking-widest bg-muted text-foreground placeholder:text-muted-foreground focus:bg-input focus:outline-none transition-colors"
+                  className="flex-1 px-4 py-4 text-center text-xl font-mono bg-muted text-foreground placeholder:text-muted-foreground focus:bg-input focus:outline-none transition-colors"
                   placeholder="000000"
                   maxLength={6}
                   disabled={loading}
@@ -290,7 +290,7 @@ export default function CustomerLoginPage() {
                 <button
                   type="submit"
                   disabled={loading || otp.length !== 6}
-                  className="flex-[2] py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2"
+                  className="flex-[2] py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2"
                 >
                   {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Memverifikasi...</> : 'Verifikasi'}
                 </button>
@@ -379,7 +379,7 @@ export default function CustomerLoginPage() {
             </div>
             <div className="bg-card rounded-2xl p-4 shadow-sm border border-border text-center">
               <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3">
-                <svg className="w-5 h-5 text-primary dark:text-[#a5b4fc]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+                <svg className="w-5 h-5 text-primary dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
               </div>
               <p className="text-sm font-bold text-foreground mb-1">Bayar Mudah</p>
               <p className="text-xs text-muted-foreground leading-snug">QRIS, bank &amp; retail</p>

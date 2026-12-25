@@ -182,7 +182,7 @@ function QualityTab() {
             <Card><CardContent className="divide-y divide-border p-0">
               {issues.map((i, idx) => (
                 <div key={`${i.code}-${i.nodeId}-${idx}`} className="flex items-start gap-3 px-4 py-3">
-                  <span className={`mt-0.5 inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium ${SEVERITY[i.severity].cls}`}>{SEVERITY[i.severity].label}</span>
+                  <span className={`mt-0.5 inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-xs font-medium ${SEVERITY[i.severity].cls}`}>{SEVERITY[i.severity].label}</span>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">{i.nodeType === 'JOINT_CLOSURE' ? 'JC' : i.nodeType === 'CUSTOMER' ? 'Pelanggan' : i.nodeType} {i.nodeName}</p>
                     <p className="text-sm text-muted-foreground">{i.message}</p>

@@ -96,8 +96,7 @@ export default function RadCheckPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-                        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Database className="h-5 w-5" /></span>
+                    <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
                         {t('radius.radCheckTitle')}
                     </h1>
                     <p className="text-sm text-muted-foreground mt-1">
@@ -109,7 +108,7 @@ export default function RadCheckPage() {
                 </div>
                 <button
                     onClick={() => setShowAdd(true)}
-                    className="flex items-center gap-2 px-4 py-2 ao-gradient-primary text-white font-medium rounded-xl hover:brightness-110 transition-colors shadow-sm"
+                    className="flex items-center gap-2 px-4 py-2 ao-gradient-primary text-white font-medium rounded-xl hover:bg-[var(--primary-hover)] transition-colors shadow-sm"
                 >
                     <Plus className="w-4 h-4" />
                     {t('radius.addAttribute')}
@@ -241,8 +240,8 @@ export default function RadCheckPage() {
 
             {/* Add Item Modal/Panel - Simplified inline for now */}
             {showAdd && createPortal(
-                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-2.5 sm:p-4">
-                    <div className="bg-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[20px] border border-border shadow-lg p-4 sm:p-6">
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-2.5 sm:p-4">
+                    <div className="bg-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-border shadow-lg p-4 sm:p-6">
                         <h3 className="text-lg font-bold mb-4">{t('radius.addAttribute')}</h3>
                         <div className="space-y-4">
                             <div>
