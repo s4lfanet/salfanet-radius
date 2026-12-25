@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
+import { getParam } from '@/lib/genieacs/param-paths';
+import { setAcsParameters, skippedNote, wifiPasswordGroup, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
 import { requirePermission } from '@/server/middleware/api-auth';
 
 interface RouteParams {
@@ -106,69 +108,60 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // Build ALL parameters into ONE setParameterValues task.
     // Sending separate tasks causes accumulation: only first task benefits from connection_request,
     // the rest queue up and can fault if device goes offline between tasks.
-    const parameterValues: [string, string | boolean | number, string][] = [
-      [`${basePath}.SSID`, ssid, 'xsd:string'],
-      [`${basePath}.Enable`, Boolean(enabled), 'xsd:boolean'],
+    const groups: AcsParamGroup[] = [
+      { label: 'Nama WiFi', required: true, params: [[`${basePath}.SSID`, ssid, 'xsd:string']] },
+      {
+        label: 'Aktif/nonaktif',
+        required: !enabled,
+        silent: true,
+        params: [[`${basePath}.Enable`, Boolean(enabled), 'xsd:boolean']],
+      },
     ];
 
     // Security mode — combined into same task
     if (securityMode && securityModeMap[securityMode]) {
       const { beaconType, authMode, encryptionMode } = securityModeMap[securityMode];
-      parameterValues.push(
-        [`${basePath}.BeaconType`, beaconType, 'xsd:string'],
-        [`${basePath}.WPAAuthenticationMode`, authMode, 'xsd:string'],
-        [`${basePath}.WPAEncryptionModes`, encryptionMode, 'xsd:string'],
-        [`${basePath}.IEEE11iAuthenticationMode`, authMode, 'xsd:string'],
-        [`${basePath}.IEEE11iEncryptionModes`, encryptionMode, 'xsd:string'],
+      groups.push(
+        { label: 'Mode keamanan', params: [[`${basePath}.BeaconType`, beaconType, 'xsd:string']] },
+        // Pelengkap mode keamanan: tidak semua modem punya.
+        { label: 'WPAAuthenticationMode', silent: true, params: [[`${basePath}.WPAAuthenticationMode`, authMode, 'xsd:string']] },
+        { label: 'WPAEncryptionModes', silent: true, params: [[`${basePath}.WPAEncryptionModes`, encryptionMode, 'xsd:string']] },
+        { label: 'IEEE11iAuthenticationMode', silent: true, params: [[`${basePath}.IEEE11iAuthenticationMode`, authMode, 'xsd:string']] },
+        { label: 'IEEE11iEncryptionModes', silent: true, params: [[`${basePath}.IEEE11iEncryptionModes`, encryptionMode, 'xsd:string']] },
       );
     }
 
     // Password — combined into same task
-    if (!isOpen && password?.trim()) {
-      parameterValues.push(
-        [`${basePath}.KeyPassphrase`, password.trim(), 'xsd:string'],
-        [`${basePath}.PreSharedKey.1.KeyPassphrase`, password.trim(), 'xsd:string'],
-      );
-    }
+    if (!isOpen && password?.trim()) groups.push(wifiPasswordGroup(basePath, password.trim()));
 
     // Clear stale pending/fault tasks before submitting — prevents accumulation
     await clearPendingTasks(host, deviceId, authHeader);
 
     // ONE task, ONE connection_request — device applies everything in a single TR-069 session
-    const taskUrl = `${host}/devices/${encodeURIComponent(deviceId)}/tasks?timeout=30000&connection_request`;
-    const response = await fetchWithTimeout(taskUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Basic ${authHeader}`,
-      },
-      body: JSON.stringify({ name: 'setParameterValues', parameterValues }),
-    }, 35000);
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error('[Admin WiFi] Task error:', response.status, errText);
-      throw new Error(`GenieACS error: ${errText}`);
+    const result = await setAcsParameters(credentials, deviceId, groups, { waitMs: 30000, timeoutMs: 35000 });
+    if (!result.ok) {
+      console.error('[Admin WiFi] Task error:', result.status, result.error);
+      throw new Error(result.error || 'Gagal mengirim konfigurasi WiFi');
     }
 
-    const taskResult = await response.json();
     // 200 = task executed immediately on device during this session
     // 202 = task queued, will apply on next device TR-069 inform
-    const executed = response.status === 200;
-    console.log(`[Admin WiFi] Task ${executed ? 'executed immediately' : 'queued (will apply on next inform)'}: ${taskResult._id}`);
+    const executed = result.executed;
+    console.log(`[Admin WiFi] Task ${executed ? 'executed immediately' : 'queued'}: ${result.taskId}`);
 
     return NextResponse.json({
       success: true,
-      message: executed
-        ? 'Konfigurasi WiFi berhasil diterapkan ke device'
-        : 'Konfigurasi WiFi diantrekan, akan diterapkan saat device TR-069 berikutnya',
+      message: (executed
+        ? 'Konfigurasi WiFi berhasil diterapkan ke device.'
+        : 'Konfigurasi WiFi diantrekan, akan diterapkan saat modem terhubung ke ACS.') + skippedNote(result),
       executed,
-      taskId: taskResult._id,
+      taskId: result.taskId,
+      skipped: result.skipped,
     });
 
   } catch (error) {
     console.error('Error updating WiFi config:', error);
-    if (error instanceof Error && error.name === 'AbortError') {
+    if (error instanceof Error && (error.name === 'AbortError' || error.name === 'TimeoutError')) {
       return NextResponse.json(
         { success: false, error: 'Koneksi ke GenieACS timeout. Periksa apakah server GenieACS berjalan.' },
         { status: 200 }
@@ -210,13 +203,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
     const authHeader = Buffer.from(`${username}:${password}`).toString('base64');
 
-    const projection = encodeURIComponent(JSON.stringify({
-      [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.SSID`]: 1,
-      [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.Enable`]: 1,
-      [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.BeaconType`]: 1,
-      [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.Standard`]: 1,
-      [`InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}.Channel`]: 1,
-    }));
+    // NBI meminta daftar dipisah koma, dan nilainya bersarang.
+    const wlanPath = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
+    const projection = encodeURIComponent(
+      ['SSID', 'Enable', 'BeaconType', 'Standard', 'Channel'].map((leaf) => `${wlanPath}.${leaf}`).join(','),
+    );
 
     const query = encodeURIComponent(JSON.stringify({ _id: deviceId }));
     const url = `${host}/devices?query=${query}&projection=${projection}`;
@@ -248,13 +239,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const basePath = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
 
     // Extract values
-    const getValue = (path: string): string => {
-      const data = device[path];
-      if (!data) return '';
-      if (typeof data._value !== 'undefined') return String(data._value);
-      if (typeof data.value !== 'undefined') return String(data.value);
-      return '';
-    };
+    const getValue = (path: string): string => getParam(device, [path]) ?? '';
 
     return NextResponse.json({
       success: true,
@@ -303,6 +288,12 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     const credentials = await getGenieACSCredentials();
     if (!credentials?.host) {
       return NextResponse.json({ success: false, error: 'GenieACS belum dikonfigurasi' }, { status: 400 });
+    }
+    if (credentials.provider === 'native') {
+      return NextResponse.json(
+        { success: false, error: 'Menambah SSID baru tidak didukung Native ACS. Aktifkan slot WiFi yang sudah ada di modem lewat Edit WiFi.' },
+        { status: 400 },
+      );
     }
     const { host, username, password: geniePass } = credentials;
     const authHeader = Buffer.from(`${username}:${geniePass}`).toString('base64');

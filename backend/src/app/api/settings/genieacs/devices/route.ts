@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { devicesListUrl } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '../route';
 import { normalizeRxPower, normalizeUptime } from '@/lib/genieacs/tr069-parser';
 
@@ -238,7 +239,7 @@ export async function GET(_request: NextRequest) {
     // ── If stale cache exists, return stale data and refresh in background ──
     if (_deviceCache && _deviceCache.credHash === credHash && !_bgRefreshRunning) {
       _bgRefreshRunning = true;
-      fetchAndCacheDevices(host, username, password, credHash).finally(() => {
+      fetchAndCacheDevices(devicesListUrl(credentials), username, password, credHash).finally(() => {
         _bgRefreshRunning = false;
       });
       return NextResponse.json({
@@ -252,7 +253,7 @@ export async function GET(_request: NextRequest) {
     }
 
     // ── No cache: fetch synchronously ──────────────────────────────────────
-    const result = await fetchAndCacheDevices(host, username, password, credHash);
+    const result = await fetchAndCacheDevices(devicesListUrl(credentials), username, password, credHash);
     return NextResponse.json(result);
 
   } catch (error: unknown) {
@@ -274,12 +275,12 @@ export async function GET(_request: NextRequest) {
 }
 
 // ─── Shared fetch + cache update ─────────────────────────────────────────────
-async function fetchAndCacheDevices(host: string, username: string, password: string, credHash: string) {
+async function fetchAndCacheDevices(listUrl: string, username: string, password: string, credHash: string) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 30000);
 
     try {
-      const response = await fetch(`${host}/devices`, {
+      const response = await fetch(listUrl, {
         method: 'GET',
         headers: {
           'Authorization': 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64'),

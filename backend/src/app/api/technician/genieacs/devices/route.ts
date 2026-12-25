@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { prisma } from '@/server/db/client';
+import { devicesListUrl } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
 import {
@@ -102,7 +103,7 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  const { host, username, password } = credentials;
+  const { username, password } = credentials;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 30000);
 
@@ -125,7 +126,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    const response = await fetch(`${host}/devices`, {
+    const response = await fetch(devicesListUrl(credentials), {
       method: 'GET',
       headers: {
         Authorization: 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64'),

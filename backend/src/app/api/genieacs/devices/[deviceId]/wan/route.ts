@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
+import { acsErrorMessage, setAcsParameters, skippedNote, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
 import { requirePermission } from '@/server/middleware/api-auth';
 
 interface RouteParams {
@@ -96,6 +97,49 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // Clear stale tasks before submitting new ones
     await clearPendingTasks(host, deviceId, authHeader);
 
+    if (credentials.provider === 'native') {
+      // Satu perintah: Native ACS memeriksa tiap jalur, dan jalur vendor yang bukan milik modem ini dibuang.
+      const text = (label: string, leaf: string, value: string): AcsParamGroup => ({
+        label, required: true, params: [[`${connectionPath}.${leaf}`, value, 'xsd:string']],
+      });
+      const groups: AcsParamGroup[] = [];
+      if (connectionType === 'PPPoE') {
+        if (username) groups.push(text('Username PPPoE', 'Username', username));
+        if (password) groups.push(text('Password PPPoE', 'Password', password));
+      }
+      if (enable !== undefined) {
+        // Mematikan WAN harus benar-benar diterapkan; "aktif" boleh terkunci (WAN manajemen).
+        groups.push({ label: 'Aktif/nonaktif', required: !enable, silent: true, params: [[`${connectionPath}.Enable`, Boolean(enable), 'xsd:boolean']] });
+      }
+      if (natEnabled !== undefined) {
+        groups.push({ label: 'NAT', params: [[`${connectionPath}.NATEnabled`, Boolean(natEnabled), 'xsd:boolean']] });
+      }
+      const vid = parseInt(String(vlanId ?? ''));
+      if (!isNaN(vid)) {
+        groups.push({
+          label: 'VLAN',
+          params: ['X_HW_VLAN', 'X_ZTE-COM_VLANIDMark', 'X_ZTE-COM_VLANID', 'X_CMCC_VLANIDMark', 'X_CT-COM_VLANIDMark', 'VLANID']
+            .map((leaf) => [`${connectionPath}.${leaf}`, vid, 'xsd:unsignedInt']),
+        });
+        const prio = parseInt(String(vlanPriority ?? ''));
+        if (!isNaN(prio)) {
+          groups.push({
+            label: 'Prioritas VLAN',
+            silent: prio === 0,
+            params: ['X_HW_PRI', 'X_ZTE-COM_8021P', 'X_CMCC_8021p'].map((leaf) => [`${connectionPath}.${leaf}`, prio, 'xsd:unsignedInt']),
+          });
+        }
+      }
+      const result = await setAcsParameters(credentials, deviceId, groups, { waitMs: 30000, timeoutMs: 20000 });
+      if (!result.ok) return NextResponse.json({ success: false, error: result.error }, { status: 422 });
+      return NextResponse.json({
+        success: true,
+        message: 'Perubahan WAN diantrekan, akan diterapkan saat modem terhubung ke ACS.' + skippedNote(result),
+        executed: result.executed,
+        skipped: result.skipped,
+      });
+    }
+
     // Send main task (connection credentials + enable/NAT)
     let executed = false;
     if (parameterValues.length > 0) {
@@ -182,6 +226,15 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     const { host, username: genieUser, password: geniePass } = credentials;
     const authHeader = Buffer.from(`${genieUser}:${geniePass}`).toString('base64');
     const taskUrl = `${host}/devices/${encodeURIComponent(deviceId)}/tasks?timeout=30000&connection_request`;
+
+    if (credentials.provider === 'native') {
+      // addObject di Native ACS selalu diantrekan, jadi nomor WAN barunya belum diketahui. Menebak nomor 1
+      // berarti menimpa WAN yang sudah ada.
+      return NextResponse.json(
+        { success: false, error: 'Tambah WAN tidak didukung lewat Salfanet Radius di mode Native ACS. Tambahkan dari halaman perangkat di web Native ACS.' },
+        { status: 400 },
+      );
+    }
 
     const connType = connectionType === 'IP' ? 'WANIPConnection' : 'WANPPPConnection';
     const objectBasePath = `InternetGatewayDevice.WANDevice.${wanDeviceIndex}.WANConnectionDevice.${wanConnectionDeviceIndex}.${connType}`;
@@ -300,7 +353,7 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
       objectName: connectionPath,
     });
 
-    if (!ok) throw new Error(`deleteObject failed: ${text}`);
+    if (!ok) throw new Error(acsErrorMessage(status, text));
     const executed = status === 200;
 
     return NextResponse.json({

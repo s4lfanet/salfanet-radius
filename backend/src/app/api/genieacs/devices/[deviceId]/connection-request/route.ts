@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 import { requirePermission } from '@/server/middleware/api-auth';
 import {
   getDevice,
@@ -42,7 +43,9 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     const { crURL, crUser, crPass } = extractConnectionRequestInfo(device);
 
     // 2. Direct connection request to device (bypass GenieACS)
-    if (crURL) {
+    // Native ACS tidak mengirim kata sandi connection request (rahasia) dan memanggil modem sendiri.
+    const native = (await getGenieACSCredentials())?.provider === 'native';
+    if (crURL && !native) {
       const result = await sendDirectConnectionRequest(crURL, crUser, crPass, deviceId);
       if (result.ok) {
         return NextResponse.json({
@@ -61,7 +64,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // 3. Fallback: GenieACS connection-request task
     const task = {
       name: 'getParameterValues',
-      parameterNames: ['InternetGatewayDevice.DeviceInfo.SoftwareVersion'],
+      parameterNames: [`${(device as any).InternetGatewayDevice ? 'InternetGatewayDevice' : 'Device'}.DeviceInfo.SoftwareVersion`],
     };
     const created = await createTask(deviceId, task as any);
     return NextResponse.json({

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { acsErrorMessage } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '../../../route';
 import { requirePermission } from '@/server/middleware/api-auth';
 
@@ -67,7 +68,7 @@ export async function POST(
       const errorText = await response.text();
       console.error('GenieACS reboot error:', errorText);
       return NextResponse.json(
-        { success: false, error: `Failed to send reboot task: ${response.status}` },
+        { success: false, error: acsErrorMessage(response.status, errorText) },
         { status: 200 }
       );
     }
