@@ -1143,15 +1143,17 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 25 Des 2026 (2)
+
+- Native ACS, pelanggan: ganti kata sandi WiFi benar-benar terkirim ke modem. Sebelumnya aplikasi menyatakan berhasil padahal hanya nama WiFi yang berubah. Bila modem tidak mendukung, aplikasi kini menyebut gagal beserta sebabnya. Reboot ONT juga menemukan modem yang parameter virtualnya belum ada.
+- Native ACS, teknisi: ganti kata sandi WiFi tidak lagi ditolak pada modem yang menyimpannya di kolom lain (mis. Huawei).
+- Native ACS, admin: Edit WiFi dan Edit WAN tidak lagi selalu ditolak; pengaturan yang tidak dimiliki modem dilewati dan disebutkan. Tambah WAN dan tambah SSID diarahkan ke web Native ACS, karena sebelumnya bisa menyasar WAN nomor 1. Lebih dari 1000 modem kini tampil semua. Pesan galat dari ACS ditampilkan jelas.
+- Halaman WiFi dan ONT pelanggan lebih ringan: hanya data modem pelanggan itu yang diambil dari Native ACS.
+- GenieACS asli: bila kata sandi WiFi gagal dikirim, pelanggan kini diberi tahu.
+
 ### 25 Des 2026 (1)
 
 - GenieACS / Native ACS: menyimpan kata sandi NBI yang panjang (kata sandi buatan Native ACS, 64 karakter) tidak lagi gagal dengan "value too long for the column". Kata sandi panjang disimpan dalam format enkripsi yang lebih ringkas; yang sudah tersimpan tetap terbaca. Tanpa perubahan database.
-
-### 24 Des 2026 (1)
-
-- GenieACS / Native ACS: menyimpan pengaturan (URL dan akses NBI) tidak lagi gagal di server yang `.env`-nya belum memuat `ENCRYPTION_KEY`. Kata sandi kini dienkripsi dengan kunci turunan `NEXTAUTH_SECRET` bila `ENCRYPTION_KEY` kosong, dan data lama tetap terbaca. Berlaku otomatis, tanpa langkah manual. Perbaikan yang sama untuk kata sandi VPN server.
-- Alamat server dirapikan saat disimpan (garis miring di akhir dibuang, hanya http/https). Untuk Native ACS mandiri, alamat yang hanya berisi domain ditambah `/nbi` otomatis.
-- Tombol Tes Koneksi memakai kata sandi tersimpan bila kolomnya kosong, dan memberi pesan jelas bila alamat salah (404 atau bukan JSON NBI). Petunjuk Native ACS di halaman pengaturan dibedakan antara Native ACS mandiri dan yang di dalam NMS.
 
 <!-- AUTO-CHANGELOG:END -->
 
