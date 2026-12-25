@@ -355,8 +355,7 @@ export default function HotspotProfilePage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Ticket className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               {t('hotspot.profiles')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('hotspot.profilesSubtitle')}</p>
@@ -380,7 +379,7 @@ export default function HotspotProfilePage() {
             </button>
             <button
               onClick={() => { resetForm(); setIsDialogOpen(true) }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)]"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('hotspot.addProfile')}
@@ -393,7 +392,7 @@ export default function HotspotProfilePage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
+                <div className="text-xs font-medium text-muted-foreground">{t('common.total')}</div>
                 <div className="text-lg font-bold text-foreground">{profiles.length}</div>
               </div>
               <Ticket className="w-4 h-4 text-info" />
@@ -402,7 +401,7 @@ export default function HotspotProfilePage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground">{t('common.active')}</div>
+                <div className="text-xs font-medium text-muted-foreground">{t('common.active')}</div>
                 <div className="text-lg font-bold text-success">{profiles.filter(p => p.isActive).length}</div>
               </div>
               <Ticket className="w-4 h-4 text-success" />
@@ -411,7 +410,7 @@ export default function HotspotProfilePage() {
           <div className="bg-card p-2.5 rounded-lg border border-border">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[11px] font-medium text-muted-foreground">{t('hotspot.avgPrice')}</div>
+                <div className="text-xs font-medium text-muted-foreground">{t('hotspot.avgPrice')}</div>
                 <div className="text-sm font-bold text-primary">
                   {profiles.length > 0 ? formatCurrency(profiles.reduce((sum, p) => sum + p.sellingPrice, 0) / profiles.length) : 'Rp 0'}
                 </div>
@@ -432,36 +431,36 @@ export default function HotspotProfilePage() {
                   <div>
                     <div className="font-medium text-sm text-foreground">{profile.name}</div>
                     {profile.groupProfile && (
-                      <div className="text-[11px] text-muted-foreground">({profile.groupProfile})</div>
+                      <div className="text-xs text-muted-foreground">({profile.groupProfile})</div>
                     )}
                   </div>
-                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${profile.isActive ? 'bg-success/10 text-success' : 'bg-muted text-muted-foreground'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${profile.isActive ? 'bg-success/10 text-success' : 'bg-muted text-muted-foreground'}`}>
                     {profile.isActive ? t('common.active') : t('common.inactive')}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
                   <div>
-                    <div className="text-[11px] text-muted-foreground">{t('hotspot.speed')}</div>
+                    <div className="text-xs text-muted-foreground">{t('hotspot.speed')}</div>
                     <div className="font-mono text-xs">{profile.speed}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted-foreground">{t('hotspot.validity')}</div>
+                    <div className="text-xs text-muted-foreground">{t('hotspot.validity')}</div>
                     <div>{formatValidity(profile.validityValue, profile.validityUnit)}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted-foreground">Kuota</div>
+                    <div className="text-xs text-muted-foreground">Kuota</div>
                     <div>{formatQuota(profile.usageQuota)}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted-foreground">Durasi</div>
+                    <div className="text-xs text-muted-foreground">Durasi</div>
                     <div>{formatDuration(profile.usageDuration, profile.usageDurationUnit)}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted-foreground">{t('hotspot.costPrice')}</div>
+                    <div className="text-xs text-muted-foreground">{t('hotspot.costPrice')}</div>
                     <div>{formatCurrency(profile.costPrice)}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted-foreground">{t('hotspot.sellingPrice')}</div>
+                    <div className="text-xs text-muted-foreground">{t('hotspot.sellingPrice')}</div>
                     <div className="font-medium text-success">{formatCurrency(profile.sellingPrice)}</div>
                   </div>
                 </div>
@@ -487,15 +486,15 @@ export default function HotspotProfilePage() {
             <table className="ao-table w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.profile')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.speed')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.validity')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Kuota</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Durasi</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('hotspot.costPrice')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('hotspot.sellingPrice')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('hotspot.profile')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('hotspot.speed')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('hotspot.validity')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">Kuota</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">Durasi</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden sm:table-cell">{t('hotspot.costPrice')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('hotspot.sellingPrice')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground">{t('common.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -511,17 +510,17 @@ export default function HotspotProfilePage() {
                       <td className="px-3 py-2">
                         <span className="font-medium text-xs text-foreground">{profile.name}</span>
                         {profile.groupProfile && (
-                          <span className="ml-1 text-[11px] text-muted-foreground">({profile.groupProfile})</span>
+                          <span className="ml-1 text-xs text-muted-foreground">({profile.groupProfile})</span>
                         )}
                       </td>
-                      <td className="px-3 py-2 font-mono text-[11px] text-muted-foreground">{profile.speed}</td>
-                      <td className="px-3 py-2 text-[11px] text-muted-foreground">{formatValidity(profile.validityValue, profile.validityUnit)}</td>
-                      <td className="px-3 py-2 text-[11px] text-muted-foreground hidden md:table-cell">{formatQuota(profile.usageQuota)}</td>
-                      <td className="px-3 py-2 text-[11px] text-muted-foreground hidden md:table-cell">{formatDuration(profile.usageDuration, profile.usageDurationUnit)}</td>
-                      <td className="px-3 py-2 text-[11px] text-muted-foreground hidden sm:table-cell">{formatCurrency(profile.costPrice)}</td>
+                      <td className="px-3 py-2 font-mono text-xs text-muted-foreground">{profile.speed}</td>
+                      <td className="px-3 py-2 text-xs text-muted-foreground">{formatValidity(profile.validityValue, profile.validityUnit)}</td>
+                      <td className="px-3 py-2 text-xs text-muted-foreground hidden md:table-cell">{formatQuota(profile.usageQuota)}</td>
+                      <td className="px-3 py-2 text-xs text-muted-foreground hidden md:table-cell">{formatDuration(profile.usageDuration, profile.usageDurationUnit)}</td>
+                      <td className="px-3 py-2 text-xs text-muted-foreground hidden sm:table-cell">{formatCurrency(profile.costPrice)}</td>
                       <td className="px-3 py-2 text-xs font-medium text-success">{formatCurrency(profile.sellingPrice)}</td>
                       <td className="px-3 py-2">
-                        <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${profile.isActive
+                        <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${profile.isActive
                             ? 'bg-success/10 text-success'
                             : 'bg-muted text-muted-foreground'
                           }`}>
@@ -588,7 +587,7 @@ export default function HotspotProfilePage() {
                     </div>
                   </div>
                   <div className="bg-green-500/10 p-2 rounded-lg border border-green-500/30">
-                    <div className="text-[11px] text-muted-foreground">{t('hotspot.sellingPrice')}</div>
+                    <div className="text-xs text-muted-foreground">{t('hotspot.sellingPrice')}</div>
                     <div className="text-base font-bold text-green-500">{formatCurrency(sellingPrice)}</div>
                   </div>
                   <div>
@@ -622,7 +621,7 @@ export default function HotspotProfilePage() {
                     <div>
                       <div className="flex items-center justify-between mb-2 min-w-0">
                         <ModalLabel className="mb-0" required>Kecepatan</ModalLabel>
-                        <div className="flex rounded overflow-hidden border border-border text-[11px]">
+                        <div className="flex rounded overflow-hidden border border-border text-xs">
                           {(['Mbps', 'Kbps'] as const).map(u => (
                             <button key={u} type="button" onClick={() => setFormData({ ...formData, speedUnit: u })}
                               className={`px-3 py-1 transition-colors ${formData.speedUnit === u ? 'bg-primary text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}>
@@ -641,7 +640,7 @@ export default function HotspotProfilePage() {
                           <ModalInput type="number" min="1" value={formData.speedUpload} onChange={(e) => setFormData({ ...formData, speedUpload: e.target.value })} required />
                         </div>
                       </div>
-                      <div className="mt-1.5 px-2 py-1.5 bg-muted/30 rounded text-[11px] font-mono text-brand-500">
+                      <div className="mt-1.5 px-2 py-1.5 bg-muted/30 rounded text-xs font-mono text-brand-500">
                         Rate Limit: {buildHotspotSpeed()}
                       </div>
                     </div>
@@ -651,11 +650,11 @@ export default function HotspotProfilePage() {
                         className="w-full flex items-center gap-2 px-4 py-3 text-xs font-medium hover:bg-muted/50 transition-colors text-left">
                         {showBurst ? <ChevronDown className="h-3.5 w-3.5 text-brand-500" /> : <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />}
                         <span>Burst + Priority + Limit-at</span>
-                        <span className="text-[11px] font-normal text-muted-foreground ml-1">opsional</span>
+                        <span className="text-xs font-normal text-muted-foreground ml-1">opsional</span>
                       </button>
                       {showBurst && (
                         <div className="px-4 pb-4 space-y-3 border-t border-border bg-muted/20">
-                          <p className="text-[11px] text-muted-foreground pt-3">
+                          <p className="text-xs text-muted-foreground pt-3">
                             Burst memberi kecepatan lebih tinggi sementara. Aktif saat trafik rata-rata di bawah <strong>threshold</strong> selama <strong>burst time</strong> detik.
                           </p>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -672,24 +671,24 @@ export default function HotspotProfilePage() {
                             <div>
                               <ModalLabel>Threshold Download ({formData.speedUnit})</ModalLabel>
                               <ModalInput type="number" min="0" value={formData.burstThresholdDownload} onChange={(e) => setFormData({ ...formData, burstThresholdDownload: e.target.value })} placeholder={formData.speedDownload ? String(Math.round(parseInt(formData.speedDownload) * 0.8)) : '4'} />
-                              <p className="text-[11px] text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
+                              <p className="text-xs text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
                             </div>
                             <div>
                               <ModalLabel>Threshold Upload ({formData.speedUnit})</ModalLabel>
                               <ModalInput type="number" min="0" value={formData.burstThresholdUpload} onChange={(e) => setFormData({ ...formData, burstThresholdUpload: e.target.value })} placeholder={formData.speedUpload ? String(Math.round(parseInt(formData.speedUpload) * 0.8)) : '4'} />
-                              <p className="text-[11px] text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
+                              <p className="text-xs text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
                             </div>
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                               <ModalLabel>Burst Time (detik)</ModalLabel>
                               <ModalInput type="number" min="1" value={formData.burstTime} onChange={(e) => setFormData({ ...formData, burstTime: e.target.value })} />
-                              <p className="text-[11px] text-muted-foreground mt-0.5">Durasi pengukuran rata-rata (umumnya 8s)</p>
+                              <p className="text-xs text-muted-foreground mt-0.5">Durasi pengukuran rata-rata (umumnya 8s)</p>
                             </div>
                             <div>
                               <ModalLabel>Priority (1-8)</ModalLabel>
                               <ModalInput type="number" min="1" max="8" value={formData.priority} onChange={(e) => setFormData({ ...formData, priority: e.target.value })} />
-                              <p className="text-[11px] text-muted-foreground mt-0.5">1=tertinggi, 8=terendah (default 8)</p>
+                              <p className="text-xs text-muted-foreground mt-0.5">1=tertinggi, 8=terendah (default 8)</p>
                             </div>
                           </div>
                           <div>
@@ -697,22 +696,22 @@ export default function HotspotProfilePage() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                               <div>
                                 <ModalInput type="number" min="0" value={formData.limitAtDownload} onChange={(e) => setFormData({ ...formData, limitAtDownload: e.target.value })} placeholder="0" />
-                                <p className="text-[11px] text-muted-foreground mt-0.5">↓ Download minimum</p>
+                                <p className="text-xs text-muted-foreground mt-0.5">↓ Download minimum</p>
                               </div>
                               <div>
                                 <ModalInput type="number" min="0" value={formData.limitAtUpload} onChange={(e) => setFormData({ ...formData, limitAtUpload: e.target.value })} placeholder="0" />
-                                <p className="text-[11px] text-muted-foreground mt-0.5">↑ Upload minimum</p>
+                                <p className="text-xs text-muted-foreground mt-0.5">↑ Upload minimum</p>
                               </div>
                             </div>
-                            <p className="text-[11px] text-muted-foreground mt-1">Kecepatan minimum yang selalu dijamin meski jaringan penuh (kosong = tidak dijamin)</p>
+                            <p className="text-xs text-muted-foreground mt-1">Kecepatan minimum yang selalu dijamin meski jaringan penuh (kosong = tidak dijamin)</p>
                           </div>
                         </div>
                       )}
                     </div>
                   </div>
                   <div className="border border-brand-500/30 rounded-lg p-3 bg-brand-500/5">
-                    <div className="text-[11px] font-medium text-brand-500 mb-2">Pembatasan Penggunaan</div>
-                    <p className="text-[11px] text-muted-foreground mb-3">Masa aktif adalah waktu voucher berlaku sejak pertama kali digunakan. Kuota & Durasi adalah batasan penggunaan selama masa aktif tersebut.</p>
+                    <div className="text-xs font-medium text-brand-500 mb-2">Pembatasan Penggunaan</div>
+                    <p className="text-xs text-muted-foreground mb-3">Masa aktif adalah waktu voucher berlaku sejak pertama kali digunakan. Kuota & Durasi adalah batasan penggunaan selama masa aktif tersebut.</p>
                     <div className="space-y-3">
                       <div>
                         <ModalLabel>{t('hotspot.dataQuotaLabel')}</ModalLabel>
@@ -723,7 +722,7 @@ export default function HotspotProfilePage() {
                             <option value="GB" className="dark:bg-card">GB</option>
                           </ModalSelect>
                         </div>
-                        <p className="text-[11px] text-muted-foreground mt-1">Kosongkan untuk unlimited</p>
+                        <p className="text-xs text-muted-foreground mt-1">Kosongkan untuk unlimited</p>
                       </div>
                       <div>
                         <ModalLabel>{t('hotspot.usageDurationLabel')}</ModalLabel>
@@ -736,12 +735,12 @@ export default function HotspotProfilePage() {
                             <option value="MONTHS" className="dark:bg-card">Bulan</option>
                           </ModalSelect>
                         </div>
-                        <p className="text-[11px] text-muted-foreground mt-1">Total waktu penggunaan (kosongkan = unlimited)</p>
+                        <p className="text-xs text-muted-foreground mt-1">Total waktu penggunaan (kosongkan = unlimited)</p>
                       </div>
                     </div>
                   </div>
                   <div className="border border-border rounded-lg p-3 space-y-2 bg-primary/10">
-                    <div className="text-[11px] font-medium text-primary mb-2">Access Control</div>
+                    <div className="text-xs font-medium text-primary mb-2">Access Control</div>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={formData.agentAccess} onChange={(e) => setFormData({ ...formData, agentAccess: e.target.checked })} className="rounded border-border bg-background dark:bg-card accent-brand-500 dark:accent-brand-500" />
                       <span className="text-xs text-foreground">{t('hotspot.agentAccess')}</span>

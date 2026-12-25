@@ -229,12 +229,12 @@ function OTBForm({ lat, lng, olts, cables, onSubmit, loading }: { lat: number; l
             Kabel Feeder {feederRows.length > 0 && `(${feederRows.length} kabel)`}
           </p>
           <button type="button" onClick={addFeeder}
-            className="text-[11px] px-2 py-0.5 bg-green-600 hover:bg-green-700 text-white rounded transition-colors">
+            className="text-xs px-2 py-0.5 bg-green-600 hover:bg-green-700 text-white rounded transition-colors">
             + Tambah Kabel
           </button>
         </div>
         {feederRows.length === 0 ? (
-          <p className="text-[11px] text-green-500 dark:text-green-400">
+          <p className="text-xs text-green-500 dark:text-green-400">
             Klik &quot;+ Tambah Kabel&quot; untuk menambahkan kabel feeder ke OTB ini.
           </p>
         ) : (
@@ -244,7 +244,7 @@ function OTBForm({ lat, lng, olts, cables, onSubmit, loading }: { lat: number; l
               return (
                 <div key={idx} className="bg-card border border-border rounded-lg p-2 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-green-600 dark:text-green-400">
+                    <span className="text-xs font-semibold text-green-600 dark:text-green-400">
                       Feeder {idx + 1}
                     </span>
                     <button type="button" onClick={() => removeFeeder(idx)}
@@ -253,7 +253,7 @@ function OTBForm({ lat, lng, olts, cables, onSubmit, loading }: { lat: number; l
                     </button>
                   </div>
                   <select value={row.cableId} onChange={e => updateFeeder(idx, e.target.value)}
-                    className="w-full text-[11px] px-2 py-1.5 border border-border rounded bg-card text-foreground">
+                    className="w-full text-xs px-2 py-1.5 border border-border rounded bg-card text-foreground">
                     <option value="">- Pilih Kabel -</option>
                     {cables.map((c: CableOption) => (
                       <option key={c.id} value={c.id} disabled={usedCableIds.has(c.id) && c.id !== row.cableId}>
@@ -262,7 +262,7 @@ function OTBForm({ lat, lng, olts, cables, onSubmit, loading }: { lat: number; l
                     ))}
                   </select>
                   {detail?.cable && (
-                    <div className="bg-green-50 dark:bg-green-900/30 rounded px-2 py-1 text-[11px] text-green-700 dark:text-green-300 flex items-center justify-between">
+                    <div className="bg-green-50 dark:bg-green-900/30 rounded px-2 py-1 text-xs text-green-700 dark:text-green-300 flex items-center justify-between">
                       <span>{detail.cable.totalCores} core</span>
                       <span className="font-semibold">Port {detail.portFrom} - {detail.portTo}</span>
                     </div>
@@ -340,9 +340,9 @@ function JCForm({ lat, lng, otbs: _otbs, cables: _cables, odcsList: _odcsList, j
 
       {/* Info box: connections are done via map draw-line mode */}
       <div className="rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
-        <p className="text-[11px] text-amber-700 dark:text-amber-300 font-medium mb-1">Koneksi via Draw Line</p>
-        <p className="text-[11px] text-amber-600 dark:text-amber-400">
-          Setelah node dibuat, gunakan tombol <strong>🔗 Hubungkan</strong> di peta untuk menghubungkan node ini ke OTB/JC lain. 
+        <p className="text-xs text-amber-700 dark:text-amber-300 font-medium mb-1">Koneksi via Draw Line</p>
+        <p className="text-xs text-amber-600 dark:text-amber-400">
+          Setelah node dibuat, gunakan tombol <strong>Hubungkan</strong> di peta untuk menghubungkan node ini ke OTB/JC lain. 
           Kabel dan core akan otomatis dialokasikan.
         </p>
       </div>
@@ -603,8 +603,8 @@ function OTBSetupPanel({ otbId, jcs, onDone }: {
           {feederGroups.map((group, gIdx) => (
             <div key={gIdx} className="border border-border rounded-lg overflow-hidden">
               <div className="bg-green-50 dark:bg-green-900/20 px-3 py-2 border-b border-border">
-                <p className="text-[11px] font-semibold text-green-700 dark:text-green-300">{group.cableName}</p>
-                <p className="text-[11px] text-green-500 dark:text-green-400">Port {group.portFrom} - {group.portTo} · {group.tubes.length} tabung</p>
+                <p className="text-xs font-semibold text-green-700 dark:text-green-300">{group.cableName}</p>
+                <p className="text-xs text-green-500 dark:text-green-400">Port {group.portFrom} - {group.portTo} · {group.tubes.length} tabung</p>
               </div>
               <div className="p-2 space-y-1.5">
                 {group.tubes.map((tube: TubeOption) => {
@@ -617,19 +617,19 @@ function OTBSetupPanel({ otbId, jcs, onDone }: {
                       <div className="flex items-center gap-2 mb-1.5">
                         <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: getTubeColor(tube.tubeNumber) }} />
                         <span className="text-xs font-semibold text-foreground">T{tube.tubeNumber} · {tube.colorCode}</span>
-                        <span className="text-[11px] text-gray-400 ml-auto">{tube.cores?.length ?? 0}C</span>
+                        <span className="text-xs text-gray-400 ml-auto">{tube.cores?.length ?? 0}C</span>
                       </div>
                       {alreadySet ? (
                         <div className="flex items-center gap-2">
                           <span className="flex-1 text-xs text-green-600 dark:text-green-400 truncate">✓ → {jcName}</span>
-                          <button onClick={() => setExisting(prev => prev.filter(s => s.fromPort !== tube.tubeNumber))} className="text-[11px] text-red-400 hover:text-red-600">Ubah</button>
+                          <button onClick={() => setExisting(prev => prev.filter(s => s.fromPort !== tube.tubeNumber))} className="text-xs text-red-400 hover:text-red-600">Ubah</button>
                         </div>
                       ) : (
                         <div className="flex gap-1.5">
                           <select
                             value={pendingJC[tubeKey] ?? ''}
                             onChange={e => setPendingJC(prev => ({ ...prev, [tubeKey]: e.target.value }))}
-                            className="flex-1 text-[11px] px-1.5 py-1 border border-border rounded bg-card text-foreground"
+                            className="flex-1 text-xs px-1.5 py-1 border border-border rounded bg-card text-foreground"
                           >
                             <option value="">- Pilih JC -</option>
                             {jcs.map(j => <option key={j.id} value={j.id}>{j.name}</option>)}
@@ -637,7 +637,7 @@ function OTBSetupPanel({ otbId, jcs, onDone }: {
                           <button
                             onClick={() => doAssign(tube.tubeNumber, tubeKey)}
                             disabled={isSaving || !pendingJC[tubeKey]}
-                            className="px-2 py-1 text-[11px] bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded transition-colors"
+                            className="px-2 py-1 text-xs bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded transition-colors"
                           >{isSaving ? '...' : 'Set'}</button>
                         </div>
                       )}
@@ -748,7 +748,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
       } else {
         showSuccess('Node berhasil ditambahkan', 'Berhasil!');
         if (selectedType === 'JOINT_CLOSURE') {
-          showInfo('Gunakan 🔗 Hubungkan di peta untuk menghubungkan ke device lain', 'Tips');
+          showInfo('Gunakan Hubungkan di peta untuk menghubungkan ke device lain', 'Tips');
         }
         onClose();
       }
@@ -801,7 +801,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
             Koordinat: <span className="font-mono text-foreground">{lat.toFixed(6)}, {lng.toFixed(6)}</span>
           </span>
         </div>
-        <p className="text-[11px] text-muted-foreground/70 mt-0.5 ml-5">Seret pin di peta untuk menyesuaikan posisi</p>
+        <p className="text-xs text-muted-foreground/70 mt-0.5 ml-5">Seret pin di peta untuk menyesuaikan posisi</p>
       </div>
 
       {/* Content */}
@@ -814,7 +814,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
                 <button key={nt.type} onClick={() => { setSelectedType(nt.type); setStep('form'); onTypeChange?.(nt.type); }}
                   className={`w-full text-left p-3 border-2 rounded-lg transition group ${nt.color}`}>
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${nt.iconBg} group-hover:scale-105 transition-transform`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${nt.iconBg} transition-transform`}>
                       <NodeTypeIcon type={nt.type} className={`w-5 h-5 ${nt.iconColor}`} />
                     </div>
                     <div className="flex-1 min-w-0">

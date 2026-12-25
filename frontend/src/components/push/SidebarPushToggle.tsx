@@ -47,7 +47,7 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
   if (unsupported) {
     return (
       <div className="px-2 mb-2">
-        <p className="flex items-center gap-3 px-3 py-2.5 text-[13px] font-medium text-muted-foreground">
+        <p className="flex items-center gap-3 px-3 py-2.5 text-table font-medium text-muted-foreground">
           <span className="h-8 w-8 rounded-lg flex-shrink-0 flex items-center justify-center ao-tone-slate ao-tone-icon">
             <BellOff className="w-4 h-4" />
           </span>
@@ -73,7 +73,7 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
             : 'Klik untuk aktifkan notifikasi push'
         }
         className={cn(
-          'ao-focus w-full flex items-center gap-3 px-2 py-1.5 min-h-11 text-[13px] font-medium rounded-xl transition-colors duration-150 border',
+          'ao-focus w-full flex items-center gap-3 px-2 py-1.5 min-h-11 text-table font-medium rounded-xl transition-colors duration-150 border',
           on
             ? 'text-foreground bg-primary/[0.07] border-primary/20'
             : denied
@@ -120,7 +120,7 @@ export function PushToggleRow({ on, denied, reason, loading, error, onToggle }: 
         </p>
       )}
       {error && (
-        <p className="mt-1 px-3 text-[11px] text-red-600 dark:text-red-400 leading-relaxed" role="alert">
+        <p className="mt-1 px-3 text-xs text-red-600 dark:text-red-400 leading-relaxed" role="alert">
           {error}
         </p>
       )}

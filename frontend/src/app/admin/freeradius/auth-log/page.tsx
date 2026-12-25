@@ -71,8 +71,7 @@ export default function RadiusAuthLogPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><ShieldCheck className="h-5 w-5" /></span>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
               {t('dashboard.radiusAuthLog') || 'Log Autentikasi RADIUS'}
             </h1>
           </div>
@@ -142,7 +141,7 @@ export default function RadiusAuthLogPage() {
           </div>
           <button
             onClick={handleSearch}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:brightness-110 text-white transition-colors"
+            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:bg-[var(--primary-hover)] text-white transition-colors"
           >
             Cari
           </button>
@@ -163,7 +162,7 @@ export default function RadiusAuthLogPage() {
       <div className="bg-card rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="ao-table w-full text-xs">
-            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground uppercase tracking-wide">
+            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground">
               <tr>
                 <th className="px-3 py-2 text-left font-medium">Waktu</th>
                 <th className="px-3 py-2 text-left font-medium">Username</th>
@@ -195,7 +194,7 @@ export default function RadiusAuthLogPage() {
                         {entry.username}
                       </td>
                       <td className="px-3 py-2 whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium ${
+                        <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium ${
                           isAccepted
                             ? 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400'
                             : 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-400'

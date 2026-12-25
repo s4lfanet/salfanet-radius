@@ -70,14 +70,14 @@ function TwoFactorForm() {
   };
 
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-muted to-slate-900 relative overflow-hidden flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-background relative overflow-hidden flex items-center justify-center p-4">
       <div className="w-full max-w-sm relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-primary rounded-2xl mb-5 border border-border">
             <Smartphone className="w-10 h-10 text-foreground" />
           </div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             {companyName}
           </h1>
           <p className="text-sm text-primary dark:text-brand-500 mt-2 font-mono">
@@ -129,7 +129,7 @@ function TwoFactorForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full ao-gradient-primary text-white hover:brightness-110 font-bold py-3.5 rounded-xl transition duration-300 shadow-md dark:text-white dark: dark:hover: disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full ao-gradient-primary text-white hover:bg-[var(--primary-hover)] font-bold py-3.5 rounded-xl transition duration-300 shadow-md dark:text-white dark: dark:hover: disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><Loader2 className="w-5 h-5 animate-spin" /> Verifying…</>

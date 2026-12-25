@@ -201,8 +201,8 @@ export default function KeuanganPage() {
     const h = groupHeading(installerSummary, { installerId: tx.pppoeUser?.installer?.id ?? null, notCustomer: !tx.pppoeUser });
     return (
       <div className="flex items-baseline justify-between gap-2">
-        <span className={`text-[11px] font-semibold ${tx.pppoeUser?.installer ? "text-foreground" : "text-muted-foreground"}`}>{h.name}</span>
-        <span className="text-[11px] text-muted-foreground tabular-nums">{h.detail}</span>
+        <span className={`text-xs font-semibold ${tx.pppoeUser?.installer ? "text-foreground" : "text-muted-foreground"}`}>{h.name}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">{h.detail}</span>
       </div>
     );
   };
@@ -537,7 +537,7 @@ export default function KeuanganPage() {
       <div className="space-y-6" aria-busy="true">
         <div className="space-y-2"><Skeleton className="h-7 w-52" /><Skeleton className="h-4 w-40" /></div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
+          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[124px] rounded-2xl" />)}
         </div>
         <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
@@ -582,7 +582,7 @@ export default function KeuanganPage() {
       <div className="ao-card min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold text-foreground">{t('keuangan.transactions')}</h2>
+            <h2 className="text-base font-semibold text-foreground">{t('keuangan.transactions')}</h2>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <ActionButton size="sm" variant="success" icon={<Download />} onClick={() => handleExport("excel")} disabled={!startDate || !endDate} title={!startDate || !endDate ? 'Isi tanggal mulai dan akhir untuk ekspor' : undefined}>Excel</ActionButton>
@@ -647,7 +647,7 @@ export default function KeuanganPage() {
                 onChange={toggleSelectAll}
                 className="w-3.5 h-3.5 accent-primary cursor-pointer"
               />
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {selectedIds.size > 0 ? `${selectedIds.size} dipilih` : 'Pilih semua'}
               </span>
             </label>
@@ -655,14 +655,14 @@ export default function KeuanganPage() {
               <>
                 <button
                   onClick={handleBulkDelete}
-                  className="px-2.5 py-1 text-[11px] bg-destructive text-destructive-foreground rounded hover:bg-destructive/90 flex items-center gap-1"
+                  className="px-2.5 py-1 text-xs bg-destructive text-destructive-foreground rounded hover:bg-destructive/90 flex items-center gap-1"
                 >
                   <Trash2 className="w-3 h-3" />
                   Hapus Dipilih ({selectedIds.size})
                 </button>
                 <button
                   onClick={clearSelection}
-                  className="px-2.5 py-1 text-[11px] bg-muted text-muted-foreground rounded hover:bg-muted/80"
+                  className="px-2.5 py-1 text-xs bg-muted text-muted-foreground rounded hover:bg-muted/80"
                 >
                   Batal
                 </button>
@@ -670,7 +670,7 @@ export default function KeuanganPage() {
             )}
             <button
               onClick={handleDeleteByFilter}
-              className="ml-auto px-2.5 py-1 text-[11px] border border-destructive/50 text-destructive rounded hover:bg-destructive/10 flex items-center gap-1"
+              className="ml-auto px-2.5 py-1 text-xs border border-destructive/50 text-destructive rounded hover:bg-destructive/10 flex items-center gap-1"
             >
               <Trash2 className="w-3 h-3" />
               Hapus Sesuai Filter ({total})
@@ -700,8 +700,8 @@ export default function KeuanganPage() {
                     />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-foreground truncate">{tx.description}</p>
-                      {tx.notes && <p className="text-[11px] text-muted-foreground truncate">{tx.notes}</p>}
-                      {!groupByInstaller && <p className="text-[11px] text-muted-foreground truncate">Instalatur: {installerOf(tx)}</p>}
+                      {tx.notes && <p className="text-xs text-muted-foreground truncate">{tx.notes}</p>}
+                      {!groupByInstaller && <p className="text-xs text-muted-foreground truncate">Instalatur: {installerOf(tx)}</p>}
                     </div>
                   </label>
                   <div className="flex items-center gap-0.5 flex-shrink-0">
@@ -715,11 +715,11 @@ export default function KeuanganPage() {
                 </div>
                 <div className="flex items-center justify-between gap-2 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Badge className={`text-[11px] px-1.5 py-0 ${tx.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
+                    <Badge className={`text-xs px-1.5 py-0 ${tx.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
                       {tx.type}
                     </Badge>
-                    <Badge variant="outline" className="text-[11px] px-1.5 py-0">{tx.category.name}</Badge>
-                    <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+                    <Badge variant="outline" className="text-xs px-1.5 py-0">{tx.category.name}</Badge>
+                    <span className="text-xs text-muted-foreground flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {formatDate(tx.date)}
                     </span>
@@ -738,15 +738,15 @@ export default function KeuanganPage() {
         <div className="overflow-x-auto hidden sm:block">
           <Table>
             <TableHeader>
-              <TableRow className="text-[11px]">
-                <TableHead className="text-[11px] py-2 w-8"></TableHead>
-                <TableHead className="text-[11px] py-2">{t('keuangan.date')}</TableHead>
-                <TableHead className="text-[11px] py-2">{t('keuangan.description')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden sm:table-cell">{t('keuangan.category')}</TableHead>
-                {!groupByInstaller && <TableHead className="text-[11px] py-2 hidden lg:table-cell">Instalatur</TableHead>}
-                <TableHead className="text-[11px] py-2">{t('common.type')}</TableHead>
-                <TableHead className="text-[11px] py-2 text-right">{t('keuangan.amount')}</TableHead>
-                <TableHead className="text-[11px] py-2 text-right"></TableHead>
+              <TableRow className="text-xs">
+                <TableHead className="text-xs py-2 w-8"></TableHead>
+                <TableHead className="text-xs py-2">{t('keuangan.date')}</TableHead>
+                <TableHead className="text-xs py-2">{t('keuangan.description')}</TableHead>
+                <TableHead className="text-xs py-2 hidden sm:table-cell">{t('keuangan.category')}</TableHead>
+                {!groupByInstaller && <TableHead className="text-xs py-2 hidden lg:table-cell">Instalatur</TableHead>}
+                <TableHead className="text-xs py-2">{t('common.type')}</TableHead>
+                <TableHead className="text-xs py-2 text-right">{t('keuangan.amount')}</TableHead>
+                <TableHead className="text-xs py-2 text-right"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -774,7 +774,7 @@ export default function KeuanganPage() {
                         className="w-3.5 h-3.5 accent-primary cursor-pointer"
                       />
                     </TableCell>
-                    <TableCell className="py-2 text-[11px]">
+                    <TableCell className="py-2 text-xs">
                       <div className="flex items-center gap-1 text-muted-foreground">
                         <Calendar className="w-3 h-3" />
                         {formatDate(t.date)}
@@ -782,18 +782,18 @@ export default function KeuanganPage() {
                     </TableCell>
                     <TableCell className="py-2">
                       <div className="font-medium text-xs truncate max-w-[150px]">{t.description}</div>
-                      {t.notes && <div className="text-[11px] text-muted-foreground truncate">{t.notes}</div>}
+                      {t.notes && <div className="text-xs text-muted-foreground truncate">{t.notes}</div>}
                     </TableCell>
                     <TableCell className="py-2 hidden sm:table-cell">
-                      <Badge variant="outline" className="text-[11px] px-1.5 py-0">{t.category.name}</Badge>
+                      <Badge variant="outline" className="text-xs px-1.5 py-0">{t.category.name}</Badge>
                     </TableCell>
                     {!groupByInstaller && (
-                      <TableCell className="py-2 hidden lg:table-cell text-[11px] text-muted-foreground">
+                      <TableCell className="py-2 hidden lg:table-cell text-xs text-muted-foreground">
                         {installerOf(t)}
                       </TableCell>
                     )}
                     <TableCell className="py-2">
-                      <Badge className={`text-[11px] px-1.5 py-0 ${t.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
+                      <Badge className={`text-xs px-1.5 py-0 ${t.type === "INCOME" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
                         {t.type}
                       </Badge>
                     </TableCell>
@@ -823,12 +823,12 @@ export default function KeuanganPage() {
         {loadingMore && (
           <div className="flex justify-center items-center py-3">
             <Loader2 className="w-4 h-4 animate-spin text-primary" />
-            <span className="ml-2 text-[11px] text-muted-foreground">{t('common.loading')}</span>
+            <span className="ml-2 text-xs text-muted-foreground">{t('common.loading')}</span>
           </div>
         )}
 
         {!loading && !loadingMore && !hasMore && transactions.length > 0 && (
-          <div className="text-center py-3 text-[11px] text-muted-foreground">
+          <div className="text-center py-3 text-xs text-muted-foreground">
             {t('table.showing')} {transactions.length} {t('table.of')} {total}
           </div>
         )}

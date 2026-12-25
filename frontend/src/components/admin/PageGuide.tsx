@@ -20,7 +20,7 @@ export function GuideBody({ guide, onNavigate }: { guide: Guide; onNavigate?: ()
             <li key={i} className="flex gap-3 text-sm leading-relaxed text-foreground">
               <span
                 aria-hidden
-                className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-semibold text-primary tabular-nums"
+                className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary tabular-nums"
               >
                 {i + 1}
               </span>
@@ -97,7 +97,7 @@ export function PageGuideButton() {
         >
           <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-primary">Panduan</p>
+              <p className="text-xs font-medium text-primary">Panduan</p>
               <DialogPrimitive.Title className="text-base font-semibold text-foreground">
                 {guide ? guide.title : 'Halaman ini'}
               </DialogPrimitive.Title>
@@ -124,7 +124,7 @@ export function PageGuideButton() {
             <Link
               href="/admin/panduan"
               onClick={close}
-              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Urutan setup &amp; semua panduan
             </Link>

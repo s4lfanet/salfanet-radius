@@ -17,7 +17,7 @@ interface AttendanceState {
 interface Fix { lat: number; lng: number; accuracy: number }
 
 const btn = 'inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed';
-const btnPrimary = cn(btn, 'ao-gradient-primary text-white shadow-sm hover:brightness-110');
+const btnPrimary = cn(btn, 'ao-gradient-primary text-white shadow-sm hover:bg-[var(--primary-hover)]');
 const btnSecondary = cn(btn, 'border border-border bg-card text-foreground hover:border-primary/40');
 
 function distanceMeters(a: number, b: number, c: number, d: number) {

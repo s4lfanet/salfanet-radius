@@ -202,8 +202,8 @@ function DaftarPageInner() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Personal Info Section */}
             <div className="space-y-4">
-              <p className="text-[11px] font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+              <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
+                <span className="w-8 h-[1px] bg-border"></span>
                 Informasi Pribadi
               </p>
 
@@ -237,7 +237,7 @@ function DaftarPageInner() {
                   className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none"
                   required
                 />
-                <p className="text-[11px] text-muted-foreground/60 mt-1">Untuk komunikasi</p>
+                <p className="text-xs text-muted-foreground/60 mt-1">Untuk komunikasi</p>
               </div>
 
               {/* Email */}
@@ -288,7 +288,7 @@ function DaftarPageInner() {
                       <option key={area.id} value={area.id} className="bg-card">{area.name}</option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-muted-foreground/60 mt-1">Pilih area jika tersedia untuk mempercepat proses</p>
+                  <p className="text-xs text-muted-foreground/60 mt-1">Pilih area jika tersedia untuk mempercepat proses</p>
                 </div>
               )}
 
@@ -362,13 +362,13 @@ function DaftarPageInner() {
                         <CheckCircle className="w-3.5 h-3.5" />
                         Lokasi GPS Tersimpan
                       </p>
-                      <p className="text-[11px] text-brand-500 mt-1 font-mono">
+                      <p className="text-xs text-brand-500 mt-1 font-mono">
                         Lat: {formData.latitude.toFixed(6)}, Lng: {formData.longitude.toFixed(6)}
                       </p>
                     </div>
                   )}
                 </div>
-                <p className="text-[11px] text-muted-foreground/60 mt-1.5">
+                <p className="text-xs text-muted-foreground/60 mt-1.5">
                   Pilih "Otomatis" untuk GPS real-time atau "Manual" untuk pilih di peta
                 </p>
               </div>
@@ -376,8 +376,8 @@ function DaftarPageInner() {
 
             {/* Package Selection Section */}
             <div className="space-y-4">
-              <p className="text-[11px] font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+              <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
+                <span className="w-8 h-[1px] bg-border"></span>
                 Pilih Paket
               </p>
 
@@ -411,7 +411,7 @@ function DaftarPageInner() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground/70">Harga:</span>
-                      <span className="font-bold text-green-500 text-base">{formatCurrency(selectedProfile.displayPrice ?? selectedProfile.price)}/bln{selectedProfile.ppnRate ? <span className="ml-1 text-[11px] font-normal text-muted-foreground">(termasuk PPN {selectedProfile.ppnRate}%)</span> : null}</span>
+                      <span className="font-bold text-green-500 text-base">{formatCurrency(selectedProfile.displayPrice ?? selectedProfile.price)}/bln{selectedProfile.ppnRate ? <span className="ml-1 text-xs font-normal text-muted-foreground">(termasuk PPN {selectedProfile.ppnRate}%)</span> : null}</span>
                     </div>
                     {selectedProfile.description && (
                       <p className="pt-2 border-t border-border text-muted-foreground/80 text-xs">{selectedProfile.description}</p>
@@ -423,8 +423,8 @@ function DaftarPageInner() {
 
             {/* ID Card Section */}
             <div className="space-y-4">
-              <p className="text-[11px] font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+              <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
+                <span className="w-8 h-[1px] bg-border"></span>
                 Dokumen Identitas (Wajib)
               </p>
 
@@ -441,7 +441,7 @@ function DaftarPageInner() {
                   onChange={(e) => setFormData({ ...formData, idCardNumber: e.target.value.replace(/\D/g, '').slice(0, 16) })}
                   maxLength={16}
                   required
-                  className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono tracking-widest"
+                  className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono"
                 />
               </div>
 
@@ -513,7 +513,7 @@ function DaftarPageInner() {
                 className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono"
               />
               {formData.referralCode && (
-                <p className="text-[11px] text-green-500 mt-1 flex items-center gap-1">
+                <p className="text-xs text-green-500 mt-1 flex items-center gap-1">
                   <CheckCircle className="w-3 h-3" /> Bonus saldo akan diberikan setelah aktivasi!
                 </p>
               )}
@@ -532,7 +532,7 @@ function DaftarPageInner() {
               )}
             </button>
 
-            <p className="text-[11px] text-center text-muted-foreground/60">
+            <p className="text-xs text-center text-muted-foreground/60">
               Dengan mendaftar, Anda menyetujui syarat dan ketentuan layanan
             </p>
           </form>

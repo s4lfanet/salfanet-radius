@@ -60,7 +60,7 @@ const CyberInput = React.forwardRef<HTMLInputElement, CyberInputProps>(
             onBlur={() => setIsFocused(false)}
             className={cn(
               // Base styles
-              'w-full h-11 sm:h-10 px-3.5 rounded-[10px] text-sm text-foreground',
+              'w-full h-11 sm:h-10 px-3.5 rounded-lg text-sm text-foreground',
               'placeholder:text-muted-foreground/70',
               'border outline-none',
               'transition-[border-color,box-shadow] duration-150',
@@ -132,7 +132,7 @@ const CyberTextarea = React.forwardRef<HTMLTextAreaElement, CyberTextareaProps>(
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           className={cn(
-            'w-full min-h-[100px] px-3.5 py-2.5 rounded-[10px] text-sm text-foreground',
+            'w-full min-h-[100px] px-3.5 py-2.5 rounded-lg text-sm text-foreground',
             'placeholder:text-muted-foreground/70',
             'border border-border outline-none',
             'bg-card hover:border-primary/40 focus:border-primary focus:ring-4 focus:ring-primary/15',
@@ -188,7 +188,7 @@ const CyberSelect = React.forwardRef<HTMLSelectElement, CyberSelectProps>(
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           className={cn(
-            'w-full h-11 sm:h-10 pl-3.5 pr-9 rounded-[10px] text-sm text-foreground',
+            'w-full h-11 sm:h-10 pl-3.5 pr-9 rounded-lg text-sm text-foreground',
             'border border-border outline-none',
             'bg-card hover:border-primary/40 focus:border-primary focus:ring-4 focus:ring-primary/15',
             'transition-[border-color,box-shadow] duration-150',

@@ -168,7 +168,7 @@ export function RosterTab() {
                     return (
                       <td key={d} className="px-1 py-1.5 text-center">
                         {s ? (
-                          <span title={`${s.name} (${s.startTime}-${s.endTime})`} className={`inline-block max-w-[3.5rem] truncate rounded px-1.5 py-0.5 text-[11px] font-medium ${s.isOnCall ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400' : 'bg-primary/10 text-primary'}`}>
+                          <span title={`${s.name} (${s.startTime}-${s.endTime})`} className={`inline-block max-w-[3.5rem] truncate rounded px-1.5 py-0.5 text-xs font-medium ${s.isOnCall ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400' : 'bg-primary/10 text-primary'}`}>
                             {s.name}
                           </span>
                         ) : (

@@ -283,7 +283,7 @@ export default function UserDetailModal({
   const textareaCls = inputCls;
   const labelCls = "block text-xs font-medium mb-1.5 text-muted-foreground";
   const labelCls2 = "block text-xs font-medium mb-2 text-muted-foreground";
-  const hintCls = "text-[11px] text-muted-foreground/80 mt-1.5 leading-snug";
+  const hintCls = "text-xs text-muted-foreground/80 mt-1.5 leading-snug";
   const sectionCls = "grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-8 py-6 border-b border-border last:border-b-0";
   const sectionHeadCls = "md:sticky md:top-0 md:self-start";
   const sectionTitleCls = "text-sm font-semibold text-foreground";
@@ -304,7 +304,7 @@ export default function UserDetailModal({
   const connLabel = user.connectionType === 'STATIC_IP' ? 'Static IP' : user.connectionType === 'HOTSPOT' ? 'Hotspot' : 'PPPoE';
 
   return createPortal(
-    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
+    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
       <div
         className="bg-card rounded-t-2xl sm:rounded-2xl shadow-lg w-full max-w-4xl h-[94vh] sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col border border-border animate-in fade-in-0 slide-in-from-bottom-6 sm:zoom-in-95 duration-250"
         onClick={(e) => e.stopPropagation()}
@@ -318,7 +318,7 @@ export default function UserDetailModal({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-base sm:text-lg font-semibold text-foreground truncate leading-tight">{user.name}</h2>
-                <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border ${st.cls}`}>
+                <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium border ${st.cls}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
                   {st.label}
                 </span>
@@ -355,7 +355,7 @@ export default function UserDetailModal({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative shrink-0 px-3 py-2.5 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors -mb-px ${activeTab === tab.id
+                className={`relative shrink-0 px-3 py-2.5 text-xs sm:text-table font-medium whitespace-nowrap transition-colors -mb-px ${activeTab === tab.id
  ? 'text-brand-600 dark:text-brand-400'
  : 'text-muted-foreground hover:text-foreground'
  }`}
@@ -414,7 +414,7 @@ export default function UserDetailModal({
                       <option value="HOTSPOT">Hotspot</option>
                     </select>
                     {(formData.connectionType !== 'PPPOE') && (
-                      <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1.5">Mengubah tipe koneksi akan sync ulang konfigurasi MikroTik (hapus entry lama, buat entry baru).</p>
+                      <p className="text-xs text-amber-600 dark:text-amber-400 mt-1.5">Mengubah tipe koneksi akan sync ulang konfigurasi MikroTik (hapus entry lama, buat entry baru).</p>
                     )}
                   </div>
                   <div>
@@ -558,10 +558,10 @@ export default function UserDetailModal({
                           loading="lazy"
                         />
                         <div className="flex items-center justify-between px-3 py-2 bg-muted/40 border-t border-border">
-                          <span className="text-[11px] font-mono text-muted-foreground">
+                          <span className="text-xs font-mono text-muted-foreground">
                             {Number(formData.latitude).toFixed(6)}, {Number(formData.longitude).toFixed(6)}
                           </span>
-                          <a href={`https://www.google.com/maps?q=${formData.latitude},${formData.longitude}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-600 dark:text-brand-400 hover:underline">
+                          <a href={`https://www.google.com/maps?q=${formData.latitude},${formData.longitude}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">
                             <MapPin className="h-3 w-3" />
                             Buka di Google Maps
                           </a>
@@ -817,7 +817,7 @@ export default function UserDetailModal({
                     />
                     <div className="min-w-0">
                       <span className="text-sm font-medium text-amber-700 dark:text-amber-400">Sinkronkan PPPoE secret ke MikroTik</span>
-                      <p className="text-[11px] text-amber-700/80 dark:text-amber-400/70 mt-1 leading-snug">
+                      <p className="text-xs text-amber-700/80 dark:text-amber-400/70 mt-1 leading-snug">
                         Centang jika secret belum ada di router (local-auth) atau perlu diperbarui. Sistem akan membuat/memperbarui PPP secret sesuai username, password, dan paket yang dipilih.
                       </p>
                     </div>
@@ -844,12 +844,12 @@ export default function UserDetailModal({
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             {session.isOnline ? (
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full shrink-0">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                 {t('userModal.online')}
                               </span>
                             ) : (
-                              <span className="text-[11px] font-medium text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded-full shrink-0">
+                              <span className="text-xs font-medium text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded-md shrink-0">
                                 {t('userModal.offline')}
                               </span>
                             )}
@@ -860,7 +860,7 @@ export default function UserDetailModal({
                             {session.stopTime && (<span className="text-muted-foreground"> – {formatWIB(session.stopTime, 'HH:mm')}</span>)}
                           </p>
                           {session.macAddress && session.macAddress !== '-' && (
-                            <p className="text-[11px] text-muted-foreground mt-1 font-mono truncate">{session.macAddress}</p>
+                            <p className="text-xs text-muted-foreground mt-1 font-mono truncate">{session.macAddress}</p>
                           )}
                         </div>
                         <div className="text-right text-xs text-muted-foreground shrink-0 tabular-nums leading-relaxed">
@@ -870,7 +870,7 @@ export default function UserDetailModal({
                         </div>
                       </div>
                       {session.terminateCause && !session.isOnline && (
-                        <div className="text-[11px] text-muted-foreground mt-2.5 pt-2 border-t border-border/60">
+                        <div className="text-xs text-muted-foreground mt-2.5 pt-2 border-t border-border/60">
                           Putus: {session.terminateCause}
                         </div>
                       )}
@@ -902,12 +902,12 @@ export default function UserDetailModal({
                         )}
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-foreground truncate">{log.reply}</p>
-                          <p className="text-[11px] text-muted-foreground truncate tabular-nums">
+                          <p className="text-xs text-muted-foreground truncate tabular-nums">
                             {formatLocalDate(log.authdate, 'dd MMM yyyy HH:mm:ss')}
                           </p>
                         </div>
                       </div>
-                      <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border shrink-0 ${log.success
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-md border shrink-0 ${log.success
                         ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                         : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'}`}>
                         {log.success ? t('userModal.success') : t('userModal.rejected')}
@@ -946,7 +946,7 @@ export default function UserDetailModal({
                             Jatuh tempo {formatWIB(invoice.dueDate, 'dd MMM yyyy')}
                           </p>
                           {invoice.paidAt && (
-                            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">
+                            <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">
                               Dibayar {formatWIB(invoice.paidAt, 'dd MMM yyyy')}
                             </p>
                           )}
@@ -955,7 +955,7 @@ export default function UserDetailModal({
                           <p className="text-sm sm:text-base font-semibold text-foreground tabular-nums">
                             {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(invoice.amount)}
                           </p>
-                          <span className={`inline-block text-[11px] font-medium px-2 py-0.5 rounded-full border mt-1.5 ${is.cls}`}>{is.label}</span>
+                          <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded-md border mt-1.5 ${is.cls}`}>{is.label}</span>
                         </div>
                       </div>
                     );
@@ -998,7 +998,7 @@ export default function UserDetailModal({
                       loading="lazy"
                     />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-lg">
-                      <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-full">
+                      <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-md">
                         <ZoomIn className="w-3.5 h-3.5" /> Perbesar
                       </div>
                     </div>
@@ -1016,7 +1016,7 @@ export default function UserDetailModal({
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-foreground flex items-center gap-1.5"><Wrench className="w-4 h-4 text-brand-500 shrink-0" />Foto Instalasi</p>
                   {formData.installationPhotos.length > 0 && (
-                    <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
+                    <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-md">
                       {formData.installationPhotos.length} foto
                     </span>
                   )}
@@ -1038,11 +1038,11 @@ export default function UserDetailModal({
                           loading="lazy"
                         />
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-lg">
-                          <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-full">
+                          <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-md">
                             <ZoomIn className="w-3.5 h-3.5" /> Perbesar
                           </div>
                         </div>
-                        <div className="absolute bottom-1 left-1 text-[11px] bg-black/60 text-white px-1.5 py-0.5 rounded">
+                        <div className="absolute bottom-1 left-1 text-xs bg-black/60 text-white px-1.5 py-0.5 rounded">
                           Foto {index + 1}
                         </div>
                       </div>
@@ -1056,7 +1056,7 @@ export default function UserDetailModal({
                 )}
               </div>
 
-              <p className="text-[11px] text-muted-foreground text-center">
+              <p className="text-xs text-muted-foreground text-center">
                 Untuk menambah / menghapus foto, buka tab Info Pengguna
               </p>
             </div>
@@ -1065,7 +1065,7 @@ export default function UserDetailModal({
           {/* Lightbox */}
           {lightboxUrl && (
             <div
-              className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4"
+              className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4"
               onClick={() => setLightboxUrl(null)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1090,7 +1090,7 @@ export default function UserDetailModal({
         {/* Footer — only for the editable info tab */}
         {activeTab === 'info' && (
           <div className="px-4 sm:px-6 py-3 border-t border-border bg-card flex items-center justify-between gap-3 shrink-0">
-            <p className="hidden sm:block text-[11px] text-muted-foreground">
+            <p className="hidden sm:block text-xs text-muted-foreground">
               Perubahan disimpan ke database dan disinkronkan ke RADIUS.
             </p>
             <div className="flex items-center gap-2 ml-auto">
@@ -1104,7 +1104,7 @@ export default function UserDetailModal({
               <button
                 type="submit"
                 form="user-detail-form"
-                className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-500 text-white hover:brightness-110 active:bg-brand-700 transition-colors"
+                className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-500 text-white hover:bg-[var(--primary-hover)] active:bg-brand-700 transition-colors"
               >
                 {t('common.saveChanges')}
               </button>
@@ -1210,7 +1210,7 @@ function CustomerAddonsTab({ userId }: { userId: string }) {
                   {a.notes ? ` · ${a.notes}` : ''}
                 </div>
                 {a.priceOverride != null && (
-                  <div className="text-[11px] text-amber-500 mt-0.5">Harga custom</div>
+                  <div className="text-xs text-amber-500 mt-0.5">Harga custom</div>
                 )}
               </div>
               <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
@@ -1396,7 +1396,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 rounded shrink-0">AKTIF</span>
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 rounded shrink-0">AKTIF</span>
                 <span className="text-sm font-medium text-foreground">
                   Janji bayar hingga {formatWIB(activePromise.promiseDate, 'd MMMM yyyy')}
                 </span>
@@ -1404,7 +1404,7 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
               {activePromise.notes && (
                 <p className="text-xs text-muted-foreground mb-2">{activePromise.notes}</p>
               )}
-              <p className="text-[11px] text-muted-foreground flex items-center gap-1.5 flex-wrap">
+              <p className="text-xs text-muted-foreground flex items-center gap-1.5 flex-wrap">
                 <span>Dibuat: {activePromise.createdAt ? formatWIB(activePromise.createdAt, 'd MMM yyyy') : '-'}</span>
                 {activePromise.createdByRole && (
                   <span className="px-1 py-0.5 rounded bg-muted text-muted-foreground">
@@ -1447,12 +1447,12 @@ function PaymentPromiseTab({ userId, userStatus: _userStatus }: { userId: string
                   <span className="flex items-center gap-1.5 flex-wrap">
                     {formatWIB(p.promiseDate, 'd MMM yyyy')}
                     {p.createdByRole && (
-                      <span className="px-1 py-0.5 rounded bg-muted text-muted-foreground text-[11px]">
+                      <span className="px-1 py-0.5 rounded bg-muted text-muted-foreground text-xs">
                         {p.createdByRole === 'collector' ? 'Kolektor' : 'Admin'}
                       </span>
                     )}
                   </span>
-                  <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium shrink-0 ${
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-medium shrink-0 ${
  p.status === 'active' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400' :
  p.status === 'fulfilled' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
  'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'

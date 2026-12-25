@@ -88,7 +88,7 @@ export default function GenieACSTasksPage() {
   const getStatusBadge = (task: GenieACSTask) => {
     if (task.fault) {
       return (
-        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium bg-destructive/20 text-destructive dark:bg-red-900/30 dark:text-destructive rounded">
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium bg-destructive/20 text-destructive dark:bg-red-900/30 dark:text-destructive rounded">
           <XCircle className="w-3 h-3" />
           {t('genieacs.fault')}
         </span>
@@ -102,7 +102,7 @@ export default function GenieACSTasksPage() {
     
     if (status === 'done') {
       return (
-        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium bg-success/20 text-success dark:bg-green-900/30 dark:text-success rounded">
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium bg-success/20 text-success dark:bg-green-900/30 dark:text-success rounded">
           <CheckCircle className="w-3 h-3" />
           {t('genieacs.done')}
         </span>
@@ -111,7 +111,7 @@ export default function GenieACSTasksPage() {
     
     // Default to pending - task is waiting for device connection
     return (
-      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium bg-warning/20 text-warning dark:bg-yellow-900/30 dark:text-warning rounded">
+      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium bg-warning/20 text-warning dark:bg-yellow-900/30 dark:text-warning rounded">
         <Clock className="w-3 h-3" />
         {t('genieacs.pending')}
       </span>
@@ -173,8 +173,7 @@ export default function GenieACSTasksPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-3">
       {/* Header */}
       <div>
-        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><ListTodo className="h-5 w-5" /></span>
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
           {t('genieacs.tasksTitle')}
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('genieacs.tasksSubtitle')}</p>
@@ -193,7 +192,7 @@ export default function GenieACSTasksPage() {
               <Clock className="w-3 h-3 text-warning" />
             </div>
             <div className="text-left">
-              <p className="text-[11px] text-muted-foreground">{t('genieacs.pending')}</p>
+              <p className="text-xs text-muted-foreground">{t('genieacs.pending')}</p>
               <p className="text-sm font-semibold text-warning">{pendingCount}</p>
             </div>
           </div>
@@ -209,7 +208,7 @@ export default function GenieACSTasksPage() {
               <XCircle className="w-3 h-3 text-destructive" />
             </div>
             <div className="text-left">
-              <p className="text-[11px] text-muted-foreground">{t('genieacs.fault')}</p>
+              <p className="text-xs text-muted-foreground">{t('genieacs.fault')}</p>
               <p className="text-sm font-semibold text-destructive">{faultCount}</p>
             </div>
           </div>
@@ -225,7 +224,7 @@ export default function GenieACSTasksPage() {
               <CheckCircle className="w-3 h-3 text-success" />
             </div>
             <div className="text-left">
-              <p className="text-[11px] text-muted-foreground">{t('genieacs.done')}</p>
+              <p className="text-xs text-muted-foreground">{t('genieacs.done')}</p>
               <p className="text-sm font-semibold text-success">{doneCount}</p>
             </div>
           </div>
@@ -271,14 +270,14 @@ export default function GenieACSTasksPage() {
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 transition-colors"
+              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl disabled:opacity-50 transition-colors"
             >
               <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
               {t('common.refresh')}
             </button>
           </div>
           {pendingCount > 0 && autoRefresh && (
-            <p className="text-[11px] text-primary mt-2">
+            <p className="text-xs text-primary mt-2">
               {t('genieacs.autoRefreshInfo')}
             </p>
           )}
@@ -302,23 +301,23 @@ export default function GenieACSTasksPage() {
                   <div className="ml-2 flex-shrink-0">{getStatusBadge(task)}</div>
                 </div>
                 {task.fault && (
-                  <p className="text-[11px] text-destructive mb-2 truncate" title={task.fault.message}>
+                  <p className="text-xs text-destructive mb-2 truncate" title={task.fault.message}>
                     {task.fault.message}
                   </p>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2">
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('genieacs.taskId')}</p>
-                    <p className="font-mono text-[11px] text-foreground truncate">{task._id}</p>
+                    <p className="text-xs text-muted-foreground">{t('genieacs.taskId')}</p>
+                    <p className="font-mono text-xs text-foreground truncate">{task._id}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('genieacs.timestamp')}</p>
-                    <p className="text-foreground text-[11px]">
+                    <p className="text-xs text-muted-foreground">{t('genieacs.timestamp')}</p>
+                    <p className="text-foreground text-xs">
                       {formatWIB(task.timestamp, 'dd/MM/yyyy HH:mm')}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-muted-foreground">{t('genieacs.retries')}</p>
+                    <p className="text-xs text-muted-foreground">{t('genieacs.retries')}</p>
                     <p className="text-foreground text-sm">{task.retries || 0}</p>
                   </div>
                 </div>
@@ -350,13 +349,13 @@ export default function GenieACSTasksPage() {
           <table className="ao-table w-full text-xs">
             <thead>
               <tr className="border-b border-border bg-muted">
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.taskId')}</th>
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.device')}</th>
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.taskName')}</th>
-                <th className="text-left py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.timestamp')}</th>
-                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('genieacs.retries')}</th>
-                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
-                <th className="text-center py-2 px-3 text-[11px] font-semibold text-muted-foreground">{t('common.actions')}</th>
+                <th className="text-left py-2 px-3 text-xs font-semibold text-muted-foreground">{t('genieacs.taskId')}</th>
+                <th className="text-left py-2 px-3 text-xs font-semibold text-muted-foreground">{t('genieacs.device')}</th>
+                <th className="text-left py-2 px-3 text-xs font-semibold text-muted-foreground">{t('genieacs.taskName')}</th>
+                <th className="text-left py-2 px-3 text-xs font-semibold text-muted-foreground">{t('genieacs.timestamp')}</th>
+                <th className="text-center py-2 px-3 text-xs font-semibold text-muted-foreground">{t('genieacs.retries')}</th>
+                <th className="text-center py-2 px-3 text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
+                <th className="text-center py-2 px-3 text-xs font-semibold text-muted-foreground">{t('common.actions')}</th>
               </tr>
             </thead>
             <tbody>
@@ -370,7 +369,7 @@ export default function GenieACSTasksPage() {
               ) : (
                 filteredTasks.map((task) => (
                   <tr key={task._id} className="border-b border-border hover:bg-muted">
-                    <td className="py-2 px-3 font-mono text-[11px] text-muted-foreground max-w-[120px] truncate">
+                    <td className="py-2 px-3 font-mono text-xs text-muted-foreground max-w-[120px] truncate">
                       {task._id}
                     </td>
                     <td className="py-2 px-3 max-w-[200px]">
@@ -390,7 +389,7 @@ export default function GenieACSTasksPage() {
                     <td className="py-2 px-3 text-center">
                       {getStatusBadge(task)}
                       {task.fault && (
-                        <p className="text-[11px] text-destructive mt-0.5 max-w-[150px] truncate" title={task.fault.message}>
+                        <p className="text-xs text-destructive mt-0.5 max-w-[150px] truncate" title={task.fault.message}>
                           {task.fault.message}
                         </p>
                       )}
@@ -430,7 +429,7 @@ export default function GenieACSTasksPage() {
             <Clock className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />
             <div className="text-xs text-warning">
               <p className="font-medium mb-1">{t('genieacs.tasksPending').replace('{count}', String(pendingCount))}</p>
-              <ul className="space-y-0.5 text-[11px]">
+              <ul className="space-y-0.5 text-xs">
                 <li>• {t('genieacs.taskWillExecute')}</li>
                 <li>• {t('genieacs.informInterval')}</li>
                 <li>• {t('genieacs.alternative1')}</li>
@@ -448,7 +447,7 @@ export default function GenieACSTasksPage() {
           <AlertCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
           <div className="text-xs text-primary">
             <p className="font-medium mb-1">{t('genieacs.aboutTasks')}</p>
-            <ul className="space-y-0.5 text-[11px]">
+            <ul className="space-y-0.5 text-xs">
               <li>• {t('genieacs.taskDescription')}</li>
               <li>• {t('genieacs.pendingTaskExec')}</li>
               <li>• {t('genieacs.useForceSyncTip')}</li>

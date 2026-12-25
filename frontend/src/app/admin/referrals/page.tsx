@@ -125,8 +125,7 @@ export default function AdminReferralsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Gift className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
             {t('referrals.title')}
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -225,8 +224,8 @@ export default function AdminReferralsPage() {
                 <div className="flex items-start justify-between gap-2 min-w-0">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground truncate">{reward.referrer.name}</p>
-                    <p className="text-[11px] text-muted-foreground">{reward.referrer.phone}</p>
-                    <code className="text-[11px] font-mono bg-muted px-1.5 py-0.5 rounded">{reward.referrer.referralCode}</code>
+                    <p className="text-xs text-muted-foreground">{reward.referrer.phone}</p>
+                    <code className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded">{reward.referrer.referralCode}</code>
                   </div>
                   <Badge
                     variant={
@@ -238,16 +237,16 @@ export default function AdminReferralsPage() {
                      reward.status === 'PENDING' ? t('referrals.statusPending') : t('referrals.statusExpired')}
                   </Badge>
                 </div>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                   <div>
                     <span className="text-muted-foreground">Referred:</span>
                     <p className="font-medium text-foreground">{reward.referred.name}</p>
-                    <p className="text-[11px] text-muted-foreground">{reward.referred.phone}</p>
+                    <p className="text-xs text-muted-foreground">{reward.referred.phone}</p>
                   </div>
                   <div className="text-right">
                     <span className="text-muted-foreground">Reward:</span>
                     <p className="font-semibold text-foreground">{formatCurrency(reward.amount)}</p>
-                    <p className="text-[11px] text-muted-foreground">{formatDate(reward.createdAt)}</p>
+                    <p className="text-xs text-muted-foreground">{formatDate(reward.createdAt)}</p>
                   </div>
                 </div>
                 {reward.status === 'PENDING' && (

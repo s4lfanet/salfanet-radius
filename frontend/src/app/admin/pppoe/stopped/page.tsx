@@ -265,7 +265,7 @@ export default function StoppedSubscriptionsPage() {
             onClick={() => handleReactivate(user)}
             disabled={busy}
             className={`flex items-center gap-1.5 font-medium bg-success/10 border border-success/30 text-success hover:bg-success/20 disabled:opacity-50 transition ${
-              compact ? 'px-2.5 py-1 text-[11px] rounded-md' : 'px-3 py-1.5 text-xs rounded-lg'
+              compact ? 'px-2.5 py-1 text-xs rounded-md' : 'px-3 py-1.5 text-xs rounded-lg'
             }`}
           >
             {busy ? <RefreshCw className={`${icon} animate-spin`} /> : <Power className={icon} />}
@@ -302,8 +302,7 @@ export default function StoppedSubscriptionsPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><UserX className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
             Pelanggan berhenti
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5 max-w-xl">
@@ -358,23 +357,23 @@ export default function StoppedSubscriptionsPage() {
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                           <span className="text-sm font-medium text-foreground">{c.name}</span>
-                          <span className="text-[11px] font-mono text-muted-foreground">{c.username}</span>
-                          <span className="text-[11px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                          <span className="text-xs font-mono text-muted-foreground">{c.username}</span>
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                             {c.subscriptionType === 'PREPAID' ? 'Prabayar' : 'Pascabayar'}
                           </span>
                           {c.manualStop && (
-                            <span className="text-[11px] px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/20">
+                            <span className="text-xs px-1.5 py-0.5 rounded bg-destructive/10 text-destructive border border-destructive/20">
                               Pernah di-stop manual
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-muted-foreground mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           Di-stop {formatWIB(c.stoppedAt, 'dd MMM yyyy, HH:mm')}
                           {c.expiredAt && <>, masa aktif sampai {formatWIB(c.expiredAt, 'dd MMM yyyy')}</>}
                         </p>
                         <ul className="mt-1 space-y-0.5">
                           {c.reasons.map((r) => (
-                            <li key={r} className="text-[11px] text-foreground/80 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-[0.45rem] before:w-1.5 before:h-px before:bg-warning">
+                            <li key={r} className="text-xs text-foreground/80 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-[0.45rem] before:w-1.5 before:h-px before:bg-warning">
                               {r}
                             </li>
                           ))}
@@ -385,7 +384,7 @@ export default function StoppedSubscriptionsPage() {
                 ))}
               </ul>
               <div className="px-3 sm:px-4 py-3 border-t border-border bg-muted/30 flex flex-col sm:flex-row sm:items-center gap-2 sm:justify-between">
-                <p className="text-[11px] text-muted-foreground max-w-lg">
+                <p className="text-xs text-muted-foreground max-w-lg">
                   Pelanggan prabayar yang masa aktifnya sudah lewat akan diisolir lagi oleh Auto Isolir. Jika sudah membayar, perpanjang masa aktifnya dulu.
                 </p>
                 <button
@@ -442,7 +441,7 @@ export default function StoppedSubscriptionsPage() {
                 placeholder="Cari nama, username, ID pelanggan, telepon, paket, atau area"
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-                className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
+                className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
               />
             </div>
             <button
@@ -493,16 +492,16 @@ export default function StoppedSubscriptionsPage() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <a href={`/admin/pppoe/users/${u.id}`} className="text-sm font-semibold text-foreground hover:text-primary truncate block">{u.name}</a>
-                          <p className="text-[11px] font-mono text-muted-foreground truncate">
+                          <p className="text-xs font-mono text-muted-foreground truncate">
                             <span className="mr-1.5 tabular-nums">#{startIndex + rowIndex + 1}</span>{u.username}{u.customerId ? ` / ${u.customerId}` : ''}
                           </p>
                         </div>
                         <div className="text-right shrink-0">
                           <p className="text-xs font-semibold text-foreground">{stoppedFor(u.updatedAt)}</p>
-                          <p className="text-[11px] text-muted-foreground">{formatWIB(u.updatedAt, 'dd/MM/yy')}</p>
+                          <p className="text-xs text-muted-foreground">{formatWIB(u.updatedAt, 'dd/MM/yy')}</p>
                         </div>
                       </div>
-                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                         <div><dt className="text-muted-foreground">Paket</dt><dd className="text-foreground">{u.profile.name}</dd></div>
                         <div><dt className="text-muted-foreground">Area</dt><dd className="text-foreground">{u.area?.name || '-'}</dd></div>
                         <div><dt className="text-muted-foreground">Telepon</dt><dd className="text-foreground">{u.phone || '-'}</dd></div>
@@ -521,7 +520,7 @@ export default function StoppedSubscriptionsPage() {
             <div className="hidden md:block overflow-x-auto">
               <table className="ao-table w-full text-xs">
                 <thead className="bg-muted/50 border-b border-border">
-                  <tr className="text-left text-[11px] text-muted-foreground">
+                  <tr className="text-left text-xs text-muted-foreground">
                     <th className="pl-4 pr-2 py-2.5 w-8">
                       <input
                         type="checkbox"
@@ -556,7 +555,7 @@ export default function StoppedSubscriptionsPage() {
                       <td className="px-2 py-2.5 text-center tabular-nums text-muted-foreground">{startIndex + rowIndex + 1}</td>
                       <td className="px-3 py-2.5">
                         <a href={`/admin/pppoe/users/${u.id}`} className="font-medium text-foreground hover:text-primary">{u.name}</a>
-                        <p className="text-[11px] font-mono text-muted-foreground">
+                        <p className="text-xs font-mono text-muted-foreground">
                           {u.username}{u.customerId ? ` / ${u.customerId}` : ''}
                         </p>
                       </td>
@@ -565,7 +564,7 @@ export default function StoppedSubscriptionsPage() {
                       <td className="px-3 py-2.5 text-foreground hidden lg:table-cell">{u.phone || '-'}</td>
                       <td className="px-3 py-2.5 whitespace-nowrap">
                         <p className="font-semibold text-foreground">{stoppedFor(u.updatedAt)}</p>
-                        <p className="text-[11px] text-muted-foreground">sejak {formatWIB(u.updatedAt, 'dd MMM yyyy')}</p>
+                        <p className="text-xs text-muted-foreground">sejak {formatWIB(u.updatedAt, 'dd MMM yyyy')}</p>
                       </td>
                       <td className="px-3 py-2.5 hidden xl:table-cell">
                         <span className="text-muted-foreground line-clamp-2 max-w-[16rem]" title={u.note ?? undefined}>{u.note || '-'}</span>
@@ -596,7 +595,7 @@ export default function StoppedSubscriptionsPage() {
       </div>
 
       {total > users.length && (
-        <p className="text-[11px] text-muted-foreground text-center">
+        <p className="text-xs text-muted-foreground text-center">
           Menampilkan {users.length} dari {total} pelanggan terbaru. Gunakan ekspor Excel untuk data lengkap.
         </p>
       )}
@@ -604,14 +603,14 @@ export default function StoppedSubscriptionsPage() {
       {/* Delete confirmation */}
       {deleteUserId && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4"
           onClick={closeDeleteModal}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-title"
-            className="bg-card border border-border rounded-[20px] p-5 max-w-sm w-full shadow-lg"
+            className="bg-card border border-border rounded-2xl p-5 max-w-sm w-full shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 id="delete-title" className="text-base font-semibold text-foreground flex items-center gap-2">
@@ -629,7 +628,7 @@ export default function StoppedSubscriptionsPage() {
               type="password"
               value={deletePassword}
               onChange={(e) => setDeletePassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-card border border-border rounded-[10px] focus:outline-none focus:border-destructive/50 hover:border-primary/40"
+              className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-destructive/50 hover:border-primary/40"
               autoFocus
               onKeyDown={(e) => { if (e.key === 'Enter' && !deleting && deletePassword.trim()) handleDelete(); }}
             />

@@ -70,14 +70,14 @@ export default function CustomerSpeedTestPage() {
       </CyberCard>
 
       <div className="flex items-center justify-between px-1">
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           Powered by OpenSpeedTest - hasil dapat bervariasi tergantung jaringan lokal Anda.
         </p>
         <a
           href={testUrl ?? DEFAULT_SPEEDTEST_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 flex-shrink-0"
+          className="text-xs text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 flex-shrink-0"
         >
           Buka di tab baru <ExternalLink className="w-2.5 h-2.5" />
         </a>

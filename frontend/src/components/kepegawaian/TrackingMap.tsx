@@ -58,7 +58,7 @@ export default function TrackingMap({ me, people, selectedId, trail, onSelect }:
     <MapContainer center={[-2.5, 118]} zoom={5} scrollWheelZoom style={{ height: '100%', width: '100%', minHeight: 360 }}>
       <TileLayer attribution="&copy; OpenStreetMap" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       <Fit points={fitPoints} />
-      {route.length > 1 && <Polyline positions={route} pathOptions={{ color: '#465fff', weight: 4, opacity: 0.8 }} />}
+      {route.length > 1 && <Polyline positions={route} pathOptions={{ color: '#1F5FD6', weight: 4, opacity: 0.8 }} />}
       {trail.filter((t) => t.flag).map((t, i) => (
         <CircleMarker key={i} center={[t.lat, t.lng]} radius={6} pathOptions={{ color: '#7c3aed', fillColor: '#7c3aed', fillOpacity: 0.9 }}>
           <Popup><div style={{ minWidth: 200, padding: '10px 14px', color: '#111827', lineHeight: 1.45, fontSize: 13 }}>Titik bertanda: {t.flag}</div></Popup>

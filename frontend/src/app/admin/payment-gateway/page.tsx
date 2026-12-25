@@ -321,9 +321,8 @@ export default function PaymentGatewayPage() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><CreditCard className="h-5 w-5" /></span>
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('paymentGateway.title')}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('paymentGateway.title')}</h1>
             <p className="text-sm text-muted-foreground mt-1">{t('paymentGateway.subtitle')}</p>
           </div>
         </div>
@@ -339,7 +338,7 @@ export default function PaymentGatewayPage() {
           <input
             value={`${typeof window !== 'undefined' ? window.location.origin : ''}/api/payment/webhook`}
             readOnly
-            className="flex-1 px-2 py-1 text-[11px] font-mono bg-card border border-border rounded"
+            className="flex-1 px-2 py-1 text-xs font-mono bg-card border border-border rounded"
           />
           <button
             onClick={copyWebhookUrl}
@@ -348,7 +347,7 @@ export default function PaymentGatewayPage() {
             {copied === 'webhook' ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3" />}
           </button>
         </div>
-        <p className="text-[11px] text-info mt-1">ℹ️ {t('paymentGateway.webhookNote')}</p>
+        <p className="text-xs text-info mt-1">ℹ️ {t('paymentGateway.webhookNote')}</p>
       </div>
 
       {/* Tabs */}
@@ -433,18 +432,18 @@ export default function PaymentGatewayPage() {
                       <div className="flex items-start justify-between mb-2 min-w-0">
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-mono text-foreground truncate">{log.orderId}</p>
-                          <p className="text-[11px] text-muted-foreground">{formatWIB(new Date(log.createdAt), 'dd/MM HH:mm')}</p>
+                          <p className="text-xs text-muted-foreground">{formatWIB(new Date(log.createdAt), 'dd/MM HH:mm')}</p>
                         </div>
                         <div className="flex items-center gap-1.5 ml-2 shrink-0">
                           {log.success ? <CheckCircle2 className="w-3.5 h-3.5 text-success" /> : <AlertCircle className="w-3.5 h-3.5 text-destructive" />}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs mb-2">
-                        <div><span className="text-muted-foreground">{t('paymentGateway.gatewayLabel')}:</span> <span className="px-1.5 py-0.5 text-[11px] font-medium bg-muted rounded">{log.gateway}</span></div>
+                        <div><span className="text-muted-foreground">{t('paymentGateway.gatewayLabel')}:</span> <span className="px-1.5 py-0.5 text-xs font-medium bg-muted rounded">{log.gateway}</span></div>
                         <div><span className="text-muted-foreground">{t('common.amount')}:</span> <span className="text-foreground">{formatAmount(log.amount)}</span></div>
                         <div className="col-span-2">
                           <span className="text-muted-foreground">{t('common.status')}:</span>{' '}
-                          <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded ${
+                          <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${
                             log.status === 'settlement' ? 'bg-success/10 text-success' :
                             log.status === 'pending' ? 'bg-warning/10 text-warning' : 'bg-destructive/10 text-destructive'
                           }`}>{log.status}</span>
@@ -463,13 +462,13 @@ export default function PaymentGatewayPage() {
                 <table className="ao-table w-full text-xs">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.time')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('paymentGateway.gatewayLabel')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('paymentGateway.orderIdLabel')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
-                      <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('common.amount')}</th>
-                      <th className="text-center py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('paymentGateway.result')}</th>
-                      <th className="text-right py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.action')}</th>
+                      <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('common.time')}</th>
+                      <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('paymentGateway.gatewayLabel')}</th>
+                      <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('paymentGateway.orderIdLabel')}</th>
+                      <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
+                      <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground hidden md:table-cell">{t('common.amount')}</th>
+                      <th className="text-center py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('paymentGateway.result')}</th>
+                      <th className="text-right py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('common.action')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -480,13 +479,13 @@ export default function PaymentGatewayPage() {
                     ) : (
                       webhookLogs.map((log) => (
                         <tr key={log.id} className="border-b border-border hover:bg-muted/50">
-                          <td className="py-1.5 px-2 text-[11px] text-muted-foreground">{formatWIB(new Date(log.createdAt), 'dd/MM HH:mm')}</td>
+                          <td className="py-1.5 px-2 text-xs text-muted-foreground">{formatWIB(new Date(log.createdAt), 'dd/MM HH:mm')}</td>
                           <td className="py-1.5 px-2">
-                            <span className="px-1.5 py-0.5 text-[11px] font-medium bg-muted rounded">{log.gateway}</span>
+                            <span className="px-1.5 py-0.5 text-xs font-medium bg-muted rounded">{log.gateway}</span>
                           </td>
-                          <td className="py-1.5 px-2 font-mono text-[11px]">{log.orderId}</td>
+                          <td className="py-1.5 px-2 font-mono text-xs">{log.orderId}</td>
                           <td className="py-1.5 px-2">
-                            <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded ${
+                            <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${
                               log.status === 'settlement' ? 'bg-success/10 text-success' :
                               log.status === 'pending' ? 'bg-warning/10 text-warning' : 'bg-destructive/10 text-destructive'
                             }`}>{log.status}</span>
@@ -496,7 +495,7 @@ export default function PaymentGatewayPage() {
                             {log.success ? <CheckCircle2 className="w-3 h-3 text-success mx-auto" /> : <AlertCircle className="w-3 h-3 text-destructive mx-auto" />}
                           </td>
                           <td className="py-1.5 px-2 text-right">
-                            <button onClick={() => setSelectedLog(log)} className="text-[11px] text-primary hover:underline">{t('paymentGateway.detailLabel')}</button>
+                            <button onClick={() => setSelectedLog(log)} className="text-xs text-primary hover:underline">{t('paymentGateway.detailLabel')}</button>
                           </td>
                         </tr>
                       ))
@@ -522,19 +521,19 @@ export default function PaymentGatewayPage() {
               <div className="flex items-center justify-between p-2 bg-muted rounded-lg">
                 <div>
                   <p className="text-xs font-medium">{t('paymentGateway.enableMidtrans')}</p>
-                  <p className="text-[11px] text-muted-foreground">{t('paymentGateway.snapDesc')}</p>
+                  <p className="text-xs text-muted-foreground">{t('paymentGateway.snapDesc')}</p>
                 </div>
                 <Toggle checked={midtransForm.isActive} onChange={(v) => setMidtransForm({ ...midtransForm, isActive: v })} />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
                 <select value={midtransForm.environment} onChange={(e) => setMidtransForm({ ...midtransForm, environment: e.target.value })} className="w-full mt-1 px-2.5 py-1.5 text-sm border border-border rounded-lg bg-card">
                   <option value="sandbox">Sandbox</option>
                   <option value="production">Production</option>
                 </select>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.clientKeyLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.clientKeyLabel')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['mt-client'] ? 'text' : 'password'} value={midtransForm.clientKey} onChange={(e) => setMidtransForm({ ...midtransForm, clientKey: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="SB-Mid-client-xxxxx" />
                   <button type="button" onClick={() => toggleSecret('mt-client')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -543,7 +542,7 @@ export default function PaymentGatewayPage() {
                 </div>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.serverKeyLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.serverKeyLabel')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['mt-server'] ? 'text' : 'password'} value={midtransForm.serverKey} onChange={(e) => setMidtransForm({ ...midtransForm, serverKey: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="SB-Mid-server-xxxxx" />
                   <button type="button" onClick={() => toggleSecret('mt-server')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -551,7 +550,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('midtrans', { midtransClientKey: midtransForm.clientKey, midtransServerKey: midtransForm.serverKey, midtransEnvironment: midtransForm.environment, isActive: midtransForm.isActive })} disabled={saving || !midtransForm.clientKey || !midtransForm.serverKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
+              <button onClick={() => saveGateway('midtrans', { midtransClientKey: midtransForm.clientKey, midtransServerKey: midtransForm.serverKey, midtransEnvironment: midtransForm.environment, isActive: midtransForm.isActive })} disabled={saving || !midtransForm.clientKey || !midtransForm.serverKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 {t('paymentGateway.saveMidtrans')}
               </button>
@@ -564,19 +563,19 @@ export default function PaymentGatewayPage() {
               <div className="flex items-center justify-between p-2 bg-muted rounded-lg">
                 <div>
                   <p className="text-xs font-medium">{t('paymentGateway.enableXendit')}</p>
-                  <p className="text-[11px] text-muted-foreground">{t('paymentGateway.paymentGatewayId')}</p>
+                  <p className="text-xs text-muted-foreground">{t('paymentGateway.paymentGatewayId')}</p>
                 </div>
                 <Toggle checked={xenditForm.isActive} onChange={(v) => setXenditForm({ ...xenditForm, isActive: v })} />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
                 <select value={xenditForm.environment} onChange={(e) => setXenditForm({ ...xenditForm, environment: e.target.value })} className="w-full mt-1 px-2.5 py-1.5 text-sm border border-border rounded-lg bg-card">
                   <option value="sandbox">Sandbox</option>
                   <option value="production">Production</option>
                 </select>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.apiKeyLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.apiKeyLabel')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['xn-api'] ? 'text' : 'password'} value={xenditForm.apiKey} onChange={(e) => setXenditForm({ ...xenditForm, apiKey: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="xnd_development_xxxxx" />
                   <button type="button" onClick={() => toggleSecret('xn-api')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -585,7 +584,7 @@ export default function PaymentGatewayPage() {
                 </div>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.webhookTokenLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.webhookTokenLabel')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['xn-webhook'] ? 'text' : 'password'} value={xenditForm.webhookToken} onChange={(e) => setXenditForm({ ...xenditForm, webhookToken: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="Optional verification token" />
                   <button type="button" onClick={() => toggleSecret('xn-webhook')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -593,7 +592,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('xendit', { xenditApiKey: xenditForm.apiKey, xenditWebhookToken: xenditForm.webhookToken, xenditEnvironment: xenditForm.environment, isActive: xenditForm.isActive })} disabled={saving || !xenditForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
+              <button onClick={() => saveGateway('xendit', { xenditApiKey: xenditForm.apiKey, xenditWebhookToken: xenditForm.webhookToken, xenditEnvironment: xenditForm.environment, isActive: xenditForm.isActive })} disabled={saving || !xenditForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 {t('paymentGateway.saveXendit')}
               </button>
@@ -606,23 +605,23 @@ export default function PaymentGatewayPage() {
               <div className="flex items-center justify-between p-2 bg-muted rounded-lg">
                 <div>
                   <p className="text-xs font-medium">{t('paymentGateway.enableDuitku')}</p>
-                  <p className="text-[11px] text-muted-foreground">{t('paymentGateway.paymentGatewayId')}</p>
+                  <p className="text-xs text-muted-foreground">{t('paymentGateway.paymentGatewayId')}</p>
                 </div>
                 <Toggle checked={duitkuForm.isActive} onChange={(v) => setDuitkuForm({ ...duitkuForm, isActive: v })} />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
                 <select value={duitkuForm.environment} onChange={(e) => setDuitkuForm({ ...duitkuForm, environment: e.target.value })} className="w-full mt-1 px-2.5 py-1.5 text-sm border border-border rounded-lg bg-card">
                   <option value="sandbox">Sandbox</option>
                   <option value="production">Production</option>
                 </select>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.merchantCodeLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.merchantCodeLabel')}</label>
                 <input type="text" value={duitkuForm.merchantCode} onChange={(e) => setDuitkuForm({ ...duitkuForm, merchantCode: e.target.value })} className="w-full mt-1 px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card" placeholder="D1234" />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.apiKeySimple')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.apiKeySimple')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['dk-api'] ? 'text' : 'password'} value={duitkuForm.apiKey} onChange={(e) => setDuitkuForm({ ...duitkuForm, apiKey: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="Your Duitku API Key" />
                   <button type="button" onClick={() => toggleSecret('dk-api')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -630,7 +629,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('duitku', { duitkuMerchantCode: duitkuForm.merchantCode, duitkuApiKey: duitkuForm.apiKey, duitkuEnvironment: duitkuForm.environment, isActive: duitkuForm.isActive })} disabled={saving || !duitkuForm.merchantCode || !duitkuForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
+              <button onClick={() => saveGateway('duitku', { duitkuMerchantCode: duitkuForm.merchantCode, duitkuApiKey: duitkuForm.apiKey, duitkuEnvironment: duitkuForm.environment, isActive: duitkuForm.isActive })} disabled={saving || !duitkuForm.merchantCode || !duitkuForm.apiKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 {t('paymentGateway.saveDuitku')}
               </button>
@@ -643,23 +642,23 @@ export default function PaymentGatewayPage() {
               <div className="flex items-center justify-between p-2 bg-muted rounded-lg">
                 <div>
                   <p className="text-xs font-medium">{t('paymentGateway.enableTripay')}</p>
-                  <p className="text-[11px] text-muted-foreground">{t('paymentGateway.paymentGatewayId')}</p>
+                  <p className="text-xs text-muted-foreground">{t('paymentGateway.paymentGatewayId')}</p>
                 </div>
                 <Toggle checked={tripayForm.isActive} onChange={(v) => setTripayForm({ ...tripayForm, isActive: v })} />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.environmentLabel')}</label>
                 <select value={tripayForm.environment} onChange={(e) => setTripayForm({ ...tripayForm, environment: e.target.value })} className="w-full mt-1 px-2.5 py-1.5 text-sm border border-border rounded-lg bg-card">
                   <option value="sandbox">Sandbox</option>
                   <option value="production">Production</option>
                 </select>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.merchantCodeLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.merchantCodeLabel')}</label>
                 <input type="text" value={tripayForm.merchantCode} onChange={(e) => setTripayForm({ ...tripayForm, merchantCode: e.target.value })} className="w-full mt-1 px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card" placeholder="T1234" />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.apiKeySimple')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.apiKeySimple')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['tp-api'] ? 'text' : 'password'} value={tripayForm.apiKey} onChange={(e) => setTripayForm({ ...tripayForm, apiKey: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="Your Tripay API Key" />
                   <button type="button" onClick={() => toggleSecret('tp-api')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -668,7 +667,7 @@ export default function PaymentGatewayPage() {
                 </div>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-foreground">{t('paymentGateway.privateKeyLabel')}</label>
+                <label className="text-xs font-medium text-foreground">{t('paymentGateway.privateKeyLabel')}</label>
                 <div className="relative mt-1">
                   <input type={showSecrets['tp-private'] ? 'text' : 'password'} value={tripayForm.privateKey} onChange={(e) => setTripayForm({ ...tripayForm, privateKey: e.target.value })} className="w-full px-2.5 py-1.5 text-sm font-mono border border-border rounded-lg bg-card pr-8" placeholder="Your Tripay Private Key" />
                   <button type="button" onClick={() => toggleSecret('tp-private')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
@@ -676,7 +675,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
               </div>
-              <button onClick={() => saveGateway('tripay', { tripayMerchantCode: tripayForm.merchantCode, tripayApiKey: tripayForm.apiKey, tripayPrivateKey: tripayForm.privateKey, tripayEnvironment: tripayForm.environment, isActive: tripayForm.isActive })} disabled={saving || !tripayForm.merchantCode || !tripayForm.apiKey || !tripayForm.privateKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl disabled:opacity-50">
+              <button onClick={() => saveGateway('tripay', { tripayMerchantCode: tripayForm.merchantCode, tripayApiKey: tripayForm.apiKey, tripayPrivateKey: tripayForm.privateKey, tripayEnvironment: tripayForm.environment, isActive: tripayForm.isActive })} disabled={saving || !tripayForm.merchantCode || !tripayForm.apiKey || !tripayForm.privateKey} className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl disabled:opacity-50">
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 Save Tripay Configuration
               </button>
@@ -689,17 +688,17 @@ export default function PaymentGatewayPage() {
               <div className="flex items-center justify-between p-2 bg-muted rounded-lg">
                 <div>
                   <p className="text-xs font-medium">QRIS Mandiri (Tanpa Pihak Ke-3)</p>
-                  <p className="text-[11px] text-muted-foreground">Gunakan QRIS dari rekening bank Anda sendiri - tanpa biaya admin</p>
+                  <p className="text-xs text-muted-foreground">Gunakan QRIS dari rekening bank Anda sendiri - tanpa biaya admin</p>
                 </div>
                 <Toggle checked={qrisForm.enabled} onChange={(v) => setQrisForm({ ...qrisForm, enabled: v })} />
               </div>
 
               <div className="p-2.5 bg-info/10 border border-info/20 rounded-lg">
-                <p className="text-[11px] text-info">ℹ️ Sistem akan otomatis mengkonversi QRIS statis dari bank Anda menjadi QRIS dinamis dengan nominal tagihan pelanggan. Uang masuk langsung ke rekening bank Anda tanpa perantara.</p>
+                <p className="text-xs text-info">ℹ️ Sistem akan otomatis mengkonversi QRIS statis dari bank Anda menjadi QRIS dinamis dengan nominal tagihan pelanggan. Uang masuk langsung ke rekening bank Anda tanpa perantara.</p>
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-foreground">Kode QRIS Statis</label>
+                <label className="text-xs font-medium text-foreground">Kode QRIS Statis</label>
                 <textarea
                   value={qrisForm.staticCode}
                   onChange={(e) => setQrisForm({ ...qrisForm, staticCode: e.target.value.trim() })}
@@ -707,13 +706,13 @@ export default function PaymentGatewayPage() {
                   rows={3}
                   placeholder="Paste kode QRIS statis dari aplikasi bank Anda (dimulai dengan 00020101...)"
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Cara mendapatkan: Mobile Banking → Menu QRIS Merchant → Tampilkan QR → Salin teks QR / Screenshot lalu decode dengan QR scanner.
                 </p>
               </div>
 
               <div>
-                <label className="text-[11px] font-medium text-foreground">Nama Merchant</label>
+                <label className="text-xs font-medium text-foreground">Nama Merchant</label>
                 <input
                   type="text"
                   value={qrisForm.merchantName}
@@ -722,18 +721,18 @@ export default function PaymentGatewayPage() {
                   placeholder="Contoh: CV Rizanet Indonesia"
                   maxLength={100}
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">Nama yang tampil di halaman pembayaran pelanggan.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Nama yang tampil di halaman pembayaran pelanggan.</p>
               </div>
 
               {/* Setting Angka Unik */}
               <div className="p-2.5 bg-muted rounded-lg space-y-2">
                 <div>
-                  <p className="text-[11px] font-semibold">Angka Unik (Suffix Nominal)</p>
-                  <p className="text-[11px] text-muted-foreground">Sistem menambahkan angka unik ke nominal tagihan agar setiap invoice punya nominal berbeda untuk matching otomatis. Contoh: Rp150.000 + suffix 017 = Rp150.017.</p>
+                  <p className="text-xs font-semibold">Angka Unik (Suffix Nominal)</p>
+                  <p className="text-xs text-muted-foreground">Sistem menambahkan angka unik ke nominal tagihan agar setiap invoice punya nominal berbeda untuk matching otomatis. Contoh: Rp150.000 + suffix 017 = Rp150.017.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] font-medium text-muted-foreground">Minimum (1-999)</label>
+                    <label className="text-xs font-medium text-muted-foreground">Minimum (1-999)</label>
                     <NumberInput
                       type="number"
                       min={1}
@@ -744,7 +743,7 @@ export default function PaymentGatewayPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-medium text-muted-foreground">Maksimum (1-999)</label>
+                    <label className="text-xs font-medium text-muted-foreground">Maksimum (1-999)</label>
                     <NumberInput
                       type="number"
                       min={1}
@@ -755,15 +754,15 @@ export default function PaymentGatewayPage() {
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground">Rentang default 1-999. Persempit rentang jika ingin selisih lebih kecil (mis. 1-100). Suffix ditambahkan ke nominal tagihan persis, tanpa pembulatan.</p>
+                <p className="text-xs text-muted-foreground">Rentang default 1-999. Persempit rentang jika ingin selisih lebih kecil (mis. 1-100). Suffix ditambahkan ke nominal tagihan persis, tanpa pembulatan.</p>
               </div>
 
               {/* Device Key for Kasir QRIS in the admin app */}
               <div className="p-2.5 bg-muted rounded-lg space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] font-semibold">Device Key - Kasir QRIS</p>
-                    <p className="text-[11px] text-muted-foreground">Dibuat otomatis saat QRIS diaktifkan dan disimpan. Kasir QRIS di aplikasi Admin mengambilnya sendiri dari server.</p>
+                    <p className="text-xs font-semibold">Device Key - Kasir QRIS</p>
+                    <p className="text-xs text-muted-foreground">Dibuat otomatis saat QRIS diaktifkan dan disimpan. Kasir QRIS di aplikasi Admin mengambilnya sendiri dari server.</p>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -793,8 +792,8 @@ export default function PaymentGatewayPage() {
               <div className="p-2.5 bg-muted rounded-lg space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] font-semibold">Device Secret - V2 Signature (wajib)</p>
-                    <p className="text-[11px] text-muted-foreground">Kunci HMAC-SHA256 untuk menandatangani setiap notifikasi pembayaran dari HP kasir. Server menolak notifikasi tanpa tanda tangan. Kasir QRIS mengambilnya otomatis; rahasiakan dan jangan dibagikan.</p>
+                    <p className="text-xs font-semibold">Device Secret - V2 Signature (wajib)</p>
+                    <p className="text-xs text-muted-foreground">Kunci HMAC-SHA256 untuk menandatangani setiap notifikasi pembayaran dari HP kasir. Server menolak notifikasi tanpa tanda tangan. Kasir QRIS mengambilnya otomatis; rahasiakan dan jangan dibagikan.</p>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -828,29 +827,29 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
                 {qrisForm.deviceSecret ? (
-                  <p className="text-[11px] text-success">Tersimpan. Setelah mengganti secret, matikan lalu nyalakan lagi Kasir QRIS di HP kasir agar memakai secret baru.</p>
+                  <p className="text-xs text-success">Tersimpan. Setelah mengganti secret, matikan lalu nyalakan lagi Kasir QRIS di HP kasir agar memakai secret baru.</p>
                 ) : (
-                  <p className="text-[11px] text-warning">Belum ada Device Secret. Klik Generate lalu Simpan; tanpa ini pembayaran QRIS tidak terkonfirmasi otomatis.</p>
+                  <p className="text-xs text-warning">Belum ada Device Secret. Klik Generate lalu Simpan; tanpa ini pembayaran QRIS tidak terkonfirmasi otomatis.</p>
                 )}
               </div>
 
               {qrisForm.deviceKey ? (
                 <div className="p-2.5 bg-success/10 border border-success/20 rounded-lg">
-                  <p className="text-[11px] text-success">Siap dipakai. Nyalakan Kasir QRIS di aplikasi Admin (Lainnya &gt; Pembayaran) pada HP yang menerima notifikasi DANA, GoPay, BRImo dan sejenisnya.</p>
-                  <p className="text-[11px] text-muted-foreground mt-1">Webhook URL Android: <code className="bg-muted px-1 rounded">{typeof window !== 'undefined' ? window.location.origin : ''}/api/payment/qris-notify</code></p>
+                  <p className="text-xs text-success">Siap dipakai. Nyalakan Kasir QRIS di aplikasi Admin (Lainnya &gt; Pembayaran) pada HP yang menerima notifikasi DANA, GoPay, BRImo dan sejenisnya.</p>
+                  <p className="text-xs text-muted-foreground mt-1">Webhook URL Android: <code className="bg-muted px-1 rounded">{typeof window !== 'undefined' ? window.location.origin : ''}/api/payment/qris-notify</code></p>
                 </div>
               ) : (
                 <div className="p-2 bg-warning/10 border border-warning/20 rounded-lg">
-                  <p className="text-[11px] text-warning">Tanpa Device Key, pembayaran QRIS dikonfirmasi manual oleh admin. Simpan pengaturan ini, lalu nyalakan Kasir QRIS di aplikasi Admin untuk konfirmasi otomatis.</p>
+                  <p className="text-xs text-warning">Tanpa Device Key, pembayaran QRIS dikonfirmasi manual oleh admin. Simpan pengaturan ini, lalu nyalakan Kasir QRIS di aplikasi Admin untuk konfirmasi otomatis.</p>
                 </div>
               )}
 
               {/* APK QRIS Listener Standalone */}
               <div className="p-2.5 bg-muted rounded-lg space-y-2">
-                <p className="text-[11px] font-semibold flex items-center gap-1.5">
+                <p className="text-xs font-semibold flex items-center gap-1.5">
                   <Smartphone className="h-3.5 w-3.5" /> APK QRIS Listener (Standalone)
                 </p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Aplikasi Android ringan untuk HP kasir siapa pun — memantau notifikasi pembayaran (DANA, GoPay, BRImo, dst) dan meneruskannya ke webhook server. Device Key &amp; URL server sudah terisi otomatis di dalam APK.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -858,7 +857,7 @@ export default function PaymentGatewayPage() {
                     type="button"
                     onClick={buildQrisApk}
                     disabled={qrisApk?.status === 'building' || apkEnv?.ready === false}
-                    className="px-3 py-1.5 text-xs font-medium ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 text-xs font-medium ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {qrisApk?.status === 'building' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
                     {qrisApk?.status === 'building' ? 'Membangun APK…' : qrisApk?.status === 'done' && qrisApk.apkAvailable ? 'Build Ulang APK' : 'Build APK QRIS Listener'}
@@ -875,24 +874,24 @@ export default function PaymentGatewayPage() {
                 </div>
                 {apkEnv?.ready === false && (
                   <div className="p-2 bg-warning/10 border border-warning/20 rounded-lg">
-                    <p className="text-[11px] text-warning">
+                    <p className="text-xs text-warning">
                       Server belum bisa build APK: {[!apkEnv.java && 'Java 17', !apkEnv.androidSdk && 'Android SDK'].filter(Boolean).join(' dan ')} belum terpasang.
                       Pasang sekali lewat SSH (JDK 17 dan Android SDK, lihat bagian build APK di README), lalu buka lagi halaman ini.
                     </p>
                   </div>
                 )}
                 {qrisApk?.status === 'building' && (
-                  <p className="text-[11px] text-info">Build berjalan di server — biasanya 2-5 menit. Halaman ini otomatis update saat selesai.</p>
+                  <p className="text-xs text-info">Build berjalan di server — biasanya 2-5 menit. Halaman ini otomatis update saat selesai.</p>
                 )}
                 {qrisApk?.status === 'failed' && (
-                  <p className="text-[11px] text-danger">Build gagal: {qrisApk.error || 'cek Java 17 dan Android SDK di server'}</p>
+                  <p className="text-xs text-danger">Build gagal: {qrisApk.error || 'cek Java 17 dan Android SDK di server'}</p>
                 )}
               </div>
 
               {/* Simulasi / Testing QRIS Mandiri */}
               <div className="p-2.5 bg-orange-500/10 border border-orange-500/20 rounded-lg space-y-2">
-                <p className="text-[11px] font-semibold text-orange-600 dark:text-orange-400">Simulasi Pembayaran QRIS (Testing)</p>
-                <p className="text-[11px] text-muted-foreground">Masukkan Order ID dari invoice QRIS Mandiri yang masih pending untuk mensimulasikan pembayaran masuk tanpa menggunakan HP Android.</p>
+                <p className="text-xs font-semibold text-orange-600 dark:text-orange-400">Simulasi Pembayaran QRIS (Testing)</p>
+                <p className="text-xs text-muted-foreground">Masukkan Order ID dari invoice QRIS Mandiri yang masih pending untuk mensimulasikan pembayaran masuk tanpa menggunakan HP Android.</p>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -911,7 +910,7 @@ export default function PaymentGatewayPage() {
                   </button>
                 </div>
                 {qrisTest.result && (
-                  <div className={`p-2 rounded-lg text-[11px] ${qrisTest.result.success ? 'bg-success/10 border border-success/20 text-success' : 'bg-destructive/10 border border-destructive/20 text-destructive'}`}>
+                  <div className={`p-2 rounded-lg text-xs ${qrisTest.result.success ? 'bg-success/10 border border-success/20 text-success' : 'bg-destructive/10 border border-destructive/20 text-destructive'}`}>
                     <p className="font-semibold">{qrisTest.result.message}</p>
                     {qrisTest.result.success && qrisTest.result.invoiceId && (
                       <p className="text-muted-foreground mt-0.5">Invoice: {qrisTest.result.invoiceId} • Base: Rp {qrisTest.result.baseAmount?.toLocaleString('id-ID')} • Unique: Rp {qrisTest.result.uniqueAmount?.toLocaleString('id-ID')}</p>
@@ -925,7 +924,7 @@ export default function PaymentGatewayPage() {
               <button
                 onClick={saveQris}
                 disabled={saving || (qrisForm.enabled && !qrisForm.staticCode)}
-                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white hover:brightness-110 text-xs font-medium rounded-xl disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white hover:bg-[var(--primary-hover)] text-xs font-medium rounded-xl disabled:opacity-50"
               >
                 {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
                 Save QRIS Mandiri Configuration
@@ -947,25 +946,25 @@ export default function PaymentGatewayPage() {
             </div>
             <div className="p-3 space-y-3 overflow-y-auto max-h-[70vh]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div><span className="text-[11px] text-muted-foreground block">{t('paymentGateway.timestampLabel')}</span><span className="font-medium">{formatWIB(new Date(selectedLog.createdAt), 'dd MMM yyyy HH:mm:ss')}</span></div>
-                <div><span className="text-[11px] text-muted-foreground block">{t('paymentGateway.gatewayLabel')}</span><span className="font-medium capitalize">{selectedLog.gateway}</span></div>
-                <div><span className="text-[11px] text-muted-foreground block">{t('paymentGateway.orderIdLabel')}</span><span className="font-mono text-[11px]">{selectedLog.orderId}</span></div>
-                <div><span className="text-[11px] text-muted-foreground block">{t('paymentGateway.transactionIdLabel')}</span><span className="font-mono text-[11px]">{selectedLog.transactionId || '-'}</span></div>
-                <div><span className="text-[11px] text-muted-foreground block">Status</span><span className="font-medium">{selectedLog.status}</span></div>
-                <div><span className="text-[11px] text-muted-foreground block">{t('paymentGateway.amountLabel')}</span><span className="font-medium">{formatAmount(selectedLog.amount)}</span></div>
-                <div><span className="text-[11px] text-muted-foreground block">{t('paymentGateway.successLabel')}</span><span className="font-medium">{selectedLog.success ? 'Yes' : 'No'}</span></div>
-                {selectedLog.errorMessage && <div className="col-span-2"><span className="text-[11px] text-destructive block">{t('paymentGateway.errorLabel')}</span><span className="text-destructive text-[11px]">{selectedLog.errorMessage}</span></div>}
+                <div><span className="text-xs text-muted-foreground block">{t('paymentGateway.timestampLabel')}</span><span className="font-medium">{formatWIB(new Date(selectedLog.createdAt), 'dd MMM yyyy HH:mm:ss')}</span></div>
+                <div><span className="text-xs text-muted-foreground block">{t('paymentGateway.gatewayLabel')}</span><span className="font-medium capitalize">{selectedLog.gateway}</span></div>
+                <div><span className="text-xs text-muted-foreground block">{t('paymentGateway.orderIdLabel')}</span><span className="font-mono text-xs">{selectedLog.orderId}</span></div>
+                <div><span className="text-xs text-muted-foreground block">{t('paymentGateway.transactionIdLabel')}</span><span className="font-mono text-xs">{selectedLog.transactionId || '-'}</span></div>
+                <div><span className="text-xs text-muted-foreground block">Status</span><span className="font-medium">{selectedLog.status}</span></div>
+                <div><span className="text-xs text-muted-foreground block">{t('paymentGateway.amountLabel')}</span><span className="font-medium">{formatAmount(selectedLog.amount)}</span></div>
+                <div><span className="text-xs text-muted-foreground block">{t('paymentGateway.successLabel')}</span><span className="font-medium">{selectedLog.success ? 'Yes' : 'No'}</span></div>
+                {selectedLog.errorMessage && <div className="col-span-2"><span className="text-xs text-destructive block">{t('paymentGateway.errorLabel')}</span><span className="text-destructive text-xs">{selectedLog.errorMessage}</span></div>}
               </div>
               {selectedLog.payload && (
                 <div>
-                  <span className="text-[11px] text-muted-foreground block mb-1">{t('paymentGateway.payloadLabel')}</span>
-                  <pre className="bg-zinc-900 text-zinc-100 p-2 rounded text-[11px] overflow-x-auto">{JSON.stringify(JSON.parse(selectedLog.payload), null, 2)}</pre>
+                  <span className="text-xs text-muted-foreground block mb-1">{t('paymentGateway.payloadLabel')}</span>
+                  <pre className="bg-zinc-900 text-zinc-100 p-2 rounded text-xs overflow-x-auto">{JSON.stringify(JSON.parse(selectedLog.payload), null, 2)}</pre>
                 </div>
               )}
               {selectedLog.response && (
                 <div>
-                  <span className="text-[11px] text-muted-foreground block mb-1">{t('paymentGateway.responseLabel')}</span>
-                  <pre className="bg-zinc-900 text-zinc-100 p-2 rounded text-[11px] overflow-x-auto">{JSON.stringify(JSON.parse(selectedLog.response), null, 2)}</pre>
+                  <span className="text-xs text-muted-foreground block mb-1">{t('paymentGateway.responseLabel')}</span>
+                  <pre className="bg-zinc-900 text-zinc-100 p-2 rounded text-xs overflow-x-auto">{JSON.stringify(JSON.parse(selectedLog.response), null, 2)}</pre>
                 </div>
               )}
             </div>

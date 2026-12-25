@@ -280,7 +280,7 @@ export default function RegistrationsPage() {
       REJECTED: 'bg-destructive/10 text-destructive',
     };
     return (
-      <span className={`px-1.5 py-0.5 rounded text-[11px] font-medium ${styles[status] || 'bg-muted text-muted-foreground'}`}>
+      <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${styles[status] || 'bg-muted text-muted-foreground'}`}>
         {status}
       </span>
     );
@@ -298,8 +298,7 @@ export default function RegistrationsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><UserPlus className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               {t('pppoe.registrationsTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.registrationsSubtitle')}</p>
@@ -317,29 +316,29 @@ export default function RegistrationsPage() {
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-muted-foreground">{t('common.total')}</div>
+              <div className="text-xs font-medium text-muted-foreground">{t('common.total')}</div>
               <div className="text-lg font-bold text-foreground">{stats.total}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-warning flex items-center gap-1">
+              <div className="text-xs font-medium text-warning flex items-center gap-1">
                 <Clock className="w-2.5 h-2.5" /> {t('pppoe.pending')}
               </div>
               <div className="text-lg font-bold text-warning">{stats.pending}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-primary">{t('pppoe.approved')}</div>
+              <div className="text-xs font-medium text-primary">{t('pppoe.approved')}</div>
               <div className="text-lg font-bold text-primary">{stats.approved}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-accent">{t('pppoe.installed')}</div>
+              <div className="text-xs font-medium text-accent">{t('pppoe.installed')}</div>
               <div className="text-lg font-bold text-accent">{stats.installed}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-success">{t('pppoe.active')}</div>
+              <div className="text-xs font-medium text-success">{t('pppoe.active')}</div>
               <div className="text-lg font-bold text-success">{stats.active}</div>
             </div>
             <div className="bg-card p-2.5 rounded-lg border border-border">
-              <div className="text-[11px] font-medium text-destructive">{t('pppoe.rejected')}</div>
+              <div className="text-xs font-medium text-destructive">{t('pppoe.rejected')}</div>
               <div className="text-lg font-bold text-destructive">{stats.rejected}</div>
             </div>
           </div>
@@ -395,39 +394,39 @@ export default function RegistrationsPage() {
                   <div>
                     <span className="text-muted-foreground">{t('pppoe.contact')}:</span>
                     <p className="font-medium">{reg.phone}</p>
-                    {reg.email && <p className="text-[11px] text-muted-foreground">{reg.email}</p>}
+                    {reg.email && <p className="text-xs text-muted-foreground">{reg.email}</p>}
                   </div>
                   <div>
                     <span className="text-muted-foreground">{t('pppoe.profile')}:</span>
                     <p className="font-medium">{reg.profile.name}</p>
-                    <p className="text-[11px] text-success font-medium">Rp {reg.profile.price.toLocaleString()}</p>
+                    <p className="text-xs text-success font-medium">Rp {reg.profile.price.toLocaleString()}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
                   {reg.latitude && reg.longitude && (
                     <div>
                       <span className="text-muted-foreground">{t('pppoe.gpsLocation')}:</span>
-                      <button onClick={() => window.open(`https://www.google.com/maps?q=${reg.latitude},${reg.longitude}`, '_blank')} className="flex items-center gap-1 text-[11px] text-primary hover:underline mt-0.5"><MapPin className="w-3 h-3" />{t('pppoe.openMap')}</button>
+                      <button onClick={() => window.open(`https://www.google.com/maps?q=${reg.latitude},${reg.longitude}`, '_blank')} className="flex items-center gap-1 text-xs text-primary hover:underline mt-0.5"><MapPin className="w-3 h-3" />{t('pppoe.openMap')}</button>
                     </div>
                   )}
                   {reg.pppoeUser && (
                     <div>
                       <span className="text-muted-foreground">{t('pppoe.pppoeUser')}:</span>
-                      <p className="font-mono text-[11px]">{reg.pppoeUser.username}</p>
-                      <span className={`text-[11px] ${reg.pppoeUser.status === 'isolated' ? 'text-warning' : 'text-success'}`}>{reg.pppoeUser.status}</span>
+                      <p className="font-mono text-xs">{reg.pppoeUser.username}</p>
+                      <span className={`text-xs ${reg.pppoeUser.status === 'isolated' ? 'text-warning' : 'text-success'}`}>{reg.pppoeUser.status}</span>
                     </div>
                   )}
                   {reg.invoice && (
                     <div>
                       <span className="text-muted-foreground">{t('pppoe.invoice')}:</span>
-                      <p className="font-mono text-[11px]">{reg.invoice.invoiceNumber}</p>
-                      <p className="text-[11px] text-muted-foreground">Rp {reg.invoice.amount.toLocaleString()}</p>
-                      <span className={`text-[11px] ${reg.invoice.status === 'PAID' ? 'text-success' : 'text-warning'}`}>{reg.invoice.status}</span>
+                      <p className="font-mono text-xs">{reg.invoice.invoiceNumber}</p>
+                      <p className="text-xs text-muted-foreground">Rp {reg.invoice.amount.toLocaleString()}</p>
+                      <span className={`text-xs ${reg.invoice.status === 'PAID' ? 'text-success' : 'text-warning'}`}>{reg.invoice.status}</span>
                     </div>
                   )}
                   <div>
                     <span className="text-muted-foreground">{t('common.date')}:</span>
-                    <p className="text-[11px]">{formatWIB(reg.createdAt, 'dd/MM/yyyy HH:mm:ss')}</p>
+                    <p className="text-xs">{formatWIB(reg.createdAt, 'dd/MM/yyyy HH:mm:ss')}</p>
                   </div>
                 </div>
                 <div className="flex justify-end gap-1 border-t border-border pt-2">
@@ -453,15 +452,15 @@ export default function RegistrationsPage() {
             <table className="ao-table w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('pppoe.customer')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">{t('pppoe.contact')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('pppoe.profile')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('pppoe.gpsLocation')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">{t('pppoe.pppoeUser')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('pppoe.invoice')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden lg:table-cell">{t('common.date')}</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('pppoe.actions')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.customer')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden sm:table-cell">{t('pppoe.contact')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.profile')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">{t('pppoe.gpsLocation')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">{t('pppoe.pppoeUser')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden lg:table-cell">{t('pppoe.invoice')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden lg:table-cell">{t('common.date')}</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">{t('pppoe.actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -478,59 +477,59 @@ export default function RegistrationsPage() {
                       <tr key={reg.id} className="hover:bg-muted">
                         <td className="px-3 py-2">
                           <div className="font-medium text-xs text-foreground">{reg.name}</div>
-                          <div className="text-[11px] text-muted-foreground truncate max-w-[150px]">{reg.address}</div>
+                          <div className="text-xs text-muted-foreground truncate max-w-[150px]">{reg.address}</div>
                         </td>
                         <td className="px-3 py-2 hidden sm:table-cell">
                           <div className="text-xs">{reg.phone}</div>
-                          {reg.email && <div className="text-[11px] text-muted-foreground">{reg.email}</div>}
+                          {reg.email && <div className="text-xs text-muted-foreground">{reg.email}</div>}
                         </td>
                         <td className="px-3 py-2">
                           <div className="font-medium text-xs">{reg.profile.name}</div>
-                          <div className="text-[11px] text-success font-medium">Rp {reg.profile.price.toLocaleString()}</div>
+                          <div className="text-xs text-success font-medium">Rp {reg.profile.price.toLocaleString()}</div>
                         </td>
                         <td className="px-3 py-2">{getStatusBadge(reg.status)}</td>
                         <td className="px-3 py-2 hidden md:table-cell">
                           {reg.latitude && reg.longitude ? (
                             <button
                               onClick={() => window.open(`https://www.google.com/maps?q=${reg.latitude},${reg.longitude}`, '_blank')}
-                              className="flex items-center gap-1 px-2 py-1 text-[11px] text-primary hover:bg-primary/10 rounded transition"
+                              className="flex items-center gap-1 px-2 py-1 text-xs text-primary hover:bg-primary/10 rounded transition"
                               title={`Lat: ${reg.latitude.toFixed(6)}, Lng: ${reg.longitude.toFixed(6)}`}
                             >
                               <MapPin className="w-3 h-3" />
                               {t('pppoe.openMap')}
                             </button>
                           ) : (
-                            <span className="text-muted-foreground text-[11px]">-</span>
+                            <span className="text-muted-foreground text-xs">-</span>
                           )}
                         </td>
                         <td className="px-3 py-2 hidden md:table-cell">
                           {reg.pppoeUser ? (
                             <div>
-                              <div className="font-mono text-[11px]">{reg.pppoeUser.username}</div>
-                              <span className={`text-[11px] ${reg.pppoeUser.status === 'isolated' ? 'text-warning' : 'text-success'}`}>
+                              <div className="font-mono text-xs">{reg.pppoeUser.username}</div>
+                              <span className={`text-xs ${reg.pppoeUser.status === 'isolated' ? 'text-warning' : 'text-success'}`}>
                                 {reg.pppoeUser.status}
                               </span>
                             </div>
                           ) : (
-                            <span className="text-muted-foreground text-[11px]">-</span>
+                            <span className="text-muted-foreground text-xs">-</span>
                           )}
                         </td>
                         <td className="px-3 py-2 hidden lg:table-cell">
                           {reg.invoice ? (
                             <div>
-                              <div className="font-mono text-[11px]">{reg.invoice.invoiceNumber}</div>
-                              <div className="text-[11px] text-muted-foreground">Rp {reg.invoice.amount.toLocaleString()}</div>
-                              <span className={`text-[11px] ${reg.invoice.status === 'PAID' ? 'text-success' : 'text-warning'}`}>
+                              <div className="font-mono text-xs">{reg.invoice.invoiceNumber}</div>
+                              <div className="text-xs text-muted-foreground">Rp {reg.invoice.amount.toLocaleString()}</div>
+                              <span className={`text-xs ${reg.invoice.status === 'PAID' ? 'text-success' : 'text-warning'}`}>
                                 {reg.invoice.status}
                               </span>
                             </div>
                           ) : reg.status === 'APPROVED' ? (
-                            <span className="text-primary text-[11px]">{t('pppoe.awaiting')}</span>
+                            <span className="text-primary text-xs">{t('pppoe.awaiting')}</span>
                           ) : (
-                            <span className="text-muted-foreground text-[11px]">-</span>
+                            <span className="text-muted-foreground text-xs">-</span>
                           )}
                         </td>
-                        <td className="px-3 py-2 text-[11px] text-muted-foreground hidden lg:table-cell">
+                        <td className="px-3 py-2 text-xs text-muted-foreground hidden lg:table-cell">
                           {formatWIB(reg.createdAt, 'dd/MM/yyyy HH:mm:ss')}
                         </td>
                         <td className="px-3 py-2">
@@ -616,12 +615,12 @@ export default function RegistrationsPage() {
                     <div>
                       <ModalLabel>Username (opsional)</ModalLabel>
                       <ModalInput type="text" placeholder="Auto: nama-nomor" value={customUsername} onChange={(e) => setCustomUsername(e.target.value)} />
-                      <p className="text-[11px] text-muted-foreground mt-1">Kosongkan untuk auto-generate</p>
+                      <p className="text-xs text-muted-foreground mt-1">Kosongkan untuk auto-generate</p>
                     </div>
                     <div>
                       <ModalLabel>Password (opsional)</ModalLabel>
                       <ModalInput type="text" placeholder="Auto: sama dgn username" value={customPassword} onChange={(e) => setCustomPassword(e.target.value)} />
-                      <p className="text-[11px] text-muted-foreground mt-1">Kosongkan untuk auto-generate</p>
+                      <p className="text-xs text-muted-foreground mt-1">Kosongkan untuk auto-generate</p>
                     </div>
                   </div>
                 )}
@@ -645,11 +644,11 @@ export default function RegistrationsPage() {
                   <div className="space-y-2">
                     <label className={`flex items-center p-2.5 border rounded-lg cursor-pointer transition ${subscriptionType === 'POSTPAID' ? 'border-brand-500 bg-brand-500/10 ' : 'border-border hover:border-border'}`}>
                       <input type="radio" name="subscriptionType" value="POSTPAID" checked={subscriptionType === 'POSTPAID'} onChange={(e) => { setSubscriptionType(e.target.value as 'POSTPAID'); setProrate(true); }} className="w-4 h-4 text-brand-500 border-border bg-card focus:ring-brand-500" />
-                      <div className="ml-3 flex-1"><div className="text-xs font-medium text-foreground">{t('pppoe.postpaid')}</div><div className="text-[11px] text-muted-foreground">{t('pppoe.monthlyBillingDesc')}</div></div>
+                      <div className="ml-3 flex-1"><div className="text-xs font-medium text-foreground">{t('pppoe.postpaid')}</div><div className="text-xs text-muted-foreground">{t('pppoe.monthlyBillingDesc')}</div></div>
                     </label>
                     <label className={`flex items-center p-2.5 border rounded-lg cursor-pointer transition ${subscriptionType === 'PREPAID' ? 'border-brand-500 bg-brand-500/10 ' : 'border-border hover:border-border'}`}>
                       <input type="radio" name="subscriptionType" value="PREPAID" checked={subscriptionType === 'PREPAID'} onChange={(e) => { setSubscriptionType(e.target.value as 'PREPAID'); setProrate(false); }} className="w-4 h-4 text-brand-500 border-border bg-card focus:ring-brand-500" />
-                      <div className="ml-3 flex-1"><div className="text-xs font-medium text-foreground">{t('pppoe.prepaid')}</div><div className="text-[11px] text-muted-foreground">{t('pppoe.prepaidValidityDesc')}</div></div>
+                      <div className="ml-3 flex-1"><div className="text-xs font-medium text-foreground">{t('pppoe.prepaid')}</div><div className="text-xs text-muted-foreground">{t('pppoe.prepaidValidityDesc')}</div></div>
                     </label>
                   </div>
                 </div>
@@ -659,7 +658,7 @@ export default function RegistrationsPage() {
                     <ModalSelect value={billingDay} onChange={(e) => setBillingDay(e.target.value)}>
                       {Array.from({ length: 31 }, (_, i) => i + 1).map(day => (<option key={day} value={day} className="dark:bg-card">{t('pppoe.dayOf')} {day}</option>))}
                     </ModalSelect>
-                    <p className="text-[11px] text-muted-foreground mt-1">{subscriptionType === 'POSTPAID' ? t('pppoe.monthlyDueDateLabel') : 'Setelah masa prorata, pelanggan memperpanjang setiap bulan di tanggal ini.'}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{subscriptionType === 'POSTPAID' ? t('pppoe.monthlyDueDateLabel') : 'Setelah masa prorata, pelanggan memperpanjang setiap bulan di tanggal ini.'}</p>
                   </div>
                 )}
                 <div>
@@ -673,7 +672,7 @@ export default function RegistrationsPage() {
                     {areas.map((a) => <option key={a.id} value={a.id} className="dark:bg-card">{a.name}</option>)}
                   </ModalSelect>
                   {selectedRegistration.area && (
-                    <p className="text-[11px] text-brand-500 mt-1">Dipilih saat daftar: <strong>{selectedRegistration.area.name}</strong></p>
+                    <p className="text-xs text-brand-500 mt-1">Dipilih saat daftar: <strong>{selectedRegistration.area.name}</strong></p>
                   )}
                 </div>
                 <div>
@@ -682,7 +681,7 @@ export default function RegistrationsPage() {
                     <option value="" className="dark:bg-card">-- Pilih Router (opsional) --</option>
                     {routers.map((r) => <option key={r.id} value={r.id} className="dark:bg-card">{r.name} ({r.ipAddress})</option>)}
                   </ModalSelect>
-                  <p className="text-[11px] text-muted-foreground mt-1">Router MikroTik tempat pelanggan ini terhubung</p>
+                  <p className="text-xs text-muted-foreground mt-1">Router MikroTik tempat pelanggan ini terhubung</p>
                 </div>
                 <FirstInvoicePanel
                   profileId={selectedRegistration.profile.id}

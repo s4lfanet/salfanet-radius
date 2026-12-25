@@ -97,11 +97,11 @@ export default function EVoucherPage() {
       <div className="max-w-5xl mx-auto px-4 mb-5 relative z-10">
         {/* Title Section */}
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-card border border-border rounded-xl  mb-3 backdrop-blur-md">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-card border border-border rounded-xl  mb-3">
             <Wifi className="w-7 h-7 text-primary" />
           </div>
           <h1 className="salfanet-page-title">Beli Voucher WiFi</h1>
-          <p className="text-sm text-muted-foreground/80 tracking-wide">Pilih paket sesuai kebutuhan Anda</p>
+          <p className="text-sm text-muted-foreground/80">Pilih paket sesuai kebutuhan Anda</p>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export default function EVoucherPage() {
             </h2>
             
             {profiles.length === 0 ? (
-              <div className="bg-card backdrop-blur-md border-2 border-dashed border-border rounded-lg p-6 text-center">
+              <div className="bg-card border-2 border-dashed border-border rounded-lg p-6 text-center">
                 <Wifi className="w-8 h-8 text-primary/60 mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground/60">Belum ada paket tersedia</p>
               </div>
@@ -134,7 +134,7 @@ export default function EVoucherPage() {
                   >
                     <div className="flex justify-between items-start mb-3">
                       <div className="flex-1">
-                        <span className="inline-flex items-center gap-1 px-2 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/50 text-[11px] font-semibold rounded-md mb-2 ">
+                        <span className="inline-flex items-center gap-1 px-2 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/50 text-xs font-semibold rounded-md mb-2 ">
                           <Clock className="w-3 h-3" />
                           {formatValidity(profile.validityValue, profile.validityUnit)}
                         </span>
@@ -150,7 +150,7 @@ export default function EVoucherPage() {
                     </div>
                     <div className="pt-3 border-t border-border flex justify-between items-center">
                       <div>
-                        <p className="text-[11px] text-muted-foreground/60 font-medium">Harga</p>
+                        <p className="text-xs text-muted-foreground/60 font-medium">Harga</p>
                         <p className="text-base font-bold text-brand-500">{formatCurrency(profile.sellingPrice)}</p>
                       </div>
                       <button className={`px-3 py-1.5 text-xs font-bold rounded-md transition ${
@@ -305,7 +305,7 @@ export default function EVoucherPage() {
 
       {/* Footer */}
       <div className="mt-8 py-4 border-t border-primary/30">
-        <p className="text-center text-[11px] text-gray-500">Powered by {poweredBy}</p>
+        <p className="text-center text-xs text-gray-500">Powered by {poweredBy}</p>
       </div>
     </div>
   );

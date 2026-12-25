@@ -471,7 +471,7 @@ export default function PPPoEProfilesPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.profilesTitle')}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.profilesTitle')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.profilesSubtitle')}</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -484,7 +484,7 @@ export default function PPPoEProfilesPage() {
             <button onClick={handleExport} disabled={profiles.length === 0} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded hover:bg-muted text-muted-foreground transition-colors disabled:opacity-40">
               <Download className="h-3 w-3" />Export
             </button>
-            <button onClick={() => { resetForm(); setEditingProfile(null); setIsDialogOpen(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded transition-colors">
+            <button onClick={() => { resetForm(); setEditingProfile(null); setIsDialogOpen(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded transition-colors">
               <Plus className="h-3 w-3" />{t('pppoe.addProfile')}
             </button>
           </div>
@@ -494,19 +494,19 @@ export default function PPPoEProfilesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
           <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{profiles.length}</p></div>
+              <div><p className="text-table font-medium text-muted-foreground">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{profiles.length}</p></div>
               <FileText className="h-7 w-7 text-brand-500" />
             </div>
           </div>
           <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <div><p className="text-[13px] font-medium text-muted-foreground">{t('pppoe.active')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{profiles.filter(p => p.isActive).length}</p></div>
+              <div><p className="text-table font-medium text-muted-foreground">{t('pppoe.active')}</p><p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{profiles.filter(p => p.isActive).length}</p></div>
               <CheckCircle2 className="h-7 w-7 text-green-600 dark:text-green-400" />
             </div>
           </div>
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
-              <div><p className="text-[11px] text-muted-foreground">{t('pppoe.synced')}</p><p className="text-base font-bold text-primary">{profiles.filter(p => p.syncedToRadius).length}</p></div>
+              <div><p className="text-xs text-muted-foreground">{t('pppoe.synced')}</p><p className="text-base font-bold text-primary">{profiles.filter(p => p.syncedToRadius).length}</p></div>
               <CheckCircle2 className="h-5 w-5 text-primary" />
             </div>
           </div>
@@ -525,9 +525,9 @@ export default function PPPoEProfilesPage() {
                     {profile.description && <p className="text-xs text-muted-foreground mt-0.5">{profile.description}</p>}
                   </div>
                   {profile.syncedToRadius ? (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-success/10 text-success"><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />{t('pppoe.synced')}</span>
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-success/10 text-success"><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />{t('pppoe.synced')}</span>
                   ) : (
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-warning/10 text-warning"><XCircle className="h-2.5 w-2.5 mr-0.5" />{t('pppoe.pending')}</span>
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-warning/10 text-warning"><XCircle className="h-2.5 w-2.5 mr-0.5" />{t('pppoe.pending')}</span>
                   )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
@@ -555,14 +555,14 @@ export default function PPPoEProfilesPage() {
             <table className="ao-table w-full min-w-[900px]">
               <thead className="bg-muted/50">
                 <tr>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Nama Paket</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Group RADIUS</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Kecepatan</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-muted-foreground">Harga</th>
-                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">Pelanggan</th>
-                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">Status</th>
-                  <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-muted-foreground">RADIUS</th>
-                  <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-muted-foreground">Aksi</th>
+                  <th className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground">Nama Paket</th>
+                  <th className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground">Group RADIUS</th>
+                  <th className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground">Kecepatan</th>
+                  <th className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground">Harga</th>
+                  <th className="px-3 py-2.5 text-center text-xs font-semibold text-muted-foreground">Pelanggan</th>
+                  <th className="px-3 py-2.5 text-center text-xs font-semibold text-muted-foreground">Status</th>
+                  <th className="px-3 py-2.5 text-center text-xs font-semibold text-muted-foreground">RADIUS</th>
+                  <th className="px-3 py-2.5 text-right text-xs font-semibold text-muted-foreground">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -581,11 +581,11 @@ export default function PPPoEProfilesPage() {
                     <tr key={profile.id} className="hover:bg-muted/30 transition-colors">
                       <td className="px-3 py-2.5">
                         <p className="font-medium text-xs text-foreground">{profile.name}</p>
-                        {profile.description && <p className="text-[11px] text-muted-foreground truncate max-w-[160px] mt-0.5">{profile.description}</p>}
-                        <p className="text-[11px] text-muted-foreground mt-0.5">{profile.validityValue} {profile.validityUnit === 'MONTHS' ? 'Bulan' : 'Hari'}</p>
+                        {profile.description && <p className="text-xs text-muted-foreground truncate max-w-[160px] mt-0.5">{profile.description}</p>}
+                        <p className="text-xs text-muted-foreground mt-0.5">{profile.validityValue} {profile.validityUnit === 'MONTHS' ? 'Bulan' : 'Hari'}</p>
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-primary/10 text-primary border border-border">{profile.groupName}</span>
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-primary/10 text-primary border border-border">{profile.groupName}</span>
                       </td>
                       <td className="px-3 py-2.5">
                         <div className="flex flex-col gap-0.5">
@@ -593,11 +593,11 @@ export default function PPPoEProfilesPage() {
                           <span className="text-xs text-muted-foreground">↑ {profile.uploadSpeed} Mbps</span>
                         </div>
                         {profile.rateLimit && profile.rateLimit.includes(' ') && (
-                          <p className="text-[11px] text-muted-foreground mt-0.5 font-mono truncate max-w-[120px]">{profile.rateLimit}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5 font-mono truncate max-w-[120px]">{profile.rateLimit}</p>
                         )}
                       </td>
                       <td className="px-3 py-2.5">
-                        <div className="space-y-0.5 text-[11px]">
+                        <div className="space-y-0.5 text-xs">
                           {profile.hpp != null && (
                             <div className="flex justify-between gap-4">
                               <span className="text-muted-foreground">Modal</span>
@@ -630,23 +630,23 @@ export default function PPPoEProfilesPage() {
                       </td>
                       <td className="px-3 py-2.5 text-center">
                         <span className="text-sm font-semibold text-foreground">{profile.userCount ?? 0}</span>
-                        <p className="text-[11px] text-muted-foreground">pelanggan</p>
+                        <p className="text-xs text-muted-foreground">pelanggan</p>
                       </td>
                       <td className="px-3 py-2.5 text-center">
                         {profile.isActive ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Aktif</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Aktif</span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-1" />Nonaktif</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-1" />Nonaktif</span>
                         )}
                         {profile.hiddenFromPublic && (
-                          <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Tersembunyi</span>
+                          <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Tersembunyi</span>
                         )}
                       </td>
                       <td className="px-3 py-2.5 text-center">
                         {profile.syncedToRadius ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Sync</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Sync</span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20"><XCircle className="h-2.5 w-2.5 mr-1" />Pending</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20"><XCircle className="h-2.5 w-2.5 mr-1" />Pending</span>
                         )}
                       </td>
                       <td className="px-3 py-2.5 text-right">
@@ -730,7 +730,7 @@ export default function PPPoEProfilesPage() {
                   placeholder="Default mengikuti nama paket"
                   className={`font-mono ${fieldErrors['groupName'] ? 'border-red-500' : ''}`}
                 />
-                <p className="text-[11px] text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   {formData.groupName && formData.groupName === getAutoGroupName(formData.name)
                     ? <span>Auto-generate · <button type="button" className="text-primary hover:underline" onClick={() => setFormData(prev => ({...prev, groupName: ''}))}>Edit untuk kustomisasi</button></span>
                     : 'Dipakai sebagai Group RADIUS dan otomatis jadi nama PPP Profile MikroTik'
@@ -742,7 +742,7 @@ export default function PPPoEProfilesPage() {
               <div>
                 <div className="flex items-center justify-between mb-2 min-w-0">
                   <ModalLabel className="mb-0" required>Kecepatan</ModalLabel>
-                  <div className="flex rounded overflow-hidden border border-border text-[11px]">
+                  <div className="flex rounded overflow-hidden border border-border text-xs">
                     {(['Mbps', 'Kbps'] as UnitType[]).map(u => (
                       <button key={u} type="button" onClick={() => setFormData({ ...formData, speedUnit: u })}
                         className={`px-3 py-1 transition-colors ${formData.speedUnit === u ? 'bg-primary text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}>
@@ -756,14 +756,14 @@ export default function PPPoEProfilesPage() {
                     <ModalLabel required>Download ({formData.speedUnit})</ModalLabel>
                     <ModalInput type="number" min="1" value={formData.downloadSpeed} onChange={(e) => setFormData({ ...formData, downloadSpeed: e.target.value })} required />
                     {toKbpsDisplay(formData.downloadSpeed, formData.speedUnit) && (
-                      <p className="text-[11px] text-brand-500 mt-1">{toKbpsDisplay(formData.downloadSpeed, formData.speedUnit)}</p>
+                      <p className="text-xs text-brand-500 mt-1">{toKbpsDisplay(formData.downloadSpeed, formData.speedUnit)}</p>
                     )}
                   </div>
                   <div>
                     <ModalLabel required>Upload ({formData.speedUnit})</ModalLabel>
                     <ModalInput type="number" min="1" value={formData.uploadSpeed} onChange={(e) => setFormData({ ...formData, uploadSpeed: e.target.value })} required />
                     {toKbpsDisplay(formData.uploadSpeed, formData.speedUnit) && (
-                      <p className="text-[11px] text-brand-500 mt-1">{toKbpsDisplay(formData.uploadSpeed, formData.speedUnit)}</p>
+                      <p className="text-xs text-brand-500 mt-1">{toKbpsDisplay(formData.uploadSpeed, formData.speedUnit)}</p>
                     )}
                   </div>
                 </div>
@@ -775,7 +775,7 @@ export default function PPPoEProfilesPage() {
                 <select
                   value={formData.radiusPoolName}
                   onChange={(e) => setFormData({ ...formData, radiusPoolName: e.target.value })}
-                  className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                 >
                   <option value="">Auto - dari speed tier ({formData.downloadSpeed}Mbps-Pool)</option>
                   {radiusPools.map(p => (
@@ -795,11 +795,11 @@ export default function PPPoEProfilesPage() {
                   className="w-full flex items-center gap-2 px-4 py-3 text-xs font-medium hover:bg-muted/50 transition-colors text-left">
                   {showBurst ? <ChevronDown className="h-3.5 w-3.5 text-brand-500" /> : <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />}
                   <span>Pengaturan Burst (MikroTik)</span>
-                  <span className="text-[11px] font-normal text-muted-foreground ml-1">opsional - kecepatan sementara saat awal koneksi</span>
+                  <span className="text-xs font-normal text-muted-foreground ml-1">opsional - kecepatan sementara saat awal koneksi</span>
                 </button>
                 {showBurst && (
                   <div className="px-4 pb-4 space-y-3 border-t border-border bg-muted/20">
-                    <p className="text-[11px] text-muted-foreground pt-3">
+                    <p className="text-xs text-muted-foreground pt-3">
                       Burst memberi kecepatan lebih tinggi sementara. Aktif saat trafik rata-rata di bawah <strong>threshold</strong> selama <strong>burst time</strong> detik.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -816,24 +816,24 @@ export default function PPPoEProfilesPage() {
                       <div>
                         <ModalLabel>Threshold Download ({formData.speedUnit})</ModalLabel>
                         <ModalInput type="number" min="0" value={formData.burstThresholdDownload} onChange={(e) => setFormData({ ...formData, burstThresholdDownload: e.target.value })} placeholder={formData.downloadSpeed ? String(Math.round(parseInt(formData.downloadSpeed) * 0.8)) : '8'} />
-                        <p className="text-[11px] text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
                       </div>
                       <div>
                         <ModalLabel>Threshold Upload ({formData.speedUnit})</ModalLabel>
                         <ModalInput type="number" min="0" value={formData.burstThresholdUpload} onChange={(e) => setFormData({ ...formData, burstThresholdUpload: e.target.value })} placeholder={formData.uploadSpeed ? String(Math.round(parseInt(formData.uploadSpeed) * 0.8)) : '8'} />
-                        <p className="text-[11px] text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Kosong = pakai kecepatan normal</p>
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <ModalLabel>Burst Time (detik)</ModalLabel>
                         <ModalInput type="number" min="1" value={formData.burstTime} onChange={(e) => setFormData({ ...formData, burstTime: e.target.value })} />
-                        <p className="text-[11px] text-muted-foreground mt-0.5">Durasi pengukuran rata-rata (umumnya 8 detik)</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Durasi pengukuran rata-rata (umumnya 8 detik)</p>
                       </div>
                       <div>
                         <ModalLabel>Priority (1-8)</ModalLabel>
                         <ModalInput type="number" min="1" max="8" value={formData.priority} onChange={(e) => setFormData({ ...formData, priority: e.target.value })} />
-                        <p className="text-[11px] text-muted-foreground mt-0.5">1=tertinggi, 8=terendah (default 8)</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">1=tertinggi, 8=terendah (default 8)</p>
                       </div>
                     </div>
                     <div>
@@ -841,14 +841,14 @@ export default function PPPoEProfilesPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <ModalInput type="number" min="0" value={formData.limitAtDownload} onChange={(e) => setFormData({ ...formData, limitAtDownload: e.target.value })} placeholder="0" />
-                          <p className="text-[11px] text-muted-foreground mt-0.5">↓ Download minimum</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">↓ Download minimum</p>
                         </div>
                         <div>
                           <ModalInput type="number" min="0" value={formData.limitAtUpload} onChange={(e) => setFormData({ ...formData, limitAtUpload: e.target.value })} placeholder="0" />
-                          <p className="text-[11px] text-muted-foreground mt-0.5">↑ Upload minimum</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">↑ Upload minimum</p>
                         </div>
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-1">Kecepatan minimum yang selalu dijamin meski jaringan penuh (kosong = tidak dijamin)</p>
+                      <p className="text-xs text-muted-foreground mt-1">Kecepatan minimum yang selalu dijamin meski jaringan penuh (kosong = tidak dijamin)</p>
                     </div>
                   </div>
                 )}
@@ -858,7 +858,7 @@ export default function PPPoEProfilesPage() {
               <div>
                 <ModalLabel>Harga Modal / HPP (IDR)</ModalLabel>
                 <ModalInput type="number" min="0" value={formData.hpp} onChange={(e) => setFormData({ ...formData, hpp: e.target.value })} placeholder="100000" />
-                <p className="text-[11px] text-muted-foreground mt-1">Biaya pokok / harga beli dari provider upstream</p>
+                <p className="text-xs text-muted-foreground mt-1">Biaya pokok / harga beli dari provider upstream</p>
               </div>
 
               {/* Harga Jual */}
@@ -866,7 +866,7 @@ export default function PPPoEProfilesPage() {
                 <ModalLabel required>Harga Jual (IDR)</ModalLabel>
                 <ModalInput type="number" min="0" value={formData.price} onChange={(e) => setFormData({ ...formData, price: e.target.value })} placeholder="150000" required className={fieldErrors['price'] ? 'border-red-500' : ''} />
                 {(formData.price && formData.hpp) || (formData.price && formData.ppnActive) ? (
-                  <p className="text-[11px] text-green-600 dark:text-green-400 mt-1">
+                  <p className="text-xs text-green-600 dark:text-green-400 mt-1">
                     {formData.hpp && formData.price && parseInt(formData.price) > 0 && parseInt(formData.hpp) > 0 && (
                       <span>Fee reseller: Rp {(parseInt(formData.price) - parseInt(formData.hpp)).toLocaleString('id-ID')}</span>
                     )}
@@ -896,7 +896,7 @@ export default function PPPoEProfilesPage() {
                       <span className="text-xs text-muted-foreground">% (PPN Indonesia = 11%)</span>
                     </div>
                     {formData.price && (
-                      <div className="text-[11px] text-brand-500">
+                      <div className="text-xs text-brand-500">
                         Total termasuk PPN: Rp {Math.round(parseInt(formData.price) * (1 + (parseInt(formData.ppnRate) || 11) / 100)).toLocaleString('id-ID')}
                       </div>
                     )}
@@ -979,7 +979,7 @@ export default function PPPoEProfilesPage() {
                     onChange={(e) => setImportFile(e.target.files?.[0] || null)}
                     className="w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-border file:text-xs file:bg-muted file:text-foreground file:cursor-pointer hover:file:bg-muted/80"
                   />
-                  {importFile && <p className="text-[11px] text-muted-foreground mt-1">File: {importFile.name} ({(importFile.size / 1024).toFixed(1)} KB)</p>}
+                  {importFile && <p className="text-xs text-muted-foreground mt-1">File: {importFile.name} ({(importFile.size / 1024).toFixed(1)} KB)</p>}
                 </div>
               </>
             ) : (
@@ -987,17 +987,17 @@ export default function PPPoEProfilesPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3 bg-success/10 border border-success/30 rounded-lg text-center">
                     <p className="text-xl font-bold text-success">{importResults.success}</p>
-                    <p className="text-[11px] text-muted-foreground">Berhasil diimpor</p>
+                    <p className="text-xs text-muted-foreground">Berhasil diimpor</p>
                   </div>
                   <div className={`p-3 rounded-lg text-center border ${importResults.error > 0 ? 'bg-destructive/10 border-destructive/30' : 'bg-muted border-border'}`}>
                     <p className={`text-xl font-bold ${importResults.error > 0 ? 'text-destructive' : 'text-muted-foreground'}`}>{importResults.error}</p>
-                    <p className="text-[11px] text-muted-foreground">Gagal</p>
+                    <p className="text-xs text-muted-foreground">Gagal</p>
                   </div>
                 </div>
                 {importResults.errors.length > 0 && (
                   <div className="max-h-32 overflow-y-auto space-y-1">
                     {importResults.errors.map((err, i) => (
-                      <p key={i} className="text-[11px] text-destructive bg-destructive/10 px-2 py-1 rounded">{err}</p>
+                      <p key={i} className="text-xs text-destructive bg-destructive/10 px-2 py-1 rounded">{err}</p>
                     ))}
                   </div>
                 )}
@@ -1023,11 +1023,11 @@ export default function PPPoEProfilesPage() {
                   <div>
                     <ModalTitle className="text-lg">{detailProfile.name}</ModalTitle>
                     <div className="flex items-center gap-2 mt-1.5">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-primary/10 text-primary border border-border">{detailProfile.groupName}</span>
-                      <span className="text-[11px] text-muted-foreground">{detailProfile.validityValue} {detailProfile.validityUnit === 'MONTHS' ? 'MONTHS' : 'DAYS'}</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-primary/10 text-primary border border-border">{detailProfile.groupName}</span>
+                      <span className="text-xs text-muted-foreground">{detailProfile.validityValue} {detailProfile.validityUnit === 'MONTHS' ? 'MONTHS' : 'DAYS'}</span>
                       {detailProfile.isActive
-                        ? <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />Aktif</span>
-                        : <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-0.5" />Nonaktif</span>
+                        ? <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />Aktif</span>
+                        : <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-0.5" />Nonaktif</span>
                       }
                     </div>
                   </div>
@@ -1040,27 +1040,27 @@ export default function PPPoEProfilesPage() {
 
                 {/* Kecepatan */}
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-semibold mb-2">Kecepatan</p>
+                  <p className="text-xs text-muted-foreground font-semibold mb-2">Kecepatan</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="bg-muted/50 rounded-lg p-3 border border-border">
-                      <p className="text-[11px] text-muted-foreground mb-1">Download</p>
+                      <p className="text-xs text-muted-foreground mb-1">Download</p>
                       <p className="text-base font-bold text-foreground">{detailProfile.downloadSpeed} Mbps</p>
-                      <p className="text-[11px] text-muted-foreground">{(detailProfile.downloadSpeed * 1024).toLocaleString('id-ID')} Kbps</p>
+                      <p className="text-xs text-muted-foreground">{(detailProfile.downloadSpeed * 1024).toLocaleString('id-ID')} Kbps</p>
                     </div>
                     <div className="bg-muted/50 rounded-lg p-3 border border-border">
-                      <p className="text-[11px] text-muted-foreground mb-1">Upload</p>
+                      <p className="text-xs text-muted-foreground mb-1">Upload</p>
                       <p className="text-base font-bold text-foreground">{detailProfile.uploadSpeed} Mbps</p>
-                      <p className="text-[11px] text-muted-foreground">{(detailProfile.uploadSpeed * 1024).toLocaleString('id-ID')} Kbps</p>
+                      <p className="text-xs text-muted-foreground">{(detailProfile.uploadSpeed * 1024).toLocaleString('id-ID')} Kbps</p>
                     </div>
                   </div>
                   {detailProfile.rateLimit && (
-                    <p className="text-[11px] text-muted-foreground mt-2 font-mono bg-muted/30 px-2 py-1 rounded">Rate Limit: {detailProfile.rateLimit}</p>
+                    <p className="text-xs text-muted-foreground mt-2 font-mono bg-muted/30 px-2 py-1 rounded">Rate Limit: {detailProfile.rateLimit}</p>
                   )}
                 </div>
 
                 {/* Harga */}
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-semibold mb-2">Harga</p>
+                  <p className="text-xs text-muted-foreground font-semibold mb-2">Harga</p>
                   <div className="border border-border rounded-lg divide-y divide-border">
                     {detailProfile.hpp != null && (
                       <div className="flex justify-between items-center px-3 py-2 text-xs">
@@ -1095,7 +1095,7 @@ export default function PPPoEProfilesPage() {
 
                 {/* Status & Pengaturan */}
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-semibold mb-2">Pengaturan</p>
+                  <p className="text-xs text-muted-foreground font-semibold mb-2">Pengaturan</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center gap-2">
                       {detailProfile.sharedUser
@@ -1175,7 +1175,7 @@ export default function PPPoEProfilesPage() {
                     <span className="text-xs font-medium text-foreground">Pilih Router / NAS</span>
                     <button
                       type="button"
-                      className="text-[11px] text-primary hover:text-purple-300 underline"
+                      className="text-xs text-primary hover:text-purple-300 underline"
                       onClick={() => setSelectedRouterIds(
                         selectedRouterIds.length === routers.length ? [] : routers.map(r => r.id)
                       )}
@@ -1223,7 +1223,7 @@ export default function PPPoEProfilesPage() {
                       setSyncPoolRanges(`${selected.start_ip}-${selected.end_ip}`);
                     }
                   }}
-                  className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                 >
                   <option value="">-- Pilih pool (opsional, atau isi manual di bawah) --</option>
                   {radiusPools.map(p => (

@@ -196,7 +196,7 @@ function CyberConfirmModal({ options, onClose }: CyberConfirmModalProps) {
   const variantConfig = {
     danger: { icon: AlertCircle, tone: 'ao-tone-red', confirmBg: 'bg-red-600 hover:bg-red-700' },
     warning: { icon: AlertTriangle, tone: 'ao-tone-amber', confirmBg: 'bg-amber-600 hover:bg-amber-700' },
-    info: { icon: ShieldAlert, tone: 'ao-tone-blue', confirmBg: 'ao-gradient-primary hover:brightness-110' },
+    info: { icon: ShieldAlert, tone: 'ao-tone-blue', confirmBg: 'ao-gradient-primary hover:bg-[var(--primary-hover)]' },
   };
 
   const { icon: Icon, tone, confirmBg } = variantConfig[variant];
@@ -217,12 +217,12 @@ function CyberConfirmModal({ options, onClose }: CyberConfirmModalProps) {
       onClick={(e) => { if (e.target === e.currentTarget) onClose(false); }}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-slate-950/45 dark:bg-black/60" />
 
       {/* Modal */}
       <div
         className={cn(
-          'relative z-10 w-full max-w-sm rounded-[20px] border border-border p-6',
+          'relative z-10 w-full max-w-sm rounded-2xl border border-border p-6',
           'bg-card text-card-foreground shadow-lg',
           'animate-in fade-in zoom-in-95 duration-200'
         )}

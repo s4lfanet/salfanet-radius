@@ -203,8 +203,8 @@ export default function CollectorIsolirPage() {
 
           {/* Table: tablets and up. A row opens to its open invoices. */}
           <div className={cn(ui.card, 'hidden md:block overflow-x-auto')}>
-            <table className="ao-table w-full text-[13px]">
-              <thead className="border-b border-border bg-muted/50 text-[13px] text-muted-foreground">
+            <table className="ao-table w-full text-table">
+              <thead className="border-b border-border bg-muted/50 text-table text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-3 py-2.5 w-12 text-center font-medium">No</th>
                   <th scope="col" className="px-3 py-2.5 text-left font-medium">Pelanggan</th>

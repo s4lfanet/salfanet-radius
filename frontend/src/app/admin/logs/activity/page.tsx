@@ -99,8 +99,7 @@ export default function ActivityLogsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Activity className="h-5 w-5" /></span>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             {t('nav.activityLogs') || 'Log Aktivitas'}
           </h1>
         </div>
@@ -141,7 +140,7 @@ export default function ActivityLogsPage() {
           </div>
           <button
             onClick={handleSearch}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:brightness-110 text-white transition-colors"
+            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:bg-[var(--primary-hover)] text-white transition-colors"
           >
             Cari
           </button>
@@ -162,7 +161,7 @@ export default function ActivityLogsPage() {
       <div className="bg-card rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="ao-table w-full text-xs">
-            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground uppercase tracking-wide">
+            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground">
               <tr>
                 <th className="px-3 py-2 text-left font-medium">Waktu</th>
                 <th className="px-3 py-2 text-left font-medium">Pengguna</th>
@@ -197,11 +196,11 @@ export default function ActivityLogsPage() {
                         {log.username}
                       </div>
                       {log.userRole && (
-                        <div className="text-[11px] text-gray-400">{log.userRole}</div>
+                        <div className="text-xs text-gray-400">{log.userRole}</div>
                       )}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
-                      <span className="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400">
+                      <span className="inline-block px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400">
                         {log.module}
                       </span>
                     </td>
@@ -213,7 +212,7 @@ export default function ActivityLogsPage() {
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
                       <span
-                        className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-medium uppercase ${
+                        className={`inline-block px-1.5 py-0.5 rounded text-xs font-medium uppercase ${
                           STATUS_STYLES[log.status] || STATUS_STYLES.success
                         }`}
                       >

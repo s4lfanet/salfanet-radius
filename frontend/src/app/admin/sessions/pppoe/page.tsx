@@ -284,7 +284,7 @@ export default function PPPoESessionsPage() {
                     <Power className="w-4 h-4" />
                   </button>
                 </div>
-                <div className="space-y-1.5 text-[11px]">
+                <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">{t('sessions.customer')}:</span>
                     <span className="font-medium text-foreground">{session.user?.name || '-'}</span>
@@ -315,7 +315,7 @@ export default function PPPoESessionsPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">{t('sessions.macAddress')}:</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">{session.macAddress || '-'}</span>
+                    <span className="font-mono text-xs text-muted-foreground">{session.macAddress || '-'}</span>
                   </div>
                 </div>
               </div>
@@ -336,15 +336,15 @@ export default function PPPoESessionsPage() {
                     className="rounded border-border w-3.5 h-3.5"
                   />
                 </th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.serviceNumber')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.customer')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.username')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.startTime')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.lastUpdate')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.uptime')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.router')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.ipAddress')}</th>
-                <th className="px-2 py-2 text-left text-[11px] font-semibold text-muted-foreground">{t('sessions.macAddress')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.serviceNumber')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.customer')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.username')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.startTime')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.lastUpdate')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.uptime')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.router')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.ipAddress')}</th>
+                <th className="px-2 py-2 text-left text-xs font-semibold text-muted-foreground">{t('sessions.macAddress')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -371,15 +371,15 @@ export default function PPPoESessionsPage() {
                         className="rounded border-border w-3.5 h-3.5"
                       />
                     </td>
-                    <td className="px-2 py-2 font-mono text-[11px] text-foreground">{session.user?.customerId || '-'}</td>
-                    <td className="px-2 py-2 text-[11px] text-foreground">{session.user?.name || '-'}</td>
-                    <td className="px-2 py-2 font-mono text-[11px] text-muted-foreground">{session.username}</td>
-                    <td className="px-2 py-2 text-[11px] text-muted-foreground whitespace-nowrap truncate overflow-hidden">{formatDateTime(session.startTime)}</td>
-                    <td className="px-2 py-2 text-[11px] text-muted-foreground whitespace-nowrap truncate overflow-hidden">{formatDateTime(session.lastUpdate)}</td>
-                    <td className="px-2 py-2 text-[11px] font-medium text-info">{formatUptime(liveDuration(session.duration))}</td>
-                    <td className="px-2 py-2 text-[11px] text-muted-foreground">{session.router?.name || '-'}</td>
-                    <td className="px-2 py-2 font-mono text-[11px] text-muted-foreground">{session.framedIpAddress || '-'}</td>
-                    <td className="px-2 py-2 font-mono text-[11px] text-muted-foreground">{session.macAddress || '-'}</td>
+                    <td className="px-2 py-2 font-mono text-xs text-foreground">{session.user?.customerId || '-'}</td>
+                    <td className="px-2 py-2 text-xs text-foreground">{session.user?.name || '-'}</td>
+                    <td className="px-2 py-2 font-mono text-xs text-muted-foreground">{session.username}</td>
+                    <td className="px-2 py-2 text-xs text-muted-foreground whitespace-nowrap truncate overflow-hidden">{formatDateTime(session.startTime)}</td>
+                    <td className="px-2 py-2 text-xs text-muted-foreground whitespace-nowrap truncate overflow-hidden">{formatDateTime(session.lastUpdate)}</td>
+                    <td className="px-2 py-2 text-xs font-medium text-info">{formatUptime(liveDuration(session.duration))}</td>
+                    <td className="px-2 py-2 text-xs text-muted-foreground">{session.router?.name || '-'}</td>
+                    <td className="px-2 py-2 font-mono text-xs text-muted-foreground">{session.framedIpAddress || '-'}</td>
+                    <td className="px-2 py-2 font-mono text-xs text-muted-foreground">{session.macAddress || '-'}</td>
                   </tr>
                 ))
               )}

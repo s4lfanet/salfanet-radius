@@ -596,7 +596,7 @@ export default function HotspotVoucherPage() {
     <div className="bg-background relative">
       {/* ─── Delete Progress Overlay ─── */}
       {deleteOverlay.open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
           <div className="bg-card border border-red-500/60 rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 shadow-md ">
             <div className="flex justify-center mb-5">
               {deleteOverlay.phase === 'done' ? (
@@ -643,7 +643,7 @@ export default function HotspotVoucherPage() {
       )}
       {/* ─── Generate Progress Overlay ─── */}
       {genOverlay.open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
           <div className="bg-card border border-border rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 ">
             {/* Icon */}
             <div className="flex justify-center mb-5">
@@ -717,18 +717,18 @@ export default function HotspotVoucherPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.title')}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.title')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('hotspot.generateVoucher')}</p>
         </div>
         <div className="flex gap-1.5 flex-wrap">
-          <Button variant="outline" size="sm" onClick={handleDownloadTemplate} className="h-7 text-[11px] px-2"><Download className="h-3 w-3 mr-1" />{t('nav.template')}</Button>
-          <Button variant="outline" size="sm" onClick={handleExportExcel} className="h-7 text-[11px] px-2 border-success text-success hover:bg-success/10"><Download className="h-3 w-3 mr-1" />Excel</Button>
-          <Button variant="outline" size="sm" onClick={handleExportPDFList} className="h-7 text-[11px] px-2 border-destructive text-destructive hover:bg-destructive/10"><Download className="h-3 w-3 mr-1" />PDF</Button>
-          <Button variant="outline" size="sm" onClick={handleExportVoucherCards} className="h-7 text-[11px] px-2 border-primary text-primary hover:bg-primary/10"><Printer className="h-3 w-3 mr-1" />Cards</Button>
-          <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)} className="h-7 text-[11px] px-2"><Upload className="h-3 w-3 mr-1" />{t('common.import')}</Button>
-          <Button variant="outline" size="sm" onClick={() => setIsManualDialogOpen(true)} className="h-7 text-[11px] px-2"><UserPlus className="h-3 w-3 mr-1" />Tambah User</Button>
+          <Button variant="outline" size="sm" onClick={handleDownloadTemplate} className="h-7 text-xs px-2"><Download className="h-3 w-3 mr-1" />{t('nav.template')}</Button>
+          <Button variant="outline" size="sm" onClick={handleExportExcel} className="h-7 text-xs px-2 border-success text-success hover:bg-success/10"><Download className="h-3 w-3 mr-1" />Excel</Button>
+          <Button variant="outline" size="sm" onClick={handleExportPDFList} className="h-7 text-xs px-2 border-destructive text-destructive hover:bg-destructive/10"><Download className="h-3 w-3 mr-1" />PDF</Button>
+          <Button variant="outline" size="sm" onClick={handleExportVoucherCards} className="h-7 text-xs px-2 border-primary text-primary hover:bg-primary/10"><Printer className="h-3 w-3 mr-1" />Cards</Button>
+          <Button variant="outline" size="sm" onClick={() => setIsImportDialogOpen(true)} className="h-7 text-xs px-2"><Upload className="h-3 w-3 mr-1" />{t('common.import')}</Button>
+          <Button variant="outline" size="sm" onClick={() => setIsManualDialogOpen(true)} className="h-7 text-xs px-2"><UserPlus className="h-3 w-3 mr-1" />Tambah User</Button>
           <Dialog open={isGenerateDialogOpen} onOpenChange={setIsGenerateDialogOpen} modal={false}>
-            <DialogTrigger asChild><Button size="sm" className="h-7 text-[11px] px-2"><Plus className="h-3 w-3 mr-1" />{t('hotspot.generateVoucher')}</Button></DialogTrigger>
+            <DialogTrigger asChild><Button size="sm" className="h-7 text-xs px-2"><Plus className="h-3 w-3 mr-1" />{t('hotspot.generateVoucher')}</Button></DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader className="border-b pb-3">
                 <DialogTitle className="text-base font-semibold">{t('hotspot.generateVoucher')}</DialogTitle>
@@ -846,7 +846,7 @@ export default function HotspotVoucherPage() {
                         className="h-9 text-sm mt-1" 
                         required 
                       />
-                      <p className="text-[11px] text-muted-foreground mt-0.5">Termasuk prefix. Misal: prefix "HS-" + length 7 = "HS-" + 4 karakter acak</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Termasuk prefix. Misal: prefix "HS-" + length 7 = "HS-" + 4 karakter acak</p>
                     </div>
                   </div>
                 </div>
@@ -934,20 +934,20 @@ export default function HotspotVoucherPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition relative">
-          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.total}</p></div><Ticket className="h-6 w-6 text-brand-500" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-table font-medium text-muted-foreground">{t('common.total')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.total}</p></div><Ticket className="h-6 w-6 text-brand-500" /></div>
           {isSSEConnected && <div className="absolute top-2 right-2" title="Real-time updates active"><Wifi className="h-3 w-3 text-green-600 dark:text-green-400 animate-pulse" /></div>}
         </div>
         <div className="ao-card p-3">
-          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.waiting')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.waiting}</p></div><Ticket className="h-6 w-6 text-amber-400" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-table font-medium text-muted-foreground">{t('hotspot.waiting')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.waiting}</p></div><Ticket className="h-6 w-6 text-amber-400" /></div>
         </div>
         <div className="ao-card p-3">
-          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.active')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.active}</p></div><Ticket className="h-6 w-6 text-green-600 dark:text-green-400" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-table font-medium text-muted-foreground">{t('hotspot.active')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.active}</p></div><Ticket className="h-6 w-6 text-green-600 dark:text-green-400" /></div>
         </div>
         <div className="ao-card p-3">
-          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('hotspot.expired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.expired}</p></div><Ticket className="h-6 w-6 text-red-600 dark:text-red-400 drop-shadow-md " /></div>
+          <div className="flex items-center justify-between"><div><p className="text-table font-medium text-muted-foreground">{t('hotspot.expired')}</p><p className="text-lg sm:text-2xl font-bold text-foreground drop-shadow-none mt-1">{stats.expired}</p></div><Ticket className="h-6 w-6 text-red-600 dark:text-red-400 drop-shadow-md " /></div>
         </div>
         <div className="bg-card rounded-xl border border-border p-3  hover:border-border transition col-span-2 sm:col-span-1">
-          <div className="flex items-center justify-between"><div><p className="text-[13px] font-medium text-muted-foreground">{t('common.total')} {t('common.price')}</p><p className="text-xl font-bold text-foreground drop-shadow-none mt-1">{formatCurrency(stats.totalValue)}</p></div><Ticket className="h-6 w-6 text-pink-500" /></div>
+          <div className="flex items-center justify-between"><div><p className="text-table font-medium text-muted-foreground">{t('common.total')} {t('common.price')}</p><p className="text-xl font-bold text-foreground drop-shadow-none mt-1">{formatCurrency(stats.totalValue)}</p></div><Ticket className="h-6 w-6 text-pink-500" /></div>
         </div>
       </div>
 
@@ -974,15 +974,15 @@ export default function HotspotVoucherPage() {
           <div className="flex gap-1 flex-wrap">
             {selectedVouchers.length > 0 && (
               <>
-                <button onClick={handleDeleteSelected} disabled={deletingVouchers} className="px-2 py-1 text-[11px] bg-destructive text-destructive-foreground rounded flex items-center gap-0.5">{deletingVouchers ? <Loader2 className="h-2.5 w-2.5 animate-spin" /> : <Trash2 className="h-2.5 w-2.5" />}{t('common.delete')} ({selectedVouchers.length})</button>
-                <button onClick={openEditBatch} className="px-2 py-1 text-[11px] ao-gradient-primary text-white rounded flex items-center gap-0.5"><Pencil className="h-2.5 w-2.5" />Edit ({selectedVouchers.length})</button>
-                <button onClick={handleSendWhatsApp} className="px-2 py-1 text-[11px] bg-success text-success-foreground rounded flex items-center gap-0.5"><MessageCircle className="h-2.5 w-2.5" />WA ({selectedVouchers.length})</button>
-                <button onClick={handlePrintSelected} className="px-2 py-1 text-[11px] ao-gradient-primary text-white rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />{t('common.print')} ({selectedVouchers.length})</button>
+                <button onClick={handleDeleteSelected} disabled={deletingVouchers} className="px-2 py-1 text-xs bg-destructive text-destructive-foreground rounded flex items-center gap-0.5">{deletingVouchers ? <Loader2 className="h-2.5 w-2.5 animate-spin" /> : <Trash2 className="h-2.5 w-2.5" />}{t('common.delete')} ({selectedVouchers.length})</button>
+                <button onClick={openEditBatch} className="px-2 py-1 text-xs ao-gradient-primary text-white rounded flex items-center gap-0.5"><Pencil className="h-2.5 w-2.5" />Edit ({selectedVouchers.length})</button>
+                <button onClick={handleSendWhatsApp} className="px-2 py-1 text-xs bg-success text-success-foreground rounded flex items-center gap-0.5"><MessageCircle className="h-2.5 w-2.5" />WA ({selectedVouchers.length})</button>
+                <button onClick={handlePrintSelected} className="px-2 py-1 text-xs ao-gradient-primary text-white rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />{t('common.print')} ({selectedVouchers.length})</button>
               </>
             )}
-            {filterBatch && filterBatch !== 'all' && <button onClick={handlePrintBatch} className="px-2 py-1 text-[11px] bg-muted-foreground text-background rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />Batch</button>}
-            {stats.expired > 0 && <button onClick={async () => { const c = await showConfirm(`${t('common.delete')} ${t('hotspot.expired')}?`); if (!c) return; setDeleteOverlay({ open: true, phase: 'deleting', count: stats.expired, label: `${stats.expired} voucher expired`, errorMsg: '' }); try { const data = await apiAdmin<VoucherDeleteResponse>('/api/hotspot/voucher/delete-expired', { method: 'POST' }); setDeleteOverlay({ open: true, phase: 'done', count: data.count, label: '', errorMsg: '' }); queryClient.invalidateQueries({ queryKey: ['/api/hotspot/voucher'] }); setTimeout(() => setDeleteOverlay({ open: false, phase: '', count: 0, label: '', errorMsg: '' }), 2500); } catch (e: unknown) { setDeleteOverlay({ open: true, phase: 'error', count: 0, label: '', errorMsg: (e instanceof Error ? e.message : String(e)) || t('common.failed') }); } }} className="px-2 py-1 text-[11px] bg-destructive text-destructive-foreground rounded flex items-center gap-0.5"><Trash2 className="h-2.5 w-2.5" />{t('hotspot.expired')} ({stats.expired})</button>}
-            {filterBatch && filterBatch !== 'all' && <button onClick={() => setDeleteBatchCode(filterBatch)} className="px-2 py-1 text-[11px] bg-destructive text-destructive-foreground rounded flex items-center gap-0.5"><Trash2 className="h-2.5 w-2.5" />{t('common.delete')} Batch</button>}
+            {filterBatch && filterBatch !== 'all' && <button onClick={handlePrintBatch} className="px-2 py-1 text-xs bg-muted-foreground text-background rounded flex items-center gap-0.5"><Printer className="h-2.5 w-2.5" />Batch</button>}
+            {stats.expired > 0 && <button onClick={async () => { const c = await showConfirm(`${t('common.delete')} ${t('hotspot.expired')}?`); if (!c) return; setDeleteOverlay({ open: true, phase: 'deleting', count: stats.expired, label: `${stats.expired} voucher expired`, errorMsg: '' }); try { const data = await apiAdmin<VoucherDeleteResponse>('/api/hotspot/voucher/delete-expired', { method: 'POST' }); setDeleteOverlay({ open: true, phase: 'done', count: data.count, label: '', errorMsg: '' }); queryClient.invalidateQueries({ queryKey: ['/api/hotspot/voucher'] }); setTimeout(() => setDeleteOverlay({ open: false, phase: '', count: 0, label: '', errorMsg: '' }), 2500); } catch (e: unknown) { setDeleteOverlay({ open: true, phase: 'error', count: 0, label: '', errorMsg: (e instanceof Error ? e.message : String(e)) || t('common.failed') }); } }} className="px-2 py-1 text-xs bg-destructive text-destructive-foreground rounded flex items-center gap-0.5"><Trash2 className="h-2.5 w-2.5" />{t('hotspot.expired')} ({stats.expired})</button>}
+            {filterBatch && filterBatch !== 'all' && <button onClick={() => setDeleteBatchCode(filterBatch)} className="px-2 py-1 text-xs bg-destructive text-destructive-foreground rounded flex items-center gap-0.5"><Trash2 className="h-2.5 w-2.5" />{t('common.delete')} Batch</button>}
           </div>
         </div>
 
@@ -1002,14 +1002,14 @@ export default function HotspotVoucherPage() {
                     <div className="min-w-0">
                       <span className="font-mono font-bold text-sm text-foreground">{v.code}</span>
                       {v.password && v.voucherType === 'different' && (
-                        <div className="text-[11px] text-muted-foreground">P: {v.password}</div>
+                        <div className="text-xs text-muted-foreground">P: {v.password}</div>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    {v.status === 'WAITING' && <Badge className="text-[11px] px-1.5 py-0.5 bg-warning/10 text-warning">{t('hotspot.waiting')}</Badge>}
-                    {v.status === 'ACTIVE' && <Badge className="text-[11px] px-1.5 py-0.5 bg-success/10 text-success">{t('hotspot.active')}</Badge>}
-                    {v.status === 'EXPIRED' && <Badge className="text-[11px] px-1.5 py-0.5 bg-destructive/10 text-destructive">{t('hotspot.expired')}</Badge>}
+                    {v.status === 'WAITING' && <Badge className="text-xs px-1.5 py-0.5 bg-warning/10 text-warning">{t('hotspot.waiting')}</Badge>}
+                    {v.status === 'ACTIVE' && <Badge className="text-xs px-1.5 py-0.5 bg-success/10 text-success">{t('hotspot.active')}</Badge>}
+                    {v.status === 'EXPIRED' && <Badge className="text-xs px-1.5 py-0.5 bg-destructive/10 text-destructive">{t('hotspot.expired')}</Badge>}
                     <button onClick={() => openEditSingle(v)} className="p-2 text-primary hover:bg-primary/10 rounded" title="Edit Voucher"><Pencil className="h-4 w-4" /></button>
                     <button onClick={() => handleDeleteVoucher(v.id, v.code)} className="p-2 text-destructive hover:bg-destructive/10 rounded" title="Hapus Voucher">
                       <Trash2 className="h-4 w-4" />
@@ -1020,43 +1020,43 @@ export default function HotspotVoucherPage() {
                 {/* Details Grid */}
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-muted-foreground">{t('hotspot.profile')}</span>
+                    <span className="text-xs text-muted-foreground">{t('hotspot.profile')}</span>
                     <span className="text-sm text-foreground font-medium truncate">{v.profile.name}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-muted-foreground">{t('hotspot.price')}</span>
+                    <span className="text-xs text-muted-foreground">{t('hotspot.price')}</span>
                     <span className="text-sm text-foreground font-medium">{formatCurrency(v.profile.sellingPrice)}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-muted-foreground">{t('nav.router')}</span>
-                    <span>{v.router ? <Badge variant="outline" className="text-[11px] px-1 mt-0.5">{v.router.shortname || v.router.name}</Badge> : <span className="text-xs text-muted-foreground">Global</span>}</span>
+                    <span className="text-xs text-muted-foreground">{t('nav.router')}</span>
+                    <span>{v.router ? <Badge variant="outline" className="text-xs px-1 mt-0.5">{v.router.shortname || v.router.name}</Badge> : <span className="text-xs text-muted-foreground">Global</span>}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-muted-foreground">{t('nav.agent')}</span>
-                    <span>{v.agent ? <Badge variant="secondary" className="text-[11px] px-1 mt-0.5">{v.agent.name}</Badge> : <span className="text-xs text-muted-foreground">-</span>}</span>
+                    <span className="text-xs text-muted-foreground">{t('nav.agent')}</span>
+                    <span>{v.agent ? <Badge variant="secondary" className="text-xs px-1 mt-0.5">{v.agent.name}</Badge> : <span className="text-xs text-muted-foreground">-</span>}</span>
                   </div>
                   {v.batchCode && (
                     <div className="flex flex-col">
-                      <span className="text-[11px] text-muted-foreground">Batch</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">{v.batchCode}</span>
+                      <span className="text-xs text-muted-foreground">Batch</span>
+                      <span className="font-mono text-xs text-muted-foreground">{v.batchCode}</span>
                     </div>
                   )}
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-muted-foreground">{t('hotspot.generated')}</span>
-                    <span className="text-[11px]">{formatLocal(v.createdAt, 'dd/MM/yy HH:mm')}</span>
+                    <span className="text-xs text-muted-foreground">{t('hotspot.generated')}</span>
+                    <span className="text-xs">{formatLocal(v.createdAt, 'dd/MM/yy HH:mm')}</span>
                   </div>
                   {v.firstLoginAt && (
                     <div className="flex flex-col">
-                      <span className="text-[11px] text-muted-foreground">{t('hotspot.firstLogin')}</span>
-                      <span className="text-[11px]">{formatLocal(v.firstLoginAt, 'dd/MM/yy HH:mm')}</span>
+                      <span className="text-xs text-muted-foreground">{t('hotspot.firstLogin')}</span>
+                      <span className="text-xs">{formatLocal(v.firstLoginAt, 'dd/MM/yy HH:mm')}</span>
                     </div>
                   )}
                   {v.expiresAt && (
                     <div className="flex flex-col col-span-2">
-                      <span className="text-[11px] text-muted-foreground">{t('hotspot.validUntil')}</span>
+                      <span className="text-xs text-muted-foreground">{t('hotspot.validUntil')}</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px]">{formatLocal(v.expiresAt, 'dd/MM/yy HH:mm')}</span>
-                        {v.status === 'ACTIVE' && <span className="text-primary font-medium text-[11px]">{timeLeft(v.expiresAt)}</span>}
+                        <span className="text-xs">{formatLocal(v.expiresAt, 'dd/MM/yy HH:mm')}</span>
+                        {v.status === 'ACTIVE' && <span className="text-primary font-medium text-xs">{timeLeft(v.expiresAt)}</span>}
                       </div>
                     </div>
                   )}
@@ -1072,17 +1072,17 @@ export default function HotspotVoucherPage() {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-8 py-2"><input type="checkbox" checked={selectedVouchers.length > 0 && selectedVouchers.length === vouchers.filter(v => v.status === 'WAITING').length} onChange={handleSelectAll} className="rounded border-border w-3 h-3" /></TableHead>
-                <TableHead className="text-[11px] py-2">{t('hotspot.code')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden sm:table-cell">{t('hotspot.profile')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden md:table-cell">{t('nav.router')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden lg:table-cell">{t('nav.agent')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden xl:table-cell">{t('hotspot.batch')}</TableHead>
-                <TableHead className="text-[11px] py-2">{t('hotspot.price')}</TableHead>
-                <TableHead className="text-[11px] py-2">{t('common.status')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden lg:table-cell">{t('hotspot.generated')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden sm:table-cell">{t('hotspot.firstLogin')}</TableHead>
-                <TableHead className="text-[11px] py-2 hidden md:table-cell">{t('hotspot.validUntil')}</TableHead>
-                <TableHead className="text-[11px] py-2 text-right"></TableHead>
+                <TableHead className="text-xs py-2">{t('hotspot.code')}</TableHead>
+                <TableHead className="text-xs py-2 hidden sm:table-cell">{t('hotspot.profile')}</TableHead>
+                <TableHead className="text-xs py-2 hidden md:table-cell">{t('nav.router')}</TableHead>
+                <TableHead className="text-xs py-2 hidden lg:table-cell">{t('nav.agent')}</TableHead>
+                <TableHead className="text-xs py-2 hidden xl:table-cell">{t('hotspot.batch')}</TableHead>
+                <TableHead className="text-xs py-2">{t('hotspot.price')}</TableHead>
+                <TableHead className="text-xs py-2">{t('common.status')}</TableHead>
+                <TableHead className="text-xs py-2 hidden lg:table-cell">{t('hotspot.generated')}</TableHead>
+                <TableHead className="text-xs py-2 hidden sm:table-cell">{t('hotspot.firstLogin')}</TableHead>
+                <TableHead className="text-xs py-2 hidden md:table-cell">{t('hotspot.validUntil')}</TableHead>
+                <TableHead className="text-xs py-2 text-right"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -1092,20 +1092,20 @@ export default function HotspotVoucherPage() {
                 vouchers.map((v) => (
                   <TableRow key={v.id}>
                     <TableCell className="py-1.5">{v.status === 'WAITING' && <input type="checkbox" checked={selectedVouchers.includes(v.id)} onChange={() => handleSelectVoucher(v.id)} className="rounded border-border w-3 h-3" />}</TableCell>
-                    <TableCell className="py-1.5 font-mono font-bold text-xs">{v.code}{v.password && v.voucherType === 'different' && <div className="text-[11px] text-muted-foreground font-normal">P: {v.password}</div>}</TableCell>
+                    <TableCell className="py-1.5 font-mono font-bold text-xs">{v.code}{v.password && v.voucherType === 'different' && <div className="text-xs text-muted-foreground font-normal">P: {v.password}</div>}</TableCell>
                     <TableCell className="py-1.5 text-xs hidden sm:table-cell">{v.profile.name}</TableCell>
-                    <TableCell className="py-1.5 hidden md:table-cell">{v.router ? <Badge variant="outline" className="text-[11px] px-1">{v.router.shortname || v.router.name}</Badge> : <span className="text-[11px] text-muted-foreground">Global</span>}</TableCell>
-                    <TableCell className="py-1.5 hidden lg:table-cell">{v.agent ? <Badge variant="secondary" className="text-[11px] px-1">{v.agent.name}</Badge> : <span className="text-[11px] text-muted-foreground">-</span>}</TableCell>
-                    <TableCell className="py-1.5 hidden xl:table-cell"><span className="text-[11px] font-mono text-muted-foreground">{v.batchCode || 'N/A'}</span></TableCell>
+                    <TableCell className="py-1.5 hidden md:table-cell">{v.router ? <Badge variant="outline" className="text-xs px-1">{v.router.shortname || v.router.name}</Badge> : <span className="text-xs text-muted-foreground">Global</span>}</TableCell>
+                    <TableCell className="py-1.5 hidden lg:table-cell">{v.agent ? <Badge variant="secondary" className="text-xs px-1">{v.agent.name}</Badge> : <span className="text-xs text-muted-foreground">-</span>}</TableCell>
+                    <TableCell className="py-1.5 hidden xl:table-cell"><span className="text-xs font-mono text-muted-foreground">{v.batchCode || 'N/A'}</span></TableCell>
                     <TableCell className="py-1.5 text-xs font-medium">{formatCurrency(v.profile.sellingPrice)}</TableCell>
                     <TableCell className="py-1.5">
-                      {v.status === 'WAITING' && <Badge className="text-[11px] px-1 bg-warning/10 text-warning">{t('hotspot.waiting')}</Badge>}
-                      {v.status === 'ACTIVE' && <Badge className="text-[11px] px-1 bg-success/10 text-success">{t('hotspot.active')}</Badge>}
-                      {v.status === 'EXPIRED' && <Badge className="text-[11px] px-1 bg-destructive/10 text-destructive">{t('hotspot.expired')}</Badge>}
+                      {v.status === 'WAITING' && <Badge className="text-xs px-1 bg-warning/10 text-warning">{t('hotspot.waiting')}</Badge>}
+                      {v.status === 'ACTIVE' && <Badge className="text-xs px-1 bg-success/10 text-success">{t('hotspot.active')}</Badge>}
+                      {v.status === 'EXPIRED' && <Badge className="text-xs px-1 bg-destructive/10 text-destructive">{t('hotspot.expired')}</Badge>}
                     </TableCell>
-                    <TableCell className="py-1.5 text-[11px] hidden lg:table-cell">{v.createdAt ? <div><div>{formatLocal(v.createdAt, 'dd/MM/yyyy')}</div><div className="text-muted-foreground">{formatLocal(v.createdAt, 'HH:mm:ss')}</div></div> : <span className="text-muted-foreground">-</span>}</TableCell>
-                    <TableCell className="py-1.5 text-[11px] hidden sm:table-cell">{v.firstLoginAt ? <div><div>{formatLocal(v.firstLoginAt, 'dd/MM/yyyy')}</div><div className="text-muted-foreground">{formatLocal(v.firstLoginAt, 'HH:mm:ss')}</div></div> : <span className="text-muted-foreground italic">-</span>}</TableCell>
-                    <TableCell className="py-1.5 text-[11px] hidden md:table-cell">{v.expiresAt ? <div><div>{formatLocal(v.expiresAt, 'dd MMM yyyy HH:mm')}</div>{v.status === 'ACTIVE' && <div className="text-primary font-medium">{timeLeft(v.expiresAt)}</div>}</div> : <span className="text-muted-foreground">-</span>}</TableCell>
+                    <TableCell className="py-1.5 text-xs hidden lg:table-cell">{v.createdAt ? <div><div>{formatLocal(v.createdAt, 'dd/MM/yyyy')}</div><div className="text-muted-foreground">{formatLocal(v.createdAt, 'HH:mm:ss')}</div></div> : <span className="text-muted-foreground">-</span>}</TableCell>
+                    <TableCell className="py-1.5 text-xs hidden sm:table-cell">{v.firstLoginAt ? <div><div>{formatLocal(v.firstLoginAt, 'dd/MM/yyyy')}</div><div className="text-muted-foreground">{formatLocal(v.firstLoginAt, 'HH:mm:ss')}</div></div> : <span className="text-muted-foreground italic">-</span>}</TableCell>
+                    <TableCell className="py-1.5 text-xs hidden md:table-cell">{v.expiresAt ? <div><div>{formatLocal(v.expiresAt, 'dd MMM yyyy HH:mm')}</div>{v.status === 'ACTIVE' && <div className="text-primary font-medium">{timeLeft(v.expiresAt)}</div>}</div> : <span className="text-muted-foreground">-</span>}</TableCell>
                     <TableCell className="py-1.5 text-right">
                       <div className="flex items-center justify-end gap-0.5">
                         <button onClick={() => openEditSingle(v)} className="p-1 text-primary hover:bg-primary/10 rounded" title="Edit Voucher"><Pencil className="h-3 w-3" /></button>
@@ -1220,7 +1220,7 @@ export default function HotspotVoucherPage() {
       <Dialog open={isWhatsAppDialogOpen} onOpenChange={setIsWhatsAppDialogOpen}>
         <DialogContent className="max-w-sm">
           <DialogHeader><DialogTitle className="text-sm">{t('whatsapp.send')}</DialogTitle><DialogDescription className="text-xs">{t('whatsapp.send')} {selectedVouchers.length} voucher(s)</DialogDescription></DialogHeader>
-          <div><Label className="text-[11px]">{t('whatsapp.phoneNumber')}</Label><Input type="tel" placeholder="628123456789" value={whatsappPhone} onChange={(e) => setWhatsappPhone(e.target.value)} className="h-8 text-xs" /></div>
+          <div><Label className="text-xs">{t('whatsapp.phoneNumber')}</Label><Input type="tel" placeholder="628123456789" value={whatsappPhone} onChange={(e) => setWhatsappPhone(e.target.value)} className="h-8 text-xs" /></div>
           <DialogFooter className="gap-2"><Button variant="outline" size="sm" onClick={() => { setIsWhatsAppDialogOpen(false); setWhatsappPhone(''); }} className="h-7 text-xs">{t('common.cancel')}</Button><Button size="sm" onClick={handleWhatsAppSubmit} disabled={sendingWhatsApp || !whatsappPhone} className="h-7 text-xs">{sendingWhatsApp ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" />{t('common.loading')}</> : <><MessageCircle className="h-3 w-3 mr-1" />{t('whatsapp.send')}</>}</Button></DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1229,7 +1229,7 @@ export default function HotspotVoucherPage() {
       <Dialog open={isPrintDialogOpen} onOpenChange={setIsPrintDialogOpen} modal={false}>
         <DialogContent className="max-w-sm">
           <DialogHeader><DialogTitle className="text-sm">{t('hotspot.printVoucher')}</DialogTitle><DialogDescription className="text-xs">{t('common.select')} {t('nav.template')} ({selectedVouchers.length} voucher)</DialogDescription></DialogHeader>
-          <div><Label className="text-[11px]">{t('nav.template')}</Label><Select value={selectedTemplate} onValueChange={setSelectedTemplate}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{templates.map(t => <SelectItem key={t.id} value={t.id}>{t.name} {t.isDefault && '(Default)'}</SelectItem>)}</SelectContent></Select></div>
+          <div><Label className="text-xs">{t('nav.template')}</Label><Select value={selectedTemplate} onValueChange={setSelectedTemplate}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{templates.map(t => <SelectItem key={t.id} value={t.id}>{t.name} {t.isDefault && '(Default)'}</SelectItem>)}</SelectContent></Select></div>
           {templates.length === 0 && <p className="text-xs text-warning">{t('common.noData')}</p>}
           <DialogFooter className="gap-2"><Button variant="outline" size="sm" onClick={() => setIsPrintDialogOpen(false)} className="h-7 text-xs">{t('common.cancel')}</Button><Button size="sm" onClick={handlePrint} disabled={!selectedTemplate} className="h-7 text-xs"><Printer className="h-3 w-3 mr-1" />{t('common.print')}</Button></DialogFooter>
         </DialogContent>
@@ -1240,10 +1240,10 @@ export default function HotspotVoucherPage() {
         <DialogContent className="max-w-sm">
           <DialogHeader><DialogTitle className="text-sm">Tambah User Hotspot</DialogTitle><DialogDescription className="text-xs">Buat satu user dengan username dan password sendiri. Otomatis masuk ke RADIUS, dan ke MikroTik bila router memakai mode lokal.</DialogDescription></DialogHeader>
           <form onSubmit={handleManualCreate} className="space-y-3">
-            <div><Label className="text-[11px]">Username *</Label><Input value={manualForm.username} onChange={(e) => setManualForm({ ...manualForm, username: e.target.value })} className="h-8 text-xs" autoComplete="off" required /></div>
-            <div><Label className="text-[11px]">Password</Label><Input value={manualForm.password} onChange={(e) => setManualForm({ ...manualForm, password: e.target.value })} className="h-8 text-xs" autoComplete="off" placeholder="Kosongkan bila sama dengan username" /></div>
-            <div><Label className="text-[11px]">{t('hotspot.profile')} *</Label><Select value={manualForm.profileId} onValueChange={(v) => setManualForm({ ...manualForm, profileId: v })}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{profiles.map(p => <SelectItem key={p.id} value={p.id}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}</SelectContent></Select></div>
-            <div><Label className="text-[11px]">Router</Label><Select value={manualForm.routerId || 'none'} onValueChange={(v) => setManualForm({ ...manualForm, routerId: v })}><SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Semua router</SelectItem>{routers.map(r => <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>)}</SelectContent></Select></div>
+            <div><Label className="text-xs">Username *</Label><Input value={manualForm.username} onChange={(e) => setManualForm({ ...manualForm, username: e.target.value })} className="h-8 text-xs" autoComplete="off" required /></div>
+            <div><Label className="text-xs">Password</Label><Input value={manualForm.password} onChange={(e) => setManualForm({ ...manualForm, password: e.target.value })} className="h-8 text-xs" autoComplete="off" placeholder="Kosongkan bila sama dengan username" /></div>
+            <div><Label className="text-xs">{t('hotspot.profile')} *</Label><Select value={manualForm.profileId} onValueChange={(v) => setManualForm({ ...manualForm, profileId: v })}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{profiles.map(p => <SelectItem key={p.id} value={p.id}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}</SelectContent></Select></div>
+            <div><Label className="text-xs">Router</Label><Select value={manualForm.routerId || 'none'} onValueChange={(v) => setManualForm({ ...manualForm, routerId: v })}><SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Semua router</SelectItem>{routers.map(r => <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>)}</SelectContent></Select></div>
             <DialogFooter className="gap-2"><Button type="button" variant="outline" size="sm" onClick={() => setIsManualDialogOpen(false)} className="h-7 text-xs">{t('common.cancel')}</Button><Button type="submit" size="sm" disabled={manualSaving || !manualForm.username || !manualForm.profileId} className="h-7 text-xs">{manualSaving ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" />{t('common.loading')}</> : t('common.save')}</Button></DialogFooter>
           </form>
         </DialogContent>
@@ -1254,9 +1254,9 @@ export default function HotspotVoucherPage() {
         <DialogContent className="max-w-sm">
           <DialogHeader><DialogTitle className="text-sm">{t('common.import')} CSV</DialogTitle><DialogDescription className="text-xs">{t('common.upload')} {t('hotspot.code')}</DialogDescription></DialogHeader>
           <div className="space-y-3">
-            <div><Label className="text-[11px]">{t('hotspot.csvFile')} *</Label><div className="flex items-center gap-2"><Input type="file" accept=".csv" onChange={(e) => setImportFile(e.target.files?.[0] || null)} className="flex-1 h-8 text-xs" />{importFile && <FileSpreadsheet className="h-4 w-4 text-success" />}</div></div>
-            <div><Label className="text-[11px]">{t('hotspot.profile')} *</Label><Select value={importProfileId} onValueChange={setImportProfileId}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{profiles.map(p => <SelectItem key={p.id} value={p.id}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}</SelectContent></Select></div>
-            <div><Label className="text-[11px]">{t('hotspot.batchCode')}</Label><Input value={importBatchCode} onChange={(e) => setImportBatchCode(e.target.value)} className="h-8 text-xs" placeholder={t('hotspot.autoGenerate')} /></div>
+            <div><Label className="text-xs">{t('hotspot.csvFile')} *</Label><div className="flex items-center gap-2"><Input type="file" accept=".csv" onChange={(e) => setImportFile(e.target.files?.[0] || null)} className="flex-1 h-8 text-xs" />{importFile && <FileSpreadsheet className="h-4 w-4 text-success" />}</div></div>
+            <div><Label className="text-xs">{t('hotspot.profile')} *</Label><Select value={importProfileId} onValueChange={setImportProfileId}><SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('common.select')} /></SelectTrigger><SelectContent>{profiles.map(p => <SelectItem key={p.id} value={p.id}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}</SelectContent></Select></div>
+            <div><Label className="text-xs">{t('hotspot.batchCode')}</Label><Input value={importBatchCode} onChange={(e) => setImportBatchCode(e.target.value)} className="h-8 text-xs" placeholder={t('hotspot.autoGenerate')} /></div>
             {importResult && <div className="p-2 border border-border rounded bg-muted text-xs"><div className="flex items-center gap-1 text-success"><Check className="h-3 w-3" />{importResult.success} {t('notifications.success')}</div>{(importResult.failed ?? 0) > 0 && <div className="text-destructive">{importResult.failed} {t('notifications.failed')}</div>}</div>}
           </div>
           <DialogFooter className="gap-2"><Button variant="outline" size="sm" onClick={() => { setIsImportDialogOpen(false); setImportFile(null); setImportProfileId(''); setImportBatchCode(''); setImportResult(null); }} className="h-7 text-xs">{t('common.cancel')}</Button><Button size="sm" onClick={handleImport} disabled={!importFile || !importProfileId || importing} className="h-7 text-xs">{importing ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" />{t('common.loading')}</> : <><Upload className="h-3 w-3 mr-1" />{t('common.import')}</>}</Button></DialogFooter>

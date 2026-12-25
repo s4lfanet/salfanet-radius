@@ -248,7 +248,7 @@ export function UpdateAvailableDialog({ enabled }: { enabled: boolean }) {
                       failed && 'border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400',
                       !done && !active && !failed && 'border-border text-muted-foreground',
                     )}>
-                      {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : active ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : failed ? <XCircle className="h-3.5 w-3.5" /> : <span className="text-[11px] font-semibold">{i + 1}</span>}
+                      {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : active ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : failed ? <XCircle className="h-3.5 w-3.5" /> : <span className="text-xs font-semibold">{i + 1}</span>}
                     </span>
                     <span className={cn(active || failed ? 'font-semibold text-foreground' : done ? 'text-foreground' : 'text-muted-foreground')}>{STEP_LABEL[s]}</span>
                   </li>
@@ -271,7 +271,7 @@ export function UpdateAvailableDialog({ enabled }: { enabled: boolean }) {
                 {status.error || 'Update gagal.'} Data tidak berubah bila gagal sebelum langkah restart. Cek log lengkap di halaman Sistem.
               </p>
               {status.logTail && (
-                <pre className="max-h-40 overflow-auto rounded-xl bg-[#0d1b2a] p-3 font-mono text-[11px] leading-relaxed text-emerald-300">{status.logTail}</pre>
+                <pre className="max-h-40 overflow-auto rounded-xl bg-[#0d1b2a] p-3 font-mono text-xs leading-relaxed text-emerald-300">{status.logTail}</pre>
               )}
             </div>
           )}
@@ -291,7 +291,7 @@ export function UpdateAvailableDialog({ enabled }: { enabled: boolean }) {
                       <GitCommit className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                       <div className="min-w-0">
                         <p className="line-clamp-2 text-foreground">{c.subject}</p>
-                        <p className="text-[11px] text-muted-foreground"><span className="font-mono">{c.hash}</span> · {formatDate(c.date)}</p>
+                        <p className="text-xs text-muted-foreground"><span className="font-mono">{c.hash}</span> · {formatDate(c.date)}</p>
                       </div>
                     </li>
                   ))}

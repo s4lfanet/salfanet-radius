@@ -43,7 +43,7 @@ function SelectTrigger({
         "hover:border-primary/40",
         "aria-invalid:border-red-500 aria-invalid:ring-2 aria-invalid:ring-red-500/20",
         "bg-card text-foreground",
-        "flex w-full items-center justify-between gap-2 rounded-[10px] px-3.5 py-2 text-sm whitespace-nowrap transition-[border-color,box-shadow] duration-150 outline-none",
+        "flex w-full items-center justify-between gap-2 rounded-lg px-3.5 py-2 text-sm whitespace-nowrap transition-[border-color,box-shadow] duration-150 outline-none",
         "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted",
         "data-[size=default]:h-10 sm:data-[size=default]:h-11 data-[size=sm]:h-8 sm:data-[size=sm]:h-9",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2",

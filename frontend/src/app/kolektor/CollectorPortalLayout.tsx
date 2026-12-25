@@ -142,7 +142,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
         href={item.href}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'ao-focus flex items-center gap-3 h-11 px-2 rounded-xl text-[13.5px] font-medium transition-colors duration-150',
+          'ao-focus flex items-center gap-3 h-11 px-2 rounded-xl text-sm font-medium transition-colors duration-150',
           active ? 'ao-nav-active' : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
         )}
       >
@@ -247,8 +247,8 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-medium focus-visible:outline-none focus-visible:bg-muted',
-                  active ? 'text-primary dark:text-[#a5b4fc]' : 'text-muted-foreground',
+                  'flex flex-col items-center justify-center gap-0.5 h-16 text-xs font-medium focus-visible:outline-none focus-visible:bg-muted',
+                  active ? 'text-primary dark:text-primary' : 'text-muted-foreground',
                 )}
               >
                 <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', active && 'bg-primary/10')}>
@@ -263,8 +263,8 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
             className={cn(
-              'flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-medium focus-visible:outline-none focus-visible:bg-muted',
-              SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-primary dark:text-[#a5b4fc]' : 'text-muted-foreground',
+              'flex flex-col items-center justify-center gap-0.5 h-16 text-xs font-medium focus-visible:outline-none focus-visible:bg-muted',
+              SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-primary dark:text-primary' : 'text-muted-foreground',
             )}
           >
             <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', SECONDARY.some((i) => isActive(pathname, i.href)) && 'bg-primary/10')}>

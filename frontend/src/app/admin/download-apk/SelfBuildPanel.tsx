@@ -76,13 +76,13 @@ export default function SelfBuildPanel() {
       <div className="flex items-center gap-2 text-slate-300 text-xs font-semibold">
         <Hammer className="w-3.5 h-3.5 text-cyan-400" /> Build Aplikasi Native Sendiri
       </div>
-      <p className="text-[11px] text-slate-400">
+      <p className="text-xs text-slate-400">
         Bangun aplikasi Flutter (admin, pelanggan, kolektor, agen, teknisi) langsung di server ini. Alamat API terkunci ke
         server ini dan tidak bisa diubah.
       </p>
 
       <label className="block">
-        <span className="flex items-center gap-1.5 text-[11px] text-slate-400 mb-1"><Lock className="w-3 h-3" /> Alamat API (terkunci)</span>
+        <span className="flex items-center gap-1.5 text-xs text-slate-400 mb-1"><Lock className="w-3 h-3" /> Alamat API (terkunci)</span>
         <input readOnly disabled value={state.lockedUrl || 'Belum terdeteksi: isi Base URL di Pengaturan Perusahaan'} className="w-full rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-mono text-slate-300 disabled:opacity-80" />
       </label>
 
@@ -94,18 +94,18 @@ export default function SelfBuildPanel() {
             <Check ok={pre.java17} label="JDK 17+" />
             <Check ok={pre.git} label="Git" />
           </ul>
-          <p className="text-[11px] text-slate-400">Disk kosong {pre.freeDiskGb ?? '?'} GB, RAM {pre.ramGb} GB, swap {pre.swapGb} GB. Satu build memakai sekitar 3-4 GB RAM dan 10-25 menit; jalan berprioritas rendah, satu per satu.</p>
+          <p className="text-xs text-slate-400">Disk kosong {pre.freeDiskGb ?? '?'} GB, RAM {pre.ramGb} GB, swap {pre.swapGb} GB. Satu build memakai sekitar 3-4 GB RAM dan 10-25 menit; jalan berprioritas rendah, satu per satu.</p>
           {pre.warnings.length > 0 && (
             <div role="alert" className={`flex gap-2 rounded-lg border p-3 ${pre.blocked ? 'border-red-500/50 bg-red-500/10' : 'border-amber-500/50 bg-amber-500/10'}`}>
               <AlertTriangle className={`w-4 h-4 shrink-0 mt-0.5 ${pre.blocked ? 'text-red-400' : 'text-amber-400'}`} />
               <div className="space-y-1">
                 <p className={`text-xs font-semibold ${pre.blocked ? 'text-red-300' : 'text-amber-300'}`}>{pre.blocked ? 'Server belum cukup untuk build' : 'Sumber daya server mepet'}</p>
-                {pre.warnings.map((w) => <p key={w} className="text-[11px] text-slate-200">{w}</p>)}
+                {pre.warnings.map((w) => <p key={w} className="text-xs text-slate-200">{w}</p>)}
               </div>
             </div>
           )}
           <label className="block space-y-1">
-            <span className="text-[11px] text-slate-400">Nama aplikasi di HP (opsional, kosongkan untuk nama bawaan)</span>
+            <span className="text-xs text-slate-400">Nama aplikasi di HP (opsional, kosongkan untuk nama bawaan)</span>
             <input
               value={appName}
               maxLength={30}
@@ -126,9 +126,9 @@ export default function SelfBuildPanel() {
               </button>
             ))}
           </div>
-          {!pre.ready && <p className="text-[11px] text-slate-400">Alat yang belum ada (JDK, Flutter, Android SDK) diunduh otomatis ke server pada build pertama, sekitar 1-2 GB dan beberapa menit tambahan.</p>}
+          {!pre.ready && <p className="text-xs text-slate-400">Alat yang belum ada (JDK, Flutter, Android SDK) diunduh otomatis ke server pada build pertama, sekitar 1-2 GB dan beberapa menit tambahan.</p>}
           {job && (
-            <p className="text-[11px] text-slate-300">
+            <p className="text-xs text-slate-300">
               Build {job.role}: {job.status === 'running' ? 'berjalan…' : job.status === 'done' ? 'selesai' : 'gagal'}
             </p>
           )}
@@ -139,7 +139,7 @@ export default function SelfBuildPanel() {
             </div>
           )}
           {state.server.log && job && job.status !== 'done' && (
-            <pre className="max-h-40 overflow-auto rounded-lg bg-slate-950 border border-slate-800 p-2 text-[10px] text-slate-400 whitespace-pre-wrap">{state.server.log}</pre>
+            <pre className="max-h-40 overflow-auto rounded-lg bg-slate-950 border border-slate-800 p-2 text-xs text-slate-400 whitespace-pre-wrap">{state.server.log}</pre>
           )}
           {state.server.built.length > 0 && (
             <div className="space-y-1.5">
@@ -147,13 +147,13 @@ export default function SelfBuildPanel() {
                 <div key={b.role} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-700/60 bg-slate-800/40 px-3 py-2">
                   <span className="text-xs text-white font-medium">{APPS.find(([k]) => k === b.role)?.[1]} {b.version}</span>
                   {b.files.map((f) => (
-                    <a key={f.abi} href={`/api/admin/apk/selfbuild/file?role=${b.role}&abi=${f.abi}`} className="inline-flex items-center gap-1 text-[11px] text-cyan-400 hover:text-cyan-300">
+                    <a key={f.abi} href={`/api/admin/apk/selfbuild/file?role=${b.role}&abi=${f.abi}`} className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300">
                       <Download className="w-3 h-3" /> {f.abi} ({mb(f.size)})
                     </a>
                   ))}
                 </div>
               ))}
-              <p className="text-[11px] text-slate-500">Ditandatangani dengan keystore server ini. Cadangkan <span className="font-mono">/var/data/salfanet/selfbuild/release.keystore</span> dan <span className="font-mono">keystore.env</span>; tanpa itu build berikutnya tidak bisa menimpa instalasi lama. Aplikasi dari GitHub utama berbeda tanda tangan, jadi hapus dulu sebelum memasang.</p>
+              <p className="text-xs text-slate-500">Ditandatangani dengan keystore server ini. Cadangkan <span className="font-mono">/var/data/salfanet/selfbuild/release.keystore</span> dan <span className="font-mono">keystore.env</span>; tanpa itu build berikutnya tidak bisa menimpa instalasi lama. Aplikasi dari GitHub utama berbeda tanda tangan, jadi hapus dulu sebelum memasang.</p>
             </div>
           )}
         </div>

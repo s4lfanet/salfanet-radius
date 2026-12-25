@@ -46,9 +46,9 @@ export const ui = {
   input:
     'w-full h-[40px] pointer-coarse:h-[44px] rounded-xl border border-border bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
   btnPrimary:
-    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl ao-gradient-primary text-white text-[13px] font-semibold shadow-sm hover:brightness-110 disabled:opacity-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl ao-gradient-primary text-white text-table font-semibold shadow-sm hover:bg-[var(--primary-hover)] disabled:opacity-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
   btnSecondary:
-    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl border border-border bg-card text-foreground text-[13px] font-medium shadow-[var(--ao-shadow-sm)] hover:border-primary/40 hover:text-primary disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+    'inline-flex items-center justify-center gap-2 h-[40px] pointer-coarse:h-[44px] px-4 rounded-xl border border-border bg-card text-foreground text-table font-medium shadow-[var(--ao-shadow-sm)] hover:border-primary/40 hover:text-primary disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
   iconBtn:
     'inline-flex items-center justify-center h-[40px] pointer-coarse:h-[44px] w-[40px] pointer-coarse:w-[44px] rounded-xl border border-border bg-card text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 };
@@ -57,7 +57,7 @@ export const ui = {
 export function chipClass(active: boolean) {
   return cn(
     'shrink-0 h-[40px] px-3.5 rounded-xl text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-    active ? 'ao-gradient-primary text-white shadow-[0_6px_14px_-6px_rgb(70_95_255/0.55)]' : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
+    active ? 'ao-gradient-primary text-white' : 'border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
   );
 }
 
@@ -84,7 +84,7 @@ export function IconBox({ tone = 'blue', children, size = 'md' }: { tone?: Tone;
 }
 
 export function StatusPill({ tone, children }: { tone: Tone; children: ReactNode }) {
-  return <span className={cn('inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold', TONE_BG[tone], TONE_TEXT[tone])}>{children}</span>;
+  return <span className={cn('inline-flex shrink-0 items-center rounded-md px-2.5 py-0.5 text-xs font-semibold', TONE_BG[tone], TONE_TEXT[tone])}>{children}</span>;
 }
 
 /** Customer status as the panel shows it everywhere in the portal. */

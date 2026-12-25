@@ -82,7 +82,7 @@ export default function TechnicianLoginPage() {
           </p>
           <div className="flex flex-wrap gap-2 mt-4">
             {['Tiket Kerja', 'Foto Lapangan', 'Real-time'].map(f => (
-              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-full">{f}</span>
+              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-md">{f}</span>
             ))}
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function TechnicianLoginPage() {
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={Wrench} />
 
           {/* Subtitle */}
-          <p className="text-center text-sm text-primary dark:text-[#a5b4fc] font-semibold mb-6">
+          <p className="text-center text-sm text-primary dark:text-primary font-semibold mb-6">
             Portal Teknisi
           </p>
 
@@ -140,7 +140,7 @@ export default function TechnicianLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
+              className="w-full py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" />Memproses...</>
@@ -160,7 +160,7 @@ export default function TechnicianLoginPage() {
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">
-            <span className="text-xs font-semibold text-primary dark:text-[#a5b4fc]">Portal Teknisi</span>
+            <span className="text-xs font-semibold text-primary dark:text-primary">Portal Teknisi</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
             {companyName}
@@ -173,7 +173,7 @@ export default function TechnicianLoginPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
             <div className="bg-card rounded-2xl p-4 shadow-sm border border-border text-center">
               <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3">
-                <svg className="w-5 h-5 text-primary dark:text-[#a5b4fc]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                <svg className="w-5 h-5 text-primary dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
               </div>
               <p className="text-sm font-bold text-foreground mb-1">Tiket Kerja</p>
               <p className="text-xs text-muted-foreground leading-snug">Terima &amp; selesaikan tiket gangguan</p>

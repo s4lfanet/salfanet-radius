@@ -17,9 +17,9 @@ interface Router { id: string; name: string; nasname: string; ipAddress: string;
 interface Area { id: string; name: string; }
 
 const STEPS = [
-  { id: 'pelanggan', label: 'Data Pelanggan', icon: '👤' },
-  { id: 'pembayaran', label: 'Data Pembayaran', icon: '💳' },
-  { id: 'secret', label: 'Data Secret', icon: '🔐' },
+  { id: 'pelanggan', label: 'Data Pelanggan' },
+  { id: 'pembayaran', label: 'Data Pembayaran' },
+  { id: 'secret', label: 'Data Secret' },
 ];
 
 export default function NewPppoeUserPage() {
@@ -243,10 +243,10 @@ export default function NewPppoeUserPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
         </button>
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             Registrasi Pelanggan Baru
           </h1>
-          <p className="text-[11px] text-muted-foreground">PSB - Pasang Baru</p>
+          <p className="text-xs text-muted-foreground">PSB - Pasang Baru</p>
         </div>
       </div>
 
@@ -258,7 +258,7 @@ export default function NewPppoeUserPage() {
               <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition ${wizardStep > i + 1 ? 'bg-emerald-500 text-white' : wizardStep === i + 1 ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'}`}>
                 {wizardStep > i + 1 ? <CheckCircle className="h-4 w-4" /> : i + 1}
               </div>
-              <span className="text-[11px] mt-1 text-muted-foreground hidden sm:block">{step.label}</span>
+              <span className="text-xs mt-1 text-muted-foreground hidden sm:block">{step.label}</span>
             </div>
             {i < STEPS.length - 1 && <div className={`w-8 h-0.5 mx-1 ${wizardStep > i + 1 ? 'bg-emerald-500' : 'bg-border'}`} />}
           </div>
@@ -273,7 +273,7 @@ export default function NewPppoeUserPage() {
           {wizardStep === 1 && (
             <div className="space-y-3 animate-fade-in">
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Identitas Pelanggan</p>
+                <p className="text-xs font-semibold text-muted-foreground">Identitas Pelanggan</p>
                 <div>
                   <ModalLabel required>Nama Lengkap</ModalLabel>
                   <ModalInput type="text" value={formData.name} onChange={(e) => field('name', e.target.value)} placeholder="Sesuai KTP" />
@@ -282,14 +282,14 @@ export default function NewPppoeUserPage() {
                   <div>
                     <ModalLabel required>No. HP / WhatsApp</ModalLabel>
                     <ModalInput type="tel" inputMode="numeric" value={formData.phone} onChange={(e) => handlePhoneChange(e.target.value)} placeholder="628123456789" />
-                    {formWarnings.phone && <p className="text-[11px] text-amber-500 mt-1">{formWarnings.phone}</p>}
+                    {formWarnings.phone && <p className="text-xs text-amber-500 mt-1">{formWarnings.phone}</p>}
                   </div>
                   <div>
                     <ModalLabel>No. NIK (KTP)</ModalLabel>
                     <ModalInput type="text" inputMode="numeric" value={formData.idCardNumber} maxLength={16}
                       onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 16); field('idCardNumber', v); }}
                       placeholder="3201234567890123" />
-                    {formWarnings.nik && <p className="text-[11px] text-amber-500 mt-1">{formWarnings.nik}</p>}
+                    {formWarnings.nik && <p className="text-xs text-amber-500 mt-1">{formWarnings.nik}</p>}
                   </div>
                 </div>
                 <div>
@@ -305,7 +305,7 @@ export default function NewPppoeUserPage() {
 
               {/* Foto KTP - dengan kamera HP */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Foto KTP <span className="text-destructive">*</span></p>
+                <p className="text-xs font-semibold text-muted-foreground">Foto KTP <span className="text-destructive">*</span></p>
                 {formData.idCardPhoto ? (
                   <div className="relative">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -314,7 +314,7 @@ export default function NewPppoeUserPage() {
                       className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600" aria-label="Tutup">
                       <X className="w-3 h-3" />
                     </button>
-                    <p className="text-[11px] text-emerald-500 mt-1">✓ Foto KTP siap</p>
+                    <p className="text-xs text-emerald-500 mt-1">✓ Foto KTP siap</p>
                   </div>
                 ) : (
                   <>
@@ -323,7 +323,7 @@ export default function NewPppoeUserPage() {
                     <label htmlFor="idCardCamera" className={`w-full flex flex-col items-center justify-center gap-1 px-3 py-4 border-2 border-dashed border-border rounded-lg cursor-pointer hover:bg-muted text-muted-foreground ${uploadingIdCard ? 'opacity-50 cursor-not-allowed' : ''}`}>
                       {uploadingIdCard ? <Loader2 className="h-5 w-5 animate-spin" /> : <Camera className="h-5 w-5" />}
                       <span className="text-xs font-medium">Ambil Foto KTP / Pilih Gambar</span>
-                      <span className="text-[11px] text-muted-foreground">Kamera HP atau upload dari galeri</span>
+                      <span className="text-xs text-muted-foreground">Kamera HP atau upload dari galeri</span>
                     </label>
                   </>
                 )}
@@ -331,7 +331,7 @@ export default function NewPppoeUserPage() {
 
               {/* GPS Lokasi */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Lokasi Pelanggan <span className="text-destructive">*</span></p>
+                <p className="text-xs font-semibold text-muted-foreground">Lokasi Pelanggan <span className="text-destructive">*</span></p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <ModalLabel>Latitude</ModalLabel>
@@ -354,7 +354,7 @@ export default function NewPppoeUserPage() {
                   }} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs bg-red-500 hover:bg-red-600 text-white rounded-lg">
                     <MapPin className="h-3.5 w-3.5" /> Pakai GPS Saya
                   </button>
-                  <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs ao-gradient-primary hover:brightness-110 text-white rounded-xl">
+                  <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl">
                     <Map className="h-3.5 w-3.5" /> Pilih di Peta
                   </button>
                 </div>
@@ -362,12 +362,12 @@ export default function NewPppoeUserPage() {
 
               {/* Foto Instalasi (opsional) */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Foto Instalasi (opsional)</p>
+                <p className="text-xs font-semibold text-muted-foreground">Foto Instalasi (opsional)</p>
                 <input type="file" accept="image/*" capture="environment" onChange={handleUploadInstallation} disabled={uploadingInstallation || formData.installationPhotos.length >= 5} className="hidden" id="installUpload" />
                 <label htmlFor="installUpload" className={`w-full block px-3 py-3 text-xs text-center border-2 border-dashed border-border rounded-lg cursor-pointer hover:bg-muted text-muted-foreground ${uploadingInstallation ? 'opacity-50 cursor-not-allowed' : ''}`}>
                   {uploadingInstallation ? <span className="flex items-center justify-center gap-1"><Loader2 className="h-3 w-3 animate-spin" />Mengupload...</span> : 'Tambah Foto Instalasi'}
                 </label>
-                <p className="text-[11px] text-muted-foreground">Maks. 5 foto ({formData.installationPhotos.length}/5)</p>
+                <p className="text-xs text-muted-foreground">Maks. 5 foto ({formData.installationPhotos.length}/5)</p>
                 {formData.installationPhotos.length > 0 && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {formData.installationPhotos.map((photo, i) => (
@@ -390,7 +390,7 @@ export default function NewPppoeUserPage() {
           {wizardStep === 2 && (
             <div className="space-y-3 animate-fade-in">
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Paket & Langganan</p>
+                <p className="text-xs font-semibold text-muted-foreground">Paket & Langganan</p>
                 <div>
                   <ModalLabel required>Paket Internet</ModalLabel>
                   <ModalSelect value={formData.profileId} onChange={(e) => field('profileId', e.target.value)}>
@@ -419,11 +419,11 @@ export default function NewPppoeUserPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label className={`flex items-center gap-2 p-2.5 border-2 rounded-lg cursor-pointer transition ${formData.subscriptionType === 'POSTPAID' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
                     <input type="radio" name="subscriptionType" value="POSTPAID" checked={formData.subscriptionType === 'POSTPAID'} onChange={() => field('subscriptionType', 'POSTPAID')} className="w-3 h-3 accent-primary" />
-                    <div><p className="text-[11px] font-semibold">Postpaid</p><p className="text-[11px] text-muted-foreground">Pakai dulu, bayar nanti</p></div>
+                    <div><p className="text-xs font-semibold">Postpaid</p><p className="text-xs text-muted-foreground">Pakai dulu, bayar nanti</p></div>
                   </label>
                   <label className={`flex items-center gap-2 p-2.5 border-2 rounded-lg cursor-pointer transition ${formData.subscriptionType === 'PREPAID' ? 'border-purple-500 bg-primary/10' : 'border-border hover:border-border'}`}>
                     <input type="radio" name="subscriptionType" value="PREPAID" checked={formData.subscriptionType === 'PREPAID'} onChange={() => field('subscriptionType', 'PREPAID')} className="w-3 h-3 accent-purple-500" />
-                    <div><p className="text-[11px] font-semibold">Prepaid</p><p className="text-[11px] text-muted-foreground">Bayar dulu, langsung aktif</p></div>
+                    <div><p className="text-xs font-semibold">Prepaid</p><p className="text-xs text-muted-foreground">Bayar dulu, langsung aktif</p></div>
                   </label>
                 </div>
                 {(formData.subscriptionType === 'POSTPAID' || firstInvoice === 'prorate') && (
@@ -442,21 +442,21 @@ export default function NewPppoeUserPage() {
                       <option value="DUE_DATE">Sama dengan tanggal tagihan</option>
                       <option value="PAYMENT_DATE">Otomatis mengikuti tanggal bayar</option>
                     </ModalSelect>
-                    <p className="text-[11px] text-muted-foreground mt-1">Dihitung otomatis. Jatuh tempo tagihan tetap sama setiap bulan.</p>
+                    <p className="text-xs text-muted-foreground mt-1">Dihitung otomatis. Jatuh tempo tagihan tetap sama setiap bulan.</p>
                   </div>
                 )}
                 {formData.subscriptionType === 'PREPAID' && (
                   <div>
                     <ModalLabel>Tanggal Expired (opsional)</ModalLabel>
                     <ModalInput type="date" value={formData.expiredAt ? formData.expiredAt.slice(0, 10) : ''} onChange={(e) => field('expiredAt', e.target.value)} />
-                    <p className="text-[11px] text-muted-foreground mt-1">Kosongkan untuk hitung otomatis dari validitas paket.</p>
+                    <p className="text-xs text-muted-foreground mt-1">Kosongkan untuk hitung otomatis dari validitas paket.</p>
                   </div>
                 )}
               </div>
 
               {/* Diskon */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Diskon (opsional)</p>
+                <p className="text-xs font-semibold text-muted-foreground">Diskon (opsional)</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <ModalLabel>Nominal Diskon</ModalLabel>
@@ -475,25 +475,25 @@ export default function NewPppoeUserPage() {
               {/* Tagihan Pertama */}
               <div className="space-y-3">
                 <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground">Tagihan Pertama</p>
+                  <p className="text-xs font-semibold text-muted-foreground">Tagihan Pertama</p>
                   <div role="radiogroup" aria-label="Kapan tagihan pertama dibuat" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button type="button" role="radio" aria-checked={firstInvoice !== 'none'}
                       onClick={() => { if (firstInvoice === 'none') setFirstInvoice(formData.subscriptionType === 'PREPAID' ? 'full' : 'prorate'); }}
                       className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice !== 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
                       <span className="text-xs font-semibold text-foreground">Bayar di awal</span>
-                      <span className="text-[11px] text-muted-foreground">Tagihan dibuat saat pelanggan didaftarkan</span>
+                      <span className="text-xs text-muted-foreground">Tagihan dibuat saat pelanggan didaftarkan</span>
                     </button>
                     <button type="button" role="radio" aria-checked={firstInvoice === 'none'}
                       onClick={() => setFirstInvoice('none')}
                       className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice === 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
                       <span className="text-xs font-semibold text-foreground">Bayar setelah pemakaian</span>
-                      <span className="text-[11px] text-muted-foreground">Tagihan dibuat otomatis oleh sistem</span>
+                      <span className="text-xs text-muted-foreground">Tagihan dibuat otomatis oleh sistem</span>
                     </button>
                   </div>
                 </div>
                 {feeApplies && (
                   <label className="block space-y-1">
-                    <span className="text-[11px] font-semibold text-muted-foreground">Biaya pemasangan (opsional)</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Biaya pemasangan (opsional)</span>
                     <input type="number" inputMode="numeric" min={0} value={installationFee}
                       onChange={(e) => setInstallationFee(e.target.value)}
                       placeholder="0 jika gratis"
@@ -522,7 +522,7 @@ export default function NewPppoeUserPage() {
             <div className="space-y-3 animate-fade-in">
               {/* Tipe Koneksi */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Tipe Koneksi</p>
+                <p className="text-xs font-semibold text-muted-foreground">Tipe Koneksi</p>
                 <div className={`rounded-xl border p-3 flex items-start gap-3 cursor-pointer transition select-none ${hasPppoeAccount ? 'border-primary/50 bg-primary/5' : 'border-amber-400/50 bg-amber-50 dark:bg-amber-950/20'}`}
                   onClick={() => setHasPppoeAccount(!hasPppoeAccount)}>
                   <Toggle checked={hasPppoeAccount} onChange={setHasPppoeAccount} className="mt-0.5" />
@@ -530,12 +530,12 @@ export default function NewPppoeUserPage() {
                     {hasPppoeAccount ? (
                       <>
                         <p className="text-xs font-semibold text-foreground flex items-center gap-1"><Wifi className="w-3 h-3" /> PPPoE</p>
-                        <p className="text-[11px] text-muted-foreground">Login via PPPoE dengan username & password</p>
+                        <p className="text-xs text-muted-foreground">Login via PPPoE dengan username & password</p>
                       </>
                     ) : (
                       <>
                         <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-1"><WifiOff className="w-3 h-3" /> Tanpa PPPoE (IP Statis / MAC)</p>
-                        <p className="text-[11px] text-amber-600 dark:text-amber-500">Username di-generate otomatis</p>
+                        <p className="text-xs text-amber-600 dark:text-amber-500">Username di-generate otomatis</p>
                       </>
                     )}
                   </div>
@@ -553,7 +553,7 @@ export default function NewPppoeUserPage() {
               {/* Kredensial */}
               {hasPppoeAccount && (
                 <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground">Kredensial PPPoE</p>
+                  <p className="text-xs font-semibold text-muted-foreground">Kredensial PPPoE</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <ModalLabel required>Username</ModalLabel>
@@ -575,7 +575,7 @@ export default function NewPppoeUserPage() {
               {/* IP Statis untuk non-PPPoE */}
               {(formData.connectionType === 'STATIC_IP' || formData.connectionType === 'HOTSPOT') && (
                 <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-[11px] font-semibold text-muted-foreground">IP Address</p>
+                  <p className="text-xs font-semibold text-muted-foreground">IP Address</p>
                   <div>
                     <ModalLabel required>IP Address Static</ModalLabel>
                     <ModalInput type="text" value={formData.ipAddress} onChange={(e) => field('ipAddress', e.target.value)} placeholder="192.168.60.100" />
@@ -589,7 +589,7 @@ export default function NewPppoeUserPage() {
 
               {/* Jaringan */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Jaringan</p>
+                <p className="text-xs font-semibold text-muted-foreground">Jaringan</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <ModalLabel required>NAS / Router</ModalLabel>
@@ -633,7 +633,7 @@ export default function NewPppoeUserPage() {
                     <input type="checkbox" checked={createPppSecret} onChange={() => setCreatePppSecret(!createPppSecret)} className="w-4 h-4 accent-amber-500" />
                     <div>
                       <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Buat PPP Secret di MikroTik</p>
-                      <p className="text-[11px] text-amber-600 dark:text-amber-500">Router ini menggunakan mode RADIUS. Centang jika juga ingin membuat PPP Secret lokal di MikroTik.</p>
+                      <p className="text-xs text-amber-600 dark:text-amber-500">Router ini menggunakan mode RADIUS. Centang jika juga ingin membuat PPP Secret lokal di MikroTik.</p>
                     </div>
                   </label>
                 </div>
@@ -641,7 +641,7 @@ export default function NewPppoeUserPage() {
 
               {/* Pengaturan Tambahan */}
               <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">Pengaturan Tambahan</p>
+                <p className="text-xs font-semibold text-muted-foreground">Pengaturan Tambahan</p>
                 <div>
                   <ModalLabel>Aksi Jatuh Tempo</ModalLabel>
                   <select value={formData.autoIsolationEnabled ? 'isolate' : 'keep'} onChange={(e) => field('autoIsolationEnabled', e.target.value === 'isolate')}
@@ -666,7 +666,7 @@ export default function NewPppoeUserPage() {
                 <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-xs mb-1">
                   <CheckCircle className="h-4 w-4" /> Konfirmasi Pendaftaran
                 </div>
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400">
+                <p className="text-xs text-emerald-600 dark:text-emerald-400">
                   Semua data telah diisi. Klik "Daftarkan Pelanggan" untuk menyimpan ke sistem.
                 </p>
               </div>
@@ -690,12 +690,12 @@ export default function NewPppoeUserPage() {
         </div>
         {wizardStep < STEPS.length ? (
           <button type="button" onClick={handleNext}
-            className="inline-flex items-center gap-1 px-3 py-2 text-xs ao-gradient-primary hover:brightness-110 text-white rounded-xl">
+            className="inline-flex items-center gap-1 px-3 py-2 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl">
             Berikutnya <ChevronRight className="h-3.5 w-3.5" />
           </button>
         ) : (
           <button type="button" disabled={saving} onClick={() => handleSubmit()}
-            className="inline-flex items-center gap-1 px-4 py-2 text-xs ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 font-medium">
+            className="inline-flex items-center gap-1 px-4 py-2 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl disabled:opacity-50 font-medium">
             {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
             Daftarkan Pelanggan
           </button>

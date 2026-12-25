@@ -265,8 +265,7 @@ export default function ODPsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Box className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               ODP Management
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2">
@@ -275,7 +274,7 @@ export default function ODPsPage() {
           </div>
           <button
             onClick={() => setShowAssignDialog(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl transition-colors"
           >
             <Users className="h-4 w-4" />
             Tempatkan Pelanggan
@@ -294,7 +293,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground">{t('network.totalOdps')}</p>
+                <p className="text-xs text-muted-foreground">{t('network.totalOdps')}</p>
                 <p className="text-base font-bold text-primary">{odps.length}</p>
               </div>
               <Box className="h-5 w-5 text-primary" />
@@ -303,7 +302,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground">{t('network.active')}</p>
+                <p className="text-xs text-muted-foreground">{t('network.active')}</p>
                 <p className="text-base font-bold text-success">
                   {odps.filter(o => o.status === 'active').length}
                 </p>
@@ -314,7 +313,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground">{t('network.totalPorts')}</p>
+                <p className="text-xs text-muted-foreground">{t('network.totalPorts')}</p>
                 <p className="text-base font-bold text-accent">
                   {odps.reduce((sum, o) => sum + o.portCount, 0)}
                 </p>
@@ -325,7 +324,7 @@ export default function ODPsPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground">{t('network.withChildren')}</p>
+                <p className="text-xs text-muted-foreground">{t('network.withChildren')}</p>
                 <p className="text-base font-bold text-orange-600">
                   {odps.filter(o => (o._count?.childOdps || 0) > 0).length}
                 </p>
@@ -339,7 +338,7 @@ export default function ODPsPage() {
         <div className="ao-card p-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <label className="text-[11px] font-medium text-muted-foreground">OLT:</label>
+              <label className="text-xs font-medium text-muted-foreground">OLT:</label>
               <select
                 value={filterOlt}
                 onChange={(e) => { setFilterOlt(e.target.value); setFilterOdc(''); }}
@@ -352,7 +351,7 @@ export default function ODPsPage() {
               </select>
             </div>
             <div className="flex items-center gap-2">
-              <label className="text-[11px] font-medium text-muted-foreground">ODC:</label>
+              <label className="text-xs font-medium text-muted-foreground">ODC:</label>
               <select
                 value={filterOdc}
                 onChange={(e) => setFilterOdc(e.target.value)}
@@ -364,13 +363,13 @@ export default function ODPsPage() {
                 ))}
               </select>
             </div>
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               Showing {filteredOdps.length} of {odps.length} ODPs
             </span>
             {(filterOlt || filterOdc) && (
               <button
                 onClick={() => { setFilterOlt(''); setFilterOdc(''); }}
-                className="text-[11px] text-primary hover:underline"
+                className="text-xs text-primary hover:underline"
               >
                 Clear filters
               </button>
@@ -392,18 +391,18 @@ export default function ODPsPage() {
                     <Box className="h-4 w-4 text-primary" />
                     <span className="text-sm font-medium">{odp.name}</span>
                     {(odp._count?.childOdps || 0) > 0 && (
-                      <span className="px-1 py-0.5 text-[11px] bg-orange-100 text-orange-700 rounded">
+                      <span className="px-1 py-0.5 text-xs bg-orange-100 text-orange-700 rounded">
                         {odp._count.childOdps} anak
                       </span>
                     )}
                     {(odp._count?.customers || 0) > 0 && (
-                      <span className="px-1 py-0.5 text-[11px] bg-blue-100 text-blue-700 rounded">
+                      <span className="px-1 py-0.5 text-xs bg-blue-100 text-blue-700 rounded">
                         {odp._count.customers} pelanggan
                       </span>
                     )}
                   </div>
                   <span
-                    className={`px-1.5 py-0.5 text-[11px] rounded font-medium ${odp.status === 'active'
+                    className={`px-1.5 py-0.5 text-xs rounded font-medium ${odp.status === 'active'
                       ? 'bg-success/10 text-success'
                       : 'bg-destructive/10 text-destructive'
                     }`}
@@ -413,49 +412,49 @@ export default function ODPsPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-2">
                   <div>
-                    <span className="text-muted-foreground text-[11px]">Connection</span>
+                    <span className="text-muted-foreground text-xs">Connection</span>
                     <div className="space-y-0.5 mt-0.5">
                       <div className="flex items-center gap-1">
                         <Server className="h-3 w-3 text-primary" />
-                        <span className="text-[11px]">{odp.olt?.name}</span>
+                        <span className="text-xs">{odp.olt?.name}</span>
                       </div>
                       {odp.odc && (
                         <div className="flex items-center gap-1">
                           <HardDrive className="h-3 w-3 text-orange-600" />
-                          <span className="text-[11px] text-muted-foreground">{odp.odc.name}</span>
+                          <span className="text-xs text-muted-foreground">{odp.odc.name}</span>
                         </div>
                       )}
                       {odp.parentOdp && (
                         <div className="flex items-center gap-1">
                           <Box className="h-3 w-3 text-primary" />
-                          <span className="text-[11px] text-muted-foreground">{odp.parentOdp.name}</span>
+                          <span className="text-xs text-muted-foreground">{odp.parentOdp.name}</span>
                         </div>
                       )}
                     </div>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[11px]">PON Port</span>
+                    <span className="text-muted-foreground text-xs">PON Port</span>
                     <p className="mt-0.5">
-                      <span className="px-1.5 py-0.5 bg-muted rounded text-[11px] font-mono">
+                      <span className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">
                         PON {odp.ponPort}
                       </span>
                     </p>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[11px]">Ports</span>
+                    <span className="text-muted-foreground text-xs">Ports</span>
                     <p className="mt-0.5">
-                      <span className="px-1.5 py-0.5 text-[11px] bg-primary/20 text-primary rounded">
+                      <span className="px-1.5 py-0.5 text-xs bg-primary/20 text-primary rounded">
                         {odp.portCount} ports
                       </span>
                     </p>
                   </div>
                   <div>
-                    <span className="text-muted-foreground text-[11px]">Location</span>
+                    <span className="text-muted-foreground text-xs">Location</span>
                     <a
                       href={`https://www.google.com/maps?q=${odp.latitude},${odp.longitude}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-primary hover:underline text-[11px] mt-0.5"
+                      className="flex items-center gap-1 text-primary hover:underline text-xs mt-0.5"
                     >
                       <MapPin className="h-3 w-3" />
                       View
@@ -506,13 +505,13 @@ export default function ODPsPage() {
             <table className="ao-table w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Name</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Connection</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden sm:table-cell">PON</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground hidden md:table-cell">Location</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Ports</th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">Status</th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"></th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Name</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Connection</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden sm:table-cell">PON</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground hidden md:table-cell">Location</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Ports</th>
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Status</th>
+                  <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -531,12 +530,12 @@ export default function ODPsPage() {
                           <div>
                             <span className="text-xs font-medium">{odp.name}</span>
                             {(odp._count?.childOdps || 0) > 0 && (
-                              <span className="ml-1 px-1 py-0.5 text-[11px] bg-orange-100 text-orange-700 rounded">
+                              <span className="ml-1 px-1 py-0.5 text-xs bg-orange-100 text-orange-700 rounded">
                                 {odp._count.childOdps} anak
                               </span>
                             )}
                             {(odp._count?.customers || 0) > 0 && (
-                              <span className="ml-1 px-1 py-0.5 text-[11px] bg-blue-100 text-blue-700 rounded">
+                              <span className="ml-1 px-1 py-0.5 text-xs bg-blue-100 text-blue-700 rounded">
                                 {odp._count.customers} pelanggan
                               </span>
                             )}
@@ -547,24 +546,24 @@ export default function ODPsPage() {
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1">
                             <Server className="h-3 w-3 text-primary" />
-                            <span className="text-[11px]">{odp.olt?.name}</span>
+                            <span className="text-xs">{odp.olt?.name}</span>
                           </div>
                           {odp.odc && (
                             <div className="flex items-center gap-1">
                               <HardDrive className="h-3 w-3 text-orange-600" />
-                              <span className="text-[11px] text-muted-foreground">{odp.odc.name}</span>
+                              <span className="text-xs text-muted-foreground">{odp.odc.name}</span>
                             </div>
                           )}
                           {odp.parentOdp && (
                             <div className="flex items-center gap-1">
                               <Box className="h-3 w-3 text-primary" />
-                              <span className="text-[11px] text-muted-foreground">{odp.parentOdp.name}</span>
+                              <span className="text-xs text-muted-foreground">{odp.parentOdp.name}</span>
                             </div>
                           )}
                         </div>
                       </td>
                       <td className="px-3 py-2 text-xs hidden sm:table-cell">
-                        <span className="px-1.5 py-0.5 bg-muted rounded text-[11px] font-mono">
+                        <span className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">
                           PON {odp.ponPort}
                         </span>
                       </td>
@@ -580,13 +579,13 @@ export default function ODPsPage() {
                         </a>
                       </td>
                       <td className="px-3 py-2">
-                        <span className="px-1.5 py-0.5 text-[11px] bg-primary/20 text-primary rounded">
+                        <span className="px-1.5 py-0.5 text-xs bg-primary/20 text-primary rounded">
                           {odp.portCount} ports
                         </span>
                       </td>
                       <td className="px-3 py-2">
                         <span
-                          className={`px-1.5 py-0.5 text-[11px] rounded font-medium ${odp.status === 'active'
+                          className={`px-1.5 py-0.5 text-xs rounded font-medium ${odp.status === 'active'
                               ? 'bg-success/10 text-success'
                               : 'bg-destructive/10 text-destructive'
                             }`}
@@ -699,10 +698,10 @@ export default function ODPsPage() {
                 <div className="flex items-center justify-between mb-1">
                   <ModalLabel required>{t('network.gpsLocation')}</ModalLabel>
                   <div className="flex gap-1">
-                    <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center px-2 py-0.5 text-[11px] bg-brand-500 text-black font-bold rounded ">
+                    <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center px-2 py-0.5 text-xs bg-brand-500 text-black font-bold rounded ">
                       <Map className="h-2.5 w-2.5 mr-1" /> {t('network.openMap')}
                     </button>
-                    <button type="button" onClick={() => { if (!navigator.geolocation) { showError(t('common.gpsNotAvailableInBrowser')); return; } navigator.geolocation.getCurrentPosition((p) => { setFormData({ ...formData, latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) }); showSuccess(t('common.gpsSuccess')); }, (err) => { console.error('GPS Error:', err); if (err.code === 1) { showError(t('common.gpsPermissionDenied')); } else if (err.code === 2) { showError(t('common.gpsNotAvailable')); } else if (err.code === 3) { showError(t('common.gpsTimeout')); } else { showError(t('common.gpsFailedGet')); } }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }); }} className="inline-flex items-center px-2 py-0.5 text-[11px] bg-green-500 text-black font-bold rounded ">
+                    <button type="button" onClick={() => { if (!navigator.geolocation) { showError(t('common.gpsNotAvailableInBrowser')); return; } navigator.geolocation.getCurrentPosition((p) => { setFormData({ ...formData, latitude: p.coords.latitude.toFixed(6), longitude: p.coords.longitude.toFixed(6) }); showSuccess(t('common.gpsSuccess')); }, (err) => { console.error('GPS Error:', err); if (err.code === 1) { showError(t('common.gpsPermissionDenied')); } else if (err.code === 2) { showError(t('common.gpsNotAvailable')); } else if (err.code === 3) { showError(t('common.gpsTimeout')); } else { showError(t('common.gpsFailedGet')); } }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }); }} className="inline-flex items-center px-2 py-0.5 text-xs bg-green-500 text-black font-bold rounded ">
                       <MapPin className="h-2.5 w-2.5 mr-1" /> {t('network.autoGps')}
                     </button>
                   </div>
@@ -736,15 +735,15 @@ export default function ODPsPage() {
 
         {/* Per-ODP assignments */}
         {assignmentsOdp && (
-          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-card rounded-[20px] shadow-lg w-full max-w-lg max-h-[85vh] flex flex-col border border-border">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
+            <div className="bg-card rounded-2xl shadow-lg w-full max-w-lg max-h-[85vh] flex flex-col border border-border">
               <div className="flex items-center justify-between p-4 border-b border-border">
                 <div>
                   <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />
                     Pelanggan pada {assignmentsOdp.name}
                   </h2>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {assignments.length} penempatan · port {assignmentsOdp.portCount}
                   </p>
                 </div>
@@ -764,7 +763,7 @@ export default function ODPsPage() {
                     <div key={row.id} className="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-border">
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-foreground truncate">{row.customer.name}</p>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {row.customer.username} · port {row.portNumber}{row.notes ? ' · ' + row.notes : ''}
                         </p>
                       </div>
@@ -803,8 +802,8 @@ export default function ODPsPage() {
         />
         {/* Fiber detail: splices + splitter per ODP */}
         {fiberDetailOdp && (
-          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-card rounded-[20px] shadow-lg w-full max-w-3xl max-h-[85vh] overflow-y-auto border border-border">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
+            <div className="bg-card rounded-2xl shadow-lg w-full max-w-3xl max-h-[85vh] overflow-y-auto border border-border">
               <div className="flex items-center justify-between p-4 border-b border-border sticky top-0 bg-card z-10">
                 <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                   <Activity className="h-4 w-4 text-cyan-600" />

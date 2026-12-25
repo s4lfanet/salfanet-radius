@@ -180,11 +180,11 @@ export const TablePattern: Story = {
         <table className="w-full">
           <thead>
             <tr className="border-b border-border">
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Name</th>
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Status</th>
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Package</th>
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Expires</th>
-              <th className="text-right px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Actions</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Name</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Status</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Package</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Expires</th>
+              <th className="text-right px-4 py-3 text-xs font-bold text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -196,7 +196,7 @@ export const TablePattern: Story = {
               <tr key={row.name} className="border-b border-border hover:bg-muted/50 transition">
                 <td className="px-4 py-3 text-sm font-medium text-foreground">{row.name}</td>
                 <td className="px-4 py-3">
-                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-lg border ${
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-lg border ${
                     row.status === 'active'
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30'
                       : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-200 dark:border-red-500/30'
@@ -231,7 +231,7 @@ export const SidebarPattern: Story = {
             </div>
             <div>
               <h1 className="text-sm font-bold text-sidebar-foreground">Salfanet</h1>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Admin Portal</p>
+              <p className="text-xs text-muted-foreground">Admin Portal</p>
             </div>
           </div>
         </div>
@@ -266,7 +266,7 @@ export const SidebarPattern: Story = {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-sidebar-foreground truncate">Admin User</p>
-              <p className="text-[10px] text-muted-foreground truncate">admin@salfa.net</p>
+              <p className="text-xs text-muted-foreground truncate">admin@salfa.net</p>
             </div>
           </div>
         </div>

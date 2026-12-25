@@ -239,7 +239,7 @@ export default function AgentSessionsPage() {
             placeholder={t('agent.portal.searchSession') + '...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
+            className="w-full pl-10 pr-4 py-2.5 text-sm bg-card border border-border rounded-lg text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
           />
         </div>
       </div>
@@ -270,7 +270,7 @@ export default function AgentSessionsPage() {
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse flex-shrink-0 mt-1" />
                     <div className="min-w-0">
                       <p className="font-mono font-bold text-sm text-foreground truncate">{session.username}</p>
-                      <p className="text-[11px] text-muted-foreground">{session.profileName || '-'} · {session.routerName || '-'}</p>
+                      <p className="text-xs text-muted-foreground">{session.profileName || '-'} · {session.routerName || '-'}</p>
                     </div>
                   </div>
                   <span className="text-xs font-semibold text-slate-600 dark:text-white whitespace-nowrap">
@@ -279,7 +279,7 @@ export default function AgentSessionsPage() {
                       : formatDuration(liveDuration(session.acctStartTime))}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground/70">IP:</span>
                     <span className="font-mono text-foreground">{session.framedIpAddress || '-'}</span>

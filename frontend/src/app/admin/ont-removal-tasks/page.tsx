@@ -162,9 +162,8 @@ export default function AdminOntRemovalTasksPage() {
     <div className="p-4 lg:p-6 space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Unplug className="h-5 w-5" /></span>
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Tugas Cabut ONT</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Tugas Cabut ONT</h1>
             <p className="text-xs text-muted-foreground">{filtered.length} tugas</p>
           </div>
         </div>
@@ -178,7 +177,7 @@ export default function AdminOntRemovalTasksPage() {
               setCustomerSearch('');
               setShowCreate(true);
             }}
-            className="flex items-center gap-1 px-3 py-2 ao-gradient-primary text-white hover:brightness-110 text-sm font-bold rounded-xl transition"
+            className="flex items-center gap-1 px-3 py-2 ao-gradient-primary text-white hover:bg-[var(--primary-hover)] text-sm font-bold rounded-xl transition"
           >
             <Plus className="w-4 h-4" /> Buat Tugas
           </button>
@@ -245,7 +244,7 @@ export default function AdminOntRemovalTasksPage() {
                     {t.reason || t.completedNotes || t.cancelReason || '-'}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${
+                    <span className={`inline-flex px-2 py-0.5 rounded-md text-xs font-bold ${
                       t.status === 'PENDING' ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400' :
                       t.status === 'COMPLETED' ? 'bg-green-500/10 text-green-600 dark:text-green-400' :
                       'bg-red-500/10 text-red-600 dark:text-red-400'
@@ -312,7 +311,7 @@ export default function AdminOntRemovalTasksPage() {
                   </div>
                 )}
                 {!form.username && customerSearch && (
-                  <p className="text-[11px] text-red-500 mt-1">Pilih pelanggan dari daftar di atas.</p>
+                  <p className="text-xs text-red-500 mt-1">Pilih pelanggan dari daftar di atas.</p>
                 )}
               </div>
               <div>
@@ -340,7 +339,7 @@ export default function AdminOntRemovalTasksPage() {
                     <option key={c.id} value={c.id}>{c.name}{c.phone ? ` (${c.phone})` : ''}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-muted-foreground mt-1">Pilih teknisi, kolektor, atau keduanya. Siapa pun yang menyelesaikan lebih dulu menutup tugas.</p>
+                <p className="text-xs text-muted-foreground mt-1">Pilih teknisi, kolektor, atau keduanya. Siapa pun yang menyelesaikan lebih dulu menutup tugas.</p>
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground mb-1 block">Alasan (opsional)</label>
@@ -357,7 +356,7 @@ export default function AdminOntRemovalTasksPage() {
               <button onClick={() => setShowCreate(false)} className="flex-1 px-3 py-2 bg-muted text-muted-foreground text-sm font-bold rounded-lg transition">
                 Batal
               </button>
-              <button disabled={creating} onClick={createTask} className="flex-1 px-3 py-2 ao-gradient-primary text-white hover:brightness-110 disabled:opacity-50 text-sm font-bold rounded-xl transition">
+              <button disabled={creating} onClick={createTask} className="flex-1 px-3 py-2 ao-gradient-primary text-white hover:bg-[var(--primary-hover)] disabled:opacity-50 text-sm font-bold rounded-xl transition">
                 {creating ? 'Menyimpan...' : 'Buat Tugas'}
               </button>
             </div>

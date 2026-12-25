@@ -367,8 +367,7 @@ export default function SplicePointsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Link2 className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
             {t('splicePoint.title')}
           </h1>
           <p className="text-xs text-gray-500">{t('splicePoint.subtitle')}</p>
@@ -384,7 +383,7 @@ export default function SplicePointsPage() {
           </button>
           <button
             onClick={() => { resetForm(); setIsCreateDialogOpen(true); }}
-            className="px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded flex items-center gap-1"
+            className="px-3 py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded flex items-center gap-1"
           >
             <Plus className="h-3 w-3" />
             {t('splicePoint.createNew')}
@@ -459,7 +458,7 @@ export default function SplicePointsPage() {
             </select>
           </div>
 
-          <span className="text-[11px] text-gray-500">
+          <span className="text-xs text-gray-500">
             {t('splicePoint.showing', { count: filteredSplices.length })}
           </span>
         </div>
@@ -484,7 +483,7 @@ export default function SplicePointsPage() {
                 {/* Card Header */}
                 <div className="p-3 border-b dark:border-border flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className={`px-2 py-0.5 text-[11px] rounded-full border ${getSpliceTypeStyle(splice.spliceType)}`}>
+                    <span className={`px-2 py-0.5 text-xs rounded-md border ${getSpliceTypeStyle(splice.spliceType)}`}>
                       {splice.spliceType}
                     </span>
                     {splice.locationDescription && (
@@ -493,7 +492,7 @@ export default function SplicePointsPage() {
                       </span>
                     )}
                   </div>
-                  <span className={`px-2 py-0.5 text-[11px] rounded-full ${
+                  <span className={`px-2 py-0.5 text-xs rounded-md ${
                     splice.isActive 
                       ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
                       : 'bg-gray-100 text-gray-600 dark:bg-gray-800'
@@ -506,28 +505,28 @@ export default function SplicePointsPage() {
                 <div className="p-3 bg-blue-50 dark:bg-blue-900/10 border-b dark:border-border">
                   <div className="flex items-center gap-2 mb-2">
                     <Cable className="h-3.5 w-3.5 text-blue-600" />
-                    <span className="text-[11px] font-medium text-blue-700 dark:text-blue-400">{t('splicePoint.connection')}</span>
+                    <span className="text-xs font-medium text-blue-700 dark:text-blue-400">{t('splicePoint.connection')}</span>
                   </div>
                   
                   <div className="flex items-center justify-between gap-2 min-w-0">
                     {/* Incoming Core */}
                     <div className="flex-1 text-center p-2 bg-card rounded-lg">
-                      <p className="text-[11px] text-gray-500 mb-1">Incoming</p>
+                      <p className="text-xs text-gray-500 mb-1">Incoming</p>
                       {splice.incomingCore ? (
                         <>
-                          <p className="text-[11px] font-semibold">{splice.incomingCore.tube?.cable?.code}</p>
+                          <p className="text-xs font-semibold">{splice.incomingCore.tube?.cable?.code}</p>
                           <div className="flex items-center justify-center gap-1 mt-1">
                             <div 
                               className="w-2 h-2 rounded-full"
                               style={{ backgroundColor: splice.incomingCore.colorHex }}
                             />
-                            <span className="text-[11px]">
+                            <span className="text-xs">
                               T{splice.incomingCore.tube?.tubeNumber}-C{splice.incomingCore.coreNumber}
                             </span>
                           </div>
                         </>
                       ) : (
-                        <span className="text-[11px] text-gray-400">-</span>
+                        <span className="text-xs text-gray-400">-</span>
                       )}
                     </div>
 
@@ -538,22 +537,22 @@ export default function SplicePointsPage() {
 
                     {/* Outgoing Core */}
                     <div className="flex-1 text-center p-2 bg-card rounded-lg">
-                      <p className="text-[11px] text-gray-500 mb-1">Outgoing</p>
+                      <p className="text-xs text-gray-500 mb-1">Outgoing</p>
                       {splice.outgoingCore ? (
                         <>
-                          <p className="text-[11px] font-semibold">{splice.outgoingCore.tube?.cable?.code}</p>
+                          <p className="text-xs font-semibold">{splice.outgoingCore.tube?.cable?.code}</p>
                           <div className="flex items-center justify-center gap-1 mt-1">
                             <div 
                               className="w-2 h-2 rounded-full"
                               style={{ backgroundColor: splice.outgoingCore.colorHex }}
                             />
-                            <span className="text-[11px]">
+                            <span className="text-xs">
                               T{splice.outgoingCore.tube?.tubeNumber}-C{splice.outgoingCore.coreNumber}
                             </span>
                           </div>
                         </>
                       ) : (
-                        <span className="text-[11px] text-gray-400">-</span>
+                        <span className="text-xs text-gray-400">-</span>
                       )}
                     </div>
                   </div>
@@ -562,12 +561,12 @@ export default function SplicePointsPage() {
                 {/* Loss Info */}
                 <div className="px-3 py-2 border-b dark:border-border">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] text-gray-500">Insertion Loss:</span>
+                    <span className="text-xs text-gray-500">Insertion Loss:</span>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold">
                         {splice.insertionLoss != null ? `${splice.insertionLoss.toFixed(3)} dB` : '-'}
                       </span>
-                      <span className={`text-[11px] ${lossQuality.color}`}>
+                      <span className={`text-xs ${lossQuality.color}`}>
                         {lossQuality.label}
                       </span>
                     </div>
@@ -576,7 +575,7 @@ export default function SplicePointsPage() {
 
                 {/* Meta & Actions */}
                 <div className="p-3 flex items-center justify-between">
-                  <div className="text-[11px] text-gray-400">
+                  <div className="text-xs text-gray-400">
                     {splice.splicedBy && <span>By: {splice.splicedBy}</span>}
                     {splice.splicedAt && (
                       <span className="ml-2">
@@ -609,23 +608,23 @@ export default function SplicePointsPage() {
 
       {/* Loss Quality Guide */}
       <div className="bg-card rounded-lg border dark:border-border p-3">
-        <h3 className="text-[11px] font-semibold text-gray-500 mb-2">{t('splicePoint.qualityGuide')}</h3>
+        <h3 className="text-xs font-semibold text-gray-500 mb-2">{t('splicePoint.qualityGuide')}</h3>
         <div className="flex flex-wrap gap-4">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            <span className="text-[11px] text-gray-500">≤0.05 dB = Excellent</span>
+            <span className="text-xs text-gray-500">≤0.05 dB = Excellent</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-            <span className="text-[11px] text-gray-500">≤0.10 dB = Good</span>
+            <span className="text-xs text-gray-500">≤0.10 dB = Good</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <span className="text-[11px] text-gray-500">≤0.20 dB = Fair</span>
+            <span className="text-xs text-gray-500">≤0.20 dB = Fair</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
-            <span className="text-[11px] text-gray-500">&gt;0.20 dB = Poor</span>
+            <span className="text-xs text-gray-500">&gt;0.20 dB = Poor</span>
           </div>
         </div>
       </div>
@@ -633,14 +632,14 @@ export default function SplicePointsPage() {
       {/* Create Splice Dialog */}
       {isCreateDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border">
+          <div className="bg-card rounded-2xl shadow-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
                   <Link2 className="h-4 w-4 text-blue-500" />
                   {t('splicePoint.createTitle')}
                 </h2>
-                <p className="text-[11px] text-gray-500">{t('splicePoint.createSubtitle')}</p>
+                <p className="text-xs text-gray-500">{t('splicePoint.createSubtitle')}</p>
               </div>
               <button
                 onClick={() => { setIsCreateDialogOpen(false); resetForm(); }}
@@ -653,7 +652,7 @@ export default function SplicePointsPage() {
             <form onSubmit={handleCreateSplice} className="p-4 space-y-4">
               {/* Splice Type Selection */}
               <div className="space-y-2">
-                <label className="block text-[11px] font-medium">{t('splicePoint.spliceType')}</label>
+                <label className="block text-xs font-medium">{t('splicePoint.spliceType')}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {SPLICE_TYPES.map(type => {
                     const isActive = formData.spliceType === type.value;
@@ -852,7 +851,7 @@ export default function SplicePointsPage() {
                 <button
                   type="submit"
                   disabled={submitting || !formData.coreAId || !formData.coreBId}
-                  className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50"
+                  className="px-4 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl disabled:opacity-50"
                 >
                   {submitting ? '...' : t('splicePoint.createBtn')}
                 </button>
@@ -865,7 +864,7 @@ export default function SplicePointsPage() {
       {/* Detail Dialog */}
       {isDetailDialogOpen && selectedSplice && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-lg w-full border border-border">
+          <div className="bg-card rounded-2xl shadow-lg max-w-[calc(100%-2rem)] sm:max-w-lg w-full border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 <Link2 className="h-4 w-4 text-blue-500" />
@@ -898,7 +897,7 @@ export default function SplicePointsPage() {
               <div className="p-4 bg-muted rounded-lg">
                 <div className="flex items-center justify-between">
                   <div className="text-center">
-                    <p className="text-[11px] text-gray-500 mb-1">Incoming</p>
+                    <p className="text-xs text-gray-500 mb-1">Incoming</p>
                     <p className="text-sm font-semibold">{selectedSplice.incomingCore?.tube?.cable?.code || '-'}</p>
                     <div className="flex items-center justify-center gap-1 mt-1">
                       <div 
@@ -909,7 +908,7 @@ export default function SplicePointsPage() {
                         T{selectedSplice.incomingCore?.tube?.tubeNumber}-C{selectedSplice.incomingCore?.coreNumber}
                       </span>
                     </div>
-                    <p className="text-[11px] text-gray-400">{selectedSplice.incomingCore?.colorCode}</p>
+                    <p className="text-xs text-gray-400">{selectedSplice.incomingCore?.colorCode}</p>
                   </div>
                   
                   <div className="flex-1 px-4">
@@ -919,7 +918,7 @@ export default function SplicePointsPage() {
                   </div>
                   
                   <div className="text-center">
-                    <p className="text-[11px] text-gray-500 mb-1">Outgoing</p>
+                    <p className="text-xs text-gray-500 mb-1">Outgoing</p>
                     <p className="text-sm font-semibold">{selectedSplice.outgoingCore?.tube?.cable?.code || '-'}</p>
                     <div className="flex items-center justify-center gap-1 mt-1">
                       <div 
@@ -930,7 +929,7 @@ export default function SplicePointsPage() {
                         T{selectedSplice.outgoingCore?.tube?.tubeNumber}-C{selectedSplice.outgoingCore?.coreNumber}
                       </span>
                     </div>
-                    <p className="text-[11px] text-gray-400">{selectedSplice.outgoingCore?.colorCode}</p>
+                    <p className="text-xs text-gray-400">{selectedSplice.outgoingCore?.colorCode}</p>
                   </div>
                 </div>
               </div>
@@ -941,7 +940,7 @@ export default function SplicePointsPage() {
                   <span className="text-xs text-gray-500">Insertion Loss</span>
                   <span className={`text-sm font-bold ${getLossQuality(selectedSplice.insertionLoss).color}`}>
                     {selectedSplice.insertionLoss != null ? `${selectedSplice.insertionLoss.toFixed(3)} dB` : '-'}
-                    <span className="text-[11px] font-normal ml-1">
+                    <span className="text-xs font-normal ml-1">
                       ({getLossQuality(selectedSplice.insertionLoss).label})
                     </span>
                   </span>

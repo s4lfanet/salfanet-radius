@@ -622,7 +622,7 @@ export default function GenieACSGuidePage() {
           <select
             value={active}
             onChange={(e) => setActive(e.target.value as SectionId)}
-            className="w-full min-h-11 rounded-[10px] border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
+            className="w-full min-h-11 rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
           >
             {SECTIONS.map(({ id, label }) => (
               <option key={id} value={id}>

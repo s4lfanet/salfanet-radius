@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { StatCard } from '@/components/ao';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -611,8 +612,8 @@ export default function GenieACSDevicesPage() {
 
   const InfoRow = ({ label, value, highlight = false }: { label: string; value: string | null | undefined; highlight?: boolean }) => (
     <div className="flex justify-between py-1.5 border-b border-border last:border-0">
-      <span className="text-[11px] text-muted-foreground">{label}</span>
-      <span className={`text-[11px] font-medium ${highlight ? 'text-primary' : 'text-foreground'}`}>
+      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className={`text-xs font-medium ${highlight ? 'text-primary' : 'text-foreground'}`}>
         {value || '-'}
       </span>
     </div>
@@ -652,7 +653,6 @@ export default function GenieACSDevicesPage() {
             {/* Header */}
             <div>
               <h1 className="salfanet-page-title flex items-center gap-3 text-foreground tracking-tight">
-                <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
                 <div>
                   <span>{t('genieacs.devicesTitle')}</span>
                 </div>
@@ -671,7 +671,7 @@ export default function GenieACSDevicesPage() {
               </p>
               <Link
                 href="/admin/settings/genieacs"
-                className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white text-sm font-medium rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-sm font-medium rounded-xl transition-colors"
               >
                 <Settings2 className="w-4 h-4" />
                 {t('genieacs.openSettings')}
@@ -690,7 +690,6 @@ export default function GenieACSDevicesPage() {
           {/* Header */}
           <div>
             <h1 className="salfanet-page-title flex items-center gap-3 text-foreground tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
               <div>
                 <span>{t('genieacs.devicesTitle')}</span>
               </div>
@@ -699,49 +698,19 @@ export default function GenieACSDevicesPage() {
             <div className="mt-2">
               <Link
                 href="/admin/settings/genieacs"
-                className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium bg-white/20 hover:bg-white/30 rounded transition-colors"
+                className="ao-focus inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               >
-                <Settings2 className="w-3 h-3" />
+                <Settings2 className="h-4 w-4" />
                 {t('genieacs.settings')}
               </Link>
             </div>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div className="ao-card p-2">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-primary/20 dark:bg-blue-900/30 flex items-center justify-center">
-                  <Server className="w-3 h-3 text-primary" />
-                </div>
-                <div>
-                  <p className="text-[11px] text-muted-foreground">{t('common.total')}</p>
-                  <p className="text-sm font-semibold">{devices.length}</p>
-                </div>
-              </div>
-            </div>
-            <div className="ao-card p-2">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-success/20 dark:bg-green-900/30 flex items-center justify-center">
-                  <Wifi className="w-3 h-3 text-success" />
-                </div>
-                <div>
-                  <p className="text-[11px] text-muted-foreground">{t('common.online')}</p>
-                  <p className="text-sm font-semibold text-success">{onlineCount}</p>
-                </div>
-              </div>
-            </div>
-            <div className="ao-card p-2">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-destructive/20 dark:bg-red-900/30 flex items-center justify-center">
-                  <WifiOff className="w-3 h-3 text-destructive" />
-                </div>
-                <div>
-                  <p className="text-[11px] text-muted-foreground">{t('common.offline')}</p>
-                  <p className="text-sm font-semibold text-destructive">{offlineCount}</p>
-                </div>
-              </div>
-            </div>
+          <div className="grid grid-cols-3">
+            <StatCard title={t('common.total')} value={devices.length} icon={<Server />} tone="slate" />
+            <StatCard title={t('common.online')} value={onlineCount} icon={<Wifi />} tone="emerald" />
+            <StatCard title={t('common.offline')} value={offlineCount} icon={<WifiOff />} tone="red" />
           </div>
 
           {/* Devices Table */}
@@ -771,7 +740,7 @@ export default function GenieACSDevicesPage() {
                 <button
                   onClick={handleRefresh}
                   disabled={refreshing}
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl disabled:opacity-50 transition-colors"
                 >
                   <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
                   {t('common.refresh')}
@@ -792,9 +761,9 @@ export default function GenieACSDevicesPage() {
                     <div className="flex items-center justify-between mb-2 min-w-0">
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-foreground truncate">{device.serialNumber || '-'}</p>
-                        <p className="text-[11px] text-muted-foreground">{device.manufacturer || '-'} &middot; {device.model || '-'}</p>
+                        <p className="text-xs text-muted-foreground">{device.manufacturer || '-'} &middot; {device.model || '-'}</p>
                       </div>
-                      <span className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded ml-2 ${
+                      <span className={`inline-flex items-center px-1.5 py-0.5 text-xs font-medium rounded ml-2 ${
                         device.status === 'Online'
                           ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success'
                           : 'bg-destructive/20 text-destructive dark:bg-red-900/30 dark:text-destructive'
@@ -802,23 +771,23 @@ export default function GenieACSDevicesPage() {
                         {device.status === 'Online' ? t('common.online') : t('common.offline')}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5 text-[11px] mb-2">
+                    <div className="grid grid-cols-2 gap-1.5 text-xs mb-2">
                       <div>
                         <span className="text-muted-foreground">{t('genieacs.ipTr069')}</span>
-                        <p className="font-mono text-[11px] text-muted-foreground">{device.tr069IP || '-'}</p>
+                        <p className="font-mono text-xs text-muted-foreground">{device.tr069IP || '-'}</p>
                       </div>
                       <div>
                         <span className="text-muted-foreground">PPPoE</span>
                         <p className="text-primary text-xs">{device.pppoeUsername || '-'}</p>
                         {device.pppoeIP && device.pppoeIP !== '-' && (
-                          <p className="text-[11px] text-muted-foreground">{device.pppoeIP}</p>
+                          <p className="text-xs text-muted-foreground">{device.pppoeIP}</p>
                         )}
                       </div>
                       <div>
                         <span className="text-muted-foreground">{t('genieacs.ponMode')}</span>
                         <p>
                           {device.ponMode && device.ponMode !== '-' ? (
-                            <span className="px-1.5 py-0.5 text-[11px] font-medium bg-info/10 text-info rounded">{device.ponMode}</span>
+                            <span className="px-1.5 py-0.5 text-xs font-medium bg-info/10 text-info rounded">{device.ponMode}</span>
                           ) : <span className="text-xs">-</span>}
                         </p>
                       </div>
@@ -877,15 +846,15 @@ export default function GenieACSDevicesPage() {
               <table className="ao-table w-full text-xs">
                 <thead>
                   <tr className="border-b border-border bg-muted">
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.serialNumber')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.model')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.ipTr069')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">PPPoE</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.ponMode')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.rxPower')}</th>
-                    <th className="text-left py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.uptime')}</th>
-                    <th className="text-center py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.status')}</th>
-                    <th className="text-center py-2 px-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{t('common.actions')}</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.serialNumber')}</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('common.model')}</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.ipTr069')}</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">PPPoE</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.ponMode')}</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('genieacs.rxPower')}</th>
+                    <th className="text-left py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('common.uptime')}</th>
+                    <th className="text-center py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('common.status')}</th>
+                    <th className="text-center py-2 px-2 text-xs font-semibold text-muted-foreground whitespace-nowrap">{t('common.actions')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -894,7 +863,7 @@ export default function GenieACSDevicesPage() {
                       <td colSpan={9} className="text-center py-8 text-muted-foreground">
                         <Server className="w-8 h-8 mx-auto mb-2 opacity-50" />
                         <p className="text-xs">{t('genieacs.noDevices')}</p>
-                        <p className="text-[11px] text-muted-foreground mt-1">{t('genieacs.devicesWillAppear')}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{t('genieacs.devicesWillAppear')}</p>
                       </td>
                     </tr>
                   ) : (
@@ -903,22 +872,22 @@ export default function GenieACSDevicesPage() {
                         <td className="py-2 px-2">
                           <div>
                             <p className="font-medium text-foreground">{device.serialNumber || '-'}</p>
-                            <p className="text-[11px] text-muted-foreground">{device.manufacturer || '-'}</p>
+                            <p className="text-xs text-muted-foreground">{device.manufacturer || '-'}</p>
                           </div>
                         </td>
                         <td className="py-2 px-2 text-muted-foreground dark:text-muted-foreground whitespace-nowrap truncate overflow-hidden">{device.model || '-'}</td>
-                        <td className="py-2 px-2 font-mono text-[11px] text-muted-foreground dark:text-muted-foreground whitespace-nowrap truncate overflow-hidden">{device.tr069IP || '-'}</td>
+                        <td className="py-2 px-2 font-mono text-xs text-muted-foreground dark:text-muted-foreground whitespace-nowrap truncate overflow-hidden">{device.tr069IP || '-'}</td>
                         <td className="py-2 px-2 whitespace-nowrap">
                           <div>
                             <p className="text-primary dark:text-primary">{device.pppoeUsername || '-'}</p>
                             {device.pppoeIP && device.pppoeIP !== '-' && (
-                              <p className="text-[11px] text-muted-foreground">{device.pppoeIP}</p>
+                              <p className="text-xs text-muted-foreground">{device.pppoeIP}</p>
                             )}
                           </div>
                         </td>
                         <td className="py-2 px-2 whitespace-nowrap">
                           {device.ponMode && device.ponMode !== '-' ? (
-                            <span className="px-1.5 py-0.5 text-[11px] font-medium bg-info/10 text-info rounded">
+                            <span className="px-1.5 py-0.5 text-xs font-medium bg-info/10 text-info rounded">
                               {device.ponMode}
                             </span>
                           ) : '-'}
@@ -932,7 +901,7 @@ export default function GenieACSDevicesPage() {
                         </td>
                         <td className="py-2 px-2 text-muted-foreground dark:text-muted-foreground whitespace-nowrap truncate overflow-hidden">{device.uptime || '-'}</td>
                         <td className="py-2 px-2 text-center whitespace-nowrap">
-                          <span className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded ${device.status === 'Online'
+                          <span className={`inline-flex items-center px-1.5 py-0.5 text-xs font-medium rounded ${device.status === 'Online'
                             ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success'
                             : 'bg-destructive/20 text-destructive dark:bg-red-900/30 dark:text-destructive'
                             }`}>
@@ -981,8 +950,8 @@ export default function GenieACSDevicesPage() {
 
           {/* Device Detail Modal */}
           {showDetailModal && createPortal(
-            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-              <div className="bg-card rounded-[20px] shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4 border border-border">
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
+              <div className="bg-card rounded-2xl shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4 border border-border">
                 {/* Modal Header */}
                 <div className="bg-primary p-3 text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -990,7 +959,7 @@ export default function GenieACSDevicesPage() {
                     <div>
                       <h2 className="text-sm font-semibold">{t('genieacs.deviceDetail')}</h2>
                       {selectedDevice && (
-                        <p className="text-[11px] text-violet-200">{selectedDevice.serialNumber} - {selectedDevice.model}</p>
+                        <p className="text-xs text-violet-200">{selectedDevice.serialNumber} - {selectedDevice.model}</p>
                       )}
                     </div>
                   </div>
@@ -998,11 +967,11 @@ export default function GenieACSDevicesPage() {
                     {selectedDevice && (
                       <>
                         {selectedDevice.isDualBand && (
-                          <span className="px-2 py-0.5 text-[11px] font-medium rounded bg-accent/100">
+                          <span className="px-2 py-0.5 text-xs font-medium rounded bg-accent/100">
                             {t('genieacs.dualBand')}
                           </span>
                         )}
-                        <span className={`px-2 py-0.5 text-[11px] font-medium rounded ${selectedDevice.status === 'Online' ? 'bg-success/100' : 'bg-destructive/100'}`}>
+                        <span className={`px-2 py-0.5 text-xs font-medium rounded ${selectedDevice.status === 'Online' ? 'bg-success/100' : 'bg-destructive/100'}`}>
                           {selectedDevice.status === 'Online' ? t('common.online') : t('common.offline')}
                         </span>
                       </>
@@ -1047,7 +1016,7 @@ export default function GenieACSDevicesPage() {
                         {selectedDevice.wlanConfigs && selectedDevice.wlanConfigs.length > 0 && (
                           <button
                             onClick={() => openEditWifiModal(selectedDevice._id, selectedDevice.wlanConfigs[0])}
-                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:brightness-110 text-white rounded-xl transition-colors"
+                            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl transition-colors"
                           >
                             <Edit className="w-3 h-3" />
                             {t('genieacs.editWifi')}
@@ -1120,8 +1089,8 @@ export default function GenieACSDevicesPage() {
                           <div className="p-3">
                             <InfoRow label={t('genieacs.ponMode')} value={selectedDevice.ponMode} />
                             <div className="flex justify-between py-1.5 border-b border-border">
-                              <span className="text-[11px] text-muted-foreground">{t('genieacs.rxPower')}</span>
-                              <span className={`text-[11px] font-medium ${selectedDevice.rxPower && selectedDevice.rxPower !== '-'
+                              <span className="text-xs text-muted-foreground">{t('genieacs.rxPower')}</span>
+                              <span className={`text-xs font-medium ${selectedDevice.rxPower && selectedDevice.rxPower !== '-'
                                 ? parseFloat(selectedDevice.rxPower) > -25 ? 'text-success' : parseFloat(selectedDevice.rxPower) > -28 ? 'text-warning' : 'text-destructive'
                                 : 'text-foreground'
                                 }`}>
@@ -1156,11 +1125,11 @@ export default function GenieACSDevicesPage() {
                             <div className="flex items-center gap-2">
                               <Radio className="w-3.5 h-3.5 text-info" />
                               <span className="text-xs font-semibold text-foreground">{t('genieacs.wifiNetworks')} ({selectedDevice.wlanConfigs.length})</span>
-                              <span className="text-[11px] text-muted-foreground">{selectedDevice.totalConnected} {t('genieacs.devicesConnected')}</span>
+                              <span className="text-xs text-muted-foreground">{selectedDevice.totalConnected} {t('genieacs.devicesConnected')}</span>
                             </div>
                             <button
                               onClick={() => openAddWifiModal(selectedDevice._id)}
-                              className="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300 border border-violet-500 hover:bg-violet-50 dark:hover:bg-violet-900/30 rounded transition-colors"
+                              className="flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-violet-700 dark:text-violet-300 border border-violet-500 hover:bg-violet-50 dark:hover:bg-violet-900/30 rounded transition-colors"
                             >
                               + Add SSID
                             </button>
@@ -1175,18 +1144,18 @@ export default function GenieACSDevicesPage() {
                                     </div>
                                     <div>
                                       <p className="text-xs font-medium text-foreground">{wlan.ssid || '-'}</p>
-                                      <p className="text-[11px] text-muted-foreground">
+                                      <p className="text-xs text-muted-foreground">
                                         {wlan.band} • Ch {wlan.channel !== '-' ? wlan.channel : t('common.auto')} • {wlan.security || t('common.open')}
                                       </p>
                                     </div>
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <div className="text-right">
-                                      <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded ${wlan.enabled ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-200 text-muted-foreground dark:bg-inputdark:text-muted-foreground'}`}>
+                                      <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${wlan.enabled ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-200 text-muted-foreground dark:bg-inputdark:text-muted-foreground'}`}>
                                         {wlan.enabled ? t('common.on') : t('common.off')}
                                       </span>
                                       {wlan.totalAssociations > 0 && (
-                                        <p className="text-[11px] text-muted-foreground mt-0.5">{wlan.totalAssociations} {t('genieacs.connected')}</p>
+                                        <p className="text-xs text-muted-foreground mt-0.5">{wlan.totalAssociations} {t('genieacs.connected')}</p>
                                       )}
                                     </div>
                                     <button
@@ -1213,8 +1182,8 @@ export default function GenieACSDevicesPage() {
                               <span className="text-xs font-semibold text-foreground">WAN Connections ({selectedDevice.wanConnections.length})</span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <span className="text-[11px] text-muted-foreground">{selectedDevice.wanConnections.filter(w => w.enable).length} enabled</span>
-                              <button onClick={openAddWanModal} className="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:text-green-300 border border-green-500 hover:bg-green-50 dark:hover:bg-green-900/30 rounded transition-colors">
+                              <span className="text-xs text-muted-foreground">{selectedDevice.wanConnections.filter(w => w.enable).length} enabled</span>
+                              <button onClick={openAddWanModal} className="flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-300 border border-green-500 hover:bg-green-50 dark:hover:bg-green-900/30 rounded transition-colors">
                                 + Add WAN
                               </button>
                             </div>
@@ -1230,20 +1199,20 @@ export default function GenieACSDevicesPage() {
                                     <div>
                                       <div className="flex items-center gap-2 flex-wrap">
                                         <p className="text-xs font-medium text-foreground">{wan.name}</p>
-                                        <span className={`px-1.5 py-0.5 text-[11px] font-semibold rounded ${wan.connectionType === 'PPPoE' ? 'bg-primary/10 text-primary' : 'bg-blue-500/20 text-blue-600 dark:text-blue-400'}`}>{wan.connectionType}</span>
-                                        {wan.serviceList && wan.serviceList !== '-' && <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-orange-500/20 text-orange-600 dark:text-orange-400">{wan.serviceList}</span>}
-                                        {wan.vlanId && wan.vlanId !== '-' && <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-cyan-500/20 text-cyan-600 dark:text-cyan-400">VLAN {wan.vlanId}</span>}
+                                        <span className={`px-1.5 py-0.5 text-xs font-semibold rounded ${wan.connectionType === 'PPPoE' ? 'bg-primary/10 text-primary' : 'bg-blue-500/20 text-blue-600 dark:text-blue-400'}`}>{wan.connectionType}</span>
+                                        {wan.serviceList && wan.serviceList !== '-' && <span className="px-1.5 py-0.5 text-xs font-semibold rounded bg-orange-500/20 text-orange-600 dark:text-orange-400">{wan.serviceList}</span>}
+                                        {wan.vlanId && wan.vlanId !== '-' && <span className="px-1.5 py-0.5 text-xs font-semibold rounded bg-cyan-500/20 text-cyan-600 dark:text-cyan-400">VLAN {wan.vlanId}</span>}
                                       </div>
-                                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                                      <p className="text-xs text-muted-foreground mt-0.5">
                                         {wan.username && wan.username !== '-' ? `User: ${wan.username}` : ''}
                                         {wan.externalIPAddress && wan.externalIPAddress !== '-' ? (wan.username && wan.username !== '-' ? ` • ` : '') + `IP: ${wan.externalIPAddress}` : ''}
                                         {wan.connectionStatus && wan.connectionStatus !== '-' ? ` • ${wan.connectionStatus}` : ''}
                                       </p>
-                                      <p className="text-[11px] text-muted-foreground font-mono break-all mt-0.5 opacity-60">{wan.path}</p>
+                                      <p className="text-xs text-muted-foreground font-mono break-all mt-0.5 opacity-60">{wan.path}</p>
                                     </div>
                                   </div>
                                   <div className="flex items-center gap-1 shrink-0">
-                                    <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded ${wan.enable ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-200 text-muted-foreground dark:bg-input dark:text-muted-foreground'}`}>
+                                    <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${wan.enable ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-200 text-muted-foreground dark:bg-input dark:text-muted-foreground'}`}>
                                       {wan.enable ? 'Enabled' : 'Disabled'}
                                     </span>
                                     <button onClick={() => openEditWanModal(wan)} className="p-1 text-primary hover:bg-primary/10 dark:hover:bg-primary/20 rounded transition-colors" title="Edit WAN">
@@ -1268,19 +1237,19 @@ export default function GenieACSDevicesPage() {
                               <Smartphone className="w-3.5 h-3.5 text-primary" />
                               <span className="text-xs font-semibold text-foreground">{t('genieacs.connectedDevices')} ({selectedDevice.connectedDevices.length})</span>
                             </div>
-                            <span className="text-[11px] text-muted-foreground">{selectedDevice.connectedDevices.filter(d => d.active).length} {t('common.online').toLowerCase()}</span>
+                            <span className="text-xs text-muted-foreground">{selectedDevice.connectedDevices.filter(d => d.active).length} {t('common.online').toLowerCase()}</span>
                           </div>
                           <div className="p-3">
                             <div className="overflow-x-auto">
                               <table className="ao-table w-full text-xs">
                                 <thead>
                                   <tr className="border-b border-border">
-                                    <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('genieacs.deviceName')}</th>
-                                    <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('genieacs.ipAddress')}</th>
-                                    <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('genieacs.macAddress')}</th>
-                                    <th className="text-left py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('genieacs.interface')}</th>
-                                    <th className="text-center py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('genieacs.signal')}</th>
-                                    <th className="text-center py-1.5 px-2 text-[11px] font-semibold text-muted-foreground">{t('common.status')}</th>
+                                    <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('genieacs.deviceName')}</th>
+                                    <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('genieacs.ipAddress')}</th>
+                                    <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('genieacs.macAddress')}</th>
+                                    <th className="text-left py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('genieacs.interface')}</th>
+                                    <th className="text-center py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('genieacs.signal')}</th>
+                                    <th className="text-center py-1.5 px-2 text-xs font-semibold text-muted-foreground">{t('common.status')}</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -1299,7 +1268,7 @@ export default function GenieACSDevicesPage() {
                                           </div>
                                         </td>
                                         <td className="py-1.5 px-2 text-muted-foreground dark:text-muted-foreground">{host.ipAddress}</td>
-                                        <td className="py-1.5 px-2 font-mono text-[11px] text-muted-foreground dark:text-muted-foreground">{host.macAddress}</td>
+                                        <td className="py-1.5 px-2 font-mono text-xs text-muted-foreground dark:text-muted-foreground">{host.macAddress}</td>
                                         <td className="py-1.5 px-2 text-muted-foreground dark:text-muted-foreground">
                                           {host.ssidName || (isWifi ? `${t('common.wifi')} ${host.ssidIndex}` : t('common.lan'))}
                                         </td>
@@ -1311,7 +1280,7 @@ export default function GenieACSDevicesPage() {
                                           ) : '-'}
                                         </td>
                                         <td className="py-1.5 px-2 text-center">
-                                          <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded ${host.active ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-200 text-muted-foreground dark:bg-inputdark:text-muted-foreground'}`}>
+                                          <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${host.active ? 'bg-success/20 text-success dark:bg-green-900/30 dark:text-success' : 'bg-gray-200 text-muted-foreground dark:bg-inputdark:text-muted-foreground'}`}>
                                             {host.active ? t('common.online') : t('common.offline')}
                                           </span>
                                         </td>
@@ -1383,7 +1352,7 @@ export default function GenieACSDevicesPage() {
               <div>
                 <ModalLabel required>{t('genieacs.ssidName')}</ModalLabel>
                 <ModalInput type="text" value={editWifiData.ssid} onChange={(e) => setEditWifiData({ ...editWifiData, ssid: e.target.value })} maxLength={32} placeholder={t('genieacs.wifiName')} autoComplete="off" />
-                <p className="text-[11px] text-muted-foreground mt-1">1-32 {t('common.characters')}</p>
+                <p className="text-xs text-muted-foreground mt-1">1-32 {t('common.characters')}</p>
               </div>
               {/* Security Mode */}
               <div>
@@ -1403,14 +1372,14 @@ export default function GenieACSDevicesPage() {
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
                     <ModalInput type="text" value={editWifiData.password} onChange={(e) => setEditWifiData({ ...editWifiData, password: e.target.value })} maxLength={63} placeholder={wifiModalMode === 'add' ? 'Min. 8 karakter' : t('genieacs.passwordPlaceholder')} autoComplete="off" className="pl-10" />
                   </div>
-                  <p className="text-[11px] text-muted-foreground mt-1">8-63 karakter{wifiModalMode === 'edit' ? ' · kosongkan jika tidak ingin mengubah' : ''}</p>
+                  <p className="text-xs text-muted-foreground mt-1">8-63 karakter{wifiModalMode === 'edit' ? ' · kosongkan jika tidak ingin mengubah' : ''}</p>
                 </div>
               )}
               {/* Enable toggle */}
               <div className="flex items-center justify-between p-3 bg-muted/50 border border-border rounded-lg">
                 <div>
                   <p className="text-xs font-medium text-foreground">{t('genieacs.wifiStatus')}</p>
-                  <p className="text-[11px] text-muted-foreground">{t('genieacs.enableDisableWifi')}</p>
+                  <p className="text-xs text-muted-foreground">{t('genieacs.enableDisableWifi')}</p>
                 </div>
                 <Toggle checked={editWifiData.enabled} onChange={(v) => setEditWifiData({ ...editWifiData, enabled: v })} />
               </div>
@@ -1507,32 +1476,32 @@ export default function GenieACSDevicesPage() {
               <option value="INTERNET_TR069">INTERNET,TR069</option>
               <option value="OTHER">OTHER</option>
             </ModalSelect>
-            <p className="text-[11px] text-muted-foreground mt-1">Sets X_HW_ServiceList on device (Huawei/ZTE compatible)</p>
+            <p className="text-xs text-muted-foreground mt-1">Sets X_HW_ServiceList on device (Huawei/ZTE compatible)</p>
           </div>
           {/* Enable + NAT toggles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="flex items-center justify-between p-3 bg-muted/50 border border-border rounded-lg">
               <div>
                 <p className="text-xs font-medium text-foreground">WAN Enable</p>
-                <p className="text-[11px] text-muted-foreground">Aktifkan koneksi</p>
+                <p className="text-xs text-muted-foreground">Aktifkan koneksi</p>
               </div>
               <Toggle checked={editWanData.enable} onChange={(v) => setEditWanData({ ...editWanData, enable: v })} />
             </div>
             <div className="flex items-center justify-between p-3 bg-muted/50 border border-border rounded-lg">
               <div>
                 <p className="text-xs font-medium text-foreground">NAT Enable</p>
-                <p className="text-[11px] text-muted-foreground">Network Address Translation</p>
+                <p className="text-xs text-muted-foreground">Network Address Translation</p>
               </div>
               <Toggle checked={editWanData.natEnabled} onChange={(v) => setEditWanData({ ...editWanData, natEnabled: v })} />
             </div>
           </div>
           {/* TR-069 path reference */}
           {wanModalMode === 'edit' && (
-            <div className="p-2 bg-muted/50 rounded text-[11px] text-muted-foreground font-mono break-all">Path: {editWanData.connectionPath}</div>
+            <div className="p-2 bg-muted/50 rounded text-xs text-muted-foreground font-mono break-all">Path: {editWanData.connectionPath}</div>
           )}
           {/* Port binding info */}
           {wanModalMode === 'add' && (
-            <div className="p-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded text-[11px] text-blue-700 dark:text-blue-300">
+            <div className="p-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded text-xs text-blue-700 dark:text-blue-300">
               <p className="font-medium mb-1">Port Binding Info</p>
               <p>WANDevice = antarmuka WAN fisik (1=ETH/xDSL, 2=2nd WAN).</p>
               <p>WANConnectionDevice = GEM port / sub-interface (1-8). Tiap VLAN/LAN port mapping pakai index berbeda.</p>
@@ -1551,15 +1520,15 @@ export default function GenieACSDevicesPage() {
 
       {/* Parameter Browser Modal */}
       {showParamBrowser && createPortal(
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
-          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-5xl max-h-[92vh] overflow-hidden mx-4 flex flex-col border border-border">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
+          <div className="bg-card rounded-2xl shadow-lg w-full max-w-5xl max-h-[92vh] overflow-hidden mx-4 flex flex-col border border-border">
             {/* Header */}
             <div className="bg-teal-600 p-3 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <List className="w-4 h-4" />
                 <div>
                   <h2 className="text-sm font-semibold">Browse All Parameters</h2>
-                  <p className="text-[11px] text-teal-100">
+                  <p className="text-xs text-teal-100">
                     {loadingParams ? 'Loading...' : `${paramBrowserData.length} parameters · ${paramSelected.size} selected`}
                   </p>
                 </div>
@@ -1586,7 +1555,7 @@ export default function GenieACSDevicesPage() {
                         setGenName(`vp-${selectedDevice?._id?.slice(0,8) ?? 'device'}`);
                         setShowGenModal(true);
                       }}
-                      className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium ao-gradient-primary hover:brightness-110 text-white rounded"
+                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded"
                     >
                       <Zap className="w-3 h-3" />
                       Generate VP
@@ -1608,7 +1577,7 @@ export default function GenieACSDevicesPage() {
                         setGenName(`provision-${selectedDevice?._id?.slice(0,8) ?? 'device'}`);
                         setShowGenModal(true);
                       }}
-                      className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium ao-gradient-primary hover:brightness-110 text-white rounded"
+                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded"
                     >
                       <Code2 className="w-3 h-3" />
                       Generate Provision
@@ -1686,7 +1655,7 @@ export default function GenieACSDevicesPage() {
                 }
 
                 return (
-                  <table className="ao-table w-full text-[11px]">
+                  <table className="ao-table w-full text-xs">
                     <thead className="sticky top-0 bg-muted z-10">
                       <tr>
                         <th className="px-3 py-2 w-8">
@@ -1733,11 +1702,11 @@ export default function GenieACSDevicesPage() {
                               })}
                             />
                           </td>
-                          <td className="px-3 py-1.5 font-mono text-[11px] text-primary break-all">
+                          <td className="px-3 py-1.5 font-mono text-xs text-primary break-all">
                             <div className="flex items-center gap-1">
                               <span>{p.path}</span>
                               {p.writable && (
-                                <span className="shrink-0 px-1 py-0.5 rounded text-[11px] bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">W</span>
+                                <span className="shrink-0 px-1 py-0.5 rounded text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">W</span>
                               )}
                             </div>
                           </td>
@@ -1756,7 +1725,7 @@ export default function GenieACSDevicesPage() {
                             </div>
                           </td>
                           <td className="px-3 py-1.5 text-center text-muted-foreground">
-                            <span className="px-1 py-0.5 bg-muted rounded text-[11px]">
+                            <span className="px-1 py-0.5 bg-muted rounded text-xs">
                               {p.type.replace('xsd:', '')}
                             </span>
                           </td>
@@ -1775,13 +1744,13 @@ export default function GenieACSDevicesPage() {
       {/* Generate Script Modal */}
       {showGenModal && createPortal(
         <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
-          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-2xl mx-4 flex flex-col max-h-[85vh] border border-border">
+          <div className="bg-card rounded-2xl shadow-lg w-full max-w-2xl mx-4 flex flex-col max-h-[85vh] border border-border">
             <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
               <div>
                 <h3 className="font-semibold text-sm">
                   {genTarget === 'vp' ? 'Generate Virtual Parameter Script' : 'Generate Provision Script'}
                 </h3>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Script akan disimpan ke Prisma dan otomatis sync ke GenieACS
                 </p>
               </div>
@@ -1806,7 +1775,7 @@ export default function GenieACSDevicesPage() {
                   onChange={e => setGenScript(e.target.value)}
                   rows={14}
                   spellCheck={false}
-                  className="w-full font-mono text-[11px] border border-border rounded-md p-3 bg-input/80 dark:text-green-300 resize-none focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="w-full font-mono text-xs border border-border rounded-md p-3 bg-input/80 dark:text-green-300 resize-none focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
             </div>
@@ -1839,7 +1808,7 @@ export default function GenieACSDevicesPage() {
                     setGenSaving(false);
                   }
                 }}
-                className="px-4 py-2 text-sm rounded-xl text-white flex items-center gap-2 disabled:opacity-60 ao-gradient-primary hover:brightness-110"
+                className="px-4 py-2 text-sm rounded-xl text-white flex items-center gap-2 disabled:opacity-60 ao-gradient-primary hover:bg-[var(--primary-hover)]"
               >
                 {genSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 Simpan & Sync ke GenieACS

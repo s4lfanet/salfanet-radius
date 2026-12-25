@@ -378,8 +378,7 @@ ${firewallNatScript}
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-4">
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-1.5 tracking-tight flex items-center gap-3">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-1.5 tracking-tight flex items-center gap-3">
             {t('isolation.mikrotikTitle')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
@@ -471,7 +470,7 @@ ${firewallNatScript}
             <div className="space-y-2">
               <button
                 onClick={() => downloadScript(completeScript, 'mikrotik-isolation-setup.rsc')}
-                className="w-full flex items-center justify-center gap-1.5 ao-gradient-primary hover:brightness-110 text-white font-medium py-1.5 px-3 text-sm rounded-xl transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white font-medium py-1.5 px-3 text-sm rounded-xl transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 {t('isolation.downloadCompleteScript')}

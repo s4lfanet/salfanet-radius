@@ -162,9 +162,8 @@ export default function TelegramBotSettingsPage() {
     <div className="space-y-6 max-w-3xl">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bot className="h-5 w-5" /></span>
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Telegram Bot 2-Arah</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Telegram Bot 2-Arah</h1>
           <p className="text-sm text-muted-foreground">
             Bot untuk teknisi/admin: cek redaman ONU & detail pelanggan langsung dari Telegram
           </p>
@@ -309,7 +308,7 @@ export default function TelegramBotSettingsPage() {
             className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-input bg-background focus:outline-none focus:ring-2 focus:ring-teal-500/30"
           />
           <p className="text-xs text-muted-foreground mt-1.5">
-            💡 Cara dapatkan chat ID: kirim pesan ke <code className="px-1 py-0.5 rounded bg-muted">@userinfobot</code>
+            Cara dapatkan chat ID: kirim pesan ke <code className="px-1 py-0.5 rounded bg-muted">@userinfobot</code>
           </p>
         </div>
 
@@ -353,7 +352,7 @@ export default function TelegramBotSettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full px-4 py-2.5 text-sm font-semibold rounded-xl ao-gradient-primary text-white hover:brightness-110 disabled:opacity-50 inline-flex items-center justify-center gap-2"
+          className="w-full px-4 py-2.5 text-sm font-semibold rounded-xl ao-gradient-primary text-white hover:bg-[var(--primary-hover)] disabled:opacity-50 inline-flex items-center justify-center gap-2"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
           Simpan Pengaturan

@@ -139,7 +139,7 @@ export default function AbsensiPage() {
   const flagList = (r: AttendanceRow) =>
     r.flags && r.flags.length > 0 ? (
       <div className="mt-1.5 flex flex-wrap gap-1">
-        {r.flags.map((f) => <span key={f} className="rounded border border-violet-500/30 px-1.5 py-0.5 text-[11px] text-violet-700 dark:text-violet-400">{ATTENDANCE_FLAG_LABEL[f] || f}</span>)}
+        {r.flags.map((f) => <span key={f} className="rounded border border-violet-500/30 px-1.5 py-0.5 text-xs text-violet-700 dark:text-violet-400">{ATTENDANCE_FLAG_LABEL[f] || f}</span>)}
       </div>
     ) : null;
 

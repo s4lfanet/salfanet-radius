@@ -420,7 +420,7 @@ export default function CustomerDashboard() {
         <div className="flex items-start justify-between gap-3 min-w-0">
           <div className="min-w-0">
             <p className="text-sm text-muted-foreground">Selamat datang,</p>
-            <h1 className="mt-0.5 truncate text-[1.5rem] font-bold leading-tight tracking-tight text-foreground sm:text-[1.75rem]">{user.name}</h1>
+            <h1 className="mt-0.5 truncate text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">{user.name}</h1>
             <p className="text-xs text-muted-foreground font-mono">@{user.username}</p>
           </div>
           {isExpired
@@ -453,7 +453,7 @@ export default function CustomerDashboard() {
         <div className="mt-4 flex gap-2">
           <button
             onClick={() => router.push('/pelanggan/renewal')}
-            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
+            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--primary-hover)]"
           >
             <RefreshCw className="h-4 w-4" />
             Perpanjang
@@ -479,11 +479,11 @@ export default function CustomerDashboard() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-foreground font-mono">{invoice.invoiceNumber}</p>
-                <p className="text-[11px] text-muted-foreground">{formatCurrency(invoice.amount)} · JT {formatWIB(invoice.dueDate, 'd MMM')}</p>
+                <p className="text-xs text-muted-foreground">{formatCurrency(invoice.amount)} · JT {formatWIB(invoice.dueDate, 'd MMM')}</p>
               </div>
               <div className="flex flex-col gap-1 flex-shrink-0">
                 {invoice.manualPaymentStatus === 'pending' ? (
-                  <span className="text-[11px] text-warning font-medium">Menunggu...</span>
+                  <span className="text-xs text-warning font-medium">Menunggu...</span>
                 ) : (
                   <>
                     {invoice.paymentLink && !invoice.paymentLink.includes('localhost') ? (
@@ -522,23 +522,23 @@ export default function CustomerDashboard() {
       {/* -- Quick Actions Grid ------------------------------------------ */}
       <div>
         <p className="text-sm font-semibold text-foreground mb-2 px-1">Menu cepat</p>
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2">
+        <div className="grid grid-cols-4 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-7">
           {([
-            { name: 'Riwayat',      href: '/pelanggan/history',       icon: Receipt,       color: 'text-primary',  bg: 'bg-primary/10 border-border' },
-            { name: 'WiFi',         href: '/pelanggan/wifi',          icon: Wifi,          color: 'text-blue-600 dark:text-blue-400',    bg: 'bg-blue-500/10 border-blue-500/30' },
-            { name: 'Speed Test',   href: '/pelanggan/speedtest',     icon: Gauge,         color: 'text-cyan-700 dark:text-cyan-300',    bg: 'bg-cyan-500/10 border-cyan-500/30' },
-            { name: 'Bantuan',      href: '/pelanggan/tickets',       icon: MessageSquare, color: 'text-yellow-600 dark:text-yellow-400',  bg: 'bg-yellow-500/10 border-yellow-500/30' },
-            { name: 'Upgrade',      href: '/pelanggan/upgrade',       icon: Package,       color: 'text-orange-600 dark:text-orange-400',  bg: 'bg-orange-500/10 border-orange-500/30' },
-            { name: 'Ajak Teman',   href: '/pelanggan/referral',      icon: Gift,          color: 'text-pink-400',    bg: 'bg-pink-500/10 border-pink-500/30' },
-            { name: 'Profil',       href: '/pelanggan/profile',       icon: User,          color: 'text-slate-400',   bg: 'bg-slate-500/10 border-slate-500/30' },
-          ] as const).map(({ name, href, icon: Icon, color, bg }) => (
+            { name: 'Riwayat',      href: '/pelanggan/history',       icon: Receipt },
+            { name: 'WiFi',         href: '/pelanggan/wifi',          icon: Wifi },
+            { name: 'Speed Test',   href: '/pelanggan/speedtest',     icon: Gauge },
+            { name: 'Bantuan',      href: '/pelanggan/tickets',       icon: MessageSquare },
+            { name: 'Upgrade',      href: '/pelanggan/upgrade',       icon: Package },
+            { name: 'Ajak Teman',   href: '/pelanggan/referral',      icon: Gift },
+            { name: 'Profil',       href: '/pelanggan/profile',       icon: User },
+          ] as const).map(({ name, href, icon: Icon }) => (
             <button
               key={href}
               onClick={() => router.push(href)}
-              className={`flex flex-col items-center justify-center gap-2 py-3 px-2 min-h-[80px] rounded-xl border transition active:scale-95 ${bg}`}
+              className="ao-focus flex min-h-[72px] flex-col items-center justify-center gap-1.5 bg-card px-1 py-3 text-foreground transition-colors hover:bg-muted active:bg-muted"
             >
-              <Icon className={`w-5 h-5 shrink-0 ${color}`} />
-              <span className={`text-[11px] font-bold text-center leading-tight break-words ${color}`}>{name}</span>
+              <Icon className="h-5 w-5 shrink-0 text-primary" />
+              <span className="text-center text-xs font-medium">{name}</span>
             </button>
           ))}
         </div>
@@ -553,10 +553,10 @@ export default function CustomerDashboard() {
               <div className="p-2 bg-accent/20 rounded-lg border border-accent/30 flex items-center justify-center">
                 <Wifi className="w-4 h-4 text-accent" />
               </div>
-              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.ontWifi')}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t('customer.ontWifi')}</h2>
             </div>
             {ontDevice && (
-              <button onClick={() => router.push('/pelanggan/wifi')} className="text-[11px] text-primary hover:underline">Detail</button>
+              <button onClick={() => router.push('/pelanggan/wifi')} className="text-xs text-primary hover:underline">Detail</button>
             )}
           </div>
           
@@ -585,11 +585,11 @@ export default function CustomerDashboard() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
                             <Wifi className="w-3 h-3 text-accent" />
-                            <span className="text-[11px] font-bold text-foreground truncate max-w-[130px]">{wlan.ssid || '(belum ada SSID)'}</span>
-                            <span className={`text-[11px] px-1.5 py-0.5 rounded font-bold ${wlan.enabled ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>{wlan.band || (wlan.index >= 5 ? '5GHz' : '2.4GHz')}</span>
+                            <span className="text-xs font-bold text-foreground truncate max-w-[130px]">{wlan.ssid || '(belum ada SSID)'}</span>
+                            <span className={`text-xs px-1.5 py-0.5 rounded font-bold ${wlan.enabled ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>{wlan.band || (wlan.index >= 5 ? '5GHz' : '2.4GHz')}</span>
                           </div>
                           {!isEditing && (
-                            <button onClick={() => { setEditingWifi(wlan.index); setWifiForm({ ssid: wlan.ssid || '', password: '' }); }} className="text-[11px] text-primary flex items-center gap-0.5 shrink-0">
+                            <button onClick={() => { setEditingWifi(wlan.index); setWifiForm({ ssid: wlan.ssid || '', password: '' }); }} className="text-xs text-primary flex items-center gap-0.5 shrink-0">
                               <Edit2 className="w-2.5 h-2.5" />{t('common.edit')}
                             </button>
                           )}
@@ -597,33 +597,33 @@ export default function CustomerDashboard() {
                         {isEditing && (
                           <div className="space-y-1.5 pt-1">
                             <div>
-                              <label className="text-[11px] text-muted-foreground mb-0.5 block">{t('customer.wifiName')}</label>
+                              <label className="text-xs text-muted-foreground mb-0.5 block">{t('customer.wifiName')}</label>
                               <input type="text" value={wifiForm.ssid} onChange={(e) => setWifiForm({ ...wifiForm, ssid: e.target.value })} className="w-full px-2 py-1 text-xs border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder={t('customer.wifiNamePlaceholder')} autoComplete="off" />
                             </div>
                             <div>
-                              <label className="text-[11px] text-muted-foreground mb-0.5 block">{t('customer.wifiPassword')}</label>
+                              <label className="text-xs text-muted-foreground mb-0.5 block">{t('customer.wifiPassword')}</label>
                               <input type="text" value={wifiForm.password} onChange={(e) => setWifiForm({ ...wifiForm, password: e.target.value })} className="w-full px-2 py-1 text-xs border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder={t('customer.wifiPasswordPlaceholder')} autoComplete="off" />
-                              <p className="text-[11px] text-muted-foreground mt-0.5">{t('customer.securityModeNote')}</p>
+                              <p className="text-xs text-muted-foreground mt-0.5">{t('customer.securityModeNote')}</p>
                             </div>
                             <div className="flex gap-1">
-                              <button onClick={handleUpdateWifi} disabled={updatingWifi} className="flex-1 px-2 py-1 ao-gradient-primary text-white text-[11px] rounded disabled:opacity-50 flex items-center justify-center gap-1">
+                              <button onClick={handleUpdateWifi} disabled={updatingWifi} className="flex-1 px-2 py-1 ao-gradient-primary text-white text-xs rounded disabled:opacity-50 flex items-center justify-center gap-1">
                                 {updatingWifi ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}{t('common.save')}
                               </button>
-                              <button onClick={() => { setEditingWifi(null); setWifiForm({ ssid: '', password: '' }); }} className="px-2 py-1 border text-[11px] rounded" aria-label="Cancel"><X className="w-3 h-3" /></button>
+                              <button onClick={() => { setEditingWifi(null); setWifiForm({ ssid: '', password: '' }); }} className="px-2 py-1 border text-xs rounded" aria-label="Cancel"><X className="w-3 h-3" /></button>
                             </div>
                           </div>
                         )}
                         {wlanDevices.length > 0 && (
                           <div className="pt-1 border-t border-border/50 space-y-1">
-                            <p className="text-[11px] text-muted-foreground">{wlanDevices.length} perangkat terhubung</p>
+                            <p className="text-xs text-muted-foreground">{wlanDevices.length} perangkat terhubung</p>
                             {wlanDevices.map((device: ConnectedDevice, idx: number) => (
                               <div key={idx} className="flex items-center gap-2 bg-muted/50 rounded px-2 py-1">
                                 <div className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
                                 <div className="flex-1 min-w-0">
-                                  <p className="text-[11px] font-medium truncate">{device.hostname && device.hostname !== '-' ? device.hostname : device.macAddress}</p>
-                                  <p className="text-[11px] text-muted-foreground font-mono truncate">{device.ipAddress && device.ipAddress !== '-' ? device.ipAddress : device.macAddress}</p>
+                                  <p className="text-xs font-medium truncate">{device.hostname && device.hostname !== '-' ? device.hostname : device.macAddress}</p>
+                                  <p className="text-xs text-muted-foreground font-mono truncate">{device.ipAddress && device.ipAddress !== '-' ? device.ipAddress : device.macAddress}</p>
                                 </div>
-                                {device.signalStrength && device.signalStrength !== '-' && <span className="text-[11px] text-muted-foreground shrink-0">{device.signalStrength}</span>}
+                                {device.signalStrength && device.signalStrength !== '-' && <span className="text-xs text-muted-foreground shrink-0">{device.signalStrength}</span>}
                               </div>
                             ))}
                           </div>
@@ -644,9 +644,9 @@ export default function CustomerDashboard() {
               <div className="p-2 bg-success/20 rounded-lg border border-success/30 flex items-center justify-center">
                 <Receipt className="w-4 h-4 text-success" />
               </div>
-              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.invoices')}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t('customer.invoices')}</h2>
             </div>
-            <button onClick={() => router.push('/pelanggan/invoices')} className="text-[11px] text-primary hover:underline">Semua</button>
+            <button onClick={() => router.push('/pelanggan/invoices')} className="text-xs text-primary hover:underline">Semua</button>
           </div>
           
           {invoices.length === 0 ? <div className="text-center py-4 text-muted-foreground text-xs"><Receipt className="w-8 h-8 mx-auto mb-1 opacity-30" /><p>{t('customer.noInvoices')}</p></div>
@@ -663,34 +663,34 @@ export default function CustomerDashboard() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-0.5">
                           <p className="font-mono text-xs font-semibold text-foreground truncate">{invoice.invoiceNumber}</p>
-                          {isPaid ? <span className="px-1.5 py-0.5 bg-success/20 text-success text-[11px] rounded-full font-bold flex-shrink-0">Lunas</span>
-                          : isCancelled ? <span className="px-1.5 py-0.5 bg-muted text-muted-foreground text-[11px] rounded-full font-bold flex-shrink-0">Batal</span>
-                          : isOverdue ? <span className="px-1.5 py-0.5 bg-destructive/20 text-destructive text-[11px] rounded-full font-bold flex-shrink-0">Terlambat</span>
-                          : <span className="px-1.5 py-0.5 bg-warning/20 text-warning text-[11px] rounded-full font-bold flex-shrink-0">Belum Bayar</span>}
+                          {isPaid ? <span className="px-1.5 py-0.5 bg-success/20 text-success text-xs rounded-md font-bold flex-shrink-0">Lunas</span>
+                          : isCancelled ? <span className="px-1.5 py-0.5 bg-muted text-muted-foreground text-xs rounded-md font-bold flex-shrink-0">Batal</span>
+                          : isOverdue ? <span className="px-1.5 py-0.5 bg-destructive/20 text-destructive text-xs rounded-md font-bold flex-shrink-0">Terlambat</span>
+                          : <span className="px-1.5 py-0.5 bg-warning/20 text-warning text-xs rounded-md font-bold flex-shrink-0">Belum Bayar</span>}
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className="text-[11px] text-muted-foreground">JT {formatWIB(invoice.dueDate, 'd MMM yyyy')}</p>
+                          <p className="text-xs text-muted-foreground">JT {formatWIB(invoice.dueDate, 'd MMM yyyy')}</p>
                           <p className="text-xs font-bold text-foreground">{formatCurrency(invoice.amount)}</p>
                         </div>
                       </div>
                       {!isPaid && !isCancelled && invoice.manualPaymentStatus !== 'pending' && (isPending || isOverdue) && (
                         <div className="flex flex-col gap-1 ml-1 flex-shrink-0">
                           {invoice.paymentLink && !invoice.paymentLink.includes('localhost') ? (
-                            <button onClick={() => window.open(invoice.paymentLink ?? undefined, '_blank', 'noopener,noreferrer')} className="px-2.5 py-2 min-h-[36px] ao-gradient-primary text-white text-[11px] font-bold rounded-lg flex items-center gap-0.5">
+                            <button onClick={() => window.open(invoice.paymentLink ?? undefined, '_blank', 'noopener,noreferrer')} className="px-2.5 py-2 min-h-[36px] ao-gradient-primary text-white text-xs font-bold rounded-lg flex items-center gap-0.5">
                               Bayar <ExternalLink className="w-3 h-3" />
                             </button>
                           ) : (
-                            <button onClick={() => handleRegeneratePayment(invoice.id, invoice.invoiceNumber)} disabled={generatingPayment === invoice.id} className="px-2.5 py-2 min-h-[36px] bg-yellow-500 text-black text-[11px] font-bold rounded-lg disabled:opacity-50">
+                            <button onClick={() => handleRegeneratePayment(invoice.id, invoice.invoiceNumber)} disabled={generatingPayment === invoice.id} className="px-2.5 py-2 min-h-[36px] bg-yellow-500 text-black text-xs font-bold rounded-lg disabled:opacity-50">
                               {generatingPayment === invoice.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Zap className="w-3 h-3" />}
                             </button>
                           )}
-                          <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })} className="px-2.5 py-2 min-h-[36px] ao-gradient-primary text-white text-[11px] font-bold rounded-xl">
+                          <button onClick={() => setManualPayModal({ id: invoice.id, invoiceNumber: invoice.invoiceNumber, amount: invoice.amount })} className="px-2.5 py-2 min-h-[36px] ao-gradient-primary text-white text-xs font-bold rounded-xl">
                             <Banknote className="w-3 h-3" />
                           </button>
                         </div>
                       )}
                       {!isPaid && !isCancelled && invoice.manualPaymentStatus === 'pending' && (
-                        <span className="text-[11px] text-warning font-medium ml-1">Menunggu...</span>
+                        <span className="text-xs text-warning font-medium ml-1">Menunggu...</span>
                       )}
                     </div>
                   </div>
@@ -703,13 +703,13 @@ export default function CustomerDashboard() {
 
       {/* Manual Payment Proof Modal */}
       {manualPayModal && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
           <div className="bg-card border border-primary/30 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto ">
             <div className="p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-sm font-bold text-foreground">Kirim Bukti Transfer</h3>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">{manualPayModal.invoiceNumber} - {formatCurrency(manualPayModal.amount)}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{manualPayModal.invoiceNumber} - {formatCurrency(manualPayModal.amount)}</p>
                 </div>
                 <button onClick={() => setManualPayModal(null)} className="p-1.5 rounded-lg bg-muted/20 hover:bg-muted/40 border border-border/50" aria-label="Tutup">
                   <X className="w-4 h-4 text-muted-foreground" />
@@ -737,8 +737,8 @@ export default function CustomerDashboard() {
                         >
                           <div>
                             <p className="text-xs font-bold text-foreground">{acc.bankName}</p>
-                            <p className="font-mono text-sm text-cyan-700 dark:text-cyan-300 tracking-wider mt-0.5">{acc.accountNumber}</p>
-                            <p className="text-[11px] text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
+                            <p className="font-mono text-sm text-cyan-700 dark:text-cyan-300 mt-0.5">{acc.accountNumber}</p>
+                            <p className="text-xs text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
                           </div>
                           {selectedAdminBank === acc && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />}
                         </button>
@@ -759,7 +759,7 @@ export default function CustomerDashboard() {
                 <div>
                   <label className="text-xs font-bold text-foreground mb-1.5 block">Bukti Transfer *</label>
                   <input type="file" accept="image/*" onChange={e => setManualForm(f => ({ ...f, file: e.target.files?.[0] ?? null }))} className="w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary/20 file:text-primary hover:file:bg-primary/30 cursor-pointer" />
-                  {manualForm.file && <p className="text-[11px] text-success mt-1 flex items-center gap-1"><Check className="w-3 h-3" /> {manualForm.file.name}</p>}
+                  {manualForm.file && <p className="text-xs text-success mt-1 flex items-center gap-1"><Check className="w-3 h-3" /> {manualForm.file.name}</p>}
                 </div>
               </div>
               <div className="flex gap-2 mt-4">

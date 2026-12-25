@@ -240,7 +240,7 @@ export default function AgentVouchersPage() {
               <div className="flex items-center gap-2">
               <button
                 onClick={handlePrintThermal}
-                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:brightness-110 text-white rounded-xl text-xs transition font-bold shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl text-xs transition font-bold shadow-sm"
               >
                 <Printer className="h-3.5 w-3.5" />
                 Cetak Termal ({selectedVouchers.length})
@@ -288,7 +288,7 @@ export default function AgentVouchersPage() {
                 value={searchCode}
                 onChange={(e) => setSearchCode(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleFilter()}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-card border border-border rounded-[10px] text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-card border border-border rounded-lg text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
               />
             </div>
             <select
@@ -303,7 +303,7 @@ export default function AgentVouchersPage() {
             </select>
             <button
               onClick={handleFilter}
-              className="flex items-center gap-1 px-3 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl text-xs transition font-bold"
+              className="flex items-center gap-1 px-3 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl text-xs transition font-bold"
             >
               <Filter className="h-3 w-3" />
               {t('agent.portal.filter')}
@@ -355,10 +355,10 @@ export default function AgentVouchersPage() {
                     )}
                     <div className="min-w-0">
                       <p className="font-mono font-bold text-sm text-foreground">{voucher.code}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-500">Batch: {voucher.batchCode || '-'}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-500">Batch: {voucher.batchCode || '-'}</p>
                     </div>
                   </div>
-                  <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold flex-shrink-0 ${
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold flex-shrink-0 ${
                     voucher.status === 'ACTIVE'
                       ? 'bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/40'
                       : voucher.status === 'EXPIRED'
@@ -370,7 +370,7 @@ export default function AgentVouchersPage() {
                     {voucher.status}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground/70">Paket:</span>
                     <span className="text-foreground font-medium truncate ml-1">{voucher.profileName}</span>
@@ -490,8 +490,8 @@ export default function AgentVouchersPage() {
 
       {/* WhatsApp Dialog */}
       {showWhatsAppDialog && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-card border border-border rounded-[20px] shadow-lg max-w-sm w-full">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-card border border-border rounded-2xl shadow-lg max-w-sm w-full">
             <div className="px-5 py-4 border-b border-border">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <MessageCircle className="h-5 w-5 text-emerald-500" />
@@ -507,7 +507,7 @@ export default function AgentVouchersPage() {
                 placeholder="628123456789"
                 value={whatsappPhone}
                 onChange={(e) => setWhatsappPhone(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-[10px] text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
+                className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-lg text-foreground focus:border-primary dark:focus:border-primary outline-none hover:border-primary/40"
               />
               <p className="text-xs text-muted-foreground/70 mt-1">Masukkan nomor dengan kode negara</p>
             </div>

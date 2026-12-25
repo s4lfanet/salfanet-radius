@@ -134,8 +134,7 @@ export default function CloudflareTunnelPage() {
       <div className="relative z-10 space-y-6 max-w-3xl">
         {/* Header */}
         <div>
-          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Cloud className="h-5 w-5" /></span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
             Cloudflare Tunnel
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -308,7 +307,7 @@ export default function CloudflareTunnelPage() {
             <button
               onClick={() => doAction('install')}
               disabled={actionLoading === 'install'}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-brand-500 hover:brightness-110 text-white rounded-lg transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded-lg transition-colors disabled:opacity-50"
             >
               {actionLoading === 'install' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Terminal className="w-4 h-4" />}
               {actionLoading === 'install' ? 'Menginstall...' : 'Install cloudflared'}
@@ -391,7 +390,7 @@ export default function CloudflareTunnelPage() {
           <button
             onClick={handleSaveConfig}
             disabled={actionLoading === 'save_config' || !tunnelDomain.trim()}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-brand-500 hover:brightness-110 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {actionLoading === 'save_config' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {actionLoading === 'save_config' ? 'Menyimpan...' : 'Simpan Konfigurasi'}
@@ -440,7 +439,7 @@ export default function CloudflareTunnelPage() {
                 href={`https://${tunnelDomain}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-brand-500 hover:brightness-110 text-white rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded-lg transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 Buka https://{tunnelDomain}

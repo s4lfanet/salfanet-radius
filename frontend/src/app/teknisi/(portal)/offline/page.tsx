@@ -184,7 +184,7 @@ export default function TechnicianOfflinePage() {
                   <span className="text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" />{lastSeen(u)}</span>
                   {u.paymentStatus && <span className={`px-2 py-0.5 rounded-lg font-bold ${PAY_LABEL[u.paymentStatus].cls}`}>{PAY_LABEL[u.paymentStatus].text}</span>}
                 </div>
-                <p className="text-[11px] text-muted-foreground">{u.router?.name || '-'}{u.area ? ` • ${u.area.name}` : ''}</p>
+                <p className="text-xs text-muted-foreground">{u.router?.name || '-'}{u.area ? ` • ${u.area.name}` : ''}</p>
               </div>
             ))}
           </div>

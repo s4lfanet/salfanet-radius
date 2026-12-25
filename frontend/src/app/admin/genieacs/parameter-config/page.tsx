@@ -249,8 +249,7 @@ export default function ParameterConfigPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Settings2 className="h-5 w-5" /></span>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
               {t('genieacs.paramConfigTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -262,7 +261,7 @@ export default function ParameterConfigPage() {
               onClick={() => {
                 saveOrder();
               }}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 shadow"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:bg-[var(--primary-hover)] shadow"
             >
               <Save className="w-4 h-4" />
               {t('genieacs.saveOrder')}
@@ -292,7 +291,7 @@ export default function ParameterConfigPage() {
               <p className="text-xs text-blue-800 dark:text-blue-200 mb-2">
                 {t('genieacs.caseSensitiveDesc')}
               </p>
-              <p className="text-[11px] text-blue-700 dark:text-blue-300">
+              <p className="text-xs text-blue-700 dark:text-blue-300">
                 Example: <code className="bg-primary/20 dark:bg-blue-900/40 px-2 py-0.5 rounded">VirtualParameters.RXPower</code> {`\u2260`} <code className="bg-primary/20 dark:bg-blue-900/40 px-2 py-0.5 rounded">VirtualParameters.rxPower</code>
               </p>
               <div className="mt-2">
@@ -369,7 +368,7 @@ export default function ParameterConfigPage() {
                     setEditingConfig(newConfig);
                     setIsModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl ao-gradient-primary text-white text-xs font-medium hover:brightness-110"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl ao-gradient-primary text-white text-xs font-medium hover:bg-[var(--primary-hover)]"
                 >
                   <Plus className="w-3 h-3" />
                   {t('genieacs.addParameter')}
@@ -449,7 +448,7 @@ export default function ParameterConfigPage() {
                       <div className="space-y-2 text-xs">
                         <div className="flex items-center justify-between text-foreground">
                           <span className="font-medium">{t('genieacs.paths')}:</span>
-                          <span className="bg-primary/20 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full text-[11px] font-semibold">
+                          <span className="bg-primary/20 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-md text-xs font-semibold">
                             {config.parameterPaths.length}
                           </span>
                         </div>
@@ -457,7 +456,7 @@ export default function ParameterConfigPage() {
                         {config.parameterPaths.length > 0 && (
                           <div className="bg-primary/10 border border-primary/30 rounded p-2 max-h-16 overflow-y-auto">
                             {config.parameterPaths.map((path, idx) => (
-                              <div key={idx} className="text-[11px] font-mono text-blue-800 dark:text-blue-200 truncate" title={path}>
+                              <div key={idx} className="text-xs font-mono text-blue-800 dark:text-blue-200 truncate" title={path}>
                                 {`\u2022`} {path}
                               </div>
                             ))}
@@ -467,7 +466,7 @@ export default function ParameterConfigPage() {
                         {config.format && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground dark:text-muted-foreground">{t('genieacs.format')}:</span>
-                            <span className="bg-accent/20 dark:bg-purple-900/40 text-accent dark:text-purple-300 px-2 py-0.5 rounded text-[11px] font-semibold">
+                            <span className="bg-accent/20 dark:bg-purple-900/40 text-accent dark:text-purple-300 px-2 py-0.5 rounded text-xs font-semibold">
                               {config.format}
                             </span>
                           </div>
@@ -476,7 +475,7 @@ export default function ParameterConfigPage() {
                         {config.icon && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground dark:text-muted-foreground">Icon:</span>
-                            <span className="bg-primary/10 dark:bg-primary/20 text-primary px-2 py-0.5 rounded text-[11px] font-semibold">
+                            <span className="bg-primary/10 dark:bg-primary/20 text-primary px-2 py-0.5 rounded text-xs font-semibold">
                               {config.icon}
                             </span>
                           </div>
@@ -485,7 +484,7 @@ export default function ParameterConfigPage() {
                         {activeTab === 'DEVICE_LIST' && config.columnWidth && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground dark:text-muted-foreground">{t('genieacs.width')}:</span>
-                            <span className="bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 px-2 py-0.5 rounded text-[11px] font-semibold">
+                            <span className="bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 px-2 py-0.5 rounded text-xs font-semibold">
                               {config.columnWidth}
                             </span>
                           </div>
@@ -495,8 +494,8 @@ export default function ParameterConfigPage() {
 
                     {/* Card Footer */}
                     <div className="px-3 py-2 bg-muted border-t border-border flex items-center justify-between">
-                      <span className="text-[11px] text-muted-foreground dark:text-muted-foreground">{t('genieacs.displayOrder')}</span>
-                      <span className="bg-muted text-foreground px-2 py-0.5 rounded-full text-[11px] font-semibold">
+                      <span className="text-xs text-muted-foreground dark:text-muted-foreground">{t('genieacs.displayOrder')}</span>
+                      <span className="bg-muted text-foreground px-2 py-0.5 rounded-md text-xs font-semibold">
                         #{config.displayOrder}
                       </span>
                     </div>

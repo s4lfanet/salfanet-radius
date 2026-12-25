@@ -18,7 +18,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:bg-[var(--primary-hover)] transition-colors"
       >
         <Home className="w-4 h-4" />
         Ke Beranda

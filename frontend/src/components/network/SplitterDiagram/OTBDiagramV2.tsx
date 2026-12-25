@@ -129,7 +129,7 @@ export function OTBDiagramV2({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-foreground">{node.code}</h3>
-              <span className="px-2 py-0.5 text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full">
+              <span className="px-2 py-0.5 text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md">
                 OTB
               </span>
             </div>
@@ -140,7 +140,7 @@ export function OTBDiagramV2({
           </div>
           <div className="text-right">
             <span className={cn(
-              'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium',
+              'inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium',
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
               'bg-gray-100 dark:bg-gray-700 text-foreground'
@@ -335,10 +335,10 @@ export function OTBDiagramV2({
                 <text x={70} y={40} textAnchor="middle" className="text-xs fill-purple-600 dark:fill-purple-400">
                   {node.upstreamNode?.code || 'Multi-OLT'}
                 </text>
-                <text x={70} y={56} textAnchor="middle" className="text-[11px] fill-gray-500 dark:fill-gray-400">
+                <text x={70} y={56} textAnchor="middle" className="text-xs fill-gray-500 dark:fill-gray-400">
                   Patchcord (1 core)
                 </text>
-                <text x={70} y={70} textAnchor="middle" className="text-[11px] fill-gray-500 dark:fill-gray-400">
+                <text x={70} y={70} textAnchor="middle" className="text-xs fill-gray-500 dark:fill-gray-400">
                   per port → kabel feeder
                 </text>
               </g>
@@ -361,10 +361,10 @@ export function OTBDiagramV2({
                 <text x={105} y={45} textAnchor="middle" className="text-sm fill-blue-600 dark:fill-blue-400">
                   {node.code}
                 </text>
-                <text x={105} y={65} textAnchor="middle" className="text-[11px] fill-gray-500 dark:fill-gray-400">
+                <text x={105} y={65} textAnchor="middle" className="text-xs fill-gray-500 dark:fill-gray-400">
                   Patch-through (Lurus)
                 </text>
-                <text x={105} y={80} textAnchor="middle" className="text-[11px] fill-gray-400 dark:fill-gray-500">
+                <text x={105} y={80} textAnchor="middle" className="text-xs fill-gray-400 dark:fill-gray-500">
                   {node.spliceTrayCount || 1} tray · {tubes.length} tubes · {cableCoreCount} cores
                 </text>
               </g>
@@ -377,14 +377,14 @@ export function OTBDiagramV2({
                     return (
                       <g key={seg.id || i}>
                         <line x1={0} y1={50} x2={40} y2={20 + yOff} stroke="#f59e0b" strokeWidth="2" />
-                        <text x={45} y={24 + yOff} className="text-[11px] fill-amber-600 dark:fill-amber-400">
+                        <text x={45} y={24 + yOff} className="text-xs fill-amber-600 dark:fill-amber-400">
                           T{seg.fromPort} → {seg.toDevice?.name || seg.toDevice?.code || 'JC'}
                         </text>
                       </g>
                     );
                   })}
                   {jcCount > 6 && (
-                    <text x={45} y={24 + 6 * 22} className="text-[11px] fill-gray-400">+{jcCount - 6} more...</text>
+                    <text x={45} y={24 + 6 * 22} className="text-xs fill-gray-400">+{jcCount - 6} more...</text>
                   )}
                 </g>
               )}

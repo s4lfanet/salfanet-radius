@@ -39,7 +39,7 @@ export function TaskStatusBadge({ status }: Props) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${config.className}`}
+      className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${config.className}`}
     >
       {config.label}
     </span>

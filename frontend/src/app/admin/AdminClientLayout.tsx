@@ -429,48 +429,6 @@ const menuGroups: MenuGroup[] = [
 
 type TFn = (key: string, params?: Record<string, string | number>) => string;
 
-/** Icon colour per menu, so each area is recognisable at a glance in both themes. */
-const NAV_TONE: Record<string, string> = {
-  'nav.dashboard': 'ao-tone-blue',
-  'nav.guideCenter': 'ao-tone-sky',
-  'nav.pppoe': 'ao-tone-blue',
-  'nav.hotspot': 'ao-tone-sky',
-  'nav.agent': 'ao-tone-violet',
-  'nav.isolation': 'ao-tone-amber',
-  'nav.referral': 'ao-tone-red',
-  'nav.invoices': 'ao-tone-violet',
-  'nav.payment': 'ao-tone-emerald',
-  'nav.transaksi': 'ao-tone-emerald',
-  'nav.biayaOperasional': 'ao-tone-red',
-  'nav.kewajibanRegulasi': 'ao-tone-amber',
-  'nav.agentDeposits': 'ao-tone-violet',
-  'nav.topupRequests': 'ao-tone-sky',
-  'nav.rekapVoucher': 'ao-tone-blue',
-  'nav.collectorSettlements': 'ao-tone-emerald',
-  'nav.paymentProofs': 'ao-tone-amber',
-  'nav.laporanData': 'ao-tone-violet',
-  'nav.sessions': 'ao-tone-sky',
-  'nav.router': 'ao-tone-blue',
-  'nav.oltAndOnu': 'ao-tone-violet',
-  'nav.genieacs': 'ao-tone-emerald',
-  'nav.freeradius': 'ao-tone-red',
-  'nav.topology': 'ao-tone-sky',
-  'nav.fiberManagement': 'ao-tone-amber',
-  'nav.tickets': 'ao-tone-amber',
-  'nav.activityLogs': 'ao-tone-sky',
-  'nav.management': 'ao-tone-violet',
-  'nav.manageTechnicians': 'ao-tone-amber',
-  'nav.manageCollectors': 'ao-tone-emerald',
-  'nav.kepegawaian': 'ao-tone-sky',
-  'nav.settingsMenu': 'ao-tone-slate',
-  'nav.notifications': 'ao-tone-red',
-  'nav.pushNotifications': 'ao-tone-violet',
-  'nav.whatsapp': 'ao-tone-emerald',
-  'nav.email': 'ao-tone-amber',
-  'nav.telegram': 'ao-tone-sky',
-  'nav.telegramBot': 'ao-tone-sky',
-  'nav.isolationTemplates': 'ao-tone-blue',
-};
 
 function filterByPermission(items: MenuItem[], userPermissions: string[]): MenuItem[] {
   return items
@@ -523,7 +481,7 @@ function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unre
           className="ao-focus group flex w-full items-center justify-between rounded-lg px-3 py-1.5"
           aria-expanded={open}
         >
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80 transition-colors group-hover:text-foreground">
+          <span className="text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
             {t(titleKey)}
           </span>
           <ChevronDown className={cn('h-3.5 w-3.5 text-muted-foreground/70 transition-transform duration-200', open ? '' : '-rotate-90')} />
@@ -549,11 +507,15 @@ function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unre
   );
 }
 
+const ROLE_LABEL: Record<string, string> = {
+  SUPER_ADMIN: 'Super Admin', FINANCE: 'Keuangan', CUSTOMER_SERVICE: 'Customer Service', TECHNICIAN: 'Teknisi', MARKETING: 'Marketing',
+};
+
 function NavBadge({ count, tone = 'red' }: { count: number; tone?: 'red' | 'amber' }) {
   if (count <= 0) return null;
   return (
     <span className={cn(
-      'ml-auto min-w-[20px] shrink-0 rounded-full px-1.5 py-0.5 text-center text-[11px] font-semibold leading-none tabular-nums',
+      'ml-auto min-w-[20px] shrink-0 rounded-full px-1.5 py-0.5 text-center text-xs font-semibold leading-none tabular-nums',
       tone === 'red' ? 'bg-red-500 text-white' : 'bg-amber-400 text-amber-950',
     )}>
       {count > 99 ? '99+' : count}
@@ -575,16 +537,15 @@ function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications,
   const groupBadge = item.children?.reduce((sum, c) => sum + childBadge(c.badge), 0) ?? 0;
 
   const rowCls = (active: boolean) => cn(
-    'ao-focus group relative flex w-full items-center gap-3 rounded-xl text-[13.5px] font-medium transition-colors duration-150',
-    collapsed ? 'h-11 justify-center px-0' : 'h-11 px-2',
+    'ao-focus group relative flex w-full items-center gap-2.5 rounded-lg text-sm font-medium transition-colors duration-150',
+    collapsed ? 'h-10 justify-center px-0' : 'h-9 px-3',
     active
       ? 'ao-nav-active'
       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
   );
-  const tone = NAV_TONE[item.titleKey] ?? 'ao-tone-blue';
   const iconCls = (active: boolean) => cn(
-    'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors [&_svg]:h-[17px] [&_svg]:w-[17px]',
-    active ? 'bg-white/20 text-white' : cn('ao-tone-icon', tone),
+    'flex h-5 w-5 shrink-0 items-center justify-center [&_svg]:h-[18px] [&_svg]:w-[18px]',
+    active ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground',
   );
 
   if (item.children) {
@@ -598,9 +559,9 @@ function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications,
           aria-expanded={collapsed ? undefined : open}
           title={collapsed ? label : undefined}
           aria-label={collapsed ? label : undefined}
-          className={cn(rowCls(false), isActive && !collapsed && 'text-primary dark:text-[#a5b4fc] bg-primary/[0.07]', isActive && collapsed && 'bg-primary/10 text-primary')}
+          className={cn(rowCls(false), isActive && !collapsed && 'text-foreground', isActive && collapsed && 'bg-[var(--primary-soft)]')}
         >
-          <span className={iconCls(false)}>{item.icon}</span>
+          <span className={iconCls(!!isActive)}>{item.icon}</span>
           {!collapsed && (
             <>
               <span className="flex-1 truncate text-left">{label}</span>
@@ -611,7 +572,7 @@ function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications,
           {collapsed && groupBadge > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" aria-hidden />}
         </button>
         {!collapsed && open && (
-          <div className="ml-[22px] mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
+          <div className="ml-[21px] mt-0.5 space-y-0.5 border-l border-sidebar-border pl-2">
             {item.children.map((child) => {
               const active = pathname === child.href || fullPath === child.href;
               const count = childBadge(child.badge);
@@ -622,9 +583,9 @@ function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications,
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'ao-focus flex min-h-9 items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] transition-colors duration-150',
+                    'ao-focus flex min-h-8 items-center gap-2 rounded-lg px-3 py-1 text-table transition-colors duration-150',
                     active
-                      ? 'bg-primary/10 font-semibold text-primary dark:bg-primary/15 dark:text-[#a5b4fc]'
+                      ? 'bg-[var(--primary-soft)] font-semibold text-sidebar-accent-foreground'
                       : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
                   )}
                 >
@@ -655,9 +616,7 @@ function NavItem({ item, pendingCount, manualPaymentsCount, unreadNotifications,
       {!collapsed && (
         <>
           <span className="truncate">{label}</span>
-          {badgeCount > 0 && (active
-            ? <span className="ml-auto rounded-full bg-white/25 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white tabular-nums">{badgeCount > 99 ? '99+' : badgeCount}</span>
-            : <NavBadge count={badgeCount} />)}
+          {badgeCount > 0 && <NavBadge count={badgeCount} />}
         </>
       )}
       {collapsed && badgeCount > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" aria-hidden />}
@@ -1082,7 +1041,7 @@ function AdminLayoutContent({
       {/* Mobile overlay - tap or swipe to close */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-200"
+          className="fixed inset-0 bg-slate-950/40 z-40 lg:hidden transition-opacity duration-200"
           onClick={closeDrawer}
           onTouchStart={(e) => {
             const touch = e.touches[0];
@@ -1102,9 +1061,9 @@ function AdminLayoutContent({
         aria-label="Navigasi admin"
         className={cn(
           'salfanet-portal-sidebar',
-          'fixed top-0 left-0 z-50 h-dvh w-[264px] bg-sidebar border-r border-sidebar-border',
+          'fixed top-0 left-0 z-50 h-dvh w-[256px] bg-sidebar border-r border-sidebar-border',
           'transition-[transform,width] duration-200 ease-out safe-area-inset-left',
-          isCollapsed && 'lg:w-[76px]',
+          isCollapsed && 'lg:w-[68px]',
           sidebarOpen ? 'translate-x-0 shadow-lg lg:shadow-none' : '-translate-x-full lg:translate-x-0'
         )}
       >
@@ -1116,12 +1075,12 @@ function AdminLayoutContent({
                 <Image unoptimized src={company.logo} alt={company.name || 'Logo perusahaan'} width={44} height={44} className="max-h-full max-w-full h-auto w-auto object-contain" />
               </div>
             ) : (
-              <div className="ao-gradient-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white shadow-sm">
+              <div className="ao-gradient-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-base font-semibold text-white shadow-sm">
                 {company.name?.charAt(0) || 'S'}
               </div>
             )}
             <div className={cn('min-w-0 flex-1', isCollapsed && 'lg:hidden')}>
-              <p className="truncate text-[15px] font-bold leading-tight text-foreground">{company.name || 'Salfanet Radius'}</p>
+              <p className="truncate text-base font-bold leading-tight text-foreground">{company.name || 'Salfanet Radius'}</p>
               <p className="truncate text-xs text-muted-foreground">{t('common.billingSystem')}</p>
             </div>
             <button
@@ -1146,7 +1105,7 @@ function AdminLayoutContent({
                 placeholder="Cari menu…"
                 className="h-10 w-full rounded-xl border border-sidebar-border bg-background/60 pl-9 pr-12 text-sm text-foreground placeholder:text-muted-foreground/80 outline-none transition-[border-color,box-shadow] focus:border-primary focus:ring-4 focus:ring-primary/15"
               />
-              <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-sidebar-border px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground sm:block">Ctrl K</kbd>
+              <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-sidebar-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground sm:block">Ctrl K</kbd>
             </label>
           </div>
 
@@ -1185,7 +1144,7 @@ function AdminLayoutContent({
           <div className="hidden flex-shrink-0 border-t border-sidebar-border p-2 lg:block">
             <button
               onClick={toggleCollapsed}
-              className={cn('ao-focus flex h-10 w-full items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground', isCollapsed && 'justify-center px-0')}
+              className={cn('ao-focus flex h-10 w-full items-center gap-3 rounded-xl px-3 text-table font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground', isCollapsed && 'justify-center px-0')}
               aria-label={isCollapsed ? 'Lebarkan sidebar' : 'Ciutkan sidebar'}
               title={isCollapsed ? 'Lebarkan sidebar' : 'Ciutkan sidebar'}
             >
@@ -1196,7 +1155,7 @@ function AdminLayoutContent({
       </aside>
 
       {/* Main */}
-      <div className={cn('min-h-dvh flex flex-col relative z-10 transition-[padding] duration-200', isCollapsed ? 'lg:pl-[76px]' : 'lg:pl-[264px]')}>
+      <div className={cn('min-h-dvh flex flex-col relative z-10 transition-[padding] duration-200', isCollapsed ? 'lg:pl-[68px]' : 'lg:pl-[256px]')}>
         <header className="salfanet-portal-header sticky top-0 z-30 border-b border-border safe-area-inset-top">
           <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-6">
             <button
@@ -1212,10 +1171,10 @@ function AdminLayoutContent({
               <p className="truncate text-sm font-semibold text-foreground sm:hidden">{company.name}</p>
               <nav aria-label="Breadcrumb" className="hidden min-w-0 sm:block">
                 <ol className="flex min-w-0 items-center gap-1.5 text-sm">
-                  <li className="shrink-0"><Link href="/admin" className="ao-focus rounded text-muted-foreground hover:text-foreground">Admin</Link></li>
+                  <li className="hidden shrink-0 xl:block"><Link href="/admin" className="ao-focus rounded text-muted-foreground hover:text-foreground">Admin</Link></li>
                   {breadcrumb.map((crumb, i) => (
-                    <li key={`${crumb}-${i}`} className="flex min-w-0 items-center gap-1.5">
-                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" aria-hidden />
+                    <li key={`${crumb}-${i}`} className={cn('min-w-0 items-center gap-1.5', i === breadcrumb.length - 1 ? 'flex' : 'hidden xl:flex')}>
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60 max-xl:hidden" aria-hidden />
                       <span className={cn('truncate', i === breadcrumb.length - 1 ? 'font-semibold text-foreground' : 'text-muted-foreground')} aria-current={i === breadcrumb.length - 1 ? 'page' : undefined}>{crumb}</span>
                     </li>
                   ))}
@@ -1257,11 +1216,11 @@ function AdminLayoutContent({
                 className="ao-focus flex h-11 items-center gap-2.5 rounded-xl border border-transparent pl-1 pr-1 sm:pr-2.5 transition-colors hover:border-border hover:bg-card"
               >
                 <span className="ao-gradient-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white">{userInitial}</span>
-                <span className="hidden min-w-0 text-left md:block">
+                <span className="hidden min-w-0 text-left lg:block">
                   <span className="block max-w-[140px] truncate text-sm font-semibold leading-tight text-foreground">{userName}</span>
-                  <span className="block max-w-[140px] truncate text-xs capitalize leading-tight text-muted-foreground">{session?.user?.role || 'admin'}</span>
+                  <span className="block max-w-[140px] truncate text-xs capitalize leading-tight text-muted-foreground">{ROLE_LABEL[session?.user?.role ?? ''] ?? session?.user?.role ?? 'Admin'}</span>
                 </span>
-                <ChevronDown className={cn('hidden h-4 w-4 text-muted-foreground transition-transform md:block', showUserMenu && 'rotate-180')} />
+                <ChevronDown className={cn('hidden h-4 w-4 text-muted-foreground transition-transform lg:block', showUserMenu && 'rotate-180')} />
               </button>
               {showUserMenu && (
                 <>
@@ -1293,7 +1252,7 @@ function AdminLayoutContent({
         {/* Mobile search panel */}
         {mobileSearch && (
           <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="Cari">
-            <button className="absolute inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" aria-label="Tutup pencarian" onClick={() => setMobileSearch(false)} />
+            <button className="absolute inset-0 bg-slate-950/45 dark:bg-black/60" aria-label="Tutup pencarian" onClick={() => setMobileSearch(false)} />
             <div className="relative border-b border-border bg-background p-3 pt-[calc(0.75rem+env(safe-area-inset-top))]">
               <div className="flex items-center gap-2">
                 <GlobalSearch ref={mobileSearchRef} menu={menuEntries} className="flex-1" onNavigate={() => setMobileSearch(false)} />
@@ -1306,7 +1265,7 @@ function AdminLayoutContent({
         )}
 
         {/* Content */}
-        <main className="flex-1 p-3 sm:p-5 lg:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</main>
+        <main className="flex-1 min-w-0 p-4 md:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">{children}</main>
         {/* Pop-up update dari GitHub, khusus Super Admin; tidak di halaman Sistem yang punya kontrolnya sendiri */}
         <UpdateAvailableDialog enabled={status === 'authenticated' && session?.user?.role === 'SUPER_ADMIN' && !pathname?.startsWith('/admin/system')} />
       </div>
@@ -1360,7 +1319,7 @@ function AdminLayoutContent({
               </button>
               <button
                 onClick={handleStayLoggedIn}
-                className="ao-focus flex-1 min-h-11 px-4 py-2.5 text-sm font-semibold text-white ao-gradient-primary hover:brightness-110 rounded-xl transition"
+                className="ao-focus flex-1 min-h-11 px-4 py-2.5 text-sm font-semibold text-white ao-gradient-primary hover:bg-[var(--primary-hover)] rounded-xl transition"
               >
                 {t('common.stayActive')}
               </button>
@@ -1435,7 +1394,7 @@ function AppVersionBadge({ systemAccess }: { systemAccess: boolean }) {
         </span>
       </div>
       {info.hasUpdate && (
-        <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+        <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
           UPDATE
         </span>
       )}

@@ -151,7 +151,7 @@ export default function CustomerProfilePage() {
             <Mail size={16} className="drop-" />
             {t('profile.contactInfo')}
           </h2>
-          <p className="text-[11px] text-muted-foreground italic">Hubungi admin untuk mengubah data</p>
+          <p className="text-xs text-muted-foreground italic">Hubungi admin untuk mengubah data</p>
         </div>
         <div className="space-y-3">
           {/* Name */}
@@ -194,14 +194,14 @@ export default function CustomerProfilePage() {
             <div className="flex items-start gap-3">
               <Package size={16} className="text-primary mt-0.5" />
               <div className="flex-1">
-                <p className="text-[13px] font-semibold text-foreground">{t('profile.package')}</p>
+                <p className="text-table font-semibold text-foreground">{t('profile.package')}</p>
                 <p className="text-sm font-medium text-foreground">{customer.profile.name}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CreditCard size={16} className="text-primary mt-0.5" />
               <div className="flex-1">
-                <p className="text-[13px] font-semibold text-foreground">Kecepatan</p>
+                <p className="text-table font-semibold text-foreground">Kecepatan</p>
                 <p className="text-sm font-medium text-foreground flex items-center gap-1.5">
                   <ArrowDown size={13} className="text-green-500" /> {customer.profile.downloadSpeed} Mbps
                   <span className="text-muted-foreground">/</span>
@@ -213,7 +213,7 @@ export default function CustomerProfilePage() {
               <div className="flex items-start gap-3">
                 <Calendar size={16} className="text-primary mt-0.5" />
                 <div className="flex-1">
-                  <p className="text-[13px] font-semibold text-foreground">{t('profile.expiryDate')}</p>
+                  <p className="text-table font-semibold text-foreground">{t('profile.expiryDate')}</p>
                   <p className="text-sm text-foreground">
                     {formatWIB(customer.expiryDate, 'd MMMM yyyy')}
                   </p>
@@ -234,7 +234,7 @@ export default function CustomerProfilePage() {
           <div className="flex items-start gap-3">
             <User size={16} className="text-primary mt-0.5" />
             <div className="flex-1">
-              <p className="text-[13px] font-semibold text-foreground">{t('profile.username')}</p>
+              <p className="text-table font-semibold text-foreground">{t('profile.username')}</p>
               <p className="text-sm font-mono text-foreground">{customer.username}</p>
             </div>
           </div>
@@ -242,7 +242,7 @@ export default function CustomerProfilePage() {
             <div className="flex items-start gap-3">
               <Shield size={16} className="text-primary mt-0.5" />
               <div className="flex-1">
-                <p className="text-[13px] font-semibold text-foreground">ID Pelanggan</p>
+                <p className="text-table font-semibold text-foreground">ID Pelanggan</p>
                 <p className="text-sm font-mono font-bold text-foreground">{customer.customerId}</p>
               </div>
             </div>

@@ -191,7 +191,7 @@ function LoginForm() {
         <div className="absolute bottom-[-30px] left-[-30px] w-28 h-28 bg-white/5 rounded-full pointer-events-none" />
         <div className="relative z-10">
           <span className="text-xs font-semibold text-blue-200">Panel Admin</span>
-          <h1 className="text-[1.375rem] sm:text-2xl font-extrabold text-white mt-1 leading-tight tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-white mt-1 leading-tight tracking-tight">
             {companyName}
           </h1>
           <p className="text-sm text-blue-100/80 mt-2 leading-relaxed">
@@ -199,7 +199,7 @@ function LoginForm() {
           </p>
           <div className="flex flex-wrap gap-2 mt-4">
             {['User Friendly', 'Data Terpusat', 'Secure'].map(f => (
-              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-full">{f}</span>
+              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-md">{f}</span>
             ))}
           </div>
         </div>
@@ -211,7 +211,7 @@ function LoginForm() {
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={step === 'twoFactor' ? Smartphone : Shield} />
 
           {/* Subtitle */}
-          <p className="text-center text-sm text-primary dark:text-[#a5b4fc] font-semibold mb-6">
+          <p className="text-center text-sm text-primary dark:text-primary font-semibold mb-6">
             {step === 'twoFactor' ? 'Autentikasi 2 Faktor' : t('auth.adminControlPanel')}
           </p>
 
@@ -278,7 +278,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition shadow-sm flex items-center justify-center gap-2"
+                className="w-full py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition shadow-sm flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <><Loader2 className="w-4 h-4 animate-spin" />{t('auth.signingIn')}</>
@@ -314,7 +314,7 @@ function LoginForm() {
                   required
                   value={tfaCode}
                   onChange={(e) => handleTfaCodeChange(e.target.value)}
-                  className="flex-1 px-4 py-4 text-center text-xl font-mono tracking-widest bg-card text-foreground placeholder:text-muted-foreground/70 focus:bg-card focus:outline-none transition-colors"
+                  className="flex-1 px-4 py-4 text-center text-xl font-mono bg-card text-foreground placeholder:text-muted-foreground/70 focus:bg-card focus:outline-none transition-colors"
                   placeholder="000 000"
                   disabled={loading}
                   maxLength={7}
@@ -370,10 +370,10 @@ function LoginForm() {
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           {/* Portal label */}
           <div className="mb-2">
-            <span className="text-xs font-semibold text-primary dark:text-[#a5b4fc]">Panel Admin</span>
+            <span className="text-xs font-semibold text-primary dark:text-primary">Panel Admin</span>
           </div>
           {/* Company name */}
-          <h1 className="text-[1.375rem] sm:text-2xl font-extrabold leading-tight mb-2 text-foreground tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold leading-tight mb-2 text-foreground tracking-tight">
             {companyName}
           </h1>
           <div className="mb-4 h-1.5 w-28 rounded-full bg-primary" />
@@ -385,7 +385,7 @@ function LoginForm() {
           <div className="grid grid-cols-3 gap-4 mb-6">
             <div className="bg-card rounded-2xl p-4 shadow-sm border border-border text-center">
               <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3">
-                <svg className="w-5 h-5 text-primary dark:text-[#a5b4fc]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <svg className="w-5 h-5 text-primary dark:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               </div>
               <p className="text-sm font-bold text-foreground mb-1">User Friendly</p>
               <p className="text-xs text-muted-foreground leading-snug">Mudah digunakan oleh semua tim</p>
@@ -429,7 +429,7 @@ export default function LoginPage() {
   return (
     <Suspense fallback={
       <div className="min-h-dvh bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary dark:text-[#a5b4fc]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary dark:text-primary" />
       </div>
     }>
       <LoginForm />

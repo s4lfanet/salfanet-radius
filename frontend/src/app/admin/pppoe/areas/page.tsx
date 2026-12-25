@@ -143,7 +143,7 @@ export default function AreasPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.areasTitle')}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.areasTitle')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               {t('pppoe.areasSubtitle')}
             </p>
@@ -156,7 +156,7 @@ export default function AreasPage() {
                   setEditingArea(null);
                   setIsDialogOpen(true);
                 }}
-                className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded"
+                className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded"
               >
                 <Plus className="h-3 w-3 mr-1" />
                 {t('pppoe.addArea')}
@@ -170,7 +170,7 @@ export default function AreasPage() {
           <div className="ao-card p-2.5 sm:p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[13px] font-medium text-muted-foreground">{t('pppoe.totalArea')}</p>
+                <p className="text-table font-medium text-muted-foreground">{t('pppoe.totalArea')}</p>
                 <p className="text-lg sm:text-2xl font-bold tabular-nums text-foreground mt-1">{areas.length}</p>
               </div>
               <MapPin className="h-5 w-5 text-primary" />
@@ -179,7 +179,7 @@ export default function AreasPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground">{t('pppoe.activeArea')}</p>
+                <p className="text-xs text-muted-foreground">{t('pppoe.activeArea')}</p>
                 <p className="text-base font-bold text-success">{activeAreas}</p>
               </div>
               <MapPin className="h-5 w-5 text-success" />
@@ -188,7 +188,7 @@ export default function AreasPage() {
           <div className="ao-card p-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-muted-foreground">{t('pppoe.totalCustomers')}</p>
+                <p className="text-xs text-muted-foreground">{t('pppoe.totalCustomers')}</p>
                 <p className="text-base font-bold text-primary">{totalUsers}</p>
               </div>
               <Users className="h-5 w-5 text-primary" />
@@ -216,7 +216,7 @@ export default function AreasPage() {
               </button>
             )}
           </div>
-          <div className="mt-2 text-[11px] text-muted-foreground">
+          <div className="mt-2 text-xs text-muted-foreground">
             {t('pppoe.showing')} {filteredAreas.length} {t('pppoe.of')} {areas.length} {t('pppoe.area')}
           </div>
         </div>
@@ -235,7 +235,7 @@ export default function AreasPage() {
                     <MapPin className="h-3.5 w-3.5 text-primary" />
                     <span className="font-medium text-sm text-foreground">{area.name}</span>
                   </div>
-                  <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${area.isActive ? 'bg-success/20 text-success' : 'bg-gray-100 text-muted-foreground dark:bg-input'}`}>
+                  <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${area.isActive ? 'bg-success/20 text-success' : 'bg-gray-100 text-muted-foreground dark:bg-input'}`}>
                     {area.isActive ? t('common.active') : t('common.inactive')}
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export default function AreasPage() {
                   <div><span className="text-muted-foreground">{t('common.description')}:</span><p className="font-medium">{area.description || '-'}</p></div>
                   <div>
                     <span className="text-muted-foreground">{t('pppoe.customer')}:</span>
-                    <p className="mt-0.5"><span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary/20 text-primary"><Users className="h-2.5 w-2.5 mr-1" />{area.userCount}</span></p>
+                    <p className="mt-0.5"><span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-primary/20 text-primary"><Users className="h-2.5 w-2.5 mr-1" />{area.userCount}</span></p>
                   </div>
                 </div>
                 <div className="flex justify-end gap-1 border-t border-border pt-2">
@@ -264,19 +264,19 @@ export default function AreasPage() {
             <table className="ao-table w-full">
               <thead className="bg-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">
                     {t('pppoe.areaName')}
                   </th>
-                  <th className="px-3 py-2 text-left text-[11px] font-semibold text-muted-foreground">
+                  <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">
                     {t('common.description')}
                   </th>
-                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">
+                  <th className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground">
                     {t('pppoe.customer')}
                   </th>
-                  <th className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">
+                  <th className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground">
                     {t('common.status')}
                   </th>
-                  <th className="px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground">
+                  <th className="px-3 py-2 text-right text-xs font-semibold text-muted-foreground">
                     {t('common.actions')}
                   </th>
                 </tr>
@@ -301,14 +301,14 @@ export default function AreasPage() {
                         {area.description || '-'}
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary/20 text-primary">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-primary/20 text-primary">
                           <Users className="h-2.5 w-2.5 mr-1" />
                           {area.userCount}
                         </span>
                       </td>
                       <td className="px-3 py-2 text-center">
                         <span
-                          className={`inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${area.isActive
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ${area.isActive
                               ? 'bg-success/20 text-success dark:bg-green-900/30'
                               : 'bg-gray-100 text-muted-foreground dark:bg-input'
                             }`}

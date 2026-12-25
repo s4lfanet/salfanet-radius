@@ -67,7 +67,7 @@ function PaymentFailedContent() {
 
             {invoiceNumber && (
               <div className="text-center">
-                <p className="text-[11px] text-muted-foreground/60 mb-0.5">Invoice</p>
+                <p className="text-xs text-muted-foreground/60 mb-0.5">Invoice</p>
                 <p className="text-sm font-bold text-white">#{invoiceNumber}</p>
               </div>
             )}
@@ -80,7 +80,7 @@ function PaymentFailedContent() {
 
             <div className="bg-card/50 rounded-xl p-4">
               <p className="text-xs font-bold text-muted-foreground mb-2">{t('payment.possibleCauses')}</p>
-              <ul className="text-[11px] text-muted-foreground/70 space-y-1.5 list-disc list-inside">
+              <ul className="text-xs text-muted-foreground/70 space-y-1.5 list-disc list-inside">
                 <li>{t('payment.cause1')}</li>
                 <li>{t('payment.cause2')}</li>
                 <li>{t('payment.cause3')}</li>
@@ -90,8 +90,8 @@ function PaymentFailedContent() {
             </div>
 
             <div className="text-center">
-              <p className="text-[11px] text-muted-foreground/60">{t('payment.noCharge')}</p>
-              <p className="text-[11px] text-muted-foreground/60">{t('payment.tryAgainOrContact')}</p>
+              <p className="text-xs text-muted-foreground/60">{t('payment.noCharge')}</p>
+              <p className="text-xs text-muted-foreground/60">{t('payment.tryAgainOrContact')}</p>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ function PaymentFailedContent() {
         </div>
 
         <div className="text-center space-y-2">
-          <p className="text-[11px] text-muted-foreground/60">{t('payment.needHelp')}</p>
+          <p className="text-xs text-muted-foreground/60">{t('payment.needHelp')}</p>
           <a href={`https://wa.me/${companyPhone}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-green-500 hover:text-brand-500 font-medium transition-colors">
             <MessageCircle className="w-4 h-4" />
             {t('payment.contactCS')}

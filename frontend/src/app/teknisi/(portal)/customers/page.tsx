@@ -202,7 +202,7 @@ export default function TechnicianCustomersPage() {
     <button
       type="button"
       onClick={() => openDetail(c)}
-      className={`text-left font-semibold text-foreground text-[13px] hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded ${className}`}
+      className={`text-left font-semibold text-foreground text-table hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded ${className}`}
     >
       {c.name}
     </button>
@@ -298,7 +298,7 @@ export default function TechnicianCustomersPage() {
           <span className="text-xs text-muted-foreground/70">Filter:</span>
           <button
             onClick={() => setFilterStatus('')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full ${STATUS_CONFIG[filterStatus]?.badge ?? ''}`}
+            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md ${STATUS_CONFIG[filterStatus]?.badge ?? ''}`}
           >
             {STATUS_CONFIG[filterStatus]?.icon}
             {STATUS_LABEL[filterStatus]}
@@ -364,10 +364,10 @@ export default function TechnicianCustomersPage() {
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className={`w-1.5 h-8 rounded-full flex-shrink-0 ${cfg.dot}`} />
-                      <span className="text-[11px] tabular-nums text-muted-foreground flex-shrink-0">#{(page - 1) * LIMIT + rowIndex + 1}</span>
+                      <span className="text-xs tabular-nums text-muted-foreground flex-shrink-0">#{(page - 1) * LIMIT + rowIndex + 1}</span>
                       <div className="min-w-0">
                         {nameButton(c, 'block truncate max-w-full')}
-                        <p className="text-[11px] font-mono text-sky-600 dark:text-brand-500 truncate">
+                        <p className="text-xs font-mono text-sky-600 dark:text-brand-500 truncate">
                           {c.username}
                           {c.customerId && <span className="ml-1.5 text-primary/60">#{c.customerId}</span>}
                         </p>
@@ -375,7 +375,7 @@ export default function TechnicianCustomersPage() {
                     </div>
                     <div className="flex items-center gap-1.5 flex-shrink-0">
                       {c.paymentStatus && c.paymentStatus !== 'paid' && (
-                        <span className={`inline-flex items-center px-2 py-0.5 text-[11px] font-bold rounded-full ${
+                        <span className={`inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-md ${
                           c.paymentStatus === 'overdue'
                             ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30'
                             : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30'
@@ -383,13 +383,13 @@ export default function TechnicianCustomersPage() {
                           {c.paymentStatus === 'overdue' ? 'Terlambat' : 'Belum Lunas'}
                         </span>
                       )}
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-full ${cfg.badge}`}>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md ${cfg.badge}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                         {STATUS_LABEL[c.status] ?? c.status}
                       </span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] ml-3.5">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs ml-3.5">
                     <div className="flex items-center gap-1 text-muted-foreground/70">
                       <Phone className="w-2.5 h-2.5 flex-shrink-0" />
                       <span>{c.phone}</span>
@@ -423,7 +423,7 @@ export default function TechnicianCustomersPage() {
                     <button type="button" onClick={() => openDetail(c)} className="h-10 rounded-xl border border-border text-xs font-semibold text-foreground hover:bg-muted">Detail</button>
                     {c.latitude != null && c.longitude != null
                       ? <a href={mapsLinks(c.latitude, c.longitude).directions} target="_blank" rel="noopener noreferrer" className="h-10 inline-flex items-center justify-center gap-1.5 rounded-xl border border-border text-xs font-semibold text-foreground hover:bg-muted"><Navigation className="w-3.5 h-3.5" /> Rute</a>
-                      : <span className="h-10 inline-flex items-center justify-center rounded-xl bg-muted text-[11px] text-muted-foreground">Belum ada koordinat</span>}
+                      : <span className="h-10 inline-flex items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground">Belum ada koordinat</span>}
                   </div>
                 </div>
               );
@@ -436,26 +436,26 @@ export default function TechnicianCustomersPage() {
               <table className="ao-table w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-border bg-input/40">
-                    <th className="text-center px-3 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap w-12">No</th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-center px-3 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap w-12">No</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.name')} / Username
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       {t('techPortal.phone')}
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Paket
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Area / Router
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Lokasi
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Expired
                     </th>
-                    <th className="text-left px-4 py-3 text-[11px] font-semibold text-muted-foreground/70 whitespace-nowrap">
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground/70 whitespace-nowrap">
                       Status
                     </th>
                   </tr>
@@ -476,7 +476,7 @@ export default function TechnicianCustomersPage() {
                             <span className={`w-1.5 h-8 rounded-full flex-shrink-0 ${cfg.dot}`} />
                             <div className="min-w-0">
                               {nameButton(c, 'block truncate max-w-[160px]')}
-                              <p className="text-[11px] font-mono text-sky-600 dark:text-brand-500 truncate">
+                              <p className="text-xs font-mono text-sky-600 dark:text-brand-500 truncate">
                                 {c.username}
                                 {c.customerId && (
                                   <span className="ml-1.5 text-primary/60 dark:text-primary/50">
@@ -490,7 +490,7 @@ export default function TechnicianCustomersPage() {
 
                         {/* Phone */}
                         <td className="px-4 py-3">
-                          <span className="text-[12px] text-muted-foreground whitespace-nowrap truncate overflow-hidden">
+                          <span className="text-xs text-muted-foreground whitespace-nowrap truncate overflow-hidden">
                             {c.phone}
                           </span>
                         </td>
@@ -499,15 +499,15 @@ export default function TechnicianCustomersPage() {
                         <td className="px-4 py-3">
                           {c.profile ? (
                             <div>
-                              <p className="text-[12px] font-medium text-foreground/80 whitespace-nowrap">
+                              <p className="text-xs font-medium text-foreground/80 whitespace-nowrap">
                                 {c.profile.name}
                               </p>
-                              <p className="text-[11px] text-slate-400 dark:text-muted-foreground/40">
+                              <p className="text-xs text-slate-400 dark:text-muted-foreground/40">
                                 {formatIDR(c.profile.price)}
                               </p>
                             </div>
                           ) : (
-                            <span className="text-[11px] text-slate-300 dark:text-slate-600">-</span>
+                            <span className="text-xs text-slate-300 dark:text-slate-600">-</span>
                           )}
                         </td>
 
@@ -515,19 +515,19 @@ export default function TechnicianCustomersPage() {
                         <td className="px-4 py-3">
                           <div className="flex flex-col gap-0.5">
                             {c.area && (
-                              <div className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
+                              <div className="flex items-center gap-1 text-xs text-muted-foreground/70">
                                 <MapPin className="w-2.5 h-2.5 flex-shrink-0" />
                                 <span className="truncate max-w-[100px]">{c.area.name}</span>
                               </div>
                             )}
                             {c.router && (
-                              <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-muted-foreground/35">
+                              <div className="flex items-center gap-1 text-xs text-slate-400 dark:text-muted-foreground/35">
                                 <Wifi className="w-2.5 h-2.5 flex-shrink-0" />
                                 <span className="truncate max-w-[100px]">{c.router.name}</span>
                               </div>
                             )}
                             {!c.area && !c.router && (
-                              <span className="text-[11px] text-slate-300 dark:text-slate-600">-</span>
+                              <span className="text-xs text-slate-300 dark:text-slate-600">-</span>
                             )}
                           </div>
                         </td>
@@ -536,29 +536,29 @@ export default function TechnicianCustomersPage() {
                         <td className="px-4 py-3 whitespace-nowrap">
                           {c.latitude != null && c.longitude != null ? (
                             <>
-                              <p className="text-[11px] text-muted-foreground tabular-nums">{c.latitude.toFixed(5)}, {c.longitude.toFixed(5)}</p>
-                              <a href={mapsLinks(c.latitude, c.longitude).directions} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline">
+                              <p className="text-xs text-muted-foreground tabular-nums">{c.latitude.toFixed(5)}, {c.longitude.toFixed(5)}</p>
+                              <a href={mapsLinks(c.latitude, c.longitude).directions} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
                                 <Navigation className="w-3 h-3" /> Rute
                               </a>
                             </>
-                          ) : <span className="text-[11px] text-muted-foreground">Belum ada</span>}
+                          ) : <span className="text-xs text-muted-foreground">Belum ada</span>}
                         </td>
 
                         {/* Expiry */}
                         <td className="px-4 py-3 whitespace-nowrap">
                           {c.expiredAt ? (
-                            <div className={`flex items-center gap-1 text-[12px] ${nearExpiry ? 'text-red-500 dark:text-red-400 font-semibold' : 'text-muted-foreground/70'}`}>
+                            <div className={`flex items-center gap-1 text-xs ${nearExpiry ? 'text-red-500 dark:text-red-400 font-semibold' : 'text-muted-foreground/70'}`}>
                               <CalendarDays className="w-3 h-3 flex-shrink-0" />
                               {formatDate(c.expiredAt)}
                             </div>
                           ) : (
-                            <span className="text-[11px] text-slate-300 dark:text-slate-600">-</span>
+                            <span className="text-xs text-slate-300 dark:text-slate-600">-</span>
                           )}
                         </td>
 
                         {/* Status badge */}
                         <td className="px-4 py-3">
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold rounded-full ${cfg.badge}`}>
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md ${cfg.badge}`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot} flex-shrink-0`} />
                             {STATUS_LABEL[c.status] ?? c.status}
                           </span>

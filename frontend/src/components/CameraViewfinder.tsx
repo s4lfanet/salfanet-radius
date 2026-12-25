@@ -146,14 +146,14 @@ export function CameraViewfinder({ onCapture, onClose }: CameraViewfinderProps) 
             <button
               type="button"
               onClick={() => nativeCaptureRef.current?.click()}
-              className="px-4 py-1.5 text-xs rounded-full bg-cyber-cyan/20 border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan/30 transition-colors"
+              className="px-4 py-1.5 text-xs rounded-md bg-cyber-cyan/20 border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan/30 transition-colors"
             >
               Buka Kamera
             </button>
             <button
               type="button"
               onClick={handleClose}
-              className="px-4 py-1.5 text-xs rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
+              className="px-4 py-1.5 text-xs rounded-md bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors"
             >
               Batal
             </button>

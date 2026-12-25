@@ -155,8 +155,7 @@ export default function RadiusConfigPage() {
         <div className="space-y-6 h-[calc(100vh-8rem)] flex flex-col">
             {/* Header */}
             <div className="flex-shrink-0">
-                <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
-                    <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Settings className="h-5 w-5" /></span>
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
                     {t('radius.configTitle')}
                 </h1>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -195,7 +194,7 @@ export default function RadiusConfigPage() {
                                 {expandedGroups[group.id] && (
                                     <div className="ml-2 pl-2 border-l border-border space-y-0.5">
                                         {group.files.length === 0 ? (
-                                            <div className="px-2 py-1 text-[11px] text-muted-foreground italic">
+                                            <div className="px-2 py-1 text-xs text-muted-foreground italic">
                                                 Empty
                                             </div>
                                         ) : (
@@ -220,7 +219,7 @@ export default function RadiusConfigPage() {
                                                     <FileCode className="w-3 h-3 flex-shrink-0" />
                                                     <span className="truncate">{file.name}</span>
                                                     {file.type === 'link' && (
-                                                        <span className="ml-auto text-[11px] px-1 bg-muted rounded text-muted-foreground">link</span>
+                                                        <span className="ml-auto text-xs px-1 bg-muted rounded text-muted-foreground">link</span>
                                                     )}
                                                 </button>
                                             ))
@@ -256,7 +255,7 @@ export default function RadiusConfigPage() {
                             <button
                                 onClick={handleSave}
                                 disabled={!hasChanges || loadingFile || saving || !selectedFile}
-                                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wide rounded-lg transition-colors disabled:opacity-50 ${hasChanges
+                                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors disabled:opacity-50 ${hasChanges
                                         ? 'bg-primary text-primary-foreground hover:bg-primary/90 '
                                         : 'bg-muted text-muted-foreground'
                                     }`}
@@ -279,7 +278,7 @@ export default function RadiusConfigPage() {
                                 <p>{t('radius.selectFileDesc')}</p>
                             </div>
                         ) : loadingFile ? (
-                            <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm z-10">
+                            <div className="absolute inset-0 flex items-center justify-center bg-background/50 z-10">
                                 <Loader2 className="w-8 h-8 animate-spin text-primary" />
                             </div>
                         ) : (
@@ -294,7 +293,7 @@ export default function RadiusConfigPage() {
                     </div>
 
                     {/* Footer Status */}
-                    <div className="px-3 py-1.5 border-t border-border bg-muted/20 flex items-center justify-between text-[11px] text-muted-foreground">
+                    <div className="px-3 py-1.5 border-t border-border bg-muted/20 flex items-center justify-between text-xs text-muted-foreground">
                         <div className="flex items-center gap-2">
                             {hasChanges ? (
                                 <span className="text-amber-500 flex items-center gap-1 font-bold">
