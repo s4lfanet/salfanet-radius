@@ -26,6 +26,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (2)
+
+- Halaman E-Voucher: tombol "Pilih" pada kartu paket menjadi "Beli" dan sedikit lebih besar.
+
+---
+
 ## 26 Des 2026 (1)
 
 - Huruf web di semua portal lebih mudah dibaca: teks terkecil 12px (sebelumnya sampai 8px di HP) dan ukurannya mengikuti satu skala.
