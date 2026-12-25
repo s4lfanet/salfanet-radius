@@ -1143,20 +1143,16 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 26 Des 2026 (2)
+
+- Halaman E-Voucher: tombol "Pilih" pada kartu paket menjadi "Beli" dan sedikit lebih besar.
+
 ### 26 Des 2026 (1)
 
 - Huruf web di semua portal lebih mudah dibaca: teks terkecil 12px (sebelumnya sampai 8px di HP) dan ukurannya mengikuti satu skala.
 - Font aplikasi kini benar-benar terpakai dan disimpan di dalam aplikasi, jadi proses update tidak lagi mengunduh dari Google Fonts.
 - HP dan tablet: kolom isian tidak memicu zoom di iPhone, dan kepala halaman admin di tablet tidak sesak.
 - Sidebar, menu pintas, kartu, dan warna tetap seperti sebelumnya (perombakan sementara pagi ini dibatalkan).
-
-### 25 Des 2026 (2)
-
-- Native ACS, pelanggan: ganti kata sandi WiFi benar-benar terkirim ke modem. Sebelumnya aplikasi menyatakan berhasil padahal hanya nama WiFi yang berubah. Bila modem tidak mendukung, aplikasi kini menyebut gagal beserta sebabnya. Reboot ONT juga menemukan modem yang parameter virtualnya belum ada.
-- Native ACS, teknisi: ganti kata sandi WiFi tidak lagi ditolak pada modem yang menyimpannya di kolom lain (mis. Huawei).
-- Native ACS, admin: Edit WiFi dan Edit WAN tidak lagi selalu ditolak; pengaturan yang tidak dimiliki modem dilewati dan disebutkan. Tambah WAN dan tambah SSID diarahkan ke web Native ACS, karena sebelumnya bisa menyasar WAN nomor 1. Lebih dari 1000 modem kini tampil semua. Pesan galat dari ACS ditampilkan jelas.
-- Halaman WiFi dan ONT pelanggan lebih ringan: hanya data modem pelanggan itu yang diambil dari Native ACS.
-- GenieACS asli: bila kata sandi WiFi gagal dikirim, pelanggan kini diberi tahu.
 
 <!-- AUTO-CHANGELOG:END -->
 
