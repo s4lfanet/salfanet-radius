@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { fetchDevicesForUsername } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 
 // Helper to safely convert any value to string (same as admin API)
@@ -258,17 +259,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const { host, username, password } = credentials;
 
-    // Fetch ALL devices from GenieACS (same as admin API)
-    const response = await fetch(`${host}/devices`, {
-      method: 'GET',
-      headers: {
-        'Authorization': 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64'),
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-    });
+    const response = await fetchDevicesForUsername(credentials, user.username, parameterPaths.pppUsername);
 
     if (!response.ok) {
       throw new Error(`GenieACS API returned ${response.status}`);

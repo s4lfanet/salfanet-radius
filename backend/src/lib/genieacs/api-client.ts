@@ -16,6 +16,7 @@
 import 'server-only';
 import crypto from 'crypto';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
+import { acsErrorMessage } from './acs-tasks';
 import { basicAuthHeader } from './helpers';
 import type {
   GenieDevice,
@@ -32,6 +33,7 @@ interface NbiAuth {
   baseUrl: string;
   username?: string;
   password?: string;
+  native?: boolean;
 }
 
 async function resolveAuth(): Promise<NbiAuth> {
@@ -41,6 +43,7 @@ async function resolveAuth(): Promise<NbiAuth> {
       baseUrl: creds.host.replace(/\/+$/, ''),
       username: creds.username,
       password: creds.password,
+      native: creds.provider === 'native',
     };
   }
   const envUrl =
@@ -80,9 +83,11 @@ const RETRY_DELAY_MS = 1_000; // 1s initial, exponential backoff
  */
 export async function nbiRequest<T = unknown>(path: string, opts: NbiOptions = {}): Promise<T> {
   const auth = await resolveAuth();
-  const qs = opts.query
+  // Native ACS hanya mengirim 1000 perangkat bila limit tidak disebut.
+  const query = auth.native && path === '/devices' ? { limit: 5000, ...opts.query } : opts.query;
+  const qs = query
     ? '?' +
-      Object.entries(opts.query)
+      Object.entries(query)
         .filter(([, v]) => v !== undefined)
         .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
         .join('&')
@@ -124,12 +129,14 @@ export async function nbiRequest<T = unknown>(path: string, opts: NbiOptions = {
       if (!res.ok) {
         const text = await res.text().catch(() => '');
         // Retry on 5xx (server errors) and 429 (rate limit), but not on 4xx client errors
-        if ((res.status >= 500 || res.status === 429) && attempt < MAX_RETRIES) {
+        if (((res.status >= 500 && res.status !== 501) || res.status === 429) && attempt < MAX_RETRIES) {
           const delay = RETRY_DELAY_MS * Math.pow(2, attempt);
           console.warn(`[GenieACS] NBI ${opts.method ?? 'GET'} ${path} -> ${res.status}, retrying in ${delay}ms (attempt ${attempt + 1}/${MAX_RETRIES})`);
           await new Promise(resolve => setTimeout(resolve, delay));
           continue;
         }
+        // Native ACS menjelaskan penolakannya sendiri (mis. fitur yang tidak didukung).
+        if (auth.native) throw new Error(acsErrorMessage(res.status, text));
         throw new Error(`NBI ${opts.method ?? 'GET'} ${path} -> ${res.status} ${text.slice(0, 200)}`);
       }
       if (opts.raw) return res as unknown as T;

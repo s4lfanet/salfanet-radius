@@ -1,8 +1,16 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
+import { fetchDevicesForUsername, setAcsParameters, wifiPasswordGroup, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
 import { rateLimit, RateLimitPresets } from '@/server/middleware/rate-limit';
 import { classifyWlanSlots, extractTr181Wlans, isSlotActive, pickVisibleWlans, tr181AccessPointOf } from '@/lib/genieacs/wlan-band';
+
+const PPP_USERNAME_PATHS = [
+  'VirtualParameters.pppUsername',
+  'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection.1.Username',
+  'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.2.WANPPPConnection.1.Username',
+  'Device.PPP.Interface.1.Username',
+];
 
 // Helper to verify customer token using CustomerSession
 async function verifyCustomerToken(request: NextRequest) {
@@ -95,14 +103,7 @@ export async function GET(request: NextRequest) {
     const t1 = setTimeout(() => ctrl1.abort(), 10000);
     let allDevices: any[];
     try {
-      const response = await fetch(`${host}/devices`, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Basic ${authHeader}`,
-          'Accept': 'application/json',
-        },
-        signal: ctrl1.signal,
-      });
+      const response = await fetchDevicesForUsername(credentials, user.username, PPP_USERNAME_PATHS, ctrl1.signal);
 
       if (!response.ok) {
         clearTimeout(t1);
@@ -118,12 +119,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Find device by PPPoE username using multiple paths (same as admin API)
-    const pppUsernamePaths = [
-      'VirtualParameters.pppUsername',
-      'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection.1.Username',
-      'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.2.WANPPPConnection.1.Username',
-      'Device.PPP.Interface.1.Username'
-    ];
+    const pppUsernamePaths = PPP_USERNAME_PATHS;
 
     const getParamValue = (dev: any, paths: string[]): string => {
       for (const path of paths) {
@@ -186,7 +182,7 @@ export async function GET(request: NextRequest) {
     });
 
   } catch (error: any) {
-    if (error.name === 'AbortError') {
+    if (error.name === 'AbortError' || error.name === 'TimeoutError') {
       console.warn('[Customer WiFi GET] GenieACS tidak merespons setelah 5 detik');
       return NextResponse.json({
         success: false,
@@ -557,6 +553,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Nomor WiFi masuk ke jalur TR-069, jadi hanya bilangan bulat kecil.
+    const slot = Number(wlanIndex);
+    if (!Number.isInteger(slot) || slot < 1 || slot > 32) {
+      return NextResponse.json(
+        { success: false, error: 'Nomor WiFi tidak valid' },
+        { status: 400 }
+      );
+    }
+
     if (ssid.length < 1 || ssid.length > 32) {
       return NextResponse.json(
         { success: false, error: 'SSID harus 1-32 karakter' },
@@ -647,12 +652,7 @@ export async function POST(request: NextRequest) {
       return '';
     };
 
-    const pppUsernamePaths = [
-      'VirtualParameters.pppUsername',
-      'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection.1.Username',
-      'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.2.WANPPPConnection.1.Username',
-      'Device.PPP.Interface.1.Username'
-    ];
+    const pppUsernamePaths = PPP_USERNAME_PATHS;
 
     const devicePppUsername = getParamValue(device, pppUsernamePaths);
 
@@ -668,84 +668,45 @@ export async function POST(request: NextRequest) {
     const basePath = isTr181 ? `Device.WiFi.SSID.${wlanIndex}` : `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
     const accessPoint = isTr181 ? tr181AccessPointOf(device, Number(wlanIndex)) : null;
 
-    // Like gembok-bill: Send SEPARATE tasks for SSID and password
-    const _tasks = [];
-
-    // Task 1: Update SSID (always)
-    const ssidTask = {
-      name: 'setParameterValues',
-      parameterValues: [
-        [`${basePath}.SSID`, ssid, 'xsd:string']
-      ]
+    const ssidGroup: AcsParamGroup = {
+      label: 'Nama WiFi',
+      required: true,
+      params: [[`${basePath}.SSID`, ssid, 'xsd:string']],
     };
+    const wifiKey = String(password ?? '').trim();
+    const passwordGroup: AcsParamGroup | null = !wifiKey
+      ? null
+      : isTr181
+        ? {
+            label: 'Kata sandi WiFi',
+            required: true,
+            params: [[`Device.WiFi.AccessPoint.${accessPoint ?? wlanIndex}.Security.KeyPassphrase`, wifiKey, 'xsd:string']],
+          }
+        : wifiPasswordGroup(basePath, wifiKey);
 
-    const ssidUrl = `${host}/devices/${encodeURIComponent(deviceId)}/tasks?timeout=3000&connection_request`;
-    
-    console.log('[Customer WiFi] Sending SSID task...');
-    const ctrl3 = new AbortController();
-    const t3 = setTimeout(() => ctrl3.abort(), 8000);
-    let ssidResponse: Response;
-    try {
-      ssidResponse = await fetch(ssidUrl, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Basic ${authHeader}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(ssidTask),
-        signal: ctrl3.signal,
-      });
-    } finally {
-      clearTimeout(t3);
-    }
+    // GenieACS: SSID dan kata sandi dikirim terpisah agar modem yang menolak satu tidak membatalkan yang lain.
+    // Native ACS memeriksa lebih dulu, jadi satu perintah: semua diterapkan atau tidak sama sekali.
+    const batches: AcsParamGroup[][] =
+      credentials.provider === 'native'
+        ? [passwordGroup ? [ssidGroup, passwordGroup] : [ssidGroup]]
+        : passwordGroup
+          ? [[ssidGroup], [passwordGroup]]
+          : [[ssidGroup]];
 
-    if (!ssidResponse.ok) {
-      const errorText = await ssidResponse.text();
-      console.error('[Customer WiFi] SSID task error:', ssidResponse.status, errorText);
-      throw new Error('Failed to update SSID');
-    }
-
-    console.log('[Customer WiFi] SSID task created ✅');
-
-    // Task 2: Update password if provided (dual path like gembok-bill)
-    if (password && password.trim()) {
-      const passwordTask = {
-        name: 'setParameterValues',
-        parameterValues: isTr181
-          ? [[`Device.WiFi.AccessPoint.${accessPoint ?? wlanIndex}.Security.KeyPassphrase`, password, 'xsd:string']]
-          : [
-              [`${basePath}.KeyPassphrase`, password, 'xsd:string'],
-              [`${basePath}.PreSharedKey.1.KeyPassphrase`, password, 'xsd:string'],
-            ],
-      };
-
-      const passwordUrl = `${host}/devices/${encodeURIComponent(deviceId)}/tasks?timeout=3000&connection_request`;
-      
-      console.log('[Customer WiFi] Sending password task...');
-      const ctrl4 = new AbortController();
-      const t4 = setTimeout(() => ctrl4.abort(), 8000);
-      let passwordResponse: Response;
-      try {
-        passwordResponse = await fetch(passwordUrl, {
-          method: 'POST',
-          headers: {
-            'Authorization': `Basic ${authHeader}`,
-            'Content-Type': 'application/json',
+    for (const [i, batch] of batches.entries()) {
+      const result = await setAcsParameters(credentials, deviceId, batch, { waitMs: 3000, timeoutMs: 8000 });
+      if (!result.ok) {
+        console.error('[Customer WiFi] Task rejected:', result.status, result.error);
+        // Aplikasi pelanggan hanya mengenali kegagalan dari status HTTP.
+        return NextResponse.json(
+          {
+            success: false,
+            error: i > 0
+              ? `Nama WiFi sudah dikirim, tetapi kata sandi gagal diubah: ${result.error}`
+              : result.error || 'Gagal mengubah WiFi',
           },
-          body: JSON.stringify(passwordTask),
-          signal: ctrl4.signal,
-        });
-      } finally {
-        clearTimeout(t4);
-      }
-
-      if (!passwordResponse.ok) {
-        const errorText = await passwordResponse.text();
-        console.error('[Customer WiFi] Password task error:', passwordResponse.status, errorText);
-        // Don't throw - SSID already updated
-        console.warn('[Customer WiFi] Password update failed but SSID was updated');
-      } else {
-        console.log('[Customer WiFi] Password task created ✅');
+          { status: 422 }
+        );
       }
     }
 
@@ -797,7 +758,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error: any) {
-    if (error.name === 'AbortError') {
+    if (error.name === 'AbortError' || error.name === 'TimeoutError') {
       console.warn('[Customer WiFi POST] GenieACS tidak merespons setelah timeout');
       return NextResponse.json(
         { success: false, error: 'GenieACS tidak merespons. Perangkat mungkin sedang offline, coba lagi nanti.' },

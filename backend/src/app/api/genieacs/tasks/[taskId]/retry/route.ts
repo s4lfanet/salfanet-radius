@@ -31,6 +31,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       );
     }
 
+    if (credentials.provider === 'native') {
+      return NextResponse.json(
+        { success: false, error: 'Native ACS tidak bisa mengulang tugas dari sini. Kirim ulang perintahnya, atau ulangi dari web Native ACS.' },
+        { status: 501 }
+      );
+    }
+
     const authHeader = Buffer.from(`${username}:${password}`).toString('base64');
 
     // Retry task by sending POST to tasks/{taskId}/retry

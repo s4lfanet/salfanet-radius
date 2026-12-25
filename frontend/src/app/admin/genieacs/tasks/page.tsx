@@ -80,8 +80,8 @@ export default function GenieACSTasksPage() {
       });
       addToast({ type: 'success', title: t('common.success'), description: t('genieacs.taskWillBeRetried'), duration: 2000 });
       invalidateTasks();
-    } catch (_error) {
-      addToast({ type: 'error', title: t('common.error'), description: t('genieacs.failedRetryTask') });
+    } catch (error) {
+      addToast({ type: 'error', title: t('common.error'), description: error instanceof Error && error.message ? error.message : t('genieacs.failedRetryTask') });
     }
   };
 

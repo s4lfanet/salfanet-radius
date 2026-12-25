@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { acsErrorMessage } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '../../../route';
 import { requirePermission } from '@/server/middleware/api-auth';
 
@@ -96,7 +97,7 @@ export async function POST(
         const errorText = await altResponse.text();
         console.error('GenieACS refresh error:', errorText);
         return NextResponse.json(
-          { success: false, error: `Failed to send refresh task: ${altResponse.status}` },
+          { success: false, error: acsErrorMessage(altResponse.status, errorText) },
           { status: 200 }
         );
       }

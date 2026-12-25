@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { acsErrorMessage } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '../../route';
 import { invalidateDeviceCache } from '../route';
 import { requirePermission } from '@/server/middleware/api-auth';
@@ -58,7 +59,7 @@ export async function DELETE(
       const errorText = await response.text();
       console.error('GenieACS delete error:', errorText);
       return NextResponse.json(
-        { success: false, error: `Failed to delete device: ${response.status}` },
+        { success: false, error: acsErrorMessage(response.status, errorText) },
         { status: 200 }
       );
     }
