@@ -1,5 +1,6 @@
 import 'server-only'
 import { prisma } from '@/server/db/client'
+import { devicesListUrl } from '@/lib/genieacs/acs-tasks'
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -329,8 +330,8 @@ async function handleCekRedaman(query: string): Promise<string> {
       return '⚠️ GenieACS belum dikonfigurasi. Hubungi admin.'
     }
 
-    const { host, username, password } = credentials
-    const res = await fetch(`${host}/devices`, {
+    const { username, password } = credentials
+    const res = await fetch(devicesListUrl(credentials), {
       method: 'GET',
       headers: {
         'Authorization': 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64'),

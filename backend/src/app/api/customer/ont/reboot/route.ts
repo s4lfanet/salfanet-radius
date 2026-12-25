@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
+import { acsErrorMessage } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 
 // Helper to verify customer token
@@ -50,13 +51,20 @@ export async function POST(request: NextRequest) {
 
     // Find device by PPPoE username (try multiple virtual parameter fields)
     let deviceId: string | null = null;
-    const vpFields = ['pppoeUsername', 'pppoeUsername2', 'pppUsername'];
+    const usernamePaths = [
+      'VirtualParameters.pppoeUsername',
+      'VirtualParameters.pppoeUsername2',
+      'VirtualParameters.pppUsername',
+      'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection.1.Username',
+      'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.2.WANPPPConnection.1.Username',
+      'Device.PPP.Interface.1.Username',
+    ];
 
-    for (const vpField of vpFields) {
+    for (const path of usernamePaths) {
       if (deviceId) break;
 
       const query = JSON.stringify({
-        [`VirtualParameters.${vpField}._value`]: user.username,
+        [`${path}._value`]: user.username,
       });
       const devicesUrl = `${host}/devices?query=${encodeURIComponent(query)}&projection=${encodeURIComponent('_id')}`;
 
@@ -92,7 +100,7 @@ export async function POST(request: NextRequest) {
 
     if (!taskResponse.ok) {
       return NextResponse.json(
-        { success: false, error: `GenieACS returned ${taskResponse.status}` },
+        { success: false, error: acsErrorMessage(taskResponse.status, await taskResponse.text()) },
         { status: 502 }
       );
     }

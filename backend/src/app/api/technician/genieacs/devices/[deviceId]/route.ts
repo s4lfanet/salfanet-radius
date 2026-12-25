@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { prisma } from '@/server/db/client';
+import { acsErrorMessage, setAcsParameters, wifiPasswordGroup, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
 import { logActivity } from '@/server/services/activity-log.service';
@@ -346,7 +347,7 @@ export async function POST(
       if (response.status === 504) {
         return NextResponse.json({ success: false, error: 'Device offline atau tidak merespons' }, { status: 200 });
       }
-      return NextResponse.json({ success: false, error: `GenieACS returned ${response.status}` }, { status: 200 });
+      return NextResponse.json({ success: false, error: acsErrorMessage(response.status, await response.text()) }, { status: 200 });
     } catch (error: any) {
       if (error.name === 'AbortError') {
         return NextResponse.json({ success: false, error: 'Connection timeout' }, { status: 200 });
@@ -357,7 +358,6 @@ export async function POST(
 
   if (action === 'setWifi') {
     const { wifiIndex, ssid, wifiPassword } = body;
-    const paramValues: [string, string, string][] = [];
     // wifiIndex goes into the TR-069 path, so only a small whole number.
     const idx = Number(wifiIndex ?? 1);
     if (!Number.isInteger(idx) || idx < 1 || idx > 8) {
@@ -370,34 +370,28 @@ export async function POST(
       return NextResponse.json({ error: 'Password WiFi harus 8 sampai 63 karakter' }, { status: 400 });
     }
     const base = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${idx}`;
-    if (ssid) paramValues.push([`${base}.SSID`, ssid, 'xsd:string']);
-    if (wifiPassword) paramValues.push([`${base}.KeyPassphrase`, wifiPassword, 'xsd:string']);
-    if (paramValues.length === 0) {
+    const groups: AcsParamGroup[] = [];
+    if (ssid) groups.push({ label: 'Nama WiFi', required: true, params: [[`${base}.SSID`, ssid, 'xsd:string']] });
+    if (wifiPassword) {
+      const group = wifiPasswordGroup(base, wifiPassword);
+      // GenieACS: satu jalur seperti semula; alias lain bisa ditolak modem.
+      groups.push(credentials.provider === 'native' ? group : { ...group, params: [group.params[0]], fallback: undefined });
+    }
+    if (groups.length === 0) {
       return NextResponse.json({ error: 'No parameters to set' }, { status: 400 });
     }
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-      const response = await fetch(
-        `${host}/devices/${encodeURIComponent(deviceId)}/tasks?timeout=10000&connection_request`,
-        {
-          method: 'POST',
-          headers: { Authorization: authHeader, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: 'setParameterValues', parameterValues: paramValues }),
-          signal: controller.signal,
-        },
-      );
-      clearTimeout(timeoutId);
-      if (response.ok || response.status === 202) {
+      const result = await setAcsParameters(credentials, deviceId, groups, { waitMs: 10000, timeoutMs: 15000 });
+      if (result.ok) {
         await record(`Ubah WiFi ${idx} ONT ${deviceId}${ssid ? ` (SSID: ${ssid})` : ''}${wifiPassword ? ', password diganti' : ''}`);
         return NextResponse.json({ success: true, message: 'WiFi settings updated successfully' });
       }
-      if (response.status === 504) {
+      if (result.status === 504) {
         return NextResponse.json({ success: false, error: 'Device offline atau tidak merespons' }, { status: 200 });
       }
-      return NextResponse.json({ success: false, error: `GenieACS returned ${response.status}` }, { status: 200 });
+      return NextResponse.json({ success: false, error: result.error }, { status: 200 });
     } catch (error: any) {
-      if (error.name === 'AbortError') {
+      if (error.name === 'AbortError' || error.name === 'TimeoutError') {
         return NextResponse.json({ success: false, error: 'Connection timeout' }, { status: 200 });
       }
       return NextResponse.json({ success: false, error: error.message || 'WiFi update failed' }, { status: 500 });

@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { acsErrorMessage } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '../route';
 
 // Helper: fetch with AbortController timeout
@@ -75,7 +76,7 @@ export async function POST(request: NextRequest) {
         );
       }
       const text = await response.text();
-      throw new Error(`GenieACS tasks API returned ${response.status}: ${text}`);
+      throw new Error(acsErrorMessage(response.status, text));
     }
 
     const data = await response.json();
