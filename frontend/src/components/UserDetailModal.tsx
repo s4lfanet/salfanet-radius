@@ -304,7 +304,7 @@ export default function UserDetailModal({
   const connLabel = user.connectionType === 'STATIC_IP' ? 'Static IP' : user.connectionType === 'HOTSPOT' ? 'Hotspot' : 'PPPoE';
 
   return createPortal(
-    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
+    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm modal-overlay p-0 sm:p-4 animate-in fade-in-0 duration-200" style={{ zIndex: 9999 }} onClick={onClose}>
       <div
         className="bg-card rounded-t-2xl sm:rounded-2xl shadow-lg w-full max-w-4xl h-[94vh] sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col border border-border animate-in fade-in-0 slide-in-from-bottom-6 sm:zoom-in-95 duration-250"
         onClick={(e) => e.stopPropagation()}
@@ -318,7 +318,7 @@ export default function UserDetailModal({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-base sm:text-lg font-semibold text-foreground truncate leading-tight">{user.name}</h2>
-                <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium border ${st.cls}`}>
+                <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border ${st.cls}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
                   {st.label}
                 </span>
@@ -844,12 +844,12 @@ export default function UserDetailModal({
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             {session.isOnline ? (
-                              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full shrink-0">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                 {t('userModal.online')}
                               </span>
                             ) : (
-                              <span className="text-xs font-medium text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded-md shrink-0">
+                              <span className="text-xs font-medium text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded-full shrink-0">
                                 {t('userModal.offline')}
                               </span>
                             )}
@@ -907,7 +907,7 @@ export default function UserDetailModal({
                           </p>
                         </div>
                       </div>
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-md border shrink-0 ${log.success
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full border shrink-0 ${log.success
                         ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                         : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'}`}>
                         {log.success ? t('userModal.success') : t('userModal.rejected')}
@@ -955,7 +955,7 @@ export default function UserDetailModal({
                           <p className="text-sm sm:text-base font-semibold text-foreground tabular-nums">
                             {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(invoice.amount)}
                           </p>
-                          <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded-md border mt-1.5 ${is.cls}`}>{is.label}</span>
+                          <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded-full border mt-1.5 ${is.cls}`}>{is.label}</span>
                         </div>
                       </div>
                     );
@@ -998,7 +998,7 @@ export default function UserDetailModal({
                       loading="lazy"
                     />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-lg">
-                      <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-md">
+                      <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-full">
                         <ZoomIn className="w-3.5 h-3.5" /> Perbesar
                       </div>
                     </div>
@@ -1016,7 +1016,7 @@ export default function UserDetailModal({
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-foreground flex items-center gap-1.5"><Wrench className="w-4 h-4 text-brand-500 shrink-0" />Foto Instalasi</p>
                   {formData.installationPhotos.length > 0 && (
-                    <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-md">
+                    <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
                       {formData.installationPhotos.length} foto
                     </span>
                   )}
@@ -1038,7 +1038,7 @@ export default function UserDetailModal({
                           loading="lazy"
                         />
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-lg">
-                          <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-md">
+                          <div className="flex items-center gap-1.5 text-white text-xs bg-black/60 px-3 py-1.5 rounded-full">
                             <ZoomIn className="w-3.5 h-3.5" /> Perbesar
                           </div>
                         </div>
@@ -1065,7 +1065,7 @@ export default function UserDetailModal({
           {/* Lightbox */}
           {lightboxUrl && (
             <div
-              className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4"
+              className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4"
               onClick={() => setLightboxUrl(null)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1104,7 +1104,7 @@ export default function UserDetailModal({
               <button
                 type="submit"
                 form="user-detail-form"
-                className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-500 text-white hover:bg-[var(--primary-hover)] active:bg-brand-700 transition-colors"
+                className="px-4 py-2 text-sm font-medium rounded-lg bg-brand-500 text-white hover:brightness-110 active:bg-brand-700 transition-colors"
               >
                 {t('common.saveChanges')}
               </button>

@@ -130,7 +130,7 @@ export default function AdminSuspendRequestsPage() {
         <div className="flex items-center gap-3">
           <PauseCircle className="w-7 h-7 text-primary" />
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('suspendRequests.title')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('suspendRequests.title')}</h1>
             <p className="text-sm text-gray-500">{t('suspendRequests.subtitle')}</p>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function AdminSuspendRequestsPage() {
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={`px-3 py-1.5 text-sm rounded-md border transition-colors ${
+            className={`px-3 py-1.5 text-sm rounded-full border transition-colors ${
               filter === s
                 ? 'bg-primary text-primary-foreground border-primary'
                 : 'border-border text-muted-foreground hover:bg-muted'

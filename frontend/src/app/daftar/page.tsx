@@ -203,7 +203,7 @@ function DaftarPageInner() {
             {/* Personal Info Section */}
             <div className="space-y-4">
               <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-border"></span>
+                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Informasi Pribadi
               </p>
 
@@ -377,7 +377,7 @@ function DaftarPageInner() {
             {/* Package Selection Section */}
             <div className="space-y-4">
               <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-border"></span>
+                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Pilih Paket
               </p>
 
@@ -424,7 +424,7 @@ function DaftarPageInner() {
             {/* ID Card Section */}
             <div className="space-y-4">
               <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-border"></span>
+                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Dokumen Identitas (Wajib)
               </p>
 
@@ -441,7 +441,7 @@ function DaftarPageInner() {
                   onChange={(e) => setFormData({ ...formData, idCardNumber: e.target.value.replace(/\D/g, '').slice(0, 16) })}
                   maxLength={16}
                   required
-                  className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono"
+                  className="w-full px-3 py-2.5 text-sm bg-card border border-border rounded-xl text-white placeholder-muted-foreground/40 focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 focus: transition outline-none font-mono tracking-widest"
                 />
               </div>
 

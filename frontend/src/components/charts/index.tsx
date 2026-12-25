@@ -97,7 +97,7 @@ export function TopRevenueSources({ data, loading, height = 200 }: TopRevenueSou
   if (loading) return <ChartLoading height={height} />;
   if (!data || data.length === 0) return <ChartEmpty height={height} />;
 
-  const PIE_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--color-gray-400)'];
+  const PIE_COLORS = ['#0d9488', '#6366f1', '#f59e0b', '#ef4444', '#22c55e', '#8b5cf6'];
   const maxValue = Math.max(...data.map(d => Number(d.amount) || 0));
 
   return (
@@ -141,7 +141,7 @@ export function ChartCard({ title, subtitle, children, action }: ChartCardProps)
     <div className="ao-card p-4 sm:p-5 min-w-0">
       <div className="flex items-start justify-between gap-3 mb-3 min-w-0">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-card-foreground">{title}</h3>
+          <h3 className="text-[15px] font-semibold text-card-foreground">{title}</h3>
           {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
         </div>
         {action}

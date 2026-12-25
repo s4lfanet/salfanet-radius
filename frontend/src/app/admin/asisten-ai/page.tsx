@@ -94,8 +94,9 @@ export default function AiAssistantPage() {
   return (
     <div className="mx-auto flex h-[calc(100vh-8rem)] max-w-3xl flex-col">
       <div className="mb-3 flex items-center gap-3">
+        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bot className="h-5 w-5" /></span>
         <div className="flex-1">
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">Asisten AI & Suara</h1>
+          <h1 className="text-[1.375rem] font-bold tracking-tight text-foreground sm:text-2xl">Asisten AI & Suara</h1>
           <p className="text-xs text-muted-foreground">Tanya apa saja tentang data Salfanet Radius, ketik atau bicara</p>
         </div>
         {msgs.length > 0 && <button onClick={() => setMsgs([])} aria-label="Hapus percakapan" className="rounded-lg p-2 hover:bg-muted"><Trash2 className="h-4 w-4" /></button>}

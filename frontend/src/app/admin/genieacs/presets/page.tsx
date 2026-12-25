@@ -131,7 +131,7 @@ export default function GenieACSPresetsPage() {
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">GenieACS Presets</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">GenieACS Presets</h1>
           <p className="text-sm text-slate-500">Kelola preset provisioning di NBI server · {items.length} preset</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -149,7 +149,7 @@ export default function GenieACSPresetsPage() {
             Restore
           </button>
           <button onClick={() => startEdit(null)}
-            className="px-3 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl flex items-center gap-2">
+            className="px-3 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl flex items-center gap-2">
             <Plus className="w-4 h-4" /> New Preset
           </button>
         </div>
@@ -196,7 +196,7 @@ export default function GenieACSPresetsPage() {
 
       {editing && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className="bg-card rounded-2xl shadow-lg w-full max-w-2xl max-h-[90vh] flex flex-col border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg w-full max-w-2xl max-h-[90vh] flex flex-col border border-border">
             <div className="p-4 border-b dark:border-slate-700 flex items-center justify-between">
               <h2 className="font-semibold">{items.find(x => x._id === editing._id) ? `Edit: ${editing._id}` : 'Preset Baru'}</h2>
               <button onClick={() => setEditing(null)} className="text-slate-500 hover:text-slate-700">✕</button>
@@ -211,7 +211,7 @@ export default function GenieACSPresetsPage() {
               <button onClick={() => setEditing(null)}
                 className="px-3 py-2 text-sm border rounded-md hover:bg-accent">Cancel</button>
               <button onClick={save} disabled={saving}
-                className="px-3 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl flex items-center gap-2 disabled:opacity-60">
+                className="px-3 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl flex items-center gap-2 disabled:opacity-60">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 Save
               </button>

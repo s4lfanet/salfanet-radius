@@ -318,7 +318,7 @@ export default function AdminTicketsPage() {
       />
 
       {summary.length > 0 && (
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-[var(--ao-shadow-sm)] sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-border bg-border shadow-[var(--ao-shadow-sm)] sm:grid-cols-3 lg:grid-cols-6">
           {summary.map((s) => {
             const body = (
               <>
@@ -473,8 +473,8 @@ export default function AdminTicketsPage() {
 
       {/* Dispatch Modal */}
       {showDispatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
-          <div className="bg-card border border-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => !dispatchLoading && setShowDispatch(false)}>
+          <div className="bg-card border border-border rounded-[20px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div>
@@ -526,7 +526,7 @@ export default function AdminTicketsPage() {
                               <span className="font-medium text-foreground truncate">{c.name || c.username}</span>
                               <span className="text-muted-foreground">{c.phone} {c.username && c._source === 'pppoe' ? `· @${c.username}` : ''}</span>
                             </div>
-                            <span className={`shrink-0 text-xs font-bold px-1.5 py-0.5 rounded-md ${
+                            <span className={`shrink-0 text-xs font-bold px-1.5 py-0.5 rounded-full ${
                               c._source === 'billing' ? 'bg-amber-500/20 text-amber-400' : 'bg-brand-500/15 text-brand-500'
                             }`}>{c._source === 'billing' ? 'Pelanggan' : 'PPPoE'}</span>
                           </button>

@@ -596,7 +596,7 @@ export default function HotspotVoucherPage() {
     <div className="bg-background relative">
       {/* ─── Delete Progress Overlay ─── */}
       {deleteOverlay.open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
           <div className="bg-card border border-red-500/60 rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 shadow-md ">
             <div className="flex justify-center mb-5">
               {deleteOverlay.phase === 'done' ? (
@@ -643,7 +643,7 @@ export default function HotspotVoucherPage() {
       )}
       {/* ─── Generate Progress Overlay ─── */}
       {genOverlay.open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
           <div className="bg-card border border-border rounded-2xl p-4 sm:p-8 max-w-sm w-full mx-4 ">
             {/* Icon */}
             <div className="flex justify-center mb-5">
@@ -717,7 +717,7 @@ export default function HotspotVoucherPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.title')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.title')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('hotspot.generateVoucher')}</p>
         </div>
         <div className="flex gap-1.5 flex-wrap">

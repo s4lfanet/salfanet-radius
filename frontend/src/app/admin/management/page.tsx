@@ -303,7 +303,7 @@ export default function ManagementPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('management.title')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('management.title')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('management.subtitle')}</p>
           </div>
           {currentUserIsSuperAdmin && (
@@ -318,7 +318,7 @@ export default function ManagementPage() {
           {hasPermission(PERMISSIONS.USERS_CREATE) && (
             <button
               onClick={openCreateModal}
-              className="h-8 px-3 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto"
+              className="h-8 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto"
             >
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

@@ -471,7 +471,7 @@ export default function PPPoEProfilesPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.profilesTitle')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.profilesTitle')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('pppoe.profilesSubtitle')}</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -484,7 +484,7 @@ export default function PPPoEProfilesPage() {
             <button onClick={handleExport} disabled={profiles.length === 0} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-border rounded hover:bg-muted text-muted-foreground transition-colors disabled:opacity-40">
               <Download className="h-3 w-3" />Export
             </button>
-            <button onClick={() => { resetForm(); setEditingProfile(null); setIsDialogOpen(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded transition-colors">
+            <button onClick={() => { resetForm(); setEditingProfile(null); setIsDialogOpen(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded transition-colors">
               <Plus className="h-3 w-3" />{t('pppoe.addProfile')}
             </button>
           </div>
@@ -634,19 +634,19 @@ export default function PPPoEProfilesPage() {
                       </td>
                       <td className="px-3 py-2.5 text-center">
                         {profile.isActive ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Aktif</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Aktif</span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-1" />Nonaktif</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-1" />Nonaktif</span>
                         )}
                         {profile.hiddenFromPublic && (
-                          <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Tersembunyi</span>
+                          <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Tersembunyi</span>
                         )}
                       </td>
                       <td className="px-3 py-2.5 text-center">
                         {profile.syncedToRadius ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Sync</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-1" />Sync</span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20"><XCircle className="h-2.5 w-2.5 mr-1" />Pending</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20"><XCircle className="h-2.5 w-2.5 mr-1" />Pending</span>
                         )}
                       </td>
                       <td className="px-3 py-2.5 text-right">
@@ -775,7 +775,7 @@ export default function PPPoEProfilesPage() {
                 <select
                   value={formData.radiusPoolName}
                   onChange={(e) => setFormData({ ...formData, radiusPoolName: e.target.value })}
-                  className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                 >
                   <option value="">Auto - dari speed tier ({formData.downloadSpeed}Mbps-Pool)</option>
                   {radiusPools.map(p => (
@@ -1026,8 +1026,8 @@ export default function PPPoEProfilesPage() {
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold bg-primary/10 text-primary border border-border">{detailProfile.groupName}</span>
                       <span className="text-xs text-muted-foreground">{detailProfile.validityValue} {detailProfile.validityUnit === 'MONTHS' ? 'MONTHS' : 'DAYS'}</span>
                       {detailProfile.isActive
-                        ? <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />Aktif</span>
-                        : <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-0.5" />Nonaktif</span>
+                        ? <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"><CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />Aktif</span>
+                        : <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border"><XCircle className="h-2.5 w-2.5 mr-0.5" />Nonaktif</span>
                       }
                     </div>
                   </div>
@@ -1223,7 +1223,7 @@ export default function PPPoEProfilesPage() {
                       setSyncPoolRanges(`${selected.start_ip}-${selected.end_ip}`);
                     }
                   }}
-                  className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                  className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                 >
                   <option value="">-- Pilih pool (opsional, atau isi manual di bawah) --</option>
                   {radiusPools.map(p => (

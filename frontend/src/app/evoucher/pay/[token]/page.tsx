@@ -108,7 +108,7 @@ export default function EVoucherPaymentPage() {
             {order.vouchers.map((voucher, idx) => (
               <div key={idx} className="bg-teal-50 dark:bg-teal-900/20 rounded-lg p-3 text-center">
                 <p className="text-xs text-gray-500 mb-1">Kode Voucher #{idx + 1}</p>
-                <p className="text-xl font-bold font-mono text-teal-600 dark:text-teal-400">{voucher.code}</p>
+                <p className="text-xl font-bold font-mono text-teal-600 dark:text-teal-400 tracking-wider">{voucher.code}</p>
               </div>
             ))}
           </div>

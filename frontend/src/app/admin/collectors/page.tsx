@@ -152,7 +152,8 @@ export default function AdminCollectorsPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"> Kelola Kolektor
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Users className="h-5 w-5" /></span> Kelola Kolektor
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Akun kolektor (penagih lapangan) beserta area dan router/NAS yang ditugaskan
@@ -162,7 +163,7 @@ export default function AdminCollectorsPage() {
           <button onClick={invalidate} className="h-8 px-3 bg-muted hover:bg-muted/70 text-foreground text-xs font-medium rounded-md transition-colors flex items-center gap-1.5" aria-label="Muat ulang">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
-          <button onClick={openCreate} className="h-8 px-3 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5">
+          <button onClick={openCreate} className="h-8 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5" /> Tambah Kolektor
           </button>
         </div>
@@ -226,7 +227,7 @@ export default function AdminCollectorsPage() {
                   <td className="px-4 py-3">
                     <button
                       onClick={() => toggleActive(c)}
-                      className={`inline-flex px-2 py-0.5 rounded-md text-xs font-bold transition ${c.isActive ? 'bg-green-500/10 text-green-600 dark:text-green-400 hover:bg-green-500/20' : 'bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20'}`}
+                      className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold transition ${c.isActive ? 'bg-green-500/10 text-green-600 dark:text-green-400 hover:bg-green-500/20' : 'bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20'}`}
                     >
                       {c.isActive ? 'Aktif' : 'Nonaktif'}
                     </button>
@@ -340,7 +341,7 @@ export default function AdminCollectorsPage() {
               <button onClick={() => setShowCreate(false)} className="flex-1 px-3 py-2 bg-muted text-muted-foreground text-sm font-bold rounded-lg transition">
                 Batal
               </button>
-              <button disabled={saving} onClick={submit} className="flex-1 px-3 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-bold rounded-xl transition">
+              <button disabled={saving} onClick={submit} className="flex-1 px-3 py-2 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition">
                 {saving ? 'Menyimpan...' : editing ? 'Simpan' : 'Tambah'}
               </button>
             </div>

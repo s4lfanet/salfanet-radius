@@ -212,7 +212,7 @@ export default function CustomerReferralPage() {
             {referral?.code ? (
               <>
                 <div className="flex items-center justify-center gap-3">
-                  <span className="text-3xl font-bold text-cyan-600 dark:text-cyan-400 font-mono">
+                  <span className="text-3xl font-bold tracking-widest text-cyan-600 dark:text-cyan-400 font-mono">
                     {referral.code}
                   </span>
                   <button

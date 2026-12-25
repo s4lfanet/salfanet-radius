@@ -305,7 +305,7 @@ export default function SessionsPage() {
   return (
     <>
     {showDateRangeModal && createPortal(
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setShowDateRangeModal(false)}>
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowDateRangeModal(false)}>
         <div className="bg-card border border-border rounded-lg w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-4 border-b border-border">
             <h2 className="text-base font-bold text-foreground">{t('sessions.exportHistory')}</h2>
@@ -334,7 +334,8 @@ export default function SessionsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Activity className="h-5 w-5" /></span>
             {t('sessions.title')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('sessions.subtitle')}</p>
@@ -356,7 +357,7 @@ export default function SessionsPage() {
           </button>
           <button
             onClick={handleExportHistoryExcel}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)]"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
           >
             <Download className="w-3.5 h-3.5" />
             {t('sessions.history')}

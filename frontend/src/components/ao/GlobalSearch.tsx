@@ -114,7 +114,7 @@ export const GlobalSearch = React.forwardRef<HTMLInputElement, { menu: MenuEntry
           aria-controls={listId}
           aria-autocomplete="list"
           placeholder="Cari pelanggan, tagihan, tiket, atau menu…"
-          className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-14 text-sm text-foreground shadow-[var(--ao-shadow-sm)] outline-none transition-[border-color,box-shadow] hover:border-primary/40 focus:border-primary focus:ring-4 focus:ring-primary/15"
+          className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-20 placeholder:text-ellipsis text-sm text-foreground shadow-[var(--ao-shadow-sm)] outline-none transition-[border-color,box-shadow] hover:border-primary/40 focus:border-primary focus:ring-4 focus:ring-primary/15"
         />
         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
           {loading ? <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" /> : <kbd className="hidden rounded-md border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground md:inline-block">Ctrl K</kbd>}

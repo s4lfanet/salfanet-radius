@@ -1544,7 +1544,7 @@ export default function PppoeUsersPage() {
       <div className="space-y-6" aria-busy="true">
         <div className="space-y-2"><Skeleton className="h-7 w-52" /><Skeleton className="h-4 w-40" /></div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
-          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-2xl" />)}
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
         </div>
         <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
@@ -1575,8 +1575,10 @@ export default function PppoeUsersPage() {
           }
         />
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-            <StatCard className="col-span-2 md:col-span-1" title={t('pppoe.activeCustomers')} value={summary?.active ?? 0} icon={<UserCheck />} tone="emerald" footer={`${t('pppoe.totalCustomers')}: ${summary?.total ?? totalCount}`} />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5 sm:gap-4">
+          <div className="col-span-2 lg:col-span-1">
+            <StatCard title={t('pppoe.activeCustomers')} value={summary?.active ?? 0} icon={<UserCheck />} tone="emerald" footer={`${t('pppoe.totalCustomers')}: ${summary?.total ?? totalCount}`} />
+          </div>
           <StatCard title={t('pppoe.registrationsThisMonth')} value={registrationsThisMonth} icon={<UserPlus />} tone="blue" />
           <StatCard title={t('pppoe.renewalsThisMonth')} value={renewalsThisMonth} icon={<RefreshCw />} tone="emerald" />
           <StatCard title={t('pppoe.isolatedExpired')} value={isolatedExpired} icon={<Clock />} tone="amber" />
@@ -1587,14 +1589,14 @@ export default function PppoeUsersPage() {
         <div className="ao-card min-w-0 overflow-hidden">
           <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
             <div className="min-w-0">
-              <h2 className="text-base font-semibold text-foreground">{t('pppoe.usersList')}</h2>
+              <h2 className="text-[15px] font-semibold text-foreground">{t('pppoe.usersList')}</h2>
               <p className="mt-0.5 text-xs text-muted-foreground">{t('table.showing')} {filteredUsers.length} {t('table.of')} {totalCount}</p>
             </div>
             {selectedUsers.size > 0 && (
               <div className="relative">
                 <ActionButton variant="primary" size="sm" icon={<Bell />} onClick={() => setShowNotificationMenu(!showNotificationMenu)} aria-expanded={showNotificationMenu}>
                   {t('pppoe.sendNotification')}
-                  <span className="ml-0.5 rounded-md bg-white/25 px-1.5 text-xs tabular-nums">{selectedUsers.size}</span>
+                  <span className="ml-0.5 rounded-full bg-white/25 px-1.5 text-xs tabular-nums">{selectedUsers.size}</span>
                 </ActionButton>
                 {showNotificationMenu && (
                   <div className="absolute right-0 top-full z-50 mt-1.5 min-w-[200px] overflow-hidden rounded-xl border border-border bg-popover shadow-[var(--ao-shadow-md)]">
@@ -1622,7 +1624,7 @@ export default function PppoeUsersPage() {
               aria-expanded={showFilters}
             >
               <span className="hidden sm:inline">{t('common.filter') || 'Filter'}</span>
-              {activeFilterCount > 0 && <span className={`inline-flex h-4 min-w-4 items-center justify-center rounded-md px-1 text-xs font-bold ${showFilters ? 'bg-white/25 text-white' : 'bg-primary text-primary-foreground'}`}>{activeFilterCount}</span>}
+              {activeFilterCount > 0 && <span className={`inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-xs font-bold ${showFilters ? 'bg-white/25 text-white' : 'bg-primary text-primary-foreground'}`}>{activeFilterCount}</span>}
             </ActionButton>
             {hasAnyFilter && (
               <ActionButton variant="ghost" icon={<X />} onClick={() => { setSearchQuery(''); setFilterProfile(''); setFilterRouter(''); setFilterStatus(''); setFilterSession(''); setFilterPaymentStatus(''); setFilterInstaller(''); setFilterArea(''); setFilterCollector(''); setFilterDueFrom(''); setFilterDueTo(''); }} aria-label={t('common.reset')}>
@@ -1660,7 +1662,7 @@ export default function PppoeUsersPage() {
               </div>
               <div>
                 <label className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">Sesi
-                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400" title="Live">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400" title="Live">
                     <span className="h-1 w-1 rounded-full bg-emerald-500 motion-safe:animate-pulse" />Live
                   </span>
                 </label>
@@ -1825,7 +1827,7 @@ export default function PppoeUsersPage() {
                     </button>
                     <button onClick={() => setPrintDialogUser(user)} className="compact-action p-1.5 text-primary hover:bg-primary/10 rounded cursor-pointer flex items-center justify-center focus:outline-none" aria-label="Cetak Invoice" title="Cetak Invoice"><Printer className="h-3.5 w-3.5 pointer-events-none" /></button>
                     {invoiceCounts[user.id] > 0 ? (
-                      <button onClick={() => handleMarkAllPaid(user.id, user.name)} disabled={markingPaid === user.id} className="compact-action px-2 py-1 text-xs font-medium ao-gradient-primary text-white rounded hover:bg-[var(--primary-hover)] disabled:opacity-50 ml-auto cursor-pointer focus:outline-none">
+                      <button onClick={() => handleMarkAllPaid(user.id, user.name)} disabled={markingPaid === user.id} className="compact-action px-2 py-1 text-xs font-medium ao-gradient-primary text-white rounded hover:brightness-110 disabled:opacity-50 ml-auto cursor-pointer focus:outline-none">
                         {markingPaid === user.id ? <Loader2 className="h-3 w-3 animate-spin" /> : t('pppoe.markPaid')}
                       </button>
                     ) : (
@@ -2474,7 +2476,7 @@ export default function PppoeUsersPage() {
                 </ModalSelect>
               </div>
               <div className="flex items-end">
-                <button onClick={handleSyncAudit} disabled={!auditRouterId || auditLoading} className="w-full px-3 py-2 text-xs ao-gradient-primary text-white hover:bg-[var(--primary-hover)] rounded-xl shadow-md disabled:opacity-50 flex items-center justify-center gap-2 transition">
+                <button onClick={handleSyncAudit} disabled={!auditRouterId || auditLoading} className="w-full px-3 py-2 text-xs ao-gradient-primary text-white hover:brightness-110 rounded-xl shadow-md disabled:opacity-50 flex items-center justify-center gap-2 transition">
                   {auditLoading ? (<><RefreshCcw className="h-3 w-3 animate-spin" />Memeriksa...</>) : (<><Search className="h-3 w-3" />Mulai Audit</>)}
                 </button>
               </div>
@@ -2642,7 +2644,7 @@ export default function PppoeUsersPage() {
                 </ModalSelect>
               </div>
             </div>
-            <button onClick={handleSyncPreview} disabled={!syncRouterId || syncLoading} className="w-full px-3 py-2 text-xs ao-gradient-primary text-white hover:bg-[var(--primary-hover)] rounded-xl shadow-md disabled:opacity-50 disabled:shadow-none flex items-center justify-center gap-2 transition dark:text-white dark:">
+            <button onClick={handleSyncPreview} disabled={!syncRouterId || syncLoading} className="w-full px-3 py-2 text-xs ao-gradient-primary text-white hover:brightness-110 rounded-xl shadow-md disabled:opacity-50 disabled:shadow-none flex items-center justify-center gap-2 transition dark:text-white dark:">
               {syncLoading ? (<><RefreshCcw className="h-3 w-3 animate-spin" />{t('pppoe.fetchingFromMikrotik')}</>) : (<><Search className="h-3 w-3" />{t('pppoe.previewSecrets')}</>)}
             </button>
             {syncPreview && (
@@ -2827,7 +2829,7 @@ export default function PppoeUsersPage() {
           <ModalBody className="space-y-2 pb-2">
             <button
               onClick={() => printDialogUser && handlePrintFromUser(printDialogUser, 'standard')}
-              className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:bg-[var(--primary-hover)] transition-colors"
+              className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:brightness-110 transition-colors"
             >
               <FileText className="w-5 h-5 flex-shrink-0" />
               <div className="text-left">

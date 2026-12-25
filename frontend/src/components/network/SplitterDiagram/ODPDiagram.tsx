@@ -87,7 +87,7 @@ export function ODPDiagram({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold text-gray-900">{node.code}</h3>
-              <span className="text-xs px-2 py-1 bg-emerald-100 text-emerald-800 rounded-md font-medium">
+              <span className="text-xs px-2 py-1 bg-emerald-100 text-emerald-800 rounded-full font-medium">
                 ODP
               </span>
             </div>
@@ -97,7 +97,7 @@ export function ODPDiagram({
             )}
           </div>
           <div className="text-right">
-            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${
+            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
               node.status === 'ACTIVE' ? 'bg-green-100 text-green-800' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 text-yellow-800' :
               'bg-gray-100 text-gray-800'

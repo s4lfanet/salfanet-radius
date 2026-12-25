@@ -273,7 +273,7 @@ export default function TemplatesPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
                 {editingTemplate.type === 'whatsapp' && <MessageCircle className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />}
                 {editingTemplate.type === 'email' && <Mail className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />}
                 {editingTemplate.type === 'html_page' && <Globe className="w-6 h-6 text-brand-500 dark:text-brand-500 dark:drop- inline mr-2" />}
@@ -300,7 +300,7 @@ export default function TemplatesPage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center gap-1.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white px-3 py-1.5 text-sm rounded-xl transition-colors disabled:opacity-50"
+              className="flex items-center gap-1.5 ao-gradient-primary hover:brightness-110 text-white px-3 py-1.5 text-sm rounded-xl transition-colors disabled:opacity-50"
             >
               {saving ? (
                 <>
@@ -455,7 +455,8 @@ export default function TemplatesPage() {
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-2 tracking-tight flex items-center gap-3">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground mb-2 tracking-tight flex items-center gap-3">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><FileText className="h-5 w-5" /></span>
             {t('isolation.templatesTitle')}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
@@ -489,12 +490,12 @@ export default function TemplatesPage() {
                 </div>
               </div>
               {template.isActive ? (
-                <span className="flex items-center gap-1 text-xs bg-success/20 dark:bg-green-900/30 text-success px-1.5 py-0.5 rounded-md">
+                <span className="flex items-center gap-1 text-xs bg-success/20 dark:bg-green-900/30 text-success px-1.5 py-0.5 rounded-full">
                   <CheckCircle className="w-3 h-3" />
                   {t('isolation.active')}
                 </span>
               ) : (
-                <span className="text-xs bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md">
+                <span className="text-xs bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">
                   {t('isolation.inactive')}
                 </span>
               )}
@@ -513,7 +514,7 @@ export default function TemplatesPage() {
             </div>
             <button
               onClick={() => handleEdit(template)}
-              className="w-full flex items-center justify-center gap-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white font-medium p-2 rounded-xl transition-colors text-sm"
+              className="w-full flex items-center justify-center gap-2 ao-gradient-primary hover:brightness-110 text-white font-medium p-2 rounded-xl transition-colors text-sm"
             >
               <Edit className="w-4 h-4" />
               {t('common.edit')}
@@ -540,12 +541,12 @@ export default function TemplatesPage() {
                 </div>
               </div>
               {template.isActive ? (
-                <span className="flex items-center gap-1 text-xs bg-success/20 dark:bg-green-900/30 text-success px-2 py-1 rounded-md">
+                <span className="flex items-center gap-1 text-xs bg-success/20 dark:bg-green-900/30 text-success px-2 py-1 rounded-full">
                   <CheckCircle className="w-3 h-3" />
                   {t('isolation.active')}
                 </span>
               ) : (
-                <span className="text-xs bg-muted text-muted-foreground dark:text-muted-foreground px-2 py-1 rounded-md">
+                <span className="text-xs bg-muted text-muted-foreground dark:text-muted-foreground px-2 py-1 rounded-full">
                   {t('isolation.inactive')}
                 </span>
               )}
@@ -570,7 +571,7 @@ export default function TemplatesPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => handleEdit(template)}
-                className="flex-1 flex items-center justify-center gap-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white font-medium py-2 px-4 rounded-xl transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 ao-gradient-primary hover:brightness-110 text-white font-medium py-2 px-4 rounded-xl transition-colors"
               >
                 <Edit className="w-4 h-4" />
                 {t('common.edit')}

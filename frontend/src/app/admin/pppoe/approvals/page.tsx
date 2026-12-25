@@ -101,7 +101,8 @@ export default function ApprovalsPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><UserCheck className="h-5 w-5" /></span>
             Approval Pendaftaran Teknisi
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -161,7 +162,7 @@ export default function ApprovalsPage() {
                         {user.customerId && <> · ID: <span className="font-mono text-primary">{user.customerId}</span></>}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 rounded-md">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 rounded-full">
                       <Clock className="w-3 h-3" /> Menunggu
                     </span>
                   </div>

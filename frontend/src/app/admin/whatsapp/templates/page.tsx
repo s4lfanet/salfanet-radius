@@ -38,7 +38,7 @@ const templateConfig = {
     variables: ['{{customerId}}', '{{customerName}}', '{{username}}', '{{password}}', '{{phone}}', '{{email}}', '{{address}}', '{{profileName}}', '{{ipAddress}}', '{{expiredAt}}', '{{installationFee}}', '{{subscriptionType}}', '{{invoiceNumber}}', '{{paymentLink}}', '{{paymentToken}}', '{{baseUrl}}', '{{bankAccounts}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
   'admin-create-user': {
-    title: 'Admin Create User',
+    title: '👤 Admin Create User',
     description: 'Dikirim saat admin membuat user manual (tanpa flow registrasi)',
     variables: ['{{customerId}}', '{{customerName}}', '{{username}}', '{{password}}', '{{phone}}', '{{email}}', '{{address}}', '{{profileName}}', '{{area}}', '{{ipAddress}}', '{{expiredDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
@@ -68,12 +68,12 @@ const templateConfig = {
     variables: ['{{customerId}}', '{{customerName}}', '{{username}}', '{{phone}}', '{{email}}', '{{address}}', '{{description}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{baseUrl}}'],
   },
   'voucher-purchase': {
-    title: 'Pembelian Voucher (cadangan)',
+    title: '🎫 Pembelian Voucher (cadangan)',
     description: 'Dipakai hanya bila template Voucher Terbayar tidak ada atau nonaktif',
     variables: ['{{customerName}}', '{{phone}}', '{{email}}', '{{orderNumber}}', '{{profileName}}', '{{duration}}', '{{quantity}}', '{{price}}', '{{totalAmount}}', '{{paymentLink}}', '{{expiryTime}}', '{{voucherCodes}}', '{{purchaseDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
   'voucher-payment-link': {
-    title: 'Link Pembayaran Voucher',
+    title: '💳 Link Pembayaran Voucher',
     description: 'Dikirim saat pembeli membuat pesanan e-voucher. Link berlaku 24 jam',
     variables: ['{{customerName}}', '{{phone}}', '{{email}}', '{{orderNumber}}', '{{profileName}}', '{{duration}}', '{{quantity}}', '{{price}}', '{{totalAmount}}', '{{paymentLink}}', '{{expiryTime}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
@@ -103,7 +103,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{profileName}}', '{{area}}', '{{amount}}', '{{expiredDate}}', '{{newBalance}}', '{{invoiceNumber}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'general-broadcast': {
-    title: 'Broadcast Umum ke Pelanggan',
+    title: '📢 Broadcast Umum ke Pelanggan',
     description: 'Template untuk broadcast pengumuman atau informasi umum ke pelanggan',
     variables: ['{{customerName}}', '{{customerUsername}}', '{{message}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
@@ -138,7 +138,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{outageType}}', '{{affectedArea}}', '{{description}}', '{{estimatedTime}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'payment_receipt': {
-    title: 'Bukti Pembayaran',
+    title: '🧾 Bukti Pembayaran',
     description: 'Dikirim sebagai bukti pembayaran yang telah diterima',
     variables: ['{{customerName}}', '{{customerUsername}}', '{{invoiceNumber}}', '{{amount}}', '{{paymentDate}}', '{{paymentMethod}}', '{{receiptNumber}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
@@ -148,7 +148,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{invoiceNumber}}', '{{amount}}', '{{paymentDate}}', '{{newExpiredAt}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'payment-reminder-general': {
-    title: 'Pengingat Pembayaran Umum',
+    title: '💰 Pengingat Pembayaran Umum',
     description: 'Template umum untuk mengingatkan pembayaran yang akan jatuh tempo',
     variables: ['{{customerName}}', '{{customerUsername}}', '{{invoiceNumber}}', '{{amount}}', '{{dueDate}}', '{{daysRemaining}}', '{{paymentLink}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
@@ -173,7 +173,7 @@ const templateConfig = {
     variables: ['{{customerName}}', '{{customerUsername}}', '{{oldProfile}}', '{{newProfile}}', '{{newSpeed}}', '{{newPrice}}', '{{effectiveDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}'],
   },
   'voucher-purchase-success': {
-    title: 'Voucher Terbayar',
+    title: '🎫 Voucher Terbayar',
     description: 'Dikirim otomatis setelah pembayaran e-voucher masuk, berisi kode voucher',
     variables: ['{{customerName}}', '{{phone}}', '{{email}}', '{{orderNumber}}', '{{profileName}}', '{{duration}}', '{{quantity}}', '{{price}}', '{{totalAmount}}', '{{paymentLink}}', '{{expiryTime}}', '{{voucherCodes}}', '{{purchaseDate}}', '{{companyName}}', '{{companyPhone}}', '{{companyEmail}}', '{{companyAddress}}'],
   },
@@ -487,7 +487,7 @@ export default function WhatsAppTemplatesPage() {
         <div className="max-w-6xl mx-auto space-y-3 sm:space-y-4">
         {/* Header */}
         <div className="px-1 sm:px-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-2 tracking-tight">
             <svg className="w-5 h-5 sm:w-6 sm:h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>

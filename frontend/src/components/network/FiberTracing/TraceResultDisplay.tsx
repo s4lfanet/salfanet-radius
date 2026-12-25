@@ -94,7 +94,7 @@ export function TraceResultDisplay({ path, summary, onNodeClick }: TraceResultDi
           <h3 className="text-xl font-bold text-foreground">
             {t('network.tracing.pathFound')}
           </h3>
-          <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-md text-sm font-medium">
+          <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">
             ✓ {t('network.tracing.pathDetails')}
           </span>
         </div>

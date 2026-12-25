@@ -192,7 +192,8 @@ export default function VirtualParametersPage() {
       <div className="relative z-10 max-w-6xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Cpu className="h-5 w-5" /></span>
               {t('genieacs.virtualParamsTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -201,7 +202,7 @@ export default function VirtualParametersPage() {
           </div>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:bg-[var(--primary-hover)] shadow"
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl ao-gradient-primary text-white text-sm font-medium hover:brightness-110 shadow"
           >
             <Plus className="w-4 h-4" />
             {t('genieacs.addVirtualParam')}
@@ -278,7 +279,7 @@ export default function VirtualParametersPage() {
               <p className="text-xs text-muted-foreground mb-4">{t('genieacs.createFirstParam')}</p>
               <button
                 onClick={openCreate}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm hover:bg-[var(--primary-hover)]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ao-gradient-primary text-white text-sm hover:brightness-110"
               >
                 <Plus className="w-4 h-4" />
                 {t('genieacs.addFirstParam')}
@@ -293,7 +294,7 @@ export default function VirtualParametersPage() {
                   <div className="flex items-start justify-between mb-2 min-w-0">
                     <div className="flex-1 min-w-0">
                       <span className="text-sm font-semibold text-foreground">{vp.name}</span>
-                      <span className={`ml-2 px-2 py-0.5 text-xs rounded-md font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-gray-300"}`}>
+                      <span className={`ml-2 px-2 py-0.5 text-xs rounded-full font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-gray-800 dark:text-gray-300"}`}>
                         {vp.isActive ? t('genieacs.activeCount').charAt(0).toUpperCase() + t('genieacs.activeCount').slice(1) : t('genieacs.inactiveCount').charAt(0).toUpperCase() + t('genieacs.inactiveCount').slice(1)}
                       </span>
                     </div>
@@ -338,7 +339,7 @@ export default function VirtualParametersPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-foreground">{vp.name}</span>
-                      <span className={`px-2 py-0.5 text-xs rounded-md font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-inputdark:text-gray-300"}`}>
+                      <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${vp.isActive ? "bg-success/20 text-success dark:bg-green-900/30 dark:text-green-300" : "bg-gray-100 text-muted-foreground dark:bg-inputdark:text-gray-300"}`}>
                         {vp.isActive ? t('genieacs.activeCount').charAt(0).toUpperCase() + t('genieacs.activeCount').slice(1) : t('genieacs.inactiveCount').charAt(0).toUpperCase() + t('genieacs.inactiveCount').slice(1)}
                       </span>
                     </div>

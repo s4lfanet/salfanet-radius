@@ -180,11 +180,11 @@ export const TablePattern: Story = {
         <table className="w-full">
           <thead>
             <tr className="border-b border-border">
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Name</th>
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Status</th>
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Package</th>
-              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground">Expires</th>
-              <th className="text-right px-4 py-3 text-xs font-bold text-muted-foreground">Actions</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Name</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Status</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Package</th>
+              <th className="text-left px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Expires</th>
+              <th className="text-right px-4 py-3 text-xs font-bold text-muted-foreground uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -231,7 +231,7 @@ export const SidebarPattern: Story = {
             </div>
             <div>
               <h1 className="text-sm font-bold text-sidebar-foreground">Salfanet</h1>
-              <p className="text-xs text-muted-foreground">Admin Portal</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider">Admin Portal</p>
             </div>
           </div>
         </div>

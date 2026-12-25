@@ -158,7 +158,8 @@ export default function OLTMonitoringPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Activity className="h-5 w-5" /></span>
             OLT Monitoring
           </h1>
           <p className="text-xs text-muted-foreground">
@@ -179,7 +180,7 @@ export default function OLTMonitoringPage() {
             <button
               onClick={handlePollAll}
               disabled={pollingAll}
-              className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-60"
+              className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded disabled:opacity-60"
             >
               <Zap className={`h-3 w-3 mr-1 ${pollingAll ? 'animate-pulse' : ''}`} />
               Poll Semua
@@ -322,7 +323,7 @@ export default function OLTMonitoringPage() {
               ? 'Coba ubah filter pencarian'
               : 'Tambah OLT dari menu Network → OLT, lalu aktifkan monitoring'}
           </p>
-          <Link href="/admin/network/olts" className="mt-4 inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded">
+          <Link href="/admin/network/olts" className="mt-4 inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded">
             <Server className="h-3 w-3 mr-1" />
             Kelola OLT
           </Link>

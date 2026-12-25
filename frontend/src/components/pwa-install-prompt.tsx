@@ -69,7 +69,7 @@ export function PwaInstallPrompt() {
       className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[99998] w-[calc(100vw-32px)] max-w-sm
         flex items-center gap-3 px-4 py-3
         bg-card text-card-foreground border border-border rounded-2xl
-       
+        shadow-[0_16px_40px_-16px_rgb(15_23_42/0.35)]
         animate-in slide-in-from-bottom-4 duration-300"
     >
       {/* Icon */}
@@ -86,7 +86,7 @@ export function PwaInstallPrompt() {
       {/* Install button */}
       <button
         onClick={handleInstall}
-        className="flex-shrink-0 h-9 px-3.5 ao-gradient-primary hover:bg-[var(--primary-hover)]
+        className="flex-shrink-0 h-9 px-3.5 ao-gradient-primary hover:brightness-110
           text-white rounded-xl font-semibold text-xs transition"
       >
         Install

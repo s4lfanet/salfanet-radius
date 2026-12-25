@@ -127,27 +127,27 @@ export const Typography: Story = {
 
       <div className="bg-card border border-border rounded-xl p-5 space-y-4">
         <div>
-          <p className="text-xs text-muted-foreground mb-1">text-title-2xl (72px)</p>
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">text-title-2xl (72px)</p>
           <p className="text-title-2xl font-bold text-foreground">Display Heading</p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground mb-1">text-title-lg (48px)</p>
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">text-title-lg (48px)</p>
           <p className="text-title-lg font-bold text-foreground">Section Heading</p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground mb-1">text-title-md (36px)</p>
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">text-title-md (36px)</p>
           <p className="text-title-md font-bold text-foreground">Card Heading</p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground mb-1">text-theme-xl (20px)</p>
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">text-theme-xl (20px)</p>
           <p className="text-theme-xl text-foreground">Large Body Text</p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground mb-1">text-theme-sm (14px) - default</p>
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">text-theme-sm (14px) - default</p>
           <p className="text-theme-sm text-foreground">Regular body text for content and descriptions.</p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground mb-1">text-theme-xs (12px)</p>
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">text-theme-xs (12px)</p>
           <p className="text-theme-xs text-muted-foreground">Small labels and captions</p>
         </div>
       </div>

@@ -97,11 +97,11 @@ export default function EVoucherPage() {
       <div className="max-w-5xl mx-auto px-4 mb-5 relative z-10">
         {/* Title Section */}
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-card border border-border rounded-xl  mb-3">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-card border border-border rounded-xl  mb-3 backdrop-blur-md">
             <Wifi className="w-7 h-7 text-primary" />
           </div>
           <h1 className="salfanet-page-title">Beli Voucher WiFi</h1>
-          <p className="text-sm text-muted-foreground/80">Pilih paket sesuai kebutuhan Anda</p>
+          <p className="text-sm text-muted-foreground/80 tracking-wide">Pilih paket sesuai kebutuhan Anda</p>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export default function EVoucherPage() {
             </h2>
             
             {profiles.length === 0 ? (
-              <div className="bg-card border-2 border-dashed border-border rounded-lg p-6 text-center">
+              <div className="bg-card backdrop-blur-md border-2 border-dashed border-border rounded-lg p-6 text-center">
                 <Wifi className="w-8 h-8 text-primary/60 mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground/60">Belum ada paket tersedia</p>
               </div>

@@ -69,7 +69,7 @@ const TAB_INACTIVE = 'border-transparent text-muted-foreground hover:text-gray-7
 
 function StatusBadge({ status }: { status: string }) {
   return (
-    <span className={`inline-flex px-2 py-0.5 rounded-md text-xs font-medium ${STATUS_BADGE[status] ?? STATUS_BADGE.inactive}`}>
+    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_BADGE[status] ?? STATUS_BADGE.inactive}`}>
       {status}
     </span>
   );
@@ -465,7 +465,7 @@ export default function InfrastrukturPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('infrastruktur.title')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('infrastruktur.title')}</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
             {t('infrastruktur.subtitle')}
           </p>
@@ -473,7 +473,7 @@ export default function InfrastrukturPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={handleAddOnMap}
-            className="flex items-center gap-2 px-3 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl text-sm font-medium transition-colors"
+            className="flex items-center gap-2 px-3 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl text-sm font-medium transition-colors"
           >
             <Plus className="w-4 h-4" />
             {MANAGE_PAGE[activeTab]

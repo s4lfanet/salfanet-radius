@@ -342,7 +342,7 @@ function JCForm({ lat, lng, otbs: _otbs, cables: _cables, odcsList: _odcsList, j
       <div className="rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
         <p className="text-xs text-amber-700 dark:text-amber-300 font-medium mb-1">Koneksi via Draw Line</p>
         <p className="text-xs text-amber-600 dark:text-amber-400">
-          Setelah node dibuat, gunakan tombol <strong>Hubungkan</strong> di peta untuk menghubungkan node ini ke OTB/JC lain. 
+          Setelah node dibuat, gunakan tombol <strong>🔗 Hubungkan</strong> di peta untuk menghubungkan node ini ke OTB/JC lain. 
           Kabel dan core akan otomatis dialokasikan.
         </p>
       </div>
@@ -748,7 +748,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
       } else {
         showSuccess('Node berhasil ditambahkan', 'Berhasil!');
         if (selectedType === 'JOINT_CLOSURE') {
-          showInfo('Gunakan Hubungkan di peta untuk menghubungkan ke device lain', 'Tips');
+          showInfo('Gunakan 🔗 Hubungkan di peta untuk menghubungkan ke device lain', 'Tips');
         }
         onClose();
       }
@@ -814,7 +814,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
                 <button key={nt.type} onClick={() => { setSelectedType(nt.type); setStep('form'); onTypeChange?.(nt.type); }}
                   className={`w-full text-left p-3 border-2 rounded-lg transition group ${nt.color}`}>
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${nt.iconBg} transition-transform`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${nt.iconBg} group-hover:scale-105 transition-transform`}>
                       <NodeTypeIcon type={nt.type} className={`w-5 h-5 ${nt.iconColor}`} />
                     </div>
                     <div className="flex-1 min-w-0">

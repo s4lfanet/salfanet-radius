@@ -313,7 +313,7 @@ export default function UpgradePackagePage() {
                     <div className="flex items-start justify-between mb-2 min-w-0 pr-6">
                       <h3 className="font-bold text-sm text-white leading-tight">{pkg.name}</h3>
                       {isCurrentPackage && (
-                        <span className="text-xs px-1.5 py-0.5 bg-slate-700/50 text-slate-400 rounded-md border border-slate-600/50 absolute top-2 right-2">Aktif</span>
+                        <span className="text-xs px-1.5 py-0.5 bg-slate-700/50 text-slate-400 rounded-full border border-slate-600/50 absolute top-2 right-2">Aktif</span>
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground dark:text-muted-foreground/60 mb-3">

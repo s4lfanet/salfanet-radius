@@ -110,8 +110,9 @@ export default function FooterSettingsPage() {
     <div className="p-4 max-w-2xl">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
+        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><FileText className="h-5 w-5" /></span>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Pengaturan Footer Login</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Pengaturan Footer Login</h1>
           <p className="text-xs text-muted-foreground">Teks footer yang ditampilkan di bawah halaman login setiap portal</p>
         </div>
       </div>
@@ -153,7 +154,7 @@ export default function FooterSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center gap-1.5 px-4 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-sm font-medium rounded-xl transition-colors disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-2 ao-gradient-primary hover:brightness-110 text-white text-sm font-medium rounded-xl transition-colors disabled:opacity-50"
           >
             {saving ? (
               <><Loader2 className="w-4 h-4 animate-spin" />Menyimpan...</>

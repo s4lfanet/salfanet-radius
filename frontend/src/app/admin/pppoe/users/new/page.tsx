@@ -17,9 +17,9 @@ interface Router { id: string; name: string; nasname: string; ipAddress: string;
 interface Area { id: string; name: string; }
 
 const STEPS = [
-  { id: 'pelanggan', label: 'Data Pelanggan' },
-  { id: 'pembayaran', label: 'Data Pembayaran' },
-  { id: 'secret', label: 'Data Secret' },
+  { id: 'pelanggan', label: 'Data Pelanggan', icon: '👤' },
+  { id: 'pembayaran', label: 'Data Pembayaran', icon: '💳' },
+  { id: 'secret', label: 'Data Secret', icon: '🔐' },
 ];
 
 export default function NewPppoeUserPage() {
@@ -243,7 +243,7 @@ export default function NewPppoeUserPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
         </button>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             Registrasi Pelanggan Baru
           </h1>
           <p className="text-xs text-muted-foreground">PSB - Pasang Baru</p>
@@ -354,7 +354,7 @@ export default function NewPppoeUserPage() {
                   }} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs bg-red-500 hover:bg-red-600 text-white rounded-lg">
                     <MapPin className="h-3.5 w-3.5" /> Pakai GPS Saya
                   </button>
-                  <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl">
+                  <button type="button" onClick={() => setShowMapPicker(true)} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs ao-gradient-primary hover:brightness-110 text-white rounded-xl">
                     <Map className="h-3.5 w-3.5" /> Pilih di Peta
                   </button>
                 </div>
@@ -690,12 +690,12 @@ export default function NewPppoeUserPage() {
         </div>
         {wizardStep < STEPS.length ? (
           <button type="button" onClick={handleNext}
-            className="inline-flex items-center gap-1 px-3 py-2 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl">
+            className="inline-flex items-center gap-1 px-3 py-2 text-xs ao-gradient-primary hover:brightness-110 text-white rounded-xl">
             Berikutnya <ChevronRight className="h-3.5 w-3.5" />
           </button>
         ) : (
           <button type="button" disabled={saving} onClick={() => handleSubmit()}
-            className="inline-flex items-center gap-1 px-4 py-2 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl disabled:opacity-50 font-medium">
+            className="inline-flex items-center gap-1 px-4 py-2 text-xs ao-gradient-primary hover:brightness-110 text-white rounded-xl disabled:opacity-50 font-medium">
             {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
             Daftarkan Pelanggan
           </button>

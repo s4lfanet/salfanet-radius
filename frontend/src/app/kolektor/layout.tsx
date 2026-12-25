@@ -12,9 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1F5FD6',
+  themeColor: '#2563EB',
 };
 
+// The login page uses the panel's own fonts, like every other portal's login;
+// the signed-in portal sets Plus Jakarta Sans in (portal)/layout.tsx.
 export default function CollectorRootLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

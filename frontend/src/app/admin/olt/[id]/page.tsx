@@ -342,7 +342,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
         <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-border">
           {TABS.map(t => (
             <button key={t} onClick={() => setActiveTab(t)}
-              className={`py-2.5 text-xs sm:text-xs font-semibold transition-colors ${activeTab === t ? 'text-blue-500 border-b-2 border-blue-500 bg-blue-50 dark:bg-blue-950/20' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>
+              className={`py-2.5 text-xs sm:text-xs font-semibold uppercase tracking-wide transition-colors ${activeTab === t ? 'text-blue-500 border-b-2 border-blue-500 bg-blue-50 dark:bg-blue-950/20' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>
               {t}
             </button>
           ))}
@@ -575,7 +575,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
                 ? <Network className="h-3 w-3 shrink-0" style={{ color: labelColor }} />
                 : <HardDrive className="h-3 w-3 shrink-0" style={{ color: labelColor }} />}
               <div className="flex flex-col">
-                <span className="text-xs font-bold font-mono" style={{ color: labelColor }}>{slot.cardType}</span>
+                <span className="text-xs font-bold font-mono tracking-wider" style={{ color: labelColor }}>{slot.cardType}</span>
                 {isSmxa && <span className="text-xs font-mono leading-none text-blue-400">CTRL</span>}
               </div>
               {isSmxa && (
@@ -611,7 +611,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
                   <button key={iface}
                     onClick={() => setSelectedUplinkPort(iface)}
                     title={uplinkTooltip(slot, port, index + 1)}
-                    className="flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded border transition hover:opacity-80 cursor-pointer"
+                    className="flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded border transition hover:brightness-125 hover:scale-105 cursor-pointer"
                     style={{ background: visual.bg, borderColor: visual.border, minWidth: 48, minHeight: 40 }}>
                     <div className="w-1.5 h-1.5 rounded-full" style={{ background: visual.dot }} />
                     <span className="text-xs font-mono leading-none whitespace-nowrap" style={{ color: visual.text }}>{shortLabel}</span>
@@ -631,7 +631,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
                   <button key={iface}
                     onClick={() => setSelectedUplinkPort(iface)}
                     title={uplinkTooltip(slot, port, index + 1)}
-                    className="w-10 h-10 rounded-sm border flex flex-col items-center justify-center transition hover:opacity-80"
+                    className="w-10 h-10 rounded-sm border flex flex-col items-center justify-center transition hover:brightness-125 hover:scale-105"
                     style={{ background: visual.bg, borderColor: visual.border }}>
                     <div className="w-1.5 h-1.5 rounded-full mb-1" style={{ background: visual.dot }} />
                     <span className="text-xs font-mono" style={{ color: visual.text }}>{visual.state}</span>
@@ -654,7 +654,7 @@ function ZTEChassisView({ olt }: { olt: OLTDetail }) {
                     <button
                       type="button"
                       onClick={() => setSelectedPon({ slot: slot.index, port: i })}
-                      className="w-[26px] h-[26px] rounded-[5px] border flex items-center justify-center transition hover:opacity-80 hover:z-10 relative"
+                      className="w-[26px] h-[26px] rounded-[5px] border flex items-center justify-center transition hover:brightness-150 hover:scale-110 hover:z-10 relative"
                       style={{ background: c.bg, borderColor: c.border }}
                       title={portTooltip(slot.index, i)}>
                       <div className="w-3.5 h-3.5 rounded-full" style={{ background: c.dot }} />
@@ -1132,8 +1132,8 @@ function ONURegisterModal({ oltId, onu, vendor, onClose, onSuccess }: RegisterMo
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60">
-      <div className="bg-card rounded-2xl shadow-lg w-full max-w-md mx-4 overflow-hidden max-h-[90dvh] flex flex-col border border-border">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm">
+      <div className="bg-card rounded-[20px] shadow-lg w-full max-w-md mx-4 overflow-hidden max-h-[90dvh] flex flex-col border border-border">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border bg-green-50 dark:bg-green-950 flex-shrink-0">
           <div>
@@ -1945,8 +1945,8 @@ function ONUAssignModal({ oltId, onu, onClose, onSuccess }: { oltId: string; onu
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4">
-      <div className="bg-card rounded-2xl shadow-lg w-full max-w-lg overflow-hidden border border-border">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4">
+      <div className="bg-card rounded-[20px] shadow-lg w-full max-w-lg overflow-hidden border border-border">
         <div className="flex items-center justify-between px-5 py-4 border-b dark:border-border">
           <div>
             <h2 className="font-semibold text-foreground flex items-center gap-2"><UserPlus className="h-4 w-4 text-indigo-500" /> Assign Customer</h2>
@@ -2348,13 +2348,13 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
             </Button>
           </Link>
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 min-w-0 text-foreground tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-2 min-w-0 text-foreground tracking-tight">
               {olt.isOnline
                 ? <Wifi className="h-5 w-5 text-green-500 shrink-0" />
                 : <WifiOff className="h-5 w-5 text-red-500 shrink-0" />}
               <span className="truncate">{olt.name}</span>
               {olt.vendor && (
-                <span className="shrink-0 text-xs font-normal bg-muted text-muted-foreground px-2 py-0.5 rounded-md">
+                <span className="shrink-0 text-xs font-normal bg-muted text-muted-foreground px-2 py-0.5 rounded-full">
                   {olt.vendor}
                 </span>
               )}
@@ -2534,7 +2534,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                             {onuLocation(onu, olt.vendor)}{onu.onuType ? ` · ${onu.onuType}` : ''}
                           </div>
                         </div>
-                        <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium ${
+                        <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
                           onu.status === 'online' ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-400' :
                           unregistered ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-400' :
                           onu.status === 'dying_gasp' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-400' :
@@ -2599,7 +2599,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                       </div>
                     ) : (
                       <div className="grid grid-cols-3 gap-2">
-                        <button onClick={() => setDetailOnu(onu)} className={`${btn} bg-brand-500 hover:bg-[var(--primary-hover)] text-white`}>
+                        <button onClick={() => setDetailOnu(onu)} className={`${btn} bg-brand-500 hover:brightness-110 text-white`}>
                           <Eye className="w-3.5 h-3.5" />Detail
                         </button>
                         {unregistered ? (
@@ -2686,7 +2686,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                         <div className="text-xs text-muted-foreground">{onu.description ?? <span className="text-yellow-600 dark:text-yellow-400">N/A</span>}</div>
                       </td>
                       <td className="py-2.5 pr-4">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium ${
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
                           onu.status === 'online' ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-400' :
                           onu.status === 'auth_failed' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-400' :
                           onu.status === 'dying_gasp' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-400' :
@@ -2733,7 +2733,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                           <div className="flex flex-wrap gap-1">
                             <button
                               onClick={() => setDetailOnu(onu)}
-                              className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md transition-colors disabled:opacity-50 bg-brand-500 hover:bg-[var(--primary-hover)] text-white"
+                              className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md transition-colors disabled:opacity-50 bg-brand-500 hover:brightness-110 text-white"
                             >
                               <Eye className="w-3 h-3" />
                               Detail
@@ -2775,7 +2775,7 @@ export default function OLTDetailPage({ params }: { params: Promise<{ id: string
                           <div className="flex flex-wrap gap-1">
                             <button
                               onClick={() => setDetailOnu(onu)}
-                              className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md transition-colors disabled:opacity-50 bg-brand-500 hover:bg-[var(--primary-hover)] text-white"
+                              className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md transition-colors disabled:opacity-50 bg-brand-500 hover:brightness-110 text-white"
                             >
                               <Eye className="w-3 h-3" />
                               Detail

@@ -298,7 +298,7 @@ export default function TechnicianCustomersPage() {
           <span className="text-xs text-muted-foreground/70">Filter:</span>
           <button
             onClick={() => setFilterStatus('')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md ${STATUS_CONFIG[filterStatus]?.badge ?? ''}`}
+            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full ${STATUS_CONFIG[filterStatus]?.badge ?? ''}`}
           >
             {STATUS_CONFIG[filterStatus]?.icon}
             {STATUS_LABEL[filterStatus]}
@@ -375,7 +375,7 @@ export default function TechnicianCustomersPage() {
                     </div>
                     <div className="flex items-center gap-1.5 flex-shrink-0">
                       {c.paymentStatus && c.paymentStatus !== 'paid' && (
-                        <span className={`inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-md ${
+                        <span className={`inline-flex items-center px-2 py-0.5 text-xs font-bold rounded-full ${
                           c.paymentStatus === 'overdue'
                             ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30'
                             : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30'
@@ -383,7 +383,7 @@ export default function TechnicianCustomersPage() {
                           {c.paymentStatus === 'overdue' ? 'Terlambat' : 'Belum Lunas'}
                         </span>
                       )}
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md ${cfg.badge}`}>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-full ${cfg.badge}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                         {STATUS_LABEL[c.status] ?? c.status}
                       </span>
@@ -558,7 +558,7 @@ export default function TechnicianCustomersPage() {
 
                         {/* Status badge */}
                         <td className="px-4 py-3">
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md ${cfg.badge}`}>
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-full ${cfg.badge}`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot} flex-shrink-0`} />
                             {STATUS_LABEL[c.status] ?? c.status}
                           </span>

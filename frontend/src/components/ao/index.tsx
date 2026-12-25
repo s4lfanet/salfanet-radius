@@ -1,8 +1,9 @@
 'use client';
 
 /**
- * Komponen bersama semua portal. Hanya memakai token tema dan utilitas ao-*
- * dari globals.css. Aturannya di frontend/DESIGN.md.
+ * Azure Ocean shared building blocks. They only use theme tokens and the
+ * ao-* utilities from globals.css, so light/dark stay in step automatically.
+ * See docs/AZURE_OCEAN_DESIGN_SYSTEM.md.
  */
 import * as React from 'react';
 import Link from 'next/link';
@@ -39,10 +40,15 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between', className)}>
+    <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="flex min-w-0 items-start gap-3">
+        {icon && (
+          <span className="ao-gradient-primary mt-0.5 hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:flex">
+            {React.cloneElement(icon, { className: 'h-5 w-5' })}
+          </span>
+        )}
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold text-foreground sm:text-2xl">{title}</h1>
+          <h1 className="text-[1.375rem] font-bold leading-tight tracking-tight text-foreground sm:text-2xl">{title}</h1>
           {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
         </div>
       </div>
@@ -75,14 +81,14 @@ export function SectionCard({
     <section className={cn('ao-card flex min-w-0 flex-col', className)}>
       {(title || action) && (
         <header className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
-          <div className="flex min-w-[12rem] flex-1 items-start gap-2.5">
+          <div className="flex min-w-[12rem] flex-1 items-start gap-3">
             {icon && (
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-muted-foreground" aria-hidden>
+              <span className={cn('ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', toneClass[tone])}>
                 {React.cloneElement(icon, { className: 'h-[18px] w-[18px]' })}
               </span>
             )}
             <div className="min-w-0">
-              {title && <h2 className="text-base font-semibold text-foreground">{title}</h2>}
+              {title && <h2 className="text-[15px] font-semibold leading-snug text-foreground">{title}</h2>}
               {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
             </div>
           </div>
@@ -93,9 +99,6 @@ export function SectionCard({
     </section>
   );
 }
-
-// Hanya nada yang berarti keadaan yang diberi tanda; angka biasa tetap netral.
-const MARK_TONES = new Set<Tone>(['emerald', 'amber', 'red']);
 
 // ── StatCard ─────────────────────────────────────────────────────────────────
 export function StatCard({
@@ -123,24 +126,25 @@ export function StatCard({
 }) {
   const body = (
     <>
-      <div className="flex items-start gap-2">
-        {MARK_TONES.has(tone) && <span className="ao-mark mt-[6px]" aria-hidden />}
-        <p className="min-w-0 flex-1 text-table font-medium text-muted-foreground">{title}</p>
-        <span className="hidden shrink-0 text-muted-foreground sm:block" aria-hidden>{React.cloneElement(icon, { className: 'h-[18px] w-[18px]' })}</span>
+      <div className="relative flex items-center gap-3">
+        <span className="ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10">
+          {React.cloneElement(icon, { className: 'h-5 w-5' })}
+        </span>
+        <p className="min-w-0 flex-1 line-clamp-2 text-table font-medium leading-snug text-muted-foreground" title={title}>{title}</p>
       </div>
       {loading ? (
-        <span className="mt-1.5 block h-7 w-28 animate-pulse rounded-md bg-muted" />
+        <span className="relative mt-3 block h-7 w-28 animate-pulse rounded-md bg-muted" />
       ) : (
-        <p className="mt-1.5 text-xl font-semibold whitespace-nowrap tabular-nums text-foreground sm:text-2xl lg:text-xl 2xl:text-2xl" title={typeof value === 'string' ? value : undefined}>{value}</p>
+        <p className="relative mt-3 truncate text-lg font-bold leading-tight tabular-nums text-foreground sm:text-xl 2xl:text-2xl" title={typeof value === 'string' ? value : undefined}>{value}</p>
       )}
-      {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
-      {footer && <div className="mt-3 border-t border-border pt-3 text-xs">{footer}</div>}
+      {hint && <p className="relative mt-1 text-xs text-muted-foreground">{hint}</p>}
+      {footer && <div className="relative mt-3 border-t border-border/70 pt-3 text-xs">{footer}</div>}
     </>
   );
   const cls = cn(
-    'ao-stat relative flex min-w-0 flex-col p-4 transition-colors duration-150 lg:px-5',
+    'ao-stat relative flex min-h-[124px] flex-col overflow-hidden rounded-[18px] p-4 shadow-[var(--ao-shadow-sm)] transition-[box-shadow,border-color] duration-200',
     toneClass[tone],
-    href && 'hover:bg-muted ao-focus',
+    href && 'hover:shadow-[var(--ao-shadow-md)] ao-focus',
     className,
   );
   return href ? <Link href={href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
@@ -150,32 +154,34 @@ export function StatCard({
 export function MiniStat({ label, value, icon, tone = 'slate', href }: { label: string; value: React.ReactNode; icon: IconEl; tone?: Tone; href?: string }) {
   const body = (
     <>
-      <span className="hidden shrink-0 text-muted-foreground sm:block" aria-hidden>
+      <span className={cn('ao-tone-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', toneClass[tone])}>
         {React.cloneElement(icon, { className: 'h-4 w-4' })}
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">{MARK_TONES.has(tone) && <span className={cn('ao-mark', toneClass[tone])} aria-hidden />}<span className="min-w-0">{label}</span></p>
+      <div className="min-w-0">
+        <p className="text-xs text-muted-foreground" title={label}>{label}</p>
         <p className="text-sm font-semibold tabular-nums text-foreground">{value}</p>
       </div>
     </>
   );
-  const cls = 'ao-stat flex min-w-0 items-start gap-2.5 px-4 py-3 transition-colors duration-150';
-  return href ? <Link href={href} className={cn(cls, 'hover:bg-muted ao-focus')}>{body}</Link> : <div className={cls}>{body}</div>;
+  const cls = 'flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors duration-150';
+  return href ? <Link href={href} className={cn(cls, 'hover:border-primary/40 ao-focus')}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 // ── QuickActionCard ──────────────────────────────────────────────────────────
-export function QuickActionCard({ label, href, icon }: { label: string; href: string; icon: IconEl; tone?: Tone }) {
+export function QuickActionCard({ label, href, icon, tone = 'blue' }: { label: string; href: string; icon: IconEl; tone?: Tone }) {
   return (
     <Link
       href={href}
       className={cn(
-        'ao-focus group flex min-h-12 items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-left transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-muted',
+        'ao-focus group flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card px-2 py-3 text-center',
+        'transition-[border-color,box-shadow] duration-200 hover:border-primary/35 hover:shadow-[var(--ao-shadow-md)]',
+        toneClass[tone],
       )}
     >
-      <span className="shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden>
-        {React.cloneElement(icon, { className: 'h-[18px] w-[18px]' })}
+      <span className="ao-tone-icon flex h-10 w-10 items-center justify-center rounded-xl">
+        {React.cloneElement(icon, { className: 'h-5 w-5' })}
       </span>
-      <span className="min-w-0 text-sm font-medium text-foreground">{label}</span>
+      <span className="text-xs font-medium leading-tight text-foreground">{label}</span>
     </Link>
   );
 }
@@ -183,8 +189,8 @@ export function QuickActionCard({ label, href, icon }: { label: string; href: st
 // ── StatusPill ───────────────────────────────────────────────────────────────
 export function StatusPill({ tone = 'emerald', children, dot = true }: { tone?: Tone; children: React.ReactNode; dot?: boolean }) {
   return (
-    <span className={cn('ao-tone-icon inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium', toneClass[tone])}>
-      {dot && <span className="ao-mark !h-1.5 !w-1.5" aria-hidden />}
+    <span className={cn('ao-tone-icon inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold', toneClass[tone])}>
+      {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
       {children}
     </span>
   );
@@ -193,10 +199,10 @@ export function StatusPill({ tone = 'emerald', children, dot = true }: { tone?: 
 // ── ActionButton (page/toolbar actions) ──────────────────────────────────────
 type ActionVariant = 'primary' | 'outline' | 'success' | 'danger' | 'ghost';
 const actionVariant: Record<ActionVariant, string> = {
-  primary: 'border-transparent bg-primary text-white hover:bg-[var(--primary-hover)]',
-  outline: 'border-border bg-card text-foreground hover:border-[var(--border-strong)] hover:bg-muted',
-  success: 'border-border bg-card text-success hover:border-[var(--border-strong)] hover:bg-muted',
-  danger: 'border-border bg-card text-destructive hover:border-destructive/40 hover:bg-destructive/5',
+  primary: 'ao-gradient-primary border-transparent text-white shadow-[0_6px_16px_-8px_rgb(70_95_255/0.6)] hover:brightness-110',
+  outline: 'border-border bg-card text-foreground hover:border-primary/40 hover:text-primary',
+  success: 'border-emerald-500/40 bg-card text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400',
+  danger: 'border-red-500/40 bg-card text-red-700 hover:bg-red-500/10 dark:text-red-400',
   ghost: 'border-transparent bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground',
 };
 
@@ -209,8 +215,8 @@ export const ActionButton = React.forwardRef<
       ref={ref}
       type={type}
       className={cn(
-        'ao-focus inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
-        size === 'sm' ? 'min-h-8 px-2.5 text-xs' : 'min-h-9 px-3 text-sm',
+        'ao-focus inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50',
+        size === 'sm' ? 'min-h-8 px-2.5 text-xs' : 'min-h-9 px-3 text-xs sm:text-table',
         actionVariant[variant],
         className,
       )}
@@ -224,7 +230,7 @@ export const ActionButton = React.forwardRef<
 
 /** Class for selects/date inputs in list toolbars, matching SearchField. */
 export const fieldClass =
-  'h-9 w-full min-w-0 rounded-lg border border-border bg-card px-2.5 text-table text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15';
+  'h-9 w-full min-w-0 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15';
 
 /** Chip (quick filter / segmented option). */
 export function Chip({ active, onClick, children, className }: { active?: boolean; onClick?: () => void; children: React.ReactNode; className?: string }) {
@@ -234,8 +240,8 @@ export function Chip({ active, onClick, children, className }: { active?: boolea
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'ao-focus inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-table font-medium transition-colors',
-        active ? 'border-primary/40 bg-[var(--primary-soft)] text-primary' : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
+        'ao-focus inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors',
+        active ? 'border-primary/30 bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
         className,
       )}
     >
@@ -267,7 +273,7 @@ export function SearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel || placeholder}
-        className="h-9 w-full rounded-lg border border-border bg-card pl-9 pr-8 text-sm text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
+        className="h-9 w-full rounded-xl border border-border bg-card pl-9 pr-8 text-sm text-foreground transition hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button type="button" onClick={() => onChange('')} aria-label="Hapus pencarian" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
@@ -282,7 +288,7 @@ export function SearchField({
 export function EmptyState({ title, description, icon, action, compact }: { title: string; description?: string; icon?: IconEl; action?: React.ReactNode; compact?: boolean }) {
   return (
     <div className={cn('flex flex-col items-center justify-center text-center', compact ? 'gap-1.5 py-8' : 'gap-2 py-12')}>
-      <span className="text-muted-foreground" aria-hidden>
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
         {icon ? React.cloneElement(icon, { className: 'h-5 w-5' }) : <Inbox className="h-5 w-5" />}
       </span>
       <p className="text-sm font-medium text-foreground">{title}</p>
@@ -295,7 +301,7 @@ export function EmptyState({ title, description, icon, action, compact }: { titl
 export function ErrorState({ title = 'Data tidak bisa dimuat', description, onRetry }: { title?: string; description?: string; onRetry?: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 py-10 text-center ao-tone-red">
-      <span className="ao-tone-text" aria-hidden>
+      <span className="ao-tone-icon flex h-11 w-11 items-center justify-center rounded-2xl">
         <AlertTriangle className="h-5 w-5" />
       </span>
       <p className="text-sm font-medium text-foreground">{title}</p>
@@ -375,7 +381,7 @@ export function ThemeSwitcher({ compact }: { compact?: boolean }) {
               onClick={() => { setMode(m.mode); setOpen(false); }}
               className={cn(
                 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors',
-                mode === m.mode ? 'bg-primary/10 font-semibold text-primary dark:text-primary' : 'text-foreground hover:bg-muted',
+                mode === m.mode ? 'bg-primary/10 font-semibold text-primary dark:text-[#a5b4fc]' : 'text-foreground hover:bg-muted',
               )}
             >
               {React.cloneElement(m.icon, { className: 'h-4 w-4' })}

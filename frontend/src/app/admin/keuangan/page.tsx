@@ -537,7 +537,7 @@ export default function KeuanganPage() {
       <div className="space-y-6" aria-busy="true">
         <div className="space-y-2"><Skeleton className="h-7 w-52" /><Skeleton className="h-4 w-40" /></div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[124px] rounded-2xl" />)}
+          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
         </div>
         <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
@@ -582,7 +582,7 @@ export default function KeuanganPage() {
       <div className="ao-card min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-foreground">{t('keuangan.transactions')}</h2>
+            <h2 className="text-[15px] font-semibold text-foreground">{t('keuangan.transactions')}</h2>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <ActionButton size="sm" variant="success" icon={<Download />} onClick={() => handleExport("excel")} disabled={!startDate || !endDate} title={!startDate || !endDate ? 'Isi tanggal mulai dan akhir untuk ekspor' : undefined}>Excel</ActionButton>

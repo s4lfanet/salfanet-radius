@@ -284,7 +284,8 @@ export default function FiberCoresPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Circle className="h-5 w-5" /></span>
             {t('fiberCore.title')}
           </h1>
           <p className="text-xs text-gray-500">{t('fiberCore.subtitle')}</p>
@@ -404,7 +405,7 @@ export default function FiberCoresPage() {
             <button
               onClick={() => openActionDialog('assign')}
               disabled={selectedCores.size !== 1}
-              className="px-2 py-1 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-50"
+              className="px-2 py-1 text-xs ao-gradient-primary hover:brightness-110 text-white rounded disabled:opacity-50"
             >
               Assign
             </button>
@@ -559,7 +560,7 @@ export default function FiberCoresPage() {
       {/* Action Dialog */}
       {isActionDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-2xl shadow-lg max-w-md w-full border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-md w-full border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 {actionType === 'assign' && <Tag className="h-4 w-4 text-blue-500" />}

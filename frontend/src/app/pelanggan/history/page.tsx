@@ -508,7 +508,7 @@ export default function PaymentHistoryPage() {
             <div className="p-1.5 bg-warning/20 rounded-lg border border-warning/30 flex items-center justify-center"><Clock className="w-4 h-4 text-warning" /></div>
             <h2 className="text-sm font-bold text-warning">
               Belum Bayar
-              <span className="ml-2 px-2 py-0.5 bg-warning/20 text-warning text-xs rounded-md border border-warning/30">{pendingPayments.length}</span>
+              <span className="ml-2 px-2 py-0.5 bg-warning/20 text-warning text-xs rounded-full border border-warning/30">{pendingPayments.length}</span>
             </h2>
           </div>
 
@@ -532,7 +532,7 @@ export default function PaymentHistoryPage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <p className="font-mono text-xs font-bold text-foreground">{payment.invoiceNumber}</p>
+                            <p className="font-mono text-xs font-bold text-foreground tracking-wide">{payment.invoiceNumber}</p>
                             {invoiceLabel && (
                               <span className={`px-1.5 py-0.5 text-xs font-bold rounded-md border ${
                                 payment.isPackageChange
@@ -634,7 +634,7 @@ export default function PaymentHistoryPage() {
           <div className="p-1.5 bg-success/20 rounded-lg border border-success/30 flex items-center justify-center"><CheckCircle className="w-4 h-4 text-success" /></div>
           <h2 className="text-sm font-bold text-success">
             Lunas
-            <span className="ml-2 px-2 py-0.5 bg-success/20 text-success text-xs rounded-md border border-success/30">{paidPayments.length}</span>
+            <span className="ml-2 px-2 py-0.5 bg-success/20 text-success text-xs rounded-full border border-success/30">{paidPayments.length}</span>
           </h2>
         </div>
 
@@ -661,7 +661,7 @@ export default function PaymentHistoryPage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="font-mono text-xs font-bold text-foreground">{payment.invoiceNumber}</p>
+                            <p className="font-mono text-xs font-bold text-foreground tracking-wide">{payment.invoiceNumber}</p>
                             {invoiceLabel && (
                               <span className={`px-2 py-0.5 text-xs font-bold rounded-md border ${
                                 payment.isPackageChange
@@ -770,7 +770,7 @@ export default function PaymentHistoryPage() {
       {/* -- PAYMENT METHOD CHOICE MODAL ---------------------------------- */}
       {paymentChoiceVisible && selectedPaymentInvoice && (
         <>
-          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60" onClick={() => setPaymentChoiceVisible(false)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setPaymentChoiceVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
@@ -819,7 +819,7 @@ export default function PaymentHistoryPage() {
       {/* -- GATEWAY SELECTION DIALOG ------------------------------------ */}
       {gatewayDialogVisible && selectedPaymentInvoice && (
         <>
-          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60" onClick={() => setGatewayDialogVisible(false)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setGatewayDialogVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-cyan-500/40  overflow-hidden">
@@ -867,7 +867,7 @@ export default function PaymentHistoryPage() {
       {/* -- OFFLINE PAYMENT FORM ---------------------------------------- */}
       {offlineDialogVisible && selectedPaymentInvoice && (
         <>
-          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60" onClick={() => !submittingOffline && setOfflineDialogVisible(false)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => !submittingOffline && setOfflineDialogVisible(false)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-md max-h-[90vh] flex flex-col">
               <CyberCard className="bg-card/95 dark:bg-card/95 border border-border overflow-hidden flex flex-col max-h-[90vh]">
@@ -999,7 +999,7 @@ export default function PaymentHistoryPage() {
       {/* -- DETAIL MODAL ------------------------------------------------- */}
       {selectedDetail && (
         <>
-          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60" onClick={() => setSelectedDetail(null)} />
+          <div className="fixed inset-0 z-50 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setSelectedDetail(null)} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-sm">
               <CyberCard className={`bg-card/95 dark:bg-card/95 border-2 overflow-hidden ${
@@ -1025,7 +1025,7 @@ export default function PaymentHistoryPage() {
                       </div>
                       <div>
                         <h3 className="text-sm font-bold text-foreground">Detail Invoice</h3>
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-md border mt-0.5 ${
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-full border mt-0.5 ${
                           selectedDetail.status === 'PAID' ? 'bg-success/15 text-success border-success/30' :
                           selectedDetail.status === 'OVERDUE' ? 'bg-destructive/15 text-destructive border-destructive/30' :
                           'bg-warning/15 text-warning border-warning/30'

@@ -13,7 +13,7 @@ export function ConnectionBadge({ state }: { state: ConnectionState }) {
   const s = STATE_STYLE[state];
   const Icon = state === 'online' ? Wifi : state === 'offline' ? WifiOff : HelpCircle;
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold ${s.cls}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold ${s.cls}`}>
       <Icon className="h-3 w-3" />
       {s.label}
     </span>

@@ -139,7 +139,7 @@ export default function CollectorNotificationBell() {
       >
         {push.on ? <BellRing className="w-5 h-5" /> : <Bell className="w-5 h-5" />}
         {unread > 0 && (
-          <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 bg-red-600 text-white text-xs font-bold rounded-md flex items-center justify-center" aria-hidden>
+          <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 bg-red-600 text-white text-xs font-bold rounded-full flex items-center justify-center" aria-hidden>
             {unread > 9 ? '9+' : unread}
           </span>
         )}

@@ -266,14 +266,14 @@ export function CameraPhotoInput({
             loading="lazy"
           />
           {/* Success badge */}
-          <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-2 py-0.5 text-xs bg-black/60 text-green-400 rounded-md">
+          <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-2 py-0.5 text-xs bg-black/60 text-green-400 rounded-full backdrop-blur-sm">
             <CheckCircle2 className="w-2.5 h-2.5" /> Foto tersimpan
           </div>
           {/* Delete button */}
           <button
             type="button"
             onClick={handleRemove}
-            className="absolute top-1.5 right-1.5 bg-red-500/90 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 z-10"
+            className="absolute top-1.5 right-1.5 bg-red-500/90 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 z-10 backdrop-blur-sm"
            aria-label="Tutup">
             <X className="w-3 h-3" />
           </button>
@@ -281,7 +281,7 @@ export function CameraPhotoInput({
           <div className="absolute bottom-0 inset-x-0 flex gap-1.5 px-2 py-1.5 bg-gradient-to-t from-black/70 to-transparent">
             <label
               htmlFor={uploading ? undefined : galleryId}
-              className={`flex items-center gap-1 px-2.5 py-1 text-xs bg-white/10 text-white rounded-md hover:bg-white/20 ${uploading ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer'}`}
+              className={`flex items-center gap-1 px-2.5 py-1 text-xs bg-white/10 text-white rounded-full hover:bg-white/20 backdrop-blur-sm ${uploading ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer'}`}
             >
               <ImageIcon className="w-3 h-3" /> Galeri
             </label>
@@ -289,7 +289,7 @@ export function CameraPhotoInput({
               type="button"
               onClick={() => startCamera()}
               disabled={uploading}
-              className="flex items-center gap-1 px-2.5 py-1 text-xs bg-white/10 text-white rounded-md hover:bg-white/20 disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1 text-xs bg-white/10 text-white rounded-full hover:bg-white/20 backdrop-blur-sm disabled:opacity-50"
             >
               <Camera className="w-3 h-3" /> Kamera
             </button>
