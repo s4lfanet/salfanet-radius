@@ -219,13 +219,14 @@ export default function RekapVoucherPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.rekapVoucherTitle')}</h1>
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><BarChart3 className="h-5 w-5" /></span>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('hotspot.rekapVoucherTitle')}</h1>
         </div>
         <div className="flex gap-2">
           <button onClick={() => refetchRekap()} className="p-2 rounded-lg border border-border hover:bg-muted transition-colors" title="Refresh">
             <RefreshCw className="w-4 h-4 text-muted-foreground" />
           </button>
-          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)] transition-colors">
+          <button onClick={handleExport} className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium ao-gradient-primary text-white rounded-xl hover:brightness-110 transition-colors">
             <Download className="w-3.5 h-3.5" />
             Export
           </button>
@@ -509,7 +510,7 @@ export default function RekapVoucherPage() {
               <div className="flex items-center gap-1">
                 {(['', 'WAITING', 'SOLD', 'ACTIVE', 'EXPIRED'] as const).map(f => (
                   <button key={f} onClick={() => openVoucherModal(voucherModal.batchCode, f)}
-                    className={`px-2 py-0.5 text-xs rounded-md transition-colors ${voucherModal.filter === f ? 'bg-primary text-white' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>
+                    className={`px-2 py-0.5 text-xs rounded-full transition-colors ${voucherModal.filter === f ? 'bg-primary text-white' : 'bg-muted text-muted-foreground hover:text-foreground'}`}>
                     {f === '' ? 'Semua' : f === 'WAITING' ? 'Stok' : f === 'SOLD' ? 'Terjual' : f === 'ACTIVE' ? 'Aktif' : 'Expired'}
                   </button>
                 ))}
@@ -538,7 +539,7 @@ export default function RekapVoucherPage() {
                           </div>
                         )}
                       </div>
-                      <span className={`text-xs px-1.5 py-0.5 rounded-md shrink-0 font-medium ${v.status === 'WAITING' ? 'bg-green-500/10 text-green-500' : v.status === 'ACTIVE' ? 'bg-green-400/10 text-green-600 dark:text-green-400' : 'bg-muted text-muted-foreground'}`}>
+                      <span className={`text-xs px-1.5 py-0.5 rounded-full shrink-0 font-medium ${v.status === 'WAITING' ? 'bg-green-500/10 text-green-500' : v.status === 'ACTIVE' ? 'bg-green-400/10 text-green-600 dark:text-green-400' : 'bg-muted text-muted-foreground'}`}>
                         {v.status === 'WAITING' ? 'STOK' : v.status === 'ACTIVE' ? 'AKTIF' : 'EXP'}
                       </span>
                     </div>

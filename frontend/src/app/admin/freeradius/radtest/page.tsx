@@ -66,7 +66,8 @@ export default function RadTestPage() {
         <div className="space-y-6">
             {/* Header */}
             <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+                <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+                    <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Shield className="h-5 w-5" /></span>
                     {t('radius.radTestTitle')}
                 </h1>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -94,7 +95,7 @@ export default function RadTestPage() {
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 placeholder="Enter PPPoE username"
-                                className="w-full px-4 py-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
+                                className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                             />
                         </div>
 
@@ -109,7 +110,7 @@ export default function RadTestPage() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter password"
-                                className="w-full px-4 py-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
+                                className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                             />
                         </div>
 
@@ -125,7 +126,7 @@ export default function RadTestPage() {
                                     value={nasIP}
                                     onChange={(e) => setNasIP(e.target.value)}
                                     placeholder="127.0.0.1"
-                                    className="w-full px-4 py-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
+                                    className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                                 />
                             </div>
                             <div>
@@ -137,7 +138,7 @@ export default function RadTestPage() {
                                     value={nasPort}
                                     onChange={(e) => setNasPort(e.target.value)}
                                     placeholder="1812"
-                                    className="w-full px-4 py-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
+                                    className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                                 />
                             </div>
                         </div>
@@ -153,7 +154,7 @@ export default function RadTestPage() {
                                 value={secret}
                                 onChange={(e) => setSecret(e.target.value)}
                                 placeholder="NAS shared secret"
-                                className="w-full px-4 py-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
+                                className="w-full px-4 py-2.5 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/15 focus:border-primary hover:border-primary/40"
                             />
                             <p className="text-xs text-muted-foreground mt-1">
                                 {t('radius.secretHint')}
@@ -164,7 +165,7 @@ export default function RadTestPage() {
                         <button
                             onClick={handleTest}
                             disabled={testing}
-                            className="w-full flex items-center justify-center gap-2 px-4 py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white font-medium rounded-xl transition-colors disabled:opacity-50"
+                            className="w-full flex items-center justify-center gap-2 px-4 py-3 ao-gradient-primary hover:brightness-110 text-white font-medium rounded-xl transition-colors disabled:opacity-50"
                         >
                             {testing ? (
                                 <>

@@ -121,7 +121,8 @@ export default function OLTAlertsPage() {
             </button>
           </Link>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><AlertCircle className="h-5 w-5" /></span>
               OLT Alerts
             </h1>
             <p className="text-xs text-muted-foreground">
@@ -136,7 +137,7 @@ export default function OLTAlertsPage() {
             <button
               onClick={handleResolveAll}
               disabled={resolvingAll}
-              className="inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-60"
+              className="inline-flex items-center px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded disabled:opacity-60"
             >
               <ShieldCheck className={`h-3 w-3 mr-1 ${resolvingAll ? 'animate-pulse' : ''}`} />
               Selesaikan Semua ({unresolvedCount})

@@ -469,7 +469,7 @@ export default function SplicePointsSection({
       {/* Create Splice Dialog */}
       {isCreateDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-2xl shadow-lg max-w-xl w-full max-h-[90vh] overflow-y-auto border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-xl w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">

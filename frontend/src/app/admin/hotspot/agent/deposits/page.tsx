@@ -98,7 +98,7 @@ export default function AgentDepositsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Deposit Agen</h1>
+        <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Deposit Agen</h1>
         <p className="text-sm text-muted-foreground mt-1">Verifikasi deposit saldo agen</p>
       </div>
 

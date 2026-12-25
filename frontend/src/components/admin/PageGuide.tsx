@@ -124,7 +124,7 @@ export function PageGuideButton() {
             <Link
               href="/admin/panduan"
               onClick={close}
-              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl ao-gradient-primary px-4 text-sm font-medium text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Urutan setup &amp; semua panduan
             </Link>

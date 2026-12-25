@@ -127,7 +127,8 @@ export default function AgentReportPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Users className="h-5 w-5" /></span>
               Laporan Reseller/Agent
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">

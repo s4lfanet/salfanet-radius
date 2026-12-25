@@ -52,7 +52,7 @@ const cyberButtonVariants = cva(
           'bg-destructive text-destructive-foreground',
           'border border-destructive',
           'shadow-sm',
-          'hover:bg-destructive/90 hover:border-destructive/90 hover:shadow-md',
+          'hover:bg-destructive/90 hover:border-destructive/90 hover:shadow-md hover:shadow-destructive/20',
           'active:scale-[0.98]',
         ].join(' '),
 
@@ -61,7 +61,7 @@ const cyberButtonVariants = cva(
           'bg-success text-success-foreground',
           'border border-success',
           'shadow-sm',
-          'hover:bg-success/90 hover:border-success/90 hover:shadow-md',
+          'hover:bg-success/90 hover:border-success/90 hover:shadow-md hover:shadow-success/20',
           'active:scale-[0.98]',
         ].join(' '),
 
@@ -70,7 +70,7 @@ const cyberButtonVariants = cva(
           'bg-warning text-warning-foreground',
           'border border-warning',
           'shadow-sm',
-          'hover:bg-warning/90 hover:border-warning/90 hover:shadow-md',
+          'hover:bg-warning/90 hover:border-warning/90 hover:shadow-md hover:shadow-warning/20',
           'active:scale-[0.98]',
         ].join(' '),
 
@@ -92,7 +92,7 @@ const cyberButtonVariants = cva(
 
         // Link
         link: [
-          'bg-transparent text-primary dark:text-primary underline-offset-4',
+          'bg-transparent text-primary dark:text-[#a5b4fc] underline-offset-4',
           'border-none shadow-none',
           'hover:underline',
         ].join(' '),

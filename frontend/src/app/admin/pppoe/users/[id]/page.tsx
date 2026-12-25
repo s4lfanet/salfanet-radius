@@ -216,7 +216,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">Detail Pelanggan PPPoE</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Detail Pelanggan PPPoE</h1>
           <p className="text-xs text-muted-foreground font-mono">ID: {user.customerId || user.id}</p>
         </div>
         <button onClick={fetchData} className="ml-auto p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground" title="Refresh">
@@ -238,7 +238,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold border ${getStatusStyle(user.status)}`}>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${getStatusStyle(user.status)}`}>
               {user.status === 'active'   && <Shield className="w-3 h-3" />}
               {user.status === 'isolated' && <ShieldOff className="w-3 h-3" />}
               {user.status === 'blocked'  && <Ban className="w-3 h-3" />}
@@ -536,7 +536,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
             <FileText className="w-4 h-4 text-primary" />
             <span className="font-semibold text-sm text-foreground">Riwayat Invoice</span>
             {unpaidInvoices.length > 0 && (
-              <span className="px-2 py-0.5 bg-destructive/15 text-destructive text-xs font-bold rounded-md">
+              <span className="px-2 py-0.5 bg-destructive/15 text-destructive text-xs font-bold rounded-full">
                 {unpaidInvoices.length} belum bayar
               </span>
             )}
@@ -603,7 +603,7 @@ export default function PppoeUserDetailPage({ params }: { params: Promise<{ id: 
                 href={unpaidInvoices[0].paymentToken ? `/pay/${unpaidInvoices[0].paymentToken}` : unpaidInvoices[0].paymentLink!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white text-xs font-semibold rounded hover:bg-[var(--primary-hover)] transition-colors">
+                className="flex items-center gap-1.5 px-3 py-1.5 ao-gradient-primary text-white text-xs font-semibold rounded hover:brightness-110 transition-colors">
                 <CreditCard className="w-3.5 h-3.5" />
                 Bayar Sekarang
               </a>

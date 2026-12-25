@@ -232,7 +232,8 @@ export default function FiberCablesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Cable className="h-5 w-5" /></span>
             {t('fiberCable.title')}
           </h1>
           <p className="text-xs text-gray-500">{t('fiberCable.subtitle')}</p>
@@ -247,7 +248,7 @@ export default function FiberCablesPage() {
           </button>
           <button
             onClick={() => { resetForm(); setIsDialogOpen(true); }}
-            className="px-3 py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded flex items-center gap-1"
+            className="px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded flex items-center gap-1"
           >
             <Plus className="h-3 w-3" />
             {t('fiberCable.add')}
@@ -343,7 +344,7 @@ export default function FiberCablesPage() {
                     <p className="text-xs text-gray-500">{cable.name}</p>
                   </div>
                 </div>
-                <span className={`px-2 py-0.5 text-xs rounded-md border ${
+                <span className={`px-2 py-0.5 text-xs rounded-full border ${
                   (cable.status === 'ACTIVE') 
                     ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-green-300'
                     : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400 border-gray-300'
@@ -420,7 +421,7 @@ export default function FiberCablesPage() {
       {/* Add/Edit Dialog */}
       {isDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-2xl shadow-lg max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">
@@ -575,7 +576,7 @@ export default function FiberCablesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl"
+                  className="px-4 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl"
                 >
                   {editingCable ? t('common.update') : t('common.create')}
                 </button>
@@ -588,7 +589,7 @@ export default function FiberCablesPage() {
       {/* Detail Dialog */}
       {isDetailDialogOpen && selectedCable && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-2xl shadow-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between sticky top-0 bg-card">
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-2">

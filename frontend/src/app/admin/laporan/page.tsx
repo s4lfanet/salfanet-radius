@@ -215,7 +215,8 @@ export default function LaporanPage() {
       {/* ── Header ── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><BarChart3 className="h-5 w-5" /></span>
             {t('laporan.title')}
           </h1>
           <p className="text-sm text-slate-400 mt-1">{t('laporan.subtitle')}</p>
@@ -223,7 +224,7 @@ export default function LaporanPage() {
       </div>
 
       {/* ── Filter Card ── */}
-      <div className="bg-card dark:bg-slate-800/60 border border-border rounded-2xl p-6 ">
+      <div className="bg-card dark:bg-slate-800/60 backdrop-blur border border-border rounded-2xl p-6 ">
         <div className="flex items-center gap-2 mb-5">
           <Filter className="w-4 h-4 text-primary" />
           <span className="text-sm font-semibold text-foreground dark:text-slate-300">{t('laporan.filterTitle')}</span>
@@ -264,7 +265,7 @@ export default function LaporanPage() {
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-lg text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+              className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-[10px] text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
             />
           </div>
 
@@ -277,7 +278,7 @@ export default function LaporanPage() {
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-lg text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+              className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-[10px] text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
             />
           </div>
 
@@ -294,7 +295,7 @@ export default function LaporanPage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-lg text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                className="w-full px-3 py-2.5 bg-card border border-border text-foreground rounded-[10px] text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
               >
                 {statusOptions.map(s => (
                   <option key={s.value} value={s.value}>{s.label}</option>
@@ -396,7 +397,7 @@ export default function LaporanPage() {
 
       {/* ── Data Preview Table ── */}
       {loaded && rows.length > 0 && (
-        <div className="bg-card dark:bg-slate-800/60 border border-border/50 dark:border-slate-700/50 rounded-2xl overflow-hidden">
+        <div className="bg-card dark:bg-slate-800/60 backdrop-blur border border-border/50 dark:border-slate-700/50 rounded-2xl overflow-hidden">
           <div className="px-5 py-4 border-b border-border/50 dark:border-slate-700/50 flex items-center justify-between">
             <span className="text-sm font-semibold text-foreground dark:text-slate-300">
               {t('laporan.previewData', { count: String(Math.min(rows.length, 100)), total: String(rows.length) })}
@@ -424,7 +425,7 @@ export default function LaporanPage() {
                         title={col === 'Catatan' ? String(row[col] ?? '') : undefined}
                       >
                         {col === 'Status'
-                          ? <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${getStatusBadge(String(row[col]))}`}>{translateStatus(row[col])}</span>
+                          ? <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${getStatusBadge(String(row[col]))}`}>{translateStatus(row[col])}</span>
                           : String(row[col] ?? '-')
                         }
                       </td>
@@ -466,7 +467,7 @@ function SummaryCard({ label, value, icon, color }: { label: string; value: Reac
     red:    'text-rose-400 border-rose-500/30',
   };
   return (
-    <div className={`bg-card dark:bg-slate-800/60 border rounded-xl p-4 ${colorMap[color] || colorMap.cyan}`}>
+    <div className={`bg-card dark:bg-slate-800/60 backdrop-blur border rounded-xl p-4 ${colorMap[color] || colorMap.cyan}`}>
       <div className={`flex items-center gap-2 mb-2 ${colorMap[color]?.split(' ')[0]}`}>
         {icon}
         <span className="text-xs font-bold opacity-80">{label}</span>

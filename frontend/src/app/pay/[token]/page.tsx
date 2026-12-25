@@ -275,7 +275,7 @@ export default function PaymentPage() {
             {/* Customer Info */}
             <div>
               <p className="text-xs font-bold text-brand-500 mb-2 flex items-center gap-2">
-                <span className="w-6 h-[1px] bg-border"></span>
+                <span className="w-6 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
                 Informasi Pelanggan
               </p>
               <div className="bg-card/50 rounded-xl p-3 space-y-2.5">

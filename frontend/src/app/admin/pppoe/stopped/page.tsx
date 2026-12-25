@@ -302,7 +302,8 @@ export default function StoppedSubscriptionsPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><UserX className="h-5 w-5" /></span>
             Pelanggan berhenti
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5 max-w-xl">
@@ -441,7 +442,7 @@ export default function StoppedSubscriptionsPage() {
                 placeholder="Cari nama, username, ID pelanggan, telepon, paket, atau area"
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-                className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
+                className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
               />
             </div>
             <button
@@ -603,14 +604,14 @@ export default function StoppedSubscriptionsPage() {
       {/* Delete confirmation */}
       {deleteUserId && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4"
           onClick={closeDeleteModal}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-title"
-            className="bg-card border border-border rounded-2xl p-5 max-w-sm w-full shadow-lg"
+            className="bg-card border border-border rounded-[20px] p-5 max-w-sm w-full shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 id="delete-title" className="text-base font-semibold text-foreground flex items-center gap-2">
@@ -628,7 +629,7 @@ export default function StoppedSubscriptionsPage() {
               type="password"
               value={deletePassword}
               onChange={(e) => setDeletePassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-card border border-border rounded-lg focus:outline-none focus:border-destructive/50 hover:border-primary/40"
+              className="w-full px-3 py-2 text-sm bg-card border border-border rounded-[10px] focus:outline-none focus:border-destructive/50 hover:border-primary/40"
               autoFocus
               onKeyDown={(e) => { if (e.key === 'Enter' && !deleting && deletePassword.trim()) handleDelete(); }}
             />

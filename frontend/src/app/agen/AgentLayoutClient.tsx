@@ -88,7 +88,7 @@ function AgentSidebar({
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -98,7 +98,7 @@ function AgentSidebar({
         'salfanet-portal-sidebar',
           'fixed top-0 left-0 h-dvh z-50 transition duration-300 ease-in-out',
         'w-64 bg-sidebar border-r border-sidebar-border',
-        '',
+        'shadow-[5px_0_20px_rgba(0,0,0,0.25)]',
         'flex flex-col safe-area-inset-left',
         sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         'lg:translate-x-0' // Always visible on desktop
@@ -117,7 +117,7 @@ function AgentSidebar({
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold text-gray-800 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
                   {company.name || t('agent.portal.title')}
                 </h1>
                 <p className="text-xs text-muted-foreground">{t('agent.portal.subtitle')}</p>
@@ -323,7 +323,7 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="lg:ml-64 min-h-dvh flex flex-col">
         {/* Desktop Header */}
-        <header className="salfanet-portal-header hidden lg:block sticky top-0 z-20 border-b border-border shadow-theme-sm">
+        <header className="salfanet-portal-header hidden lg:block sticky top-0 z-20 bg-background/80 border-b border-border shadow-theme-sm">
           <div className="px-6 py-3 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold text-foreground">{t('agent.portal.welcome')}</h2>
@@ -347,7 +347,7 @@ function AgentLayoutInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile Header */}
-        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 border-b border-border shadow-theme-sm safe-area-inset-top">
+        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 bg-background/95 border-b border-border shadow-theme-sm safe-area-inset-top">
           <div className="px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button

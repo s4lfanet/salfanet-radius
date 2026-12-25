@@ -63,7 +63,7 @@ export default function GenieACSConfigPage() {
     <div className="p-4 md:p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">GenieACS Config</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">GenieACS Config</h1>
           <p className="text-sm text-slate-500">Konfigurasi runtime GenieACS NBI</p>
         </div>
         <button
@@ -156,7 +156,7 @@ export default function GenieACSConfigPage() {
               setNewId('');
               setNewValue('');
             }}
-            className="px-3 py-2 text-sm ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl"
+            className="px-3 py-2 text-sm ao-gradient-primary hover:brightness-110 text-white rounded-xl"
           >
             Add
           </button>

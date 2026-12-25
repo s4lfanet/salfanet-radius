@@ -68,7 +68,7 @@ export function SplitterDiagram({
             <p className="text-sm text-gray-600">{node.name}</p>
           </div>
           <div className="text-right">
-            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${
+            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
               node.status === 'ACTIVE' ? 'bg-green-100 text-green-800' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 text-yellow-800' :
               'bg-gray-100 text-gray-800'

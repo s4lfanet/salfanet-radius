@@ -375,8 +375,9 @@ export default function PushNotificationsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
+          <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bell className="h-5 w-5" /></span>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold tracking-tight text-foreground">
               {t('pushNotif.title')}
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -398,7 +399,7 @@ export default function PushNotificationsPage() {
               <div className="p-2 bg-blue-500/10 rounded-lg flex items-center justify-center">
                 <Users className="w-5 h-5 text-blue-600" />
               </div>
-              <span className="text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-500/15 px-2 py-0.5 rounded-md">total</span>
+              <span className="text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-500/15 px-2 py-0.5 rounded-full">total</span>
             </div>
             <p className="text-lg sm:text-2xl font-bold tracking-tight">{loading ? '-' : stats?.totalUsers ?? 0}</p>
             <p className="text-xs text-muted-foreground mt-1">{t('pushNotif.totalCustomers')}</p>
@@ -411,7 +412,7 @@ export default function PushNotificationsPage() {
               <div className="p-2 bg-emerald-500/10 rounded-lg flex items-center justify-center">
                 <Smartphone className="w-5 h-5 text-emerald-600" />
               </div>
-              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-500/15 px-2 py-0.5 rounded-md">push</span>
+              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-500/15 px-2 py-0.5 rounded-full">push</span>
             </div>
             <p className="text-lg sm:text-2xl font-bold tracking-tight text-emerald-600">{loading ? '-' : stats?.customersReachable ?? stats?.usersWithTokens ?? 0}</p>
             <p className="text-xs text-muted-foreground mt-1">{t('pushNotif.registeredPush')}</p>
@@ -424,7 +425,7 @@ export default function PushNotificationsPage() {
               <div className="p-2 bg-orange-500/10 rounded-lg flex items-center justify-center">
                 <RadioTower className="w-5 h-5 text-orange-600" />
               </div>
-              <span className="text-xs font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-500/15 px-2 py-0.5 rounded-md">sent</span>
+              <span className="text-xs font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-500/15 px-2 py-0.5 rounded-full">sent</span>
             </div>
             <p className="text-lg sm:text-2xl font-bold tracking-tight">{loading ? '-' : stats?.totalBroadcasts ?? 0}</p>
             <p className="text-xs text-muted-foreground mt-1">{t('pushNotif.totalBroadcast')}</p>
@@ -491,7 +492,7 @@ export default function PushNotificationsPage() {
                       key={role.value}
                       onClick={() => handleRoleChange(role.value)}
                       className={`flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 transition duration-200
-                        ${active ? role.activeColor : `${role.color}`}`}
+                        ${active ? role.activeColor : `${role.color} hover:scale-[1.02]`}`}
                     >
                       <RoleIcon className="w-5 h-5" />
                       <span className="text-xs font-bold">{role.label}</span>
@@ -526,7 +527,7 @@ export default function PushNotificationsPage() {
                             setNotifType(nt.value);
                           }}
                           className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition duration-200
-                            ${active ? nt.activeColor : `${nt.color}`}`}
+                            ${active ? nt.activeColor : `${nt.color} hover:scale-[1.02]`}`}
                         >
                           <Icon className="w-6 h-6" />
                           <span className="text-xs font-semibold text-center leading-tight">{nt.label}</span>
@@ -766,7 +767,7 @@ export default function PushNotificationsPage() {
                           <div className="w-20 h-1 bg-gray-700 rounded-full" />
                         </div>
                         {/* Notification card */}
-                        <div className="bg-white/10 rounded-xl p-3.5 mx-1 mb-2">
+                        <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 mx-1 mb-2">
                           <div className="flex items-start gap-2.5">
                             <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                               <Bell className="w-4 h-4 text-white" />

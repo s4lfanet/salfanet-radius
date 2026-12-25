@@ -420,7 +420,7 @@ export default function CustomerDashboard() {
         <div className="flex items-start justify-between gap-3 min-w-0">
           <div className="min-w-0">
             <p className="text-sm text-muted-foreground">Selamat datang,</p>
-            <h1 className="mt-0.5 truncate text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">{user.name}</h1>
+            <h1 className="mt-0.5 truncate text-[1.5rem] font-bold leading-tight tracking-tight text-foreground sm:text-[1.75rem]">{user.name}</h1>
             <p className="text-xs text-muted-foreground font-mono">@{user.username}</p>
           </div>
           {isExpired
@@ -453,7 +453,7 @@ export default function CustomerDashboard() {
         <div className="mt-4 flex gap-2">
           <button
             onClick={() => router.push('/pelanggan/renewal')}
-            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--primary-hover)]"
+            className="ao-focus ao-gradient-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
           >
             <RefreshCw className="h-4 w-4" />
             Perpanjang
@@ -522,23 +522,23 @@ export default function CustomerDashboard() {
       {/* -- Quick Actions Grid ------------------------------------------ */}
       <div>
         <p className="text-sm font-semibold text-foreground mb-2 px-1">Menu cepat</p>
-        <div className="grid grid-cols-4 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-7">
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2">
           {([
-            { name: 'Riwayat',      href: '/pelanggan/history',       icon: Receipt },
-            { name: 'WiFi',         href: '/pelanggan/wifi',          icon: Wifi },
-            { name: 'Speed Test',   href: '/pelanggan/speedtest',     icon: Gauge },
-            { name: 'Bantuan',      href: '/pelanggan/tickets',       icon: MessageSquare },
-            { name: 'Upgrade',      href: '/pelanggan/upgrade',       icon: Package },
-            { name: 'Ajak Teman',   href: '/pelanggan/referral',      icon: Gift },
-            { name: 'Profil',       href: '/pelanggan/profile',       icon: User },
-          ] as const).map(({ name, href, icon: Icon }) => (
+            { name: 'Riwayat',      href: '/pelanggan/history',       icon: Receipt,       color: 'text-primary',  bg: 'bg-primary/10 border-border' },
+            { name: 'WiFi',         href: '/pelanggan/wifi',          icon: Wifi,          color: 'text-blue-600 dark:text-blue-400',    bg: 'bg-blue-500/10 border-blue-500/30' },
+            { name: 'Speed Test',   href: '/pelanggan/speedtest',     icon: Gauge,         color: 'text-cyan-700 dark:text-cyan-300',    bg: 'bg-cyan-500/10 border-cyan-500/30' },
+            { name: 'Bantuan',      href: '/pelanggan/tickets',       icon: MessageSquare, color: 'text-yellow-600 dark:text-yellow-400',  bg: 'bg-yellow-500/10 border-yellow-500/30' },
+            { name: 'Upgrade',      href: '/pelanggan/upgrade',       icon: Package,       color: 'text-orange-600 dark:text-orange-400',  bg: 'bg-orange-500/10 border-orange-500/30' },
+            { name: 'Ajak Teman',   href: '/pelanggan/referral',      icon: Gift,          color: 'text-pink-400',    bg: 'bg-pink-500/10 border-pink-500/30' },
+            { name: 'Profil',       href: '/pelanggan/profile',       icon: User,          color: 'text-slate-400',   bg: 'bg-slate-500/10 border-slate-500/30' },
+          ] as const).map(({ name, href, icon: Icon, color, bg }) => (
             <button
               key={href}
               onClick={() => router.push(href)}
-              className="ao-focus flex min-h-[72px] flex-col items-center justify-center gap-1.5 bg-card px-1 py-3 text-foreground transition-colors hover:bg-muted active:bg-muted"
+              className={`flex flex-col items-center justify-center gap-2 py-3 px-2 min-h-[80px] rounded-xl border transition active:scale-95 ${bg}`}
             >
-              <Icon className="h-5 w-5 shrink-0 text-primary" />
-              <span className="text-center text-xs font-medium">{name}</span>
+              <Icon className={`w-5 h-5 shrink-0 ${color}`} />
+              <span className={`text-xs font-bold text-center leading-tight break-words ${color}`}>{name}</span>
             </button>
           ))}
         </div>
@@ -553,7 +553,7 @@ export default function CustomerDashboard() {
               <div className="p-2 bg-accent/20 rounded-lg border border-accent/30 flex items-center justify-center">
                 <Wifi className="w-4 h-4 text-accent" />
               </div>
-              <h2 className="text-base font-semibold text-foreground">{t('customer.ontWifi')}</h2>
+              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.ontWifi')}</h2>
             </div>
             {ontDevice && (
               <button onClick={() => router.push('/pelanggan/wifi')} className="text-xs text-primary hover:underline">Detail</button>
@@ -644,7 +644,7 @@ export default function CustomerDashboard() {
               <div className="p-2 bg-success/20 rounded-lg border border-success/30 flex items-center justify-center">
                 <Receipt className="w-4 h-4 text-success" />
               </div>
-              <h2 className="text-base font-semibold text-foreground">{t('customer.invoices')}</h2>
+              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.invoices')}</h2>
             </div>
             <button onClick={() => router.push('/pelanggan/invoices')} className="text-xs text-primary hover:underline">Semua</button>
           </div>
@@ -663,10 +663,10 @@ export default function CustomerDashboard() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-0.5">
                           <p className="font-mono text-xs font-semibold text-foreground truncate">{invoice.invoiceNumber}</p>
-                          {isPaid ? <span className="px-1.5 py-0.5 bg-success/20 text-success text-xs rounded-md font-bold flex-shrink-0">Lunas</span>
-                          : isCancelled ? <span className="px-1.5 py-0.5 bg-muted text-muted-foreground text-xs rounded-md font-bold flex-shrink-0">Batal</span>
-                          : isOverdue ? <span className="px-1.5 py-0.5 bg-destructive/20 text-destructive text-xs rounded-md font-bold flex-shrink-0">Terlambat</span>
-                          : <span className="px-1.5 py-0.5 bg-warning/20 text-warning text-xs rounded-md font-bold flex-shrink-0">Belum Bayar</span>}
+                          {isPaid ? <span className="px-1.5 py-0.5 bg-success/20 text-success text-xs rounded-full font-bold flex-shrink-0">Lunas</span>
+                          : isCancelled ? <span className="px-1.5 py-0.5 bg-muted text-muted-foreground text-xs rounded-full font-bold flex-shrink-0">Batal</span>
+                          : isOverdue ? <span className="px-1.5 py-0.5 bg-destructive/20 text-destructive text-xs rounded-full font-bold flex-shrink-0">Terlambat</span>
+                          : <span className="px-1.5 py-0.5 bg-warning/20 text-warning text-xs rounded-full font-bold flex-shrink-0">Belum Bayar</span>}
                         </div>
                         <div className="flex items-center justify-between">
                           <p className="text-xs text-muted-foreground">JT {formatWIB(invoice.dueDate, 'd MMM yyyy')}</p>
@@ -703,7 +703,7 @@ export default function CustomerDashboard() {
 
       {/* Manual Payment Proof Modal */}
       {manualPayModal && (
-        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
+        <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-20 sm:pb-0 px-4 pt-4">
           <div className="bg-card border border-primary/30 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto ">
             <div className="p-5">
               <div className="flex items-center justify-between mb-4">
@@ -737,7 +737,7 @@ export default function CustomerDashboard() {
                         >
                           <div>
                             <p className="text-xs font-bold text-foreground">{acc.bankName}</p>
-                            <p className="font-mono text-sm text-cyan-700 dark:text-cyan-300 mt-0.5">{acc.accountNumber}</p>
+                            <p className="font-mono text-sm text-cyan-700 dark:text-cyan-300 tracking-wider mt-0.5">{acc.accountNumber}</p>
                             <p className="text-xs text-muted-foreground mt-0.5">a/n {acc.accountName}</p>
                           </div>
                           {selectedAdminBank === acc && <Check className="w-4 h-4 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />}

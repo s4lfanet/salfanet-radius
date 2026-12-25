@@ -262,7 +262,7 @@ export default function TechnicianGenieACSPage() {
           <Server className="w-10 h-10 mx-auto mb-2 opacity-50" />
           <p className="text-sm font-medium mb-1">Gagal memuat perangkat</p>
           <p className="text-xs text-muted-foreground mb-4">{devicesError}</p>
-          <button onClick={fetchDevices} className="px-4 py-2 rounded-xl bg-destructive text-white text-sm font-semibold hover:bg-destructive/90">
+          <button onClick={fetchDevices} className="px-4 py-2 rounded-xl bg-destructive text-white text-sm font-semibold hover:brightness-110">
             Coba Lagi
           </button>
         </div>
@@ -302,7 +302,7 @@ export default function TechnicianGenieACSPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold ${d.status === 'online' ? 'bg-green-500/10 text-green-600 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'}`}>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${d.status === 'online' ? 'bg-green-500/10 text-green-600 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'}`}>
                         {d.status === 'online' ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
                         {d.status === 'online' ? t('techPortal.online') : t('techPortal.offline')}
                       </span>
@@ -347,7 +347,7 @@ export default function TechnicianGenieACSPage() {
                     <p className="text-xs text-muted-foreground">{d.manufacturer}</p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold ${d.status === 'online' ? 'bg-green-500/10 text-green-600 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'}`}>
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${d.status === 'online' ? 'bg-green-500/10 text-green-600 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'}`}>
                       {d.status === 'online' ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
                       {d.status === 'online' ? t('techPortal.online') : t('techPortal.offline')}
                     </span>
@@ -406,8 +406,8 @@ export default function TechnicianGenieACSPage() {
 
       {/* Detail Modal */}
       {(detailDevice || loadingDetail) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 p-4" onClick={() => { setDetailDevice(null); setLoadingDetail(false); setWifiEdit(null); }}>
-          <div className="bg-card border border-border rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm p-4" onClick={() => { setDetailDevice(null); setLoadingDetail(false); setWifiEdit(null); }}>
+          <div className="bg-card border border-border rounded-[20px] w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-lg" onClick={e => e.stopPropagation()}>
             {loadingDetail ? (
               <div className="flex items-center justify-center py-20">
                 <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
@@ -448,7 +448,7 @@ export default function TechnicianGenieACSPage() {
                       <div className="flex items-center justify-between mb-2 min-w-0">
                         <p className="text-xs font-bold text-foreground/80">{t('techPortal.pppoeInfo')}</p>
                         {detailDevice.pppoeStatus !== '-' && (
-                          <span className={`flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md ${
+                          <span className={`flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ${
                             detailDevice.pppoeStatus.toLowerCase().includes('connected') && !detailDevice.pppoeStatus.toLowerCase().includes('disconnected')
                               ? 'bg-green-500/10 text-green-600 dark:text-green-400'
                               : 'bg-red-500/10 text-red-600 dark:text-red-400'
@@ -526,7 +526,7 @@ export default function TechnicianGenieACSPage() {
                                 <p className="text-muted-foreground/70">{w.band} - {w.totalAssociations} {t('techPortal.online').toLowerCase()}</p>
                               </div>
                               <div className="flex items-center gap-1.5">
-                                <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${w.enabled ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-600'}`}>
+                                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${w.enabled ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-600'}`}>
                                   {w.enabled ? 'ON' : 'OFF'}
                                 </span>
                                 <button
@@ -575,7 +575,7 @@ export default function TechnicianGenieACSPage() {
                                   <button
                                     onClick={handleSaveWifi}
                                     disabled={savingWifi || (!wifiEdit.ssid && !wifiEdit.wifiPassword)}
-                                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] text-xs font-bold ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl transition disabled:opacity-50"
+                                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 min-h-[44px] text-xs font-bold ao-gradient-primary hover:brightness-110 text-white rounded-xl transition disabled:opacity-50"
                                   >
                                     {savingWifi ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
                                     {savingWifi ? t('techPortal.savingWifi') : t('techPortal.save')}

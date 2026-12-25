@@ -204,7 +204,8 @@ export default function TelegramSettingsPage() {
       <div className="relative z-10 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-3">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Send className="h-5 w-5" /></span>
             Telegram Auto-Backup
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -411,7 +412,7 @@ export default function TelegramSettingsPage() {
                 <button
                   onClick={handleSaveTelegramSettings}
                   disabled={testing || testingBackup}
-                  className="px-4 py-2 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded-xl transition"
+                  className="px-4 py-2 ao-gradient-primary hover:brightness-110 text-white rounded-xl transition"
                 >
                   Save Settings
                 </button>
@@ -474,7 +475,7 @@ export default function TelegramSettingsPage() {
         {/* Info Card */}
         <div className="bg-primary/10 dark:bg-primary/20 border border-primary/30 dark:border-primary/40 rounded-lg p-4">
           <h4 className="font-medium text-foreground dark:text-violet-200 mb-2">
-            How to Setup Telegram Backup
+            📘 How to Setup Telegram Backup
           </h4>
           <ol className="text-sm text-foreground dark:text-violet-100 space-y-1 list-decimal list-inside">
             <li>Create a bot via @BotFather on Telegram and get the Bot Token</li>

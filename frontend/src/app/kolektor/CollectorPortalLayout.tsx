@@ -248,7 +248,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex flex-col items-center justify-center gap-0.5 h-16 text-xs font-medium focus-visible:outline-none focus-visible:bg-muted',
-                  active ? 'text-primary dark:text-primary' : 'text-muted-foreground',
+                  active ? 'text-primary dark:text-[#a5b4fc]' : 'text-muted-foreground',
                 )}
               >
                 <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', active && 'bg-primary/10')}>
@@ -264,7 +264,7 @@ export default function CollectorPortalLayout({ children }: { children: React.Re
             aria-expanded={menuOpen}
             className={cn(
               'flex flex-col items-center justify-center gap-0.5 h-16 text-xs font-medium focus-visible:outline-none focus-visible:bg-muted',
-              SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-primary dark:text-primary' : 'text-muted-foreground',
+              SECONDARY.some((i) => isActive(pathname, i.href)) ? 'text-primary dark:text-[#a5b4fc]' : 'text-muted-foreground',
             )}
           >
             <span className={cn('flex items-center justify-center h-7 w-12 rounded-full', SECONDARY.some((i) => isActive(pathname, i.href)) && 'bg-primary/10')}>

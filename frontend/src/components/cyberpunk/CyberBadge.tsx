@@ -10,7 +10,7 @@ const cyberBadgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary/10 text-primary border border-primary/20 dark:bg-primary/15 dark:text-primary dark:border-primary/30',
+        default: 'bg-primary/10 text-primary border border-primary/20 dark:bg-primary/15 dark:text-[#a5b4fc] dark:border-primary/30',
         magenta: 'bg-violet-500/10 text-violet-700 border border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30',
         purple: 'bg-violet-500/10 text-violet-700 border border-violet-500/20 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30',
         success: 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
@@ -25,9 +25,9 @@ const cyberBadgeVariants = cva(
         glass: 'bg-muted text-muted-foreground border border-border',
       },
       size: {
-        sm: 'px-2 py-0.5 text-xs rounded-md',
-        default: 'px-2.5 py-0.5 text-xs rounded-md',
-        lg: 'px-3 py-1 text-xs rounded-md',
+        sm: 'px-2 py-0.5 text-xs rounded-full',
+        default: 'px-2.5 py-0.5 text-xs rounded-full',
+        lg: 'px-3 py-1 text-xs rounded-full',
       },
       animated: {
         true: '',

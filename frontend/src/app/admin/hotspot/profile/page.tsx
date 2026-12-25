@@ -355,7 +355,8 @@ export default function HotspotProfilePage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+              <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Ticket className="h-5 w-5" /></span>
               {t('hotspot.profiles')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('hotspot.profilesSubtitle')}</p>
@@ -379,7 +380,7 @@ export default function HotspotProfilePage() {
             </button>
             <button
               onClick={() => { resetForm(); setIsDialogOpen(true) }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:bg-[var(--primary-hover)]"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs ao-gradient-primary text-white rounded-xl hover:brightness-110"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('hotspot.addProfile')}

@@ -115,7 +115,8 @@ export default function InstallersPage() {
     <div className="space-y-4 pb-8">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><HardHat className="h-5 w-5" /></span>
             Instalatur
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5 max-w-xl">
@@ -125,7 +126,7 @@ export default function InstallersPage() {
         {canEdit && (
           <button
             onClick={openCreate}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-xl ao-gradient-primary text-white hover:bg-[var(--primary-hover)] transition shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-xl ao-gradient-primary text-white hover:brightness-110 transition shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">Tambah instalatur</span>
@@ -157,7 +158,7 @@ export default function InstallersPage() {
             placeholder="Cari nama instalatur"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
+            className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary hover:border-primary/40"
           />
         </div>
         {inactiveCount > 0 && (

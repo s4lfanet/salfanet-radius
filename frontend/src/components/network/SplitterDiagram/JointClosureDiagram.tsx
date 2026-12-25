@@ -94,7 +94,7 @@ export function JointClosureDiagram({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold text-foreground">{node.code}</h3>
-              <span className="text-xs px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-md font-medium">
+              <span className="text-xs px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-full font-medium">
                 JOINT CLOSURE
               </span>
             </div>
@@ -104,7 +104,7 @@ export function JointClosureDiagram({
             )}
           </div>
           <div className="text-right">
-            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium ${
+            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
               'bg-gray-100 dark:bg-gray-700 text-foreground'

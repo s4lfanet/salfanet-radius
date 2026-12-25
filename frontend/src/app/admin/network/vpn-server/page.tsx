@@ -779,7 +779,7 @@ export default function VpnServerPage() {
       {/* PPTP SSH Credential Modal - removed, form is now inline in PPTP Control modal */}
       {/* Test Password Modal */}
       {showTestPasswordModal && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setShowTestPasswordModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowTestPasswordModal(false)}>
           <div className="bg-card border border-border rounded-xl w-full max-w-sm max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">{t('network.enterPassword')}</h2>
@@ -799,7 +799,7 @@ export default function VpnServerPage() {
       )}
       {/* Setup Password Modal */}
       {showSetupPasswordModal && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setShowSetupPasswordModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowSetupPasswordModal(false)}>
           <div className="bg-card border border-border rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">Auto-Setup VPN Server?</h2>
@@ -820,7 +820,7 @@ export default function VpnServerPage() {
       )}
       {/* Setup Result Modal */}
       {setupResultModal && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setupResultModal?.success !== null && setSetupResultModal(null)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setupResultModal?.success !== null && setSetupResultModal(null)}>
           <div className="bg-card border border-border rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className={`font-bold ${setupResultModal.success === false ? 'text-red-600 dark:text-red-400' : 'text-brand-500'}`}>{setupResultModal.title}</h2>
@@ -841,7 +841,7 @@ export default function VpnServerPage() {
       )}
       {/* VPN Script Modal */}
       {showVpnScriptModal && vpnScriptData && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60" onClick={() => setShowVpnScriptModal(false)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowVpnScriptModal(false)}>
           <div className="bg-card border border-border rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <h2 className="font-bold text-brand-500">Manual Setup Script</h2>
@@ -905,7 +905,7 @@ export default function VpnServerPage() {
                       <div key={item.step} className={`rounded-xl border ${item.color} p-4`}>
                         <div className="flex items-center gap-2 mb-2">
                           <span className="text-xl">{item.icon}</span>
-                          <span className="text-xs font-bold text-muted-foreground bg-muted/50 dark:bg-slate-800/80 px-2 py-0.5 rounded-md">Step {item.step}</span>
+                          <span className="text-xs font-bold text-muted-foreground bg-muted/50 dark:bg-slate-800/80 px-2 py-0.5 rounded-full">Step {item.step}</span>
                         </div>
                         <p className="text-sm font-bold text-foreground mb-1">{item.title}</p>
                         <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
@@ -952,7 +952,7 @@ export default function VpnServerPage() {
               </p>
               <button
                 onClick={handleAdd}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-brand-500 text-black font-bold rounded-xl transition duration-300 transform"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-brand-500 text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstVpnServer')}
@@ -1136,7 +1136,7 @@ export default function VpnServerPage() {
         {/* Add/Edit Modal */}
         {
           showModal && (
-            <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-50 flex items-center justify-center p-2.5 sm:p-4">
+            <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
               <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-lg w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="p-2 bg-primary rounded-lg flex items-center justify-center">
@@ -1154,7 +1154,7 @@ export default function VpnServerPage() {
                       type="text"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                       placeholder={t('network.mainVpnServerPlaceholder')}
                       required
                     />
@@ -1167,7 +1167,7 @@ export default function VpnServerPage() {
                         type="text"
                         value={formData.host}
                         onChange={(e) => setFormData({ ...formData, host: e.target.value })}
-                        className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                        className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder={t('network.ipAddressPlaceholder')}
                         required
                       />
@@ -1178,7 +1178,7 @@ export default function VpnServerPage() {
                         type="number"
                         value={formData.apiPort}
                         onChange={(e) => setFormData({ ...formData, apiPort: e.target.value })}
-                        className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                        className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder={t('network.apiPortPlaceholder')}
                       />
                     </div>
@@ -1191,7 +1191,7 @@ export default function VpnServerPage() {
                         type="text"
                         value={formData.username}
                         onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                        className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                        className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder={t('network.adminPlaceholder')}
                         required
                       />
@@ -1202,7 +1202,7 @@ export default function VpnServerPage() {
                         type="password"
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                        className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder={t('network.passwordPlaceholder')}
                         required={!editingServer}
                       />
@@ -1215,7 +1215,7 @@ export default function VpnServerPage() {
                       type="text"
                       value={formData.subnet}
                       onChange={(e) => setFormData({ ...formData, subnet: e.target.value })}
-                      className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition font-mono hover:border-primary/40"
+                      className="w-full px-4 py-3 bg-card border border-border rounded-[10px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition font-mono hover:border-primary/40"
                       placeholder={t('network.vpnSubnetPlaceholder')}
                       required
                     />
@@ -1235,7 +1235,7 @@ export default function VpnServerPage() {
                             max={253}
                             value={formData.poolStart}
                             onChange={(e) => setFormData({ ...formData, poolStart: e.target.value })}
-                            className="flex-1 px-3 py-2 bg-card border border-border rounded-lg text-foreground font-mono focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                            className="flex-1 px-3 py-2 bg-card border border-border rounded-[10px] text-foreground font-mono focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                             placeholder="10"
                           />
                         </div>
@@ -1250,7 +1250,7 @@ export default function VpnServerPage() {
                             max={254}
                             value={formData.poolEnd}
                             onChange={(e) => setFormData({ ...formData, poolEnd: e.target.value })}
-                            className="flex-1 px-3 py-2 bg-card border border-border rounded-lg text-foreground font-mono focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                            className="flex-1 px-3 py-2 bg-card border border-border rounded-[10px] text-foreground font-mono focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                             placeholder="254"
                           />
                         </div>
@@ -1262,7 +1262,7 @@ export default function VpnServerPage() {
                         type="text"
                         value={formData.gateway}
                         onChange={(e) => setFormData({ ...formData, gateway: e.target.value })}
-                        className="w-full px-3 py-2 bg-card border border-border rounded-lg text-foreground font-mono placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
+                        className="w-full px-3 py-2 bg-card border border-border rounded-[10px] text-foreground font-mono placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15 transition hover:border-primary/40"
                         placeholder="mis. 10.20.30.1 (opsional)"
                       />
                     </div>
@@ -1336,7 +1336,7 @@ export default function VpnServerPage() {
 
         {/* ── WireGuard Panel Modal ── */}
         {showWgPanel && wgPanelServer && (
-          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-50 flex items-center justify-center p-2.5 sm:p-4" onClick={() => setShowWgPanel(false)}>
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4" onClick={() => setShowWgPanel(false)}>
             <div className="ao-card border border-teal-500/50 rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-3xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
@@ -1426,7 +1426,7 @@ export default function VpnServerPage() {
                       <button
                         onClick={handleWgAddPeer}
                         disabled={wgAddingPeer || !wgNewPeerName.trim()}
-                        className="px-4 py-2 ao-gradient-primary text-white text-sm font-bold rounded-xl hover:bg-[var(--primary-hover)] transition-colors disabled:opacity-50"
+                        className="px-4 py-2 ao-gradient-primary text-white text-sm font-bold rounded-xl hover:brightness-110 transition-colors disabled:opacity-50"
                       >
                         {wgAddingPeer ? '...' : '+ Tambah'}
                       </button>
@@ -1452,7 +1452,7 @@ export default function VpnServerPage() {
 
         {/* L2TP Control Modal */}
         {showL2tpControl && editingServer && (
-          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-50 flex items-center justify-center p-2.5 sm:p-4">
+          <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
             <div className="ao-card border border-border rounded-2xl max-w-[calc(100%-2rem)] sm:max-w-2xl w-full p-4 sm:p-6  max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">

@@ -71,7 +71,8 @@ export default function RadiusAuthLogPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><ShieldCheck className="h-5 w-5" /></span>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
               {t('dashboard.radiusAuthLog') || 'Log Autentikasi RADIUS'}
             </h1>
           </div>
@@ -141,7 +142,7 @@ export default function RadiusAuthLogPage() {
           </div>
           <button
             onClick={handleSearch}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:bg-[var(--primary-hover)] text-white transition-colors"
+            className="px-3 py-1.5 text-xs font-medium rounded-md bg-brand-500 hover:brightness-110 text-white transition-colors"
           >
             Cari
           </button>
@@ -162,7 +163,7 @@ export default function RadiusAuthLogPage() {
       <div className="bg-card rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="ao-table w-full text-xs">
-            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground">
+            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground uppercase tracking-wide">
               <tr>
                 <th className="px-3 py-2 text-left font-medium">Waktu</th>
                 <th className="px-3 py-2 text-left font-medium">Username</th>

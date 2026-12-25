@@ -501,7 +501,8 @@ export default function OLTsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Server className="h-5 w-5" /></span>
             {t('olt.title')}
           </h1>
           <p className="text-xs text-muted-foreground">
@@ -518,7 +519,7 @@ export default function OLTsPage() {
           </button>
           <button
             onClick={() => { resetForm(); setEditingOlt(null); setIsDialogOpen(true); }}
-            className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded"
+            className="inline-flex items-center justify-center min-h-9 px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded"
           >
             <Plus className="h-3 w-3 mr-1" />
             {t('olt.add')}
@@ -1031,7 +1032,7 @@ export default function OLTsPage() {
       {/* Add/Edit Dialog */}
       {isDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-2xl shadow-lg max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-[calc(100%-2rem)] sm:max-w-lg w-full max-h-[90vh] overflow-y-auto border border-border">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold">{editingOlt ? t('olt.edit') : t('olt.add')}</h2>
@@ -1383,7 +1384,7 @@ export default function OLTsPage() {
                   type="button"
                   onClick={handleTestConnection}
                   disabled={testingConnection || !formData.ipAddress}
-                  className="px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+                  className="px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   {testingConnection ? (
                     <>
@@ -1411,7 +1412,7 @@ export default function OLTsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-1.5 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded"
+                  className="px-3 py-1.5 text-xs bg-brand-500 hover:brightness-110 text-white rounded"
                 >
                   {editingOlt ? 'Update' : 'Create'}
                 </button>
@@ -1456,7 +1457,7 @@ export default function OLTsPage() {
                 </p>
                 <button
                   onClick={handleDownloadTemplate}
-                  className="w-full inline-flex items-center justify-center px-3 py-2 text-xs bg-brand-500 hover:bg-[var(--primary-hover)] text-white rounded"
+                  className="w-full inline-flex items-center justify-center px-3 py-2 text-xs bg-brand-500 hover:brightness-110 text-white rounded"
                 >
                   <Download className="h-3 w-3 mr-2" />
                   Download Template Excel

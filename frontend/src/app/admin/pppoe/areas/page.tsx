@@ -143,7 +143,7 @@ export default function AreasPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.areasTitle')}</h1>
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('pppoe.areasTitle')}</h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               {t('pppoe.areasSubtitle')}
             </p>
@@ -156,7 +156,7 @@ export default function AreasPage() {
                   setEditingArea(null);
                   setIsDialogOpen(true);
                 }}
-                className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary hover:bg-[var(--primary-hover)] text-white rounded"
+                className="inline-flex items-center px-3 py-1.5 text-xs ao-gradient-primary hover:brightness-110 text-white rounded"
               >
                 <Plus className="h-3 w-3 mr-1" />
                 {t('pppoe.addArea')}
@@ -243,7 +243,7 @@ export default function AreasPage() {
                   <div><span className="text-muted-foreground">{t('common.description')}:</span><p className="font-medium">{area.description || '-'}</p></div>
                   <div>
                     <span className="text-muted-foreground">{t('pppoe.customer')}:</span>
-                    <p className="mt-0.5"><span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-primary/20 text-primary"><Users className="h-2.5 w-2.5 mr-1" />{area.userCount}</span></p>
+                    <p className="mt-0.5"><span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary"><Users className="h-2.5 w-2.5 mr-1" />{area.userCount}</span></p>
                   </div>
                 </div>
                 <div className="flex justify-end gap-1 border-t border-border pt-2">
@@ -301,7 +301,7 @@ export default function AreasPage() {
                         {area.description || '-'}
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-primary/20 text-primary">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary">
                           <Users className="h-2.5 w-2.5 mr-1" />
                           {area.userCount}
                         </span>

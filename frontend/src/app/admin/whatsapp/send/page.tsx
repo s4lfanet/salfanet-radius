@@ -216,7 +216,7 @@ export default function SendMessagePage() {
         <div className="max-w-7xl mx-auto space-y-3">
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">{t('whatsapp.sendTitle')}</h1>
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Send className="h-5 w-5" /></span>{t('whatsapp.sendTitle')}</h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.sendSubtitle')}</p>
         </div>
 
@@ -281,7 +281,7 @@ export default function SendMessagePage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full h-8 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="w-full h-8 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   {sending ? (
                     <>
@@ -620,7 +620,7 @@ export default function SendMessagePage() {
                 <button
                   onClick={handleBroadcast}
                   disabled={broadcasting || selectedUsers.size === 0}
-                  className="w-full h-8 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="w-full h-8 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   {broadcasting ? (
                     <>

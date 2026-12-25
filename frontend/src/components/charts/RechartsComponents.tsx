@@ -26,19 +26,19 @@ function useResponsiveHeight(defaultHeight: number): number {
 }
 
 // Color palettes
-// Token --chart-* dari globals.css, jadi ikut tema.
+// Azure Ocean palette (docs/AZURE_OCEAN_DESIGN_SYSTEM.md).
 const COLORS = {
-  primary: 'var(--chart-1)',
-  secondary: 'var(--chart-5)',
-  success: 'var(--chart-2)',
-  warning: 'var(--chart-3)',
-  danger: 'var(--chart-4)',
-  info: 'var(--chart-1)',
-  purple: 'var(--chart-5)',
-  pink: 'var(--chart-5)',
+  primary: '#465fff',
+  secondary: '#6366f1',
+  success: '#10b981',
+  warning: '#f59e0b',
+  danger: '#ef4444',
+  info: '#0ea5e9',
+  purple: '#8b5cf6',
+  pink: '#ec4899',
 };
 
-const PIE_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--color-gray-400)'];
+const PIE_COLORS = ['#465fff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#0ea5e9'];
 
 // Grid and axis read the theme so they stay visible in both modes.
 const GRID_STROKE = 'var(--border)';
@@ -76,7 +76,7 @@ interface CustomTooltipProps {
 const CustomTooltip = ({ active, payload, label, valuePrefix = '', valueSuffix = '' }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-popover text-popover-foreground border border-border rounded-xl px-3 py-2">
+      <div className="bg-popover text-popover-foreground border border-border rounded-xl shadow-[0_12px_32px_-12px_rgb(15_23_42/0.35)] px-3 py-2">
         <p className="text-xs font-medium text-foreground mb-1">{label}</p>
         {payload.map((entry: TooltipPayloadEntry, index: number) => (
           <p key={index} className="text-xs" style={{ color: entry.color }}>
@@ -116,7 +116,7 @@ export function RevenueLineChart({ data, loading, height = 250, dataKey = 'reven
           type="monotone"
           dataKey={dataKey}
           stroke={COLORS.primary}
-          strokeWidth={2}
+          strokeWidth={3}
           fill="url(#revenueGradient)"
           name="Pendapatan"
         />
@@ -214,7 +214,7 @@ export function UserGrowthChart({ data, loading, height = 200 }: UserGrowthChart
           type="monotone"
           dataKey="newUsers"
           stroke={COLORS.success}
-          strokeWidth={2}
+          strokeWidth={3}
           dot={{ fill: COLORS.success, r: 4 }}
           name="User Baru"
         />
@@ -222,7 +222,7 @@ export function UserGrowthChart({ data, loading, height = 200 }: UserGrowthChart
           type="monotone"
           dataKey="totalUsers"
           stroke={COLORS.secondary}
-          strokeWidth={2}
+          strokeWidth={3}
           dot={{ fill: COLORS.secondary, r: 4 }}
           name="Total User"
         />
@@ -244,7 +244,7 @@ export function VoucherSalesChart({ data, loading, height = 200 }: VoucherSalesC
       <BarChart data={data} layout="vertical" margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} horizontal={false} />
         <XAxis type="number" tick={AXIS_TICK} tickLine={false} axisLine={false} />
-        <YAxis dataKey="profile" type="category" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} width={60} />
+        <YAxis dataKey="profile" type="category" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} width={60} />
         <Tooltip content={<CustomTooltip />} />
         <Bar dataKey="sold" fill={COLORS.info} radius={[0, 4, 4, 0]} name="Terjual" />
       </BarChart>
@@ -289,7 +289,7 @@ export function VoucherStatusPieChart({ data, loading, height = 200 }: VoucherSt
           layout="horizontal"
           verticalAlign="bottom"
           align="center"
-          wrapperStyle={{ fontSize: '10px', paddingTop: '10px' }}
+          wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }}
         />
       </PieChart>
     </ResponsiveContainer>
@@ -321,9 +321,9 @@ export function SessionsChart({ data, loading, height = 200 }: SessionsChartProp
         <XAxis dataKey="time" tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <YAxis tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip />} />
-        <Area type="monotone" dataKey="pppoe" stroke={COLORS.primary} fill="url(#pppoeGradient)" strokeWidth={2} name="PPPoE" />
-        <Area type="monotone" dataKey="hotspot" stroke={COLORS.warning} fill="url(#hotspotGradient)" strokeWidth={2} name="Hotspot" />
-        <Legend wrapperStyle={{ fontSize: '10px' }} />
+        <Area type="monotone" dataKey="pppoe" stroke={COLORS.primary} fill="url(#pppoeGradient)" strokeWidth={3} name="PPPoE" />
+        <Area type="monotone" dataKey="hotspot" stroke={COLORS.warning} fill="url(#hotspotGradient)" strokeWidth={3} name="Hotspot" />
+        <Legend wrapperStyle={{ fontSize: '12px' }} />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -359,9 +359,9 @@ export function BandwidthChart({ data, loading, height = 200 }: BandwidthChartPr
         <XAxis dataKey="time" tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <YAxis tickFormatter={formatBandwidth} tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip formatter={(value) => [formatBandwidth(Number(value) ?? 0), '']} />
-        <Area type="monotone" dataKey="upload" stroke={COLORS.success} fill="url(#uploadGradient)" strokeWidth={2} name="Upload" />
-        <Area type="monotone" dataKey="download" stroke={COLORS.info} fill="url(#downloadGradient)" strokeWidth={2} name="Download" />
-        <Legend wrapperStyle={{ fontSize: '10px' }} />
+        <Area type="monotone" dataKey="upload" stroke={COLORS.success} fill="url(#uploadGradient)" strokeWidth={3} name="Upload" />
+        <Area type="monotone" dataKey="download" stroke={COLORS.info} fill="url(#downloadGradient)" strokeWidth={3} name="Download" />
+        <Legend wrapperStyle={{ fontSize: '12px' }} />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -382,7 +382,7 @@ export function IncomeExpenseChart({ data, loading, height = 250 }: IncomeExpens
         <XAxis dataKey="month" tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <YAxis tickFormatter={formatCurrency} tick={AXIS_TICK} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip valuePrefix="Rp " />} />
-        <Legend wrapperStyle={{ fontSize: '10px' }} />
+        <Legend wrapperStyle={{ fontSize: '12px' }} />
         <Bar dataKey="income" fill={COLORS.success} radius={[4, 4, 0, 0]} name="Pemasukan" />
         <Bar dataKey="expense" fill={COLORS.danger} radius={[4, 4, 0, 0]} name="Pengeluaran" />
       </BarChart>

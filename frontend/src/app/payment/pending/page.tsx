@@ -107,7 +107,7 @@ function PaymentPendingContent() {
           <div className="bg-primary px-4 py-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs text-white/80">Invoice</span>
-              <span className="px-2 py-0.5 bg-white/20 rounded-md text-xs font-bold text-white">PENDING</span>
+              <span className="px-2 py-0.5 bg-white/20 rounded-full text-xs font-bold text-white">PENDING</span>
             </div>
             <p className="text-sm font-bold text-white">#{invoice.invoiceNumber}</p>
           </div>

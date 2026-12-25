@@ -140,7 +140,7 @@ export default function AgentLoginPage() {
           </p>
           <div className="flex flex-wrap gap-2 mt-4">
             {['Komisi Realtime', 'Voucher Hotspot', 'Rekap Penjualan'].map(f => (
-              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-md">{f}</span>
+              <span key={f} className="text-xs font-medium bg-white/20 text-white px-3 py-1 rounded-full">{f}</span>
             ))}
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function AgentLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
+              className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" />{t('agent.portal.loggingIn')}...</>
@@ -204,7 +204,7 @@ export default function AgentLoginPage() {
                 required
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').substring(0, 6))}
-                className="flex-1 px-4 py-4 text-center text-xl font-mono bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
+                className="flex-1 px-4 py-4 text-center text-xl font-mono tracking-widest bg-blue-50 dark:bg-slate-900 text-gray-900 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-colors"
                 placeholder="000000"
                 maxLength={6}
                 disabled={loading}
@@ -228,7 +228,7 @@ export default function AgentLoginPage() {
               <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                className="flex-[2] py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2"
+                className="flex-[2] py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2"
               >
                 {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Memverifikasi...</> : <>Verifikasi<ArrowRight className="w-4 h-4" /></>}
               </button>
@@ -267,7 +267,7 @@ export default function AgentLoginPage() {
       </div>
 
       {/* ── Right Panel: Brand Info ── */}
-      <div className="hidden lg:flex flex-1 bg-muted items-center justify-center px-12 py-8 relative overflow-hidden">
+      <div className="hidden lg:flex flex-1 bg-gradient-to-br from-slate-100 via-white to-violet-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900 items-center justify-center px-12 py-8 relative overflow-hidden">
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">

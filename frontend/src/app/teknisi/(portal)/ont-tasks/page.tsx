@@ -131,7 +131,7 @@ export default function TechnicianOntTasksPage() {
                     <p className="text-sm font-bold text-foreground">{task.username}</p>
                     <p className="text-xs text-muted-foreground">{task.customerName}{task.customerId ? ` (${task.customerId})` : ''}</p>
                   </div>
-                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold ${
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${
                     task.status === 'PENDING' ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400' :
                     task.status === 'COMPLETED' ? 'bg-green-500/10 text-green-600 dark:text-green-400' :
                     'bg-red-500/10 text-red-600 dark:text-red-400'
@@ -191,7 +191,7 @@ export default function TechnicianOntTasksPage() {
                   ) : (
                     <button
                       onClick={() => { setActiveId(task.id); setNote(''); }}
-                      className="w-full px-3 py-2 bg-brand-500 hover:bg-[var(--primary-hover)] text-white text-xs font-bold rounded-lg transition"
+                      className="w-full px-3 py-2 bg-brand-500 hover:brightness-110 text-white text-xs font-bold rounded-lg transition"
                     >
                       Proses Tugas
                     </button>

@@ -230,7 +230,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
             <ChevronRight className="h-3.5 w-3.5" />
             <span className="text-foreground">Parameters</span>
           </div>
-          <h1 className="mt-1 text-xl sm:text-2xl font-bold text-foreground tracking-tight">Parameter Browser</h1>
+          <h1 className="mt-1 text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">Parameter Browser</h1>
           {!loading && (
             <p className="text-sm text-muted-foreground">
               {totalParams} parameters cached · {filtered.length} shown · {selected.size} selected
@@ -241,7 +241,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
           <button
             onClick={openVpModal}
             disabled={selected.size === 0}
-            className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-3 py-1.5 text-sm text-white hover:bg-[var(--primary-hover)] disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-3 py-1.5 text-sm text-white hover:brightness-110 disabled:opacity-40"
           >
             <Zap className="h-4 w-4" />
             Generate VP
@@ -249,7 +249,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
           <button
             onClick={openProvisionModal}
             disabled={selected.size === 0}
-            className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-3 py-1.5 text-sm text-white hover:bg-[var(--primary-hover)] disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-3 py-1.5 text-sm text-white hover:brightness-110 disabled:opacity-40"
           >
             <Code2 className="h-4 w-4" />
             Generate Provision
@@ -421,7 +421,7 @@ export default function DeviceParametersPage({ params }: { params: Promise<{ dev
               <button
                 onClick={saveModal}
                 disabled={modal.saving}
-                className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-4 py-2 text-sm text-white hover:bg-[var(--primary-hover)] disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-xl ao-gradient-primary px-4 py-2 text-sm text-white hover:brightness-110 disabled:opacity-50"
               >
                 {modal.saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                 Save to GenieACS

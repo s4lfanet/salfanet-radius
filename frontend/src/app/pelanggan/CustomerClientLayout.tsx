@@ -287,7 +287,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -317,7 +317,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <h1 className="text-xs font-bold text-gray-800 truncate max-w-[130px]">
+                <h1 className="text-xs font-bold tracking-wider text-gray-800 truncate max-w-[130px]">
                   {companyName}
                 </h1>
                 <p className="text-xs text-muted-foreground">Panel Pelanggan</p>
@@ -393,7 +393,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* â”€â”€ MAIN CONTENT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="lg:ml-64 flex flex-col min-h-dvh">
         {/* Desktop Header */}
-        <header className="salfanet-portal-header hidden lg:flex sticky top-0 z-20 border-b border-border items-center justify-between px-6 py-3">
+        <header className="salfanet-portal-header hidden lg:flex sticky top-0 z-20 bg-background/80 border-b border-border items-center justify-between px-6 py-3">
           <div>
             <h2 className="text-sm font-bold text-foreground">Customer Portal</h2>
             <p className="text-xs text-muted-foreground">{companyName}</p>
@@ -421,7 +421,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
               {bellOpen && (
                 <>
                   <div className="fixed inset-0 z-40 touch-none" onClick={() => setBellOpen(false)} />
-                  <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
+                  <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-card/95 border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
                     <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                       <span className="text-sm font-semibold text-foreground">Notifikasi</span>
                       <div className="flex items-center gap-1">
@@ -480,7 +480,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Mobile Header */}
-        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 border-b border-border shadow-sm safe-area-inset-top">
+        <header className="salfanet-portal-header lg:hidden sticky top-0 z-20 bg-background/80 border-b border-border shadow-sm safe-area-inset-top">
           <div className="px-4 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {/* Menu button (left side) */}
@@ -524,7 +524,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
                 {bellOpen && (
                   <>
                     <div className="fixed inset-0 z-40 touch-none" onClick={() => setBellOpen(false)} />
-                    <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-72 bg-card border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
+                    <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-72 bg-card/95 border border-border rounded-2xl shadow-lg z-50 overflow-hidden">
                       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                         <span className="text-sm font-semibold text-foreground">Notifikasi</span>
                         <div className="flex items-center gap-1">
@@ -589,7 +589,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
         </main>
 
         {/* ── MOBILE BOTTOM NAV ─────────────────────────────────── */}
-        <nav aria-label="Quick navigation" className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border">
+        <nav aria-label="Quick navigation" className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-background/95 border-t border-border shadow-sm">
           <div className="flex items-center justify-around px-1 py-1.5 safe-area-pb">
             {[
               { href: '/pelanggan',          icon: Home,        label: 'Beranda' },

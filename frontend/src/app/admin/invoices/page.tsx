@@ -864,7 +864,7 @@ export default function InvoicesPage() {
       <div className="space-y-6" aria-busy="true">
         <div className="space-y-2"><Skeleton className="h-7 w-40" /><Skeleton className="h-4 w-32" /></div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
-          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-2xl" />)}
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[124px] rounded-[18px]" />)}
         </div>
         <div className="ao-card p-4 sm:p-5"><SkeletonRows rows={6} /></div>
       </div>
@@ -900,7 +900,7 @@ export default function InvoicesPage() {
         {/* Daftar tagihan */}
         <div className="ao-card min-w-0 overflow-hidden">
           <div className="flex flex-col gap-3 px-4 pt-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex gap-1 rounded-lg bg-muted p-1" role="tablist">
+            <div className="ao-chip-row flex gap-1 rounded-xl bg-muted p-1" role="tablist">
               {[
                 { key: 'unpaid', label: t('invoices.pending'), count: stats.unpaid },
                 { key: 'paid', label: t('invoices.paid'), count: stats.paid },
@@ -911,13 +911,13 @@ export default function InvoicesPage() {
                   role="tab"
                   aria-selected={activeTab === tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`ao-focus inline-flex min-h-8 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 text-table font-medium transition-colors sm:flex-none sm:px-3 ${activeTab === tab.key
+                  className={`ao-focus inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${activeTab === tab.key
                     ? 'bg-card text-primary shadow-[var(--ao-shadow-sm)]'
                     : 'text-muted-foreground hover:text-foreground'
                     }`}
                 >
                   {tab.label}
-                  <span className={`rounded-md px-1.5 text-xs tabular-nums ${activeTab === tab.key ? 'bg-primary/10 text-primary' : 'bg-card text-muted-foreground'}`}>{tab.count}</span>
+                  <span className={`rounded-full px-1.5 text-xs tabular-nums ${activeTab === tab.key ? 'bg-primary/10 text-primary' : 'bg-card text-muted-foreground'}`}>{tab.count}</span>
                 </button>
               ))}
             </div>
@@ -1294,7 +1294,7 @@ export default function InvoicesPage() {
               <div className="flex flex-col gap-3">
                 <button
                   onClick={() => { if (printDialogInvoice) { setPrintDialogInvoice(null); handlePrintStandard(printDialogInvoice); } }}
-                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:bg-[var(--primary-hover)] transition-colors"
+                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl ao-gradient-primary text-white hover:brightness-110 transition-colors"
                 >
                   <FileText className="w-5 h-5 flex-shrink-0" />
                   <div className="text-left">

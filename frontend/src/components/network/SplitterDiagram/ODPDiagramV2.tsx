@@ -167,7 +167,7 @@ export function ODPDiagramV2({
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-bold text-foreground">{node.code}</h3>
               <span 
-                className="px-2 py-0.5 text-xs font-medium rounded-md"
+                className="px-2 py-0.5 text-xs font-medium rounded-full"
                 style={{ 
                   backgroundColor: `${getHierarchyColor(hierarchyLevel)}20`,
                   color: getHierarchyColor(hierarchyLevel)
@@ -177,7 +177,7 @@ export function ODPDiagramV2({
               </span>
               {splitterConfig && splitterConfig.type !== 'NONE' && (
                 <span className={cn(
-                  'px-2 py-0.5 text-xs font-medium rounded-md',
+                  'px-2 py-0.5 text-xs font-medium rounded-full',
                   splitterConfig.type === 'PLC' 
                     ? 'bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300'
                     : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
@@ -193,7 +193,7 @@ export function ODPDiagramV2({
           </div>
           <div className="text-right">
             <span className={cn(
-              'inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium',
+              'inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium',
               node.status === 'ACTIVE' ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' :
               node.status === 'MAINTENANCE' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300' :
               'bg-gray-100 dark:bg-gray-700 text-foreground'

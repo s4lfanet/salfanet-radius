@@ -118,7 +118,7 @@ export default function NotificationsPage() {
       });
 
       toast({
-        title: t('notifications.deleted'),
+        title: "🗑️ " + t('notifications.deleted'),
         description: t('notifications.notificationDeleted'),
       });
 
@@ -155,7 +155,7 @@ export default function NotificationsPage() {
       });
 
       toast({
-        title: t('notifications.deleted'),
+        title: "🗑️ " + t('notifications.deleted'),
         description: `${selectedIds.length} ${t('notifications.notificationsDeleted')}`,
       });
 
@@ -244,24 +244,23 @@ export default function NotificationsPage() {
     }
   };
 
-  const NOTIFICATION_ICON: Record<string, typeof Bell> = {
-    invoice_overdue: Clock,
-    invoice_generated: Receipt,
-    new_registration: UserPlus,
-    payment_received: DollarSign,
-    manual_payment_submitted: DollarSign,
-    manual_payment_approved: Check,
-    manual_payment_rejected: AlertCircle,
-    package_change_request: Briefcase,
-    agent_deposit: Wallet,
-    agent_voucher_generated: Receipt,
-    agent_balance_adjustment: CreditCard,
-    user_expired: Clock,
-    system_alert: AlertTriangle,
-  };
   const getNotificationIcon = (type: string) => {
-    const Icon = NOTIFICATION_ICON[type] ?? Bell;
-    return <Icon className="h-5 w-5 text-muted-foreground" aria-hidden />;
+    switch (type) {
+      case 'invoice_overdue': return '💸';
+      case 'invoice_generated': return '🧾';
+      case 'new_registration': return '👤';
+      case 'payment_received': return '';
+      case 'manual_payment_submitted': return '';
+      case 'manual_payment_approved': return '';
+      case 'manual_payment_rejected': return '';
+      case 'package_change_request': return '';
+      case 'agent_deposit': return '💰';
+      case 'agent_voucher_generated': return '🎟️';
+      case 'agent_balance_adjustment': return '💳';
+      case 'user_expired': return '';
+      case 'system_alert': return '';
+      default: return '📢';
+    }
   };
 
   return (
@@ -271,13 +270,14 @@ export default function NotificationsPage() {
       <div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
+            <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bell className="h-5 w-5" /></span>
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">{t('notifications.title')}</h1>
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">{t('notifications.title')}</h1>
               <p className="text-sm text-muted-foreground mt-1">{t('notifications.manageAll')}</p>
             </div>
           </div>
           {unreadCount > 0 && (
-            <span className="rounded-md bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
               {unreadCount} {t('notifications.unread')}
             </span>
           )}

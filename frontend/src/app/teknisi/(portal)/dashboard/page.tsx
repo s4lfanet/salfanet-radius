@@ -130,8 +130,8 @@ export default function TechnicianDashboardPage() {
 
       {/* Filters */}
       <div className="ao-card p-3 flex flex-wrap gap-2 items-center">
-        <Filter className="hidden h-4 w-4 text-muted-foreground sm:block" />
-        <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="min-h-10 min-w-0 flex-1 basis-[calc(50%-0.5rem)] sm:flex-none sm:basis-auto px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15">
+        <Filter className="w-4 h-4 text-muted-foreground" />
+        <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="min-h-10 px-3 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15">
           <option value="">{t('technician.allStatus')}</option>
           <option value="OPEN">Terbuka</option>
           <option value="IN_PROGRESS">Dikerjakan</option>
@@ -139,7 +139,7 @@ export default function TechnicianDashboardPage() {
           <option value="RESOLVED">Selesai</option>
           <option value="CLOSED">Ditutup</option>
         </select>
-        <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} className="min-h-10 min-w-0 flex-1 basis-[calc(50%-0.5rem)] sm:flex-none sm:basis-auto px-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15">
+        <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} className="min-h-10 px-3 py-2 bg-card border border-border rounded-[10px] text-sm text-foreground hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15">
           <option value="">{t('technician.allPriority')}</option>
           <option value="URGENT">{t('technician.priorityUrgent')}</option>
           <option value="HIGH">{t('technician.priorityHigh')}</option>
@@ -150,7 +150,7 @@ export default function TechnicianDashboardPage() {
           <input type="checkbox" checked={showMyTasks} onChange={(e) => setShowMyTasks(e.target.checked)} className="w-4 h-4 rounded border-border bg-input text-brand-500 focus:ring-brand-500/50" />
           <span className="text-xs text-muted-foreground">{t('technician.myTasksOnly')}</span>
         </label>
-        <button onClick={loadTickets} className="ml-auto flex h-10 w-11 items-center justify-center bg-card border border-border text-muted-foreground rounded-xl hover:border-primary/40 hover:text-primary transition-colors" title="Perbarui Data" aria-label="Perbarui data">
+        <button onClick={loadTickets} className="ml-auto flex h-10 w-10 items-center justify-center bg-card border border-border text-muted-foreground rounded-xl hover:border-primary/40 hover:text-primary transition-colors" title="Perbarui Data" aria-label="Perbarui data">
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
@@ -165,7 +165,7 @@ export default function TechnicianDashboardPage() {
           <AlertTriangle className="w-12 h-12 mx-auto mb-3 opacity-50" />
           <h3 className="text-base font-bold mb-1">Gagal memuat tugas</h3>
           <p className="text-xs text-muted-foreground mb-4">{ticketsError}</p>
-          <button onClick={loadTickets} className="px-4 py-2 rounded-xl bg-destructive text-white text-sm font-semibold hover:bg-destructive/90">
+          <button onClick={loadTickets} className="px-4 py-2 rounded-xl bg-destructive text-white text-sm font-semibold hover:brightness-110">
             Coba Lagi
           </button>
         </div>
@@ -182,7 +182,7 @@ export default function TechnicianDashboardPage() {
               <div className="flex flex-wrap gap-2 justify-between items-start mb-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                    <span className="font-mono text-xs text-muted-foreground">#{ticket.ticketNumber}</span>
+                    <span className="text-xs font-bold text-brand-500 dark:text-brand-500 opacity-70">#{ticket.ticketNumber}</span>
                     {ticket.category && (
                       <span className="text-xs px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground">{ticket.category.name}</span>
                     )}
@@ -210,7 +210,7 @@ export default function TechnicianDashboardPage() {
                   <button
                     onClick={() => handleAction(ticket.id, 'claim')}
                     disabled={actionLoading === ticket.id}
-                    className="flex items-center gap-1.5 px-3 py-2 ao-gradient-primary text-white text-sm font-semibold rounded-xl hover:bg-[var(--primary-hover)] transition disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-2 ao-gradient-primary text-white text-sm font-semibold rounded-xl hover:brightness-110 transition disabled:opacity-50"
                   >
                     {actionLoading === ticket.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                     {t('technician.takeTask')}

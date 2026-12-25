@@ -477,12 +477,12 @@ export default function WhatsAppProvidersPage() {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight">{t('whatsapp.providersTitle')}</h1>
+              <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground flex items-center gap-3 tracking-tight"><span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><MessageSquare className="h-5 w-5" /></span>{t('whatsapp.providersTitle')}</h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.providersSubtitle')}</p>
             </div>
             <button
               onClick={() => setShowForm(true)}
-              className="h-7 px-3 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto"
+              className="h-7 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto"
             >
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -508,7 +508,7 @@ export default function WhatsAppProvidersPage() {
                   </code>
                   <button
                     onClick={copyWebhookUrl}
-                    className="flex-shrink-0 h-7 px-2.5 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded flex items-center gap-1 transition-colors"
+                    className="flex-shrink-0 h-7 px-2.5 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded flex items-center gap-1 transition-colors"
                   >
                     {copiedWebhook ? (
                       <><svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg> Copied!</>
@@ -660,7 +660,7 @@ export default function WhatsAppProvidersPage() {
               <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-3">{t('whatsapp.noProviders')}</p>
               <button
                 onClick={() => setShowForm(true)}
-                className="h-7 px-3 ao-gradient-primary hover:bg-[var(--primary-hover)] text-white text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
+                className="h-7 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

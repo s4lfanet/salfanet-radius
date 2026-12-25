@@ -323,14 +323,14 @@ export default function UnifiedMapPage() {
           {/* Add mode hint */}
           {addMode && (
             <div className="absolute inset-0 z-[500] cursor-crosshair pointer-events-none">
-              <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-sm px-4 py-2 rounded-md shadow-lg font-medium whitespace-nowrap truncate overflow-hidden">
+              <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-sm px-4 py-2 rounded-full shadow-lg font-medium whitespace-nowrap truncate overflow-hidden">
                 Klik lokasi di peta untuk menempatkan node baru
               </div>
             </div>
           )}
 
           {/* Legend - collapsible on mobile, always expanded on desktop */}
-          <div className="absolute bottom-4 left-4 bg-white/95 dark:bg-gray-800/90 rounded-lg shadow-lg text-xs z-[500] min-w-[180px]">
+          <div className="absolute bottom-4 left-4 bg-white/95 dark:bg-gray-800/90 backdrop-blur rounded-lg shadow-lg text-xs z-[500] min-w-[180px]">
             <button
               onClick={() => setShowLegend(v => !v)}
               className="flex items-center justify-between w-full px-3 py-2 gap-2"

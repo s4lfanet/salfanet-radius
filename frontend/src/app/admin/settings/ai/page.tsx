@@ -93,8 +93,9 @@ export default function AiSettingsPage() {
   return (
     <form onSubmit={save} className="max-w-2xl space-y-5 p-4">
       <div className="flex items-center gap-3">
+        <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Bot className="h-5 w-5" /></span>
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">Integrasi AI</h1>
+          <h1 className="text-[1.375rem] font-bold tracking-tight text-foreground sm:text-2xl">Integrasi AI</h1>
           <p className="text-xs text-muted-foreground">Atur penyedia AI dan tes apakah integrasinya berhasil. Asisten dan suara ada di halaman terpisah.</p>
         </div>
       </div>

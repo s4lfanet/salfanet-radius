@@ -10,7 +10,7 @@ import { User, Lock, Loader2, Wallet, AlertCircle, Eye, EyeOff, Receipt, MapPin,
 // form on the left, the company and what this portal is for on the right,
 // a brand header above the form on phones.
 const FEATURES = [
-  { icon: Receipt, title: 'Tagihan', text: 'Tandai lunas tunai atau transfer', tint: 'bg-primary/10 text-primary dark:text-primary' },
+  { icon: Receipt, title: 'Tagihan', text: 'Tandai lunas tunai atau transfer', tint: 'bg-primary/10 text-primary dark:text-[#a5b4fc]' },
   { icon: Wallet, title: 'Setoran', text: 'Rekap setoran per hari', tint: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400' },
   { icon: MapPin, title: 'Peta Pelanggan', text: 'Lokasi dan rute ke pelanggan', tint: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400' },
 ];
@@ -89,7 +89,7 @@ export default function CollectorLoginPage() {
         <div className="w-full max-w-[320px]">
           <LoginLogo src={companyLogo} alt={companyName} fallbackIcon={Wallet} />
 
-          <p className="text-center text-sm text-primary dark:text-primary font-semibold mb-6">Portal Kolektor</p>
+          <p className="text-center text-sm text-primary dark:text-[#a5b4fc] font-semibold mb-6">Portal Kolektor</p>
 
           {error && (
             <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700/50 rounded-xl flex items-start gap-2" role="alert">
@@ -144,7 +144,7 @@ export default function CollectorLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 ao-gradient-primary hover:bg-[var(--primary-hover)] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              className="w-full py-3 ao-gradient-primary hover:brightness-110 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             >
               {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Memproses...</> : <><LogIn className="w-4 h-4" />Masuk</>}
             </button>
@@ -158,7 +158,7 @@ export default function CollectorLoginPage() {
       {/* Right panel: what this portal is for */}
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8">
         <div className="max-w-lg w-full">
-          <span className="text-xs font-semibold text-primary dark:text-primary">Portal Kolektor</span>
+          <span className="text-xs font-semibold text-primary dark:text-[#a5b4fc]">Portal Kolektor</span>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mt-2 mb-1 text-foreground">{companyName}</h1>
           <div className="mb-4 h-1.5 w-28 rounded-full bg-primary" />
           <p className="text-base text-muted-foreground mb-8 leading-relaxed">

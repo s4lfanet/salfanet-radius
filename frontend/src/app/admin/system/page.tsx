@@ -237,14 +237,14 @@ export default function SystemPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+          <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
             {t('system.title')}
           </h1>
           <p className="text-xs text-muted-foreground mt-1">{t('system.subtitle')}</p>
         </div>
         <div className="flex items-center gap-2">
           {info && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400">
               <Package className="w-3 h-3" />
               v{info.version}
             </div>

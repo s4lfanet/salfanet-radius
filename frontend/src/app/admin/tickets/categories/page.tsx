@@ -177,7 +177,7 @@ export default function TicketCategoriesPage() {
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="text-[1.375rem] sm:text-2xl font-bold text-foreground tracking-tight">
               {t('ticket.ticketCategories')}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -186,7 +186,7 @@ export default function TicketCategoriesPage() {
           </div>
           <button
             onClick={() => handleOpenModal()}
-            className="flex items-center gap-2 ao-gradient-primary text-white px-4 py-2 rounded-xl hover:bg-[var(--primary-hover)] transition-colors"
+            className="flex items-center gap-2 ao-gradient-primary text-white px-4 py-2 rounded-xl hover:brightness-110 transition-colors"
           >
             <Plus size={20} />
             {t('ticket.addCategory')}
@@ -203,7 +203,7 @@ export default function TicketCategoriesPage() {
             {categories.map((category) => (
               <div
                 key={category.id}
-                className="bg-card border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-primary/30 dark:hover:border-brand-500/50 transition dark:hover:"
+                className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-primary/30 dark:hover:border-brand-500/50 transition dark:hover:"
               >
                 <div className="flex items-start justify-between mb-3 min-w-0">
                   <div className="flex items-center gap-2">
@@ -244,7 +244,7 @@ export default function TicketCategoriesPage() {
                   <span className="text-muted-foreground">
                     {category._count.tickets} {t('ticket.tickets').toLowerCase()}
                   </span>
-                  <span className={`px-2 py-1 rounded-md text-xs font-medium ${category.isActive
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${category.isActive
                       ? 'bg-brand-500/20 text-brand-500 border border-brand-500/30'
                       : 'bg-gray-500/20 text-gray-400 border border-gray-500/30'
                     }`}>
@@ -258,19 +258,19 @@ export default function TicketCategoriesPage() {
 
         {/* Stats Footer */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-          <div className="bg-card border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-primary/30 dark:hover:border-brand-500/50 transition">
+          <div className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-primary/30 dark:hover:border-brand-500/50 transition">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.totalCategories')}</p>
             <p className="text-lg sm:text-2xl font-bold text-foreground">{stats.total}</p>
           </div>
-          <div className="bg-card border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-red-400/50 transition">
+          <div className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-red-400/50 transition">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.networkConnection')}</p>
             <p className="text-lg sm:text-2xl font-bold text-red-500 dark:text-red-400 dark:drop-shadow-md ">{stats.network}</p>
           </div>
-          <div className="bg-card border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-green-500/50 transition">
+          <div className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-green-500/50 transition">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.installationTechnical')}</p>
             <p className="text-lg sm:text-2xl font-bold text-green-600 dark:text-green-400 dark:drop-">{stats.technical}</p>
           </div>
-          <div className="bg-card border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-cyan-500/50 transition">
+          <div className="bg-card backdrop-blur-sm border border-border dark:border-border rounded-lg p-2.5 sm:p-4 hover:border-cyan-500/50 transition">
             <p className="text-xs text-muted-foreground mb-1">{t('ticket.categoriesPage.billingSupport')}</p>
             <p className="text-lg sm:text-2xl font-bold text-brand-500 dark:text-cyan-400 dark:drop-">{stats.billing}</p>
           </div>
