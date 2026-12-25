@@ -1143,6 +1143,14 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 26 Des 2026 (1)
+
+- Tampilan web semua portal (admin, teknisi, kolektor, agen, pelanggan) dirapikan dengan satu acuan, `frontend/DESIGN.md`. Teks terkecil kini 12px (sebelumnya sampai 8px di HP) dan ukuran huruf mengikuti satu skala.
+- Warna disederhanakan: satu biru untuk tombol dan tautan; hijau, kuning, merah hanya untuk status. Gradien, bayangan berwarna, dan kaca buram dihapus. Kontras teks memenuhi 4,5:1 di mode terang dan gelap.
+- HP dan tablet: tombol mudah disentuh, isian tidak memicu zoom di iPhone, kepala halaman tablet tidak sesak. 199 halaman diperiksa di lebar 360, 820, dan 1280px: tidak ada yang melebar keluar layar.
+- Halaman isolir pelanggan mengikuti tema terang/gelap dan lebih mudah dibaca.
+- Font disimpan di dalam aplikasi, jadi proses update tidak lagi mengunduh dari Google Fonts.
+
 ### 25 Des 2026 (2)
 
 - Native ACS, pelanggan: ganti kata sandi WiFi benar-benar terkirim ke modem. Sebelumnya aplikasi menyatakan berhasil padahal hanya nama WiFi yang berubah. Bila modem tidak mendukung, aplikasi kini menyebut gagal beserta sebabnya. Reboot ONT juga menemukan modem yang parameter virtualnya belum ada.
@@ -1150,10 +1158,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Native ACS, admin: Edit WiFi dan Edit WAN tidak lagi selalu ditolak; pengaturan yang tidak dimiliki modem dilewati dan disebutkan. Tambah WAN dan tambah SSID diarahkan ke web Native ACS, karena sebelumnya bisa menyasar WAN nomor 1. Lebih dari 1000 modem kini tampil semua. Pesan galat dari ACS ditampilkan jelas.
 - Halaman WiFi dan ONT pelanggan lebih ringan: hanya data modem pelanggan itu yang diambil dari Native ACS.
 - GenieACS asli: bila kata sandi WiFi gagal dikirim, pelanggan kini diberi tahu.
-
-### 25 Des 2026 (1)
-
-- GenieACS / Native ACS: menyimpan kata sandi NBI yang panjang (kata sandi buatan Native ACS, 64 karakter) tidak lagi gagal dengan "value too long for the column". Kata sandi panjang disimpan dalam format enkripsi yang lebih ringkas; yang sudah tersimpan tetap terbaca. Tanpa perubahan database.
 
 <!-- AUTO-CHANGELOG:END -->
 
