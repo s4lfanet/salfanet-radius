@@ -239,7 +239,7 @@ export async function POST(
 
     if (user.phone) {
       try {
-        const { WhatsAppService } = await import('@/server/services/notifications/whatsapp.service');
+        const { sendWaReliable } = await import('@/server/services/notifications/wa-outbox.service');
         
         // Get template from database (customizable via UI)
         const template = await prisma.whatsapp_templates.findFirst({
@@ -267,8 +267,8 @@ export async function POST(
             message = message.replace(/\{\{#profileChanged\}\}[\s\S]*?\{\{\/profileChanged\}\}/g, '');
           }
           
-          await WhatsAppService.sendMessage({ phone: user.phone, message });
-          console.log(`[Extend] WhatsApp notification sent to ${user.phone}`);
+          const wa = await sendWaReliable({ entityType: 'invoice_paid', entityId: invoiceNumber, phone: user.phone, message, label: `Bukti perpanjangan ${invoiceNumber}` });
+          console.log(`[Extend] WhatsApp ${user.phone}: ${wa.status}`);
         }
       } catch (waError) {
         console.error('[Extend] WhatsApp notification failed:', waError);

@@ -310,13 +310,15 @@ export default function InvoicesPage() {
       return;
     }
 
-    const confirmed = await showConfirm(t('invoices.sendReminderTo', { name: invoice.customerName || invoice.customerUsername || '' }), t('invoices.sendWhatsApp'));
+    const isPaid = invoice.status === 'PAID';
+    const name = invoice.customerName || invoice.customerUsername || '';
+    const confirmed = await showConfirm(isPaid ? `Kirim bukti bayar ke ${name}?` : t('invoices.sendReminderTo', { name }), t('invoices.sendWhatsApp'));
     if (!confirmed) return;
 
     try {
       const data = await sendReminderMutation.mutateAsync({ invoiceId: invoice.id });
       if (data.success) {
-        await showSuccess(t('invoices.whatsappReminderSent'));
+        await showSuccess(isPaid ? 'Bukti bayar terkirim lewat WhatsApp.' : t('invoices.whatsappReminderSent'));
       } else {
         await showError(data.error || t('invoices.failedToSend'));
       }
@@ -1060,8 +1062,8 @@ export default function InvoicesPage() {
                           <button onClick={() => handleViewDetail(invoice)} className="p-1 hover:bg-muted rounded" title="Lihat Detail">
                             <Eye className="h-3 w-3 text-muted-foreground" />
                           </button>
-                          {(invoice.status === 'PENDING' || invoice.status === 'OVERDUE') && invoice.customerPhone && (
-                            <button onClick={() => handleSendWhatsApp(invoice)} disabled={isSendingWA(invoice.id)} className="p-1 hover:bg-muted rounded" title="WhatsApp">
+                          {['PENDING', 'OVERDUE', 'PAID'].includes(invoice.status) && invoice.customerPhone && (
+                            <button onClick={() => handleSendWhatsApp(invoice)} disabled={isSendingWA(invoice.id)} className="p-1 hover:bg-muted rounded" title={invoice.status === 'PAID' ? 'Kirim bukti bayar lewat WhatsApp' : 'Kirim pengingat lewat WhatsApp'}>
                               {isSendingWA(invoice.id) ? <Loader2 className="h-3 w-3 animate-spin" /> : <MessageCircle className="h-3 w-3 text-muted-foreground" />}
                             </button>
                           )}
@@ -1163,8 +1165,8 @@ export default function InvoicesPage() {
                     <button onClick={() => handleViewDetail(invoice)} className="p-1.5 hover:bg-muted rounded" title="Lihat Detail">
                       <Eye className="h-3.5 w-3.5 text-muted-foreground" />
                     </button>
-                    {(invoice.status === 'PENDING' || invoice.status === 'OVERDUE') && invoice.customerPhone && (
-                      <button onClick={() => handleSendWhatsApp(invoice)} disabled={isSendingWA(invoice.id)} className="p-1.5 hover:bg-muted rounded" title="WhatsApp">
+                    {['PENDING', 'OVERDUE', 'PAID'].includes(invoice.status) && invoice.customerPhone && (
+                      <button onClick={() => handleSendWhatsApp(invoice)} disabled={isSendingWA(invoice.id)} className="p-1.5 hover:bg-muted rounded" title={invoice.status === 'PAID' ? 'Kirim bukti bayar lewat WhatsApp' : 'Kirim pengingat lewat WhatsApp'}>
                         {isSendingWA(invoice.id) ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />}
                       </button>
                     )}

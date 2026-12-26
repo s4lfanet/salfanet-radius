@@ -167,6 +167,7 @@ function testAllProductionSchedules() {
     radius_reconciliation: '0 6 * * *',
     freeradius_health: '*/5 * * * *',
     pppoe_session_sync: '*/5 * * * *',
+    whatsapp_outbox: '* * * * *',
   };
 
   let _allParsed = true;

@@ -1,5 +1,6 @@
 import 'server-only'
 import { WhatsAppService } from '@/server/services/notifications/whatsapp.service';
+import { sendWaReliable } from './wa-outbox.service';
 import { prisma } from '@/server/db/client';
 import { getCurrentTimezone } from '@/lib/timezone';
 
@@ -525,12 +526,14 @@ export async function sendPaymentSuccess(data: {
     // Render template
     const message = renderTemplate(templateContent, variables);
 
-    await WhatsAppService.sendMessage({
+    const wa = await sendWaReliable({
+      entityType: 'invoice_paid',
+      entityId: data.invoiceNumber,
       phone: data.customerPhone,
       message,
+      label: `Bukti bayar ${data.invoiceNumber}`,
     });
-
-    console.log(`[WA] ✅ Payment success notification sent to ${data.customerPhone}`);
+    console.log(`[WA] Payment success ${data.invoiceNumber}: ${wa.status}${wa.error ? ` (${wa.error})` : ''}`);
   } catch (error) {
     console.error(`[WA] ❌ Failed to send payment success notification:`, error);
   }
@@ -589,12 +592,14 @@ export async function sendAutoRenewalSuccess(data: {
     // Render template
     const message = renderTemplate(templateContent, variables);
 
-    await WhatsAppService.sendMessage({
+    const wa = await sendWaReliable({
+      entityType: 'renewal',
+      entityId: `${data.username}:${data.expiredDate.getTime()}`,
       phone: data.customerPhone,
       message,
+      label: `Perpanjangan otomatis ${data.username}`,
     });
-
-    console.log(`[WA] ✅ Auto-renewal notification sent to ${data.customerPhone}`);
+    console.log(`[WA] Auto-renewal ${data.username}: ${wa.status}${wa.error ? ` (${wa.error})` : ''}`);
   } catch (error) {
     console.error(`[WA] ❌ Failed to send auto-renewal notification:`, error);
   }

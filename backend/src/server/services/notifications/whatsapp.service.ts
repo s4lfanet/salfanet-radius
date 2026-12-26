@@ -1,5 +1,6 @@
 import 'server-only'
 import { prisma } from '@/server/db/client';
+import { isRecipientError } from './wa-retry-schedule';
 import { sendViaMetaCloud } from './meta-cloud';
 import { sendViaGokachat } from './gokachat';
 import { sendVia360dialog, sendViaTwilio, sendViaQiscus, sendViaQontak } from './wa-bsp';
@@ -17,9 +18,18 @@ interface WhatsAppProvider {
   templateLang?: string | null;
 }
 
+/** Penyedia yang menggantung tidak boleh menahan perpindahan ke penyedia berikutnya. */
+const PROVIDER_TIMEOUT_MS = 30_000;
+
+/** Jeda antar pemberitahuan "semua penyedia gagal" ke admin. */
+const DOWN_ALERT_INTERVAL_MS = 60 * 60_000;
+let lastDownAlertAt = 0;
+
 interface SendMessageParams {
   phone: string;
   message: string;
+  /** false: percobaan ulang yang gagal tidak menambah baris di Riwayat. */
+  logFailures?: boolean;
 }
 
 export interface SendAttempt {
@@ -50,14 +60,15 @@ export class WhatsAppService {
   static async getActiveProviders(): Promise<WhatsAppProvider[]> {
     return await prisma.whatsapp_providers.findMany({
       where: { isActive: true },
-      orderBy: { priority: 'asc' },
+      // Prioritas sama: yang lebih dulu ditambahkan didahulukan, supaya urutannya tetap.
+      orderBy: [{ priority: 'asc' }, { createdAt: 'asc' }],
     }) as any[];
   }
 
   /**
    * Send message with automatic failover
    */
-  static async sendMessage({ phone, message }: SendMessageParams) {
+  static async sendMessage({ phone, message, logFailures = true }: SendMessageParams) {
     const providers = await this.getActiveProviders();
 
     if (providers.length === 0) {
@@ -125,7 +136,7 @@ export class WhatsAppService {
         });
         
         // Log failure
-        await this.logMessage({
+        if (logFailures) await this.logMessage({
           phone: cleanPhone,
           message,
           status: 'failed',
@@ -140,16 +151,32 @@ export class WhatsAppService {
       }
     }
     
+    await this.alertAllProvidersDown(attempts);
+
     // All providers failed. Throw: nearly every caller wraps this in
     // try/catch, and a returned failure was read as "sent" by all of them
     // (invoice reminders were marked done and never retried).
     throw new WhatsAppSendError(`All WhatsApp providers failed. Last error: ${lastError?.message}`, attempts);
   }
 
+  /** Lonceng dan aplikasi admin, paling sering sekali per jam. Nomor tujuan yang salah tidak dihitung. */
+  private static async alertAllProvidersDown(attempts: SendAttempt[]) {
+    if (attempts.some((a) => isRecipientError(a.error ?? ''))) return;
+    if (Date.now() - lastDownAlertAt < DOWN_ALERT_INTERVAL_MS) return;
+    lastDownAlertAt = Date.now();
+    const { notifyAdmins } = await import('./event-notices.service');
+    await notifyAdmins({
+      type: 'whatsapp_down',
+      title: 'WhatsApp tidak bisa mengirim',
+      message: `Semua penyedia gagal. ${attempts.map((a) => `${a.provider}: ${(a.error ?? '').slice(0, 100)}`).join('; ')}`.slice(0, 500),
+      link: '/admin/whatsapp/providers',
+    });
+  }
+
   /**
    * Clean phone number to E.164 format (62xxx)
    */
-  private static cleanPhone(phone: string): string {
+  static cleanPhone(phone: string): string {
     let clean = phone.replace(/[^0-9]/g, '');
     if (clean.startsWith('0')) clean = '62' + clean.substring(1);
     if (!clean.startsWith('62')) clean = '62' + clean;
@@ -344,7 +371,7 @@ export class WhatsAppService {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phone, message }),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -370,6 +397,7 @@ export class WhatsAppService {
     message: string
   ) {
     const response = await fetch(provider.apiUrl, {
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
       method: 'POST',
       headers: {
         'Authorization': provider.apiKey,
@@ -406,6 +434,7 @@ export class WhatsAppService {
     try {
       // First check session status
       const statusResponse = await fetch(`${provider.apiUrl}/api/sessions`, {
+        signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
         method: 'GET',
         headers: {
           'X-Api-Key': provider.apiKey,
@@ -422,6 +451,7 @@ export class WhatsAppService {
       }
 
       const response = await fetch(`${provider.apiUrl}/api/sendText`, {
+        signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
         method: 'POST',
         headers: {
           'X-Api-Key': provider.apiKey,
@@ -482,6 +512,7 @@ export class WhatsAppService {
       }
 
       const response = await fetch(`${provider.apiUrl}/send/message`, {
+        signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -527,6 +558,7 @@ export class WhatsAppService {
     url.searchParams.append('message', message);
 
     const response = await fetch(url.toString(), {
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
       method: 'GET',
     });
 
@@ -560,7 +592,7 @@ export class WhatsAppService {
     url.searchParams.set('message', message);
     url.searchParams.set('flag', 'instant');
 
-    const response = await fetch(url.toString());
+    const response = await fetch(url.toString(), { signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) });
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -600,6 +632,7 @@ export class WhatsAppService {
     }
 
     const response = await fetch(`${baseUrl}/send-message`, {
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
       method: 'POST',
       headers,
       body: JSON.stringify({ phone, message }),
@@ -645,6 +678,7 @@ export class WhatsAppService {
 
     const baseUrl = provider.apiUrl.replace(/\/+$/, ''); // strip trailing slash
     const response = await fetch(`${baseUrl}/v1/send-message`, {
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

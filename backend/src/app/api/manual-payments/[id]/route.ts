@@ -389,7 +389,8 @@ export async function PATCH(
           .replace(/{{bankAccounts}}/g, formatBankAccountsWA(company?.bankAccounts));
         
         try {
-          await WhatsAppService.sendMessage({ phone: manualPayment.user.phone, message });
+          const { sendWaReliable } = await import('@/server/services/notifications/wa-outbox.service');
+          await sendWaReliable({ entityType: 'invoice_paid', entityId: invoiceNumber, phone: manualPayment.user.phone, message, label: `Bukti bayar ${invoiceNumber}` });
         } catch (error) {
           log.error('Failed to send WhatsApp notification', error);
         }

@@ -3,6 +3,9 @@ import { requirePermission } from '@/server/middleware/api-auth'
 import { prisma } from '@/server/db/client'
 import { randomBytes } from 'crypto'
 import { sendInvoiceReminder } from '@/server/services/notifications/whatsapp-templates.service'
+import { WhatsAppService } from '@/server/services/notifications/whatsapp.service'
+import { buildPaidInvoiceMessage } from '@/server/services/notifications/invoice-paid-message'
+import { settleWaEntity } from '@/server/services/notifications/wa-outbox.service'
 import { EmailService } from '@/server/services/notifications/email.service'
 
 /**
@@ -52,6 +55,33 @@ export async function POST(request: NextRequest) {
         success: false,
         error: 'Company information not found. Please configure company settings.'
       }, { status: 500 })
+    }
+
+    // Tagihan lunas: yang dikirim bukti bayarnya, bukan pengingat.
+    if (invoice.status === 'PAID' && channel !== 'email') {
+      const phone = invoice.customerPhone || invoice.user?.phone
+      if (!phone) {
+        return NextResponse.json({ success: false, error: 'Pelanggan ini belum punya nomor WhatsApp.' }, { status: 400 })
+      }
+      try {
+        await WhatsAppService.sendMessage({
+          phone,
+          message: buildPaidInvoiceMessage({
+            customerName: invoice.user?.name || invoice.customerName || '-',
+            customerId: invoice.user?.customerId,
+            invoiceNumber: invoice.invoiceNumber,
+            paidAt: invoice.paidAt,
+            amount: invoice.amount,
+            paymentMethod: invoice.paymentMethod,
+            companyName: company.name,
+            companyPhone: company.phone || '',
+          }),
+        })
+      } catch (error) {
+        return NextResponse.json({ success: false, error: error instanceof Error ? error.message : 'Gagal mengirim WhatsApp' }, { status: 502 })
+      }
+      await settleWaEntity('invoice_paid', invoice.invoiceNumber).catch((e) => console.error('[Send Receipt] Gagal menutup antrean:', e))
+      return NextResponse.json({ success: true, message: 'Bukti bayar terkirim lewat WhatsApp', results: { whatsapp: { success: true } } })
     }
 
     // Safely convert dueDate to Date object

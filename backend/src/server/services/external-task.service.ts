@@ -42,6 +42,7 @@ export type TaskOperation =
   | 'sync_mikrotik_hotspot_update'
   | 'sync_mikrotik_hotspot_delete'
   | 'send_wa'
+  | 'send_wa_text'
   | 'send_email'
   | 'coa_disconnect'
   | 'reload_radius';
@@ -108,6 +109,8 @@ export async function claimTask(
     where: {
       status: 'PENDING',
       nextRetryAt: { lte: now },
+      // Pesan WhatsApp diproses wa-outbox.service, dengan jeda dan batas waktunya sendiri.
+      operation: { not: 'send_wa_text' },
     },
     orderBy: { nextRetryAt: 'asc' },
     take: 1,

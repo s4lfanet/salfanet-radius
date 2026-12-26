@@ -63,6 +63,8 @@ export async function POST(request: NextRequest) {
         profile: true,
         area: true,
         invoices: {
+          // Bukti bayar: tagihan lunas terakhir, walaupun tagihan baru sudah terbit.
+          ...(notificationType === 'payment' ? { where: { status: 'PAID' as const } } : {}),
           orderBy: { createdAt: 'desc' },
           take: 1,
         },
@@ -176,6 +178,15 @@ export async function POST(request: NextRequest) {
           };
         }
         
+        let delivered = false;
+        const problems: string[] = [];
+
+        if (notificationMethod !== 'email' && !whatsappTemplate?.isActive) problems.push('template WhatsApp tidak aktif');
+        if (notificationMethod !== 'whatsapp') {
+          if (!emailTemplate?.isActive) problems.push('template email tidak aktif');
+          else if (!user.email) problems.push('tidak punya email');
+        }
+
         if ((notificationMethod === 'whatsapp' || notificationMethod === 'both') && whatsappTemplate && whatsappTemplate.isActive) {
           let message = whatsappTemplate.message;
           
@@ -187,8 +198,10 @@ export async function POST(request: NextRequest) {
           
           try {
             await WhatsAppService.sendMessage({ phone: user.phone, message });
+            delivered = true;
           } catch (error) {
             console.error(`Failed to send WhatsApp to ${user.phone}:`, error);
+            problems.push(`WhatsApp gagal: ${error instanceof Error ? error.message : error}`);
           }
         }
         
@@ -199,18 +212,23 @@ export async function POST(request: NextRequest) {
               emailBody = emailBody.replace(new RegExp(`{{${key}}}`, 'g'), String(value));
             }
             
-            await EmailService.send({
+            const mail = await EmailService.send({
               to: user.email,
               toName: user.name,
               subject: emailTemplate.subject,
               html: emailBody,
             });
+            if (mail.success) delivered = true;
+            else problems.push(`email gagal: ${mail.error}`);
           } catch (error) {
             console.error(`Failed to send email to ${user.email}:`, error);
+            problems.push(`email gagal: ${error instanceof Error ? error.message : error}`);
           }
         }
         
-        successCount++;
+        if (delivered) successCount++;
+        else failedCount++;
+        if (problems.length) errors.push(`${user.name}: ${problems.join('; ')}`);
       } catch (error: any) {
         console.error(`Error sending to ${user.name}:`, error);
         errors.push(`Error for ${user.name}: ${error.message}`);
@@ -218,9 +236,17 @@ export async function POST(request: NextRequest) {
       }
     }
     
+    if (successCount === 0 && failedCount > 0) {
+      const more = errors.length > 3 ? `, dan ${errors.length - 3} lainnya` : '';
+      return NextResponse.json(
+        { success: false, error: `Notifikasi tidak terkirim. ${errors.slice(0, 3).join('. ')}${more}`, details: { total: users.length, success: 0, failed: failedCount, errors } },
+        { status: 502 }
+      );
+    }
+
     return NextResponse.json({
       success: true,
-      message: `Notifikasi berhasil dikirim ke ${successCount} user, ${failedCount} gagal`,
+      message: `Notifikasi terkirim ke ${successCount} pelanggan${failedCount ? `, ${failedCount} gagal: ${errors.slice(0, 3).join('. ')}` : ''}`,
       details: {
         total: users.length,
         success: successCount,
