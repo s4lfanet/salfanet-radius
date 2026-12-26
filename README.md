@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.25 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.26 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)

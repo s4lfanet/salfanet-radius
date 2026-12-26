@@ -26,6 +26,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (4)
+
+- Ukuran huruf di semua halaman web diperkecil sedikit: teks kecil 11px, tabel 12px, teks biasa 13px, dan judul turun sekitar 2px. Kolom isian di HP Android ikut mengecil; iPhone tetap 16px agar halaman tidak membesar sendiri. Tombol Beli di e-voucher tidak berubah.
+- APK Admin 2.0.26: menu GenieACS kini hanya Perangkat dan Pengaturan, sama dengan web. Tugas, Fault, Preset, Provision, Virtual Parameter, dan Konfigurasi server tidak lagi tampil.
+- APK Admin: Pengaturan GenieACS punya pilihan Penyedia ACS (GenieACS asli atau Native ACS), sehingga Tes koneksi Native ACS memakai alamat yang benar.
+- Versi semua APK dinaikkan bersama ke 2.0.26.
+
+---
+
 ## 26 Des 2026 (3)
 
 - Pusat Panduan diperiksa ulang terhadap isi semua halaman menu. Nama panduan dan grupnya kini sama dengan menu di sidebar.

@@ -57,8 +57,11 @@ void main() {
         testWidgets('menu utuh sampai item terakhir, $tag', (t) async {
           await pump(t);
           expect(find.text('Perangkat'), findsOneWidget);
-          await _scrollTo(t, find.text('Koneksi GenieACS'));
-          expect(find.text('Koneksi GenieACS'), findsOneWidget);
+          await _scrollTo(t, find.text('Pengaturan'));
+          expect(find.text('Pengaturan'), findsOneWidget);
+          for (final hidden in ['Tugas', 'Fault', 'Preset', 'Provision', 'Auto provision', 'Konfigurasi server']) {
+            expect(find.text(hidden), findsNothing);
+          }
           expect(t.takeException(), isNull);
         });
       }
