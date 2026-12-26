@@ -1129,6 +1129,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 26 Des 2026 (5)
+
+- Keamanan: ganti zona waktu server kini wajib login dengan izin pengaturan. Sebelumnya alamat ganti zona waktu bisa dipanggil tanpa login dengan menambahkan satu header, sehingga siapa pun bisa mengubah zona waktu server dan database. Simpan zona waktu di Pengaturan Perusahaan tetap bekerja seperti biasa, tanpa langkah manual.
+
 ### 23 Des 2026 (1)
 
 - Perpanjangan otomatis dari saldo: tagihan tidak lagi ditandai lunas tanpa dipotong. Sebelumnya semua tagihan belum lunas ikut lunas walau saldo hanya dipotong seharga satu paket, termasuk tagihan top up dan ubah paket. Kini tiap tagihan bulanan, perpanjangan dan pemasangan dipotong sesuai nilainya; bila saldo tidak cukup untuk semuanya, tidak ada yang dipotong dan masa aktif tidak diperpanjang. Tagihan top up dan ubah paket tidak disentuh. Tagihan yang sudah terlanjur lunas tidak diubah.
@@ -1149,18 +1153,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - APK Admin 2.0.26: menu GenieACS kini hanya Perangkat dan Pengaturan, sama dengan web. Tugas, Fault, Preset, Provision, Virtual Parameter, dan Konfigurasi server tidak lagi tampil.
 - APK Admin: Pengaturan GenieACS punya pilihan Penyedia ACS (GenieACS asli atau Native ACS), sehingga Tes koneksi Native ACS memakai alamat yang benar.
 - Versi semua APK dinaikkan bersama ke 2.0.26.
-
-### 26 Des 2026 (3)
-
-- Pusat Panduan diperiksa ulang terhadap isi semua halaman menu. Nama panduan dan grupnya kini sama dengan menu di sidebar.
-- Panduan IP Pool ditulis ulang: pada instalasi bawaan, IP pelanggan PPPoE dibagikan oleh pool di MikroTik yang dibuat lewat Paket Layanan > Sync ke MikroTik. Halaman IP Pool tidak wajib diisi, dan Allocated 0 itu normal. Isian dijelaskan dengan contoh.
-- Panduan Paket Layanan, Paket Hotspot, Router / NAS, VPN Server, VPN Client, Pengaturan Isolasi, Setup MikroTik, dan Pengaturan GenieACS dilengkapi contoh isian. Urutan setup awal ditambah dua langkah: membuat PPPoE server dan menentukan IP pelanggan.
-- Panduan baru: Gangguan Jaringan, Anggaran Redaman, Asisten AI & Suara, dan Integrasi AI. Daftar penyedia WhatsApp dan aplikasi teknisi dilengkapi.
-- Panduan baru untuk formulir Tambah Pelanggan. Dashboard, Tagihan, Payment Gateway (QRIS Mandiri), Cron Jobs, RadTest, Cloudflare Tunnel, Push, WhatsApp, Email, Telegram Bot, Database, dan Keamanan disesuaikan dengan tombol dan langkah yang ada sekarang.
-- Panduan GenieACS: cara pasang memakai `genieacs.env` (file `config.json` tidak dipakai lagi), port UI yang tidak bentrok dengan panel, dan langkah Native ACS mandiri.
-- Kotak perintah di Panduan GenieACS, peringatan keamanan NBI, dan dokumentasi Isolasi kini terbaca di tema terang (sebelumnya tulisannya tidak terlihat). Contoh PPP profile isolir di dokumentasi Isolasi memakai IP gateway yang benar.
-- Masalah umum baru: login tanpa IP, dapat IP tanpa internet, kecepatan tidak berubah, dan Test Koneksi gagal.
-- Perintah pasang WireGuard dan perintah update lewat SSH yang ditampilkan panel kini memakai lokasi file yang benar. Catatan di akhir script VPN dan RADIUS tidak lagi menunjuk tombol Setup Isolir yang tidak ada di web.
 
 <!-- AUTO-CHANGELOG:END -->
 
