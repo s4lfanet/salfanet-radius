@@ -14,3 +14,18 @@ export function nextWaRetry(failedRetries: number, queuedAt: Date, now: Date): D
 export function isRecipientError(message: string): boolean {
   return /tidak terdaftar|not registered|not on whatsapp|invalid (phone|number|target|recipient)|target.{0,12}(invalid|input)/i.test(message);
 }
+
+/**
+ * Permintaan sudah sampai ke penyedia tetapi hasilnya tidak diketahui. Pesan bisa saja terkirim,
+ * jadi tidak boleh diulang atau dialihkan ke penyedia lain: penerima akan mendapat pesan ganda.
+ * Gateway yang jelas terputus (503, koneksi ditolak) tidak termasuk.
+ */
+export function isUncertainDelivery(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  if (error.name === 'TimeoutError' || error.name === 'AbortError') return true;
+  // Balasan bukan JSON. Halaman HTML biasanya berarti alamat API salah, jadi tetap dihitung gagal.
+  if (error.name === 'SyntaxError') return !error.message.includes("'<'");
+  const code = (error as { cause?: { code?: string } }).cause?.code;
+  if (code && ['ECONNRESET', 'UND_ERR_SOCKET', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(code)) return true;
+  return /error:? 504\b|Baileys API error: 500 .*timed out/i.test(error.message);
+}

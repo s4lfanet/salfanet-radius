@@ -423,7 +423,7 @@ async function claimReminder(invoiceId: string, key: string, day: number): Promi
   return claimed;
 }
 
-/** Undo a claim after a failed send so the next run tries again. */
+/** Undo a claim when nothing was sent because there is no template. */
 async function releaseReminder(invoiceId: string, key: string): Promise<void> {
   await prisma.$transaction(async (tx) => {
     const current = await tx.invoice.findUnique({ where: { id: invoiceId }, select: { sentReminders: true } });
@@ -436,7 +436,8 @@ async function releaseReminder(invoiceId: string, key: string): Promise<void> {
 /**
  * Invoice Reminder: WhatsApp, email and push for PENDING/OVERDUE invoices,
  * on the days and from the time set in the reminder settings. Runs hourly;
- * each channel is sent at most once per invoice per scheduled day.
+ * each channel is attempted once per invoice per scheduled day, even if it
+ * fails: an admin resends those by hand.
  */
 export interface InvoiceReminderResult {
   sent: number;
@@ -591,17 +592,18 @@ export async function runInvoiceReminder(opts: { manual?: boolean } = {}): Promi
             await sleep(schedule.batchDelaySec * 1000);
             waInBatch = 0;
           }
+          // Percobaan yang gagal tetap dihitung dalam jeda per batch.
+          waInBatch++;
           try {
             const ok = await sendInvoiceReminder({ phone: inv.customerPhone, ...common });
-            waInBatch++;
             if (ok) any = true;
             else {
               reasons.noTemplate++;
               await releaseReminder(inv.id, `w:${day}`);
             }
           } catch (e: any) {
+            // Tandanya tidak dilepas: pengingat yang gagal tidak dikirim ulang otomatis.
             reasons.waFailed++;
-            await releaseReminder(inv.id, `w:${day}`);
             errors.push(`${inv.invoiceNumber} WA: ${e?.message || e}`);
           }
         }
@@ -612,7 +614,6 @@ export async function runInvoiceReminder(opts: { manual?: boolean } = {}): Promi
           .catch((e: any) => ({ success: false, error: e?.message || String(e) }));
         if (r?.success) any = true;
         else {
-          await releaseReminder(inv.id, `e:${day}`);
           errors.push(`${inv.invoiceNumber} email: ${r?.error || 'gagal'}`);
         }
       }
@@ -646,7 +647,7 @@ export async function runInvoiceReminder(opts: { manual?: boolean } = {}): Promi
     reasons.alreadySent ? `${reasons.alreadySent} sudah dikirim hari ini` : '',
     reasons.noPhone ? `${reasons.noPhone} tanpa nomor HP` : '',
     reasons.noTemplate ? `${reasons.noTemplate} gagal: template invoice-reminder/overdue tidak aktif` : '',
-    reasons.waFailed ? `${reasons.waFailed} gagal dikirim provider WhatsApp` : '',
+    reasons.waFailed ? `${reasons.waFailed} gagal dikirim WhatsApp dan tidak diulang otomatis; kirim manual dari Riwayat WhatsApp` : '',
     !emailAvailable ? 'email reminder nonaktif' : '',
     stoppedEarly ? 'batas waktu tercapai, sisa dikirim di jalan berikutnya' : '',
   ].filter(Boolean).join('; ') || undefined;

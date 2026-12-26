@@ -21,8 +21,10 @@ interface WaPayload {
 }
 
 const taskId = (entityType: string, entityId: string) => `${entityType}:${entityId}:${WA_OPERATION}`;
-/** Nomor tidak terdaftar di WhatsApp: percobaan ulang tidak akan mengubah hasilnya. */
-const isPermanent = (error: unknown) => error instanceof WhatsAppSendError && error.attempts.some((a) => isRecipientError(a.error ?? ''));
+const isUncertain = (error: unknown) => error instanceof WhatsAppSendError && error.attempts.some((a) => a.uncertain);
+/** Nomor tidak terdaftar, atau pesan mungkin sudah sampai: tidak diulang otomatis. */
+const isPermanent = (error: unknown) =>
+  error instanceof WhatsAppSendError && (isUncertain(error) || error.attempts.some((a) => isRecipientError(a.error ?? '')));
 const RUN_BUDGET_MS = 90_000;
 const PAUSE_MS = 2_000;
 const STALE_MS = 15 * 60_000;
@@ -152,7 +154,7 @@ export async function processWaOutbox(pauseMs = PAUSE_MS): Promise<{ sent: numbe
         await notifyAdmins({
           type: 'whatsapp_failed',
           title: 'Pesan WhatsApp tidak terkirim',
-          message: `${payload.label} ke ${payload.phone} ${permanent ? 'gagal: nomornya tidak terdaftar di WhatsApp' : 'gagal selama 24 jam'}. Kirim ulang secara manual.`,
+          message: `${payload.label} ke ${payload.phone} ${isUncertain(error) ? 'belum pasti terkirim. Cek ponsel tujuan sebelum kirim ulang' : permanent ? 'gagal: nomornya tidak terdaftar di WhatsApp. Kirim ulang secara manual' : 'gagal selama 24 jam. Kirim ulang secara manual'}.`,
           link: task.entityType === 'voucher_order' ? '/admin/hotspot/evoucher' : '/admin/whatsapp/history',
         });
       }

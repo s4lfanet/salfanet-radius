@@ -1702,7 +1702,8 @@ export const GUIDES: PageGuide[] = [
       'Kirim Pesan untuk uji kirim atau broadcast, lalu cek Riwayat. Pesan gagal punya tombol Kirim ulang.',
     ],
     notes: [
-      'Bila semua penyedia gagal, admin mendapat notifikasi. Bukti bayar dan kode voucher dicoba lagi otomatis (job Kirim Ulang WhatsApp) sampai terkirim, paling lama 24 jam. Pengingat tagihan diulang tiap jam di hari yang sama.',
+      'Bila semua penyedia gagal, admin mendapat notifikasi. Bukti bayar dan kode voucher dicoba lagi otomatis (job Kirim Ulang WhatsApp) sampai terkirim, paling lama 24 jam. Pengingat tagihan hanya dikirim sekali; yang gagal tidak diulang, kirim manual dari Riwayat.',
+      'Bila penyedia tidak memberi kepastian (terlalu lama menjawab), pesan ditandai "Belum pasti terkirim" dan tidak diulang atau dialihkan ke cadangan. Cek ponsel tujuan sebelum kirim ulang.',
       'Hari pengingat ditulis sebagai angka: -7 berarti 7 hari sebelum jatuh tempo, 0 hari jatuh tempo, 3 berarti 3 hari sesudahnya.',
       'OTP login pelanggan juga diatur di Pengaturan Reminder. Nyalakan hanya bila WhatsApp sudah terkirim normal, karena tanpa itu pelanggan tidak bisa login.',
       'Kirim massal: atur jumlah pesan per batch dan jedanya supaya nomor tidak diblokir WhatsApp.',

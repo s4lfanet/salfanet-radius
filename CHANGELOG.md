@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 27 Des 2026
+
+- Perbaikan: pengingat tagihan tidak lagi dikirim ulang tiap jam. WhatsApp dan email pengingat dicoba sekali per tagihan per hari jadwal; yang gagal dikirim manual.
+- WhatsApp: bila penyedia tidak memberi kepastian terkirim (terlalu lama menjawab), pesan tidak diulang dan tidak dialihkan ke cadangan agar pelanggan tidak menerima ganda. Gateway yang terputus tetap dialihkan seperti biasa.
+
+---
+
 ## 26 Des 2026 (7)
 
 - Perbaikan: notifikasi router mati/hidup dan PPPoE putus/tersambung kini berjalan otomatis. Job "Monitor Router dan PPPoE" dan "Notifikasi PPPoE Putus" tampil di halaman Cron Jobs, tetapi belum terdaftar di penjadwal.
