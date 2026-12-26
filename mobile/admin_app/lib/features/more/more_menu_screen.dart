@@ -154,7 +154,7 @@ class _MoreMenuScreenState extends State<MoreMenuScreen> {
         _Entry(Icons.dns_rounded, 'Status OLT', 'Kondisi OLT & kelola ONU', Tone.accent, (_) => const OltStatusScreen(), group: 'OLT & ONU'),
         _Entry(Icons.dns_outlined, 'Data OLT', 'Tambah, ubah, hapus OLT', Tone.accent, _crud(oltsConfig), group: 'OLT & ONU'),
         _Entry(Icons.warning_amber_rounded, 'Alert OLT', 'ONU offline, sinyal lemah, dll', Tone.danger, (_) => const OltAlertScreen(), group: 'OLT & ONU'),
-        _Entry(Icons.settings_remote_rounded, 'GenieACS', 'ONT/CPE: WiFi, WAN, preset, provision', Tone.accent, (_) => const GenieacsScreen(), group: 'GenieACS'),
+        _Entry(Icons.settings_remote_rounded, 'GenieACS', 'Perangkat ONT dan pengaturan ACS', Tone.accent, (_) => const GenieacsScreen(), group: 'GenieACS'),
         _Entry(Icons.security_rounded, 'FreeRADIUS', 'Status, restart, konfigurasi, radcheck, log', Tone.accent, (_) => const FreeradiusScreen(), group: 'FreeRADIUS'),
         _Entry(Icons.lan_rounded, 'IP Pool RADIUS', 'Pool alamat dan mapping ke group', Tone.accent, _crud(ipPoolsConfig), group: 'FreeRADIUS'),
       ],

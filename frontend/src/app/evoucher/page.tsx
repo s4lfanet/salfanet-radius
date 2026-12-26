@@ -153,7 +153,7 @@ export default function EVoucherPage() {
                         <p className="text-xs text-muted-foreground/60 font-medium">Harga</p>
                         <p className="text-base font-bold text-brand-500">{formatCurrency(profile.sellingPrice)}</p>
                       </div>
-                      <button className={`px-5 py-2.5 text-sm font-bold rounded-md transition ${
+                      <button className={`px-5 py-2.5 text-[14px] font-bold rounded-md transition ${
                         selectedProfile?.id === profile.id 
                           ? 'bg-brand-500 text-black ' 
                           : 'border border-brand-500/50 text-brand-500 hover:border-brand-500 hover:bg-brand-500/10 hover:'

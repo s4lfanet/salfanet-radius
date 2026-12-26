@@ -18,15 +18,15 @@
  --breakpoint-3xl: 2000px;
 
  /* Typography Scale (TailAdmin) */
- /* Skala huruf dalam px (html 14px membuat rem mengecil). Tidak ada teks di bawah 12px. */
- --text-xs: 12px;    --text-xs--line-height: 18px;
- --text-table: 13px; --text-table--line-height: 20px;
- --text-sm: 14px;    --text-sm--line-height: 20px;
- --text-base: 16px;  --text-base--line-height: 24px;
- --text-lg: 18px;    --text-lg--line-height: 26px;
- --text-xl: 20px;    --text-xl--line-height: 28px;
- --text-2xl: 24px;   --text-2xl--line-height: 32px;
- --text-3xl: 28px;   --text-3xl--line-height: 36px;
+ /* Skala huruf dalam px (html 14px membuat rem mengecil). Tidak ada teks di bawah 11px. */
+ --text-xs: 11px;    --text-xs--line-height: 16px;
+ --text-table: 12px; --text-table--line-height: 18px;
+ --text-sm: 13px;    --text-sm--line-height: 19px;
+ --text-base: 14px;  --text-base--line-height: 21px;
+ --text-lg: 16px;    --text-lg--line-height: 24px;
+ --text-xl: 18px;    --text-xl--line-height: 26px;
+ --text-2xl: 22px;   --text-2xl--line-height: 30px;
+ --text-3xl: 26px;   --text-3xl--line-height: 34px;
 
  --text-title-2xl: 72px;
  --text-title-2xl--line-height: 90px;
@@ -1250,10 +1250,10 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  }
  
  /* Typography */
- h1 { @apply text-lg sm:text-xl font-bold tracking-wide; font-size: clamp(18px, 2vw, 20px); }
- h2 { @apply text-base sm:text-lg font-bold tracking-wide; font-size: clamp(16px, 1.75vw, 18px); }
- h3 { @apply text-sm sm:text-base font-semibold; font-size: clamp(14px, 1.5vw, 16px); }
- h4 { @apply text-xs sm:text-sm font-semibold; font-size: 14px; }
+ h1 { @apply text-lg sm:text-xl font-bold tracking-wide; font-size: clamp(16px, 2vw, 18px); }
+ h2 { @apply text-base sm:text-lg font-bold tracking-wide; font-size: clamp(14px, 1.75vw, 16px); }
+ h3 { @apply text-sm sm:text-base font-semibold; font-size: clamp(13px, 1.5vw, 14px); }
+ h4 { @apply text-xs sm:text-sm font-semibold; font-size: 13px; }
  p { @apply text-xs; }
 }
 
@@ -1292,8 +1292,10 @@ div[style*="z-index: 9999"].fixed.inset-0 {
   min-width: 44px;
  }
  
- /* Di bawah 16px, iPhone memperbesar halaman saat kolom isian disentuh. */
- input:not([type="checkbox"], [type="radio"]), select, textarea { font-size: 16px !important; }
+ /* Di bawah 16px, iPhone memperbesar halaman saat kolom isian disentuh. Perangkat lain memakai ukuran biasa. */
+ @supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"], [type="radio"]), select, textarea { font-size: 16px !important; }
+ }
 
  /* Disable hover effects on touch */
  .hover\:bg-primary\/20:active {
@@ -2359,7 +2361,7 @@ body {
  background-color: color-mix(in srgb, var(--muted) 85%, transparent);
  color: var(--muted-foreground);
  font-weight: 600;
- font-size: 12px;
+ font-size: 11px;
 }
 .ao-table tbody tr {
  transition: background-color 150ms ease-out;

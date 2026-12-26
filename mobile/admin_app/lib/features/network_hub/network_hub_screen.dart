@@ -27,7 +27,7 @@ class NetworkHubScreen extends StatelessWidget {
       (Icons.map_rounded, 'Peta Jaringan', 'OLT, ODC, ODP & pelanggan', Tone.primary, 'network.view', (_) => const NetworkMapScreen()),
       (Icons.wifi_tethering_rounded, 'Sesi Online', 'PPPoE dan hotspot terhubung', Tone.success, 'sessions.view', (_) => const SessionListScreen()),
       (Icons.router_rounded, 'Router / NAS', 'MikroTik, script RADIUS & isolir', Tone.primary, 'routers.view', (_) => CrudListScreen(config: routersConfig())),
-      (Icons.settings_remote_rounded, 'GenieACS', 'ONT/CPE: WiFi, WAN, provision', Tone.accent, 'settings.genieacs', (_) => const GenieacsScreen()),
+      (Icons.settings_remote_rounded, 'GenieACS', 'Perangkat ONT dan pengaturan ACS', Tone.accent, 'settings.genieacs', (_) => const GenieacsScreen()),
     ];
     final visible = [for (final i in items) if (user?.can(i.$5) ?? true) i];
     return Scaffold(
