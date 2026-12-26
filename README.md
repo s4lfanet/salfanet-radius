@@ -1143,16 +1143,21 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 26 Des 2026 (3)
+
+- Pusat Panduan diperiksa ulang terhadap isi semua halaman menu. Nama panduan dan grupnya kini sama dengan menu di sidebar.
+- Panduan IP Pool ditulis ulang: pada instalasi bawaan, IP pelanggan PPPoE dibagikan oleh pool di MikroTik yang dibuat lewat Paket Layanan > Sync ke MikroTik. Halaman IP Pool tidak wajib diisi, dan Allocated 0 itu normal. Isian dijelaskan dengan contoh.
+- Panduan Paket Layanan, Paket Hotspot, Router / NAS, VPN Server, VPN Client, Pengaturan Isolasi, Setup MikroTik, dan Pengaturan GenieACS dilengkapi contoh isian. Urutan setup awal ditambah dua langkah: membuat PPPoE server dan menentukan IP pelanggan.
+- Panduan baru: Gangguan Jaringan, Anggaran Redaman, Asisten AI & Suara, dan Integrasi AI. Daftar penyedia WhatsApp dan aplikasi teknisi dilengkapi.
+- Panduan baru untuk formulir Tambah Pelanggan. Dashboard, Tagihan, Payment Gateway (QRIS Mandiri), Cron Jobs, RadTest, Cloudflare Tunnel, Push, WhatsApp, Email, Telegram Bot, Database, dan Keamanan disesuaikan dengan tombol dan langkah yang ada sekarang.
+- Panduan GenieACS: cara pasang memakai `genieacs.env` (file `config.json` tidak dipakai lagi), port UI yang tidak bentrok dengan panel, dan langkah Native ACS mandiri.
+- Kotak perintah di Panduan GenieACS, peringatan keamanan NBI, dan dokumentasi Isolasi kini terbaca di tema terang (sebelumnya tulisannya tidak terlihat). Contoh PPP profile isolir di dokumentasi Isolasi memakai IP gateway yang benar.
+- Masalah umum baru: login tanpa IP, dapat IP tanpa internet, kecepatan tidak berubah, dan Test Koneksi gagal.
+- Perintah pasang WireGuard dan perintah update lewat SSH yang ditampilkan panel kini memakai lokasi file yang benar. Catatan di akhir script VPN dan RADIUS tidak lagi menunjuk tombol Setup Isolir yang tidak ada di web.
+
 ### 26 Des 2026 (2)
 
 - Halaman E-Voucher: tombol "Pilih" pada kartu paket menjadi "Beli" dan sedikit lebih besar.
-
-### 26 Des 2026 (1)
-
-- Huruf web di semua portal lebih mudah dibaca: teks terkecil 12px (sebelumnya sampai 8px di HP) dan ukurannya mengikuti satu skala.
-- Font aplikasi kini benar-benar terpakai dan disimpan di dalam aplikasi, jadi proses update tidak lagi mengunduh dari Google Fonts.
-- HP dan tablet: kolom isian tidak memicu zoom di iPhone, dan kepala halaman admin di tablet tidak sesak.
-- Sidebar, menu pintas, kartu, dan warna tetap seperti sebelumnya (perombakan sementara pagi ini dibatalkan).
 
 <!-- AUTO-CHANGELOG:END -->
 
