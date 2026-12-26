@@ -1,6 +1,6 @@
 import 'server-only'
 import { prisma } from '@/server/db/client';
-import { isRecipientError } from './wa-retry-schedule';
+import { isRecipientError, isUncertainDelivery } from './wa-retry-schedule';
 import { sendViaMetaCloud } from './meta-cloud';
 import { sendViaGokachat } from './gokachat';
 import { sendVia360dialog, sendViaTwilio, sendViaQiscus, sendViaQontak } from './wa-bsp';
@@ -37,10 +37,12 @@ export interface SendAttempt {
   type: string;
   success: boolean;
   error?: string;
+  /** Pesan mungkin sudah terkirim; jangan diulang otomatis. */
+  uncertain?: boolean;
   response?: any;
 }
 
-/** Every active provider failed; `attempts` says which and why. */
+/** Nothing confirmed delivery; `attempts` says which and why. */
 export class WhatsAppSendError extends Error {
   constructor(message: string, public attempts: SendAttempt[]) {
     super(message);
@@ -125,7 +127,10 @@ export class WhatsAppService {
         };
         
       } catch (error) {
-        lastError = error as Error;
+        const uncertain = isUncertainDelivery(error);
+        lastError = uncertain
+          ? new Error(`Belum pasti terkirim, cek ponsel tujuan sebelum kirim ulang. ${(error as Error).message}`)
+          : error as Error;
         console.error(`[WhatsApp] ❌ Failed via ${provider.name}:`, error);
         
         attempts.push({
@@ -133,6 +138,7 @@ export class WhatsAppService {
           type: provider.type,
           success: false,
           error: lastError.message,
+          uncertain,
         });
         
         // Log failure
@@ -146,17 +152,19 @@ export class WhatsAppService {
           response: JSON.stringify({ error: lastError.message }),
         });
         
-        // Continue to next provider
+        // Penyedia lain tidak dicoba bila pesan ini mungkin sudah sampai.
+        if (uncertain) break;
         continue;
       }
     }
     
-    await this.alertAllProvidersDown(attempts);
+    const uncertain = attempts.some((a) => a.uncertain);
+    if (!uncertain) await this.alertAllProvidersDown(attempts);
 
     // All providers failed. Throw: nearly every caller wraps this in
     // try/catch, and a returned failure was read as "sent" by all of them
     // (invoice reminders were marked done and never retried).
-    throw new WhatsAppSendError(`All WhatsApp providers failed. Last error: ${lastError?.message}`, attempts);
+    throw new WhatsAppSendError(uncertain ? lastError!.message : `All WhatsApp providers failed. Last error: ${lastError?.message}`, attempts);
   }
 
   /** Lonceng dan aplikasi admin, paling sering sekali per jam. Nomor tujuan yang salah tidak dihitung. */
@@ -439,6 +447,9 @@ export class WhatsAppService {
         headers: {
           'X-Api-Key': provider.apiKey,
         },
+      }).catch((e) => {
+        // Belum ada pesan yang dikirim, jadi ini gagal pasti.
+        throw new Error(`WAHA tidak menjawab: ${e?.message || e}`);
       });
 
       if (statusResponse.ok) {
