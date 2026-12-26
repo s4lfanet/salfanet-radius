@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (6)
+
+- WhatsApp: bukti bayar, perpanjangan otomatis, dan kode e-voucher yang gagal karena semua penyedia mati kini dicoba lagi otomatis sampai terkirim, paling lama 24 jam. Job baru "Kirim Ulang WhatsApp" ditambahkan sendiri saat update.
+- WhatsApp: admin mendapat notifikasi di web dan APK saat semua penyedia gagal, dan saat ada pesan yang tetap gagal setelah 24 jam.
+- WhatsApp: penyedia yang tidak menjawab dilewati setelah 30 detik. Dua penyedia dengan prioritas sama kini punya urutan tetap, dan penyedia baru otomatis menjadi cadangan.
+- Riwayat WhatsApp: tombol Kirim ulang untuk pesan gagal, dan keterangan bila pesan itu akhirnya terkirim lewat penyedia lain.
+- Tagihan: ikon WhatsApp kini juga ada di tagihan lunas, untuk mengirim bukti bayar.
+- E-Voucher: pesanan lunas menampilkan kode voucher (bisa disalin) dan status WhatsApp-nya. Kirim ulang yang gagal menampilkan penyebabnya.
+- Perbaikan: Kirim Notifikasi di Data Pelanggan tidak lagi menulis berhasil bila pesannya gagal, dan bukti bayar memakai tagihan lunas terakhir.
+
+---
+
 ## 26 Des 2026 (5)
 
 - Keamanan: ganti zona waktu server kini wajib login dengan izin pengaturan. Sebelumnya alamat ganti zona waktu bisa dipanggil tanpa login dengan menambahkan satu header, sehingga siapa pun bisa mengubah zona waktu server dan database. Simpan zona waktu di Pengaturan Perusahaan tetap bekerja seperti biasa, tanpa langkah manual.

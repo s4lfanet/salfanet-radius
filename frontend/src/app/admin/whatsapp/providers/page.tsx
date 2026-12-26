@@ -299,6 +299,12 @@ export default function WhatsAppProvidersPage() {
     setShowForm(true);
   };
 
+  // Penyedia baru menjadi cadangan di urutan paling akhir, bukan menyamai yang utama.
+  const openNewProvider = () => {
+    setFormData((f) => ({ ...f, priority: providers.length ? Math.max(...providers.map((p) => p.priority)) + 1 : 0 }));
+    setShowForm(true);
+  };
+
   const resetForm = () => {
     setFormData({
       name: '',
@@ -481,7 +487,7 @@ export default function WhatsAppProvidersPage() {
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">{t('whatsapp.providersSubtitle')}</p>
             </div>
             <button
-              onClick={() => setShowForm(true)}
+              onClick={openNewProvider}
               className="h-7 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto"
             >
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -659,7 +665,7 @@ export default function WhatsAppProvidersPage() {
               </svg>
               <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-3">{t('whatsapp.noProviders')}</p>
               <button
-                onClick={() => setShowForm(true)}
+                onClick={openNewProvider}
                 className="h-7 px-3 ao-gradient-primary hover:brightness-110 text-white text-xs font-medium rounded-xl transition-colors inline-flex items-center gap-1.5"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -841,7 +847,7 @@ export default function WhatsAppProvidersPage() {
                 </div>
               )}
               <div>
-                <ModalLabel>{t('whatsapp.priority')} (0=Primary)</ModalLabel>
+                <ModalLabel>{t('whatsapp.priority')} (0 = utama, 1 = cadangan)</ModalLabel>
                 <ModalInput type="number" value={formData.priority} onChange={(e) => setFormData({ ...formData, priority: parseInt(e.target.value) || 0 })} min={0} required />
               </div>
               <div>

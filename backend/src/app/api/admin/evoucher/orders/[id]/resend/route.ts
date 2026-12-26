@@ -42,7 +42,7 @@ export async function POST(
     }
 
     const sent = await sendVoucherOrderMessage('purchase', order, order.vouchers.map(v => v.code));
-    const label = { sent: 'terkirim', failed: 'gagal', skipped: 'tidak ada kontak' } as const;
+    const label = { sent: 'terkirim', queued: 'gagal, dicoba lagi otomatis', failed: 'gagal', skipped: 'tidak ada kontak' } as const;
     const summary = `WhatsApp ${label[sent.whatsapp]}, email ${label[sent.email]}`;
 
     if (sent.whatsapp !== 'sent' && sent.email !== 'sent') {

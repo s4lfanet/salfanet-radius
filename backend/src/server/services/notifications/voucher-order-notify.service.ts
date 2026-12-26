@@ -2,6 +2,7 @@ import 'server-only';
 import { prisma } from '@/server/db/client';
 import { getCurrentTimezone } from '@/lib/timezone';
 import { WhatsAppService } from '@/server/services/notifications/whatsapp.service';
+import { sendWaReliable } from '@/server/services/notifications/wa-outbox.service';
 import { EmailService } from '@/server/services/notifications/email.service';
 import {
   VOUCHER_ORDER_TTL_HOURS,
@@ -12,9 +13,11 @@ import {
 } from './voucher-order-templates';
 
 export type VoucherMessageKind = 'payment-link' | 'purchase';
-export type ChannelResult = 'sent' | 'failed' | 'skipped';
+/** queued: gagal sekarang, dicoba lagi otomatis. */
+export type ChannelResult = 'sent' | 'queued' | 'failed' | 'skipped';
 
 interface OrderForMessage {
+  id: string;
   orderNumber: string;
   customerName: string;
   customerPhone: string;
@@ -135,8 +138,18 @@ export async function sendVoucherOrderMessage(
   if (channels.whatsapp !== false && order.customerPhone) {
     try {
       const message = render(await waTemplate(kind), voucherOrderVariables(order, codes, company, false));
-      await WhatsAppService.sendMessage({ phone: order.customerPhone, message });
-      result.whatsapp = 'sent';
+      if (kind === 'purchase') {
+        const wa = await sendWaReliable({
+          entityType: 'voucher_order', entityId: order.id, phone: order.customerPhone, message,
+          label: `Kode voucher ${order.orderNumber}`, track: true,
+        });
+        result.whatsapp = wa.status;
+        if (wa.error) result.errors.push(`WhatsApp: ${wa.error}`);
+      } else {
+        // Link bayar tidak diantrekan: pembeli sudah diarahkan ke halaman bayarnya.
+        await WhatsAppService.sendMessage({ phone: order.customerPhone, message });
+        result.whatsapp = 'sent';
+      }
     } catch (e) {
       result.whatsapp = 'failed';
       result.errors.push(`WhatsApp: ${e instanceof Error ? e.message : String(e)}`);

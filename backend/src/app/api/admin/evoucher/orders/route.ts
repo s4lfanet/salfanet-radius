@@ -1,6 +1,7 @@
 ﻿import { NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { getWaDeliveries } from '@/server/services/notifications/wa-outbox.service';
 
 export async function GET() {
   try {
@@ -31,9 +32,11 @@ export async function GET() {
       },
     });
 
+    const deliveries = await getWaDeliveries('voucher_order', orders.filter((o) => o.status === 'PAID').map((o) => o.id));
+
     return NextResponse.json({
       success: true,
-      orders,
+      orders: orders.map((o) => ({ ...o, whatsapp: deliveries.get(o.id) ?? null })),
     });
   } catch (error: any) {
     console.error('Get orders error:', error);

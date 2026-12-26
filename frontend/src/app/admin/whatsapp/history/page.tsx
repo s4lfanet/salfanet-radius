@@ -7,6 +7,9 @@ import { formatDistanceToNow } from 'date-fns';
 import { id as localeId } from 'date-fns/locale';
 import { formatWIB } from '@/lib/timezone';
 import { useApiQuery } from '@/lib/api/hooks';
+import { apiAdmin } from '@/lib/api';
+import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
+import { Send } from 'lucide-react';
 import { Pagination } from '@/components/Pagination';
 
 interface HistoryItem {
@@ -18,6 +21,8 @@ interface HistoryItem {
   providerName?: string;
   providerType?: string;
   sentAt: string;
+  /** Penyedia yang akhirnya berhasil mengirim pesan gagal ini. */
+  deliveredBy?: string | null;
 }
 
 interface Stats {
@@ -47,6 +52,7 @@ export default function WhatsAppHistoryPage() {
   const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [resendingId, setResendingId] = useState<string | null>(null);
   const [viewingItem, setViewingItem] = useState<HistoryItem | null>(null);
 
   // ─── React Query: WhatsApp history (page + status filter + search) ───────────
@@ -56,7 +62,7 @@ export default function WhatsAppHistoryPage() {
     status: statusFilter,
     search: searchQuery || undefined,
   };
-  const { data: historyData, isLoading: loading } = useApiQuery<{ success: boolean; data: HistoryItem[]; stats: Stats; pagination: { totalPages: number } }>(
+  const { data: historyData, isLoading: loading, refetch } = useApiQuery<{ success: boolean; data: HistoryItem[]; stats: Stats; pagination: { totalPages: number } }>(
     '/api/whatsapp/history',
     { params: historyParams, staleTime: 30000 }
   );
@@ -66,6 +72,20 @@ export default function WhatsAppHistoryPage() {
 
   const handleSearch = () => {
     setPage(1);
+  };
+
+  const handleResend = async (item: HistoryItem) => {
+    if (!(await showConfirm(`Kirim ulang pesan ini ke ${item.phone}?`))) return;
+    setResendingId(item.id);
+    try {
+      const data = await apiAdmin<{ message?: string }>(`/api/whatsapp/history/${item.id}/resend`, { method: 'POST' });
+      await showSuccess(data.message || 'Pesan terkirim.');
+    } catch (error) {
+      await showError(error instanceof Error ? error.message : 'Pesan gagal dikirim ulang.');
+    } finally {
+      setResendingId(null);
+      refetch();
+    }
   };
 
   const showDetail = (item: HistoryItem) => {
@@ -280,6 +300,7 @@ export default function WhatsAppHistoryPage() {
                         </div>
                       </div>
                       <div className="text-xs text-muted-foreground truncate mb-2">{item.message}</div>
+                      {item.deliveredBy && <div className="text-xs text-muted-foreground mb-2">Sudah terkirim lewat {item.deliveredBy}</div>}
                       <button
                         onClick={() => showDetail(item)}
                         className="w-full p-2 text-xs text-primary hover:bg-primary/10 rounded-lg transition-colors flex items-center justify-center gap-1"
@@ -290,6 +311,16 @@ export default function WhatsAppHistoryPage() {
                         </svg>
                         Detail
                       </button>
+                      {item.status === 'failed' && !item.deliveredBy && (
+                        <button
+                          onClick={() => handleResend(item)}
+                          disabled={resendingId === item.id}
+                          className="w-full p-2 text-xs text-primary hover:bg-primary/10 rounded-lg transition-colors flex items-center justify-center gap-1 disabled:opacity-50"
+                        >
+                          <Send className="w-3.5 h-3.5" />
+                          {resendingId === item.id ? 'Mengirim...' : 'Kirim ulang'}
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -354,8 +385,20 @@ export default function WhatsAppHistoryPage() {
                                 {t('whatsapp.failed')}
                               </span>
                             )}
+                            {item.deliveredBy && <div className="text-xs text-muted-foreground">Sudah terkirim lewat {item.deliveredBy}</div>}
                           </td>
-                          <td className="px-3 py-1.5 text-center">
+                          <td className="px-3 py-1.5 text-center whitespace-nowrap">
+                            {item.status === 'failed' && !item.deliveredBy && (
+                              <button
+                                onClick={() => handleResend(item)}
+                                disabled={resendingId === item.id}
+                                className="p-1 text-primary hover:bg-primary/10 rounded transition-colors disabled:opacity-50"
+                                title="Kirim ulang"
+                                aria-label="Kirim ulang"
+                              >
+                                <Send className="w-3.5 h-3.5" />
+                              </button>
+                            )}
                             <button
                               onClick={() => showDetail(item)}
                               className="p-1 text-primary hover:bg-teal-50 dark:hover:bg-teal-900/30 rounded transition-colors"

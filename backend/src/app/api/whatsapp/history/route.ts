@@ -38,6 +38,24 @@ export async function GET(request: NextRequest) {
       take: limit,
     });
 
+    // Baris gagal yang pesannya kemudian terkirim (pindah penyedia atau dicoba ulang) tidak perlu dikirim lagi.
+    const failed = history.filter((h) => h.status === 'failed');
+    const laterSent = failed.length === 0 ? [] : await prisma.whatsapp_history.findMany({
+      where: {
+        status: 'sent',
+        phone: { in: [...new Set(failed.map((h) => h.phone))] },
+        sentAt: { gte: new Date(Math.min(...failed.map((h) => h.sentAt.getTime()))) },
+      },
+      select: { phone: true, message: true, sentAt: true, providerName: true },
+      orderBy: { sentAt: 'asc' },
+    });
+    const withDelivery = history.map((h) => ({
+      ...h,
+      deliveredBy: h.status === 'failed'
+        ? laterSent.find((s) => s.phone === h.phone && s.sentAt >= h.sentAt && s.message === h.message)?.providerName ?? null
+        : null,
+    }));
+
     // Get provider stats (count per provider from last 24 hours)
     const last24Hours = nowWIB();
     last24Hours.setUTCHours(last24Hours.getUTCHours() - 24);
@@ -67,7 +85,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: history,
+      data: withDelivery,
       pagination: {
         page,
         limit,

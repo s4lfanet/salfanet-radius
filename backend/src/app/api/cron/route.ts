@@ -226,6 +226,11 @@ export async function POST(request: NextRequest) {
         case 'external_task_processor':
           result = await runExternalTaskProcessor()
           break
+        case 'whatsapp_outbox': {
+          const { processWaOutbox } = await import('@/server/services/notifications/wa-outbox.service')
+          result = { success: true, ...(await processWaOutbox()) }
+          break
+        }
         case 'financial_reconciliation':
           result = await runFinancialReconciliation()
           break

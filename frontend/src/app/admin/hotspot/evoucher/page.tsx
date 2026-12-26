@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
-import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
+import { showSuccess, showError, showConfirm, showToast } from '@/lib/sweetalert';
 import { formatWIB } from '@/lib/timezone';
 import { apiAdmin } from '@/lib/api';
 import { useApiQuery, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
@@ -11,6 +11,7 @@ import {
   Search,
   RefreshCw,
   Ban,
+  Copy,
   Send,
   Package,
   Clock,
@@ -35,7 +36,8 @@ interface Order {
   createdAt: string;
   paidAt?: string;
   profile: { name: string };
-  vouchers: Array<Record<string, unknown>>;
+  vouchers: Array<{ id: string; code: string; status: string }>;
+  whatsapp?: { status: 'sent' | 'queued' | 'failed'; error: string | null } | null;
 }
 
 export default function EVoucherManagementPage() {
@@ -118,15 +120,25 @@ export default function EVoucherManagementPage() {
     const confirmed = await showConfirm(t('hotspot.resendVouchersConfirm', { number: orderNumber }));
     if (!confirmed) return;
     try {
-      const data = await apiAdmin<{ success: boolean; error?: string }>(`/api/admin/evoucher/orders/${orderId}/resend`, { method: 'POST' });
+      const data = await apiAdmin<{ success: boolean; message?: string; error?: string }>(`/api/admin/evoucher/orders/${orderId}/resend`, { method: 'POST' });
       if (data.success) {
-        showSuccess(t('evoucher.orderResent'));
-        queryClient.invalidateQueries({ queryKey: ordersQueryKey });
+        showSuccess(data.message || t('evoucher.orderResent'));
       } else {
         showError(data.error || t('common.failed'));
       }
-    } catch (_error) {
-      showError(t('common.failed'));
+    } catch (error) {
+      showError(error instanceof Error ? error.message : t('common.failed'));
+    } finally {
+      queryClient.invalidateQueries({ queryKey: ordersQueryKey });
+    }
+  };
+
+  const handleCopyCodes = async (order: Order) => {
+    try {
+      await navigator.clipboard.writeText(order.vouchers.map((v) => v.code).join('\n'));
+      showToast('Kode voucher disalin', 'success');
+    } catch {
+      showToast(t('common.failedToCopy'), 'error');
     }
   };
 
@@ -191,6 +203,31 @@ export default function EVoucherManagementPage() {
         <Icon className="w-2.5 h-2.5" />
         {status}
       </span>
+    );
+  };
+
+  const renderVoucherInfo = (order: Order) => {
+    if (order.status !== 'PAID') return null;
+    const wa = order.whatsapp && {
+      sent: { text: 'WA terkirim', color: 'text-success' },
+      queued: { text: 'WA gagal, dicoba lagi otomatis', color: 'text-warning' },
+      failed: { text: 'WA gagal, kirim ulang manual', color: 'text-destructive' },
+    }[order.whatsapp.status];
+    return (
+      <div className="space-y-0.5">
+        {order.vouchers.length > 0 && (
+          <div className="flex items-center gap-1">
+            <span className="font-mono text-xs text-foreground break-all">
+              {order.vouchers.slice(0, 2).map((v) => v.code).join(', ')}
+              {order.vouchers.length > 2 && ` +${order.vouchers.length - 2} lagi`}
+            </span>
+            <button onClick={() => handleCopyCodes(order)} className="p-1 text-muted-foreground hover:bg-muted rounded shrink-0" title="Salin kode voucher" aria-label="Salin kode voucher">
+              <Copy className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+        {wa && <div className={`text-xs ${wa.color}`} title={order.whatsapp?.error || undefined}>{wa.text}</div>}
+      </div>
     );
   };
 
@@ -361,6 +398,7 @@ export default function EVoucherManagementPage() {
                   <div className="font-medium">{formatCurrency(order.totalAmount)}</div>
                 </div>
               </div>
+              {order.status === 'PAID' && <div className="mb-2">{renderVoucherInfo(order)}</div>}
               {(order.status === 'PENDING' || order.status === 'PAID') && (
                 <div className="flex justify-end gap-1 border-t border-border pt-2">
                   {order.status === 'PENDING' && (
@@ -429,6 +467,7 @@ export default function EVoucherManagementPage() {
                       <td className="px-3 py-2">
                         <div className="font-medium text-xs text-foreground">{order.customerName}</div>
                         <div className="text-xs text-muted-foreground">{order.customerPhone}</div>
+                        {renderVoucherInfo(order)}
                       </td>
                       <td className="px-3 py-2 text-xs hidden sm:table-cell">{order.profile.name}</td>
                       <td className="px-3 py-2 text-xs">{order.quantity}x</td>

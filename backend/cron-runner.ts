@@ -110,6 +110,7 @@ const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'radius_sync_retry',     name: 'RADIUS Sync Retry',      description: 'Retry failed FreeRADIUS syncs', defaultSchedule: '*/5 * * * *' },
   { type: 'radius_reconciliation', name: 'RADIUS Reconciliation',  description: 'Daily reconciliation SalfaNet vs FreeRADIUS', defaultSchedule: '0 6 * * *' },
   { type: 'external_task_processor', name: 'External Task Processor', description: 'Process external task outbox (MikroTik, WhatsApp, Email, CoA)', defaultSchedule: '* * * * *' },
+  { type: 'whatsapp_outbox',       name: 'Kirim Ulang WhatsApp',  description: 'Kirim ulang bukti bayar dan kode voucher yang gagal terkirim lewat WhatsApp', defaultSchedule: '* * * * *' },
   { type: 'financial_reconciliation', name: 'Financial Reconciliation', description: 'Reconcile invoice-payment consistency', defaultSchedule: '0 5 * * *' },
   { type: 'hotspot_voucher_sync',  name: 'Hotspot Voucher Sync',  description: 'Sync voucher status dari MikroTik API + RADIUS radacct', defaultSchedule: '*/5 * * * *' },
   { type: 'olt_poll',              name: 'OLT Poll',              description: 'Polling semua OLT (status, ONU, optical power)', defaultSchedule: '*/5 * * * *' },
@@ -152,6 +153,7 @@ const JOB_TIMEOUTS: Record<string, number> = {
   notification_check: 180,    // 3 min — bulk notifications
   session_monitor: 180,       // 3 min — session analysis
   external_task_processor: 300, // 5 min — MikroTik API calls (8s timeout each)
+  whatsapp_outbox: 300,       // 5 min, penyedia yang tidak menjawab ditunggu 30 detik
   telegram_backup: 900,
   tracking_cleanup: 600,      // 10 min — batched delete
   radpostauth_cleanup: 900,   // 15 min — first run may delete ~1M rows in batches       // 15 min — mysqldump + upload of up to 50 MB
