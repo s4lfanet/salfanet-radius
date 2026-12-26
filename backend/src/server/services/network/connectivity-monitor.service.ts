@@ -3,17 +3,12 @@ import { prisma } from '@/server/db/client';
 import { listPppActiveStrict } from '@/server/services/mikrotik/active-sessions.service';
 import { whatsappAdmins } from '@/server/services/notifications/event-notices.service';
 import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
-import { sendPppoeNotice, type PppoeNoticeItem } from '@/server/services/network/pppoe-event.service';
+import { lamaText, reconnectedSince, sendPppoeNotice, type PppoeNoticeItem } from '@/server/services/network/pppoe-event.service';
 
 /** Router dianggap mati setelah gagal dihubungi sebanyak ini berturut-turut (menyaring gangguan sesaat). */
 const ROUTER_FAILS_TO_ALERT = 2;
-/** PPPoE dianggap putus bila sesinya sudah berhenti selama ini dan belum tersambung lagi. */
-const PPPOE_GRACE_MS = 6 * 60 * 1000;
-/** Hanya sesi yang berhenti dalam rentang ini yang diperiksa. */
-const PPPOE_LOOKBACK_MS = 90 * 60 * 1000;
-/** Pemutusan oleh sistem atau admin sendiri bukan gangguan. */
-const SYSTEM_CAUSES = new Set(['Admin-Reset', 'Admin-Reboot', 'NAS-Reboot']);
-const MAX_NAMES = 3;
+/** Daftar online yang lebih tua dari ini tidak dipakai sebagai pembanding (job sempat berhenti). */
+const LAST_ONLINE_MAX_AGE_MS = 15 * 60 * 1000;
 const MAX_TELEGRAM_LINES = 40;
 
 function tgList(lines: string[]): string {
@@ -21,41 +16,36 @@ function tgList(lines: string[]): string {
   return lines.length > MAX_TELEGRAM_LINES ? `${shown}\n… dan ${lines.length - MAX_TELEGRAM_LINES} lainnya` : shown;
 }
 
-function lamaText(from: Date): string {
-  const minutes = Math.max(1, Math.round((Date.now() - from.getTime()) / 60000));
-  if (minutes < 60) return `${minutes} menit`;
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return m ? `${h} jam ${m} menit` : `${h} jam`;
-}
+/** Pelanggan (username huruf kecil) yang online di pengecekan terakhir dan router tempatnya; hilang saat proses dimulai ulang. */
+let lastOnline: { at: number; users: Map<string, string> } | null = null;
 
 /**
- * Memantau router MikroTik dan sesi PPPoE, lalu memberi tahu admin (lonceng dan push FCM)
+ * Memantau router MikroTik dan sesi PPPoE, lalu memberi tahu admin (Telegram dan WhatsApp)
  * hanya saat statusnya berubah: router mati dan hidup lagi, pelanggan putus dan tersambung lagi.
  * Status yang sudah diberitahukan disimpan di device_status_states agar tidak berulang.
  */
 export async function runConnectivityMonitor(): Promise<{ routersChecked: number; routersDown: number; pppoeDown: number; pppoeRecovered: number }> {
   const routers = await prisma.router.findMany({
     where: { isActive: true, username: { not: null }, password: { not: null } },
-    select: { id: true, name: true, nasname: true, ipAddress: true },
+    select: { id: true, name: true },
   });
   const routerStates = new Map((await prisma.deviceStatusState.findMany({ where: { kind: 'router' } })).map((r) => [r.refId, r]));
 
-  const unreachableNas = new Set<string>();
+  // Dibaca sebelum daftar online diambil, supaya putus yang masuk sesudahnya tidak dianggap sudah pulih.
+  const pppoeStates = new Map((await prisma.deviceStatusState.findMany({ where: { kind: 'pppoe' } })).map((r) => [r.refId.toLowerCase(), r]));
+
+  const online = new Map<string, string>();
+  const reachable = new Set<string>();
+  const active = await Promise.allSettled(routers.map((r) => listPppActiveStrict(r.id)));
+
   const routersWentDown: string[] = [];
   const routersRecovered: string[] = [];
 
-  for (const router of routers) {
+  for (const [i, router] of routers.entries()) {
     const state = routerStates.get(router.id);
-    let ok = true;
-    try {
-      await listPppActiveStrict(router.id);
-    } catch {
-      ok = false;
-    }
+    const sessions = active[i];
 
-    if (!ok) {
-      for (const ip of [router.nasname, router.ipAddress]) if (ip) unreachableNas.add(ip);
+    if (sessions.status === 'rejected') {
       const failCount = (state?.failCount ?? 0) + 1;
       if (!state) {
         await prisma.deviceStatusState.create({ data: { kind: 'router', refId: router.id, name: router.name, failCount } });
@@ -66,6 +56,9 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
       }
       continue;
     }
+
+    reachable.add(router.id);
+    for (const session of sessions.value) online.set(session.username.toLowerCase(), router.id);
 
     if (state) {
       if (state.notifiedAt) routersRecovered.push(`${router.name} (mati ${lamaText(state.downSince)})`);
@@ -89,52 +82,51 @@ export async function runConnectivityMonitor(): Promise<{ routersChecked: number
 
   // --- PPPoE putus dan tersambung lagi ---
   const now = Date.now();
-  const pppoeStates = new Map((await prisma.deviceStatusState.findMany({ where: { kind: 'pppoe' } })).map((r) => [r.refId, r]));
+  const previous = lastOnline && now - lastOnline.at < LAST_ONLINE_MAX_AGE_MS ? lastOnline.users : new Map<string, string>();
 
-  const recentStops = await prisma.radacct.findMany({
-    where: { acctstoptime: { gte: new Date(now - PPPOE_LOOKBACK_MS), lte: new Date(now - PPPOE_GRACE_MS) } },
-    select: { username: true, nasipaddress: true, acctstoptime: true, acctterminatecause: true },
-    orderBy: { acctstoptime: 'desc' },
-    take: 2000,
-  });
-  const lastStop = new Map<string, (typeof recentStops)[number]>();
-  for (const r of recentStops) if (!lastStop.has(r.username)) lastStop.set(r.username, r);
-
-  const candidates = [...lastStop.keys()].filter((u) => !pppoeStates.has(u));
-  const candidateUsers = candidates.length
-    ? await prisma.pppoeUser.findMany({ where: { username: { in: candidates }, status: 'active' }, select: { username: true, name: true } })
+  // Tadi online, sekarang tidak ada di router mana pun, dan routernya menjawab.
+  const missing = [...previous].filter(([username, routerId]) => !online.has(username) && reachable.has(routerId) && !pppoeStates.has(username)).map(([username]) => username);
+  const missingUsers = missing.length
+    ? await prisma.pppoeUser.findMany({ where: { username: { in: missing }, status: 'active' }, select: { username: true, name: true } })
     : [];
-  const openNow = candidateUsers.length
-    ? new Set((await prisma.radacct.findMany({ where: { username: { in: candidateUsers.map((u) => u.username) }, acctstoptime: null }, select: { username: true } })).map((r) => r.username))
-    : new Set<string>();
-
-  const wentDown: PppoeNoticeItem[] = [];
-  for (const u of candidateUsers) {
-    const stop = lastStop.get(u.username)!;
-    if (openNow.has(u.username)) continue;
-    if (unreachableNas.has(stop.nasipaddress)) continue; // router mati: sudah diberitahukan terpisah
-    if (SYSTEM_CAUSES.has(stop.acctterminatecause)) continue;
-    await prisma.deviceStatusState.create({ data: { kind: 'pppoe', refId: u.username, name: u.name, downSince: stop.acctstoptime ?? new Date(), notifiedAt: new Date() } }).catch(() => {});
-    wentDown.push({ name: u.name, username: u.username, detail: `putus ${stop.acctstoptime ? lamaText(stop.acctstoptime) : '-'} lalu` });
+  if (missingUsers.length > 0) {
+    await prisma.deviceStatusState.createMany({
+      data: missingUsers.map((u) => ({ kind: 'pppoe', refId: u.username, name: u.name, failCount: 1, downSince: new Date(now) })),
+      skipDuplicates: true,
+    });
   }
 
+  const wentDown: PppoeNoticeItem[] = [];
   const recovered: PppoeNoticeItem[] = [];
-  const dropIds: string[] = [];
   if (pppoeStates.size > 0) {
-    const names = [...pppoeStates.keys()];
-    const online = new Set((await prisma.radacct.findMany({ where: { username: { in: names }, acctstoptime: null }, select: { username: true } })).map((r) => r.username));
-    const stillActive = new Set((await prisma.pppoeUser.findMany({ where: { username: { in: names }, status: 'active' }, select: { username: true } })).map((u) => u.username));
+    const reconnected = await reconnectedSince([...pppoeStates.values()]);
+    const stillActive = new Set((await prisma.pppoeUser.findMany({ where: { username: { in: [...pppoeStates.keys()] }, status: 'active' }, select: { username: true } })).map((u) => u.username.toLowerCase()));
+    const dropIds: string[] = [];
     for (const [username, s] of pppoeStates) {
-      if (online.has(username)) {
-        // Putus yang belum sempat diberitahukan (masih masa tunggu) pulih diam-diam.
-        if (s.notifiedAt) recovered.push({ name: s.name, username, detail: `putus ${lamaText(s.downSince)}` });
+      const home = previous.get(username);
+      if (online.has(username) || reconnected.has(username)) {
+        // Putus yang belum sempat diberitahukan pulih diam-diam.
+        if (s.notifiedAt) recovered.push({ name: s.name, username: s.refId, detail: `putus ${lamaText(s.downSince)}` });
         dropIds.push(s.id);
       } else if (!stillActive.has(username) || now - s.downSince.getTime() > 7 * 24 * 60 * 60 * 1000) {
         dropIds.push(s.id); // diisolir atau dihapus, atau terlalu lama: berhenti dilacak tanpa pemberitahuan
+      } else if (!s.notifiedAt && s.failCount > 0 && (home ? reachable.has(home) : reachable.size === routers.length)) {
+        // Masih hilang di pengecekan kedua: benar-benar putus.
+        await prisma.deviceStatusState.update({ where: { id: s.id }, data: { notifiedAt: new Date() } });
+        wentDown.push({ name: s.name, username: s.refId, detail: `putus sekitar ${lamaText(s.downSince)} lalu` });
       }
     }
     if (dropIds.length > 0) await prisma.deviceStatusState.deleteMany({ where: { id: { in: dropIds } } });
   }
+
+  // Router yang tidak menjawab: pelanggannya tetap dibandingkan setelah router pulih.
+  // Yang menunggu pengecekan kedua juga disimpan, supaya router asalnya masih diketahui.
+  const waiting = new Set([
+    ...missingUsers.map((u) => u.username.toLowerCase()),
+    ...[...pppoeStates].filter(([, s]) => !s.notifiedAt).map(([username]) => username),
+  ]);
+  const carried = [...previous].filter(([username, routerId]) => !online.has(username) && (!reachable.has(routerId) || waiting.has(username)));
+  lastOnline = { at: now, users: new Map([...carried, ...online]) };
 
   await sendPppoeNotice('down', wentDown);
   await sendPppoeNotice('up', recovered);

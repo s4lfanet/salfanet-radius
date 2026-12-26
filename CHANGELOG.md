@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (7)
+
+- Perbaikan: notifikasi router mati/hidup dan PPPoE putus/tersambung kini berjalan otomatis. Job "Monitor Router dan PPPoE" dan "Notifikasi PPPoE Putus" tampil di halaman Cron Jobs, tetapi belum terdaftar di penjadwal.
+- Perbaikan: PPPoE putus kini dideteksi dari daftar pelanggan online di router, bukan dari jam di data RADIUS. Jam RADIUS berbeda dari jam server, sehingga putus yang baru terjadi terlewat dan yang sudah berjam-jam bisa dikabarkan.
+- Pelanggan harus hilang di dua pengecekan berturut-turut (sekitar 3 menit) sebelum dikabarkan putus. Pelanggan terisolir dan pelanggan di router yang sedang mati tidak ikut dikabarkan.
+
+---
+
 ## 26 Des 2026 (6)
 
 - WhatsApp: bukti bayar, perpanjangan otomatis, dan kode e-voucher yang gagal karena semua penyedia mati kini dicoba lagi otomatis sampai terkirim, paling lama 24 jam. Job baru "Kirim Ulang WhatsApp" ditambahkan sendiri saat update.

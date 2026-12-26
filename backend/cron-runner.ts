@@ -118,6 +118,8 @@ const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'radpostauth_cleanup',   name: 'RADIUS Auth Log Cleanup', description: 'Hapus log autentikasi RADIUS >30 hari', defaultSchedule: '30 3 * * *' },
   { type: 'telegram_backup',       name: 'Telegram Backup',       description: 'Backup database ke Telegram sesuai jadwal di Pengaturan Telegram', defaultSchedule: '*/5 * * * *' },
   { type: 'acs_alert',             name: 'ACS Alert',             description: 'Deteksi RX degradation & offline ONU via GenieACS', defaultSchedule: '*/3 * * * *' },
+  { type: 'connectivity_monitor', name: 'Monitor Router dan PPPoE', description: 'Notifikasi router mati/hidup dan PPPoE putus/tersambung', defaultSchedule: '*/3 * * * *' },
+  { type: 'pppoe_event_flush',    name: 'Notifikasi PPPoE Putus', description: 'Notifikasi PPPoE putus dari skrip on-down MikroTik', defaultSchedule: '* * * * *' },
   { type: 'network_incidents',    name: 'Gangguan Jaringan',     description: 'Insiden per node FTTH, eskalasi, pengingat TTR', defaultSchedule: '*/2 * * * *' },
   { type: 'rx_anomaly',           name: 'Anomali RX ONU',        description: 'Sinyal ONU turun tajam dari kebiasaannya', defaultSchedule: '*/15 * * * *' },
 ]
@@ -153,6 +155,7 @@ const JOB_TIMEOUTS: Record<string, number> = {
   notification_check: 180,    // 3 min — bulk notifications
   session_monitor: 180,       // 3 min — session analysis
   external_task_processor: 300, // 5 min — MikroTik API calls (8s timeout each)
+  connectivity_monitor: 180,  // 3 min, router mati ditunggu sampai timeout
   whatsapp_outbox: 300,       // 5 min, penyedia yang tidak menjawab ditunggu 30 detik
   telegram_backup: 900,
   tracking_cleanup: 600,      // 10 min — batched delete
