@@ -1129,6 +1129,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 26 Des 2026 (7)
+
+- Perbaikan: notifikasi router mati/hidup dan PPPoE putus/tersambung kini berjalan otomatis. Job "Monitor Router dan PPPoE" dan "Notifikasi PPPoE Putus" tampil di halaman Cron Jobs, tetapi belum terdaftar di penjadwal.
+- Perbaikan: PPPoE putus kini dideteksi dari daftar pelanggan online di router, bukan dari jam di data RADIUS. Jam RADIUS berbeda dari jam server, sehingga putus yang baru terjadi terlewat dan yang sudah berjam-jam bisa dikabarkan.
+- Pelanggan harus hilang di dua pengecekan berturut-turut (sekitar 3 menit) sebelum dikabarkan putus. Pelanggan terisolir dan pelanggan di router yang sedang mati tidak ikut dikabarkan.
+
 ### 26 Des 2026 (6)
 
 - WhatsApp: bukti bayar, perpanjangan otomatis, dan kode e-voucher yang gagal karena semua penyedia mati kini dicoba lagi otomatis sampai terkirim, paling lama 24 jam. Job baru "Kirim Ulang WhatsApp" ditambahkan sendiri saat update.
@@ -1150,12 +1156,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 ### 22 Des 2026 (2)
 
 - Keamanan: login pelanggan tidak lagi mencocokkan teks tanpa angka dengan pelanggan yang nomor HP-nya kosong. Sebelumnya, saat OTP login dimatikan, mengetik misalnya "abc" bisa membuka akun pelanggan tanpa nomor HP. Isian seperti "0" atau "-" di kolom nomor juga tidak lagi cocok. Login dengan nomor HP dan ID pelanggan tidak berubah.
-
-### 21 Des 2026 (1)
-
-- Integrasi ACS: server ACS kini bisa dipilih di Pengaturan GenieACS — GenieACS asli atau Native ACS bawaan Salfanet NMS (lewat API kompatibel NBI `/api/v1/acs/nbi`, kata sandi = token API NMS). Perangkat, WiFi pelanggan, portal teknisi, reboot, dan cek ONT bekerja sama di kedua mode. Menu Preset/Provision/Virtual Parameter disembunyikan di mode Native ACS. Kolom `provider` ditambahkan otomatis oleh updater (tanpa langkah manual).
-- Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
-- Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
 <!-- AUTO-CHANGELOG:END -->
 
