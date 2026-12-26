@@ -43,22 +43,22 @@ export const SETUP_STEPS: SetupStep[] = [
   {
     title: 'Pastikan instalasi sehat',
     detail:
-      'Buka Sistem & Pembaruan untuk melihat versi yang terpasang, dan Cron Jobs untuk memastikan jadwal otomatis berjalan. Pop-up Update tersedia muncul untuk Super Admin bila ada versi baru di GitHub. Cadangkan database sebelum memperbarui.',
+      'Buka Update Sistem untuk melihat versi yang terpasang, dan Cron Jobs untuk memastikan jadwal otomatis berjalan. Pop-up Update tersedia muncul untuk Super Admin bila ada versi baru di GitHub. Cadangkan database sebelum memperbarui.',
     links: [
-      { label: 'Sistem & Pembaruan', href: '/admin/system' },
+      { label: 'Update Sistem', href: '/admin/system' },
       { label: 'Cron Jobs', href: '/admin/settings/cron' },
     ],
   },
   {
-    title: 'Isi profil perusahaan',
+    title: 'Isi data perusahaan',
     detail:
       'Nama, logo, telepon, Base URL (alamat panel yang dipakai di link bayar dan pesan), zona waktu, dan berapa hari sebelum jatuh tempo tagihan dibuat. Base URL yang salah membuat link pembayaran di WhatsApp tidak bisa dibuka pelanggan.',
-    links: [{ label: 'Profil Perusahaan', href: '/admin/settings/company' }],
+    links: [{ label: 'Perusahaan', href: '/admin/settings/company' }],
   },
   {
     title: 'Sambungkan router MikroTik (NAS)',
     detail:
-      'Bila router tidak punya IP publik atau berada di jaringan lain, buat VPN dulu. Lalu tambahkan router, klik Test & Simpan, buat RADIUS Script dan tempel di terminal MikroTik. Tanpa langkah ini pelanggan tidak bisa login PPPoE atau hotspot.',
+      'Aktifkan API di MikroTik (/ip service enable api, port 8728). Bila server dan router tidak bisa saling ping, buat VPN dulu. Lalu klik Tambah Router, klik Test Koneksi, simpan, klik ikon sinyal (Setup RADIUS Client), dan tempel script-nya di terminal MikroTik. Tanpa langkah ini pelanggan tidak bisa login PPPoE atau hotspot.',
     links: [
       { label: 'VPN Server', href: '/admin/network/vpn-server' },
       { label: 'VPN Client', href: '/admin/network/vpn-client' },
@@ -66,33 +66,48 @@ export const SETUP_STEPS: SetupStep[] = [
     ],
   },
   {
+    title: 'Aktifkan PPPoE server di MikroTik',
+    detail:
+      'Script RADIUS tidak membuat PPPoE server. Buat sendiri di port yang mengarah ke pelanggan, misalnya: /interface pppoe-server server add service-name=internet interface=ether2 default-profile=salfanetradius disabled=no. Ganti ether2 dengan interface Anda. Pastikan juga ada NAT masquerade untuk rentang IP pelanggan ke arah internet.',
+    links: [{ label: 'Router / NAS', href: '/admin/network/routers' }],
+  },
+  {
     title: 'Pastikan FreeRADIUS menjawab',
     detail:
       'Status harus Berjalan. Setelah ada pelanggan, uji login satu username di RadTest. Bila router ditolak, lihat Log Langsung: pesan "unknown client" berarti IP router belum cocok dengan yang terdaftar.',
     links: [
-      { label: 'Status FreeRADIUS', href: '/admin/freeradius/status' },
+      { label: 'Status & Uptime FreeRADIUS', href: '/admin/freeradius/status' },
       { label: 'RadTest', href: '/admin/freeradius/radtest' },
     ],
   },
   {
-    title: 'Buat area dan paket internet',
+    title: 'Buat area dan paket layanan',
     detail:
-      'Area mengelompokkan pelanggan (dipakai juga untuk kolektor). Paket PPPoE berisi harga, kecepatan, dan masa berlaku; setiap paket menjadi group di RADIUS.',
+      'Area mengelompokkan pelanggan (dipakai juga untuk kolektor). Paket Layanan berisi harga, kecepatan, dan masa berlaku; setiap paket menjadi group di RADIUS.',
     links: [
-      { label: 'Area', href: '/admin/pppoe/areas' },
-      { label: 'Paket PPPoE', href: '/admin/pppoe/profiles' },
+      { label: 'Kelola Area', href: '/admin/pppoe/areas' },
+      { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+    ],
+  },
+  {
+    title: 'Tentukan IP pelanggan (Sync paket ke MikroTik)',
+    detail:
+      'Pelanggan mendapat IP dari IP pool di MikroTik. Di Paket Layanan, klik ikon WiFi (Sync ke MikroTik) pada tiap paket, pilih router, lalu isi Nama Pool (contoh pppoe-pool), IP Range Pool (contoh 10.10.20.2-10.10.20.254), dan IP Lokal PPP (contoh 10.10.20.1). Pool dan PPP profile dibuat otomatis di router. Halaman IP Pool tidak wajib diisi.',
+    links: [
+      { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+      { label: 'IP Pool', href: '/admin/ippool' },
     ],
   },
   {
     title: 'Masukkan pelanggan',
     detail:
       'Tambah satu per satu atau import. Pilih Postpaid bila tagihan jatuh tempo pada tanggal tetap tiap bulan, Prepaid bila masa aktif mengikuti tanggal bayar.',
-    links: [{ label: 'Pelanggan PPPoE', href: '/admin/pppoe/users' }],
+    links: [{ label: 'Data Pelanggan', href: '/admin/pppoe/users' }],
   },
   {
     title: 'Atur isolir',
     detail:
-      'Aktifkan auto isolir, tentukan masa tenggang, IP pool isolir, dan IP server. Lalu salin script di halaman Setup MikroTik ke router, agar pelanggan yang menunggak diarahkan ke halaman bayar.',
+      'Aktifkan auto isolir, tentukan masa tenggang, IP pool isolir (contoh 192.168.200.0/24, harus berbeda dari IP pelanggan aktif), dan IP server. Lalu salin script di halaman Setup MikroTik ke router, agar pelanggan yang menunggak diarahkan ke halaman bayar.',
     links: [
       { label: 'Pengaturan Isolasi', href: '/admin/settings/isolation' },
       { label: 'Setup MikroTik', href: '/admin/settings/isolation/mikrotik' },
@@ -110,7 +125,7 @@ export const SETUP_STEPS: SetupStep[] = [
   {
     title: 'Hubungkan WhatsApp dan jadwal pengingat',
     detail:
-      'Tambah provider WhatsApp, periksa isi template, lalu atur hari dan jam pengingat tagihan. Email bisa diaktifkan sebagai saluran tambahan.',
+      'Tambah penyedia WhatsApp, periksa isi template, lalu atur hari dan jam pengingat tagihan. Email bisa diaktifkan sebagai saluran tambahan.',
     links: [
       { label: 'WhatsApp', href: '/admin/settings/whatsapp' },
       { label: 'Email', href: '/admin/settings/email' },
@@ -118,9 +133,9 @@ export const SETUP_STEPS: SetupStep[] = [
   },
   {
     title: 'Hotspot dan agen (bila dipakai)',
-    detail: 'Buat profil hotspot dan template cetak, lalu generate voucher. Agen bisa menjual voucher dari saldonya sendiri.',
+    detail: 'Siapkan hotspot dan user profile bernama salfanetradius di MikroTik, buat Paket Hotspot dan template cetak, lalu generate voucher. Agen bisa menjual voucher dari saldonya sendiri.',
     links: [
-      { label: 'Profil Hotspot', href: '/admin/hotspot/profile' },
+      { label: 'Paket Hotspot', href: '/admin/hotspot/profile' },
       { label: 'Voucher', href: '/admin/hotspot/voucher' },
       { label: 'Agen', href: '/admin/hotspot/agent' },
     ],
@@ -140,7 +155,7 @@ export const SETUP_STEPS: SetupStep[] = [
     detail:
       'Aktifkan backup otomatis ke Telegram, buat satu backup database dan backup config FreeRADIUS, lalu aktifkan 2FA untuk akun admin.',
     links: [
-      { label: 'Telegram Backup', href: '/admin/settings/telegram' },
+      { label: 'Telegram Auto-Backup', href: '/admin/settings/telegram' },
       { label: 'Database', href: '/admin/settings/database' },
       { label: 'Backup FreeRADIUS', href: '/admin/freeradius/backup' },
       { label: 'Keamanan (2FA)', href: '/admin/settings/security' },
@@ -156,8 +171,8 @@ export const SETUP_STEPS: SetupStep[] = [
 
 const S = {
   dashboard: 'Dashboard',
-  customers: 'Pelanggan & Agen',
-  billing: 'Tagihan & Transaksi',
+  customers: 'Pelanggan & Layanan',
+  billing: 'Keuangan',
   network: 'Jaringan',
   infra: 'Infrastruktur',
   management: 'Manajemen',
@@ -170,12 +185,14 @@ export const GUIDES: PageGuide[] = [
     path: '/admin',
     title: 'Dashboard',
     section: S.dashboard,
-    summary: 'Ringkasan bulan berjalan: jumlah pelanggan per status, sesi online, pendapatan invoice dan voucher, tagihan yang mendekati jatuh tempo, dan penjualan agen.',
+    summary: 'Ringkasan satu bulan: jumlah pelanggan, tagihan, pendapatan, sesi online, kondisi jaringan, dan tagihan yang perlu ditindak.',
     steps: [
-      'Pakai tombol bulan di kanan atas untuk melihat angka bulan lain.',
-      'Klik kartu angka untuk membuka daftar di baliknya, misalnya Pelanggan Diisolir atau Belum Bayar.',
-      'Daftar Tagihan Jatuh Tempo adalah tagihan yang perlu ditagih minggu ini.',
-      'Grafik tren pendapatan punya pilihan 7, 30, dan 90 hari, atau 6 bulan terakhir. Pilih periode di atas grafik.',
+      'Pakai Periode di bagian atas untuk melihat angka bulan lain. Tombol Segarkan mengambil data terbaru.',
+      'Klik kartu angka (Total Pelanggan, Tagihan Belum Dibayar, Registrasi Menunggu, dan lainnya) untuk membuka daftarnya.',
+      'Perlu Tindakan berisi tagihan yang mendekati jatuh tempo. Lihat semua membuka halaman Tagihan.',
+      'Tren Keuangan punya pilihan 7, 30, dan 90 hari, atau 6 bulan.',
+      'Ringkasan Jaringan menunjukkan sesi PPPoE dan hotspot, pelanggan terisolir, serta status FreeRADIUS. Tombol di bawahnya membuka Router, OLT, dan FreeRADIUS.',
+      'Aksi Cepat berisi menu yang sering dipakai, misalnya Tambah Pelanggan. Isinya menyesuaikan hak akses akun.',
       'Tekan Ctrl K (atau klik ikon cari di bilah atas) untuk mencari pelanggan, tagihan, tiket, atau menu dari halaman mana pun.',
     ],
     notes: [
@@ -185,60 +202,94 @@ export const GUIDES: PageGuide[] = [
     ],
   },
 
-  // Pelanggan & Agen
+  // Pelanggan & Layanan
   {
     path: '/admin/pppoe/users',
-    title: 'Pelanggan PPPoE',
+    title: 'Data Pelanggan',
     section: S.customers,
     summary: 'Daftar pelanggan internet rumah. Setiap pelanggan adalah akun PPPoE di RADIUS dengan paket, area, tanggal tagihan, dan status (aktif, isolir, stop).',
     steps: [
       'Kartu di bagian atas menampilkan Pelanggan Aktif beserta total pelanggan, lalu pendaftaran dan perpanjangan bulan ini, isolir, dan diblokir. Angka status dihitung dari seluruh pelanggan, tidak terpengaruh pencarian, filter, atau halaman yang sedang dibuka.',
-      'Klik Tambah Pengguna, isi username dan password PPPoE yang sama dengan yang dipasang di ONT/router pelanggan.',
-      'Pilih paket dan area. Isi nomor WhatsApp agar tagihan dan pengingat terkirim.',
-      'Pilih tipe langganan: Postpaid (jatuh tempo tanggal tetap tiap bulan) atau Prepaid (masa aktif bertambah sejak tanggal bayar).',
-      'Di Tagihan Pertama, pilih Bayar di awal bila ingin tagihan dibuat saat pelanggan didaftarkan, atau Bayar setelah pemakaian bila tagihan baru dibuat sistem nanti. Pada Bayar di awal, nyalakan Hitung prorata bila pelanggan baru hanya perlu membayar sampai tanggal tagihan. Jumlah, masa aktif, dan tanggal tagihan berikutnya tampil sebelum disimpan.',
-      'Isi Biaya pemasangan bila ada. Kolom ini opsional: boleh dikosongkan, diisi 0, atau diisi nominal berapa pun. Untuk pascabayar kolom ini selalu tampil; untuk prabayar kolom tampil bersama pilihan Bayar di awal.',
-      'Pascabayar: tagihan awal hanya berisi biaya pemasangan. Bila biayanya 0 atau kosong, tidak ada tagihan awal. Tagihan layanan pertama dibuat otomatis oleh sistem bulan depan pada tanggal tagihan pelanggan, dan masa aktif tidak berubah. Prabayar: tagihan pertama tetap berisi paket ditambah biaya pemasangan.',
-      'Tagihan awal pelanggan baru hanya terlihat di admin. Pelanggan tidak dikirimi tagihan atau pengingat jatuh tempo untuk tagihan itu, jadi lunasi lewat Tagihan, Tandai lunas di daftar pelanggan, kolektor, atau bukti bayar manual.',
-      'Pelanggan baru dihubungi setelah layanan aktif: info akun (username, password, paket) dikirim lewat WhatsApp dan email saat tagihan awal dilunasi. Bila tidak ada tagihan awal, info akun langsung dikirim saat pelanggan dibuat.',
-      'Pilih Instalatur (pemasang) bila ada. Hanya instalatur aktif yang bisa dipilih; pelanggan yang didaftarkan teknisi lewat PSB otomatis diberi instalatur dari teknisinya.',
-      'Isi lokasi GPS bila ingin pelanggan tampil di peta jaringan.',
+      'Klik Tambah Pengguna untuk membuka formulir Registrasi Pelanggan Baru. Isinya dijelaskan di panduan halaman itu.',
       'Saring daftar per status (termasuk Stop) dan per Instalatur: Semua, satu instalatur, atau Belum ditentukan. Tabel punya kolom Instalatur.',
-      'Dari menu aksi di daftar: ubah data dan paket, atau perpanjang langganan secara manual.',
+      'Impor memuat banyak pelanggan dari Excel atau CSV (maksimal 1000 baris). Unduh Template Excel dulu, dan pastikan nama paket serta router sama persis dengan yang ada di sistem.',
+      'Sync Audit membandingkan data panel dengan MikroTik dan menawarkan perbaikannya. Periksa daftarnya sebelum menyetujui penghapusan secret.',
+      'Centang beberapa pelanggan untuk Edit massal (router, hari tagihan, auto isolir), ubah status, atau Kirim Notifikasi: gangguan, tagihan, dan bukti pembayaran.',
+      'Dari menu aksi di daftar: ubah data dan paket, Sync RADIUS, cetak invoice, tandai lunas, janji bayar, atau Perpanjang Manual.',
       'Klik nama pelanggan untuk membuka detailnya: tagihan, add-on, janji bayar, dan foto.',
     ],
     notes: [
       'Mengubah username atau password di sini langsung berlaku di RADIUS; pelanggan perlu reconnect.',
+      'Pelanggan dengan Auto-Renewal aktif diperpanjang otomatis dari saldonya 3 hari sebelum masa aktif habis, selama saldo cukup.',
       'Tanggal Isolir boleh dikosongkan, sistem menghitungnya dari tanggal tagihan dan masa tenggang.',
       'Tanggal isolir pascabayar dihitung otomatis, dan jatuh tempo tagihan tetap sama setiap bulan. Sama dengan tanggal tagihan: isolir selalu kembali ke tanggal tagihan, walau pelanggan bayar terlambat. Otomatis mengikuti tanggal bayar: bayar tanggal 10 berarti isolir berikutnya tanggal 10 bulan depan, baik pelanggan sedang terisolir maupun tidak. Pelanggan tidak diisolir sebelum tagihannya lewat jatuh tempo.',
-      'Atur pilihan untuk semua pelanggan di Pengaturan Isolir, lalu klik Terapkan ke semua pelanggan pascabayar. Pelanggan baru mengikuti pengaturan itu. Untuk sebagian pelanggan, pakai Edit Massal.',
+      'Atur pilihan untuk semua pelanggan di Pengaturan Isolasi, lalu klik Terapkan ke semua pelanggan pascabayar. Pelanggan baru mengikuti pengaturan itu. Untuk sebagian pelanggan, pakai Edit Massal.',
       'Pada pilihan Otomatis mengikuti tanggal bayar, pelanggan yang punya dua tagihan lewat jatuh tempo tetap diisolir walau Tanggal Isolirnya belum lewat.',
     ],
     related: [
       { label: 'Instalatur', href: '/admin/pppoe/installers' },
       { label: 'Pelanggan Berhenti', href: '/admin/pppoe/stopped' },
-      { label: 'Paket PPPoE', href: '/admin/pppoe/profiles' },
-      { label: 'Sesi PPPoE', href: '/admin/sessions/pppoe' },
+      { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+      { label: 'PPPoE Online', href: '/admin/sessions/pppoe' },
       { label: 'Tagihan', href: '/admin/invoices' },
     ],
   },
   {
-    path: '/admin/pppoe/profiles',
-    title: 'Paket PPPoE',
+    path: '/admin/pppoe/users/new',
+    title: 'Tambah Pelanggan',
     section: S.customers,
-    summary: 'Paket internet yang dijual: harga, kecepatan, masa berlaku, dan group RADIUS yang memberi batas kecepatan ke router.',
+    summary: 'Formulir Registrasi Pelanggan Baru dalam tiga tahap: Data Pelanggan, Data Pembayaran, dan Data Secret.',
     steps: [
-      'Klik Tambah Paket PPPoE. Isi nama, harga jual, kecepatan upload/download, dan masa berlaku.',
-      'Harga modal, fee, dan PPN bersifat opsional, dipakai untuk menghitung harga akhir dan laporan.',
-      'Simpan. Kolom RADIUS harus Tersinkron; bila Tertunda, klik Sync.',
-      'Klik Sync ke MikroTik bila router memakai profile PPP lokal juga.',
+      'Data Pelanggan: nama, nomor WhatsApp, foto KTP, dan lokasi GPS wajib diisi. Pakai GPS Saya mengambil lokasi perangkat Anda, atau pilih titiknya di peta.',
+      'Data Pembayaran: pilih Paket Internet.',
+      'Pilih tipe langganan: Postpaid (jatuh tempo tanggal tetap tiap bulan) atau Prepaid (masa aktif bertambah sejak tanggal bayar).',
+      'Di Tagihan Pertama, pilih Bayar di awal bila ingin tagihan dibuat saat pelanggan didaftarkan, atau Bayar setelah pemakaian bila tagihan baru dibuat sistem nanti. Pada Bayar di awal, nyalakan Hitung prorata bila pelanggan baru hanya perlu membayar sampai tanggal tagihan. Jumlah, masa aktif, dan tanggal tagihan berikutnya tampil sebelum disimpan.',
+      'Isi Biaya pemasangan bila ada. Kolom ini opsional: boleh dikosongkan, diisi 0, atau diisi nominal berapa pun. Untuk pascabayar kolom ini selalu tampil; untuk prabayar kolom tampil bersama pilihan Bayar di awal.',
+      'Pilih Instalatur (pemasang) bila ada. Hanya instalatur aktif yang bisa dipilih; pelanggan yang didaftarkan teknisi lewat PSB otomatis diberi instalatur dari teknisinya.',
+      'Data Secret, Tipe Koneksi. PPPoE: pelanggan login dengan username dan password, sama dengan yang dipasang di ONT. Static IP (ARP) dan Static IP (Hotspot Binding): tanpa login, IP Address wajib diisi dan MAC disarankan.',
+      'Pilih NAS / Router tempat pelanggan tersambung, lalu Area.',
+      'IP Statis PPPoE boleh dikosongkan: pelanggan mendapat IP dari pool paketnya. Isi hanya bila perlu IP tetap, dan pakai alamat di luar rentang pool agar tidak bentrok.',
+      'Aksi Jatuh Tempo: Isolir Internet untuk isolir otomatis, atau Tetap Terhubung agar tidak pernah diisolir otomatis.',
+      'Periksa ringkasannya, lalu klik Daftarkan Pelanggan.',
     ],
-    notes: ['Paket yang masih dipakai pelanggan tidak bisa dihapus. Pindahkan pelanggannya dulu.'],
-    related: [{ label: 'Pelanggan PPPoE', href: '/admin/pppoe/users' }, { label: 'IP Pool', href: '/admin/ippool' }],
+    notes: [
+      'Buat PPP Secret di MikroTik hanya muncul untuk router mode RADIUS. Biarkan kosong, kecuali Anda ingin cadangan login di router.',
+      'Pascabayar: tagihan awal hanya berisi biaya pemasangan. Bila biayanya 0 atau kosong, tidak ada tagihan awal. Tagihan layanan pertama dibuat otomatis oleh sistem bulan depan pada tanggal tagihan pelanggan, dan masa aktif tidak berubah. Prabayar: tagihan pertama tetap berisi paket ditambah biaya pemasangan.',
+      'Tagihan awal pelanggan baru hanya terlihat di admin. Pelanggan tidak dikirimi tagihan atau pengingat jatuh tempo untuk tagihan itu, jadi lunasi lewat Tagihan, Tandai lunas di daftar pelanggan, kolektor, atau bukti bayar manual.',
+      'Pelanggan baru dihubungi setelah layanan aktif: info akun (username, password, paket) dikirim lewat WhatsApp dan email saat tagihan awal dilunasi. Bila tidak ada tagihan awal, info akun langsung dikirim saat pelanggan dibuat.',
+    ],
+    related: [
+      { label: 'Data Pelanggan', href: '/admin/pppoe/users' },
+      { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+      { label: 'Kelola Area', href: '/admin/pppoe/areas' },
+    ],
+  },
+  {
+    path: '/admin/pppoe/profiles',
+    title: 'Paket Layanan',
+    section: S.customers,
+    summary: 'Paket internet yang dijual: harga, kecepatan, dan masa berlaku. Setiap paket menjadi group di RADIUS, dan group itu memilih PPP profile dengan nama yang sama di MikroTik.',
+    steps: [
+      'Klik Tambah Paket PPPoE. Isi Nama Paket, Kecepatan (download dan upload), Harga Jual, dan Masa Aktif.',
+      'Grup RADIUS mengikuti nama paket. Nama ini juga menjadi nama PPP profile di MikroTik, jadi jangan diubah setelah dipakai pelanggan.',
+      'RADIUS IP Pool: biarkan Auto. Pilihan ini hanya berpengaruh bila modul IP pool FreeRADIUS diaktifkan; lihat panduan IP Pool.',
+      'Harga Modal, PPN, dan Pengaturan Burst bersifat opsional.',
+      'Simpan. Kolom RADIUS harus Tersinkron; bila Tertunda, klik ikon Sync ke RADIUS.',
+      'Klik ikon WiFi (Sync ke MikroTik), centang routernya, lalu isi Nama Pool, IP Range Pool, dan IP Lokal PPP. Klik Test Koneksi, lalu Sync. Langkah ini membuat IP pool dan PPP profile di router, sehingga pelanggan mendapat IP.',
+    ],
+    notes: [
+      'Contoh isian Sync ke MikroTik. Nama Pool: pppoe-pool. IP Range Pool: 10.10.20.2-10.10.20.254. IP Lokal PPP: 10.10.20.1. IP Lokal adalah gateway pelanggan dan tidak boleh masuk ke dalam rentang pool.',
+      'Bila Nama Pool dikosongkan, PPP profile dibuat tanpa IP pool. Pelanggan bisa login tetapi tidak mendapat IP, kecuali memakai IP Statis.',
+      'Beberapa paket boleh memakai pool yang sama. Pakai pool berbeda hanya bila ingin membedakan rentang IP per paket.',
+      'Bila pool sudah ada di MikroTik, IP Range Pool diabaikan dan isinya tidak diubah. Tambah rentangnya langsung di MikroTik (IP > Pool).',
+      'Sync gagal menulis: user API di MikroTik butuh izin read, write, dan api.',
+      'Paket yang masih dipakai pelanggan tidak bisa dihapus. Pindahkan pelanggannya dulu.',
+    ],
+    related: [{ label: 'Data Pelanggan', href: '/admin/pppoe/users' }, { label: 'IP Pool', href: '/admin/ippool' }, { label: 'Router / NAS', href: '/admin/network/routers' }],
   },
   {
     path: '/admin/pppoe/areas',
-    title: 'Area',
+    title: 'Kelola Area',
     section: S.customers,
     summary: 'Wilayah layanan (RT, perumahan, desa) untuk mengelompokkan pelanggan, menyaring laporan, dan membagi tugas kolektor.',
     steps: ['Klik Tambah Area dan beri nama yang dikenali tim lapangan.', 'Pilih area saat menambah pelanggan.', 'Tugaskan area ke kolektor di Kelola Kolektor.'],
@@ -264,10 +315,10 @@ export const GUIDES: PageGuide[] = [
       'Aplikasi Android admin punya menu Instalatur (tambah, ubah, aktif atau nonaktif, Isi dari data PSB), isian Instalatur di form pelanggan, filter instalatur di daftar pelanggan, dan baris Instalatur di detail. Filter dan pengelompokan di Tagihan dan Riwayat Transaksi hanya ada di panel web.',
     ],
     related: [
-      { label: 'Pelanggan PPPoE', href: '/admin/pppoe/users' },
+      { label: 'Data Pelanggan', href: '/admin/pppoe/users' },
       { label: 'Tagihan', href: '/admin/invoices' },
       { label: 'Riwayat Transaksi', href: '/admin/keuangan' },
-      { label: 'Laporan & Export', href: '/admin/laporan' },
+      { label: 'Laporan & Analitik', href: '/admin/laporan' },
     ],
   },
   {
@@ -283,7 +334,7 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/pppoe/approvals',
-    title: 'Persetujuan Pendaftaran Teknisi',
+    title: 'Approval Teknisi',
     section: S.customers,
     summary: 'Pelanggan yang didaftarkan teknisi dari lapangan menunggu dicek di sini sebelum akunnya aktif.',
     steps: ['Periksa data, foto KTP, dan lokasi GPS.', 'Klik Setujui untuk mengaktifkan akun, atau Tolak dengan alasan yang jelas agar teknisi bisa memperbaiki.'],
@@ -347,27 +398,45 @@ export const GUIDES: PageGuide[] = [
     section: S.customers,
     summary: 'Membuat, mencetak, mengirim, dan memantau voucher hotspot per batch.',
     steps: [
-      'Pilih profil hotspot dan jumlah voucher, atur format kode, lalu Generate.',
-      'Saring per batch, lalu cetak dengan template (PDF atau kartu) atau export Excel.',
+      'Pilih Paket Hotspot dan jumlah voucher, atur Konfigurasi Kode (username sama dengan password atau berbeda, prefix, panjang), lalu Generate Voucher.',
+      'Router dan agen boleh dikosongkan. Tanpa router, voucher berlaku di semua router. Kunci MAC Address membuat voucher hanya bisa dipakai di perangkat pertama yang login.',
+      'Saring per batch, lalu cetak dengan tombol Cards (memakai template) atau PDF, atau unduh Excel.',
+      'Tambah User membuat satu akun hotspot dengan username dan password sendiri. Impor memuat kode dari file CSV.',
       'Kirim voucher ke pembeli lewat WhatsApp dari menu aksi.',
       'Agen bisa membuat dan mencetak voucher sendiri dari aplikasi agen, memakai desain template yang aktif di sini (A4 atau thermal Bluetooth).',
-      'Voucher yang sudah dipakai dan kedaluwarsa terlihat dari statusnya.',
+      'Status Menunggu berarti belum dipakai, Aktif sedang berjalan, dan Kedaluwarsa sudah habis.',
     ],
-    notes: ['Generate massal sampai 25.000 voucher bisa memakan waktu; jangan tutup halaman sampai selesai.'],
+    notes: [
+      'Generate massal sampai 25.000 voucher bisa memakan waktu; jangan tutup halaman sampai selesai.',
+      'Voucher ditolak di halaman login hotspot: pastikan RADIUS aktif di hotspot (/ip hotspot profile print harus menampilkan use-radius=yes) dan router terdaftar di Router / NAS.',
+    ],
     related: [
-      { label: 'Profil Hotspot', href: '/admin/hotspot/profile' },
+      { label: 'Paket Hotspot', href: '/admin/hotspot/profile' },
       { label: 'Template Voucher', href: '/admin/hotspot/template' },
     ],
   },
   {
     path: '/admin/hotspot/profile',
-    title: 'Profil Hotspot',
+    title: 'Paket Hotspot',
     section: S.customers,
-    summary: 'Jenis voucher yang dijual: kecepatan, masa berlaku atau durasi, kuota, harga modal, harga jual, dan fee agen.',
+    summary: 'Jenis voucher yang dijual: kecepatan, masa aktif, kuota, durasi pemakaian, harga modal, harga jual, dan fee reseller.',
     steps: [
+      'Siapkan hotspot di MikroTik dulu (IP > Hotspot > Hotspot Setup). IP pengguna hotspot berasal dari pool yang dibuat di langkah itu, bukan dari panel.',
+      'Buat user profile di MikroTik dengan nama yang sama dengan Group Profile, misalnya: /ip hotspot user profile add name=salfanetradius.',
       'Klik Tambah Profil, beri nama yang mudah dibaca, misalnya 3Jam-5M.',
-      'Isi kecepatan, masa berlaku, dan harga. Fee reseller adalah bagian agen dari setiap penjualan.',
-      'Klik Sync ke Router bila router memakai user profile hotspot lokal.',
+      'Group Profile: nama user profile di MikroTik tadi. Bawaannya salfanetradius. Bila isian ini dikosongkan, sistem memakai nama SALFANET.',
+      'Isi kecepatan, masa aktif, dan harga. Harga jual adalah harga modal ditambah fee reseller.',
+      'Masa aktif dihitung sejak voucher pertama kali dipakai. Kuota Data dan Durasi Penggunaan membatasi pemakaian selama masa aktif itu; kosongkan bila tanpa batas.',
+      'Aktifkan Akses Agen agar bisa dijual agen, dan Akses E-Voucher agar bisa dibeli di halaman publik.',
+    ],
+    notes: [
+      'Sync ke Router Local hanya untuk router dengan mode autentikasi Local Only. Router mode RADIUS tidak membutuhkannya.',
+      'Pada mode RADIUS, jumlah perangkat per voucher mengikuti shared-users pada user profile di MikroTik. Samakan dengan isian Shared Users.',
+      'Paket yang sudah punya voucher tidak bisa dihapus.',
+    ],
+    related: [
+      { label: 'Voucher', href: '/admin/hotspot/voucher' },
+      { label: 'Router / NAS', href: '/admin/network/routers' },
     ],
   },
   {
@@ -376,20 +445,21 @@ export const GUIDES: PageGuide[] = [
     section: S.customers,
     summary: 'Desain cetak voucher. Ada model bawaan (termasuk 50 dan 60 voucher per A4) dan template HTML sendiri.',
     steps: [
-      'Klik Tambah Template, pilih model bawaan atau tempel HTML sendiri.',
+      'Klik Tambah Template, pilih model bawaan atau tempel HTML sendiri. Tombol template bawaan menambahkan model yang belum ada sekaligus.',
       'Atur warna bila model mendukungnya, lalu lihat Preview.',
       'Tandai satu template sebagai Default untuk cetak cepat.',
     ],
   },
   {
     path: '/admin/hotspot/evoucher',
-    title: 'Pesanan E-Voucher',
+    title: 'E-Voucher',
     section: S.customers,
-    summary: 'Pembelian voucher online oleh pelanggan umum. Voucher dikirim otomatis lewat WhatsApp atau email setelah lunas.',
+    summary: 'Pembelian voucher online oleh pelanggan umum di halaman /evoucher. Voucher dikirim otomatis lewat WhatsApp atau email setelah lunas.',
     steps: [
+      'Agar paket tampil di halaman beli, aktifkan Akses E-Voucher di Paket Hotspot dan minimal satu Payment Gateway.',
       'Pantau pesanan yang Tertunda; link bayarnya berlaku 24 jam.',
       'Kirim Ulang Voucher bila pembeli belum menerima kodenya.',
-      'Batalkan pesanan yang tidak akan dibayar.',
+      'Klik Batalkan Pesanan untuk pesanan yang tidak akan dibayar.',
     ],
     related: [{ label: 'Payment Gateway', href: '/admin/payment-gateway' }],
   },
@@ -406,26 +476,26 @@ export const GUIDES: PageGuide[] = [
     ],
     related: [
       { label: 'Deposit Agen', href: '/admin/hotspot/agent/deposits' },
-      { label: 'Laporan Agen', href: '/admin/hotspot/agent-report' },
+      { label: 'Laporan Reseller', href: '/admin/hotspot/agent-report' },
     ],
   },
   {
     path: '/admin/hotspot/agent-report',
-    title: 'Laporan Agen',
+    title: 'Laporan Reseller',
     section: S.customers,
     summary: 'Penjualan voucher per agen, harian atau bulanan: stok, terjual, pendapatan, komisi agen, dan bagian admin.',
     steps: ['Pilih jenis laporan, periode, dan agen.', 'Klik Generate, lalu buka Detail untuk rincian per paket.'],
   },
   {
     path: '/admin/topup-requests',
-    title: 'Permintaan Top-Up Agen',
-    section: S.customers,
+    title: 'Permintaan Top-Up',
+    section: S.billing,
     summary: 'Permintaan isi saldo dari agen beserta bukti transfernya.',
     steps: ['Buka bukti transfer dan cocokkan dengan mutasi rekening.', 'Setujui untuk menambah saldo agen, atau Tolak bila tidak sesuai.'],
   },
   {
     path: '/admin/isolated-users',
-    title: 'Pelanggan Terisolir',
+    title: 'Pelanggan Isolir',
     section: S.customers,
     summary: 'Pelanggan yang sedang diisolir karena menunggak, lengkap dengan tunggakan dan status koneksinya.',
     steps: [
@@ -451,26 +521,39 @@ export const GUIDES: PageGuide[] = [
     steps: [
       'Aktifkan Auto Isolasi. Pemeriksaan berjalan setiap jam.',
       'Isi masa tenggang dalam hari. Prepaid diisolir setelah masa aktif habis ditambah masa tenggang; Postpaid setelah tagihannya lewat jatuh tempo ditambah masa tenggang.',
-      'Isi IP pool isolir (format CIDR) dan IP server billing (harus IP, bukan nama domain).',
+      'IP Pool untuk User Isolir: isi format CIDR, contoh 192.168.200.0/24. Pakai jaringan khusus yang tidak dipakai pelanggan aktif, LAN, atau VPN.',
+      'IP Server (untuk MikroTik NAT): isi IP server billing yang bisa dijangkau router. Bila router tersambung lewat VPN, isi IP VPN server, contoh 10.200.0.1. Bila tidak, isi IP publik atau LAN server. Tidak bisa memakai nama domain.',
+      'Rate Limit: format upload/download, contoh 64k/64k.',
+      'Klik Simpan Pengaturan minimal sekali, walau tidak ada yang diubah. Saat itulah grup isolir di RADIUS dibuat.',
       'Lanjutkan ke Setup MikroTik untuk memasang script di router.',
     ],
-    notes: ['Izinkan DNS dan Akses Payment harus aktif agar pelanggan terisolir tetap bisa membuka halaman bayar.'],
+    notes: [
+      'Izinkan DNS dan Akses Payment harus aktif agar pelanggan terisolir tetap bisa membuka halaman bayar.',
+      'Bila IP Pool atau IP Server diubah, pasang ulang script di semua router.',
+    ],
     related: [
       { label: 'Setup MikroTik', href: '/admin/settings/isolation/mikrotik' },
-      { label: 'Template Isolasi', href: '/admin/settings/isolation/templates' },
+      { label: 'Template Notif Isolasi', href: '/admin/settings/isolation/templates' },
     ],
   },
   {
     path: '/admin/settings/isolation/mikrotik',
-    title: 'Setup MikroTik Isolir',
+    title: 'Setup MikroTik',
     section: S.customers,
-    summary: 'Script MikroTik yang dibuat dari pengaturan isolasi Anda: IP pool, PPP profile, firewall, dan NAT redirect ke halaman bayar.',
+    summary: 'Script MikroTik yang dibuat dari pengaturan isolasi Anda: IP pool pool-isolir, PPP profile isolir, firewall, dan NAT redirect ke halaman bayar.',
     steps: [
-      'Pastikan IP Server di Pengaturan Isolasi sudah berupa alamat IP.',
-      'Klik Download Complete Script atau Copy All Scripts.',
-      'Tempel di terminal MikroTik setiap router NAS.',
+      'Lihat kotak Pengaturan Saat Ini. Server IP harus berupa alamat IP; bila belum, isi dulu di Pengaturan Isolasi.',
+      'Pasang RADIUS Script dari Router / NAS lebih dulu, baru script ini.',
+      'Klik Copy All Scripts lalu tempel di terminal MikroTik, atau Download Complete Script. Ulangi di setiap router NAS.',
+      'Di IP > Firewall > Filter, geser semua aturan isolir ke atas aturan drop yang sudah ada.',
+      'Uji dengan satu pelanggan: isolir, lalu cek /ppp active print. IP-nya harus dari pool-isolir dan browser diarahkan ke halaman isolir.',
     ],
-    notes: ['Bila pengaturan isolasi diubah, pasang ulang script ini di router.'],
+    notes: [
+      'Jangan mengganti nama pool-isolir dan isolir. Sistem mencari kedua nama itu.',
+      'Hapus aturan isolir lama sebelum menempel ulang script, karena aturan firewall dan NAT akan dobel.',
+      'Jangan pasang masquerade untuk lalu lintas pelanggan isolir ke server billing. Server mengenali pelanggan isolir dari IP aslinya.',
+    ],
+    related: [{ label: 'Pengaturan Isolasi', href: '/admin/settings/isolation' }, { label: 'Router / NAS', href: '/admin/network/routers' }],
   },
   {
     path: '/admin/referrals',
@@ -488,14 +571,16 @@ export const GUIDES: PageGuide[] = [
     steps: ['Aktifkan sistem referral.', 'Pilih kapan reward diberikan: setelah pembayaran pertama (disarankan) atau saat registrasi.', 'Isi nominal bonus, lalu simpan.'],
   },
 
-  // Tagihan & Transaksi
+  // Keuangan
   {
     path: '/admin/invoices',
     title: 'Tagihan',
     section: S.billing,
-    summary: 'Semua invoice pelanggan. Tagihan prabayar dibuat otomatis setiap pagi untuk pelanggan yang jatuh temponya masuk rentang hari di Profil Perusahaan (bawaan 7 hari). Tagihan pascabayar dibuat otomatis hanya pada tanggal 1 setiap bulan (zona waktu perusahaan).',
+    summary: 'Semua invoice pelanggan. Tagihan prabayar dibuat otomatis setiap pagi untuk pelanggan yang jatuh temponya masuk rentang hari di Pengaturan > Perusahaan (bawaan 7 hari). Tagihan pascabayar dibuat otomatis hanya pada tanggal 1 setiap bulan (zona waktu perusahaan).',
     steps: [
-      'Saring per status: Belum Bayar, Jatuh Tempo, Lunas.',
+      'Pilih tab Tertunda (belum dibayar), Lunas, atau Semua, dan pilih bulannya.',
+      'Generate Tagihan membuat tagihan manual untuk semua pelanggan atau satu pelanggan. Lewati jika tagihan bulan ini sudah ada mencegah tagihan dobel.',
+      'Import CSV membuat banyak tagihan sekaligus. Username di file harus sama dengan username pelanggan.',
       'Kirim pengingat satu pelanggan lewat WhatsApp, atau pilih beberapa invoice lalu Broadcast Tagihan.',
       'Salin link bayar untuk dikirim manual.',
       'Klik Tandai Lunas untuk pembayaran yang diterima di luar sistem. Pilih Diterima oleh (kantor atau kolektor) dan metodenya, Tunai atau Transfer. Bila diterima kolektor, pembayarannya masuk ke Setoran Kolektor.',
@@ -506,11 +591,11 @@ export const GUIDES: PageGuide[] = [
       'Pembayaran lewat payment gateway dan QRIS Mandiri melunasi invoice otomatis; tidak perlu ditandai manual.',
       'Pengingat otomatis diatur di WhatsApp > Pengaturan Reminder.',
       'Tagihan bulan lalu yang belum lunas tidak hilang saat tagihan pascabayar bulan baru dibuat tanggal 1, jadi pelanggan bisa punya dua tagihan terbuka sekaligus.',
-      'Tombol Generate Tagihan manual dan menjalankan job dari halaman Cron Jobs tidak terikat tanggal 1; keduanya bisa dipakai kapan saja.',
+      'Tombol Generate Tagihan dan menjalankan job dari halaman Cron Jobs tidak terikat tanggal 1; keduanya bisa dipakai kapan saja.',
     ],
     related: [
       { label: 'Pengaturan Reminder', href: '/admin/settings/whatsapp?tab=notifications' },
-      { label: 'Profil Perusahaan', href: '/admin/settings/company' },
+      { label: 'Perusahaan', href: '/admin/settings/company' },
     ],
   },
   {
@@ -519,13 +604,18 @@ export const GUIDES: PageGuide[] = [
     section: S.billing,
     summary: 'Cara bayar online untuk tagihan, perpanjangan, top-up, dan voucher: Midtrans, Xendit, Duitku, Tripay, dan QRIS Mandiri.',
     steps: [
-      'Salin Webhook URL dan pasang di dashboard gateway, agar pembayaran tercatat otomatis.',
-      'Buka tab gateway, isi key dari akun gateway, pilih Sandbox untuk uji atau Production untuk transaksi nyata, lalu aktifkan.',
-      'QRIS Mandiri memakai QRIS rekening Anda sendiri tanpa biaya admin. Pembayaran dikonfirmasi oleh Kasir QRIS di aplikasi admin Android yang membaca notifikasi DANA atau bank.',
+      'Salin Webhook URL dan pasang di dashboard Midtrans, Xendit, Duitku, atau Tripay (di Tripay disebut URL Callback), agar pembayaran tercatat otomatis.',
+      'Buka tab gateway, isi key dari akun gateway, pilih Sandbox untuk uji atau Production untuk transaksi nyata, lalu aktifkan dan simpan. Key Sandbox dan Production berbeda.',
+      'QRIS Mandiri memakai QRIS rekening Anda sendiri tanpa biaya admin. Tempel Kode QRIS Statis, yaitu teks panjang yang diawali 000201, bukan gambarnya. Dapatkan dengan memindai QR memakai aplikasi pembaca QR.',
+      'QRIS Mandiri: klik Generate pada Device Secret, lalu simpan. Setelah itu nyalakan Kasir QRIS di aplikasi Admin (Lainnya > Pembayaran) pada HP yang menerima notifikasi DANA, GoPay, atau bank.',
+      'Angka Unik menambahkan beberapa rupiah ke nominal, misalnya Rp150.000 menjadi Rp150.017, supaya tiap pembayaran bisa dikenali. Pelanggan harus membayar persis nominal yang tampil.',
       'Pantau Webhook Logs untuk memastikan notifikasi dari gateway diterima.',
     ],
     notes: [
+      'Webhook butuh Base URL yang bisa dibuka dari internet lewat HTTPS. Alamat lokal seperti 192.168.x.x tidak bisa dihubungi gateway.',
       'Bila pembayaran berhasil di gateway tetapi invoice belum lunas, cek Webhook Logs: biasanya Webhook URL belum terpasang atau key salah.',
+      'Uang QRIS yang masuk tetapi tidak cocok dengan tagihan mana pun tampil di daftar tersendiri. Klik Cocokkan atau Abaikan.',
+      'Tanpa Device Secret atau Kasir QRIS yang menyala, pembayaran QRIS Mandiri harus dikonfirmasi manual.',
       'Gunakan Simulasi Pembayaran QRIS untuk menguji alur tanpa HP Android.',
     ],
   },
@@ -556,7 +646,7 @@ export const GUIDES: PageGuide[] = [
     steps: [
       'Pilih periode (bulan ini, bulan lalu, tahun ini) untuk melihat pendapatan, pengeluaran, dan saldo.',
       'Klik Tambah Transaksi untuk mencatat pemasukan lain atau pengeluaran.',
-      'Atur kategori di tab Kategori, lalu export ke Excel atau PDF.',
+      'Klik Kategori untuk menambah kategori pemasukan atau pengeluaran, lalu export ke Excel atau PDF.',
       'Saring per Instalatur atau kelompokkan per instalatur untuk melihat pemasukan tiap pemasang. Transaksi dihubungkan ke pelanggannya dari nomor referensi.',
       'Hapus Sesuai Filter menghapus persis transaksi yang tampil, termasuk filter instalatur.',
     ],
@@ -609,8 +699,8 @@ export const GUIDES: PageGuide[] = [
     section: S.billing,
     summary: 'Transfer deposit saldo dari agen yang perlu diverifikasi.',
     steps: ['Lihat bukti transfer dan rekening tujuannya.', 'Setujui untuk menambah saldo agen, atau Tolak.'],
-    notes: ['Saat deposit disetujui, notifikasi juga dikirim ke aplikasi admin (bila Firebase sudah diatur di Aplikasi Android).'],
-    related: [{ label: 'Permintaan Top-Up Agen', href: '/admin/topup-requests' }],
+    notes: ['Saat deposit disetujui, notifikasi juga dikirim ke aplikasi admin (bila Firebase sudah diatur di Download Aplikasi Android).'],
+    related: [{ label: 'Permintaan Top-Up', href: '/admin/topup-requests' }],
   },
   {
     path: '/admin/hotspot/rekap-voucher',
@@ -627,7 +717,7 @@ export const GUIDES: PageGuide[] = [
     steps: [
       'Atur rentang tanggal dan saring per kolektor, Metode bayar (Tunai atau Transfer), atau Status konfirmasi (Belum atau Sudah).',
       'Tiap baris sudah memuat pelanggan lengkap, kolektor, jumlah tagihan, dan metode bayar. Tidak perlu membuka rincian.',
-      'Cocokkan total tunai dan transfer dengan uang yang disetor, lalu klik Konfirmasi pada barisnya. untuk banyak pelanggan sekaligus, centang barisnya lalu konfirmasi sekaligus.',
+      'Cocokkan total tunai dan transfer dengan uang yang disetor, lalu klik Konfirmasi pada barisnya. Untuk banyak pelanggan sekaligus, centang barisnya lalu konfirmasi sekaligus.',
       'Batal Konfirmasi bila ternyata keliru.',
       'Tagihan yang dilunasi tanpa kolektor tampil di panel tersendiri; tetapkan kolektornya agar ikut disetor.',
     ],
@@ -646,7 +736,7 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/laporan',
-    title: 'Laporan & Export',
+    title: 'Laporan & Analitik',
     section: S.billing,
     summary: 'Laporan invoice, pembayaran, pelanggan, pendapatan per paket, dan pendapatan per instalatur, siap diekspor ke Excel atau PDF.',
     steps: ['Pilih jenis laporan, rentang tanggal, status, dan Instalatur bila perlu.', 'Jenis Pendapatan per Instalatur memuat jumlah pelanggan, invoice, lunas, pendapatan, dan tertunggak tiap pemasang.', 'Klik Tampilkan Data untuk melihat ringkasan.', 'Klik Export Excel atau Export PDF.'],
@@ -655,7 +745,7 @@ export const GUIDES: PageGuide[] = [
   // Jaringan
   {
     path: '/admin/sessions/pppoe',
-    title: 'Sesi PPPoE',
+    title: 'PPPoE Online',
     section: S.network,
     summary: 'Pelanggan PPPoE yang sedang online: IP, MAC, router, waktu mulai, dan uptime.',
     steps: [
@@ -667,7 +757,7 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/sessions/hotspot',
-    title: 'Sesi Hotspot',
+    title: 'Hotspot Aktif',
     section: S.network,
     summary: 'Voucher hotspot yang sedang terhubung, per router dan agen.',
     steps: ['Saring per router.', 'Pilih sesi lalu Putuskan untuk memaksa keluar.'],
@@ -678,32 +768,49 @@ export const GUIDES: PageGuide[] = [
     section: S.network,
     summary: 'Router MikroTik yang melayani login PPPoE dan hotspot. Setiap router harus terdaftar di sini agar FreeRADIUS mau menjawabnya.',
     steps: [
-      'Bila router tidak punya IP publik, sambungkan VPN dulu (VPN Server atau VPN Client).',
-      'Klik Tambah Router: isi IP (IP VPN bila lewat VPN), username dan password API MikroTik, dan secret RADIUS.',
-      'Klik Test & Simpan; router harus bisa dihubungi.',
-      'Isi latitude dan longitude bila ingin router tampil di Peta Jaringan: ketik, klik Pilih di Peta, atau Auto GPS dari perangkat Anda. Boleh dikosongkan.',
-      'Klik RADIUS Script, pilih versi RouterOS, salin, dan tempel di terminal MikroTik.',
+      'Di MikroTik, aktifkan API (/ip service enable api) dan siapkan user dengan izin read, write, dan api.',
+      'Bila server dan router tidak satu jaringan dan router tidak punya IP publik, sambungkan VPN dulu (VPN Server, lalu VPN Client).',
+      'Klik Tambah Router dan isi nama. Pilih mode RADIUS Only (akun diperiksa FreeRADIUS, disarankan) atau Local Only (akun disimpan di MikroTik).',
+      'Lewat VPN: centang Hubungkan via VPN Client dan pilih akunnya, IP terisi sendiri. Tanpa VPN: isi IP router, yaitu alamat yang dilihat server saat router menghubunginya.',
+      'Isi Port API (bawaan 8728), username, dan password. RADIUS Secret dibuat otomatis; biarkan saja.',
+      'Klik Test Koneksi, lalu simpan.',
+      'Pada kartu router, klik ikon sinyal (Setup RADIUS Client). Pilih RouterOS 6.x atau 7.x, salin script, dan tempel di terminal MikroTik.',
+      'Untuk PPPoE, buat PPPoE server di MikroTik bila belum ada: /interface pppoe-server server add service-name=internet interface=ether2 default-profile=salfanetradius disabled=no.',
+      'Atur IP pelanggan lewat Sync ke MikroTik di Paket Layanan, lalu pasang script isolir di Isolasi > Setup MikroTik.',
     ],
     notes: [
+      'Script RADIUS membuat pool pool-radius-default (10.10.10.2-10.10.10.254) dan PPP profile salfanetradius. Keduanya cadangan. Paket memakai PPP profile bernama sama dengan grupnya, yang dibuat lewat Sync ke MikroTik.',
+      'Script juga membuka port 1812, 1813, dan 3799 (UDP) dari IP server. Port 3799 dipakai untuk memutus sesi dan mengganti kecepatan tanpa menunggu pelanggan login ulang.',
+      'Periksa baris /radius add di script: address harus IP server yang bisa diping dari router, dan src-address harus IP yang memang terpasang di router. Sesuaikan bila berbeda.',
       'Error "unknown client" di log FreeRADIUS berarti IP yang dikirim router tidak sama dengan IP yang terdaftar di sini.',
       'Router yang ditambah langsung ke database tidak dikenali; hapus lalu tambah ulang dari halaman ini.',
+      'Ikon lain di kartu: Re-sync semua pelanggan ke RADIUS (bila data tidak cocok), Pasang pemantau PPPoE (notifikasi putus dan tersambung), ubah, dan hapus.',
+      'Latitude dan longitude opsional, agar router tampil di Peta Jaringan: ketik, klik Pilih di Peta, atau Auto GPS.',
     ],
     related: [
       { label: 'VPN Client', href: '/admin/network/vpn-client' },
-      { label: 'Log FreeRADIUS', href: '/admin/freeradius/logs' },
+      { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+      { label: 'Log Langsung FreeRADIUS', href: '/admin/freeradius/logs' },
     ],
   },
   {
     path: '/admin/network/vpn-server',
     title: 'VPN Server',
     section: S.network,
-    summary: 'Server VPN (MikroTik CHR atau VPS) tempat router pelanggan tersambung bila tidak punya IP publik. Mendukung L2TP, SSTP, PPTP, dan WireGuard.',
+    summary: 'Pusat VPN tempat router NAS tersambung bila tidak punya IP publik. Bisa memakai VPS billing ini (WireGuard atau L2TP) atau MikroTik CHR (L2TP, SSTP, PPTP).',
     steps: [
-      'Tambahkan server: host, username, dan password API atau SSH, lalu uji koneksi.',
-      'Jalankan setup otomatis untuk mengaktifkan protokol VPN di server.',
-      'Untuk WireGuard di VPS ini, tambah peer per router NAS.',
+      'Pilih pusatnya. VPS billing ini punya IP publik: pakai WireGuard atau L2TP di VPS. Server billing di jaringan lokal tanpa IP publik: pakai MikroTik CHR yang punya IP publik.',
+      'Memakai VPS billing: jalankan sekali lewat SSH sebagai root. WireGuard (RouterOS 7): bash /var/www/salfanet-radius/frontend/vps-install/install-wg-server.sh. L2TP (RouterOS 6): bash /var/www/salfanet-radius/frontend/vps-install/install-l2tp-server.sh. Setelah itu langsung ke VPN Client dan pilih VPS sebagai servernya.',
+      'Memakai CHR: klik Tambah Server VPN, isi Host/IP, Port API, username, password, dan Subnet VPN, contoh 10.20.30.0/24.',
+      'Konfigurasi Pool IP: angka terakhir IP yang dibagikan ke router, contoh mulai 10 dan akhir 254. Gateway otomatis .1 dari subnet.',
+      'Klik uji koneksi, lalu Setup untuk mengaktifkan protokolnya. Bila Setup gagal, salin Script Manual dan tempel di CHR.',
+      'Lanjutkan ke VPN Client untuk membuat akun tiap router.',
     ],
-    notes: ['RouterOS 6 tidak mendukung WireGuard; pakai L2TP atau SSTP.'],
+    notes: [
+      'Subnet VPN tidak boleh sama dengan IP pelanggan, IP isolir (192.168.200.0/24), atau LAN Anda.',
+      'RouterOS 6 tidak mendukung WireGuard; pakai L2TP atau SSTP. Hindari PPTP karena tidak aman.',
+      'Buka port di firewall server VPN: WireGuard 51820/UDP; L2TP/IPsec 500, 4500, dan 1701/UDP.',
+    ],
     related: [{ label: 'VPN Client', href: '/admin/network/vpn-client' }],
   },
   {
@@ -713,39 +820,47 @@ export const GUIDES: PageGuide[] = [
     summary: 'Akun VPN untuk setiap router NAS, agar router di balik NAT bisa dijangkau billing dan FreeRADIUS.',
     steps: [
       'Pastikan VPN Server sudah siap.',
-      'Klik Tambah VPN Client, pilih protokol. Simpan kredensial yang ditampilkan.',
-      'Salin script dan tempel di router NAS.',
-      'Pakai IP VPN client itu saat menambah router di Router / NAS.',
+      'Klik Tambah VPN Client, pilih protokol dan servernya, lalu beri nama router. IP VPN boleh dikosongkan, sistem memilihkan.',
+      'Simpan kredensial yang ditampilkan. Salin script dan tempel di terminal router NAS. Script juga membuat user API untuk panel.',
+      'Cek dari router: ping gateway VPN, contoh /ping 10.200.0.1. Harus berbalas sebelum lanjut.',
+      'Hanya bila memakai CHR: buat juga satu VPN Client untuk server billing, hubungkan servernya, lalu centang Jadikan sebagai RADIUS Server pada akun itu. IP-nya dipakai di RADIUS Script.',
+      'Di Router / NAS, klik Tambah Router, centang Hubungkan via VPN Client, dan pilih akun ini.',
     ],
+    notes: [
+      'WireGuard ke VPS billing tidak perlu tanda RADIUS Server: alamat RADIUS otomatis gateway VPN (.1).',
+      'L2TP ke VPS billing: periksa address di RADIUS Script. Harus gateway L2TP, contoh 10.201.0.1. Ganti sebelum ditempel bila berbeda.',
+      'Mengubah IP VPN sebuah akun berarti script RADIUS router itu harus dipasang ulang.',
+    ],
+    related: [{ label: 'VPN Server', href: '/admin/network/vpn-server' }, { label: 'Router / NAS', href: '/admin/network/routers' }],
   },
   {
     path: '/admin/network/olts',
-    title: 'Data OLT',
+    title: 'OLT Management',
     section: S.network,
     summary: 'Daftar OLT (ZTE, Huawei, FiberHome, C-Data, HSGQ, V-SOL, Hioso, BDCOM, Raisecom, Dasan) beserta akses SNMP/Telnet untuk pemantauan ONU.',
     steps: [
-      'Klik Tambah OLT, pilih model yang sesuai, isi IP, community SNMP, dan akses Telnet bila diminta.',
+      'Klik Tambah OLT, pilih model yang sesuai, isi IP, SNMP Community (Baca), serta username dan password OLT. Aktifkan Telnet atau SSH bila OLT memakainya.',
       'Isi koordinat agar OLT tampil di peta.',
       'Hubungkan OLT ke router uplink-nya bila dipakai untuk ping dan peta jalur.',
       'SNMP punya dua community: Baca (dipakai pemantauan) dan Tulis (opsional, untuk perintah SNMP SET yang belum dipakai fitur apa pun). Community tulis tidak ditampilkan lagi setelah disimpan; kosongkan bila tidak diubah, atau centang hapus.',
-      'Tombol Uji Koneksi memakai isian form. Saat mengubah OLT, kolom password yang dikosongkan berarti memakai password tersimpan.',
-      'Pilih merek sesuai OLT. Bila ragu, pilih Otomatis: merek dikenali dari OLT-nya. Uji Koneksi SNMP lalu menyebut merek, profil, dan jumlah ONU yang terbaca.',
+      'Tombol Test Connection memakai isian form. Saat mengubah OLT, kolom password yang dikosongkan berarti memakai password tersimpan.',
+      'Pilih merek sesuai OLT. Bila ragu, pilih Otomatis: merek dikenali dari OLT-nya. Test Connection SNMP lalu menyebut merek, profil, dan jumlah ONU yang terbaca.',
       'Impor dari Excel atau CSV langsung mengaktifkan pemantauan; pastikan username dan password terisi agar login ke OLT berhasil.',
     ],
     notes: [
       'OLT baru dibuat di sini. Peta Jaringan hanya menempatkan OLT yang sudah ada.',
-      'C-Data, HSGQ, dan V-SOL dibaca lewat SNMP dengan beberapa kemungkinan nomor OID, karena nomor kolom berbeda antar firmware. Belum semua teruji pada OLT sungguhan, jadi periksa hasil Uji Koneksi dan bandingkan satu dua ONU dengan tampilan OLT.',
-      'Bila Uji Koneksi menyebut tabel ONU belum terbaca, periksa community dan versi SNMP, atau pilih merek manual.',
-      'Hioso: isi username dan password OLT agar halaman web OLT dibaca (port bawaan 80, bisa diubah di isian Port Web). Halaman itu menjadi sumber utama daftar ONU karena memuat semua PON, daya, jarak, dan alasan offline; SNMP dipakai bila halaman tidak terbaca. Aktifkan Telnet untuk suhu, memori, dan CPU. OLT tetap online bila salah satu dari web, Telnet, atau SNMP menjawab. Uji Koneksi menampilkan hasil Web dan Telnet beserta alasan bila gagal.',
+      'C-Data, HSGQ, dan V-SOL dibaca lewat SNMP dengan beberapa kemungkinan nomor OID, karena nomor kolom berbeda antar firmware. Belum semua teruji pada OLT sungguhan, jadi periksa hasil Test Connection dan bandingkan satu dua ONU dengan tampilan OLT.',
+      'Bila Test Connection menyebut tabel ONU belum terbaca, periksa community dan versi SNMP, atau pilih merek manual.',
+      'Hioso: isi username dan password OLT agar halaman web OLT dibaca (port bawaan 80, bisa diubah di isian Port Web). Halaman itu menjadi sumber utama daftar ONU karena memuat semua PON, daya, jarak, dan alasan offline; SNMP dipakai bila halaman tidak terbaca. Aktifkan Telnet untuk suhu, memori, dan CPU. OLT tetap online bila salah satu dari web, Telnet, atau SNMP menjawab. Test Connection menampilkan hasil Web dan Telnet beserta alasan bila gagal.',
       'Tab Port Map pada detail OLT: ZTE tampil sebagai diagram kartu, merek lain sebagai daftar port PON dan uplink. Klik port PON untuk melihat ONU di port itu. Tombol Baca modul optik (ZTE dan Hioso, butuh Telnet) membaca modul optik port tersebut.',
       'Reboot ONU Hioso dan ZTE memakai Telnet. Pada ZTE, ONU merek lain di-reboot dengan mematikan interface-nya sebentar. Tombol Config mengganti nama ONU ZTE dan Hioso; nama Hioso hanya huruf, angka, titik, garis bawah, dan tanda hubung.',
-      'Uji Koneksi juga menampilkan jumlah baris data per kolom. Angka 0 pada nama, serial, atau Rx berarti OLT tidak mengisi kolom itu lewat profil tersebut. Kirim tampilan itu bila ada data yang tidak muncul.',
+      'Test Connection juga menampilkan jumlah baris data per kolom. Angka 0 pada nama, serial, atau Rx berarti OLT tidak mengisi kolom itu lewat profil tersebut. Kirim tampilan itu bila ada data yang tidak muncul.',
     ],
-    related: [{ label: 'Monitoring OLT', href: '/admin/olt/monitoring' }],
+    related: [{ label: 'OLT Monitoring', href: '/admin/olt/monitoring' }],
   },
   {
     path: '/admin/olt/monitoring',
-    title: 'Monitoring OLT',
+    title: 'OLT Monitoring',
     section: S.network,
     summary: 'Kondisi setiap OLT: ONU online dan offline, suhu, CPU, memori, uptime, dan alert aktif.',
     steps: [
@@ -763,7 +878,7 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/olt/alerts',
-    title: 'Alert OLT',
+    title: 'OLT Alerts',
     section: S.network,
     summary: 'Kejadian di jaringan optik: OLT offline, suhu tinggi, ONU offline, sinyal lemah, dying gasp (listrik pelanggan padam), dan ONU tidak sah.',
     steps: [
@@ -772,7 +887,7 @@ export const GUIDES: PageGuide[] = [
       'Tandai Selesai setelah masalah ditangani.',
     ],
     notes: ['Dying gasp berarti ONU sempat mengirim sinyal terakhir karena listrik di rumah pelanggan padam, bukan kerusakan fiber. Beberapa ONU offline sekaligus di satu port PON biasanya menunjuk ke kabel atau perangkat di port itu.'],
-    related: [{ label: 'Monitoring OLT', href: '/admin/olt/monitoring' }],
+    related: [{ label: 'OLT Monitoring', href: '/admin/olt/monitoring' }],
   },
   {
     path: '/admin/genieacs/devices',
@@ -781,11 +896,13 @@ export const GUIDES: PageGuide[] = [
     summary: 'ONT/router pelanggan yang terhubung ke GenieACS (TR-069): status, sinyal, WiFi, dan WAN.',
     steps: [
       'Cari perangkat dengan nomor seri atau username PPPoE.',
-      'Buka detail untuk ganti SSID dan password WiFi, reboot, atau refresh parameter.',
+      'Buka Detail untuk Edit WiFi (nama dan password), Refresh Parameter, atau Reboot Device. Force Sync meminta perangkat melapor saat itu juga.',
     ],
     notes: [
       'Perintah dikirim saat perangkat berkomunikasi dengan GenieACS; perangkat offline baru menjalankannya saat online.',
-      'Server ACS bisa GenieACS asli atau Native ACS Salfanet NMS — pilih di Pengaturan GenieACS (Penyedia ACS). Langkah lengkap ada di Panduan GenieACS → Native ACS.',
+      'Password WiFi minimal 8 karakter dan nama WiFi maksimal 32 karakter.',
+      'Mode Native ACS tidak mendukung Hapus Device, Add SSID, dan Add WAN dari panel ini. Lakukan di web Native ACS.',
+      'Server ACS bisa GenieACS asli atau Native ACS (mandiri atau di dalam Salfanet NMS). Pilih di Pengaturan GenieACS (Penyedia ACS). Langkah lengkap ada di Panduan GenieACS → Native ACS.',
     ],
     related: [
       { label: 'Pengaturan GenieACS', href: '/admin/genieacs/settings' },
@@ -813,7 +930,7 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/genieacs/parameter-config',
     title: 'Konfigurasi Tampilan Parameter',
     section: S.network,
-    summary: 'Memilih parameter yang tampil di daftar dan detail perangkat, beserta urutannya.',
+    summary: 'Memilih parameter yang tampil di daftar dan detail perangkat, beserta urutannya. Dibuka dari Panduan GenieACS, tidak ada di sidebar.',
     steps: ['Atur label dan path parameter.', 'Seret untuk mengubah urutan, lalu Simpan Urutan.'],
     related: [{ label: 'Panduan GenieACS', href: '/admin/genieacs/guide' }],
   },
@@ -869,10 +986,20 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/genieacs/settings',
     title: 'Pengaturan GenieACS',
     section: S.network,
-    summary: 'Koneksi panel ke server GenieACS lewat NBI API (port bawaan 7557).',
-    steps: ['Isi URL server lengkap dengan port NBI, username, dan password.', 'Klik uji koneksi; bila berhasil, jumlah device terdaftar tampil.', 'Aktifkan lalu simpan.'],
-    notes: ['Jangan buka port NBI ke internet tanpa pembatasan; lihat panduan keamanan NBI di halaman ini.'],
-    related: [{ label: 'Panduan GenieACS', href: '/admin/genieacs/guide' }],
+    summary: 'Koneksi panel ke server ACS (TR-069) yang mengatur ONT pelanggan. Bisa GenieACS asli atau Native ACS.',
+    steps: [
+      'Pilih Penyedia ACS: GenieACS asli atau Native ACS.',
+      'GenieACS asli: isi URL lengkap dengan port NBI, contoh http://192.168.1.10:7557, lalu username dan password bila NBI dilindungi.',
+      'Native ACS mandiri: isi URL https://alamat-acs/nbi (bila hanya domain, /nbi ditambahkan otomatis). Username bebas, contoh radius. Password adalah kata sandi NBI dari Pengaturan Native ACS, dan NBI harus diaktifkan di sana.',
+      'Native ACS di dalam Salfanet NMS: isi URL http://alamat-nms:5000/api/v1/acs/nbi. Password adalah token API NMS dengan kemampuan acs:read dan acs:write.',
+      'Simpan, lalu uji koneksi. Bila berhasil, jumlah perangkat terdaftar tampil.',
+    ],
+    notes: [
+      'Jangan buka port NBI ke internet tanpa pembatasan; lihat panduan keamanan NBI di halaman ini.',
+      'Pada mode Native ACS, Preset, Provision, dan Virtual Parameter diatur di Native ACS, bukan di panel ini.',
+      'Alamat yang diisi di ONT adalah alamat CWMP server ACS (GenieACS bawaannya port 7547), bukan alamat NBI di halaman ini.',
+    ],
+    related: [{ label: 'Panduan GenieACS', href: '/admin/genieacs/guide' }, { label: 'Perangkat GenieACS', href: '/admin/genieacs/devices' }],
   },
   {
     path: '/admin/genieacs/guide',
@@ -884,7 +1011,7 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/freeradius/status',
-    title: 'Status FreeRADIUS',
+    title: 'Status & Uptime FreeRADIUS',
     section: S.network,
     summary: 'Kondisi layanan FreeRADIUS yang memeriksa login PPPoE dan hotspot: berjalan atau berhenti, uptime, dan jumlah permintaan.',
     steps: ['Pastikan status Berjalan.', 'Restart hanya bila diperlukan, misalnya setelah mengubah konfigurasi.'],
@@ -894,15 +1021,15 @@ export const GUIDES: PageGuide[] = [
     ],
     related: [
       { label: 'RadTest', href: '/admin/freeradius/radtest' },
-      { label: 'Log FreeRADIUS', href: '/admin/freeradius/logs' },
+      { label: 'Log Langsung FreeRADIUS', href: '/admin/freeradius/logs' },
     ],
   },
   {
     path: '/admin/freeradius/config',
-    title: 'Editor Konfigurasi FreeRADIUS',
+    title: 'Konfigurasi FreeRADIUS',
     section: S.network,
     summary: 'Mengedit file konfigurasi FreeRADIUS langsung dari panel.',
-    steps: ['Buat backup config dulu di menu Backup FreeRADIUS.', 'Pilih file, ubah, Simpan Perubahan (sintaks diperiksa), lalu restart layanan.'],
+    steps: ['Buat backup config dulu di menu Backup & Restore FreeRADIUS.', 'Pilih file, ubah, Simpan Perubahan (sintaks diperiksa), lalu restart layanan.'],
     notes: ['Kesalahan di sini bisa membuat semua pelanggan gagal login. Ubah hanya bila paham FreeRADIUS.'],
     related: [{ label: 'Backup FreeRADIUS', href: '/admin/freeradius/backup' }],
   },
@@ -911,10 +1038,15 @@ export const GUIDES: PageGuide[] = [
     title: 'RadTest',
     section: S.network,
     summary: 'Menguji login satu username ke RADIUS tanpa router, untuk memastikan masalah ada di akun atau di jaringan.',
-    steps: ['Isi username dan password pelanggan, IP NAS, dan shared secret.', 'Jalankan. Access-Accept berarti akun benar; Access-Reject berarti username, password, atau status akun bermasalah.'],
-    notes: ['Bila RadTest berhasil tetapi pelanggan tetap ditolak di router, masalahnya ada di router atau pendaftaran NAS-nya, bukan di akun. Lihat Log FreeRADIUS dan Router / NAS.'],
+    steps: [
+      'Isi username dan password pelanggan. Untuk voucher, isi kode voucher di keduanya, kecuali voucher memakai password berbeda.',
+      'Biarkan IP NAS 127.0.0.1, port 1812, dan Shared Secret testing123. Nilai bawaan ini memang untuk uji dari server sendiri; jangan diganti dengan secret router.',
+      'Jalankan. Access-Accept berarti akun benar. Access-Reject berarti username, password, atau status akun bermasalah.',
+      'Atribut Balasan menunjukkan yang dikirim ke router, misalnya Mikrotik-Rate-Limit (kecepatan) dan Mikrotik-Group (nama PPP profile).',
+    ],
+    notes: ['Bila RadTest berhasil tetapi pelanggan tetap ditolak di router, masalahnya ada di router atau pendaftaran NAS-nya, bukan di akun. Lihat Log Langsung dan Router / NAS.'],
     related: [
-      { label: 'Log FreeRADIUS', href: '/admin/freeradius/logs' },
+      { label: 'Log Langsung FreeRADIUS', href: '/admin/freeradius/logs' },
       { label: 'Log Autentikasi', href: '/admin/freeradius/auth-log' },
       { label: 'Router / NAS', href: '/admin/network/routers' },
     ],
@@ -928,7 +1060,7 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/freeradius/logs',
-    title: 'Log FreeRADIUS',
+    title: 'Log Langsung FreeRADIUS',
     section: S.network,
     summary: 'Log FreeRADIUS secara langsung, untuk melihat penyebab login ditolak.',
     steps: ['Cari username atau IP router.', '"unknown client" berarti router belum terdaftar atau IP-nya tidak cocok.'],
@@ -964,9 +1096,26 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/ippool',
     title: 'IP Pool',
     section: S.network,
-    summary: 'Pool alamat IP yang dibagikan RADIUS, dan pemetaannya ke group (paket) agar tiap paket mendapat rentang IP sendiri.',
-    steps: ['Klik Create Pool dan isi rentang IP.', 'Klik Map Group untuk menghubungkan pool ke group paket.'],
-    notes: ['Tidak wajib bila IP pelanggan sudah diatur oleh pool di MikroTik.'],
+    summary: 'Daftar rentang IP di database RADIUS. Pada instalasi bawaan, IP pelanggan PPPoE dibagikan oleh IP pool di MikroTik, bukan oleh halaman ini. Halaman ini tidak wajib diisi.',
+    steps: [
+      'Yang perlu dilakukan sebagian besar pengguna: buka Paket Layanan, klik ikon WiFi (Sync ke MikroTik), dan isi Nama Pool, IP Range Pool, serta IP Lokal PPP. Selesai tanpa membuka halaman ini.',
+      'Manfaat halaman ini pada instalasi bawaan: menyimpan rentang IP agar bisa dipilih di Sync ke MikroTik, sehingga tidak perlu mengetik ulang.',
+      'Klik Create Pool. Pool Name: contoh pppoe-pool. Network: tiga angka pertama saja, contoh 10.10.20 (bukan 10.10.20.0/24 dan tanpa titik di akhir). Start 2 dan End 254 berarti 10.10.20.2 sampai 10.10.20.254.',
+      'Sisakan .1 untuk gateway (IP Lokal PPP). Karena itu Start dimulai dari 2.',
+      'Butuh lebih dari 253 IP: klik tanda tambah (Expand) pada pool itu, lalu isi Network berikutnya, contoh 10.10.21.',
+    ],
+    notes: [
+      'Allocated tetap 0 walau banyak pelanggan online itu normal: IP-nya dibagikan MikroTik. Lihat IP yang dipakai di Monitoring > PPPoE Online.',
+      'Map Group dan pilihan RADIUS IP Pool di Paket Layanan baru berpengaruh bila modul sqlippool dipasang sendiri di FreeRADIUS. Installer tidak memasangnya.',
+      'Membuat pool di sini tidak otomatis membuatnya di MikroTik. Pool dikirim saat Sync ke MikroTik.',
+      'IP pelanggan isolir diatur terpisah di Pengaturan Isolasi, dan IP pengguna hotspot berasal dari Hotspot Setup di MikroTik.',
+      'Pakai IP privat dan jangan tumpang tindih antar jaringan. Contoh pembagian: pelanggan 10.10.20.0/24, isolir 192.168.200.0/24, VPN 10.200.0.0/24.',
+    ],
+    related: [
+      { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+      { label: 'Pengaturan Isolasi', href: '/admin/settings/isolation' },
+      { label: 'PPPoE Online', href: '/admin/sessions/pppoe' },
+    ],
   },
 
   // Infrastruktur
@@ -1001,11 +1150,11 @@ export const GUIDES: PageGuide[] = [
     title: 'Network Trace',
     section: S.infra,
     summary: 'Melacak jalur dari satu perangkat ke perangkat lain, secara logis atau per core fiber.',
-    steps: ['Pilih node awal dan tujuan, lalu Lacak Jalur.', 'Untuk jalur fisik, isi ID core atau perangkat.'],
+    steps: ['Tab Logical Path: pilih node awal dan tujuan, lalu klik tombol lacak.', 'Tab Physical Fiber: pilih perangkat, atau isi Core ID, lalu klik Trace.'],
   },
   {
     path: '/admin/network/health',
-    title: 'Dampak & Kualitas Data Jaringan',
+    title: 'Dampak & Kualitas Data',
     section: S.infra,
     summary: 'Lihat pelanggan yang ikut terputus bila satu titik jaringan bermasalah, dan periksa data infrastruktur yang janggal.',
     steps: [
@@ -1018,6 +1167,40 @@ export const GUIDES: PageGuide[] = [
       'Butuh hak akses network.view.',
     ],
     related: [{ label: 'Network Trace', href: '/admin/network/trace' }],
+  },
+  {
+    path: '/admin/network/incidents',
+    title: 'Gangguan Jaringan',
+    section: S.infra,
+    summary: 'Gangguan yang dibuat otomatis saat beberapa ONU di bawah satu titik (OLT, OTB, JC, ODC, atau ODP) mati bersamaan, supaya satu kabel putus ditangani sebagai satu kejadian.',
+    steps: [
+      'Tab Aktif berisi gangguan yang belum selesai. Pilih satu untuk melihat pelanggan terdampak dan riwayatnya.',
+      'Pilih teknisi di Tugaskan ke teknisi. Tambahkan catatan bila perlu.',
+      'Ubah status sesuai kondisi: Terima, Menuju lokasi, Di lokasi, lalu Selesaikan.',
+      'Tab Selesai menyimpan gangguan yang sudah ditangani atau pulih sendiri.',
+    ],
+    notes: [
+      'Gangguan dibuat bila minimal 3 ONU mati, atau semua ONU di titik itu mati (minimal 2). Pemeriksaan berjalan tiap 2 menit lewat job Gangguan Jaringan.',
+      'Belum diterima dalam 10 menit: admin diberi tahu. Belum selesai dalam 3 jam: sistem mengirim pengingat.',
+      'Agar terdeteksi, pelanggan harus sudah terhubung ke ONU (OLT Monitoring) dan ditempatkan di port ODP.',
+    ],
+    related: [{ label: 'Dampak & Kualitas Data', href: '/admin/network/health' }, { label: 'OLT Monitoring', href: '/admin/olt/monitoring' }],
+  },
+  {
+    path: '/admin/network/loss-budget',
+    title: 'Anggaran Redaman',
+    section: S.infra,
+    summary: 'Membandingkan sinyal (RX) yang seharusnya diterima pelanggan menurut jalur kabelnya dengan RX yang terukur di ONU.',
+    steps: [
+      'Cari nama atau username pelanggan yang sudah ditempatkan di ODP, lalu pilih.',
+      'Bandingkan RX perhitungan dengan RX terukur. Tabel di bawahnya merinci redaman tiap kabel, splitter, dan sambungan.',
+      'Lebih redam dari perhitungan: periksa konektor kotor, tekukan kabel, atau sambungan di jalur itu.',
+    ],
+    notes: [
+      'Selisih sampai 3 dB masih dianggap sesuai. TX OLT memakai nilai asumsi, dan baris bertanda perkiraan dihitung dari nilai umum.',
+      'Data jalur belum lengkap: lengkapi induk ODP dan ODC, koordinat, serta splitter.',
+    ],
+    related: [{ label: 'Penempatan Pelanggan ODP', href: '/admin/network/customers' }, { label: 'Infrastruktur Jaringan', href: '/admin/network/infrastruktur' }],
   },
   {
     path: '/admin/network/odcs',
@@ -1083,7 +1266,7 @@ export const GUIDES: PageGuide[] = [
   // Manajemen
   {
     path: '/admin/tickets',
-    title: 'Tiket',
+    title: 'Daftar Tiket',
     section: S.management,
     summary: 'Keluhan dan gangguan dari pelanggan, beserta prioritas, status, dan teknisi yang menangani.',
     steps: [
@@ -1124,10 +1307,14 @@ export const GUIDES: PageGuide[] = [
     summary: 'Akun staf kantor dan hak aksesnya: Super Admin, Keuangan, Customer Service, Marketing, dan Viewer.',
     steps: [
       'Klik Tambah User, isi username, password, dan pilih role.',
-      'Atur izin per user bila role bawaan kurang pas.',
+      'Klik Izin pada baris user untuk mengatur hak akses satu per satu bila role bawaan kurang pas.',
+      'Isi Nomor HP bila user akan login dengan kode OTP.',
       'Bagikan alamat login portal yang tampil di halaman ini.',
     ],
-    notes: ['Teknisi dibuat di Kelola Teknisi dan kolektor di Kelola Kolektor, bukan di sini.'],
+    notes: [
+      'Teknisi dibuat di Kelola Teknisi dan kolektor di Kelola Kolektor, bukan di sini.',
+      'Menu baru tidak muncul setelah update: klik Sinkronkan izin menu baru, lalu logout dan login lagi.',
+    ],
     related: [
       { label: 'Kelola Teknisi', href: '/admin/technicians' },
       { label: 'Kelola Kolektor', href: '/admin/collectors' },
@@ -1310,7 +1497,7 @@ export const GUIDES: PageGuide[] = [
       'Bagikan alamat login kolektor beserta username dan passwordnya.',
       'Pakai Edit untuk mengganti data, area, atau password, dan Hapus untuk menghapus akun.',
       'Pantau hasil tagihan di Setoran Kolektor.',
-      'Kolektor yang memasang aplikasi Android mendapat notifikasi push (lihat Aplikasi Android). Di portal web, notifikasi muncul di lonceng dan bisa diaktifkan lewat Aktifkan notifikasi.',
+      'Kolektor yang memasang aplikasi Android mendapat notifikasi push (lihat Download Aplikasi Android). Di portal web, notifikasi muncul di lonceng dan bisa diaktifkan lewat Aktifkan notifikasi.',
     ],
     notes: [
       'Kolektor yang sudah pernah menagih tidak bisa dihapus, agar riwayat setorannya tetap tercatat. Nonaktifkan saja.',
@@ -1319,15 +1506,46 @@ export const GUIDES: PageGuide[] = [
     related: [{ label: 'Setoran Kolektor', href: '/admin/collector-settlements' }],
   },
   {
+    path: '/admin/asisten-ai',
+    title: 'Asisten AI & Suara',
+    section: S.management,
+    summary: 'Bertanya tentang data dan cara pakai Salfanet Radius dengan mengetik atau berbicara. Hanya Super Admin.',
+    steps: [
+      'Aktifkan dan tes dulu di Integrasi AI.',
+      'Tulis pertanyaan, contoh "Berapa pelanggan aktif?" atau "Cara mengatur isolir", lalu kirim.',
+      'Bila suara diaktifkan, ketuk mikrofon untuk merekam, dan ikon pengeras suara untuk mendengar jawaban.',
+    ],
+    notes: ['Asisten hanya membaca data dan tidak mengubah apa pun. Cocokkan angka penting dengan halaman aslinya.', 'Mikrofon hanya jalan lewat HTTPS dan butuh izin di browser.'],
+    related: [{ label: 'Integrasi AI', href: '/admin/settings/ai' }],
+  },
+  {
+    path: '/admin/settings/ai',
+    title: 'Integrasi AI',
+    section: S.management,
+    summary: 'Penyedia AI yang dipakai Asisten AI & Suara. Hanya Super Admin.',
+    steps: [
+      'Pilih penyedia (OpenAI, OpenRouter, Claude, Gemini, atau lainnya). Alamat API dan nama model terisi otomatis; ubah bila perlu.',
+      'Isi API key dari akun penyedia itu, lalu centang Aktifkan asisten AI.',
+      'Suara opsional: centang Aktifkan suara. Kosongkan alamat dan key suara untuk memakai yang sama.',
+      'Klik Simpan & tes koneksi. Hasilnya harus Chat berhasil.',
+    ],
+    notes: [
+      'Pertanyaan dan data yang dibaca dikirim ke penyedia yang Anda pilih. Password, token, dan API key tidak ikut dikirim.',
+      'Pemakaian ditagih oleh penyedia AI ke akun Anda, bukan oleh Salfanet.',
+    ],
+    related: [{ label: 'Asisten AI & Suara', href: '/admin/asisten-ai' }],
+  },
+  {
     path: '/admin/settings/company',
-    title: 'Profil Perusahaan',
+    title: 'Perusahaan',
     section: S.management,
     summary: 'Identitas dan pengaturan dasar: nama, logo, kontak, Base URL, zona waktu, dan kapan tagihan bulanan dibuat.',
     steps: [
       'Unggah logo (maks 2 MB) dan isi nama, email, telepon, alamat.',
       'Base URL adalah alamat panel yang dipakai pelanggan, misalnya https://billing.domainanda.id. Dipakai di link bayar.',
-      'Pilih zona waktu. Layanan direstart otomatis agar berlaku; halaman menunggu sampai panel kembali lalu memuat ulang sendiri, jadi tidak perlu dibuka ulang.',
-      'Atur berapa hari sebelum jatuh tempo tagihan dibuat.',
+      'Pilih zona waktu, lalu klik Simpan & Restart Services. Layanan direstart otomatis agar berlaku; halaman menunggu sampai panel kembali lalu memuat ulang sendiri, jadi tidak perlu dibuka ulang.',
+      'Generate Invoice: berapa hari sebelum jatuh tempo tagihan prabayar dibuat (1 sampai 30 hari).',
+      'Prefix ID Pelanggan (opsional): awalan ID pelanggan baru, contoh SF-. Pelanggan lama tidak berubah.',
       'URL Speedtest (opsional): isi alamat server speedtest Anda sendiri, misalnya OpenSpeedTest yang dipasang di jaringan Anda. Halaman Speed Test pelanggan membuka alamat ini agar hasilnya mengukur kecepatan ke server terdekat. Kosongkan untuk memakai openspeedtest.com.',
     ],
   },
@@ -1351,19 +1569,23 @@ export const GUIDES: PageGuide[] = [
     section: S.management,
     summary: 'Kesehatan database, backup, dan restore.',
     steps: [
-      'Klik buat backup untuk menyimpan salinan database saat ini.',
-      'Unduh backup ke komputer atau aktifkan Telegram Backup agar tersimpan di luar server.',
-      'Restore menimpa seluruh data dengan isi backup.',
+      'Klik Backup Now untuk menyimpan salinan database saat ini. Hasilnya muncul di Backup History.',
+      'Unduh backup ke komputer, atau aktifkan Telegram Auto-Backup agar tersimpan di luar server.',
+      'Restore Database: pilih file backup, lalu ketik YES untuk melanjutkan. Seluruh data ditimpa isi backup.',
     ],
     notes: ['Restore tidak bisa dibatalkan. Buat backup terbaru sebelum restore.'],
-    related: [{ label: 'Telegram Backup', href: '/admin/settings/telegram' }],
+    related: [{ label: 'Telegram Auto-Backup', href: '/admin/settings/telegram' }],
   },
   {
     path: '/admin/settings/security',
     title: 'Keamanan (2FA)',
     section: S.management,
     summary: 'Verifikasi dua langkah untuk akun Anda dengan aplikasi authenticator.',
-    steps: ['Pindai QR code dengan Google Authenticator atau aplikasi sejenis.', 'Masukkan kode 6 digit untuk mengaktifkan.', 'Login berikutnya meminta kode dari aplikasi itu.'],
+    steps: [
+      'Klik Set Up 2FA, lalu pindai QR code dengan Google Authenticator, Authy, atau aplikasi sejenis.',
+      'Masukkan kode 6 digit dan klik Enable 2FA.',
+      'Login berikutnya meminta kode dari aplikasi itu. Untuk mematikannya, klik Disable 2FA dan isi password.',
+    ],
   },
   {
     path: '/admin/settings/cron',
@@ -1371,18 +1593,20 @@ export const GUIDES: PageGuide[] = [
     section: S.management,
     summary: 'Jadwal otomatis: buat tagihan, pengingat, isolir, sinkron sesi, polling OLT, backup Telegram, dan pembersihan log.',
     steps: [
-      'Pastikan job yang dipakai dalam keadaan aktif.',
-      'Edit Schedule untuk mengubah jam; pakai preset atau ekspresi cron.',
-      'Jalankan job secara manual untuk menguji, lalu cek riwayatnya.',
+      'Tab Status & Trigger menampilkan hasil terakhir dan jadwal berikutnya tiap job. Jalankan Sekarang menjalankannya saat itu juga.',
+      'Tab Jadwal Cron: klik Edit untuk mengubah jam, memakai preset atau ekspresi cron. Reset mengembalikan jadwal bawaan.',
+      'Setelah mengubah jadwal, klik Restart Cron Runner. Jadwal baru belum berlaku sebelum itu.',
+      'Tab Riwayat Eksekusi berisi 50 eksekusi terakhir beserta pesan galatnya.',
     ],
     notes: [
-      'Bila semua job berhenti, cek proses salfanet-cron di server.',
+      'Bila semua job berhenti, klik Restart Cron Runner. Bila tetap berhenti, cek proses salfanet-cron di server.',
+      'Jadwal Telegram Backup diatur di Telegram Auto-Backup, bukan di sini.',
       'Auto Stop bawaannya nonaktif. Rekonsiliasi Keuangan mengisi baris Riwayat Transaksi yang hilang untuk pembayaran kolektor lama.',
     ],
   },
   {
     path: '/admin/system',
-    title: 'Sistem & Pembaruan',
+    title: 'Update Sistem',
     section: S.management,
     summary: 'Versi aplikasi, commit, dan pembaruan dari GitHub.',
     steps: [
@@ -1404,20 +1628,32 @@ export const GUIDES: PageGuide[] = [
     title: 'Cloudflare Tunnel',
     section: S.management,
     summary: 'Membuka panel ke internet lewat Cloudflare tanpa IP publik dan tanpa membuka port di router.',
-    steps: ['Install cloudflared dari halaman ini.', 'Isi domain dan token tunnel dari dashboard Cloudflare.', 'Simpan; Base URL ikut diperbarui.'],
+    steps: [
+      'Di dashboard Cloudflare Zero Trust, buat tunnel jenis Cloudflared dan salin tokennya.',
+      'Di dashboard yang sama, tambah Public Hostname: subdomain Anda diarahkan ke http://localhost:8080.',
+      'Di halaman ini klik Install cloudflared bila statusnya Not Installed.',
+      'Isi domain (contoh billing.domainanda.id) dan Tunnel Token, biarkan Local Port 8080, lalu simpan. Base URL ikut diperbarui.',
+      'Klik Install Service, lalu Start Service. Uji dengan Test Akses.',
+    ],
+    notes: [
+      'Tunnel hanya untuk web (HTTP dan HTTPS). RADIUS dari router tetap butuh VPN atau jaringan langsung ke server.',
+      'Token tunnel sama dengan kunci akses. Jangan dibagikan.',
+    ],
   },
   {
     path: '/admin/download-apk',
-    title: 'Aplikasi Android',
+    title: 'Download Aplikasi Android',
     section: S.management,
-    summary: 'Rilis APK aplikasi native (admin, pelanggan, kolektor, dan agen), sumber pembaruan di aplikasi, Firebase untuk notifikasi, dan build APK WebView per portal.',
+    summary: 'Rilis APK aplikasi native (admin, pelanggan, teknisi, kolektor, dan agen), sumber pembaruan di aplikasi, Firebase untuk notifikasi, dan build aplikasi native sendiri di server ini.',
     steps: [
       'Pilih Sumber pembaruan di aplikasi. GitHub: aplikasi yang terpasang langsung ditawari build terbaru dari rilis apk-latest, sesuai arsitektur HP, tanpa unggah. Unggahan sendiri: aplikasi menawarkan APK yang Anda unggah di sini.',
       'Untuk Unggahan sendiri, unggah APK release aplikasi. Nomor build harus lebih tinggi dan kunci tanda tangannya sama.',
       'Isi catatan rilis, centang Wajib update bila versi lama tidak boleh dipakai lagi.',
-      'Notifikasi: unggah satu google-services.json dan kunci service account Firebase. Satu file cukup untuk aplikasi admin, pelanggan, kolektor, dan agen; tanpa Firebase aplikasi mengecek notifikasi berkala.',
+      'Build Aplikasi Native Sendiri membuat APK dengan alamat server, nama, dan logo Anda. Butuh RAM sekitar 3 sampai 4 GB dan 10 sampai 25 menit per aplikasi.',
+      'Notifikasi: unggah satu google-services.json dan kunci service account Firebase. Satu file cukup untuk kelima aplikasi; tanpa Firebase aplikasi mengecek notifikasi berkala.',
     ],
     notes: [
+      'APK hasil build sendiri tidak bisa menimpa APK dari GitHub karena kunci tanda tangannya berbeda; hapus aplikasi lama dulu. Cadangkan /var/data/salfanet/selfbuild/release.keystore beserta keystore.env.',
       'Pakai Unggahan sendiri bila APK Anda memakai logo, alamat server, atau kunci tanda tangan sendiri. Android menolak update bila kunci tanda tangannya berbeda dari yang terpasang.',
       'Aplikasi mengecek pembaruan saat dibuka. Pembaruan dikonfirmasi dulu oleh pengguna di layar Android.',
       'Semua aplikasi memakai nada notifikasi sendiri yang pendek (sekitar 0,7 detik), tidak mengikuti nada bawaan HP. Setelah memperbarui aplikasi, nada baru berlaku di channel notifikasi baru. Bila pengguna pernah mengubah suara notifikasi aplikasi di pengaturan Android, pilihan itu tidak terbawa ke channel baru dan bisa diatur ulang di sana.',
@@ -1430,8 +1666,17 @@ export const GUIDES: PageGuide[] = [
     path: '/admin/notifications/push',
     title: 'Push Notifikasi',
     section: S.notify,
-    summary: 'Mengirim pemberitahuan ke aplikasi pelanggan, teknisi, atau agen: pengumuman, gangguan, promo, dan lainnya.',
-    steps: ['Pilih target dan jenis pesan atau template.', 'Tulis judul dan isi, lalu kirim.'],
+    summary: 'Mengirim pemberitahuan ke browser dan aplikasi pelanggan, teknisi, agen, atau admin: pengumuman, tagihan, gangguan, promo, dan lainnya.',
+    steps: [
+      'Pilih penerima: Pelanggan, Teknisi, Agen, Admin, atau Semua. Untuk pelanggan bisa dipersempit ke yang aktif, expired, atau per area.',
+      'Pilih jenis notifikasi. Template Cepat mengisi judul dan pesan otomatis.',
+      'Tulis judul dan isi, periksa Preview, lalu klik Kirim Notifikasi.',
+      'Tab Riwayat Broadcast menampilkan jumlah terkirim dan gagal.',
+    ],
+    notes: [
+      'Hanya sampai ke penerima yang sudah mengizinkan notifikasi. Pelanggan Subscribe menunjukkan jumlahnya.',
+      'Push ke aplikasi Android butuh Firebase yang diatur di Download Aplikasi Android.',
+    ],
   },
   {
     path: '/admin/notifications',
@@ -1446,12 +1691,18 @@ export const GUIDES: PageGuide[] = [
     section: S.notify,
     summary: 'Provider pengirim WhatsApp, isi template pesan otomatis, jadwal pengingat tagihan, kirim pesan, dan riwayat.',
     steps: [
-      'Penyedia: tambah provider (Baileys, WAHA, GOWA, MPWA, Fonnte, Wablas, atau Kirimi.id). Untuk Baileys, pindai QR dari WhatsApp > Perangkat tertaut.',
+      'Penyedia: tambah satu penyedia. Tidak resmi: Baileys, WAHA, GOWA, MPWA, Fonnte, Wablas, Kirimi.id, GoKaChat. Resmi: WhatsApp Cloud API (Meta), 360dialog, Twilio, Qiscus, Mekari Qontak.',
+      'Baileys tidak perlu layanan luar: pindai QR dari WhatsApp > Perangkat tertaut. Penyedia lain butuh API key atau token dari dashboard mereka.',
       'Template: periksa isi pesan; variabel seperti nama dan nominal terisi otomatis.',
+      'Boleh memasang lebih dari satu penyedia. Bila yang pertama gagal, sistem mencoba penyedia berikutnya menurut Prioritas.',
       'Pengaturan Reminder: aktifkan, pilih jam kirim dan hari (H-7, H-3, H, H+1, dan seterusnya dari jatuh tempo).',
       'Kirim Pesan untuk uji kirim atau broadcast, lalu cek Riwayat.',
     ],
     notes: [
+      'Hari pengingat ditulis sebagai angka: -7 berarti 7 hari sebelum jatuh tempo, 0 hari jatuh tempo, 3 berarti 3 hari sesudahnya.',
+      'OTP login pelanggan juga diatur di Pengaturan Reminder. Nyalakan hanya bila WhatsApp sudah terkirim normal, karena tanpa itu pelanggan tidak bisa login.',
+      'Kirim massal: atur jumlah pesan per batch dan jedanya supaya nomor tidak diblokir WhatsApp.',
+      'QR Baileys tidak muncul: klik Restart Session, lalu buka QR Code lagi.',
       'Jadwal reminder yang sama dipakai untuk email dan notifikasi aplikasi pelanggan.',
       'Saat tagihan baru terbit (otomatis, manual, generate, atau perpanjangan oleh admin), aplikasi pelanggan juga menerima notifikasi push bila Firebase sudah diatur.',
     ],
@@ -1461,11 +1712,16 @@ export const GUIDES: PageGuide[] = [
     title: 'Email',
     section: S.notify,
     summary: 'Server SMTP untuk email ke pelanggan, dan isi template email (pendaftaran, invoice, pembayaran, voucher, gangguan).',
-    steps: ['Isi host, port, user, dan password SMTP, lalu kirim email uji.', 'Aktifkan jenis email yang ingin dikirim dan periksa template-nya.'],
+    steps: [
+      'Tab Pengaturan SMTP: isi host, port, user, dan password. Contoh Gmail: smtp.gmail.com, port 587, dan App Password 16 karakter, bukan password akun.',
+      'Aktifkan notifikasi email, simpan, lalu klik Test Email.',
+      'Tab Template Email: aktifkan jenis email yang ingin dikirim dan periksa isinya.',
+      'Tab Riwayat menampilkan email yang terkirim dan gagal.',
+    ],
   },
   {
     path: '/admin/settings/telegram',
-    title: 'Telegram Backup',
+    title: 'Telegram Auto-Backup',
     section: S.notify,
     summary: 'Backup database otomatis ke grup Telegram sesuai jadwal, ditambah laporan kesehatan database.',
     steps: [
@@ -1483,14 +1739,23 @@ export const GUIDES: PageGuide[] = [
   },
   {
     path: '/admin/settings/telegram-bot',
-    title: 'Bot Telegram',
+    title: 'Telegram Bot 2-Arah',
     section: S.notify,
     summary: 'Bot dua arah untuk tim: cek redaman ONU (/redaman) dan detail pelanggan (/cekpelanggan) langsung dari Telegram.',
-    steps: ['Isi Bot Token dan aktifkan bot.', 'Isi chat ID yang diizinkan agar bot tidak bisa dipakai orang lain.', 'Set webhook, lalu kirim /start ke bot untuk menguji.'],
+    steps: [
+      'Buat bot di @BotFather, tempel Bot Token, lalu nyalakan Aktifkan Bot.',
+      'Isi Allowed Chat IDs, dipisah koma. Bila dikosongkan, siapa pun yang menemukan bot bisa melihat data pelanggan.',
+      'Pilih perintah yang diaktifkan dan simpan.',
+      'Klik Aktifkan Webhook, lalu kirim /start ke bot untuk menguji.',
+    ],
+    notes: [
+      'Webhook Telegram butuh Base URL HTTPS yang bisa dibuka dari internet.',
+      'Perintah /redaman membaca data dari server ACS, jadi Pengaturan GenieACS harus sudah berhasil.',
+    ],
   },
   {
     path: '/admin/settings/isolation/templates',
-    title: 'Template Isolasi',
+    title: 'Template Notif Isolasi',
     section: S.notify,
     summary: 'Isi pesan WhatsApp, email, dan halaman yang dilihat pelanggan saat diisolir.',
     steps: ['Pilih template, ubah di editor, dan sisipkan variabel (nama, tunggakan, link bayar).', 'Cek tampilan di desktop, tablet, dan mobile sebelum menyimpan.'],
@@ -1518,6 +1783,12 @@ export interface GlossaryTerm {
 export const GLOSSARY: GlossaryTerm[] = [
   { term: 'RADIUS / FreeRADIUS', meaning: 'Server yang memeriksa username dan password pelanggan saat mereka menyambung ke internet. Bila berhenti, pelanggan tidak bisa login.' },
   { term: 'NAS / Router', meaning: 'Router MikroTik yang menerima koneksi pelanggan dan bertanya ke RADIUS apakah pelanggan boleh masuk. Setiap router harus didaftarkan di Router / NAS.' },
+  { term: 'IP Pool', meaning: 'Rentang alamat IP yang dibagikan ke pelanggan saat login, misalnya 10.10.20.2 sampai 10.10.20.254. Pada instalasi bawaan pool ini berada di MikroTik.' },
+  { term: 'PPP profile', meaning: 'Pengaturan di MikroTik yang menentukan IP pool, gateway, dan kecepatan pelanggan PPPoE. Namanya sama dengan grup RADIUS paket.' },
+  { term: 'IP Lokal PPP (local-address)', meaning: 'Alamat gateway pelanggan PPPoE, misalnya 10.10.20.1. Tidak boleh masuk ke dalam rentang IP pool.' },
+  { term: 'CIDR', meaning: 'Cara menulis satu jaringan IP. Contoh 192.168.200.0/24 berarti 192.168.200.0 sampai 192.168.200.255.' },
+  { term: 'RADIUS Secret', meaning: 'Kata sandi antara router dan server RADIUS. Harus sama di Router / NAS dan di MikroTik. RADIUS Script mengisinya otomatis.' },
+  { term: 'CoA (port 3799)', meaning: 'Perintah dari server ke router untuk memutus sesi atau mengganti kecepatan tanpa menunggu pelanggan login ulang.' },
   { term: 'PPPoE', meaning: 'Cara pelanggan internet rumah login: satu username dan password per pelanggan, dipasang di ONT atau router mereka.' },
   { term: 'Hotspot / Voucher', meaning: 'Internet berbasis kode yang dijual per paket waktu atau kuota, dipakai di WiFi publik. Pelanggan login dengan kode voucher.' },
   { term: 'Prabayar / Pascabayar', meaning: 'Prabayar: masa aktif bertambah sejak pelanggan membayar. Pascabayar: tagihan jatuh tempo di tanggal tetap tiap bulan.' },
@@ -1545,12 +1816,13 @@ export interface AppGuide {
 export const APPS: AppGuide[] = [
   { name: 'Aplikasi Pelanggan', forWho: 'Pelanggan', detail: 'Cek tagihan dan bayar, kontrol WiFi, tiket dengan foto, dan notifikasi.' },
   { name: 'Aplikasi Admin', forWho: 'Staf kantor', detail: 'Pantau pelanggan dan tagihan dari HP, termasuk cetak voucher lewat printer thermal Bluetooth.' },
+  { name: 'Aplikasi Teknisi', forWho: 'Teknisi lapangan', detail: 'Tiket, pendaftaran pelanggan baru (PSB), cek ONT, tugas cabut ONT, dan absensi.' },
   { name: 'Aplikasi Kolektor', forWho: 'Penagih lapangan', detail: 'Catat pembayaran pelanggan dan cetak kuitansi lewat printer thermal Bluetooth.' },
   { name: 'Aplikasi Agen', forWho: 'Agen voucher', detail: 'Isi saldo, buat dan cetak voucher, kirim voucher lewat WhatsApp, dan lihat tiket.' },
 ];
 
 export const APPS_NOTE =
-  'Aplikasi native dibuat untuk instalasi Anda sendiri, bukan diunduh dari toko aplikasi. Langkah build, sumber pembaruan di aplikasi, dan Firebase untuk notifikasi ada di halaman Aplikasi Android.';
+  'Aplikasi native dibuat untuk instalasi Anda sendiri, bukan diunduh dari toko aplikasi. Langkah build, sumber pembaruan di aplikasi, dan Firebase untuk notifikasi ada di halaman Download Aplikasi Android.';
 
 export interface Troubleshoot {
   problem: string;
@@ -1563,37 +1835,85 @@ export const TROUBLESHOOTING: Troubleshoot[] = [
   {
     problem: 'Pelanggan tidak bisa login PPPoE atau hotspot',
     check: [
-      'Buka Status FreeRADIUS: harus Berjalan.',
+      'Buka FreeRADIUS > Status & Uptime: harus Berjalan.',
       'Uji username itu di RadTest. Bila RadTest berhasil tetapi router menolak, buka Log Langsung.',
       'Pesan "unknown client" berarti IP router belum cocok dengan yang terdaftar di Router / NAS.',
       'Pastikan RADIUS Script sudah ditempel di terminal MikroTik.',
+      'PPPoE: cek /interface pppoe-server server print. Harus ada server aktif di port yang mengarah ke pelanggan.',
     ],
-    link: { label: 'Status FreeRADIUS', href: '/admin/freeradius/status' },
+    link: { label: 'Status & Uptime FreeRADIUS', href: '/admin/freeradius/status' },
+  },
+  {
+    problem: 'Pelanggan bisa login PPPoE tetapi tidak mendapat IP',
+    check: [
+      'Buka Paket Layanan dan klik ikon WiFi (Sync ke MikroTik) pada paketnya. Isi Nama Pool, IP Range Pool, dan IP Lokal PPP, lalu Sync.',
+      'Di MikroTik cek /ppp profile print. Harus ada profile bernama sama dengan grup paket, dengan remote-address berisi nama pool.',
+      'Cek /ip pool used print. Bila semua IP terpakai, tambah rentang pool di MikroTik.',
+      'Mengisi halaman IP Pool saja tidak cukup; pool harus ada di MikroTik.',
+    ],
+    link: { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+  },
+  {
+    problem: 'Pelanggan mendapat IP tetapi tidak bisa internetan',
+    check: [
+      'Pastikan ada NAT masquerade di MikroTik untuk rentang IP pelanggan ke arah internet.',
+      'Pastikan DNS terisi di PPP profile (dns-server) atau di ONT pelanggan.',
+      'Bila IP-nya dari pool-isolir (bawaan 192.168.200.x), pelanggan sedang diisolir. Cek tagihannya.',
+    ],
+    link: { label: 'PPPoE Online', href: '/admin/sessions/pppoe' },
+  },
+  {
+    problem: 'Kecepatan tidak berubah setelah ganti paket',
+    check: [
+      'Pastikan kolom RADIUS pada paket Tersinkron.',
+      'Putuskan sesi pelanggan di PPPoE Online agar login ulang dengan pengaturan baru.',
+      'Bila pemutusan sesi tidak bekerja, cek /radius incoming print di MikroTik: accept harus yes dan port 3799.',
+    ],
+    link: { label: 'Paket Layanan', href: '/admin/pppoe/profiles' },
+  },
+  {
+    problem: 'Test Koneksi ke MikroTik gagal',
+    check: [
+      'Aktifkan API: /ip service enable api. Port di panel harus sama dengan port di MikroTik (bawaan 8728).',
+      'Pastikan server bisa ping IP router. Bila lewat VPN, cek VPN Client tersambung.',
+      'Cek firewall input MikroTik dan kolom Available From pada layanan api: IP server harus diizinkan.',
+    ],
+    link: { label: 'Router / NAS', href: '/admin/network/routers' },
+  },
+  {
+    problem: 'Halaman IP Pool menampilkan Allocated 0',
+    check: ['Itu normal pada instalasi bawaan. IP dibagikan oleh MikroTik, bukan oleh RADIUS. Lihat IP pelanggan di PPPoE Online.'],
+    link: { label: 'IP Pool', href: '/admin/ippool' },
   },
   {
     problem: 'Link pembayaran di WhatsApp tidak bisa dibuka pelanggan',
-    check: ['Periksa Base URL di Profil Perusahaan. Alamat yang salah atau masih IP lama membuat link tidak terbuka.'],
-    link: { label: 'Profil Perusahaan', href: '/admin/settings/company' },
+    check: ['Periksa Base URL di Pengaturan > Perusahaan. Alamat yang salah atau masih IP lama membuat link tidak terbuka.'],
+    link: { label: 'Perusahaan', href: '/admin/settings/company' },
   },
   {
     problem: 'Tagihan atau pengingat tidak terkirim',
     check: [
       'Buka Cron Jobs dan pastikan job terkait aktif dan riwayatnya tidak berisi error.',
-      'Tagihan pascabayar otomatis dibuat tanggal 1; prabayar dibuat sesuai rentang hari di Profil Perusahaan.',
+      'Tagihan pascabayar otomatis dibuat tanggal 1; prabayar dibuat sesuai rentang hari di Pengaturan > Perusahaan.',
       'Untuk pesan WhatsApp, pastikan provider tersambung dan reminder diaktifkan di Pengaturan Reminder.',
     ],
     link: { label: 'Cron Jobs', href: '/admin/settings/cron' },
   },
   {
     problem: 'Semua jadwal otomatis berhenti',
-    check: ['Periksa proses salfanet-cron di server (PM2). Bila tidak berjalan, jalankan ulang lalu cek Cron Jobs.'],
+    check: [
+      'Buka Cron Jobs dan klik Restart Cron Runner.',
+      'Bila tetap berhenti, periksa proses salfanet-cron di server (PM2).',
+      'Bila hanya jadwal yang baru diubah yang tidak jalan, Restart Cron Runner juga memperbaikinya.',
+    ],
     link: { label: 'Cron Jobs', href: '/admin/settings/cron' },
   },
   {
     problem: 'Pelanggan yang menunggak tidak diarahkan ke halaman bayar',
     check: [
       'Pastikan auto isolir aktif di Pengaturan Isolasi.',
-      'Pastikan script di Setup MikroTik Isolir sudah ditempel ke router.',
+      'Pastikan script di Isolasi > Setup MikroTik sudah ditempel ke router, dan aturannya berada di atas aturan drop lain.',
+      'Pastikan IP Server di Pengaturan Isolasi bisa diping dari router. Lewat VPN, pakai IP VPN server.',
     ],
     link: { label: 'Pengaturan Isolasi', href: '/admin/settings/isolation' },
   },
@@ -1602,6 +1922,6 @@ export const TROUBLESHOOTING: Troubleshoot[] = [
     check: [
       'Rincian langsung dari OLT (layanan, VLAN, profil, CLI) baru tersedia untuk ZTE. Untuk Hioso yang tampil adalah data polling terakhir, dan jendela rincian menjelaskannya.',
     ],
-    link: { label: 'Monitoring OLT', href: '/admin/olt/monitoring' },
+    link: { label: 'OLT Monitoring', href: '/admin/olt/monitoring' },
   },
 ];

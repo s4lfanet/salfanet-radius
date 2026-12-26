@@ -897,7 +897,7 @@ export default function VpnServerPage() {
                 <div className="px-6 pb-6 border-t border-brand-500/10">
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
                     {[
-                      { step: 1, icon: <Terminal className='w-5 h-5' />, color: 'border-border bg-primary/10', title: 'Install di VPS', desc: 'Jalankan installer SALFANET di VPS: bash vps-install.sh. FreeRADIUS, Node.js, dan PM2 akan terinstall otomatis.', link: null, linkLabel: null },
+                      { step: 1, icon: <Terminal className='w-5 h-5' />, color: 'border-border bg-primary/10', title: 'Install di VPS', desc: 'Jalankan installer SALFANET di VPS: bash frontend/vps-install/vps-installer.sh. FreeRADIUS, Node.js, dan PM2 akan terinstall otomatis.', link: null, linkLabel: null },
                       { step: 2, icon: <Server className='w-5 h-5' />, color: 'border-brand-500/40 bg-brand-500/5', title: 'Tambah VPN Server', desc: 'Isi IP MikroTik CHR, username admin, dan subnet VPN (contoh: 10.20.30.0/24). Klik "Test Koneksi" lalu Simpan.', link: null, linkLabel: null },
                       { step: 3, icon: <Settings className='w-5 h-5' />, color: 'border-green-500/40 bg-green-500/5', title: 'Setup Protokol', desc: 'Klik tombol "Setup" pada kartu server untuk konfigurasi L2TP/SSTP/PPTP di MikroTik CHR secara otomatis. Untuk WireGuard (RouterOS 7+) klik tombol WireGuard.', link: null, linkLabel: null },
                       { step: 4, icon: <Plus className='w-5 h-5' />, color: 'border-amber-500/40 bg-amber-500/5', title: 'Tambah VPN Client', desc: 'Setelah server siap, pergi ke menu VPN Client untuk tambahkan setiap NAS sebagai client. Sistem generate script RouterOS otomatis.', link: '/admin/network/vpn-client', linkLabel: '→ Menu VPN Client' },
@@ -1357,7 +1357,7 @@ export default function VpnServerPage() {
                   <p className="text-sm text-amber-400 font-bold mb-1">WireGuard server belum di-install</p>
                   <p className="text-xs text-muted-foreground mb-3">{wgServerInfo.message}</p>
                   <p className="text-xs text-muted-foreground">Jalankan di VPS:</p>
-                  <pre className="text-xs font-mono bg-slate-900 text-green-700 dark:text-green-300 p-3 rounded-lg mt-1 overflow-x-auto">bash /var/www/salfanet-radius/vps-install/install-wg-server.sh</pre>
+                  <pre className="text-xs font-mono bg-slate-900 text-green-700 dark:text-green-300 p-3 rounded-lg mt-1 overflow-x-auto">bash /var/www/salfanet-radius/frontend/vps-install/install-wg-server.sh</pre>
                 </div>
               )}
 

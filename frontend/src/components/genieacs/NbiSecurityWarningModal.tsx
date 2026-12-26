@@ -7,7 +7,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 function CodeBlock({ children }: { children: string }) {
   return (
-    <pre className="mt-2 mb-3 overflow-x-auto rounded-lg bg-gray-900 p-3 text-xs text-gray-100 dark:bg-gray-950">
+    <pre className="mt-2 mb-3 overflow-x-auto rounded-lg bg-muted p-3 text-xs text-foreground">
       <code>{children}</code>
     </pre>
   );

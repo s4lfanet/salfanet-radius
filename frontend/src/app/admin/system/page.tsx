@@ -475,7 +475,7 @@ export default function SystemPage() {
             <p className="text-xs font-bold text-muted-foreground">Update</p>
             <CmdBlock>{isRust
               ? 'bash /opt/salfanet-rust/deploy/rust-update.sh apply'
-              : 'cd /var/www/salfanet-radius && bash vps-install/updater.sh --branch master --skip-backup 2>&1 | tee /tmp/update-manual.log'}</CmdBlock>
+              : 'cd /var/www/salfanet-radius && bash frontend/vps-install/updater.sh --branch master --skip-backup 2>&1 | tee /tmp/update-manual.log'}</CmdBlock>
           </div>
           {!isRust && (
             <div className="space-y-1">

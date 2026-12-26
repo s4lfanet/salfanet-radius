@@ -244,8 +244,8 @@ ${gatewayFirewallRule}
 ${authMode !== 'local' ? '# /ip firewall filter print where comment~"SALFANET-RADIUS"\n# /tool netwatch print' : ''}
 # ============================================
 # LANGKAH SELANJUTNYA: Setup Isolir
-# Klik tombol "Setup Isolir" pada router ini untuk mendapatkan
-# script firewall isolasi pelanggan.
+# Buka menu Isolasi > Setup MikroTik di panel, lalu salin dan paste
+# script-nya di router ini.
 # ============================================
 `.trim();
     };

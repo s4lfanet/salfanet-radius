@@ -59,7 +59,7 @@ if [ ! -f /etc/vpn/ssl-intercept.so ]; then
     bash "$APP_DIR/vps-install/install-vpn-client.sh" 2>&1
   else
     echo "ERROR: /etc/vpn/ssl-intercept.so tidak ada."
-    echo "Jalankan: bash /var/www/salfanet-radius/vps-install/install-vpn-client.sh"
+    echo "Jalankan: bash /var/www/salfanet-radius/frontend/vps-install/install-vpn-client.sh"
     exit 1
   fi
 fi

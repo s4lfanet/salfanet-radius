@@ -88,7 +88,8 @@ export default function IsolationDocsPage() {
           <section id="section-2">
             <SectionTitle number={2} title="Alur Kerja Lengkap" />
             <CodeBlock>{`1. CRON JOB (setiap jam)
-   └─► Cek pppoe_users WHERE status='active' AND expiredAt < CURDATE()
+   └─► Cek pelanggan aktif. Prabayar: masa aktif + masa tenggang lewat.
+       Pascabayar: tagihan lewat jatuh tempo + masa tenggang
    
 2. UNTUK SETIAP USER EXPIRED:
    ├─► Update status: active → isolated
@@ -119,7 +120,7 @@ export default function IsolationDocsPage() {
    ├─► Invoice status: PENDING → PAID
    ├─► Status user: isolated → active
    ├─► Radusergroup: Kembali ke group/profile normal
-   └─► User perlu reconnect PPPoE untuk akses penuh`}</CodeBlock>
+   └─► Sesi diputus agar pelanggan login ulang dengan akses penuh`}</CodeBlock>
           </section>
 
           {/* Section 3 */}
@@ -136,16 +137,16 @@ export default function IsolationDocsPage() {
                 </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {[
-                    ['Cron Job', 'cron-service.js', 'Trigger isolasi setiap jam'],
-                    ['Isolir Logic', 'src/lib/cron/pppoe-sync.ts', 'Logika isolasi PPPoE users'],
-                    ['Cron API', 'src/app/api/cron/route.ts', 'Endpoint handler cron job'],
-                    ['Settings API', 'src/app/api/settings/isolation/route.ts', 'GET/PUT isolation settings'],
-                    ['Check API', 'src/app/api/pppoe/users/check-isolation/route.ts', 'Cek status isolasi by username/IP (publik)'],
-                    ['Middleware', 'src/proxy.ts', 'Deteksi IP isolasi & redirect'],
-                    ['Isolation Settings', 'src/lib/isolation-settings.ts', 'Cache settings dari DB'],
-                    ['Isolated Page', 'src/app/isolated/page.tsx', 'Halaman customer-facing'],
-                    ['Admin Settings', 'src/app/admin/settings/isolation/page.tsx', 'Halaman konfigurasi admin'],
-                    ['MikroTik Scripts', 'src/app/admin/settings/isolation/mikrotik/page.tsx', 'Generator script MikroTik'],
+                    ['Cron Job', 'backend/cron-runner.ts', 'Trigger isolasi setiap jam'],
+                    ['Isolir Logic', 'backend/src/server/cron/auto-isolir.ts', 'Logika isolasi PPPoE users'],
+                    ['Cron API', 'backend/src/app/api/cron/route.ts', 'Endpoint handler cron job'],
+                    ['Settings API', 'backend/src/app/api/settings/isolation/route.ts', 'GET/PUT isolation settings'],
+                    ['Check API', 'backend/src/app/api/pppoe/users/check-isolation/route.ts', 'Cek status isolasi by username/IP (publik)'],
+                    ['Middleware', 'backend/src/proxy.ts', 'Deteksi IP isolasi & redirect'],
+                    ['Isolation Settings', 'backend/src/server/services/isolation.service.ts', 'Cache settings dari DB'],
+                    ['Isolated Page', 'frontend/src/app/isolated/page.tsx', 'Halaman customer-facing'],
+                    ['Admin Settings', 'frontend/src/app/admin/settings/isolation/page.tsx', 'Halaman konfigurasi admin'],
+                    ['MikroTik Scripts', 'frontend/src/app/admin/settings/isolation/mikrotik/page.tsx', 'Generator script MikroTik'],
                   ].map(([comp, file, role]) => (
                     <tr key={comp} className="bg-card hover:bg-muted">
                       <td className="px-4 py-2 font-medium border border-border">{comp}</td>
@@ -177,10 +178,7 @@ export default function IsolationDocsPage() {
 // 9. Update radacct: set acctstoptime=NOW()
 // 10. Kirim notifikasi WhatsApp/Email`}</CodeBlock>
             <h3 className="font-semibold text-lg mt-4 mb-2">Manual Trigger</h3>
-            <CodeBlock>{`# Via API
-curl -X POST http://localhost:3000/api/cron \\
-  -H "Content-Type: application/json" \\
-  -d '{"type": "pppoe_auto_isolir"}'`}</CodeBlock>
+            <CodeBlock>{`Buka Pengaturan > Cron Jobs, cari Auto Isolir PPPoE, lalu klik Jalankan Sekarang.`}</CodeBlock>
             <h3 className="font-semibold text-lg mt-4 mb-2">Cek Log Cron</h3>
             <CodeBlock>{`pm2 logs salfanet-cron --lines 50
 
@@ -195,7 +193,7 @@ curl -X POST http://localhost:3000/api/cron \\
           <section id="section-5">
             <SectionTitle number={5} title="Konfigurasi MikroTik" />
             <InfoBox type="warning">
-              Script lengkap bisa di-generate otomatis dari <strong>Admin Panel → Settings → Isolation → MikroTik Setup</strong>
+              Script lengkap bisa di-generate otomatis dari <strong>Isolasi → Setup MikroTik</strong>
             </InfoBox>
 
             <h3 className="font-semibold text-lg mt-4 mb-2">Script 1: IP Pool</h3>
@@ -206,7 +204,7 @@ add name=pool-isolir ranges=192.168.200.2-192.168.200.254 \\
             <h3 className="font-semibold text-lg mt-4 mb-2">Script 2: PPP Profile</h3>
             <CodeBlock>{`/ppp profile
 add name=isolir \\
-    local-address=pool-isolir \\
+    local-address=192.168.200.1 \\
     remote-address=pool-isolir \\
     rate-limit=64k/64k \\
     comment="Profile untuk user yang diisolir"`}</CodeBlock>
@@ -288,11 +286,10 @@ add chain=dstnat src-address=192.168.200.0/24 \\
                 </tbody>
               </table>
             </div>
-            <h3 className="font-semibold text-lg mt-4 mb-2">Setup radgroupreply untuk Group 'isolir'</h3>
-            <CodeBlock>{`INSERT INTO radgroupreply (groupname, attribute, op, value) VALUES
-('isolir', 'Framed-Pool', ':=', 'pool-isolir'),
-('isolir', 'Mikrotik-Rate-Limit', ':=', '64k/64k'),
-('isolir', 'Session-Timeout', ':=', '3600');`}</CodeBlock>
+            <h3 className="font-semibold text-lg mt-4 mb-2">Grup isolir di RADIUS</h3>
+            <Prose><p>Dibuat otomatis saat Anda klik <strong>Simpan Pengaturan</strong> di Pengaturan Isolasi. Tidak perlu menjalankan SQL. Untuk memeriksanya:</p></Prose>
+            <CodeBlock>{`SELECT attribute, value FROM radgroupreply WHERE groupname = 'isolir';
+-- Harus ada: Framed-Pool, Mikrotik-Rate-Limit, Mikrotik-Group, Mikrotik-Address-List`}</CodeBlock>
           </section>
 
           {/* Section 7 */}
@@ -361,7 +358,7 @@ https://domain-anda.com/isolated?username=john123`}</CodeBlock>
           {/* Section 9 */}
           <section id="section-9">
             <SectionTitle number={9} title="Pengaturan Isolasi di Admin Panel" />
-            <Prose><p>Lokasi: <strong>Admin Panel → Settings → Isolation</strong></p></Prose>
+            <Prose><p>Lokasi: <strong>Isolasi → Pengaturan Isolasi</strong></p></Prose>
             <div className="overflow-x-auto mt-3">
               <table className="ao-table w-full text-sm border-collapse border border-border rounded-lg overflow-hidden">
                 <thead className="bg-muted">
@@ -403,10 +400,7 @@ https://domain-anda.com/isolated?username=john123`}</CodeBlock>
               <CodeBlock>{`# 1. Cek apakah cron berjalan
 pm2 logs salfanet-cron --lines 100 | grep "Auto Isolir"
 
-# 2. Trigger manual
-curl -X POST http://localhost:3000/api/cron \\
-  -H "Content-Type: application/json" \\
-  -d '{"type": "pppoe_auto_isolir"}'
+# 2. Jalankan manual: Pengaturan > Cron Jobs > Auto Isolir PPPoE > Jalankan Sekarang
 
 # 3. Cek database
 SELECT username, status, expiredAt 
@@ -433,7 +427,7 @@ SELECT * FROM radusergroup WHERE username = 'USERNAME';
 /ip pool used print where pool=pool-isolir
 
 # Cek middleware log
-pm2 logs salfanet-radius --lines 20 | grep PROXY`}</CodeBlock>
+pm2 logs salfanet-backend --lines 20 | grep PROXY`}</CodeBlock>
             </TroubleshootBlock>
 
             <TroubleshootBlock title="Info User Tidak Muncul di Halaman /isolated">
@@ -450,7 +444,7 @@ SELECT status FROM pppoe_users WHERE username = 'USERNAME';
 SELECT groupname FROM radusergroup WHERE username = 'USERNAME';
 SELECT attribute, value FROM radreply WHERE username = 'USERNAME';
 
-# User HARUS disconnect dan reconnect PPPoE setelah pembayaran!`}</CodeBlock>
+# Bila masih memakai IP isolir, putuskan sesinya di Monitoring > PPPoE Online`}</CodeBlock>
             </TroubleshootBlock>
           </section>
 
@@ -528,7 +522,7 @@ function Code({ children }: { children: React.ReactNode }) {
 
 function CodeBlock({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-xs font-mono leading-relaxed mt-2 mb-4 whitespace-pre-wrap">
+    <pre className="bg-muted text-foreground rounded-lg p-4 overflow-x-auto text-xs font-mono leading-relaxed mt-2 mb-4 whitespace-pre-wrap">
       {children}
     </pre>
   );
