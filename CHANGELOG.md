@@ -26,6 +26,17 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (3)
+
+- Pusat Panduan diperiksa ulang terhadap isi tiap halaman. Nama panduan dan grupnya kini sama dengan menu di sidebar.
+- Panduan IP Pool ditulis ulang: pada instalasi bawaan, IP pelanggan PPPoE dibagikan oleh pool di MikroTik yang dibuat lewat Paket Layanan > Sync ke MikroTik. Halaman IP Pool tidak wajib diisi, dan Allocated 0 itu normal. Isian dijelaskan dengan contoh.
+- Panduan Paket Layanan, Paket Hotspot, Router / NAS, VPN Server, VPN Client, Pengaturan Isolasi, Setup MikroTik, dan Pengaturan GenieACS dilengkapi contoh isian. Urutan setup awal ditambah dua langkah: membuat PPPoE server dan menentukan IP pelanggan.
+- Panduan baru: Gangguan Jaringan, Anggaran Redaman, Asisten AI & Suara, dan Integrasi AI. Daftar penyedia WhatsApp dan aplikasi teknisi dilengkapi.
+- Masalah umum baru: login tanpa IP, dapat IP tanpa internet, kecepatan tidak berubah, dan Test Koneksi gagal.
+- Perintah pasang WireGuard dan perintah update lewat SSH yang ditampilkan panel kini memakai lokasi file yang benar. Catatan di akhir script VPN dan RADIUS tidak lagi menunjuk tombol Setup Isolir yang tidak ada di web.
+
+---
+
 ## 26 Des 2026 (2)
 
 - Halaman E-Voucher: tombol "Pilih" pada kartu paket menjadi "Beli" dan sedikit lebih besar.

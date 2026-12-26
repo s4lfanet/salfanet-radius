@@ -792,7 +792,7 @@ ${vpnCmd}
 # 1. Pergi ke menu Routers/NAS
 # 2. Pilih router ini → klik tombol Setup RADIUS (ikon sinyal)
 # 3. Copy dan paste script RADIUS ke terminal MikroTik
-# 4. Setelah RADIUS selesai → klik tombol Setup Isolir (ikon gembok)
+# 4. Setelah RADIUS selesai → buka menu Isolasi > Setup MikroTik, salin dan paste script-nya
 # ============================================================`.trim()
     }
 
@@ -857,7 +857,7 @@ ${vpnCmd}
 # 1. Pergi ke menu Routers/NAS
 # 2. Pilih router ini → klik tombol Setup RADIUS (ikon sinyal)
 # 3. Copy dan paste script RADIUS ke terminal MikroTik
-# 4. Setelah RADIUS selesai → klik tombol Setup Isolir (ikon gembok)
+# 4. Setelah RADIUS selesai → buka menu Isolasi > Setup MikroTik, salin dan paste script-nya
 # ============================================================`.trim()
     } else {
       return scriptBase(
