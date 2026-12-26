@@ -25,7 +25,7 @@ type SectionId =
 const SECTIONS: { id: SectionId; label: string; icon: typeof BookOpen }[] = [
   { id: 'overview', label: 'Overview', icon: BookOpen },
   { id: 'setup', label: 'Setup GenieACS', icon: Server },
-  { id: 'native-acs', label: 'Native ACS (Salfanet NMS)', icon: Server },
+  { id: 'native-acs', label: 'Native ACS', icon: Server },
   { id: 'ont-config', label: 'ONT Configuration', icon: Cpu },
   { id: 'devices', label: 'Device Management', icon: Cpu },
   { id: 'wifi', label: 'WiFi Configuration', icon: Wifi },
@@ -43,8 +43,8 @@ const SECTIONS: { id: SectionId; label: string; icon: typeof BookOpen }[] = [
 
 function CodeBlock({ children, lang }: { children: string; lang?: string }) {
   return (
-    <pre className="mt-2 mb-4 overflow-x-auto rounded-lg bg-gray-900 p-4 text-sm text-gray-100 dark:bg-gray-950">
-      {lang && <span className="mb-1 block text-xs text-gray-500">{lang}</span>}
+    <pre className="mt-2 mb-4 overflow-x-auto rounded-lg bg-muted p-4 text-sm text-foreground">
+      {lang && <span className="mb-1 block text-xs text-muted-foreground">{lang}</span>}
       <code>{children}</code>
     </pre>
   );
@@ -91,7 +91,11 @@ function Section({ id }: { id: SectionId }) {
             GenieACS adalah server TR-069 (CWMP) untuk manajemen perangkat CPE/ONT secara remote. Integrasi ini
             memungkinkan monitoring dan konfigurasi perangkat pelanggan langsung dari Salfanet Radius.
           </p>
-          <h4 className="font-semibold text-foreground">Menu yang Tersedia</h4>
+          <p>
+            Di sidebar hanya ada <strong>Perangkat</strong> dan <strong>Settings</strong>. Halaman lain di tabel ini untuk pengaturan lanjutan
+            GenieACS dan dibuka dengan mengetik alamatnya, atau lewat Pusat Panduan.
+          </p>
+          <h4 className="font-semibold text-foreground">Halaman yang Tersedia</h4>
           <div className="overflow-x-auto">
             <table className="ao-table w-full text-left text-xs">
               <thead className="border-b text-gray-500">
@@ -121,31 +125,33 @@ function Section({ id }: { id: SectionId }) {
       return (
         <div className="space-y-3 text-sm text-muted-foreground">
           <p>
-            Selain GenieACS asli, Salfanet Radius bisa memakai <b>Native ACS</b> bawaan Salfanet NMS (ACS berbasis Rust, TR-069/CWMP)
-            sebagai server ACS. Pilih salah satu di <b>Pengaturan → Penyedia ACS</b>. Halaman perangkat, WiFi pelanggan, portal teknisi,
-            reboot, dan cek status ONT tetap sama — hanya server di belakangnya yang berbeda.
+            Selain GenieACS asli, Salfanet Radius bisa memakai <b>Native ACS</b> (ACS berbasis Rust, TR-069/CWMP) sebagai server ACS.
+            Ada dua bentuk: <b>Native ACS mandiri</b> di server sendiri, dan Native ACS <b>di dalam Salfanet NMS</b>. Pilih di{' '}
+            <b>GenieACS → Settings → Penyedia ACS</b>. Halaman perangkat, WiFi pelanggan, portal teknisi, reboot, dan cek status ONT tetap sama.
           </p>
 
           <h4 className="font-semibold text-foreground">Syarat</h4>
           <ul className="list-disc space-y-1 pl-5">
-            <li>Salfanet NMS versi terbaru dengan Native ACS aktif (NMS → ACS Native → Pengaturan) dan modem diarahkan ke URL ACS NMS (port CWMP 7547).</li>
-            <li>Server Radius bisa menjangkau alamat NMS (HTTP/HTTPS) — cek firewall antar server.</li>
+            <li>Modem sudah diarahkan ke alamat ACS (port CWMP 7547) dan tampil di web Native ACS atau NMS.</li>
+            <li>Server Radius bisa menjangkau alamat ACS lewat HTTP atau HTTPS. Cek firewall antar server.</li>
           </ul>
 
-          <h4 className="font-semibold text-foreground">Langkah di Salfanet NMS</h4>
+          <h4 className="font-semibold text-foreground">Native ACS mandiri</h4>
           <ol className="list-decimal space-y-1 pl-5">
-            <li>Buka <b>Kustomisasi</b> → buat token API baru, mis. nama <code>radius</code>.</li>
-            <li>Isi kemampuan <code>acs:read,acs:write</code>. Tambahkan <code>acs:reset</code> hanya bila Radius perlu factory reset (tanda <code>*</code> tidak mencakup izin ini).</li>
-            <li>Salin token (<code>snms_...</code>) — hanya tampil sekali.</li>
-            <li>Pemilik token wajib punya izin NMS: lihat ONU, kelola GenieACS, dan konfigurasi ONU (untuk ubah parameter).</li>
+            <li>Di web Native ACS, buka <b>Pengaturan</b>, aktifkan <b>NBI</b>, dan atur kata sandi NBI.</li>
+            <li>Di Salfanet Radius, buka <b>GenieACS → Settings</b> dan pilih <b>Native ACS</b>.</li>
+            <li>URL: <code>https://alamat-acs/nbi</code>. Bila hanya domain yang diisi, <code>/nbi</code> ditambahkan otomatis.</li>
+            <li>Username bebas (mis. <code>radius</code>). Password: kata sandi NBI tadi.</li>
+            <li>Uji koneksi, lalu simpan. Perubahan langsung berlaku tanpa restart.</li>
           </ol>
 
-          <h4 className="font-semibold text-foreground">Langkah di Salfanet Radius</h4>
+          <h4 className="font-semibold text-foreground">Native ACS di dalam Salfanet NMS</h4>
           <ol className="list-decimal space-y-1 pl-5">
-            <li>Buka <b>GenieACS → Pengaturan</b>, pilih <b>Native ACS (Salfanet NMS)</b>.</li>
-            <li>URL: <code>http://IP-NMS:PORT/api/v1/acs/nbi</code> (atau <code>https://domain-nms/api/v1/acs/nbi</code>). Jangan tambah garis miring di akhir.</li>
-            <li>Username: bebas (mis. <code>radius</code>). Password: token NMS tadi.</li>
-            <li>Tekan <b>Tes Koneksi</b>; bila berhasil, <b>Simpan</b>. Perubahan langsung berlaku tanpa restart.</li>
+            <li>Di NMS buka <b>Kustomisasi</b> → buat token API baru, mis. nama <code>radius</code>.</li>
+            <li>Isi kemampuan <code>acs:read,acs:write</code>. Tambahkan <code>acs:reset</code> hanya bila Radius perlu factory reset (tanda <code>*</code> tidak mencakup izin ini).</li>
+            <li>Salin token (<code>snms_...</code>). Token hanya tampil sekali.</li>
+            <li>Pemilik token wajib punya izin NMS: lihat ONU, kelola GenieACS, dan konfigurasi ONU (untuk ubah parameter).</li>
+            <li>Di <b>GenieACS → Settings</b>, isi URL <code>http://IP-NMS:PORT/api/v1/acs/nbi</code> tanpa garis miring di akhir, username bebas, dan token tadi sebagai password.</li>
           </ol>
 
           <h4 className="font-semibold text-foreground">Yang berbeda dari GenieACS asli</h4>
@@ -154,10 +160,11 @@ function Section({ id }: { id: SectionId }) {
               <thead><tr className="border-b border-border"><th className="py-2 pr-4">Fitur</th><th className="py-2">Native ACS</th></tr></thead>
               <tbody className="divide-y divide-border">
                 <tr><td className="py-2 pr-4">Daftar & detail perangkat, status, sinyal, WiFi, WAN</td><td className="py-2">Didukung</td></tr>
-                <tr><td className="py-2 pr-4">Refresh, ubah parameter (maks 20 per tugas), reboot, tambah/hapus objek</td><td className="py-2">Didukung — parameter yang boleh diubah dibatasi daftar di NMS</td></tr>
-                <tr><td className="py-2 pr-4">Factory reset</td><td className="py-2">Hanya jika token punya <code>acs:reset</code></td></tr>
-                <tr><td className="py-2 pr-4">Tugas & fault</td><td className="py-2">Didukung (fault diambil dari tugas gagal)</td></tr>
-                <tr><td className="py-2 pr-4">Preset, Provision, Virtual Parameter, VP Script, Config</td><td className="py-2">Tidak dipakai — menu disembunyikan; atur lewat Provisioning/Preset di NMS</td></tr>
+                <tr><td className="py-2 pr-4">Refresh, ubah parameter, reboot</td><td className="py-2">Didukung. Parameter yang boleh diubah dibatasi oleh Native ACS</td></tr>
+                <tr><td className="py-2 pr-4">Tambah SSID, tambah WAN</td><td className="py-2">Tidak didukung dari panel ini. SSID: aktifkan slot WiFi yang sudah ada lewat Edit WiFi. WAN: tambah di web Native ACS</td></tr>
+                <tr><td className="py-2 pr-4">Factory reset</td><td className="py-2">Di NMS, hanya jika token punya <code>acs:reset</code></td></tr>
+                <tr><td className="py-2 pr-4">Tugas & fault</td><td className="py-2">Bisa dilihat. Mengulang tugas gagal dilakukan di web Native ACS</td></tr>
+                <tr><td className="py-2 pr-4">Preset, Provision, Virtual Parameter, VP Script, Config</td><td className="py-2">Tidak dipakai. Atur di Native ACS atau NMS</td></tr>
                 <tr><td className="py-2 pr-4">Upgrade firmware (download)</td><td className="py-2">Tidak didukung</td></tr>
                 <tr><td className="py-2 pr-4">Hapus perangkat</td><td className="py-2">Tidak didukung (otomatis hilang bila tidak lagi melapor)</td></tr>
               </tbody>
@@ -178,9 +185,9 @@ function Section({ id }: { id: SectionId }) {
 
           <h4 className="font-semibold text-foreground">Pemecahan masalah</h4>
           <ul className="list-disc space-y-1 pl-5">
-            <li><b>401</b>: token salah/kedaluwarsa, atau diisi di kolom username (token harus di kolom password).</li>
+            <li><b>401</b>: kata sandi NBI atau token salah, atau diisi di kolom username (harus di kolom password).</li>
             <li><b>403 / izin</b>: token kurang kemampuan, atau pemilik token tidak punya izin NMS yang dibutuhkan.</li>
-            <li><b>429</b>: melewati 100 permintaan/menit; pakai token terpisah.</li>
+            <li><b>429</b>: melewati batas permintaan per menit; pakai token terpisah.</li>
             <li><b>Daftar kosong</b>: modem belum melapor ke Native ACS (cek URL ACS di modem dan tab Perangkat di NMS).</li>
             <li><b>Perintah tertahan</b>: modem offline; tugas dijalankan saat modem melapor lagi.</li>
           </ul>
@@ -192,38 +199,58 @@ function Section({ id }: { id: SectionId }) {
         <div className="space-y-3 text-sm text-muted-foreground">
           <h4 className="font-semibold text-foreground">1. Install GenieACS</h4>
           <p>Install GenieACS di server terpisah atau VPS yang sama:</p>
-          <CodeBlock lang="bash">{`# Install MongoDB
-sudo apt install -y mongodb
+          <CodeBlock lang="bash">{`# Butuh Node.js dan MongoDB.
+# Pasang MongoDB sesuai panduan resminya untuk versi OS Anda:
+# https://www.mongodb.com/docs/manual/administration/install-on-linux/
 
-# Install GenieACS
-sudo npm install -g genieacs`}</CodeBlock>
+sudo npm install -g genieacs
+sudo useradd --system --no-create-home --user-group genieacs
+sudo mkdir -p /opt/genieacs/ext /var/log/genieacs
+sudo chown genieacs:genieacs /opt/genieacs/ext /var/log/genieacs`}</CodeBlock>
 
-          <h4 className="font-semibold text-foreground">2. Buat Config File</h4>
-          <p>Buat file <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">/opt/genieacs/config.json</code>:</p>
-          <CodeBlock lang="json">{`{
-  "MONGODB_CONNECTION_URL": "mongodb://127.0.0.1:27017/genieacs",
-  "CWMP_INTERFACE": "0.0.0.0",
-  "CWMP_PORT": 7547,
-  "NBI_INTERFACE": "0.0.0.0",
-  "NBI_PORT": 7557,
-  "FS_INTERFACE": "0.0.0.0",
-  "FS_PORT": 7567,
-  "UI_INTERFACE": "0.0.0.0",
-  "UI_PORT": 3000,
-  "LOG_LEVEL": "info"
-}`}</CodeBlock>
+          <h4 className="font-semibold text-foreground">2. Buat File Konfigurasi</h4>
+          <p>
+            GenieACS 1.2 membaca konfigurasi dari <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">/opt/genieacs/genieacs.env</code>. File{' '}
+            <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">config.json</code> dari versi lama tidak dipakai lagi.
+          </p>
+          <CodeBlock lang="bash">{`sudo tee /opt/genieacs/genieacs.env > /dev/null <<EOF
+GENIEACS_MONGODB_CONNECTION_URL=mongodb://127.0.0.1:27017/genieacs
+GENIEACS_CWMP_PORT=7547
+GENIEACS_NBI_PORT=7557
+GENIEACS_FS_PORT=7567
+GENIEACS_UI_PORT=3010
+GENIEACS_EXT_DIR=/opt/genieacs/ext
+GENIEACS_UI_JWT_SECRET=$(openssl rand -hex 32)
+EOF
+sudo chown genieacs:genieacs /opt/genieacs/genieacs.env
+sudo chmod 600 /opt/genieacs/genieacs.env`}</CodeBlock>
+          <InfoBox type="warning">
+            Port UI bawaan GenieACS adalah 3000, sama dengan port web Salfanet Radius. Bila keduanya di satu server, pakai port lain seperti contoh di atas (3010).
+          </InfoBox>
 
-          <h4 className="font-semibold text-foreground">3. Buat Systemd Services</h4>
-          <p>Buat 4 service files: <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">genieacs-cwmp</code>, <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">genieacs-nbi</code>, <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">genieacs-fs</code>, <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">genieacs-ui</code></p>
-          <CodeBlock lang="bash">{`sudo systemctl daemon-reload
-sudo systemctl enable genieacs-cwmp genieacs-nbi genieacs-fs genieacs-ui
-sudo systemctl start genieacs-cwmp genieacs-nbi genieacs-fs genieacs-ui
+          <h4 className="font-semibold text-foreground">3. Buat Service</h4>
+          <p>Perintah ini membuat dan menjalankan empat service: cwmp, nbi, fs, dan ui.</p>
+          <CodeBlock lang="bash">{`for s in cwmp nbi fs ui; do
+sudo tee /etc/systemd/system/genieacs-$s.service > /dev/null <<EOF
+[Unit]
+Description=GenieACS $s
+After=network.target
 
-# Check status
-sudo systemctl status genieacs-*`}</CodeBlock>
+[Service]
+User=genieacs
+EnvironmentFile=/opt/genieacs/genieacs.env
+ExecStart=$(command -v genieacs-$s)
+
+[Install]
+WantedBy=default.target
+EOF
+done
+sudo systemctl daemon-reload
+sudo systemctl enable --now genieacs-cwmp genieacs-nbi genieacs-fs genieacs-ui
+systemctl status "genieacs-*"`}</CodeBlock>
 
           <h4 className="font-semibold text-foreground">4. Konfigurasi di Salfanet Radius</h4>
-          <p>Buka <strong>Admin → Settings → GenieACS</strong> dan isi:</p>
+          <p>Buka <strong>GenieACS → Settings</strong>, pilih <strong>GenieACS asli</strong>, dan isi:</p>
           <ul className="ml-4 list-disc space-y-1">
             <li><strong>GenieACS URL</strong>: <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">http://IP_GENIEACS:7557</code> (port NBI)</li>
             <li><strong>Username/Password</strong>: Kosongkan jika tidak ada auth</li>
@@ -384,7 +411,7 @@ return {writable: false, value: [m, "xsd:string"]};`}</CodeBlock>
           <h4 className="font-semibold text-foreground">Field</h4>
           <ul className="ml-4 list-disc space-y-1">
             <li><strong>_id</strong> - Nama preset unik</li>
-            <li><strong>weight</strong> - Prioritas (lebih rendah = lebih tinggi)</li>
+            <li><strong>weight</strong> - Bobot. Bila dua preset mengatur parameter yang sama, bobot lebih tinggi yang dipakai</li>
             <li><strong>channel</strong> - Channel komunikasi</li>
             <li><strong>precondition</strong> - JavaScript expression (harus true)</li>
             <li><strong>configurations</strong> - Array parameter/provision config</li>
@@ -460,9 +487,9 @@ declare("InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID",
           <p>View dan edit konfigurasi runtime GenieACS via NBI API.</p>
           <h4 className="font-semibold text-foreground">Common Config Keys</h4>
           <ul className="ml-4 list-disc space-y-1">
-            <li><code className="rounded bg-gray-200 px-1 dark:bg-gray-700">cwmp.queue_threshold</code> - Max CWMP queue size</li>
-            <li><code className="rounded bg-gray-200 px-1 dark:bg-gray-700">cwmp.connection_request_timeout</code> - Timeout (ms)</li>
-            <li><code className="rounded bg-gray-200 px-1 dark:bg-gray-700">nbi.max_commit_interval</code> - Max NBI commit interval</li>
+            <li><code className="rounded bg-gray-200 px-1 dark:bg-gray-700">cwmp.deviceOnlineThreshold</code> - Lama menunggu perangkat menjawab, dalam milidetik</li>
+            <li><code className="rounded bg-gray-200 px-1 dark:bg-gray-700">cwmp.connectionRequestTimeout</code> - Batas waktu connection request, dalam milidetik</li>
+            <li><code className="rounded bg-gray-200 px-1 dark:bg-gray-700">cwmp.maxCommitIterations</code> - Batas pengulangan provision dalam satu sesi</li>
           </ul>
           <InfoBox type="warning">
             Mengubah config dapat mempengaruhi perilaku GenieACS. Hanya ubah jika memahami konsekuensinya.
@@ -547,7 +574,7 @@ journalctl -u genieacs-ui -f`}</CodeBlock>
           </InfoBox>
           <h4 className="font-semibold text-foreground">Best Practices</h4>
           <ul className="ml-4 list-disc space-y-1">
-            <li><strong>Bind ke localhost</strong> - Set <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">NBI_INTERFACE=127.0.0.1</code> jika GenieACS satu server dengan app ini</li>
+            <li><strong>Bind ke localhost</strong> - Set <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">GENIEACS_NBI_INTERFACE=127.0.0.1</code> jika GenieACS satu server dengan app ini</li>
             <li><strong>Firewall</strong> - Kalau GenieACS di server terpisah, izinkan port 7557 hanya dari IP server app ini</li>
             <li><strong>Nginx + Basic Auth + HTTPS</strong> - Kalau perlu akses dari luar, taruh reverse proxy dengan <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">auth_basic</code> di depan NBI, jangan expose port 7557 mentah</li>
             <li><strong>Regular Updates</strong> - Update GenieACS secara berkala</li>
