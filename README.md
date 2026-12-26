@@ -1129,6 +1129,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 27 Des 2026
+
+- Perbaikan: pengingat tagihan tidak lagi dikirim ulang tiap jam. WhatsApp dan email pengingat dicoba sekali per tagihan per hari jadwal; yang gagal dikirim manual.
+- WhatsApp: bila penyedia tidak memberi kepastian terkirim (terlalu lama menjawab), pesan tidak diulang dan tidak dialihkan ke cadangan agar pelanggan tidak menerima ganda. Gateway yang terputus tetap dialihkan seperti biasa.
+
 ### 26 Des 2026 (7)
 
 - Perbaikan: notifikasi router mati/hidup dan PPPoE putus/tersambung kini berjalan otomatis. Job "Monitor Router dan PPPoE" dan "Notifikasi PPPoE Putus" tampil di halaman Cron Jobs, tetapi belum terdaftar di penjadwal.
@@ -1152,10 +1157,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 ### 23 Des 2026 (1)
 
 - Perpanjangan otomatis dari saldo: tagihan tidak lagi ditandai lunas tanpa dipotong. Sebelumnya semua tagihan belum lunas ikut lunas walau saldo hanya dipotong seharga satu paket, termasuk tagihan top up dan ubah paket. Kini tiap tagihan bulanan, perpanjangan dan pemasangan dipotong sesuai nilainya; bila saldo tidak cukup untuk semuanya, tidak ada yang dipotong dan masa aktif tidak diperpanjang. Tagihan top up dan ubah paket tidak disentuh. Tagihan yang sudah terlanjur lunas tidak diubah.
-
-### 22 Des 2026 (2)
-
-- Keamanan: login pelanggan tidak lagi mencocokkan teks tanpa angka dengan pelanggan yang nomor HP-nya kosong. Sebelumnya, saat OTP login dimatikan, mengetik misalnya "abc" bisa membuka akun pelanggan tanpa nomor HP. Isian seperti "0" atau "-" di kolom nomor juga tidak lagi cocok. Login dengan nomor HP dan ID pelanggan tidak berubah.
 
 <!-- AUTO-CHANGELOG:END -->
 
