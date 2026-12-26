@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 26 Des 2026 (5)
+
+- Keamanan: ganti zona waktu server kini wajib login dengan izin pengaturan. Sebelumnya alamat ganti zona waktu bisa dipanggil tanpa login dengan menambahkan satu header, sehingga siapa pun bisa mengubah zona waktu server dan database. Simpan zona waktu di Pengaturan Perusahaan tetap bekerja seperti biasa, tanpa langkah manual.
+
+---
+
 ## 23 Des 2026 (1)
 
 - Perpanjangan otomatis dari saldo: tagihan tidak lagi ditandai lunas tanpa dipotong. Sebelumnya semua tagihan belum lunas ikut lunas walau saldo hanya dipotong seharga satu paket, termasuk tagihan top up dan ubah paket. Kini tiap tagihan bulanan, perpanjangan dan pemasangan dipotong sesuai nilainya; bila saldo tidak cukup untuk semuanya, tidak ada yang dipotong dan masa aktif tidak diperpanjang. Tagihan top up dan ubah paket tidak disentuh. Tagihan yang sudah terlanjur lunas tidak diubah.

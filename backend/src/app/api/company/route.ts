@@ -2,6 +2,7 @@
 import { requirePermission } from '@/server/middleware/api-auth';
 import { prisma } from '@/server/db/client';
 import { setCurrentTimezone } from '@/lib/timezone';
+import { applyTimezone, isValidTimezone } from '@/server/services/timezone.service';
 
 export async function GET() {
   try {
@@ -138,24 +139,16 @@ export async function POST(request: Request) {
       // Update in-process timezone cache immediately
       setCurrentTimezone(data.timezone);
       
+      // Applied in this process: the permission was checked above, and the timezone route accepts no unauthenticated call.
       try {
-        const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
-        const timezoneUpdateResponse = await fetch(`${baseUrl}/api/settings/timezone`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-internal-call': 'true', // Mark as internal call
-          },
-          body: JSON.stringify({ timezone: data.timezone }),
-        });
-        
-        const timezoneResult = await timezoneUpdateResponse.json();
-        
-        if (!timezoneUpdateResponse.ok) {
-          console.error('Failed to update timezone files:', timezoneResult);
+        if (!isValidTimezone(data.timezone)) {
+          console.error('Failed to update timezone files: invalid timezone');
+        } else {
+          const applied = await applyTimezone(data.timezone);
+          if (applied.status !== 200) console.error('Failed to update timezone files:', applied.body);
         }
       } catch (error) {
-        console.error('Error calling timezone update API:', error);
+        console.error('Error applying timezone:', error);
       }
     }
 
