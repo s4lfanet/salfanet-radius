@@ -1,6 +1,7 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { prisma } from '@/server/db/client';
+import { getTimezoneOffsetMs } from '@/lib/timezone';
 import { whatsappAdmins } from '@/server/services/notifications/event-notices.service';
 import { escapeTelegramHtml as esc, sendHealthTelegram } from '@/server/services/notifications/telegram.service';
 
@@ -75,22 +76,38 @@ export async function handlePppoeEvent(event: 'up' | 'down', username: string): 
   return 'recovered';
 }
 
+/**
+ * Username (huruf kecil) yang punya sesi terbuka yang dimulai setelah putus. FreeRADIUS menulis radacct dalam jam
+ * perusahaan, sedangkan baris mt-sync-* ditulis aplikasi dalam UTC; keduanya disamakan dulu.
+ */
+export async function reconnectedSince(states: { refId: string; downSince: Date }[]): Promise<Set<string>> {
+  if (states.length === 0) return new Set();
+  const offset = getTimezoneOffsetMs();
+  const downSince = new Map(states.map((s) => [s.refId.toLowerCase(), s.downSince.getTime()]));
+  const open = await prisma.radacct.findMany({
+    where: { username: { in: [...downSince.keys()] }, acctstoptime: null },
+    select: { username: true, acctstarttime: true, acctsessionid: true },
+  });
+  return new Set(open.filter((r) => {
+    const down = downSince.get(r.username.toLowerCase());
+    if (!r.acctstarttime || down === undefined) return false;
+    return r.acctstarttime.getTime() - (r.acctsessionid.startsWith('mt-sync-') ? 0 : offset) >= down - 5000;
+  }).map((r) => r.username.toLowerCase()));
+}
+
 /** Putus yang masa tunggunya habis dan belum tersambung lagi diberitahukan; tiap siklus satu gabungan. */
 export async function flushPppoeDown(): Promise<{ pending: number; notified: number; cancelled: number }> {
   const due = await prisma.deviceStatusState.findMany({
-    where: { kind: 'pppoe', notifiedAt: null, downSince: { lte: new Date(Date.now() - PPPOE_DOWN_GRACE_MS) } },
+    // failCount > 0: ditemukan monitor router, yang memastikannya sendiri di putaran berikutnya.
+    where: { kind: 'pppoe', notifiedAt: null, failCount: 0, downSince: { lte: new Date(Date.now() - PPPOE_DOWN_GRACE_MS) } },
     take: 500,
   });
   if (due.length === 0) return { pending: 0, notified: 0, cancelled: 0 };
 
-  const reconnected = new Set(
-    (await prisma.radacct.findMany({ where: { username: { in: due.map((d) => d.refId) }, acctstoptime: null }, select: { username: true, acctstarttime: true } }))
-      .filter((r) => r.acctstarttime && due.some((d) => d.refId === r.username && r.acctstarttime! >= new Date(d.downSince.getTime() - 5000)))
-      .map((r) => r.username),
-  );
+  const reconnected = await reconnectedSince(due);
   const active = new Set((await prisma.pppoeUser.findMany({ where: { username: { in: due.map((d) => d.refId) }, status: 'active' }, select: { username: true } })).map((u) => u.username));
 
-  const toNotify = due.filter((d) => !reconnected.has(d.refId) && active.has(d.refId));
+  const toNotify = due.filter((d) => !reconnected.has(d.refId.toLowerCase()) && active.has(d.refId));
   const dropIds = due.filter((d) => !toNotify.includes(d)).map((d) => d.id);
   if (dropIds.length > 0) await prisma.deviceStatusState.deleteMany({ where: { id: { in: dropIds } } });
   if (toNotify.length > 0) {

@@ -787,6 +787,7 @@ export const GUIDES: PageGuide[] = [
       'Error "unknown client" di log FreeRADIUS berarti IP yang dikirim router tidak sama dengan IP yang terdaftar di sini.',
       'Router yang ditambah langsung ke database tidak dikenali; hapus lalu tambah ulang dari halaman ini.',
       'Ikon lain di kartu: Re-sync semua pelanggan ke RADIUS (bila data tidak cocok), Pasang pemantau PPPoE (notifikasi putus dan tersambung), ubah, dan hapus.',
+      'Job Monitor Router dan PPPoE memeriksa router tiap 3 menit. Router mati atau hidup lagi, dan pelanggan putus atau tersambung lagi, dikabarkan ke Telegram dan WhatsApp admin. Dengan Pasang pemantau PPPoE, kabar putus datang lebih cepat (sekitar 2 menit). Matikan di Pengaturan > Cron Jobs bila tidak diperlukan.',
       'Latitude dan longitude opsional, agar router tampil di Peta Jaringan: ketik, klik Pilih di Peta, atau Auto GPS.',
     ],
     related: [
