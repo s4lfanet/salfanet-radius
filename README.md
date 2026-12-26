@@ -1129,6 +1129,16 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 26 Des 2026 (6)
+
+- WhatsApp: bukti bayar, perpanjangan otomatis, dan kode e-voucher yang gagal karena semua penyedia mati kini dicoba lagi otomatis sampai terkirim, paling lama 24 jam. Job baru "Kirim Ulang WhatsApp" ditambahkan sendiri saat update.
+- WhatsApp: admin mendapat notifikasi di web dan APK saat semua penyedia gagal, dan saat ada pesan yang tetap gagal setelah 24 jam.
+- WhatsApp: penyedia yang tidak menjawab dilewati setelah 30 detik. Dua penyedia dengan prioritas sama kini punya urutan tetap, dan penyedia baru otomatis menjadi cadangan.
+- Riwayat WhatsApp: tombol Kirim ulang untuk pesan gagal, dan keterangan bila pesan itu akhirnya terkirim lewat penyedia lain.
+- Tagihan: ikon WhatsApp kini juga ada di tagihan lunas, untuk mengirim bukti bayar.
+- E-Voucher: pesanan lunas menampilkan kode voucher (bisa disalin) dan status WhatsApp-nya. Kirim ulang yang gagal menampilkan penyebabnya.
+- Perbaikan: Kirim Notifikasi di Data Pelanggan tidak lagi menulis berhasil bila pesannya gagal, dan bukti bayar memakai tagihan lunas terakhir.
+
 ### 26 Des 2026 (5)
 
 - Keamanan: ganti zona waktu server kini wajib login dengan izin pengaturan. Sebelumnya alamat ganti zona waktu bisa dipanggil tanpa login dengan menambahkan satu header, sehingga siapa pun bisa mengubah zona waktu server dan database. Simpan zona waktu di Pengaturan Perusahaan tetap bekerja seperti biasa, tanpa langkah manual.
@@ -1146,13 +1156,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Integrasi ACS: server ACS kini bisa dipilih di Pengaturan GenieACS — GenieACS asli atau Native ACS bawaan Salfanet NMS (lewat API kompatibel NBI `/api/v1/acs/nbi`, kata sandi = token API NMS). Perangkat, WiFi pelanggan, portal teknisi, reboot, dan cek ONT bekerja sama di kedua mode. Menu Preset/Provision/Virtual Parameter disembunyikan di mode Native ACS. Kolom `provider` ditambahkan otomatis oleh updater (tanpa langkah manual).
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
-
-### 26 Des 2026 (4)
-
-- Ukuran huruf di semua halaman web diperkecil sedikit: teks kecil 11px, tabel 12px, teks biasa 13px, dan judul turun sekitar 2px. Kolom isian di HP Android ikut mengecil; iPhone tetap 16px agar halaman tidak membesar sendiri. Tombol Beli di e-voucher tidak berubah.
-- APK Admin 2.0.26: menu GenieACS kini hanya Perangkat dan Pengaturan, sama dengan web. Tugas, Fault, Preset, Provision, Virtual Parameter, dan Konfigurasi server tidak lagi tampil.
-- APK Admin: Pengaturan GenieACS punya pilihan Penyedia ACS (GenieACS asli atau Native ACS), sehingga Tes koneksi Native ACS memakai alamat yang benar.
-- Versi semua APK dinaikkan bersama ke 2.0.26.
 
 <!-- AUTO-CHANGELOG:END -->
 
