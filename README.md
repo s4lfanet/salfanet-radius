@@ -1143,6 +1143,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tes koneksi GenieACS kini mempertahankan sub-path URL, sehingga alamat NMS (`/api/v1/acs/nbi`) bisa dites.
 - Panduan baru: GenieACS → Native ACS (syarat, langkah di NMS dan Radius, perbedaan fitur, pemecahan masalah); `docs/GENIEACS_NATIVE_ACS.md`.
 
+### 26 Des 2026 (4)
+
+- Ukuran huruf di semua halaman web diperkecil sedikit: teks kecil 11px, tabel 12px, teks biasa 13px, dan judul turun sekitar 2px. Kolom isian di HP Android ikut mengecil; iPhone tetap 16px agar halaman tidak membesar sendiri. Tombol Beli di e-voucher tidak berubah.
+- APK Admin 2.0.26: menu GenieACS kini hanya Perangkat dan Pengaturan, sama dengan web. Tugas, Fault, Preset, Provision, Virtual Parameter, dan Konfigurasi server tidak lagi tampil.
+- APK Admin: Pengaturan GenieACS punya pilihan Penyedia ACS (GenieACS asli atau Native ACS), sehingga Tes koneksi Native ACS memakai alamat yang benar.
+- Versi semua APK dinaikkan bersama ke 2.0.26.
+
 ### 26 Des 2026 (3)
 
 - Pusat Panduan diperiksa ulang terhadap isi semua halaman menu. Nama panduan dan grupnya kini sama dengan menu di sidebar.
@@ -1154,10 +1161,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Kotak perintah di Panduan GenieACS, peringatan keamanan NBI, dan dokumentasi Isolasi kini terbaca di tema terang (sebelumnya tulisannya tidak terlihat). Contoh PPP profile isolir di dokumentasi Isolasi memakai IP gateway yang benar.
 - Masalah umum baru: login tanpa IP, dapat IP tanpa internet, kecepatan tidak berubah, dan Test Koneksi gagal.
 - Perintah pasang WireGuard dan perintah update lewat SSH yang ditampilkan panel kini memakai lokasi file yang benar. Catatan di akhir script VPN dan RADIUS tidak lagi menunjuk tombol Setup Isolir yang tidak ada di web.
-
-### 26 Des 2026 (2)
-
-- Halaman E-Voucher: tombol "Pilih" pada kartu paket menjadi "Beli" dan sedikit lebih besar.
 
 <!-- AUTO-CHANGELOG:END -->
 
