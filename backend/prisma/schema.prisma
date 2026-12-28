@@ -927,6 +927,7 @@ model whatsapp_reminder_settings {
   batchSize    Int      @default(10) // Number of messages per batch
   batchDelay   Int      @default(60) // Delay between batches in seconds
   randomize    Boolean  @default(true) // Randomize message order to avoid pattern detection
+  botEnabled   Boolean  @default(false) // Balas perintah tagihan/status di WhatsApp Native
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

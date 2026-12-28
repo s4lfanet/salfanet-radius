@@ -23,6 +23,7 @@ const pino = require('pino');
 const fs = require('fs');
 const path = require('path');
 const QRCode = require('qrcode');
+const { createBot } = require('./wa-bot');
 
 // libsignal (inside Baileys) prints whole session records with console.info,
 // including private and root keys, whenever a session is closed or replaced.
@@ -52,6 +53,9 @@ for (const level of ['log', 'info', 'warn', 'error', 'debug']) {
 
 const app = express();
 app.use(express.json());
+
+const bot = createBot();
+app.get('/bot-verify', (req, res) => res.json({ ok: req.headers['x-bot-token'] === bot.token }));
 
 const PORT = process.env.WA_SERVICE_PORT || 4000;
 // Sesi WhatsApp harus hidup di luar folder aplikasi: update (git clean / rsync --delete) menghapus
@@ -294,6 +298,10 @@ async function connectToWhatsApp() {
     });
 
     sock.ev.on('creds.update', saveCreds);
+    sock.ev.on('messages.upsert', (event) => {
+      if (sock !== thisSock || shuttingDown) return;
+      bot.handle(thisSock, event).catch((err) => console.error('[WA Bot]', err.message));
+    });
   } catch (err) {
     console.error('[WA Service] Connection error:', err);
     isConnecting = false;
