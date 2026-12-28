@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useSession, signOut, SessionProvider } from 'next-auth/react';
 import { useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
-import { LayoutDashboard, BookOpen, Users, Wrench, Wifi, Receipt, CreditCard, Wallet, Clock, MessageSquare, Settings, Menu, X, ChevronDown, ChevronRight, Shield, LogOut, Router, AlertTriangle, Timer, Server, Bell, UserCheck, Gift, Globe, BarChart3, FileText, Activity, Cable, GitBranch, Mail, MessageCircle, Send, Inbox, TrendingDown, Landmark, Heart, Search, PanelLeftClose, PanelLeftOpen, Bot } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, Wrench, Wifi, Receipt, CreditCard, Wallet, Clock, MessageSquare, Settings, Menu, X, ChevronDown, ChevronRight, Shield, LogOut, Router, AlertTriangle, Timer, Server, Bell, UserCheck, Gift, Globe, BarChart3, FileText, Activity, Cable, GitBranch, Mail, MessageCircle, Send, Inbox, TrendingDown, Landmark, Heart, Search, PanelLeftClose, PanelLeftOpen, Bot, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { apiAdmin, onUnauthorized } from '@/lib/api';
 import { useAppStore } from '@/lib/store';
@@ -332,6 +332,12 @@ const menuGroups: MenuGroup[] = [
         requiredPermission: 'users.view',
       },
       {
+        titleKey: 'nav.inventory',
+        icon: <Package className="w-4 h-4" />,
+        href: '/admin/inventory',
+        requiredPermission: 'inventory.view',
+      },
+      {
         titleKey: 'nav.kepegawaian',
         icon: <UserCheck className="w-4 h-4" />,
         requiredPermission: 'attendance.view',
@@ -462,6 +468,7 @@ const NAV_TONE: Record<string, string> = {
   'nav.manageTechnicians': 'ao-tone-amber',
   'nav.manageCollectors': 'ao-tone-emerald',
   'nav.kepegawaian': 'ao-tone-sky',
+  'nav.inventory': 'ao-tone-amber',
   'nav.settingsMenu': 'ao-tone-slate',
   'nav.notifications': 'ao-tone-red',
   'nav.pushNotifications': 'ao-tone-violet',

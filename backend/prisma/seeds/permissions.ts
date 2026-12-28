@@ -81,6 +81,10 @@ export const PERMISSIONS = [
   { key: 'settings.genieacs', name: 'GenieACS Settings', category: 'SETTINGS', description: 'Manage GenieACS settings' },
   { key: 'settings.cron', name: 'Cron Settings', category: 'SETTINGS', description: 'Manage cron jobs' },
 
+  // INVENTORY (stok barang)
+  { key: 'inventory.view', name: 'View Inventory', category: 'INVENTORY', description: 'View stock items and movements' },
+  { key: 'inventory.manage', name: 'Manage Inventory', category: 'INVENTORY', description: 'Manage stock items, movements, categories and suppliers' },
+
   // KEPEGAWAIAN (attendance, tracking, payroll)
   { key: 'attendance.view', name: 'View Attendance', category: 'KEPEGAWAIAN', description: 'View employees, shifts and attendance' },
   { key: 'attendance.manage', name: 'Manage Attendance', category: 'KEPEGAWAIAN', description: 'Manage employees, shifts, schedules and attendance corrections' },
@@ -116,6 +120,7 @@ export const ROLE_TEMPLATES: Record<AdminRole, string[]> = {
     'payroll.view',
     'payroll.manage',
     'payroll.approve',
+    'inventory.view',
   ],
 
   CUSTOMER_SERVICE: [
@@ -150,6 +155,8 @@ export const ROLE_TEMPLATES: Record<AdminRole, string[]> = {
     'sessions.view',
     'notifications.view',
     'settings.genieacs',
+    'inventory.view',
+    'inventory.manage',
   ],
 
   MARKETING: [
@@ -181,6 +188,7 @@ export const ROLE_TEMPLATES: Record<AdminRole, string[]> = {
     'reports.view',
     'sessions.view',
     'notifications.view',
+    'inventory.view',
   ],
 
   // Collectors don't use the main admin dashboard/permission system at all —
