@@ -250,7 +250,8 @@ class _NetworkMapScreenState extends State<NetworkMapScreen> {
         kind: _Kind.customer,
         name: _s(c['name']).isEmpty ? _s(c['username']) : _s(c['name']),
         pos: pos,
-        status: _s(c['status']),
+        // Akun aktif yang PPPoE-nya putus tampil offline (abu-abu).
+        status: _s(c['status']) == 'active' && c['isOnline'] == false ? 'offline' : _s(c['status']),
         username: _s(c['username']).isEmpty ? null : _s(c['username']),
         rows: [
           ('Username', _s(c['username'])),
@@ -398,6 +399,7 @@ class _NetworkMapScreenState extends State<NetworkMapScreen> {
   }
 
   Color _statusColor(BuildContext context, _Point p) {
+    if (p.kind == _Kind.customer && p.status == 'offline') return context.tone(Tone.neutral);
     switch (p.status.toLowerCase()) {
       case 'active':
       case 'online':

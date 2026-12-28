@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/azure.dart';
 import '../../core/ui/helpers.dart';
 import '../../core/widgets/state_views.dart';
+import 'customer_map_screen.dart';
 
 const _statusLabel = {
   'active': 'Aktif',
@@ -103,7 +104,25 @@ class _CustomersScreenState extends State<CustomersScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Pelanggan', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+              Row(
+                children: [
+                  Expanded(child: Text('Pelanggan', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800))),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CustomerMapScreen(query: {
+                          if (_status.isNotEmpty) 'status': _status,
+                          ..._extra.toQuery(),
+                          if (_search.text.trim().isNotEmpty) 'search': _search.text.trim(),
+                        }),
+                      ),
+                    ),
+                    icon: const Icon(Icons.map_outlined, size: 18),
+                    label: const Text('Peta'),
+                  ),
+                ],
+              ),
               const SizedBox(height: Gap.sm),
               TextField(
                 controller: _search,
