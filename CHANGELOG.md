@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 29 Des 2026
+
+- Peta Jaringan: warna pelanggan kini mengikuti koneksi saat ini. Hijau online, abu-abu offline (akun aktif tetapi PPPoE putus), merah isolir.
+
+---
+
 ## 28 Des 2026
 
 - Perbaikan WhatsApp bawaan (Baileys): sesi tidak lagi dihapus saat server WhatsApp mengirim error sementara. Sesi hanya dihapus bila perangkat benar-benar dikeluarkan.

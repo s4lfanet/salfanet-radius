@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
+import { resolveOnlineUsernames } from '@/server/services/radius/online-status.service';
 
 /**
  * GET /api/customers/with-location
@@ -34,6 +35,7 @@ export async function GET(request: NextRequest) {
         longitude: true,
         status: true,
         address: true,
+        router: { select: { id: true } },
         profile: {
           select: {
             name: true,
@@ -60,7 +62,15 @@ export async function GET(request: NextRequest) {
       orderBy: { createdAt: 'desc' },
     });
 
+    // Status koneksi saat ini (radacct + sesi aktif di router), sama dengan daftar pelanggan.
+    // Bila gagal dicek, nilainya null dan peta tetap memakai status akun.
+    const online = await resolveOnlineUsernames(customers.filter((c) => c.status !== 'stop')).catch((e) => {
+      console.error('[customers/with-location] cek online gagal:', e?.message || e);
+      return null;
+    });
+
     const data = customers.map((c) => ({
+      isOnline: online ? online.has(c.username) : null,
       id: c.id,
       username: c.username,
       name: c.name || c.username,
