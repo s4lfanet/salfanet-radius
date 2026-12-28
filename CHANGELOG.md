@@ -6,6 +6,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 28 Des 2026
+
+- Perbaikan WhatsApp bawaan (Baileys): sesi tidak lagi dihapus saat server WhatsApp mengirim error sementara. Sesi hanya dihapus bila perangkat benar-benar dikeluarkan.
+- Perbaikan: sesi hasil scan QR tidak lagi bisa terhapus saat koneksi lambat setelah update.
+- Koneksi yang macet setelah update atau restart kini dicoba lagi sendiri.
+- Folder sesi yang tidak bisa ditulis (dibuat oleh root) otomatis diganti, agar tidak minta scan ulang setiap restart.
+
+---
+
 ## 27 Des 2026
 
 - Perbaikan: pengingat tagihan tidak lagi dikirim ulang tiap jam. WhatsApp dan email pengingat dicoba sekali per tagihan per hari jadwal; yang gagal dikirim manual.

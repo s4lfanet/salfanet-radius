@@ -545,6 +545,8 @@ start_pm2_app() {
     # ── Start Baileys WhatsApp service ────────────────────────────────────
     print_info "Starting salfanet-wa (Baileys WhatsApp service)..."
     mkdir -p /var/data/salfanet/baileys_auth
+    # Layanan berjalan sebagai APP_USER; folder milik root membuat sesi tidak tersimpan.
+    chown -R ${APP_USER}:${APP_GROUP} /var/data/salfanet/baileys_auth
     if [ -f "${APP_DIR}/backend/wa-service.js" ]; then
         if sudo su - ${APP_USER} -c "cd ${APP_DIR} && pm2 describe salfanet-wa" &>/dev/null; then
             sudo su - ${APP_USER} -c "pm2 restart salfanet-wa --update-env" 2>/dev/null || true

@@ -500,6 +500,8 @@ if [ -n "$USE_BRANCH" ]; then
 
     # ── Baileys WhatsApp Service ───────────────────────────────────────────
     mkdir -p /var/data/salfanet/baileys_auth
+    # Folder milik root tidak bisa ditulis layanan yang berjalan sebagai user aplikasi.
+    chown -R "$(stat -c '%U:%G' "$APP_DIR")" /var/data/salfanet/baileys_auth 2>/dev/null || true
     CURRENT_WA_PROC=$(pm2 describe "$PM2_WA_NAME" 2>/dev/null | grep -i "status" | head -1 || true)
     if [ -z "$CURRENT_WA_PROC" ]; then
         print_info "Starting $PM2_WA_NAME (Baileys WhatsApp service)..."
