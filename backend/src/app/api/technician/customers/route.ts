@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { prisma } from '@/server/db/client';
 import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
+import { resolveOnlineUsernames } from '@/server/services/radius/online-status.service';
 import { parseInvoiceFilter, invoiceFilterWhere } from '@/server/services/customer-filters';
 
 async function verifyTechnician(req: NextRequest) {
@@ -85,12 +86,25 @@ export async function GET(req: NextRequest) {
   // ?map=1: every matching customer that has coordinates (not one page), so
   // the map can show them all and open any one's details.
   if (searchParams.get('map') === '1') {
-    const points = await prisma.pppoeUser.findMany({
-      where: { ...where, latitude: { not: null }, longitude: { not: null } },
-      select,
-      take: 5000,
+    const [found, odpRows, usedPorts] = await Promise.all([
+      prisma.pppoeUser.findMany({
+        where: { ...where, latitude: { not: null }, longitude: { not: null } },
+        select: { ...select, odpAssignment: { select: { odpId: true, portNumber: true } } },
+        take: 5000,
+      }),
+      prisma.networkODP.findMany({ select: { id: true, name: true, latitude: true, longitude: true, portCount: true } }),
+      prisma.odpCustomerAssignment.groupBy({ by: ['odpId'], _count: { _all: true } }),
+    ]);
+    // Bila gagal dicek nilainya null dan peta memakai status akun.
+    const online = await resolveOnlineUsernames(found.filter((c) => c.status !== 'stop')).catch((e) => {
+      console.error('[technician/customers] cek online gagal:', e?.message || e);
+      return null;
     });
-    return NextResponse.json({ points });
+    const used = new Map(usedPorts.map((u) => [u.odpId, u._count._all]));
+    return NextResponse.json({
+      points: found.map((c) => ({ ...c, isOnline: online ? online.has(c.username) : null })),
+      odps: odpRows.map((o) => ({ ...o, usedPorts: used.get(o.id) ?? 0 })),
+    });
   }
 
   const [users, total] = await Promise.all([
