@@ -459,7 +459,8 @@ export default function UnifiedNetworkMap({
             name: c.name as string,
             latitude: parseFloat(c.latitude as string),
             longitude: parseFloat(c.longitude as string),
-            status: c.status as string,
+            // Akun aktif yang PPPoE-nya putus ditampilkan offline (abu-abu).
+            status: c.status === 'active' && c.isOnline === false ? 'offline' : (c.status as string),
             address: c.address as string | null | undefined,
             pppoe_profiles: c.pppoe_profiles as Record<string, unknown> | undefined,
             speed: c.speed as string | undefined,

@@ -88,7 +88,7 @@ export default function UnifiedMapPage() {
         ...(customersData.data || []).map((c) => ({
           id: String(c.id), type: 'CUSTOMER' as const, code: String(c.username ?? ''), name: String(c.name ?? ''),
           latitude: parseFloat(String(c.latitude)), longitude: parseFloat(String(c.longitude)),
-          status: String(c.status),
+          status: c.status === 'active' && c.isOnline === false ? 'offline' : String(c.status),
           username: c.username ? String(c.username) : undefined,
           package: (c.package_name ?? c.pppoe_profiles) ? String(c.package_name ?? c.pppoe_profiles) : undefined,
           speed: c.speed ? String(c.speed) : undefined,
@@ -343,7 +343,7 @@ export default function UnifiedMapPage() {
             </button>
             <div className={cn(
               'overflow-hidden transition duration-200',
-              showLegend ? 'max-h-60' : 'max-h-0 lg:max-h-60',
+              showLegend ? 'max-h-96' : 'max-h-0 lg:max-h-96',
             )}>
               <div className="px-3 pb-2.5 space-y-1 border-t border-gray-200/60 dark:border-gray-700/60 pt-1.5">
                 {[
@@ -352,8 +352,9 @@ export default function UnifiedMapPage() {
                   ['◇', 'text-blue-500', 'OTB - Optical Terminal Box'],
                   ['■', 'text-cyan-500', 'ODC - Optical Distribution Cabinet'],
                   ['▲', 'text-green-500', 'ODP - Optical Distribution Point'],
-                  ['●', 'text-green-500', 'Active Customer'],
-                  ['●', 'text-red-500', 'Isolated Customer'],
+                  ['●', 'text-green-500', 'Pelanggan online'],
+                  ['●', 'text-gray-500', 'Pelanggan offline'],
+                  ['●', 'text-red-500', 'Pelanggan isolir'],
                 ].map(([icon, cls, label]) => (
                   <div key={label} className="flex items-center gap-1.5">
                     <span className={cls}>{icon}</span>
