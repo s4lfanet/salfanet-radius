@@ -1131,6 +1131,7 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### 29 Des 2026
 
+- Peta teknisi (web): marker ODP beserta port terpakai, garis ke pelanggan, tombol Posisi saya, dan warna online/offline.
 - Peta Jaringan: warna pelanggan kini mengikuti koneksi saat ini. Hijau online, abu-abu offline (akun aktif tetapi PPPoE putus), merah isolir.
 
 ### 28 Des 2026
