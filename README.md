@@ -1129,6 +1129,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 28 Des 2026
+
+- Perbaikan WhatsApp bawaan (Baileys): sesi tidak lagi dihapus saat server WhatsApp mengirim error sementara. Sesi hanya dihapus bila perangkat benar-benar dikeluarkan.
+- Perbaikan: sesi hasil scan QR tidak lagi bisa terhapus saat koneksi lambat setelah update.
+- Koneksi yang macet setelah update atau restart kini dicoba lagi sendiri.
+- Folder sesi yang tidak bisa ditulis (dibuat oleh root) otomatis diganti, agar tidak minta scan ulang setiap restart.
+
 ### 27 Des 2026
 
 - Perbaikan: pengingat tagihan tidak lagi dikirim ulang tiap jam. WhatsApp dan email pengingat dicoba sekali per tagihan per hari jadwal; yang gagal dikirim manual.
@@ -1153,10 +1160,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 ### 26 Des 2026 (5)
 
 - Keamanan: ganti zona waktu server kini wajib login dengan izin pengaturan. Sebelumnya alamat ganti zona waktu bisa dipanggil tanpa login dengan menambahkan satu header, sehingga siapa pun bisa mengubah zona waktu server dan database. Simpan zona waktu di Pengaturan Perusahaan tetap bekerja seperti biasa, tanpa langkah manual.
-
-### 23 Des 2026 (1)
-
-- Perpanjangan otomatis dari saldo: tagihan tidak lagi ditandai lunas tanpa dipotong. Sebelumnya semua tagihan belum lunas ikut lunas walau saldo hanya dipotong seharga satu paket, termasuk tagihan top up dan ubah paket. Kini tiap tagihan bulanan, perpanjangan dan pemasangan dipotong sesuai nilainya; bila saldo tidak cukup untuk semuanya, tidak ada yang dipotong dan masa aktif tidak diperpanjang. Tagihan top up dan ubah paket tidak disentuh. Tagihan yang sudah terlanjur lunas tidak diubah.
 
 <!-- AUTO-CHANGELOG:END -->
 
