@@ -1473,6 +1473,24 @@ export const GUIDES: PageGuide[] = [
     related: [{ label: 'Gaji', href: '/admin/kepegawaian/gaji' }],
   },
   {
+    path: '/admin/inventory',
+    title: 'Stok Barang',
+    section: S.management,
+    summary: 'Catat barang gudang: ONT, kabel, konektor, splitter, beserta barang masuk, keluar, dan sisa stok.',
+    steps: [
+      'Di tab Kategori & Supplier, isi kategori dan supplier bila diperlukan.',
+      'Klik Tambah barang, isi nama, kode, satuan, stok minimum, dan stok awal.',
+      'Catat barang datang dengan Masuk dan barang dipakai dengan Keluar. Isi keterangan, misalnya nama pelanggan.',
+      'Setelah hitung fisik, klik Sesuaikan dan isi jumlah yang benar.',
+    ],
+    notes: [
+      'Stok tidak bisa menjadi minus.',
+      'Label Menipis muncul saat stok di bawah stok minimum.',
+      'Menghapus barang tidak menghapus riwayatnya. Tab Riwayat menampilkan 200 transaksi terakhir.',
+      'Stok tidak otomatis tercatat di Keuangan.',
+    ],
+  },
+  {
     path: '/admin/kepegawaian/laporan',
     title: 'Laporan Absensi',
     section: S.management,
