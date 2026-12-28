@@ -58,17 +58,23 @@ const PORT = process.env.WA_SERVICE_PORT || 4000;
 // apa pun di dalam folder aplikasi yang tidak ada di repo, dan itu memaksa scan QR ulang.
 const PERSISTENT_AUTH_DIR = '/var/data/salfanet/baileys_auth';
 const LEGACY_AUTH_DIR = path.join(__dirname, '.baileys_auth');
-function pickAuthDir() {
-  if (process.env.WA_AUTH_DIR) return process.env.WA_AUTH_DIR;
+// Installer lama membuat folder sesi sebagai root, sehingga layanan yang berjalan sebagai user lain
+// tidak bisa menyimpan sesi dan minta scan ulang setiap restart. Folder dan isinya harus bisa ditulis.
+function isWritableDir(dir) {
   try {
-    fs.mkdirSync(PERSISTENT_AUTH_DIR, { recursive: true });
-    fs.accessSync(PERSISTENT_AUTH_DIR, fs.constants.W_OK);
-    return PERSISTENT_AUTH_DIR;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+    for (const name of fs.readdirSync(dir)) fs.accessSync(path.join(dir, name), fs.constants.R_OK | fs.constants.W_OK);
+    return true;
   } catch {
-    return LEGACY_AUTH_DIR;
+    return false;
   }
 }
-const AUTH_DIR = pickAuthDir();
+const WANTED_AUTH_DIR = process.env.WA_AUTH_DIR || PERSISTENT_AUTH_DIR;
+const AUTH_DIR = isWritableDir(WANTED_AUTH_DIR) ? WANTED_AUTH_DIR : LEGACY_AUTH_DIR;
+if (AUTH_DIR !== WANTED_AUTH_DIR) {
+  console.error(`[WA Service] Folder sesi ${WANTED_AUTH_DIR} tidak bisa ditulis, memakai ${AUTH_DIR}`);
+}
 
 // Pindahkan sesi lama di dalam folder aplikasi ke lokasi tetap (sekali, hanya jika tujuan belum punya sesi).
 function migrateLegacySession() {
@@ -97,6 +103,7 @@ let connectStartedAt = 0;
 let lastError = null; // alasan koneksi terakhir gagal, ditampilkan di panel
 let usedSavedSession = false; // koneksi saat ini memakai sesi tersimpan (jangan dibuang hanya karena lambat)
 let shuttingDown = false;
+let failedAttempts = 0; // jumlah putus beruntun, untuk memperlambat percobaan ulang
 let pendingSave = Promise.resolve();
 // Setelah update server sering lambat; jangan buang sesi tersimpan hanya karena koneksi belum terbuka 30 detik.
 const CONNECT_STALL_MS = 120000;
@@ -202,12 +209,13 @@ async function connectToWhatsApp() {
   try {
     restoreCredsIfCorrupt();
     const { state, saveCreds: rawSaveCreds } = await useMultiFileAuthState(AUTH_DIR);
-    usedSavedSession = !!(state.creds && state.creds.registered);
+    // `registered` hanya diisi pada pairing lewat kode; sesi hasil scan QR dikenali dari `me`.
+    usedSavedSession = !!state.creds?.me?.id;
     const saveCreds = () => {
       pendingSave = pendingSave.then(() => rawSaveCreds()).then(backupCreds).catch((e) => console.error('[WA Service] Gagal menyimpan kredensial:', e && e.message));
       return pendingSave;
     };
-    console.log(`[WA Service] Connecting (saved session: ${state.creds && state.creds.registered ? 'yes' : 'no'})`);
+    console.log(`[WA Service] Connecting (saved session: ${usedSavedSession ? 'yes' : 'no'})`);
     const resolved = await resolveWaVersion();
     const version = resolved ? resolved.version : undefined;
     console.log(`[WA Service] WhatsApp Web version: ${version ? version.join('.') : 'default Baileys (tidak bisa mengambil versi terbaru)'}${resolved ? ` (sumber: ${resolved.source})` : ''}`);
@@ -256,16 +264,17 @@ async function connectToWhatsApp() {
         const code = lastDisconnect?.error?.output?.statusCode;
         lastError = `${lastDisconnect?.error?.message || 'unknown'}${code ? ` (kode ${code})` : ''}`;
 
-        // Sesi rusak: mencoba ulang dengan berkas yang sama akan gagal selamanya, jadi dibuang.
-        if (code === DisconnectReason.badSession) {
-          console.log('[WA Service] Bad session — deleting auth files');
-          try { fs.rmSync(AUTH_DIR, { recursive: true, force: true }); } catch { }
-        }
-
+        // Kode 500 (badSession) juga dipakai Baileys untuk error server apa pun yang tanpa kode,
+        // jadi sesi tidak boleh dibuang karenanya. Hanya logout sungguhan (401) yang menghapus sesi.
         if (shouldReconnect) {
           connectionStatus = 'reconnecting';
           // 440 = sesi dipakai instance lain (mis. proses lama belum lepas): beri jeda lebih lama agar tidak saling tendang.
-          reconnectTimer = setTimeout(connectToWhatsApp, code === DisconnectReason.connectionReplaced ? 20000 : 5000);
+          const delay = code === DisconnectReason.connectionReplaced
+            ? 20000
+            : Math.min(5000 * 2 ** failedAttempts, 60000);
+          // 515 adalah restart wajar setelah scan QR, tidak dihitung sebagai kegagalan.
+          if (code !== DisconnectReason.restartRequired) failedAttempts++;
+          reconnectTimer = setTimeout(connectToWhatsApp, delay);
         } else {
           console.log('[WA Service] Logged out — deleting session...');
           connectionStatus = 'logged_out';
@@ -274,6 +283,7 @@ async function connectToWhatsApp() {
       } else if (connection === 'open') {
         console.log('[WA Service] ✅ Connected to WhatsApp!');
         connectionStatus = 'connected';
+        failedAttempts = 0;
         qrCodeImage = null;
         lastError = null;
         if (sock?.user?.id) {
@@ -301,6 +311,17 @@ setTimeout(() => {
     connectionStatus = 'error';
   });
 }, STARTUP_DELAY_MS);
+
+// Koneksi yang menggantung atau gagal saat start tidak memicu event apa pun. Tanpa penjaga ini
+// layanan tetap terputus sampai seseorang membuka halaman QR (sering terjadi setelah update).
+setInterval(() => {
+  if (shuttingDown || reconnectTimer || !connectStartedAt) return;
+  const stalled = isConnecting && connectionStatus === 'initializing' && Date.now() - connectStartedAt > CONNECT_STALL_MS;
+  if (!stalled && connectionStatus !== 'error') return;
+  console.log('[WA Service] Koneksi macet, mencoba lagi (sesi dipertahankan)');
+  isConnecting = false;
+  connectToWhatsApp().catch((err) => console.error('[WA Service] Reconnect error:', err));
+}, 30000).unref();
 
 // ─── API Routes ──────────────────────────────────────────────────────────────
 
@@ -443,9 +464,10 @@ function shutdown(signal) {
   if (reconnectTimer) clearTimeout(reconnectTimer);
   // Tunggu penulisan kredensial yang sedang berjalan selesai sebelum keluar.
   const done = () => { try { backupCreds(); } catch { } process.exit(0); };
-  Promise.race([pendingSave, new Promise((r) => setTimeout(r, 3000))]).then(() => {
+  // PM2 bawaan mematikan paksa setelah 1,6 detik; selesaikan sebelum itu.
+  Promise.race([pendingSave, new Promise((r) => setTimeout(r, 1000))]).then(() => {
     try { if (sock) sock.end(undefined); } catch { }
-    setTimeout(done, 300);
+    setTimeout(done, 200);
   });
 }
 process.on('SIGINT', () => shutdown('SIGINT'));
