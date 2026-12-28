@@ -15,6 +15,15 @@ export interface MapPoint {
   tone: MapTone;
 }
 
+export interface MapOdp {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  usedPorts: number;
+  portCount: number;
+}
+
 // Marker fills: the -600 status shades, readable on both street and satellite tiles.
 const FILL: Record<MapTone, string> = { green: '#059669', red: '#DC2626', amber: '#D97706', slate: '#64748B' };
 
@@ -31,6 +40,9 @@ export default function CustomerMap({
   className,
   zoom = 16,
   pin = false,
+  odps,
+  lines,
+  locate = false,
 }: {
   points: MapPoint[];
   onSelect?: (id: string) => void;
@@ -40,6 +52,12 @@ export default function CustomerMap({
   zoom?: number;
   /** Standard map pin instead of a dot, as in the admin's customer detail. */
   pin?: boolean;
+  /** ODP markers; with `lines`, a button shows or hides both. */
+  odps?: MapOdp[];
+  /** Customer to ODP lines as [from, to] coordinate pairs. */
+  lines?: [[number, number], [number, number]][];
+  /** Adds a button that shows the viewer's own GPS position. */
+  locate?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
@@ -49,7 +67,43 @@ export default function CustomerMap({
   const [ready, setReady] = useState(false);
   const [basemap, setBasemap] = useState<'street' | 'satellite'>('street');
 
+  const odpLayerRef = useRef<LayerGroup | null>(null);
+  const meLayerRef = useRef<LayerGroup | null>(null);
+  const [showOdp, setShowOdp] = useState(true);
+  const [locating, setLocating] = useState(false);
+  const [locateError, setLocateError] = useState<string | null>(null);
+
   onSelectRef.current = onSelect;
+
+  const showMyPosition = () => {
+    if (!navigator.geolocation) {
+      setLocateError('Perangkat ini tidak mendukung GPS.');
+      return;
+    }
+    setLocating(true);
+    setLocateError(null);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const L = (await import('leaflet')).default;
+        const map = mapRef.current;
+        const layer = meLayerRef.current;
+        setLocating(false);
+        if (!map || !layer) return;
+        const here: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+        layer.clearLayers();
+        L.circle(here, { radius: pos.coords.accuracy, color: '#2563EB', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(layer);
+        L.circleMarker(here, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#2563EB', fillOpacity: 1 }).bindTooltip('Posisi saya').addTo(layer);
+        map.setView(here, Math.max(map.getZoom(), 17));
+      },
+      (err) => {
+        setLocating(false);
+        setLocateError(err.code === err.PERMISSION_DENIED
+          ? 'Izin lokasi ditolak. Aktifkan izin lokasi di browser lalu coba lagi.'
+          : 'Lokasi belum didapat. Nyalakan GPS lalu coba lagi.');
+      },
+      { enableHighAccuracy: true, timeout: 15000 },
+    );
+  };
 
   // Create the map once.
   useEffect(() => {
@@ -81,7 +135,9 @@ export default function CustomerMap({
       });
       street.addTo(map);
       tilesRef.current = { street, satellite };
+      odpLayerRef.current = L.layerGroup().addTo(map);
       layerRef.current = L.layerGroup().addTo(map);
+      meLayerRef.current = L.layerGroup().addTo(map);
       mapRef.current = map;
       setReady(true);
     })();
@@ -101,6 +157,32 @@ export default function CustomerMap({
     if (map.hasLayer(off)) map.removeLayer(off);
     if (!map.hasLayer(on)) on.addTo(map);
   }, [basemap, ready]);
+
+  // ODPs and their customer lines; never moves the view.
+  useEffect(() => {
+    if (!ready) return;
+    (async () => {
+      const L = (await import('leaflet')).default;
+      const layer = odpLayerRef.current;
+      if (!layer) return;
+      layer.clearLayers();
+      if (!showOdp) return;
+      for (const line of lines ?? []) {
+        L.polyline(line, { color: '#0891B2', weight: 2, opacity: 0.8, interactive: false }).addTo(layer);
+      }
+      for (const o of odps ?? []) {
+        const icon = L.divIcon({
+          className: '',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9],
+          html: '<div style="width:18px;height:18px;border-radius:4px;background:#0891B2;border:2px solid #fff"></div>',
+        });
+        L.marker([o.lat, o.lng], { icon, keyboard: false })
+          .bindTooltip(`<strong>${escapeHtml(o.name)}</strong><br>${o.usedPorts}/${o.portCount} port terpakai`, { direction: 'top', offset: [0, -8] })
+          .addTo(layer);
+      }
+    })();
+  }, [odps, lines, showOdp, ready]);
 
   // Draw the points and frame them.
   useEffect(() => {
@@ -155,6 +237,36 @@ export default function CustomerMap({
           </button>
         ))}
       </div>
+      {(odps?.length || locate) ? (
+        <div className="absolute top-16 right-2 z-[400] flex flex-col items-end gap-2">
+          {odps?.length ? (
+            <button
+              type="button"
+              aria-pressed={showOdp}
+              onClick={() => setShowOdp((v) => !v)}
+              className={cn(
+                'h-[36px] px-3 rounded-xl border border-border text-xs font-medium pointer-coarse:h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
+                showOdp ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground',
+              )}
+            >
+              ODP
+            </button>
+          ) : null}
+          {locate ? (
+            <button
+              type="button"
+              onClick={showMyPosition}
+              disabled={locating}
+              className="h-[36px] px-3 rounded-xl border border-border bg-card text-xs font-medium text-foreground pointer-coarse:h-[44px] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              {locating ? 'Mencari...' : 'Posisi saya'}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {locateError ? (
+        <p role="alert" className="absolute bottom-6 left-2 right-2 z-[400] rounded-xl border border-border bg-card p-3 text-xs text-foreground">{locateError}</p>
+      ) : null}
     </div>
   );
 }

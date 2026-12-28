@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import nextDynamic from 'next/dynamic';
 import CustomerDetailSheet from '@/components/field/CustomerDetailSheet';
-import { mapsLinks, type MapPoint } from '@/components/field/CustomerMap';
+import { mapsLinks, type MapOdp, type MapPoint } from '@/components/field/CustomerMap';
 import { useToast } from '@/components/cyberpunk/CyberToast';
 import { formatWIB } from '@/lib/timezone';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -55,6 +55,8 @@ interface Customer {
   } | null;
   area: { id: string; name: string } | null;
   router: { id: string; name: string } | null;
+  isOnline?: boolean | null;
+  odpAssignment?: { odpId: string; portNumber: number } | null;
 }
 
 const STATUS_CONFIG: Record<string, { dot: string; badge: string; icon: React.ReactNode }> = {
@@ -163,6 +165,7 @@ export default function TechnicianCustomersPage() {
   // Map view: all matching customers with coordinates, not just this page.
   const [view, setView] = useState<'list' | 'map'>('list');
   const [mapCustomers, setMapCustomers] = useState<Customer[]>([]);
+  const [mapOdps, setMapOdps] = useState<MapOdp[]>([]);
   const [mapLoading, setMapLoading] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
   const [detail, setDetail] = useState<Customer | null>(null);
@@ -177,8 +180,9 @@ export default function TechnicianCustomersPage() {
       if (filterArea) p.set('areaId', filterArea);
       if (filterRouter) p.set('routerId', filterRouter);
       if (filterPay) p.set('paymentStatus', filterPay);
-      const data = await apiAdmin<{ points: Customer[] }>(`/api/technician/customers?${p}`);
+      const data = await apiAdmin<{ points: Customer[]; odps?: { id: string; name: string; latitude: number; longitude: number; usedPorts: number; portCount: number }[] }>(`/api/technician/customers?${p}`);
       setMapCustomers(data.points ?? []);
+      setMapOdps((data.odps ?? []).map((o) => ({ id: o.id, name: o.name, lat: o.latitude, lng: o.longitude, usedPorts: o.usedPorts, portCount: o.portCount })));
     } catch (e: unknown) {
       setMapError(e instanceof Error ? e.message : 'Peta pelanggan gagal dimuat');
     } finally {
@@ -188,14 +192,23 @@ export default function TechnicianCustomersPage() {
 
   useEffect(() => { if (view === 'map') loadMap(); }, [view, loadMap]);
 
-  const mapPoints: MapPoint[] = mapCustomers.map((c) => ({
-    id: c.id,
-    name: c.name || c.username,
-    subtitle: [c.profile?.name, c.area?.name].filter(Boolean).join(' · '),
-    lat: c.latitude as number,
-    lng: c.longitude as number,
-    tone: toneOf(c.status),
-  }));
+  const odpById = new Map(mapOdps.map((o) => [o.id, o]));
+  const mapPoints: MapPoint[] = mapCustomers.map((c) => {
+    const odp = c.odpAssignment ? odpById.get(c.odpAssignment.odpId) : undefined;
+    return {
+      id: c.id,
+      name: c.name || c.username,
+      subtitle: [c.profile?.name, c.area?.name, odp && `${odp.name} port ${c.odpAssignment!.portNumber}`].filter(Boolean).join(' · '),
+      lat: c.latitude as number,
+      lng: c.longitude as number,
+      // Akun aktif yang PPPoE-nya putus tampil abu-abu.
+      tone: c.status === 'active' && c.isOnline === false ? 'slate' : toneOf(c.status),
+    };
+  });
+  const mapLines = mapCustomers.flatMap((c): [[number, number], [number, number]][] => {
+    const odp = c.odpAssignment ? odpById.get(c.odpAssignment.odpId) : undefined;
+    return odp ? [[[odp.lat, odp.lng], [c.latitude as number, c.longitude as number]]] : [];
+  });
 
   const openDetail = (c: Customer) => setDetail(c);
   const nameButton = (c: Customer, className = '') => (
@@ -325,9 +338,10 @@ export default function TechnicianCustomersPage() {
             </div>
           ) : (
             <>
-              <CustomerMap points={mapPoints} onSelect={(id) => setDetail(mapCustomers.find((c) => c.id === id) ?? null)} selectedId={detail?.id} className="h-[62dvh] min-h-[360px]" />
+              <CustomerMap points={mapPoints} odps={mapOdps} lines={mapLines} locate onSelect={(id) => setDetail(mapCustomers.find((c) => c.id === id) ?? null)} selectedId={detail?.id} className="h-[62dvh] min-h-[360px]" />
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-600" aria-hidden /> Aktif</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-600" aria-hidden /> Online</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#64748B]" aria-hidden /> Offline / berhenti</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-600" aria-hidden /> Isolir</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#D97706]" aria-hidden /> Kedaluwarsa / diblokir</span>
                 <span>{mapPoints.length} pelanggan berkoordinat. Ketuk titik untuk detail.</span>
