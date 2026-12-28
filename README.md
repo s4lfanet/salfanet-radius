@@ -1129,6 +1129,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 29 Des 2026
+
+- Peta Jaringan: warna pelanggan kini mengikuti koneksi saat ini. Hijau online, abu-abu offline (akun aktif tetapi PPPoE putus), merah isolir.
+
 ### 28 Des 2026
 
 - Perbaikan WhatsApp bawaan (Baileys): sesi tidak lagi dihapus saat server WhatsApp mengirim error sementara. Sesi hanya dihapus bila perangkat benar-benar dikeluarkan.
@@ -1156,10 +1160,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tagihan: ikon WhatsApp kini juga ada di tagihan lunas, untuk mengirim bukti bayar.
 - E-Voucher: pesanan lunas menampilkan kode voucher (bisa disalin) dan status WhatsApp-nya. Kirim ulang yang gagal menampilkan penyebabnya.
 - Perbaikan: Kirim Notifikasi di Data Pelanggan tidak lagi menulis berhasil bila pesannya gagal, dan bukti bayar memakai tagihan lunas terakhir.
-
-### 26 Des 2026 (5)
-
-- Keamanan: ganti zona waktu server kini wajib login dengan izin pengaturan. Sebelumnya alamat ganti zona waktu bisa dipanggil tanpa login dengan menambahkan satu header, sehingga siapa pun bisa mengubah zona waktu server dan database. Simpan zona waktu di Pengaturan Perusahaan tetap bekerja seperti biasa, tanpa langkah manual.
 
 <!-- AUTO-CHANGELOG:END -->
 
