@@ -1131,6 +1131,7 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### 29 Des 2026
 
+- Perbaikan installer di Ubuntu 26.04: instalasi MySQL tidak lagi gagal (mysql_native_password) dan paket dasar terpasang (ntpdate dihapus).
 - Pulsa & PPOB lewat Digiflazz (semua produk prabayar) untuk admin, agen, dan pelanggan. Saldo agen/pelanggan dipotong dan dikembalikan otomatis bila gagal. Nonaktif sampai diaktifkan.
 - FUP per paket PPPoE: kuota bulanan, kecepatan turun setelah habis, pulih tanggal 1. Nonaktif selama kuota kosong.
 - Perbaikan: rate limit paket PPPoE dan Hotspot kini upload/download (paket tidak simetris sebelumnya terbalik); Shared User sesuai centang. APK 2.0.28.
