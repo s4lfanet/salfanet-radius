@@ -2,18 +2,30 @@
 import { requirePermission } from '@/server/middleware/api-auth'
 import { prisma } from '@/server/db/client'
 import { randomBytes } from 'crypto'
-import { sendInvoiceReminder } from '@/server/services/notifications/whatsapp-templates.service'
+import { sendInvoiceReminder, loadInvoiceReminderContext, renderInvoiceReminderMessage } from '@/server/services/notifications/whatsapp-templates.service'
 import { WhatsAppService } from '@/server/services/notifications/whatsapp.service'
 import { buildPaidInvoiceMessage } from '@/server/services/notifications/invoice-paid-message'
 import { settleWaEntity } from '@/server/services/notifications/wa-outbox.service'
 import { EmailService } from '@/server/services/notifications/email.service'
+
+type ChannelResult = { success: boolean; error?: string }
+
+/** With channel 'both', `errors` stays empty, so the reasons come from the results. */
+function failureReason(results: { whatsapp?: ChannelResult; email?: ChannelResult }): string {
+  const parts = [
+    results.whatsapp?.error && `WhatsApp: ${results.whatsapp.error}`,
+    results.email?.error && `Email: ${results.email.error}`,
+  ].filter(Boolean)
+  return parts.length > 0 ? `Tagihan tidak terkirim. ${parts.join('. ')}` : 'Tagihan tidak terkirim.'
+}
 
 /**
  * POST /api/invoices/send-reminder - Send invoice reminder via WhatsApp and/or Email
  * 
  * Body parameters:
  * - invoiceId: string (required)
- * - channel: 'whatsapp' | 'email' | 'both' (optional, defaults to 'both')
+ * - channel: 'whatsapp' | 'email' | 'both' | 'manual' (optional, defaults to 'both')
+ *   'manual' sends nothing; it returns { phone, message } for the admin's own WhatsApp.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -63,20 +75,21 @@ export async function POST(request: NextRequest) {
       if (!phone) {
         return NextResponse.json({ success: false, error: 'Pelanggan ini belum punya nomor WhatsApp.' }, { status: 400 })
       }
+      const message = buildPaidInvoiceMessage({
+        customerName: invoice.user?.name || invoice.customerName || '-',
+        customerId: invoice.user?.customerId,
+        invoiceNumber: invoice.invoiceNumber,
+        paidAt: invoice.paidAt,
+        amount: invoice.amount,
+        paymentMethod: invoice.paymentMethod,
+        companyName: company.name,
+        companyPhone: company.phone || '',
+      })
+      if (channel === 'manual') {
+        return NextResponse.json({ success: true, phone, message })
+      }
       try {
-        await WhatsAppService.sendMessage({
-          phone,
-          message: buildPaidInvoiceMessage({
-            customerName: invoice.user?.name || invoice.customerName || '-',
-            customerId: invoice.user?.customerId,
-            invoiceNumber: invoice.invoiceNumber,
-            paidAt: invoice.paidAt,
-            amount: invoice.amount,
-            paymentMethod: invoice.paymentMethod,
-            companyName: company.name,
-            companyPhone: company.phone || '',
-          }),
-        })
+        await WhatsAppService.sendMessage({ phone, message })
       } catch (error) {
         return NextResponse.json({ success: false, error: error instanceof Error ? error.message : 'Gagal mengirim WhatsApp' }, { status: 502 })
       }
@@ -134,6 +147,18 @@ export async function POST(request: NextRequest) {
       area: invoice.user?.area?.name
     }
 
+    if (channel === 'manual') {
+      const phone = invoice.customerPhone || invoice.user?.phone
+      const message = phone && renderInvoiceReminderMessage(await loadInvoiceReminderContext(), reminderData)
+      if (!message) {
+        return NextResponse.json({
+          success: false,
+          error: phone ? 'Template pengingat tagihan belum ada. Buat di menu WhatsApp.' : 'Pelanggan belum punya nomor WhatsApp.'
+        }, { status: 400 })
+      }
+      return NextResponse.json({ success: true, phone, message })
+    }
+
     const results: { whatsapp?: { success: boolean; error?: string }; email?: { success: boolean; error?: string } } = {}
     let hasSuccess = false
     const errors: string[] = []
@@ -153,9 +178,9 @@ export async function POST(request: NextRequest) {
             results.whatsapp = { success: true }
             hasSuccess = true
           } else {
-            results.whatsapp = { success: false, error: 'No active WhatsApp provider configured' }
+            results.whatsapp = { success: false, error: 'Belum ada provider WhatsApp aktif. Aktifkan di menu WhatsApp.' }
             if (channel === 'whatsapp') {
-              errors.push('No active WhatsApp provider configured')
+              errors.push('Belum ada provider WhatsApp aktif. Aktifkan di menu WhatsApp.')
             }
           }
         } catch (waError: any) {
@@ -166,9 +191,9 @@ export async function POST(request: NextRequest) {
           }
         }
       } else {
-        results.whatsapp = { success: false, error: 'Customer phone number not found' }
+        results.whatsapp = { success: false, error: 'Pelanggan belum punya nomor WhatsApp.' }
         if (channel === 'whatsapp') {
-          errors.push('Customer phone number not found')
+          errors.push('Pelanggan belum punya nomor WhatsApp.')
         }
       }
     }
@@ -200,9 +225,9 @@ export async function POST(request: NextRequest) {
           }
         }
       } else {
-        results.email = { success: false, error: 'Customer email not found' }
+        results.email = { success: false, error: 'Pelanggan belum punya alamat email.' }
         if (channel === 'email') {
-          errors.push('Customer email not found')
+          errors.push('Pelanggan belum punya alamat email.')
         }
       }
     }
@@ -221,7 +246,7 @@ export async function POST(request: NextRequest) {
     } else {
       return NextResponse.json({
         success: false,
-        error: errors.length > 0 ? errors.join('. ') : 'Failed to send reminder',
+        error: errors.length > 0 ? errors.join('. ') : failureReason(results),
         results
       }, { status: 500 })
     }

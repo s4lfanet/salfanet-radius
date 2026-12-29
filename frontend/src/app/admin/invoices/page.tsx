@@ -22,13 +22,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Loader2, DollarSign, FileText, CheckCircle, CheckCircle2, Clock, Eye, AlertCircle, Copy, Check, ExternalLink, MessageCircle, Trash2, Search, Download, Printer, Upload, ChevronLeft, ChevronRight, PlusSquare, Users, User as UserIcon } from 'lucide-react';
+import { Loader2, DollarSign, FileText, CheckCircle, CheckCircle2, Clock, Eye, AlertCircle, Copy, Check, ExternalLink, MessageCircle, Send, Trash2, Search, Download, Printer, Upload, ChevronLeft, ChevronRight, PlusSquare, Users, User as UserIcon } from 'lucide-react';
 import { Pagination } from '@/components/Pagination';
 import { PageHeader, StatCard, ActionButton, SearchField, Skeleton, SkeletonRows, EmptyState } from '@/components/ao';
 import { InstallerFilter, InstallerSummaryBar, groupHeading, type InstallerGroup } from '@/components/InstallerFilter';
 import { INSTALLER_UNSET_LABEL } from '@/lib/api/installers';
 import Link from 'next/link';
 import { invoiceApi, pppoeApi, apiAdmin, buildUrl } from '@/lib/api';
+import { waLink } from '@/components/field/whatsapp';
 import { useApiQuery, useApiMutation, useQueryClient, buildQueryKey } from '@/lib/api/hooks';
 import type { InvoiceListResponse, InvoiceResponse, InvoiceGenerateResponse, InvoiceSendReminderResponse } from '@/types/api';
 
@@ -323,6 +324,25 @@ export default function InvoicesPage() {
         await showError(data.error || t('invoices.failedToSend'));
       }
     } catch (error: unknown) {
+      await showError(error instanceof Error ? error.message : t('invoices.failedToSendWhatsApp'));
+    }
+  };
+
+  // Opens the admin's own WhatsApp with the message typed in; the gateway is not used.
+  const handleSendManual = async (invoice: Invoice) => {
+    // Opened before the request, otherwise the browser blocks it as a popup.
+    const tab = window.open('', '_blank');
+    try {
+      const data = await apiAdmin<{ success: boolean; phone?: string; message?: string; error?: string }>('/api/invoices/send-reminder', {
+        method: 'POST',
+        body: JSON.stringify({ invoiceId: invoice.id, channel: 'manual' }),
+      });
+      if (!data.phone || !data.message) throw new Error(data.error || t('invoices.failedToSendWhatsApp'));
+      const url = waLink(data.phone, data.message);
+      if (tab) tab.location.href = url;
+      else window.location.href = url;
+    } catch (error: unknown) {
+      tab?.close();
       await showError(error instanceof Error ? error.message : t('invoices.failedToSendWhatsApp'));
     }
   };
@@ -1067,6 +1087,11 @@ export default function InvoicesPage() {
                               {isSendingWA(invoice.id) ? <Loader2 className="h-3 w-3 animate-spin" /> : <MessageCircle className="h-3 w-3 text-muted-foreground" />}
                             </button>
                           )}
+                          {['PENDING', 'OVERDUE', 'PAID'].includes(invoice.status) && invoice.customerPhone && (
+                            <button onClick={() => handleSendManual(invoice)} className="p-1 hover:bg-muted rounded" title="Kirim manual dari WhatsApp Anda" aria-label="Kirim manual dari WhatsApp Anda">
+                              <Send className="h-3 w-3 text-muted-foreground" />
+                            </button>
+                          )}
                           {(invoice.status === 'PENDING' || invoice.status === 'OVERDUE') && (
                             <button onClick={() => handleMarkAsPaid(invoice)} className="px-1.5 py-0.5 text-xs font-medium bg-success text-success-foreground rounded hover:bg-success/90">
                               {t('invoices.markAsPaid')}
@@ -1168,6 +1193,11 @@ export default function InvoicesPage() {
                     {['PENDING', 'OVERDUE', 'PAID'].includes(invoice.status) && invoice.customerPhone && (
                       <button onClick={() => handleSendWhatsApp(invoice)} disabled={isSendingWA(invoice.id)} className="p-1.5 hover:bg-muted rounded" title={invoice.status === 'PAID' ? 'Kirim bukti bayar lewat WhatsApp' : 'Kirim pengingat lewat WhatsApp'}>
                         {isSendingWA(invoice.id) ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />}
+                      </button>
+                    )}
+                    {['PENDING', 'OVERDUE', 'PAID'].includes(invoice.status) && invoice.customerPhone && (
+                      <button onClick={() => handleSendManual(invoice)} className="p-1.5 hover:bg-muted rounded" title="Kirim manual dari WhatsApp Anda" aria-label="Kirim manual dari WhatsApp Anda">
+                        <Send className="h-3.5 w-3.5 text-muted-foreground" />
                       </button>
                     )}
                     {(invoice.status === 'PENDING' || invoice.status === 'OVERDUE') && (
