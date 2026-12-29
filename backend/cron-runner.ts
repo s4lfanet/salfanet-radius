@@ -121,6 +121,7 @@ const CRON_JOB_DEFS: CronJobDef[] = [
   { type: 'connectivity_monitor', name: 'Monitor Router dan PPPoE', description: 'Notifikasi router mati/hidup dan PPPoE putus/tersambung', defaultSchedule: '*/3 * * * *' },
   { type: 'pppoe_event_flush',    name: 'Notifikasi PPPoE Putus', description: 'Notifikasi PPPoE putus dari skrip on-down MikroTik', defaultSchedule: '* * * * *' },
   { type: 'network_incidents',    name: 'Gangguan Jaringan',     description: 'Insiden per node FTTH, eskalasi, pengingat TTR', defaultSchedule: '*/2 * * * *' },
+  { type: 'fup_check',            name: 'FUP Kuota',              description: 'Turunkan kecepatan pelanggan yang kuota FUP-nya habis', defaultSchedule: '*/10 * * * *' },
   { type: 'rx_anomaly',           name: 'Anomali RX ONU',        description: 'Sinyal ONU turun tajam dari kebiasaannya', defaultSchedule: '*/15 * * * *' },
 ]
 
@@ -145,6 +146,7 @@ const API_URL = process.env.CRON_API_URL || 'http://localhost:3001'
 // Per-job timeout configuration (seconds).
 // Jobs that may take longer get a higher timeout.
 const JOB_TIMEOUTS: Record<string, number> = {
+  fup_check: 540,             // 9 min, mengganti kecepatan lewat router satu per satu
   invoice_generate: 300,      // 5 min — generates many invoices
   invoice_reminder: 3300,     // 55 min — WhatsApp batch delays from the reminder settings
   radius_reconciliation: 300, // 5 min — full DB scan

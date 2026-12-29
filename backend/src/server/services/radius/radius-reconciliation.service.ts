@@ -196,7 +196,8 @@ export async function runReconciliation(batchSize = 500): Promise<Reconciliation
       }
 
       const expectedGroup = user.profile?.groupName || null;
-      if (expectedGroup && radiusGroup !== expectedGroup) {
+      // Group "fup-<id paket>" dipasang FUP dan bukan penyimpangan.
+      if (expectedGroup && radiusGroup !== expectedGroup && !radiusGroup?.startsWith('fup-')) {
         mismatchProfile.push({
           pppoeUserId: user.id,
           username: user.username,

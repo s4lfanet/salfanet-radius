@@ -29,6 +29,7 @@ interface PPPoEProfile {
   validityValue: number; validityUnit: 'DAYS' | 'MONTHS' | 'HOURS';
   sharedUser: boolean; isActive: boolean; hiddenFromPublic?: boolean; syncedToRadius: boolean; createdAt: string;
   userCount?: number;
+  fupQuotaGb?: number | null; fupDownload?: number | null; fupUpload?: number | null;
 }
 
 type UnitType = 'Mbps' | 'Kbps';
@@ -94,6 +95,7 @@ const defaultForm = {
   groupName: '', validityValue: '1', validityUnit: 'MONTHS' as 'DAYS' | 'MONTHS' | 'HOURS',
   sharedUser: false, isActive: true, hiddenFromPublic: false,
   radiusPoolName: '',  // RADIUS IP Pool (empty = auto from speed-tier)
+  fupQuotaGb: '', fupDownload: '', fupUpload: '',
 };
 
 // MikroTik: upload/download.
@@ -220,6 +222,9 @@ export default function PPPoEProfilesPage() {
         validityValue: parseInt(formData.validityValue),
         validityUnit: formData.validityUnit,
         allowMultiDevice: formData.sharedUser,
+        fupQuotaGb: formData.fupQuotaGb ? Number(formData.fupQuotaGb) : null,
+        fupDownload: Number(formData.fupDownload) || null,
+        fupUpload: Number(formData.fupUpload) || null,
         isActive: formData.isActive,
         hiddenFromPublic: formData.hiddenFromPublic,
         ppnRate: formData.ppnActive ? (parseInt(formData.ppnRate) || 11) : null,
@@ -273,6 +278,7 @@ export default function PPPoEProfilesPage() {
       burstThresholdDownload: thDl, burstThresholdUpload: thUl, burstTime: burstT,
       priority: prio, limitAtDownload: laDl, limitAtUpload: laUl,
       groupName: profile.groupName, validityValue: profile.validityValue.toString(), validityUnit: profile.validityUnit,
+      fupQuotaGb: profile.fupQuotaGb?.toString() ?? '', fupDownload: profile.fupDownload?.toString() ?? '', fupUpload: profile.fupUpload?.toString() ?? '',
       sharedUser: profile.sharedUser, isActive: profile.isActive, hiddenFromPublic: profile.hiddenFromPublic ?? false,
       ppnRate: profile.ppnRate?.toString() || '11',
       radiusPoolName: profile.radiusPoolName || '',
@@ -933,6 +939,25 @@ export default function PPPoEProfilesPage() {
                   rows={2}
                   className="w-full px-3 py-2 text-xs rounded-md border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-y"
                 />
+              </div>
+
+              {/* FUP */}
+              <div className="space-y-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <ModalLabel>Kuota FUP (GB/bulan)</ModalLabel>
+                    <ModalInput type="number" min="1" value={formData.fupQuotaGb} onChange={(e) => setFormData({ ...formData, fupQuotaGb: e.target.value })} placeholder="Kosong = tanpa FUP" />
+                  </div>
+                  <div>
+                    <ModalLabel>Download FUP (Mbps)</ModalLabel>
+                    <ModalInput type="number" min="1" value={formData.fupDownload} onChange={(e) => setFormData({ ...formData, fupDownload: e.target.value })} required={!!formData.fupQuotaGb} />
+                  </div>
+                  <div>
+                    <ModalLabel>Upload FUP (Mbps)</ModalLabel>
+                    <ModalInput type="number" min="1" value={formData.fupUpload} onChange={(e) => setFormData({ ...formData, fupUpload: e.target.value })} required={!!formData.fupQuotaGb} />
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">Setelah kuota habis (unggah + unduh), kecepatan turun sampai tanggal 1. Hanya untuk pelanggan yang login lewat RADIUS dengan accounting aktif.</p>
               </div>
 
               {/* Aktif & Shared User */}

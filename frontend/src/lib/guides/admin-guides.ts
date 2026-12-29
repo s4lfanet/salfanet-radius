@@ -278,6 +278,7 @@ export const GUIDES: PageGuide[] = [
       'Klik ikon WiFi (Sync ke MikroTik), centang routernya, lalu isi Nama Pool, IP Range Pool, dan IP Lokal PPP. Klik Test Koneksi, lalu Sync. Langkah ini membuat IP pool dan PPP profile di router, sehingga pelanggan mendapat IP.',
     ],
     notes: [
+      'FUP: isi Kuota FUP dan kecepatan setelah habis. Dicek tiap 10 menit, direset tanggal 1. Pemakaian dihitung sejak FUP diaktifkan untuk sesi yang sudah berjalan. Perlu login RADIUS dan Interim-Update di router.',
       'Contoh isian Sync ke MikroTik. Nama Pool: pppoe-pool. IP Range Pool: 10.10.20.2-10.10.20.254. IP Lokal PPP: 10.10.20.1. IP Lokal adalah gateway pelanggan dan tidak boleh masuk ke dalam rentang pool.',
       'Bila Nama Pool dikosongkan, PPP profile dibuat tanpa IP pool. Pelanggan bisa login tetapi tidak mendapat IP, kecuali memakai IP Statis.',
       'Beberapa paket boleh memakai pool yang sama. Pakai pool berbeda hanya bila ingin membedakan rentang IP per paket.',

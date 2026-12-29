@@ -253,6 +253,11 @@ export async function POST(request: NextRequest) {
           result = { success: true, ...(await runOutageCorrelation()), ...(await runIncidentEscalation()) }
           break
         }
+        case 'fup_check': {
+          const { runFupCheck } = await import('@/server/services/radius/fup.service')
+          result = await runFupCheck()
+          break
+        }
         case 'connectivity_monitor': {
           const { runConnectivityMonitor } = await import('@/server/services/network/connectivity-monitor.service')
           result = { success: true, ...(await runConnectivityMonitor()) }
