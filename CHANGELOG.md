@@ -8,6 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 29 Des 2026
 
+- Halaman Tagihan: tombol kirim manual lewat WhatsApp Anda sendiri, tanpa gateway.
 - Kirim tagihan yang gagal sekarang menampilkan sebabnya (WhatsApp dan email), bukan hanya "Failed to send reminder".
 - Perbaikan penting: halaman admin dan portal pelanggan tidak bisa dibuka setelah update Pulsa & PPOB.
 - Perbaikan installer VPS 2 GB: swap ditambah sampai cukup untuk build, instalasi berhenti bila build gagal, dan cek akun admin tidak lagi error bcryptjs.
