@@ -92,9 +92,12 @@ const defaultForm = {
   burstThresholdDownload: '', burstThresholdUpload: '', burstTime: '8',
   priority: '8', limitAtDownload: '', limitAtUpload: '',
   groupName: '', validityValue: '1', validityUnit: 'MONTHS' as 'DAYS' | 'MONTHS' | 'HOURS',
-  sharedUser: true, isActive: true, hiddenFromPublic: false,
+  sharedUser: false, isActive: true, hiddenFromPublic: false,
   radiusPoolName: '',  // RADIUS IP Pool (empty = auto from speed-tier)
 };
+
+// MikroTik: upload/download.
+const swapPairs = (value: string) => value.replace(/([^\s/]+)\/([^\s/]+)/g, '$2/$1');
 
 export default function PPPoEProfilesPage() {
   const { t } = useTranslation();
@@ -150,7 +153,9 @@ export default function PPPoEProfilesPage() {
     return `= ${(n / 1024).toFixed(2)} Mbps`;
   };
 
-  const buildRateLimit = (data: typeof formData, burst: boolean) => {
+  const buildRateLimit = (data: typeof formData, burst: boolean) => swapPairs(buildDownloadFirst(data, burst));
+
+  const buildDownloadFirst = (data: typeof formData, burst: boolean) => {
     const dl = data.downloadSpeed || '0';
     const ul = data.uploadSpeed || '0';
     const unit = data.speedUnit === 'Mbps' ? 'M' : 'k';
@@ -214,7 +219,7 @@ export default function PPPoEProfilesPage() {
         rateLimit,
         validityValue: parseInt(formData.validityValue),
         validityUnit: formData.validityUnit,
-        sharedUser: formData.sharedUser,
+        allowMultiDevice: formData.sharedUser,
         isActive: formData.isActive,
         hiddenFromPublic: formData.hiddenFromPublic,
         ppnRate: formData.ppnActive ? (parseInt(formData.ppnRate) || 11) : null,
@@ -241,7 +246,7 @@ export default function PPPoEProfilesPage() {
     let burstDl = '', burstUl = '', thDl = '', thUl = '', burstT = '8', prio = '8', laDl = '', laUl = '';
     let hasBurst = false;
     if (profile.rateLimit) {
-      const parts = profile.rateLimit.trim().split(/\s+/);
+      const parts = swapPairs(profile.rateLimit).trim().split(/\s+/);
       if (parts.length >= 3) {
         hasBurst = true;
         const bPart = parts[1]?.split('/') || [];
@@ -445,7 +450,7 @@ export default function PPPoEProfilesPage() {
         const description = getVal(values, 'deskripsi') || getVal(values, 'description') || '';
         if (!name) { error++; errors.push(`Baris ${i + 1}: Nama Paket kosong`); continue; }
         try {
-          await pppoeApi.saveProfile({ name, groupName: groupName || name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, ''), downloadSpeed: dl, uploadSpeed: ul, rateLimit: `${dl}M/${ul}M`, price, hpp: hpp ? parseInt(hpp) : null, ppnActive, validityValue, validityUnit, description });
+          await pppoeApi.saveProfile({ name, groupName: groupName || name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, ''), downloadSpeed: dl, uploadSpeed: ul, rateLimit: `${ul}M/${dl}M`, price, hpp: hpp ? parseInt(hpp) : null, ppnActive, validityValue, validityUnit, description });
           success++;
         } catch (e: unknown) { error++; errors.push(`Baris ${i + 1} (${name}): ${e instanceof Error ? e.message : String(e)}`); }
       }
@@ -1099,8 +1104,8 @@ export default function PPPoEProfilesPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div className="flex items-center gap-2">
                       {detailProfile.sharedUser
-                        ? <XCircle className="h-3.5 w-3.5 text-muted-foreground" />
-                        : <CheckCircle2 className="h-3.5 w-3.5 text-brand-500" />}
+                        ? <CheckCircle2 className="h-3.5 w-3.5 text-brand-500" />
+                        : <XCircle className="h-3.5 w-3.5 text-muted-foreground" />}
                       <span className="text-muted-foreground">Shared User</span>
                     </div>
                     <div className="flex items-center gap-2">

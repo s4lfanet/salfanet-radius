@@ -192,6 +192,7 @@ enum isolationTemplate_type {
 }
 
 model hotspotProfile {
+  speedOrder Int? // null = dibuat sebelum urutan upload/download diperbaiki
   id                String                        @id
   name              String                        @unique
   sharedUsers       Int                           @default(1)
@@ -512,6 +513,7 @@ model pppoeCustomer {
 }
 
 model pppoeProfile {
+  limitVersion Int? // null = dibuat sebelum urutan upload/download diperbaiki
   id                  String                      @id
   name                String                      @unique
   price               Int

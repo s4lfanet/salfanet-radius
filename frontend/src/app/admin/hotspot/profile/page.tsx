@@ -38,6 +38,9 @@ interface HotspotProfile {
   isActive: boolean
 }
 
+// MikroTik: upload/download.
+const swapPairs = (value: string) => value.replace(/([^\s/]+)\/([^\s/]+)/g, '$2/$1');
+
 export default function HotspotProfilePage() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
@@ -80,7 +83,9 @@ export default function HotspotProfilePage() {
     eVoucherAccess: true,
   })
 
-  const buildHotspotSpeed = () => {
+  const buildHotspotSpeed = () => swapPairs(buildDownloadFirst())
+
+  const buildDownloadFirst = () => {
     const dl = formData.speedDownload || '0';
     const ul = formData.speedUpload || '0';
     const unit = formData.speedUnit === 'Mbps' ? 'M' : 'k';
@@ -153,7 +158,7 @@ export default function HotspotProfilePage() {
     let burstDl = '', burstUl = '', thDl = '', thUl = '', burstT = '8', prio = '8', laDl = '', laUl = '';
     let hasBurst = false;
     if (profile.speed) {
-      const parts = profile.speed.trim().split(/\s+/);
+      const parts = swapPairs(profile.speed).trim().split(/\s+/);
       const mainPart = parts[0]?.split('/') || [];
       const rawDl = mainPart[0] || '5M';
       const rawUl = mainPart[1] || rawDl;
@@ -236,6 +241,7 @@ export default function HotspotProfilePage() {
         costPrice: formData.costPrice,
         resellerFee: formData.resellerFee,
         speed: buildHotspotSpeed(),
+        speedOrder: 1,
         groupProfile: formData.groupProfile,
         sharedUsers: formData.sharedUsers,
         validityValue: formData.validityValue,

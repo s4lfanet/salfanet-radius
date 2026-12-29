@@ -248,8 +248,8 @@ export async function sendCoARequest(
     attributeLines.push(`Mikrotik-Rate-Limit=${newAttributes.rateLimit}`);
   } else if (newAttributes.downloadSpeed && newAttributes.uploadSpeed) {
     // Format: rx-rate[/tx-rate] [rx-burst/tx-burst] [rx-burst-threshold/tx-burst-threshold] [rx-burst-time/tx-burst-time] [priority] [rx-limit/tx-limit]
-    // Simple format: download/upload (from user perspective, so rx=download, tx=upload for MikroTik)
-    const rateLimit = `${newAttributes.downloadSpeed}M/${newAttributes.uploadSpeed}M`;
+    // rx/tx dari sisi router: upload pelanggan dulu, lalu download.
+    const rateLimit = `${newAttributes.uploadSpeed}M/${newAttributes.downloadSpeed}M`;
     attributeLines.push(`Mikrotik-Rate-Limit=${rateLimit}`);
   }
   

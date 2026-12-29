@@ -4,6 +4,7 @@ import { prisma } from '@/server/db/client';
 import { managePppSecret, getMikrotikProfileName } from '@/server/services/mikrotik/ppp-secret.service';
 import { reloadFreeRadius } from '@/server/services/radius/freeradius.service';
 import { disconnectMultiplePPPoEUsers } from '@/server/services/radius/coa-handler.service';
+import { mikrotikRate } from '@/server/services/mikrotik/speed-order';
 
 /**
  * Sync a single PPPoE profile's attributes (Mikrotik-Rate-Limit, Pool-Name, etc.)
@@ -25,7 +26,7 @@ async function syncProfileToRadGroupReply(profileId: string) {
   if (!profile || !profile.groupName) return;
 
   // Upsert Mikrotik-Rate-Limit (same fallback formula as /api/pppoe/profiles/sync-radius)
-  const rateLimit = profile.rateLimit || `${profile.downloadSpeed}M/${profile.uploadSpeed}M`;
+  const rateLimit = profile.rateLimit || mikrotikRate(profile.downloadSpeed, profile.uploadSpeed);
   const existingRate = await prisma.radgroupreply.findFirst({
     where: { groupname: profile.groupName, attribute: 'Mikrotik-Rate-Limit' },
   });

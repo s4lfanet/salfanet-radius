@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { reloadFreeRadius } from '@/server/services/radius/freeradius.service';
+import { mikrotikRate } from '@/server/services/mikrotik/speed-order';
 
 // POST - Sync a PPPoE profile to FreeRADIUS (radgroupreply / radgroupcheck)
 export async function POST(request: NextRequest) {
@@ -31,7 +32,7 @@ export async function POST(request: NextRequest) {
 
     for (const profile of profiles) {
 
-    const rateLimit = profile.rateLimit || `${profile.downloadSpeed}M/${profile.uploadSpeed}M`;
+    const rateLimit = profile.rateLimit || mikrotikRate(profile.downloadSpeed, profile.uploadSpeed);
     const mikrotikProfileName = profile.groupName;
 
     // Upsert radgroupreply: Mikrotik-Group

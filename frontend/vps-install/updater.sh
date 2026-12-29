@@ -413,6 +413,8 @@ if [ -n "$USE_BRANCH" ]; then
     (cd "$APP_DIR/backend" && npx --yes tsx prisma/seeds/sync-permissions.ts) || echo "Permission sync failed (continuing)"
     # Add/upgrade the built-in isolation templates (admin-edited ones are kept).
     (cd "$APP_DIR/backend" && npx --yes tsx prisma/seeds/sync-isolation-templates.ts) || echo "Isolation template sync failed (continuing)"
+    # Urutan rate limit upload/download dan Shared User pada paket lama.
+    (cd "$APP_DIR/backend" && npx --yes tsx prisma/seeds/fix-profile-limits.ts) || echo "Profile limit migration failed (continuing)"
     restore_genieacs_data
     apply_sql_migrations || true
     # Migrate legacy admin_user -> admin_users if needed and ensure

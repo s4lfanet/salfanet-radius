@@ -28,8 +28,9 @@ CrudConfig pppoeProfilesConfig() {
     final name = (v['name'] as String?) ?? '';
     return {
       ...v,
+      'allowMultiDevice': v['sharedUser'] == true,
       'groupName': (v['groupName'] as String?)?.isNotEmpty == true ? v['groupName'] : name,
-      'rateLimit': (v['rateLimit'] as String?)?.isNotEmpty == true ? v['rateLimit'] : '${dl}M/${ul}M',
+      'rateLimit': (v['rateLimit'] as String?)?.isNotEmpty == true ? v['rateLimit'] : '${ul}M/${dl}M',
       'ppnRate': v['ppnActive'] == true ? (v['ppnRate'] ?? 11) : null,
     };
   }
@@ -69,7 +70,7 @@ CrudConfig pppoeProfilesConfig() {
           InfoRow('IP Pool MikroTik', str(p, 'ipPoolName')),
           InfoRow('Rentang pool', str(p, 'ipPoolRange')),
           InfoRow('Local address', str(p, 'localAddress')),
-          InfoRow('Satu perangkat', p['sharedUser'] == true ? 'Ya' : 'Tidak'),
+          InfoRow('Banyak perangkat', p['sharedUser'] == true ? 'Ya' : 'Tidak'),
           InfoRow('Status', p['isActive'] == false ? 'Nonaktif' : 'Aktif'),
           InfoRow('Deskripsi', str(p, 'description')),
         ],
@@ -89,7 +90,7 @@ CrudConfig pppoeProfilesConfig() {
       const FieldSpec(
         'rateLimit',
         'Rate limit MikroTik (burst)',
-        hint: '10M/10M 20M/20M 8M/8M 8',
+        hint: 'upload/download: 5M/10M 10M/20M 4M/8M 8',
         helper: 'Kosongkan untuk memakai kecepatan di atas. Isi hanya jika memakai burst / priority.',
       ),
       const FieldSpec('validityValue', 'Masa aktif', type: FieldType.integer, required: true, initial: 1, min: 1),
@@ -97,7 +98,7 @@ CrudConfig pppoeProfilesConfig() {
       const FieldSpec.section('RADIUS'),
       const FieldSpec('groupName', 'Group RADIUS', helper: 'Kosongkan untuk memakai nama paket.'),
       FieldSpec('radiusPoolName', 'IP Pool RADIUS', type: FieldType.select, loadOptions: Lookups.ipPools, helper: 'Kosongkan: otomatis dari tier kecepatan.'),
-      const FieldSpec('sharedUser', 'Satu perangkat per akun', type: FieldType.toggle, initial: true),
+      const FieldSpec('sharedUser', 'Boleh banyak perangkat per akun', type: FieldType.toggle, initial: false),
       const FieldSpec('isActive', 'Paket aktif', type: FieldType.toggle, initial: true),
     ],
     initialOf: (p) => {...p, 'rateLimit': isBurst(p['rateLimit']) ? p['rateLimit'] : null},
