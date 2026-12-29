@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // Fix workspace root detection issue in pnpm monorepo
   turbopack: {
     root: path.resolve(__dirname, '..'),
+    // Backup, upload, and print code reads paths that are only known at runtime.
+    // Tracing the whole project is intended here: the standalone server runs from
+    // .next/standalone/backend and reads some of those copied files.
+    ignoreIssue: [{ path: '**/src/**', title: /tracing of the whole project/ }],
   },
   experimental: {
     workerThreads: false,
