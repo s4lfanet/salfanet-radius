@@ -1131,6 +1131,7 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### 29 Des 2026
 
+- FUP per paket PPPoE: kuota bulanan, kecepatan turun setelah habis, pulih tanggal 1. Nonaktif selama kuota kosong.
 - Perbaikan: rate limit paket PPPoE dan Hotspot kini upload/download (paket tidak simetris sebelumnya terbalik); Shared User sesuai centang. APK 2.0.28.
 - Perintah WhatsApp Native (tagihan, status, menu) untuk nomor pelanggan terdaftar; nonaktif sampai dinyalakan.
 - Menu baru Stok Barang: barang, masuk/keluar/penyesuaian, riwayat, kategori dan supplier, tanda stok menipis.
