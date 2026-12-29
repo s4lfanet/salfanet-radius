@@ -11,6 +11,16 @@ function fixLegacyOrder(rateLimit: string | undefined, download: number | string
   return rateLimit === `${download}M/${upload}M` ? mikrotikRate(download, upload) : rateLimit;
 }
 
+/** Kuota kosong = FUP mati. null berarti isian tidak lengkap. */
+function fupData(quota: unknown, download: unknown, upload: unknown) {
+  if (!quota) return { fupQuotaGb: null, fupDownload: null, fupUpload: null };
+  const values = [quota, download, upload].map(Number);
+  if (!values.every((n) => Number.isInteger(n) && n > 0)) return null;
+  return { fupQuotaGb: values[0], fupDownload: values[1], fupUpload: values[2] };
+}
+
+const FUP_ERROR = 'Isi kuota serta kecepatan FUP download dan upload dengan angka bulat lebih dari 0';
+
 export async function GET() {
   try {
     const authCheck = await requirePermission('customers.view');
@@ -67,6 +77,9 @@ export async function POST(request: NextRequest) {
       validityValue,
       validityUnit,
       allowMultiDevice,
+      fupQuotaGb,
+      fupDownload,
+      fupUpload,
       hpp,
       ppnActive,
       ppnRate,
@@ -95,6 +108,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    const fup = fupData(fupQuotaGb, fupDownload, fupUpload);
+    if (!fup) return NextResponse.json({ error: FUP_ERROR }, { status: 400 });
+
     const finalGroupName = String(groupName).trim();
     const finalMikrotikProfileName = finalGroupName;
     const finalIpPoolName = typeof ipPoolName === 'string' ? ipPoolName.trim() || null : null;
@@ -113,6 +129,7 @@ export async function POST(request: NextRequest) {
         uploadSpeed: parseInt(uploadSpeed),
         rateLimit: fixLegacyOrder(rateLimit, downloadSpeed, uploadSpeed) || mikrotikRate(downloadSpeed, uploadSpeed),
         limitVersion: 1,
+        ...fup,
         validityValue: parseInt(validityValue),
         validityUnit,
         sharedUser: allowMultiDevice === true,
@@ -188,6 +205,9 @@ export async function PUT(request: NextRequest) {
       validityValue,
       validityUnit,
       allowMultiDevice,
+      fupQuotaGb,
+      fupDownload,
+      fupUpload,
       isActive,
       hiddenFromPublic,
       hpp,
@@ -260,6 +280,12 @@ export async function PUT(request: NextRequest) {
       updateData.rateLimit = fixLegacyOrder(bodyRateLimit, downloadSpeed ?? currentProfile.downloadSpeed, uploadSpeed ?? currentProfile.uploadSpeed);
     }
     updateData.limitVersion = 1;
+    // Klien yang tidak mengirim fupQuotaGb (APK) tidak mengubah FUP.
+    if (fupQuotaGb !== undefined) {
+      const fup = fupData(fupQuotaGb, fupDownload, fupUpload);
+      if (!fup) return NextResponse.json({ error: FUP_ERROR }, { status: 400 });
+      Object.assign(updateData, fup);
+    }
     if (validityValue) updateData.validityValue = parseInt(validityValue);
     if (validityUnit) updateData.validityUnit = validityUnit;
     if (allowMultiDevice !== undefined) updateData.sharedUser = allowMultiDevice === true;

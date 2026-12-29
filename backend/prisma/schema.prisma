@@ -513,6 +513,9 @@ model pppoeCustomer {
 }
 
 model pppoeProfile {
+  fupQuotaGb   Int? // null = tanpa FUP
+  fupDownload  Int? // Mbps setelah kuota habis
+  fupUpload    Int?
   limitVersion Int? // null = dibuat sebelum urutan upload/download diperbaiki
   id                  String                      @id
   name                String                      @unique
@@ -3660,4 +3663,22 @@ model deviceStatusState {
   @@unique([kind, refId])
   @@index([kind])
   @@map("device_status_states")
+}
+
+// Pemakaian FUP per pelanggan per bulan (zona waktu perusahaan).
+model fupUsage {
+  userId String
+  period String @db.VarChar(7)
+  bytes  BigInt @default(0)
+
+  @@id([userId, period])
+}
+
+// Total terakhir tiap sesi, supaya sesi yang melewati pergantian bulan dihitung per selisih.
+model fupSession {
+  sessionId String   @id @db.VarChar(32)
+  bytes     BigInt
+  updatedAt DateTime @updatedAt
+
+  @@index([updatedAt])
 }
