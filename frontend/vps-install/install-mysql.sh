@@ -155,6 +155,16 @@ install_mysql_server() {
         print_error "${MYSQL_SERVICE} is not running after installation"
         return 1
     }
+
+    enable_native_password || return 1
+}
+
+# MySQL 8.4 (Ubuntu 26.04) mematikan plugin mysql_native_password secara default.
+# Awalan loose- membuat versi yang tidak mengenal opsi ini mengabaikannya.
+enable_native_password() {
+    [ -d /etc/mysql/mysql.conf.d ] || return 0
+    printf '[mysqld]\nloose-mysql_native_password=ON\n' > /etc/mysql/mysql.conf.d/salfanet-auth.cnf
+    mysql_service_ctl restart && ensure_mysql_running
 }
 
 secure_mysql() {

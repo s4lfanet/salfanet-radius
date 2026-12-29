@@ -42,7 +42,6 @@ install_system_packages() {
         vim \
         htop \
         chrony \
-        ntpdate \
         sshpass \
         expect \
         snmp \
@@ -214,8 +213,8 @@ verify_ppp_tun_setup() {
     echo "  💡 If SSH issues occur, check from console: systemctl status ssh"
     
     # Check loaded modules
-    local PPP_LOADED=$(lsmod | grep -c ppp_generic 2>/dev/null || echo 0)
-    local TUN_LOADED=$(lsmod | grep -c "^tun " 2>/dev/null || echo 0)
+    local PPP_LOADED=$(lsmod | grep -c ppp_generic || true)
+    local TUN_LOADED=$(lsmod | grep -c "^tun " || true)
     
     if [ "$PPP_LOADED" -gt 0 ]; then
         echo "  ✅ PPP kernel modules loaded ($(lsmod | grep ppp | wc -l) modules)"
