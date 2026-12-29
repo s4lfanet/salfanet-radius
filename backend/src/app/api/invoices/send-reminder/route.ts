@@ -8,6 +8,17 @@ import { buildPaidInvoiceMessage } from '@/server/services/notifications/invoice
 import { settleWaEntity } from '@/server/services/notifications/wa-outbox.service'
 import { EmailService } from '@/server/services/notifications/email.service'
 
+type ChannelResult = { success: boolean; error?: string }
+
+/** With channel 'both', `errors` stays empty, so the reasons come from the results. */
+function failureReason(results: { whatsapp?: ChannelResult; email?: ChannelResult }): string {
+  const parts = [
+    results.whatsapp?.error && `WhatsApp: ${results.whatsapp.error}`,
+    results.email?.error && `Email: ${results.email.error}`,
+  ].filter(Boolean)
+  return parts.length > 0 ? `Tagihan tidak terkirim. ${parts.join('. ')}` : 'Tagihan tidak terkirim.'
+}
+
 /**
  * POST /api/invoices/send-reminder - Send invoice reminder via WhatsApp and/or Email
  * 
@@ -153,9 +164,9 @@ export async function POST(request: NextRequest) {
             results.whatsapp = { success: true }
             hasSuccess = true
           } else {
-            results.whatsapp = { success: false, error: 'No active WhatsApp provider configured' }
+            results.whatsapp = { success: false, error: 'Belum ada provider WhatsApp aktif. Aktifkan di menu WhatsApp.' }
             if (channel === 'whatsapp') {
-              errors.push('No active WhatsApp provider configured')
+              errors.push('Belum ada provider WhatsApp aktif. Aktifkan di menu WhatsApp.')
             }
           }
         } catch (waError: any) {
@@ -166,9 +177,9 @@ export async function POST(request: NextRequest) {
           }
         }
       } else {
-        results.whatsapp = { success: false, error: 'Customer phone number not found' }
+        results.whatsapp = { success: false, error: 'Pelanggan belum punya nomor WhatsApp.' }
         if (channel === 'whatsapp') {
-          errors.push('Customer phone number not found')
+          errors.push('Pelanggan belum punya nomor WhatsApp.')
         }
       }
     }
@@ -200,9 +211,9 @@ export async function POST(request: NextRequest) {
           }
         }
       } else {
-        results.email = { success: false, error: 'Customer email not found' }
+        results.email = { success: false, error: 'Pelanggan belum punya alamat email.' }
         if (channel === 'email') {
-          errors.push('Customer email not found')
+          errors.push('Pelanggan belum punya alamat email.')
         }
       }
     }
@@ -221,7 +232,7 @@ export async function POST(request: NextRequest) {
     } else {
       return NextResponse.json({
         success: false,
-        error: errors.length > 0 ? errors.join('. ') : 'Failed to send reminder',
+        error: errors.length > 0 ? errors.join('. ') : failureReason(results),
         results
       }, { status: 500 })
     }
