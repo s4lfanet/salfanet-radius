@@ -38,6 +38,7 @@ export async function GET(_request: NextRequest) {
         batchSize: settings.batchSize,
         batchDelay: settings.batchDelay,
         randomize: settings.randomize,
+        botEnabled: settings.botEnabled,
         createdAt: settings.createdAt,
         updatedAt: settings.updatedAt
       }
@@ -60,7 +61,7 @@ export async function PUT(request: NextRequest) {
     if (!authCheck.authorized) return authCheck.response;
 
     const body = await request.json()
-    const { enabled, reminderDays, reminderTime, otpEnabled, otpExpiry, batchSize, batchDelay, randomize } = body
+    const { enabled, reminderDays, reminderTime, otpEnabled, otpExpiry, batchSize, batchDelay, randomize, botEnabled } = body
     
     // Validation
     if (typeof enabled !== 'boolean') {
@@ -115,6 +116,9 @@ export async function PUT(request: NextRequest) {
     }
     if (typeof batchDelay === 'number' && batchDelay > 0) {
       updateData.batchDelay = batchDelay
+    }
+    if (typeof botEnabled === 'boolean') {
+      updateData.botEnabled = botEnabled
     }
     if (typeof randomize === 'boolean') {
       updateData.randomize = randomize

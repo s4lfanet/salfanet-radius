@@ -15,6 +15,7 @@ interface ReminderSettings {
   reminderDays: number[];
   reminderTime: string;
   otpEnabled: boolean;
+  botEnabled?: boolean;
   otpExpiry: number;
   batchSize: number;
   batchDelay: number;
@@ -34,6 +35,7 @@ export default function NotificationSettingsPage() {
   const [batchSize, setBatchSize] = useState(10);
   const [batchDelay, setBatchDelay] = useState(60);
   const [randomize, setRandomize] = useState(true);
+  const [botEnabled, setBotEnabled] = useState(false);
   const [newDay, setNewDay] = useState('');
 
   // ─── React Query: Reminder settings ──────────────────────────────────────────
@@ -50,6 +52,7 @@ export default function NotificationSettingsPage() {
       setBatchSize(settingsData.settings.batchSize ?? 10);
       setBatchDelay(settingsData.settings.batchDelay ?? 60);
       setRandomize(settingsData.settings.randomize ?? true);
+      setBotEnabled(settingsData.settings.botEnabled ?? false);
     }
   }, [settingsData]);
 
@@ -100,7 +103,8 @@ export default function NotificationSettingsPage() {
           otpExpiry,
           batchSize,
           batchDelay,
-          randomize
+          randomize,
+          botEnabled
         })
       });
 
@@ -303,6 +307,17 @@ export default function NotificationSettingsPage() {
                 </div>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Perintah pelanggan */}
+        <div className="ao-card p-3">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-foreground">Balas perintah pelanggan</p>
+              <p className="text-xs text-muted-foreground">Pelanggan mengirim tagihan, status, atau menu dari nomor terdaftar. Hanya untuk WhatsApp Native. Tekan Simpan setelah mengubah.</p>
+            </div>
+            <Toggle checked={botEnabled} onChange={setBotEnabled} />
           </div>
         </div>
 
