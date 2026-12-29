@@ -8,6 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 29 Des 2026
 
+- Perbaikan penting: halaman admin dan portal pelanggan tidak bisa dibuka setelah update Pulsa & PPOB.
 - Perbaikan installer VPS 2 GB: swap ditambah sampai cukup untuk build, instalasi berhenti bila build gagal, dan cek akun admin tidak lagi error bcryptjs.
 - Perbaikan installer di Ubuntu 26.04: instalasi MySQL tidak lagi gagal (mysql_native_password) dan paket dasar terpasang (ntpdate dihapus).
 - Pulsa & PPOB lewat Digiflazz (semua produk prabayar) untuk admin, agen, dan pelanggan. Saldo agen/pelanggan dipotong dan dikembalikan otomatis bila gagal. Nonaktif sampai diaktifkan.

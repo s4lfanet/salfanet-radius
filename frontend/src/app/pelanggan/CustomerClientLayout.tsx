@@ -1,9 +1,8 @@
 'use client';
 
-import {
-  Smartphone, usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { Home, MessageSquare, User, Receipt, Shield, Menu, X, Package, Clock, LogOut, Bell, CheckCircle2, XCircle, Trash2, Wifi, FileText, PauseCircle, Gift, RefreshCcw, Gauge, Download } from 'lucide-react';
+import { Smartphone, Home, MessageSquare, User, Receipt, Shield, Menu, X, Package, Clock, LogOut, Bell, CheckCircle2, XCircle, Trash2, Wifi, FileText, PauseCircle, Gift, RefreshCcw, Gauge, Download } from 'lucide-react';
 import { usePpobActive } from '@/hooks/usePpobActive';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
