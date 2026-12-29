@@ -1,8 +1,10 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import {
+  Smartphone, usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Home, MessageSquare, User, Receipt, Shield, Menu, X, Package, Clock, LogOut, Bell, CheckCircle2, XCircle, Trash2, Wifi, FileText, PauseCircle, Gift, RefreshCcw, Gauge, Download } from 'lucide-react';
+import { usePpobActive } from '@/hooks/usePpobActive';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { onUnauthorized, apiCustomer } from '@/lib/api/client';
@@ -32,6 +34,7 @@ const menuItems: MenuItem[] = [
   { name: 'Tagihan',            href: '/pelanggan/invoices',  icon: FileText },
   { name: 'Perpanjang Paket',   href: '/pelanggan/renewal',   icon: RefreshCcw },
   { name: 'WiFi',               href: '/pelanggan/wifi',      icon: Wifi },
+  { name: 'Pulsa & PPOB',       href: '/pelanggan/ppob',      icon: Smartphone },
   { name: 'Speed Test',         href: '/pelanggan/speedtest', icon: Gauge },
   { name: 'Bantuan',            href: '/pelanggan/tickets',   icon: MessageSquare },
   { name: 'Ajak Teman',         href: '/pelanggan/referral',  icon: Gift },
@@ -57,6 +60,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
   const apk = useApkRelease('customer');
   const [companyLogo, setCompanyLogo] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const ppobActive = usePpobActive();
   const [bellOpen, setBellOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   // null = not yet checked (SSR), true/false after client mounts
@@ -335,7 +339,7 @@ function CustomerLayoutInner({ children }: { children: React.ReactNode }) {
 
         {/* Navigation */}
         <nav aria-label="Main navigation" className="p-3 space-y-1 flex-1 min-h-0 overflow-y-auto">
-          {menuItems.map((item, navIdx) => {
+          {menuItems.filter((item) => ppobActive || item.href !== '/pelanggan/ppob').map((item, navIdx) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             return (

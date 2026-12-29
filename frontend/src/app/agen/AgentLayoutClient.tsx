@@ -14,8 +14,10 @@ import {
   Wifi,
   LifeBuoy,
   Clock,
+  Smartphone,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { usePpobActive } from '@/hooks/usePpobActive';
 import { onUnauthorized, apiAgent } from '@/lib/api/client';
 import AgentNotificationDropdown from '@/components/agent/NotificationDropdown';
 import SidebarPushToggle from '@/components/push/SidebarPushToggle';
@@ -47,6 +49,11 @@ const menuItems: MenuItem[] = [
     titleKey: 'agent.portal.vouchers',
     icon: <Ticket className="w-4 h-4" />,
     href: '/agen/vouchers',
+  },
+  {
+    titleKey: 'agent.portal.ppob',
+    icon: <Smartphone className="w-4 h-4" />,
+    href: '/agen/ppob',
   },
   {
     titleKey: 'agent.portal.sessions',
@@ -82,6 +89,7 @@ function AgentSidebar({
 }) {
   const pathname = usePathname();
   const { t } = useTranslation();
+  const ppobActive = usePpobActive();
 
   return (
     <>
@@ -147,7 +155,7 @@ function AgentSidebar({
 
         {/* Navigation */}
         <nav aria-label="Main navigation" className="p-3 space-y-1 flex-1 min-h-0 overflow-y-auto">
-          {menuItems.map((item, navIdx) => (
+          {menuItems.filter((item) => ppobActive || item.href !== '/agen/ppob').map((item, navIdx) => (
             <Link
               key={item.href}
               href={item.href}

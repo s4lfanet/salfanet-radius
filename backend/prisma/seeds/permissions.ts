@@ -84,6 +84,9 @@ export const PERMISSIONS = [
   // INVENTORY (stok barang)
   { key: 'inventory.view', name: 'View Inventory', category: 'INVENTORY', description: 'View stock items and movements' },
   { key: 'inventory.manage', name: 'Manage Inventory', category: 'INVENTORY', description: 'Manage stock items, movements, categories and suppliers' },
+  { key: 'digiflazz.view', name: 'View PPOB', category: 'PPOB', description: 'View Digiflazz products and transactions' },
+  { key: 'digiflazz.sell', name: 'Sell PPOB', category: 'PPOB', description: 'Create Digiflazz transactions from the admin panel' },
+  { key: 'digiflazz.manage', name: 'Manage PPOB', category: 'PPOB', description: 'Change Digiflazz account, markup and product list' },
 
   // KEPEGAWAIAN (attendance, tracking, payroll)
   { key: 'attendance.view', name: 'View Attendance', category: 'KEPEGAWAIAN', description: 'View employees, shifts and attendance' },
@@ -121,6 +124,8 @@ export const ROLE_TEMPLATES: Record<AdminRole, string[]> = {
     'payroll.manage',
     'payroll.approve',
     'inventory.view',
+    'digiflazz.view',
+    'digiflazz.sell',
   ],
 
   CUSTOMER_SERVICE: [

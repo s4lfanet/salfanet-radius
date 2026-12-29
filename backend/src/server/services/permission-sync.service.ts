@@ -27,7 +27,7 @@ export async function syncPermissions(): Promise<{ created: number; userLinks: n
   }
 
   // Kategori yang ditambahkan setelah seed awal harus disambungkan ke role di sini.
-  const syncedCategories = ['KEPEGAWAIAN', 'INVENTORY'];
+  const syncedCategories = ['KEPEGAWAIAN', 'INVENTORY', 'PPOB'];
   const syncedKeys = PERMISSIONS.filter((p) => syncedCategories.includes(p.category)).map((p) => p.key);
 
   for (const [role, keys] of Object.entries(ROLE_TEMPLATES)) {
