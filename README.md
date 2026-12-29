@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.27 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.28 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1131,6 +1131,7 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### 29 Des 2026
 
+- Perbaikan: rate limit paket PPPoE dan Hotspot kini upload/download (paket tidak simetris sebelumnya terbalik); Shared User sesuai centang. APK 2.0.28.
 - Perintah WhatsApp Native (tagihan, status, menu) untuk nomor pelanggan terdaftar; nonaktif sampai dinyalakan.
 - Menu baru Stok Barang: barang, masuk/keluar/penyesuaian, riwayat, kategori dan supplier, tanda stok menipis.
 - APK 2.0.27: peta admin menandai pelanggan offline; APK teknisi punya Peta Pelanggan (ODP, garis, Posisi saya).
