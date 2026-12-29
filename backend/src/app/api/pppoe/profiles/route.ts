@@ -3,8 +3,14 @@ import { prisma } from '@/server/db/client';
 import { changePPPoERateLimit } from '@/server/services/mikrotik/rate-limit';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { cacheAside, invalidateKey, CACHE_KEYS, CACHE_TTL } from '@/server/cache/redis';
+import { mikrotikRate } from '@/server/services/mikrotik/speed-order';
 
 // GET - List all PPPoE profiles with user count
+/** APK lama mengirim rate limit sederhana dengan urutan download/upload. */
+function fixLegacyOrder(rateLimit: string | undefined, download: number | string, upload: number | string) {
+  return rateLimit === `${download}M/${upload}M` ? mikrotikRate(download, upload) : rateLimit;
+}
+
 export async function GET() {
   try {
     const authCheck = await requirePermission('customers.view');
@@ -60,7 +66,7 @@ export async function POST(request: NextRequest) {
       rateLimit,
       validityValue,
       validityUnit,
-      sharedUser,
+      allowMultiDevice,
       hpp,
       ppnActive,
       ppnRate,
@@ -72,9 +78,9 @@ export async function POST(request: NextRequest) {
     let uploadSpeed = rawUploadSpeed;
 
     if (rateLimit && !downloadSpeed && !uploadSpeed) {
-      // Extract download/upload from rateLimit (first part before space)
+      // Bagian pertama rateLimit: upload/download
       const speedPart = rateLimit.split(' ')[0]; // e.g., "10M/5M" from "10M/5M 0/0 0/0 8 0/0"
-      const [dl, ul] = speedPart.split('/');
+      const [ul, dl] = speedPart.split('/');
       if (dl && ul) {
         // Remove 'M', 'k', etc. suffix and parse
         downloadSpeed = parseInt(dl.replace(/[^0-9]/g, '')) || 0;
@@ -105,10 +111,11 @@ export async function POST(request: NextRequest) {
         price: parseInt(price),
         downloadSpeed: parseInt(downloadSpeed),
         uploadSpeed: parseInt(uploadSpeed),
-        rateLimit: rateLimit || `${downloadSpeed}M/${uploadSpeed}M`,
+        rateLimit: fixLegacyOrder(rateLimit, downloadSpeed, uploadSpeed) || mikrotikRate(downloadSpeed, uploadSpeed),
+        limitVersion: 1,
         validityValue: parseInt(validityValue),
         validityUnit,
-        sharedUser: sharedUser !== undefined ? sharedUser : true,
+        sharedUser: allowMultiDevice === true,
         isActive: true,
         hpp: hpp !== undefined ? parseInt(hpp) || null : null,
         ppnActive: ppnActive === true,
@@ -120,7 +127,7 @@ export async function POST(request: NextRequest) {
     // Sync to FreeRADIUS in background — don't block the HTTP response
     void (async () => {
       try {
-        const finalRateLimit = rateLimit || `${downloadSpeed}M/${uploadSpeed}M`;
+        const finalRateLimit = profile.rateLimit!;
         const existingGroup = await prisma.radgroupreply.findFirst({
           where: { groupname: finalGroupName, attribute: 'Mikrotik-Group' },
         });
@@ -131,7 +138,7 @@ export async function POST(request: NextRequest) {
               { groupname: finalGroupName, attribute: 'Mikrotik-Rate-Limit', op: ':=', value: finalRateLimit },
             ],
           });
-          if (sharedUser !== false) {
+          if (allowMultiDevice !== true) {
             await prisma.radgroupcheck.create({
               data: { groupname: finalGroupName, attribute: 'Simultaneous-Use', op: ':=', value: '1' },
             });
@@ -180,7 +187,7 @@ export async function PUT(request: NextRequest) {
       rateLimit: bodyRateLimit,
       validityValue,
       validityUnit,
-      sharedUser,
+      allowMultiDevice,
       isActive,
       hiddenFromPublic,
       hpp,
@@ -205,7 +212,7 @@ export async function PUT(request: NextRequest) {
     // Only extract speeds from rateLimit if downloadSpeed or uploadSpeed not provided
     if (bodyRateLimit && (!rawDownloadSpeed || !rawUploadSpeed)) {
       const speedPart = bodyRateLimit.split(' ')[0];
-      const [dl, ul] = speedPart.split('/');
+      const [ul, dl] = speedPart.split('/');
       if (dl && ul) {
         if (!rawDownloadSpeed) {
           downloadSpeed = parseInt(dl.replace(/[^0-9]/g, '')) || 0;
@@ -249,10 +256,13 @@ export async function PUT(request: NextRequest) {
     if (price) updateData.price = parseInt(price);
     if (downloadSpeed !== undefined) updateData.downloadSpeed = parseInt(downloadSpeed.toString());
     if (uploadSpeed !== undefined) updateData.uploadSpeed = parseInt(uploadSpeed.toString());
-    if (bodyRateLimit !== undefined) updateData.rateLimit = bodyRateLimit;
+    if (bodyRateLimit !== undefined) {
+      updateData.rateLimit = fixLegacyOrder(bodyRateLimit, downloadSpeed ?? currentProfile.downloadSpeed, uploadSpeed ?? currentProfile.uploadSpeed);
+    }
+    updateData.limitVersion = 1;
     if (validityValue) updateData.validityValue = parseInt(validityValue);
     if (validityUnit) updateData.validityUnit = validityUnit;
-    if (sharedUser !== undefined) updateData.sharedUser = sharedUser;
+    if (allowMultiDevice !== undefined) updateData.sharedUser = allowMultiDevice === true;
     if (isActive !== undefined) updateData.isActive = isActive;
     if (hiddenFromPublic !== undefined) updateData.hiddenFromPublic = hiddenFromPublic === true;
     if (hpp !== undefined) updateData.hpp = hpp !== null ? (parseInt(hpp) || null) : null;
@@ -265,7 +275,7 @@ export async function PUT(request: NextRequest) {
     });
 
     // Return immediately — RADIUS re-sync + MikroTik CoA run in background
-    if (normalizedGroupName || normalizedMikrotikProfileName !== undefined || parsedFromRateLimit || bodyRateLimit || sharedUser !== undefined) {
+    if (normalizedGroupName || normalizedMikrotikProfileName !== undefined || parsedFromRateLimit || bodyRateLimit || allowMultiDevice !== undefined) {
       void (async () => {
         try {
           const oldGroupName = currentProfile.groupName;
@@ -273,7 +283,7 @@ export async function PUT(request: NextRequest) {
           const newMikrotikProfileName = newGroupName;
           const newDownload = downloadSpeed !== undefined ? downloadSpeed : currentProfile.downloadSpeed;
           const newUpload = uploadSpeed !== undefined ? uploadSpeed : currentProfile.uploadSpeed;
-          const rateLimit = bodyRateLimit || `${newDownload}M/${newUpload}M`;
+          const rateLimit = profile.rateLimit || mikrotikRate(newDownload, newUpload);
 
           await prisma.radgroupreply.deleteMany({ where: { groupname: oldGroupName } });
           await prisma.radgroupcheck.deleteMany({ where: { groupname: oldGroupName, attribute: 'Simultaneous-Use' } });
@@ -283,8 +293,7 @@ export async function PUT(request: NextRequest) {
               { groupname: newGroupName, attribute: 'Mikrotik-Rate-Limit', op: ':=', value: rateLimit },
             ],
           });
-          const finalSharedUser = sharedUser !== undefined ? sharedUser : currentProfile.sharedUser;
-          if (finalSharedUser) {
+          if (!profile.sharedUser) {
             await prisma.radgroupcheck.create({
               data: { groupname: newGroupName, attribute: 'Simultaneous-Use', op: ':=', value: '1' },
             });

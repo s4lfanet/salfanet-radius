@@ -155,11 +155,11 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    // Parse speed string (e.g. "10M/5M") to downloadSpeed / uploadSpeed numbers
+    // Parse speed string (upload/download, mis. "5M/10M") to downloadSpeed / uploadSpeed numbers
     const parseSpeed = (speed: string | null) => {
       if (!speed) return { downloadSpeed: 0, uploadSpeed: 0 };
       const part = speed.split(' ')[0]; // take first segment before space
-      const [dl, ul] = part.split('/');
+      const [ul, dl] = part.split('/');
       const parse = (s: string | undefined) => {
         if (!s) return 0;
         const n = parseInt(s.replace(/[^0-9]/g, '')) || 0;

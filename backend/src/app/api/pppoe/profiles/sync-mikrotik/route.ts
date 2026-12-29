@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
 import { requirePermission, requireAnyPermission } from '@/server/middleware/api-auth';
 import { RouterOSAPI } from 'node-routeros';
+import { mikrotikRate } from '@/server/services/mikrotik/speed-order';
 
 const CMD_TIMEOUT = 12_000; // 12 seconds per command
 
@@ -162,7 +163,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
     }
 
-    const rateLimit = profile.rateLimit || `${profile.downloadSpeed}M/${profile.uploadSpeed}M`;
+    const rateLimit = profile.rateLimit || mikrotikRate(profile.downloadSpeed, profile.uploadSpeed);
     const resolvedMikrotikProfileName = String(profile.groupName || profile.name).trim();
     const resolvedIpPoolName = typeof ipPoolName === 'string' ? ipPoolName.trim() : (profile.ipPoolName || '');
     const resolvedLocalAddress = typeof localAddress === 'string' ? localAddress.trim() : '';

@@ -3,6 +3,12 @@ import { prisma } from '@/server/db/client'
 import { syncProfileToRadius } from '@/server/services/radius/hotspot-sync.service'
 import { syncHotspotProfileToAllLocalRouters, deleteHotspotProfileFromAllLocalRouters } from '@/server/services/mikrotik/hotspot-profile.service'
 import { requirePermission } from '@/server/middleware/api-auth'
+import { swapPairs } from '@/server/services/mikrotik/speed-order';
+
+/** APK lama mengirim "download/upload" tanpa speedOrder. */
+function normalizeSpeed(speed: string, speedOrder: unknown) {
+  return speedOrder === 1 || /\s/.test(speed.trim()) ? speed : swapPairs(speed.trim());
+}
 
 export async function GET() {
   try {
@@ -40,6 +46,7 @@ export async function POST(request: Request) {
       resellerFee,
       speed,
       groupProfile,
+      speedOrder,
       sharedUsers,
       validityValue,
       validityUnit,
@@ -67,7 +74,8 @@ export async function POST(request: Request) {
         costPrice: parseInt(costPrice),
         resellerFee: parseInt(resellerFee) || 0,
         sellingPrice,
-        speed,
+        speed: normalizeSpeed(speed, speedOrder),
+        speedOrder: 1,
         groupProfile,
         sharedUsers: parseInt(sharedUsers) || 1,
         validityValue: parseInt(validityValue),
@@ -124,6 +132,7 @@ export async function PUT(request: Request) {
       resellerFee,
       speed,
       groupProfile,
+      speedOrder,
       sharedUsers,
       validityValue,
       validityUnit,
@@ -148,7 +157,8 @@ export async function PUT(request: Request) {
         costPrice: parseInt(costPrice),
         resellerFee: parseInt(resellerFee) || 0,
         sellingPrice,
-        speed,
+        speed: normalizeSpeed(speed, speedOrder),
+        speedOrder: 1,
         groupProfile,
         sharedUsers: parseInt(sharedUsers) || 1,
         validityValue: parseInt(validityValue),

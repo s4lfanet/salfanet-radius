@@ -8,6 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 29 Des 2026
 
+- Perbaikan: rate limit paket PPPoE dan Hotspot kini upload/download (paket tidak simetris sebelumnya terbalik); Shared User sesuai centang. APK 2.0.28.
 - Perintah WhatsApp Native (tagihan, status, menu) untuk nomor pelanggan terdaftar; nonaktif sampai dinyalakan.
 - Menu baru Stok Barang: barang, masuk/keluar/penyesuaian, riwayat, kategori dan supplier, tanda stok menipis.
 - APK 2.0.27: peta admin menandai pelanggan offline; APK teknisi punya Peta Pelanggan (ODP, garis, Posisi saya).

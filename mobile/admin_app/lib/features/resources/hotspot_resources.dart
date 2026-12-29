@@ -40,7 +40,8 @@ CrudConfig hotspotProfilesConfig() {
     final burst = (v.remove('speedBurst') as String?)?.trim();
     return {
       ...v,
-      'speed': burst != null && burst.isNotEmpty ? burst : '${dl}M/${ul}M',
+      'speed': burst != null && burst.isNotEmpty ? burst : '${ul}M/${dl}M',
+      'speedOrder': 1,
       'usageQuota': quota == null || quota <= 0 ? null : (quota * (unit == 'GB' ? 1 << 30 : 1 << 20)).floor(),
       'usageDuration': (v['usageDuration'] as num?) == null || (v['usageDuration'] as num) <= 0 ? null : v['usageDuration'],
     };
@@ -60,8 +61,8 @@ CrudConfig hotspotProfilesConfig() {
     final gb = quota != null && quota >= (1 << 30) && quota % (1 << 30) == 0;
     return {
       ...p,
-      'speedDownload': simple.isNotEmpty ? mbps(simple[0]) : null,
-      'speedUpload': simple.length > 1 ? mbps(simple[1]) : null,
+      'speedDownload': simple.length > 1 ? mbps(simple[1]) : (simple.isNotEmpty ? mbps(simple[0]) : null),
+      'speedUpload': simple.isNotEmpty ? mbps(simple[0]) : null,
       'speedBurst': parts.length >= 3 ? speed : null,
       'usageQuotaValue': quota == null ? null : (gb ? quota / (1 << 30) : quota / (1 << 20)).round(),
       'usageQuotaUnit': gb ? 'GB' : 'MB',
