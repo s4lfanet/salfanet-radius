@@ -19,7 +19,8 @@ if [ ! -d "$APP_DIR" ]; then
   exit 1
 fi
 
-cd "$APP_DIR"
+# Modul Node ada di backend/ (workspace), bukan di akar aplikasi.
+if [ -d "$APP_DIR/backend" ]; then cd "$APP_DIR/backend"; else cd "$APP_DIR"; fi
 
 node <<'NODE'
 const bcrypt = require('bcryptjs');
