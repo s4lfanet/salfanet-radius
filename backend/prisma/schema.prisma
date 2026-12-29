@@ -3682,3 +3682,46 @@ model fupSession {
 
   @@index([updatedAt])
 }
+
+model digiflazzSetting {
+  id             String  @id @default("default")
+  username       String  @default("")
+  apiKey         String  @default("")
+  webhookSecret  String  @default("")
+  agentMarkup    Int     @default(0)
+  customerMarkup Int     @default(0)
+  isActive       Boolean @default(false)
+  testing        Boolean @default(false)
+}
+
+model digiflazzProduct {
+  sku         String  @id
+  name        String
+  category    String
+  brand       String
+  cost        Int
+  isAvailable Boolean @default(true)
+
+  @@index([category, brand])
+}
+
+model digiflazzTransaction {
+  id          String   @id // ref_id yang dikirim ke Digiflazz
+  buyerType   String   @db.VarChar(10) // AGENT, ADMIN, CUSTOMER
+  buyerId     String
+  buyerName   String
+  sku         String
+  productName String
+  customerNo  String   @db.VarChar(40)
+  cost        Int
+  price       Int
+  status      String   @default("PENDING") @db.VarChar(10)
+  message     String?
+  sn          String?  @db.Text
+  dedupeKey   String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([buyerType, buyerId, createdAt])
+  @@index([status, createdAt])
+}

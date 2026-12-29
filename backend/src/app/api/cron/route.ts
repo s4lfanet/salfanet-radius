@@ -258,6 +258,11 @@ export async function POST(request: NextRequest) {
           result = await runFupCheck()
           break
         }
+        case 'digiflazz_check': {
+          const { checkPending } = await import('@/server/services/digiflazz.service')
+          result = await checkPending()
+          break
+        }
         case 'connectivity_monitor': {
           const { runConnectivityMonitor } = await import('@/server/services/network/connectivity-monitor.service')
           result = { success: true, ...(await runConnectivityMonitor()) }

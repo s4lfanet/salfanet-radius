@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback, Suspense, useRef } from 'react';
+import {
+  Smartphone, useState, useEffect, useCallback, Suspense, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useSession, signOut, SessionProvider } from 'next-auth/react';
@@ -332,6 +333,12 @@ const menuGroups: MenuGroup[] = [
         requiredPermission: 'users.view',
       },
       {
+        titleKey: 'nav.ppob',
+        icon: <Smartphone className="w-4 h-4" />,
+        href: '/admin/ppob',
+        requiredPermission: 'digiflazz.view',
+      },
+      {
         titleKey: 'nav.inventory',
         icon: <Package className="w-4 h-4" />,
         href: '/admin/inventory',
@@ -469,6 +476,7 @@ const NAV_TONE: Record<string, string> = {
   'nav.manageCollectors': 'ao-tone-emerald',
   'nav.kepegawaian': 'ao-tone-sky',
   'nav.inventory': 'ao-tone-amber',
+  'nav.ppob': 'ao-tone-emerald',
   'nav.settingsMenu': 'ao-tone-slate',
   'nav.notifications': 'ao-tone-red',
   'nav.pushNotifications': 'ao-tone-violet',

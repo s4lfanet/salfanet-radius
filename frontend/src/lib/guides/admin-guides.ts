@@ -1492,6 +1492,23 @@ export const GUIDES: PageGuide[] = [
     ],
   },
   {
+    path: '/admin/ppob',
+    title: 'Pulsa & PPOB',
+    section: S.management,
+    summary: 'Jual produk prabayar Digiflazz: pulsa, paket data, token PLN, e-wallet, dan voucher game. Bisa dipakai admin, agen, dan pelanggan.',
+    steps: [
+      'Di tab Pengaturan, isi username dan API key Digiflazz, lalu daftarkan IP server di Digiflazz.',
+      'Isi untung per transaksi, simpan, lalu klik Ambil daftar produk.',
+      'Isi secret webhook yang sama dengan di Digiflazz. URL webhook: alamat web diikuti /api/digiflazz/webhook.',
+      'Centang Aktifkan penjualan. Menu Pulsa & PPOB muncul di portal agen dan pelanggan.',
+    ],
+    notes: [
+      'Agen dan pelanggan membayar dari saldo. Saldo kembali otomatis bila Digiflazz menyatakan gagal.',
+      'Transaksi berstatus Diproses dicek ulang tiap 2 menit selama 3 hari. Setelah itu cek manual di Digiflazz.',
+      'Penjualan oleh admin tidak otomatis tercatat di Keuangan.',
+    ],
+  },
+  {
     path: '/admin/kepegawaian/laporan',
     title: 'Laporan Absensi',
     section: S.management,
