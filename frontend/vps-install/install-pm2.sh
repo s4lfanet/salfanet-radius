@@ -82,26 +82,37 @@ check_and_create_swap() {
     
     print_info "System memory: ${TOTAL_MEM}MB total, ${AVAILABLE_MEM}MB available"
     
-    if [ "$TOTAL_MEM" -lt "3000" ]; then
-        print_warning "Low memory system detected (< 3GB RAM) — creating swap for build safety"
-        
-        if [ ! -f /swapfile ]; then
-            print_info "Creating 2GB swap file (one-time setup, 2-3 minutes)..."
-            
-            dd if=/dev/zero of=/swapfile bs=1M count=2048 status=progress 2>&1 | grep -v "records"
-            chmod 600 /swapfile
-            mkswap /swapfile
-            swapon /swapfile
-            echo '/swapfile none swap sw 0 0' >> /etc/fstab
-            
-            print_success "Swap file created and activated"
-            free -h
-        else
-            print_success "Swap file already exists"
-            swapon /swapfile 2>/dev/null || true
-        fi
+    ensure_build_memory "$TOTAL_MEM"
+}
+
+# Build Next.js butuh sekitar 4,5 GB RAM + swap. Swap bawaan VPS sering terlalu kecil,
+# jadi yang dihitung totalnya, bukan ada atau tidaknya /swapfile.
+ensure_build_memory() {
+    local RAM_MB="$1"
+    local NEED_MB=4500
+    local FILE=/swapfile-salfanet
+
+    swapon "$FILE" 2>/dev/null || true
+    local SWAP_MB=$(free -m | awk '/^Swap:/{print $2}')
+    if [ $((RAM_MB + SWAP_MB)) -ge "$NEED_MB" ]; then
+        print_success "Memory cukup untuk build (RAM ${RAM_MB}MB + swap ${SWAP_MB}MB)"
+        return 0
+    fi
+
+    local ADD_GB=$(( (NEED_MB - RAM_MB - SWAP_MB + 1023) / 1024 ))
+    local FREE_GB=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
+    if [ -e "$FILE" ] || [ "$FREE_GB" -lt $((ADD_GB + 4)) ]; then
+        print_warning "Swap tidak bisa ditambah otomatis (sisa disk ${FREE_GB}GB). Build mungkin gagal."
+        return 0
+    fi
+
+    print_info "Menambah swap ${ADD_GB}GB untuk build (RAM ${RAM_MB}MB + swap ${SWAP_MB}MB)..."
+    if dd if=/dev/zero of="$FILE" bs=1M count=$((ADD_GB * 1024)) status=none && chmod 600 "$FILE" && mkswap "$FILE" >/dev/null && swapon "$FILE"; then
+        grep -q "^$FILE " /etc/fstab || echo "$FILE none swap sw 0 0" >> /etc/fstab
+        print_success "Swap ${ADD_GB}GB aktif"
     else
-        print_success "Sufficient memory available"
+        rm -f "$FILE"
+        print_warning "Gagal membuat swap (umum di LXC: atur swap dari host Proxmox). Build mungkin gagal."
     fi
 }
 
@@ -799,8 +810,8 @@ install_pm2_and_build() {
     install_pm2
     check_and_create_swap
     create_pm2_config
-    build_application
-    start_pm2_app
+    build_application || return 1
+    start_pm2_app || return 1
     start_cron_service
     run_post_install_fixes
     create_deployment_script
