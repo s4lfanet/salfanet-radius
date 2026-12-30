@@ -24,9 +24,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.OutputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -234,7 +231,8 @@ class QrisNotificationListener : NotificationListenerService() {
             "pembayaran masuk", "pembayaran diterima", "qris berhasil", "received",
             "dapat pembayaran", "terima pembayaran", "dapat transfer", "terima transfer",
         )
-        private const val QUEUE_MAX_AGE_MS   = 24 * 60 * 60 * 1000L
+        private const val PREF_SEEN          = "seen_notifications"
+        private const val RECOVER_MAX_AGE_MS = 12 * 60 * 60 * 1000L
         private val timeFmt = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
     }
 
@@ -262,10 +260,12 @@ class QrisNotificationListener : NotificationListenerService() {
     private val queueHandler = Handler(Looper.getMainLooper())
     private val flushRunnable: Runnable = object : Runnable {
         override fun run() {
-            scope.launch { flushQueue() }
+            scope.launch { QrisOutbox.flush(this@QrisNotificationListener) }
             if (queueSize() > 0) queueHandler.postDelayed(this, 60_000L)
         }
     }
+    private fun queueSize() = QrisOutbox.size(prefs)
+
     private val rebindHandler = Handler(Looper.getMainLooper())
     private var rebindRetryCount = 0
     private val maxRebindRetries = 36
@@ -338,6 +338,35 @@ class QrisNotificationListener : NotificationListenerService() {
             .putString(PREF_DEBUG_CONNECTED_SINCE, timeFmt.format(Date()))
             .apply()
         Log.i(TAG, "Listener terhubung")
+        recoverMissed()
+        sendQueued()
+    }
+
+    /**
+     * Uang yang masuk saat listener mati masih ada di panel notifikasi:
+     * baca ulang yang belum pernah diproses.
+     */
+    private fun recoverMissed() {
+        val active = try { activeNotifications } catch (_: Exception) { null } ?: return
+        active.filter {
+            System.currentTimeMillis() - it.postTime < RECOVER_MAX_AGE_MS &&
+                it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0
+        }.sortedBy { it.postTime }.forEach { handle(it, recovered = true) }
+    }
+
+    private fun sendQueued() {
+        if (queueSize() == 0) return
+        queueHandler.removeCallbacks(flushRunnable)
+        queueHandler.post(flushRunnable)
+    }
+
+    /** true bila notifikasi ini (bukan sekadar nominalnya) sudah pernah diproses. */
+    private fun alreadySeen(mark: String): Boolean {
+        val seen = try { JSONArray(prefs.getString(PREF_SEEN, "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
+        val marks = (0 until seen.length()).map { seen.optString(it) }
+        if (mark in marks) return true
+        prefs.edit().putString(PREF_SEEN, JSONArray((marks + mark).takeLast(200)).toString()).apply()
+        return false
     }
 
     override fun onListenerDisconnected() {
@@ -365,7 +394,10 @@ class QrisNotificationListener : NotificationListenerService() {
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
-        sbn ?: return
+        handle(sbn ?: return, recovered = false)
+    }
+
+    private fun handle(sbn: StatusBarNotification, recovered: Boolean) {
         val packageName = sbn.packageName ?: return
 
         if (packageName in BLOCKED_APPS) return
@@ -394,7 +426,7 @@ class QrisNotificationListener : NotificationListenerService() {
         val rawText = listOf(title, text, bigText, textLines, subText)
             .filter { it.isNotEmpty() }.distinct().joinToString(" | ")
 
-        logRecentNotif(packageName, title)
+        if (!recovered) logRecentNotif(packageName, title)
         beat()
 
         if (!prefs.getBoolean(PREF_DEBUG_CONNECTED, false)) {
@@ -441,25 +473,25 @@ class QrisNotificationListener : NotificationListenerService() {
             return
         }
 
-        val now = System.currentTimeMillis()
+        if (alreadySeen("${sbn.key}|${sbn.postTime}|${rawText.hashCode()}")) return
+
+        // Android sering memperbarui notifikasi yang sama berturut-turut.
         val lastSent = recentlySent[amount] ?: 0L
-        if (now - lastSent < 60_000L) {
-            Log.d(TAG, "[${displayLabel}] Duplikat Rp${amount} diabaikan (${now - lastSent}ms lalu)")
-            prefs.edit().putString(PREF_DEBUG_LAST_RESULT,
-                "Duplikat diabaikan: Rp${amount}\n(${((now - lastSent) / 1000)}d lalu dari ${packageName})").apply()
+        if (kotlin.math.abs(sbn.postTime - lastSent) < 60_000L) {
+            Log.d(TAG, "[${displayLabel}] Duplikat Rp${amount} diabaikan")
+            prefs.edit().putString(PREF_DEBUG_LAST_RESULT, "Duplikat diabaikan: Rp${amount}\n(dari ${packageName})").apply()
             return
         }
-        recentlySent[amount] = now
-        recentlySent.entries.removeIf { now - it.value > 120_000L }
+        recentlySent[amount] = sbn.postTime
+        recentlySent.entries.removeIf { System.currentTimeMillis() - it.value > RECOVER_MAX_AGE_MS }
 
         Log.i(TAG, "[${displayLabel}] Terdeteksi: Rp${amount}")
         prefs.edit().putString(PREF_DEBUG_LAST_RESULT, "Mengirim Rp${amount} ke server...").apply()
 
-        playPaymentAlert(displayLabel, amount)
-        scope.launch {
-            sendToServer(serverUrl, deviceKey, deviceSecret, amount, packageName, rawText.take(255))
-            if (queueSize() > 0) flushQueue()
-        }
+        // Notifikasi lama yang disusulkan tidak dibacakan lagi.
+        if (System.currentTimeMillis() - sbn.postTime < 5 * 60_000L) playPaymentAlert(displayLabel, amount)
+        QrisOutbox.add(prefs, amount, packageName, rawText.take(255), sbn.postTime)
+        sendQueued()
     }
 
     private fun logRecentNotif(pkg: String, title: String) {
@@ -573,115 +605,6 @@ class QrisNotificationListener : NotificationListenerService() {
             }
         }
         return null
-    }
-
-    /** Sends one payment; returns true when the server gave a final answer. */
-    private fun sendToServer(
-        serverUrl: String,
-        deviceKey: String,
-        deviceSecret: String,
-        amount: Int,
-        sourceApp: String,
-        rawText: String,
-        queueOnFailure: Boolean = true,
-    ): Boolean {
-        try {
-            val url  = URL(serverUrl)
-            val conn = url.openConnection() as HttpURLConnection
-            conn.apply {
-                requestMethod  = "POST"
-                connectTimeout = 15_000
-                readTimeout    = 15_000
-                doOutput       = true
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                setRequestProperty("Accept", "application/json")
-                setRequestProperty("X-QRIS-Client", "SalfanetAndroid/3.1")
-            }
-            // Signed fresh on every attempt: the server only accepts a
-            // timestamp within 5 minutes and each nonce once.
-            val ts = System.currentTimeMillis() / 1000
-            val nonce = java.util.UUID.randomUUID().toString().replace("-", "")
-            val canonical = "$deviceKey|$amount|$ts|$nonce"
-            val mac = javax.crypto.Mac.getInstance("HmacSHA256")
-            mac.init(javax.crypto.spec.SecretKeySpec(deviceSecret.toByteArray(Charsets.UTF_8), "HmacSHA256"))
-            val sig = mac.doFinal(canonical.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
-            val payload = JSONObject().apply {
-                put("device_key", deviceKey)
-                put("amount",     amount)
-                put("source_app", sourceApp)
-                put("raw_text",   rawText)
-                put("timestamp",  ts)
-                put("nonce",      nonce)
-                put("signature",  sig)
-            }
-            conn.outputStream.use { os: OutputStream -> os.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-            val responseCode = conn.responseCode
-            val stream = if (responseCode in 200..299) conn.inputStream else conn.errorStream
-            val response = stream?.bufferedReader()?.readText() ?: ""
-            conn.disconnect()
-            Log.i(TAG, "Server [${responseCode}]: ${response}")
-            val json = try { JSONObject(response) } catch (_: Exception) { JSONObject() }
-            if (responseCode >= 500 || responseCode == 429) {
-                if (queueOnFailure) enqueue(amount, sourceApp, rawText)
-                prefs.edit().putString(PREF_DEBUG_LAST_RESULT,
-                    "Server sibuk (HTTP ${responseCode}), Rp${amount} diantrikan untuk dikirim ulang").apply()
-                return false
-            }
-            val resultMsg = when {
-                json.optBoolean("success") -> "TERCATAT: Rp${amount} lunas di server"
-                responseCode == 401 -> "Ditolak server: " + json.optString("error", "kunci tidak cocok")
-                else -> "Server: " + json.optString("error", "HTTP " + responseCode)
-            }
-            prefs.edit().putString(PREF_DEBUG_LAST_RESULT, resultMsg).apply()
-            return true
-        } catch (e: Exception) {
-            Log.e(TAG, "Gagal kirim ke server: ${e.message}")
-            if (queueOnFailure) enqueue(amount, sourceApp, rawText)
-            prefs.edit().putString(PREF_DEBUG_LAST_RESULT,
-                "Offline: Rp${amount} diantrikan, dikirim ulang otomatis").apply()
-            return false
-        }
-    }
-
-    private fun readQueue(): JSONArray =
-        try { JSONArray(prefs.getString(PREF_QUEUE, "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
-
-    private fun queueSize() = readQueue().length()
-
-    @Synchronized
-    private fun enqueue(amount: Int, sourceApp: String, rawText: String) {
-        val q = readQueue()
-        for (i in 0 until q.length()) {
-            val e = q.getJSONObject(i)
-            if (e.optInt("amount") == amount && e.optString("raw") == rawText) return
-        }
-        q.put(JSONObject().put("amount", amount).put("app", sourceApp).put("raw", rawText).put("at", System.currentTimeMillis()))
-        prefs.edit().putString(PREF_QUEUE, q.toString()).apply()
-        queueHandler.removeCallbacks(flushRunnable)
-        queueHandler.postDelayed(flushRunnable, 60_000L)
-    }
-
-    /**
-     * Retries queued payments. A payment that arrives after its QR expired
-     * is still sent: the server records it in the webhook log so the admin
-     * can match it by hand instead of it vanishing.
-     */
-    @Synchronized
-    private fun flushQueue() {
-        val serverUrl = prefs.getString(PREF_SERVER_URL, "") ?: ""
-        val deviceKey = prefs.getString(PREF_DEVICE_KEY, "") ?: ""
-        val deviceSecret = prefs.getString(PREF_DEVICE_SECRET, "") ?: ""
-        if (serverUrl.isEmpty() || deviceKey.isEmpty() || deviceSecret.isEmpty()) return
-        val q = readQueue()
-        val keep = JSONArray()
-        val now = System.currentTimeMillis()
-        for (i in 0 until q.length()) {
-            val e = q.getJSONObject(i)
-            if (now - e.optLong("at") > QUEUE_MAX_AGE_MS) continue
-            val done = sendToServer(serverUrl, deviceKey, deviceSecret, e.optInt("amount"), e.optString("app"), e.optString("raw"), queueOnFailure = false)
-            if (!done) keep.put(e)
-        }
-        prefs.edit().putString(PREF_QUEUE, keep.toString()).apply()
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {

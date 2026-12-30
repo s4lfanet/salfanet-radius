@@ -9,7 +9,8 @@ import android.util.Log
 class BootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+        // Juga setelah aplikasi diperbarui: update mematikan pemantauan.
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
 
         val prefs = context.getSharedPreferences(
             QrisNotificationListener.PREFS_NAME, Context.MODE_PRIVATE
