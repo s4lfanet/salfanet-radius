@@ -23,6 +23,7 @@ import {
   type LucideIcon,
   Ticket,
 } from 'lucide-react';
+import { ShopLinks } from './ShopLinks';
 
 interface Order {
   id: string;
@@ -263,6 +264,8 @@ export default function EVoucherManagementPage() {
           </button>
         </div>
       </div>
+
+      <ShopLinks />
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">

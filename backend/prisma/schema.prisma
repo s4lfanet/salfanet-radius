@@ -841,6 +841,7 @@ model voucherOrder {
   paidAt        DateTime?
   createdAt     DateTime              @default(now())
   updatedAt     DateTime              @updatedAt
+  routerId      String? // Router chosen by the shop link (/evoucher?nas=)
   vouchers      hotspotVoucher[]
   profile       hotspotProfile        @relation(fields: [profileId], references: [id])
 

@@ -17,6 +17,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { profileId, notificationMethod = 'both' } = body;
     const customerName = String(body.customerName ?? '').trim();
+    const nas = String(body.nas ?? '').trim();
     const quantity = Number(body.quantity ?? 1);
     // Keep only the contacts for the channels the buyer chose: the voucher
     // codes later go to every contact stored on the order.
@@ -61,6 +62,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // A shop link for one router: refuse rather than sell a voucher for the wrong one.
+    if (nas && !(await prisma.router.findFirst({ where: { id: nas, isActive: true }, select: { id: true } }))) {
+      return NextResponse.json({ error: 'Link router tidak berlaku. Minta link baru ke penjual.' }, { status: 400 });
+    }
+
     // Order number EVC-yyyyMMdd-NNNN on the company's calendar day. The
     // webhook reads the first three dash-separated parts, so the format
     // must stay three parts.
@@ -89,6 +95,7 @@ export async function POST(request: NextRequest) {
             id: crypto.randomUUID(),
             orderNumber: numberFor(count + attempt),
             profileId: profile.id,
+            routerId: nas || null,
             quantity,
             customerName,
             customerPhone,

@@ -24,6 +24,10 @@ export default function EVoucherPage() {
   const [selectedProfile, setSelectedProfile] = useState<Profile | null>(null);
   const [formData, setFormData] = useState({ name: '', phone: '', email: '', notificationMethod: 'both' });
   const [poweredBy, setPoweredBy] = useState('SALFANET RADIUS');
+  // Set by a per-router shop link (/evoucher?nas=<router id>)
+  const [nas, setNas] = useState('');
+  const [routerName, setRouterName] = useState('');
+  const [linkError, setLinkError] = useState('');
 
   useEffect(() => { loadProfiles(); loadCompanySettings(); }, []);
 
@@ -40,11 +44,14 @@ export default function EVoucherPage() {
 
   const loadProfiles = async () => {
     try {
-      const res = await fetch('/api/evoucher/profiles');
+      const fromLink = new URLSearchParams(window.location.search).get('nas') || '';
+      setNas(fromLink);
+      const res = await fetch(`/api/evoucher/profiles${fromLink ? `?nas=${encodeURIComponent(fromLink)}` : ''}`);
+      const data = await res.json();
       if (res.ok) {
-        const data = await res.json();
         setProfiles(data.profiles || []);
-      }
+        setRouterName(data.routerName || '');
+      } else if (fromLink) setLinkError(data.error || '');
     } catch (error) { console.error('Load profiles error:', error); }
     finally { setLoading(false); }
   };
@@ -64,7 +71,8 @@ export default function EVoucherPage() {
           customerPhone: formData.phone,
           customerEmail: formData.email,
           notificationMethod: formData.notificationMethod,
-          quantity: 1 
+          quantity: 1,
+          nas: nas || undefined,
         }),
       });
 
@@ -102,6 +110,7 @@ export default function EVoucherPage() {
           </div>
           <h1 className="salfanet-page-title">Beli Voucher WiFi</h1>
           <p className="text-sm text-muted-foreground/80 tracking-wide">Pilih paket sesuai kebutuhan Anda</p>
+          {routerName && <p className="mt-1 text-sm font-semibold text-foreground">{routerName}</p>}
         </div>
       </div>
 
@@ -118,7 +127,7 @@ export default function EVoucherPage() {
             {profiles.length === 0 ? (
               <div className="bg-card backdrop-blur-md border-2 border-dashed border-border rounded-lg p-6 text-center">
                 <Wifi className="w-8 h-8 text-primary/60 mx-auto mb-2" />
-                <p className="text-sm text-muted-foreground/60">Belum ada paket tersedia</p>
+                <p className="text-sm text-muted-foreground/60">{linkError || 'Belum ada paket tersedia'}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
