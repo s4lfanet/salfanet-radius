@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 30 Des 2026
+
+- E-Voucher: link toko sendiri untuk tiap router/NAS (menu E-Voucher). Voucher dari link itu dibuat untuk router tersebut.
+
+---
+
 ## 29 Des 2026
 
 - Halaman Tagihan: tombol kirim manual lewat WhatsApp Anda sendiri, tanpa gateway.

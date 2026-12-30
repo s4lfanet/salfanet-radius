@@ -174,6 +174,11 @@ async function handleVoucherOrder(
       log.info(`[Voucher Order] ⏭️  ${existingVouchers.length} vouchers already exist for ${order.orderNumber} — skipping generation`);
       vouchers.push(...existingVouchers);
     } else {
+      // The router may have been deleted since the order was placed.
+      const router = order.routerId
+        ? await prisma.router.findUnique({ where: { id: order.routerId }, select: { id: true } })
+        : null;
+
       for (let i = 0; i < order.quantity; i++) {
         // Generate unique voucher code
         let voucherCode = '';
@@ -196,6 +201,7 @@ async function handleVoucherOrder(
             batchCode: order.orderNumber,
             profileId: order.profileId,
             orderId: order.id,
+            routerId: router?.id ?? null,
             status: 'WAITING'
           }
         });
