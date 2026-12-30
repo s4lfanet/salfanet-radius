@@ -8,6 +8,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 30 Des 2026
 
+- Perbaikan voucher hotspot mode API/lokal: voucher yang sudah dipakai tidak lagi tertahan di status Menunggu (voucher tanpa router, pengguna yang sudah logout, dan catatan penjualan RouterOS lama).
 - E-Voucher: link toko sendiri untuk tiap router/NAS (menu E-Voucher). Voucher dari link itu dibuat untuk router tersebut.
 
 ---
