@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 30 Des 2026
+
+- Perbaikan voucher hotspot mode API/lokal: voucher yang sudah dipakai tidak lagi tertahan di status Menunggu (voucher tanpa router, pengguna yang sudah logout, dan catatan penjualan RouterOS lama).
+
+---
+
 ## 29 Des 2026
 
 - Halaman Tagihan: tombol kirim manual lewat WhatsApp Anda sendiri, tanpa gateway.
