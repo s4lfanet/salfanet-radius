@@ -4,6 +4,7 @@ import { settleOrder } from '@/server/services/payment/order-settlement.service'
 import crypto from 'crypto';
 import { createLogger } from '@/lib/logger';
 import { parseSessionWebhook } from '@/lib/xendit-session';
+import { tripayBaseAmount } from '@/server/services/payment/gateway-status';
 
 const log = createLogger('payment.webhook');
 
@@ -292,7 +293,7 @@ export async function POST(request: Request) {
       orderId = payload.merchant_ref;
       transactionId = payload.reference || '';
       paymentType = payload.payment_method || '';
-      amount = payload.total_amount ? parseInt(payload.total_amount.toString()) : undefined;
+      amount = tripayBaseAmount(payload.total_amount, payload.fee_customer);
 
       const tripayStatus = (payload.status || '').toUpperCase();
 
@@ -435,15 +436,15 @@ export async function POST(request: Request) {
 
     log.info(`[Webhook] Detecting order type for: ${orderId}`);
 
-    await settleOrder(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
+    const found = await settleOrder(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
 
     if (webhookLogId) {
       await prisma.webhookLog.update({
         where: { id: webhookLogId },
         data: {
           // Only now: a log marked successful makes later retries be ignored.
-          success: true,
-          errorMessage: null,
+          success: found,
+          errorMessage: found ? null : 'Order tidak ditemukan',
           response: JSON.stringify({ success: true, gateway, status, orderId })
         }
       });

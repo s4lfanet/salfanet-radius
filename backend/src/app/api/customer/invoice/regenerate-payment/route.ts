@@ -2,6 +2,7 @@
 import { prisma } from '@/server/db/client';
 import { createMidtransPayment } from '@/server/services/payment/midtrans.service';
 import { createXenditInvoice } from '@/server/services/payment/xendit.service';
+import { recordPendingPayment } from '@/server/services/payment/payment-reconcile.service';
 import { createDuitkuClient } from '@/server/services/payment/duitku.service';
 import { createTripayClient } from '@/server/services/payment/tripay.service';
 
@@ -84,6 +85,7 @@ export async function POST(request: NextRequest) {
     }
 
     let paymentUrl: string | null = null;
+    let reference = '';
     const orderId = `${invoice.invoiceNumber}-${Date.now()}`;
     const customerEmail = pppoeUser.email || `${pppoeUser.username}@customer.com`;
 
@@ -131,6 +133,7 @@ export async function POST(request: NextRequest) {
           baseUrl: appBaseUrl,
         });
         paymentUrl = result.invoiceUrl;
+        reference = result.id;
       } else if (gateway === 'duitku') {
         const duitku = createDuitkuClient(
           gatewayConfig.duitkuMerchantCode || '',
@@ -179,6 +182,7 @@ export async function POST(request: NextRequest) {
 
         if (result.success && result.data) {
           paymentUrl = result.data.checkout_url || result.data.pay_url || '';
+          reference = result.data.reference;
         } else {
           throw new Error(result.message || 'Failed to create Tripay payment');
         }
@@ -192,6 +196,7 @@ export async function POST(request: NextRequest) {
         where: { id: invoice.id },
         data: { paymentLink: paymentUrl }
       });
+      await recordPendingPayment({ gateway, orderId, amount: invoice.amount, transactionId: reference });
 
       console.log('[Regenerate Payment] Success! Payment URL:', paymentUrl);
 

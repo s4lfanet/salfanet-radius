@@ -149,7 +149,12 @@ export async function POST(req: NextRequest) {
       const existingPayment = await tx.payment.findFirst({
         where: { invoiceId },
       });
-      if (!existingPayment) {
+      if (existingPayment) {
+        await tx.payment.update({
+          where: { id: existingPayment.id },
+          data: { status: 'completed', method: `collector_${method}`, paidAt },
+        });
+      } else {
         await tx.payment.create({
           data: {
             id: crypto.randomUUID(),

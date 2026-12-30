@@ -2,6 +2,7 @@
 import { prisma } from '@/server/db/client';
 import { createMidtransPayment } from '@/server/services/payment/midtrans.service';
 import { createXenditInvoice } from '@/server/services/payment/xendit.service';
+import { recordPendingPayment } from '@/server/services/payment/payment-reconcile.service';
 import { createDuitkuClient } from '@/server/services/payment/duitku.service';
 import { createTripayClient } from '@/server/services/payment/tripay.service';
 import { nowWIB } from '@/lib/timezone';
@@ -79,6 +80,7 @@ export async function POST(request: NextRequest) {
 
     // Create invoice first so every gateway callback/redirect has stable token + orderId
     let paymentUrl: string | null = null;
+    let reference = '';
     const customerEmail = pppoeUser.email || `${pppoeUser.username}@customer.com`;
 
     const invoiceCount = await prisma.invoice.count();
@@ -167,6 +169,7 @@ export async function POST(request: NextRequest) {
           baseUrl: appBaseUrl,
         });
         paymentUrl = xenditResult.invoiceUrl;
+        reference = xenditResult.id;
         console.log('[Top-Up Direct] Xendit payment URL:', paymentUrl);
         
       } else if (gateway === 'duitku') {
@@ -247,6 +250,7 @@ export async function POST(request: NextRequest) {
 
         if (result.success && result.data) {
           paymentUrl = result.data.checkout_url || result.data.pay_url || '';
+          reference = result.data.reference;
           console.log('[Top-Up Direct] Tripay payment URL:', paymentUrl);
           console.log('[Top-Up Direct] Tripay reference:', result.data.reference);
         } else {
@@ -260,6 +264,7 @@ export async function POST(request: NextRequest) {
       }
 
       console.log('[Top-Up Direct] Payment created successfully, URL:', paymentUrl);
+      if (!useQris) await recordPendingPayment({ gateway, orderId, amount, transactionId: reference });
 
     } catch (paymentError: any) {
       console.error('[Top-Up Direct] Payment creation error:', paymentError);

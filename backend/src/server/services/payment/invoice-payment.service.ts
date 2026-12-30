@@ -31,7 +31,7 @@ export async function handleInvoicePayment(
   paidAt: Date | null,
   transactionId: string = '',
   webhookAmount?: number
-) {
+): Promise<boolean> {
   // Order ID formats:
   // 1. From /api/payment/create:        INV-${invoiceNumber}-${timestamp}-${hex}
   // 2. From /api/.../regenerate-payment: ${invoiceNumber}-${timestamp}
@@ -76,7 +76,7 @@ export async function handleInvoicePayment(
   if (!invoice) {
     log.error('Invoice not found for order', orderId, { extra: ['invoiceNumber:', invoiceNumber] });
     // Gracefully ignore unknown payments (e.g., fixed-payment-code) to avoid retries
-    return;
+    return false;
   }
 
   log.info(`✅ Invoice found: ${invoice.invoiceNumber}`);
@@ -136,8 +136,13 @@ export async function handleInvoicePayment(
         where: { invoiceId: invoice.id }
       });
 
-      // Create payment record only if not exists
-      if (!existingPayment) {
+      // Link bayar sudah membuat catatan 'pending'; selesaikan, atau buat baru.
+      if (existingPayment) {
+        await tx.payment.update({
+          where: { id: existingPayment.id },
+          data: { status: 'completed', method: `${gateway}_${paymentType}`, amount: invoice.amount, paidAt: paidAt || new Date() },
+        });
+      } else {
         await tx.payment.create({
           data: {
             id: crypto.randomUUID(),
@@ -149,8 +154,6 @@ export async function handleInvoicePayment(
           }
         });
         log.info(`✅ Payment record created for invoice ${invoice.invoiceNumber}`);
-      } else {
-        log.info(`⚠️ Payment already exists for invoice ${invoice.invoiceNumber}, skipping duplicate`);
       }
 
       // ─── ACTIVATE USER & EXTEND EXPIRY ──────────────────────────────────────
@@ -216,7 +219,7 @@ export async function handleInvoicePayment(
       throw new Error('AMOUNT_MISMATCH');
     }
     if (txResult === null) {
-      return; // Already processed by a concurrent webhook
+      return true; // Already processed by a concurrent webhook
     }
 
     const { userUpdateData, isPackageChange: _isPackageChange, wasDisabled } = txResult;
@@ -624,4 +627,5 @@ export async function handleInvoicePayment(
       log.info(`❌ Invoice ${invoice.invoiceNumber} marked as CANCELLED`);
     }
   }
+  return true;
 }
