@@ -1131,6 +1131,7 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### 30 Des 2026
 
+- Web semua portal: ukuran huruf dan tata letak sedikit diperkecil (halaman e-voucher tetap), tampilan dirapikan: tanpa gradasi dan emoji hiasan, teks lebih lugas.
 - APK admin 2.0.29, Kasir QRIS: pembayaran yang masuk saat pemantau mati dibaca ulang dari panel notifikasi, antrean tidak hilang, dan pemantauan hidup lagi setelah aplikasi diperbarui.
 - QRIS Mandiri: kiriman yang terlambat tetap dicocokkan dengan tagihannya, dan tidak lagi tertahan batas 5 kiriman per menit.
 - Pembayaran gateway: transaksi invoice yang sudah lunas tidak lagi tertulis pending (data lama ikut diperbaiki otomatis).
