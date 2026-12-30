@@ -99,7 +99,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const limited = await rateLimit(request, RateLimitPresets.strict);
+    const limited = await rateLimit(request, RateLimitPresets.moderate);
     if (limited) return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
 
     const body = await request.json();
@@ -167,8 +167,17 @@ export async function POST(request: NextRequest) {
     }
 
     const now = new Date();
+    // Kiriman yang terlambat dicocokkan dengan tagihan yang berlaku saat uang
+    // masuk. APK lama tidak mengirim umur notifikasi: dianggap baru saja.
+    const age = Number(body.age_seconds);
+    const receivedAt = new Date(now.getTime() - (age > 0 ? Math.min(age, 24 * 3600) * 1000 : 0));
     const candidates = await prisma.qrisPending.findMany({
-      where: { uniqueAmount: amount, status: 'pending', expiresAt: { gt: now } },
+      where: {
+        uniqueAmount: amount,
+        status: 'pending',
+        expiresAt: { gt: receivedAt },
+        ...(age > 0 && { createdAt: { lte: new Date(receivedAt.getTime() + 60_000) } }),
+      },
       take: 2,
     });
 
@@ -212,6 +221,11 @@ export async function POST(request: NextRequest) {
       await settleOrder(pending.orderId, 'settlement', 'qris_own', String(source_app || 'listener'), now, pending.id, pending.baseAmount);
     } catch (e) {
       log.error('[QRIS Notify] Settlement error', e);
+      // Kembalikan ke pending agar kiriman ulang dari HP memprosesnya lagi.
+      await prisma.qrisPending.updateMany({
+        where: { id: pending.id, status: 'paid' },
+        data: { status: 'pending', paidAt: null },
+      });
       await logNotification('error', amount, { orderId: pending.orderId, sourceApp: source_app }, false, e instanceof Error ? e.message : String(e));
       return NextResponse.json({ success: false, error: 'Pembayaran diterima tapi gagal diproses; dicatat untuk dicek admin.' }, { status: 500 });
     }

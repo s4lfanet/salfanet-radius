@@ -30,7 +30,7 @@ export async function settleOrder(
   paidAt: Date | null,
   transactionId: string = '',
   amount?: number,
-) {
+): Promise<boolean> {
   if (orderId.startsWith('EVC-')) {
     // Handle E-Voucher Order
     log.info(`[Webhook] Order type: E-Voucher`);
@@ -38,10 +38,10 @@ export async function settleOrder(
   } else if (orderId.startsWith('TOPUP-')) {
     // Handle Customer Top-Up (Balance)
     log.info(`[Webhook] Order type: Customer Top-Up`);
-    await handleCustomerTopUp(orderId, status, gateway, transactionId, paidAt, amount);
+    return handleCustomerTopUp(orderId, status, gateway, transactionId, paidAt, amount);
   } else if (orderId.startsWith('INV-')) {
     log.info(`[Webhook] Order type: Invoice`);
-    await handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
+    return handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
   } else {
     // Check if it's an agent deposit (UUID format)
     // UUID format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
@@ -59,9 +59,10 @@ export async function settleOrder(
     } else {
       // Fallback to invoice payment (for legacy orders without INV- prefix)
       log.info(`[Webhook] Order type: Legacy Invoice (fallback)`);
-      await handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
+      return handleInvoicePayment(orderId, status, gateway, paymentType, paidAt, transactionId, amount);
     }
   }
+  return true;
 }
 
 // ============================================
@@ -527,7 +528,7 @@ async function handleCustomerTopUp(
   transactionId: string,
   paidAt: Date | null,
   amount?: number
-) {
+): Promise<boolean> {
   log.info(`[Customer Top-Up] Processing: ${orderId}, Status: ${status}`);
 
   // Try multiple strategies to find the invoice
@@ -570,8 +571,7 @@ async function handleCustomerTopUp(
   if (!invoice) {
     log.error(`[Customer Top-Up] Invoice not found for orderId: ${orderId}`);
     // Don't throw error - just log and return gracefully
-    log.info(`[Customer Top-Up] Skipping - will retry on next webhook`);
-    return;
+    return false;
   }
 
   log.info(`[Customer Top-Up] Found invoice: ${invoice.invoiceNumber}, User: ${invoice.user?.username}`);
@@ -631,7 +631,7 @@ async function handleCustomerTopUp(
     });
 
     if (txResult === null) {
-      return; // Already processed by a concurrent webhook
+      return true; // Already processed by a concurrent webhook
     }
 
     // Send notifications outside the transaction (best-effort)
@@ -795,4 +795,5 @@ async function handleCustomerTopUp(
     });
     log.info(`[Customer Top-Up] ❌ Invoice ${invoice.invoiceNumber} marked as CANCELLED`);
   }
+  return true;
 }

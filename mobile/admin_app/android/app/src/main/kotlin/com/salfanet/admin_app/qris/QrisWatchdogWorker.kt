@@ -17,6 +17,8 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 
 class QrisWatchdogWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -47,6 +49,9 @@ class QrisWatchdogWorker(context: Context, params: WorkerParameters) : Coroutine
         val hasUrl = !prefs.getString(QrisNotificationListener.PREF_SERVER_URL, "").isNullOrEmpty()
         val hasKey = !prefs.getString(QrisNotificationListener.PREF_DEVICE_KEY, "").isNullOrEmpty()
         if (!hasUrl || !hasKey) return Result.success()
+
+        // Antrean tetap dikirim walau listener sedang mati.
+        withContext(Dispatchers.IO) { QrisOutbox.flush(ctx) }
 
         if (!isNotificationAccessGranted(ctx)) {
             maybeAlertRevoked(ctx, prefs)

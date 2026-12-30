@@ -242,7 +242,12 @@ export async function PATCH(
             where: { invoiceId: manualPayment.invoiceId },
           });
 
-          if (!existingPayment) {
+          if (existingPayment) {
+            await tx.payment.update({
+              where: { id: existingPayment.id },
+              data: { status: 'success', method: 'manual_transfer', paidAt: approvedAt },
+            });
+          } else {
             await tx.payment.create({
               data: {
                 id: paymentId,

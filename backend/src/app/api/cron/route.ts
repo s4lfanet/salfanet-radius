@@ -258,6 +258,11 @@ export async function POST(request: NextRequest) {
           result = await runFupCheck()
           break
         }
+        case 'payment_status_check': {
+          const { reconcilePendingPayments } = await import('@/server/services/payment/payment-reconcile.service')
+          result = await reconcilePendingPayments()
+          break
+        }
         case 'digiflazz_check': {
           const { checkPending } = await import('@/server/services/digiflazz.service')
           result = await checkPending()

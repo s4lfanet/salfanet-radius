@@ -198,7 +198,7 @@ class _QrisCashierScreenState extends State<QrisCashierScreen> with WidgetsBindi
                       InfoRow('Server', Uri.tryParse(s.serverUrl)?.host ?? (s.serverUrl.isEmpty ? null : s.serverUrl)),
                       InfoRow('Device Key', s.deviceKey.isEmpty ? null : s.deviceKey, copyable: true),
                       InfoRow('Device Secret', s.hasSecret ? 'Tersimpan di HP ini' : 'Belum ada'),
-                      InfoRow('Antrean kirim ulang', s.queueSize == 0 ? 'Kosong' : '${s.queueSize} notifikasi menunggu sinyal'),
+                      InfoRow('Antrean kirim ulang', s.queueSize == 0 ? 'Kosong' : '${s.queueSize} pembayaran menunggu dikirim'),
                     ],
                   ),
                   const SizedBox(height: Gap.sm),

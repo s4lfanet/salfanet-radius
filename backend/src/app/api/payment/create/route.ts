@@ -548,6 +548,7 @@ async function createVoucherPayment(order: any, gateway: string) {
   const customerPhone = order.customerPhone;
   const customerEmail = order.customerEmail || `order-${order.orderNumber}@example.com`;
   const orderId = `${order.orderNumber}-${Date.now()}`;
+  let reference = '';
 
   let paymentUrl = '';
   let snapToken = '';
@@ -614,6 +615,7 @@ async function createVoucherPayment(order: any, gateway: string) {
       });
 
       log.info('[Xendit Voucher] Session created', { detail: session.id });
+      reference = session.id;
       paymentUrl = session.invoiceUrl;
     } catch (error) {
       log.error('[Xendit] Payment creation error', error);
@@ -684,6 +686,7 @@ async function createVoucherPayment(order: any, gateway: string) {
       if (result.success && result.data) {
         paymentUrl = result.data.checkout_url || result.data.pay_url || '';
         qrString = result.data.qr_code || '';
+        reference = result.data.reference;
         
         log.info('[Tripay Voucher] Payment created', { detail: result.data.reference });
         log.info('[Tripay Voucher] Payment URL', { detail: paymentUrl });
@@ -711,7 +714,7 @@ async function createVoucherPayment(order: any, gateway: string) {
         gateway,
         orderId,
         status: 'pending',
-        transactionId: null,
+        transactionId: reference || null,
         amount: order.totalAmount,
         payload: JSON.stringify({ type: 'voucher', orderId: order.id, orderNumber: order.orderNumber, createdAt: new Date() }),
         response: JSON.stringify({ paymentUrl, snapToken: snapToken || null }),
