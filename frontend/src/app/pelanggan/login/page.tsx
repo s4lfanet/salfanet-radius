@@ -152,7 +152,7 @@ export default function CustomerLoginPage() {
         <div className="absolute bottom-[-30px] left-[-30px] w-28 h-28 bg-white/5 rounded-full pointer-events-none" />
         <div className="relative z-10">
           <span className="text-xs font-semibold text-cyan-100">Portal Pelanggan</span>
-          <h1 className="text-3xl font-extrabold text-white mt-1 leading-tight">
+          <h1 className="text-3xl font-bold text-white mt-1 leading-tight">
             {companyName}
           </h1>
           <p className="text-sm text-blue-100/80 mt-2 leading-relaxed">
@@ -361,7 +361,7 @@ export default function CustomerLoginPage() {
           <div className="mb-2">
             <span className="text-xs font-semibold text-primary">Portal Pelanggan</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-1 text-foreground">
             {companyName}
           </h1>
           <div className="mb-4 h-1.5 w-28 rounded-full bg-cyan-500" />

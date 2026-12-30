@@ -355,7 +355,7 @@ export default function CustomerInvoicesPage() {
                         </div>
                       )}
                       {inv.manualPaymentStatus === 'pending' && (
-                        <span className="flex items-center gap-1 text-xs text-yellow-600 dark:text-yellow-400 animate-pulse font-medium">
+                        <span className="flex items-center gap-1 text-xs text-yellow-600 dark:text-yellow-400 font-medium">
                           <Clock className="w-3 h-3" />
                           Menunggu konfirmasi admin�
                         </span>

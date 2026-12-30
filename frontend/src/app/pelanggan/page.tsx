@@ -553,7 +553,7 @@ export default function CustomerDashboard() {
               <div className="p-2 bg-accent/20 rounded-lg border border-accent/30 flex items-center justify-center">
                 <Wifi className="w-4 h-4 text-accent" />
               </div>
-              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.ontWifi')}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t('customer.ontWifi')}</h2>
             </div>
             {ontDevice && (
               <button onClick={() => router.push('/pelanggan/wifi')} className="text-xs text-primary hover:underline">Detail</button>
@@ -644,7 +644,7 @@ export default function CustomerDashboard() {
               <div className="p-2 bg-success/20 rounded-lg border border-success/30 flex items-center justify-center">
                 <Receipt className="w-4 h-4 text-success" />
               </div>
-              <h2 className="text-[15px] font-semibold text-foreground">{t('customer.invoices')}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t('customer.invoices')}</h2>
             </div>
             <button onClick={() => router.push('/pelanggan/invoices')} className="text-xs text-primary hover:underline">Semua</button>
           </div>

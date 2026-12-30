@@ -228,7 +228,7 @@ export default function PaymentPage() {
               </div>
 
               <p className="border-t border-slate-200 pt-3 text-center text-xs text-slate-400">
-                Terima kasih atas kepercayaan Anda — {r?.company.name || company?.name}
+                Terima kasih atas kepercayaan Anda, {r?.company.name || company?.name}
                 {r?.company.poweredBy ? <><br />{r.company.poweredBy}</> : null}
               </p>
             </div>
@@ -275,7 +275,7 @@ export default function PaymentPage() {
             {/* Customer Info */}
             <div>
               <p className="text-xs font-bold text-brand-500 mb-2 flex items-center gap-2">
-                <span className="w-6 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+                <span className="w-6 h-[1px] bg-brand-500"></span>
                 Informasi Pelanggan
               </p>
               <div className="bg-card/50 rounded-xl p-3 space-y-2.5">

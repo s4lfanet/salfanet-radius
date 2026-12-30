@@ -309,7 +309,7 @@ export default function AdminCollectorSettlementsPage() {
           <section className="card grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0" aria-label={`Ringkasan ${rangeLabel}`}>
             <div className="p-4">
               <p className="text-xs text-muted-foreground">Belum dikonfirmasi</p>
-              <p className={cn('mt-1 text-2xl font-extrabold tracking-tight', summary.open > 0 ? 'text-warning' : 'text-foreground')}>{fmtRp(summary.open)}</p>
+              <p className={cn('mt-1 text-2xl font-bold tracking-tight', summary.open > 0 ? 'text-warning' : 'text-foreground')}>{fmtRp(summary.open)}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{summary.openCount > 0 ? `${summary.openCount} pembayaran menunggu` : 'Tidak ada yang menunggu'}</p>
             </div>
             <div className="p-4">

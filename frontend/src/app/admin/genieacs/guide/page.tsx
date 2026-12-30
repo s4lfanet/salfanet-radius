@@ -566,10 +566,10 @@ journalctl -u genieacs-ui -f`}</CodeBlock>
       return (
         <div className="space-y-3 text-sm text-muted-foreground">
           <InfoBox type="warning">
-            <strong>Penting:</strong> GenieACS NBI (port 7557) tidak punya authentication bawaan sama sekali —
+            <strong>Penting:</strong> GenieACS NBI (port 7557) tidak punya authentication bawaan sama sekali.
             tidak ada tempat untuk &quot;konfigurasi username/password di GenieACS&quot;. Kredensial NBI yang
             diisi di halaman <em>Pengaturan GenieACS</em> aplikasi ini hanya berarti sesuatu jika ada nginx/reverse
-            proxy di depan NBI yang benar-benar memvalidasinya — tanpa itu, siapa pun yang bisa menjangkau port 7557
+            proxy di depan NBI yang benar-benar memvalidasinya. Tanpa itu, siapa pun yang bisa menjangkau port 7557
             tetap bebas masuk terlepas dari field itu diisi atau tidak.
           </InfoBox>
           <h4 className="font-semibold text-foreground">Best Practices</h4>
@@ -579,7 +579,7 @@ journalctl -u genieacs-ui -f`}</CodeBlock>
             <li><strong>Nginx + Basic Auth + HTTPS</strong> - Kalau perlu akses dari luar, taruh reverse proxy dengan <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">auth_basic</code> di depan NBI, jangan expose port 7557 mentah</li>
             <li><strong>Regular Updates</strong> - Update GenieACS secara berkala</li>
           </ul>
-          <h4 className="font-semibold text-foreground">Nginx Reverse Proxy — Basic Auth + HTTPS (khusus NBI)</h4>
+          <h4 className="font-semibold text-foreground">Nginx Reverse Proxy: Basic Auth + HTTPS (khusus NBI)</h4>
           <p>Bind NBI ke localhost dulu, lalu proxy port 7557 lewat nginx dengan basic-auth di server block terpisah dari app ini:</p>
           <CodeBlock lang="bash"># Buat credential (password diisi juga ke field Username/Password di
 # halaman Pengaturan GenieACS aplikasi ini)
@@ -600,7 +600,7 @@ sudo htpasswd -c /etc/nginx/acs.htpasswd salfanet_admin</CodeBlock>
     }
 }`}</CodeBlock>
           <p>
-            Isi &quot;URL Server&quot; di Pengaturan GenieACS dengan <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">https://acs.yourdomain.com</code> —
+            Isi &quot;URL Server&quot; di Pengaturan GenieACS dengan <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">https://acs.yourdomain.com</code>,
             <strong> tanpa</strong> <code className="rounded bg-gray-200 px-1 dark:bg-gray-700">:7557</code>, karena port itu seharusnya
             sudah dibatasi ke localhost/firewall dan tidak diakses langsung dari luar.
           </p>

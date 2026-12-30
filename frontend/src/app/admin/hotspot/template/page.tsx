@@ -400,7 +400,7 @@ export default function VoucherTemplatesPage() {
                     onChange={(e) => applyPreset(e.target.value)}
                     className="w-full px-3 py-2 text-sm border border-border rounded-lg bg-background"
                   >
-                    <option value="">— Pilih model bawaan —</option>
+                    <option value="">Pilih model bawaan</option>
                     {presets.map((p) => (
                       <option key={p.key} value={p.key}>{p.name} ({p.perA4}/A4)</option>
                     ))}

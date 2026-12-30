@@ -403,8 +403,7 @@ export default function DownloadApkPage() {
   return (
     <div className="space-y-5 p-4 sm:p-6 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-slate-900 to-slate-950 p-5">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+      <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-slate-900 p-5">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center border border-cyan-500/30">
             <span aria-hidden className="ao-gradient-primary hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:inline-flex"><Smartphone className="h-5 w-5" /></span>

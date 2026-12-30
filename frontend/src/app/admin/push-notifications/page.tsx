@@ -492,7 +492,7 @@ export default function PushNotificationsPage() {
                       key={role.value}
                       onClick={() => handleRoleChange(role.value)}
                       className={`flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 transition duration-200
-                        ${active ? role.activeColor : `${role.color} hover:scale-[1.02]`}`}
+                        ${active ? role.activeColor : `${role.color}`}`}
                     >
                       <RoleIcon className="w-5 h-5" />
                       <span className="text-xs font-bold">{role.label}</span>
@@ -527,7 +527,7 @@ export default function PushNotificationsPage() {
                             setNotifType(nt.value);
                           }}
                           className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition duration-200
-                            ${active ? nt.activeColor : `${nt.color} hover:scale-[1.02]`}`}
+                            ${active ? nt.activeColor : `${nt.color}`}`}
                         >
                           <Icon className="w-6 h-6" />
                           <span className="text-xs font-semibold text-center leading-tight">{nt.label}</span>

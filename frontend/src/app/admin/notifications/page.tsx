@@ -118,7 +118,7 @@ export default function NotificationsPage() {
       });
 
       toast({
-        title: "🗑️ " + t('notifications.deleted'),
+        title: t('notifications.deleted'),
         description: t('notifications.notificationDeleted'),
       });
 
@@ -155,7 +155,7 @@ export default function NotificationsPage() {
       });
 
       toast({
-        title: "🗑️ " + t('notifications.deleted'),
+        title: t('notifications.deleted'),
         description: `${selectedIds.length} ${t('notifications.notificationsDeleted')}`,
       });
 
@@ -246,20 +246,18 @@ export default function NotificationsPage() {
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
-      case 'invoice_overdue': return '💸';
-      case 'invoice_generated': return '🧾';
-      case 'new_registration': return '👤';
-      case 'payment_received': return '';
-      case 'manual_payment_submitted': return '';
-      case 'manual_payment_approved': return '';
-      case 'manual_payment_rejected': return '';
-      case 'package_change_request': return '';
-      case 'agent_deposit': return '💰';
-      case 'agent_voucher_generated': return '🎟️';
-      case 'agent_balance_adjustment': return '💳';
-      case 'user_expired': return '';
-      case 'system_alert': return '';
-      default: return '📢';
+      case 'invoice_overdue': return AlertTriangle;
+      case 'invoice_generated': return Receipt;
+      case 'new_registration': return UserPlus;
+      case 'payment_received': return DollarSign;
+      case 'manual_payment_submitted':
+      case 'manual_payment_approved':
+      case 'manual_payment_rejected': return CreditCard;
+      case 'agent_deposit':
+      case 'agent_balance_adjustment': return Wallet;
+      case 'user_expired': return Clock;
+      case 'system_alert': return AlertCircle;
+      default: return Bell;
     }
   };
 
@@ -434,7 +432,7 @@ export default function NotificationsPage() {
                     className="w-4 h-4 mt-0.5 rounded border-border text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer flex-shrink-0"
                   />
                   
-                  <div className="text-lg flex-shrink-0">{getNotificationIcon(notif.type)}</div>
+                  <div className="flex-shrink-0 text-muted-foreground">{(() => { const TypeIcon = getNotificationIcon(notif.type); return <TypeIcon className="h-5 w-5" aria-hidden />; })()}</div>
                   
                   <div className="flex-1 min-w-0">
                     {notif.link ? (

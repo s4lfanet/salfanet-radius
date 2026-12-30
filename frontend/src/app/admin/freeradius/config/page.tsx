@@ -256,7 +256,7 @@ export default function RadiusConfigPage() {
                             <button
                                 onClick={handleSave}
                                 disabled={!hasChanges || loadingFile || saving || !selectedFile}
-                                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wide rounded-lg transition-colors disabled:opacity-50 ${hasChanges
+                                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors disabled:opacity-50 ${hasChanges
                                         ? 'bg-primary text-primary-foreground hover:bg-primary/90 '
                                         : 'bg-muted text-muted-foreground'
                                     }`}

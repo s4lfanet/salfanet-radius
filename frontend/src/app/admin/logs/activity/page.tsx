@@ -162,7 +162,7 @@ export default function ActivityLogsPage() {
       <div className="bg-card rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="ao-table w-full text-xs">
-            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground uppercase tracking-wide">
+            <thead className="bg-gray-50 dark:bg-white/5 text-muted-foreground ">
               <tr>
                 <th className="px-3 py-2 text-left font-medium">Waktu</th>
                 <th className="px-3 py-2 text-left font-medium">Pengguna</th>

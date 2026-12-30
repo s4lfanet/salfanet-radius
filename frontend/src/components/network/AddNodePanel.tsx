@@ -342,7 +342,7 @@ function JCForm({ lat, lng, otbs: _otbs, cables: _cables, odcsList: _odcsList, j
       <div className="rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
         <p className="text-xs text-amber-700 dark:text-amber-300 font-medium mb-1">Koneksi via Draw Line</p>
         <p className="text-xs text-amber-600 dark:text-amber-400">
-          Setelah node dibuat, gunakan tombol <strong>🔗 Hubungkan</strong> di peta untuk menghubungkan node ini ke OTB/JC lain. 
+          Setelah node dibuat, gunakan tombol <strong>Hubungkan</strong> di peta untuk menghubungkan node ini ke OTB/JC lain. 
           Kabel dan core akan otomatis dialokasikan.
         </p>
       </div>
@@ -748,7 +748,7 @@ export default function AddNodePanel({ lat, lng, onClose, onCreated, initialNode
       } else {
         showSuccess('Node berhasil ditambahkan', 'Berhasil!');
         if (selectedType === 'JOINT_CLOSURE') {
-          showInfo('Gunakan 🔗 Hubungkan di peta untuk menghubungkan ke device lain', 'Tips');
+          showInfo('Gunakan Hubungkan di peta untuk menghubungkan ke device lain', 'Tips');
         }
         onClose();
       }

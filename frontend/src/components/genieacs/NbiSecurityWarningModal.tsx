@@ -18,7 +18,7 @@ type GuideId = 'firewall' | 'nginx' | null;
 function FirewallGuide() {
   return (
     <div className="space-y-3 text-xs text-muted-foreground">
-      <p className="font-medium text-foreground">Skenario A — GenieACS di server yang sama dengan Salfanet Radius</p>
+      <p className="font-medium text-foreground">Skenario A: GenieACS di server yang sama dengan Salfanet Radius</p>
       <p>1. Bind NBI ke localhost saja, lalu restart service:</p>
       <CodeBlock>{`NBI_INTERFACE=127.0.0.1
 NBI_PORT=7557
@@ -29,7 +29,7 @@ sudo systemctl restart genieacs-nbi`}</CodeBlock>
       <p>3. Isi field &quot;URL Server&quot; di form dengan:</p>
       <CodeBlock>{`http://127.0.0.1:7557`}</CodeBlock>
 
-      <p className="font-medium text-foreground pt-2">Skenario B — GenieACS di server terpisah (remote)</p>
+      <p className="font-medium text-foreground pt-2">Skenario B: GenieACS di server terpisah (remote)</p>
       <p>1. Izinkan HANYA IP server Salfanet Radius mengakses port NBI, tolak yang lain:</p>
       <CodeBlock>{`sudo ufw allow from <IP_SERVER_SALFANET> to any port 7557 proto tcp
 sudo ufw deny 7557/tcp
@@ -81,7 +81,7 @@ sudo nginx -t && sudo systemctl reload nginx`}</CodeBlock>
       <p className="font-medium text-foreground pt-1">4. Arahkan A record domain ke IP VPS ini, lalu terbitkan SSL</p>
       <CodeBlock>{`sudo certbot --nginx -d acs.domainanda.com`}</CodeBlock>
 
-      <p className="font-medium text-foreground pt-1">5. Validasi — tanpa auth HARUS 401, dengan auth HARUS 200</p>
+      <p className="font-medium text-foreground pt-1">5. Validasi: tanpa auth HARUS 401, dengan auth HARUS 200</p>
       <CodeBlock>{`curl -s -o /dev/null -w "%{http_code}\\n" https://acs.domainanda.com/devices
 
 curl -s -o /dev/null -w "%{http_code}\\n" \\

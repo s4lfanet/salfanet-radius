@@ -1589,7 +1589,7 @@ export default function PppoeUsersPage() {
         <div className="ao-card min-w-0 overflow-hidden">
           <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
             <div className="min-w-0">
-              <h2 className="text-[15px] font-semibold text-foreground">{t('pppoe.usersList')}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t('pppoe.usersList')}</h2>
               <p className="mt-0.5 text-xs text-muted-foreground">{t('table.showing')} {filteredUsers.length} {t('table.of')} {totalCount}</p>
             </div>
             {selectedUsers.size > 0 && (
@@ -2394,7 +2394,7 @@ export default function PppoeUsersPage() {
                 onChange={(e) => setBulkEditRouter(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded dark:bg-card dark:border-border"
               >
-                <option value="__unchanged__">— Tidak berubah —</option>
+                <option value="__unchanged__">Tidak berubah</option>
                 <option value="">Global (tanpa router)</option>
                 {routers.map((r) => (
                   <option key={r.id} value={r.id} className="dark:bg-card">{r.name} ({r.ipAddress})</option>
@@ -2411,7 +2411,7 @@ export default function PppoeUsersPage() {
                 onChange={(e) => setBulkEditBillingDay(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded dark:bg-card dark:border-border"
               >
-                <option value="__unchanged__">— Tidak berubah —</option>
+                <option value="__unchanged__">Tidak berubah</option>
                 {Array.from({ length: 28 }, (_, i) => i + 1).map(day => (
                   <option key={day} value={day} className="dark:bg-card">Tanggal {day}</option>
                 ))}
@@ -2427,7 +2427,7 @@ export default function PppoeUsersPage() {
                 onChange={(e) => setBulkEditAutoIsolation(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded dark:bg-card dark:border-border"
               >
-                <option value="__unchanged__">— Tidak berubah —</option>
+                <option value="__unchanged__">Tidak berubah</option>
                 <option value="true">Aktif (auto isolir saat jatuh tempo)</option>
                 <option value="false">Nonaktif (tidak auto isolir)</option>
               </select>
@@ -2442,7 +2442,7 @@ export default function PppoeUsersPage() {
                 onChange={(e) => setBulkEditIsolirMode(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-background border border-border rounded dark:bg-card dark:border-border"
               >
-                <option value="__unchanged__">— Tidak berubah —</option>
+                <option value="__unchanged__">Tidak berubah</option>
                 <option value="DUE_DATE">Sama dengan tanggal tagihan</option>
                 <option value="PAYMENT_DATE">Otomatis mengikuti tanggal bayar</option>
               </select>

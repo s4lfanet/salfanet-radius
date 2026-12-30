@@ -132,7 +132,7 @@ export default function AgentLoginPage() {
         <div className="absolute bottom-[-30px] left-[-30px] w-28 h-28 bg-white/5 rounded-full pointer-events-none" />
         <div className="relative z-10">
           <span className="text-xs font-semibold text-indigo-200">Portal Agen</span>
-          <h1 className="text-3xl font-extrabold text-white mt-1 leading-tight">
+          <h1 className="text-3xl font-bold text-white mt-1 leading-tight">
             {companyName}
           </h1>
           <p className="text-sm text-indigo-100/80 mt-2 leading-relaxed">
@@ -267,13 +267,13 @@ export default function AgentLoginPage() {
       </div>
 
       {/* ── Right Panel: Brand Info ── */}
-      <div className="hidden lg:flex flex-1 bg-gradient-to-br from-slate-100 via-white to-violet-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900 items-center justify-center px-12 py-8 relative overflow-hidden">
+      <div className="hidden lg:flex flex-1 bg-slate-100 dark:bg-slate-950 items-center justify-center px-12 py-8 relative overflow-hidden">
 
         <div className="max-w-[calc(100%-2rem)] sm:max-w-lg w-full relative z-10">
           <div className="mb-2">
             <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400">Portal Agen</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-1 text-foreground">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-1 text-foreground">
             {companyName}
           </h1>
           <div className="mb-4 h-1.5 w-28 rounded-full bg-indigo-600" />

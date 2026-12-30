@@ -342,7 +342,7 @@ function UplinkPortModal({ oltId, port, onClose }: { oltId: string; port: string
         <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-border">
           {TABS.map(t => (
             <button key={t} onClick={() => setActiveTab(t)}
-              className={`py-2.5 text-xs sm:text-xs font-semibold uppercase tracking-wide transition-colors ${activeTab === t ? 'text-blue-500 border-b-2 border-blue-500 bg-blue-50 dark:bg-blue-950/20' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>
+              className={`py-2.5 text-xs sm:text-xs font-semibold transition-colors ${activeTab === t ? 'text-blue-500 border-b-2 border-blue-500 bg-blue-50 dark:bg-blue-950/20' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}>
               {t}
             </button>
           ))}
@@ -3362,7 +3362,7 @@ function ONUConfigEditModal({
             />
           </div>
           <div className="text-xs text-muted-foreground p-2 rounded bg-slate-50 dark:bg-slate-900 border border-border">
-            Hanya mengubah nama dan deskripsi ONU di OLT. T-CONT/GEM/service-port/VLAN tidak disentuh —
+            Hanya mengubah nama dan deskripsi ONU di OLT. T-CONT/GEM/service-port/VLAN tidak disentuh,
             gunakan register ulang atau GenieACS untuk perubahan layer-2/3.
           </div>
 

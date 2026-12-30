@@ -70,7 +70,7 @@ function TwoFactorForm() {
   };
 
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-slate-900 via-muted to-slate-900 relative overflow-hidden flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-background relative overflow-hidden flex items-center justify-center p-4">
       <div className="w-full max-w-sm relative z-10">
         {/* Header */}
         <div className="text-center mb-8">

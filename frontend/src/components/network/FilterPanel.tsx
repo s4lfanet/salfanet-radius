@@ -34,7 +34,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
     { value: 'JOINT_CLOSURE', label: 'Joint Closure', color: 'bg-purple-400', icon: '◆' },
     { value: 'ODC', label: 'ODC', color: 'bg-cyan-500', icon: '■' },
     { value: 'ODP', label: 'ODP', color: 'bg-green-500', icon: '▲' },
-    { value: 'CUSTOMER', label: 'Customers', color: 'bg-blue-500', icon: '👤' },
+    { value: 'CUSTOMER', label: 'Customers', color: 'bg-blue-500', icon: '●' },
   ];
 
   const statusOptions = [
@@ -117,7 +117,7 @@ export default function FilterPanel({ filters, onFilterChange, statistics }: Fil
             <span className="text-foreground font-bold">{statistics.odp}</span>
           </div>
           <div className="flex items-center space-x-2">
-            <span className="text-blue-500">👤</span>
+            <span className="text-blue-500">●</span>
             <span className="text-muted-foreground">Customers:</span>
             <span className="text-foreground font-bold">{statistics.customers}</span>
           </div>

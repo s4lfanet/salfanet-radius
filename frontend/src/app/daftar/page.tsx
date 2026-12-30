@@ -203,7 +203,7 @@ function DaftarPageInner() {
             {/* Personal Info Section */}
             <div className="space-y-4">
               <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+                <span className="w-8 h-[1px] bg-brand-500"></span>
                 Informasi Pribadi
               </p>
 
@@ -377,7 +377,7 @@ function DaftarPageInner() {
             {/* Package Selection Section */}
             <div className="space-y-4">
               <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+                <span className="w-8 h-[1px] bg-brand-500"></span>
                 Pilih Paket
               </p>
 
@@ -424,7 +424,7 @@ function DaftarPageInner() {
             {/* ID Card Section */}
             <div className="space-y-4">
               <p className="text-xs font-bold text-brand-500 flex items-center gap-2">
-                <span className="w-8 h-[1px] bg-gradient-to-r from-brand-500 to-transparent"></span>
+                <span className="w-8 h-[1px] bg-brand-500"></span>
                 Dokumen Identitas (Wajib)
               </p>
 
