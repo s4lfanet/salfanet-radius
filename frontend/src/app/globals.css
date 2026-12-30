@@ -18,15 +18,15 @@
  --breakpoint-3xl: 2000px;
 
  /* Typography Scale (TailAdmin) */
- /* Skala huruf dalam px (html 14px membuat rem mengecil). Tidak ada teks di bawah 11px. */
+ /* Skala huruf dalam px (html 13px membuat rem mengecil). Tidak ada teks di bawah 11px. */
  --text-xs: 11px;    --text-xs--line-height: 16px;
- --text-table: 12px; --text-table--line-height: 18px;
- --text-sm: 13px;    --text-sm--line-height: 19px;
- --text-base: 14px;  --text-base--line-height: 21px;
- --text-lg: 16px;    --text-lg--line-height: 24px;
- --text-xl: 18px;    --text-xl--line-height: 26px;
- --text-2xl: 22px;   --text-2xl--line-height: 30px;
- --text-3xl: 26px;   --text-3xl--line-height: 34px;
+ --text-table: 11.5px; --text-table--line-height: 17px;
+ --text-sm: 12px;    --text-sm--line-height: 18px;
+ --text-base: 13px;  --text-base--line-height: 19px;
+ --text-lg: 15px;    --text-lg--line-height: 22px;
+ --text-xl: 16px;    --text-xl--line-height: 24px;
+ --text-2xl: 19px;   --text-2xl--line-height: 26px;
+ --text-3xl: 22px;   --text-3xl--line-height: 30px;
 
  --text-title-2xl: 72px;
  --text-title-2xl--line-height: 90px;
@@ -1190,7 +1190,7 @@ div[style*="z-index: 9999"].fixed.inset-0 {
   @apply bg-background text-foreground antialiased;
   font-family: var(--font-sans);
   word-spacing: 0.06em;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
   /* Prevent pull-to-refresh in Android WebView & Chrome mobile */
   overscroll-behavior-y: none;
@@ -1198,7 +1198,7 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  
  /* Keep the rem scale consistent across viewport sizes. */
  html {
-  font-size: 14px;
+  font-size: 13px;
   scroll-behavior: smooth;
   /* Prevent pull-to-refresh at root level */
   overscroll-behavior: none;
@@ -1217,12 +1217,12 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  }
  
  ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3b82f6 0%, #6366f1 100%);
+  background: #3b82f6;
   border-radius: 4px;
  }
  
  ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #60a5fa 0%, #818cf8 100%);
+  background: #60a5fa;
  }
  
  /* Light mode scrollbar */
@@ -1231,7 +1231,7 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  }
  
  :root:not(.dark) ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3b82f6 0%, #6366f1 100%);
+  background: #3b82f6;
   box-shadow: none;
  }
  
@@ -1245,15 +1245,15 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  }
  
  .cyber-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.5), rgba(99, 102, 241, 0.5));
+  background: rgba(59, 130, 246, 0.5);
   border-radius: 3px;
  }
  
  /* Typography */
- h1 { @apply text-lg sm:text-xl font-bold tracking-wide; font-size: clamp(16px, 2vw, 18px); }
- h2 { @apply text-base sm:text-lg font-bold tracking-wide; font-size: clamp(14px, 1.75vw, 16px); }
- h3 { @apply text-sm sm:text-base font-semibold; font-size: clamp(13px, 1.5vw, 14px); }
- h4 { @apply text-xs sm:text-sm font-semibold; font-size: 13px; }
+ h1 { @apply text-lg sm:text-xl font-bold; font-size: clamp(15px, 2vw, 16px); }
+ h2 { @apply text-base sm:text-lg font-bold; font-size: clamp(13px, 1.75vw, 15px); }
+ h3 { @apply text-sm sm:text-base font-semibold; font-size: clamp(12px, 1.5vw, 13px); }
+ h4 { @apply text-xs sm:text-sm font-semibold; font-size: 12px; }
  p { @apply text-xs; }
 }
 
@@ -2441,4 +2441,24 @@ body {
    di mode terang; aturan .text-blue-* di atas menggelapkannya demi latar putih. */
 :root:not(.dark) :is(.bg-primary, .bg-brand-500, .bg-brand-600, .bg-brand-700, .bg-blue-600) :is(.text-blue-100, .text-blue-200, .text-blue-300) {
  color: #dbeafe !important;
+}
+
+/* Halaman e-voucher tetap memakai ukuran sebelumnya (permintaan pemilik). */
+html:has(.evoucher-keep) {
+  font-size: 14px;
+  --text-table: 12px; --text-table--line-height: 18px;
+  --text-sm: 13px;    --text-sm--line-height: 19px;
+  --text-base: 14px;  --text-base--line-height: 21px;
+  --text-lg: 16px;    --text-lg--line-height: 24px;
+  --text-xl: 18px;    --text-xl--line-height: 26px;
+  --text-2xl: 22px;   --text-2xl--line-height: 30px;
+  --text-3xl: 26px;   --text-3xl--line-height: 34px;
+}
+html:has(.evoucher-keep) body { font-size: 14px; }
+/* Di layer base, supaya kelas ukuran di halaman tetap menang seperti sebelumnya. */
+@layer base {
+  .evoucher-keep :where(h1) { font-size: clamp(16px, 2vw, 18px); letter-spacing: 0.025em; }
+  .evoucher-keep :where(h2) { font-size: clamp(14px, 1.75vw, 16px); letter-spacing: 0.025em; }
+  .evoucher-keep :where(h3) { font-size: clamp(13px, 1.5vw, 14px); }
+  .evoucher-keep :where(h4) { font-size: 13px; }
 }

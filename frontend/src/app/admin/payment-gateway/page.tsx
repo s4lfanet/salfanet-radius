@@ -851,7 +851,7 @@ export default function PaymentGatewayPage() {
                   <Smartphone className="h-3.5 w-3.5" /> APK QRIS Listener (Standalone)
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Aplikasi Android ringan untuk HP kasir siapa pun — memantau notifikasi pembayaran (DANA, GoPay, BRImo, dst) dan meneruskannya ke webhook server. Device Key &amp; URL server sudah terisi otomatis di dalam APK.
+                  Aplikasi Android ringan untuk HP kasir siapa pun. Memantau notifikasi pembayaran (DANA, GoPay, BRImo, dst) dan meneruskannya ke webhook server. Device Key &amp; URL server sudah terisi otomatis di dalam APK.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -882,7 +882,7 @@ export default function PaymentGatewayPage() {
                   </div>
                 )}
                 {qrisApk?.status === 'building' && (
-                  <p className="text-xs text-info">Build berjalan di server — biasanya 2-5 menit. Halaman ini otomatis update saat selesai.</p>
+                  <p className="text-xs text-info">Build berjalan di server, biasanya 2-5 menit. Halaman ini otomatis update saat selesai.</p>
                 )}
                 {qrisApk?.status === 'failed' && (
                   <p className="text-xs text-danger">Build gagal: {qrisApk.error || 'cek Java 17 dan Android SDK di server'}</p>

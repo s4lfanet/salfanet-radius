@@ -952,7 +952,7 @@ export default function VpnServerPage() {
               </p>
               <button
                 onClick={handleAdd}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-brand-500 text-black font-bold rounded-xl transition duration-300 transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-brand-500 text-black font-bold rounded-xl transition duration-300"
               >
                 <Plus className="w-5 h-5" />
                 {t('network.addFirstVpnServer')}

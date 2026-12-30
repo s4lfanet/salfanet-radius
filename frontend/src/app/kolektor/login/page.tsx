@@ -78,7 +78,7 @@ export default function CollectorLoginPage() {
       {/* Mobile brand header */}
       <div className="lg:hidden bg-brand-600 px-6 pt-10 pb-8 flex-shrink-0">
         <span className="text-xs font-semibold text-blue-100">Portal Kolektor</span>
-        <h1 className="text-3xl font-extrabold text-white mt-1 leading-tight">{companyName}</h1>
+        <h1 className="text-3xl font-bold text-white mt-1 leading-tight">{companyName}</h1>
         <p className="text-sm text-blue-50/90 mt-2 leading-relaxed">
           Tagih pelanggan di lapangan, catat pembayaran, dan rekap setoran harian.
         </p>
@@ -159,7 +159,7 @@ export default function CollectorLoginPage() {
       <div className="hidden lg:flex flex-1 salfanet-featured bg-background items-center justify-center px-12 py-8">
         <div className="max-w-lg w-full">
           <span className="text-xs font-semibold text-primary dark:text-[#a5b4fc]">Portal Kolektor</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mt-2 mb-1 text-foreground">{companyName}</h1>
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight mt-2 mb-1 text-foreground">{companyName}</h1>
           <div className="mb-4 h-1.5 w-28 rounded-full bg-primary" />
           <p className="text-base text-muted-foreground mb-8 leading-relaxed">
             Portal khusus kolektor untuk menagih pelanggan di wilayah tugas, mencatat pembayaran tunai dan transfer, serta merekap setoran harian.

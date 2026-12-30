@@ -145,7 +145,7 @@ export function GenieAcsInfo({ username, panel = false }: { username: string; pa
 
   return (
     <div className={`mt-2 pt-2 border-t ${panel ? 'border-border' : 'border-gray-100'}`}>
-      <p className={`text-xs font-semibold uppercase tracking-wide mb-1 ${panel ? 'text-muted-foreground' : 'text-gray-400'}`}>
+      <p className={`text-xs font-semibold mb-1 ${panel ? 'text-muted-foreground' : 'text-gray-400'}`}>
         Perangkat ONT (GenieACS)
       </p>
       {state === 'loading' && (

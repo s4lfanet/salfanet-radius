@@ -582,7 +582,7 @@ export default function KeuanganPage() {
       <div className="ao-card min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold text-foreground">{t('keuangan.transactions')}</h2>
+            <h2 className="text-base font-semibold text-foreground">{t('keuangan.transactions')}</h2>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <ActionButton size="sm" variant="success" icon={<Download />} onClick={() => handleExport("excel")} disabled={!startDate || !endDate} title={!startDate || !endDate ? 'Isi tanggal mulai dan akhir untuk ekspor' : undefined}>Excel</ActionButton>

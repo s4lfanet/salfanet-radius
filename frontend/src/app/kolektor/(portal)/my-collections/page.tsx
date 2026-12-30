@@ -78,7 +78,7 @@ export default function CollectorMyCollectionsPage() {
           <div className="space-y-4">
           <section className={cn(ui.card, 'p-4')}>
             <p className="text-xs text-muted-foreground">Total 6 bulan · {data.total_count} transaksi</p>
-            <p className="text-2xl font-extrabold tracking-tight text-foreground">{fmtRp(data.total_amount)}</p>
+            <p className="text-2xl font-bold tracking-tight text-foreground">{fmtRp(data.total_amount)}</p>
             <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
               <div><dt className="text-xs text-muted-foreground">Tunai</dt><dd className="text-sm font-semibold text-foreground">{fmtRp(cash)}</dd></div>
               <div><dt className="text-xs text-muted-foreground">Transfer</dt><dd className="text-sm font-semibold text-foreground">{fmtRp(transfer)}</dd></div>

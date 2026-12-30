@@ -263,7 +263,7 @@ export default function GenieACSSettingsPage() {
                 kata sandi = <b>kata sandi NBI</b> yang diatur di halaman Pengaturan Native ACS (NBI harus diaktifkan di sana).{' '}
                 <b>Native ACS di dalam NMS:</b> URL <code>http://192.168.54.131:5000/api/v1/acs/nbi</code>, kata sandi = <b>token API NMS</b> (NMS → Kustomisasi, kemampuan <code>acs:read,acs:write</code>).{' '}
                 Preset, Provision, dan Virtual Parameter
-                tidak dipakai di mode ini — atur lewat tab Provisioning/Preset di NMS. Lihat <Link href="/admin/genieacs/guide" className="text-primary underline">Panduan</Link>.
+                tidak dipakai di mode ini. Atur lewat tab Provisioning/Preset di NMS. Lihat <Link href="/admin/genieacs/guide" className="text-primary underline">Panduan</Link>.
               </p>
             )}
           </div>

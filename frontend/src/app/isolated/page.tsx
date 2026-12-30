@@ -185,7 +185,7 @@ function IsolatedContent() {
   /* ─── loading ─────────────────────────────────────────────────────────────── */
   if (loading) {
     return (
-      <div className="min-h-dvh flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)' }}>
+      <div className="min-h-dvh flex items-center justify-center" style={{ background: '#0f172a' }}>
         <div className="text-center">
           <div style={{ width: 64, height: 64, borderRadius: '50%', border: '3px solid rgba(99,102,241,0.3)', borderTopColor: '#6366f1', animation: 'spin 0.8s linear infinite', margin: '0 auto 16px' }} />
           <p style={{ color: '#e2e8f0', fontWeight: 600, marginBottom: 4 }}>Memuat data...</p>
@@ -199,7 +199,7 @@ function IsolatedContent() {
   /* ─── isolation lifted ─────────────────────────────────────────────────────── */
   if (alreadyActive) {
     return (
-      <div className="min-h-dvh flex items-center justify-center p-4" style={{ background: 'linear-gradient(135deg, #0f2818 0%, #064e3b 100%)' }}>
+      <div className="min-h-dvh flex items-center justify-center p-4" style={{ background: '#0f2818' }}>
         <div className="text-center max-w-sm w-full">
           {company?.logo && (
             <div style={{ background: '#fff', borderRadius: 16, padding: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 80, height: 80, marginBottom: 24, overflow: 'hidden' }}>
@@ -255,7 +255,7 @@ function IsolatedContent() {
   ] as Array<{ label: string; value: string; mono?: boolean; warn?: boolean; full?: boolean } | null>).filter(Boolean) : [];
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #0f172a 100%)' }}>
+    <div style={{ minHeight: '100vh', background: '#0f172a' }}>
       <div style={{ maxWidth: 540, margin: '0 auto', padding: '10px 12px 20px' }}>
 
         {/* ── Header ────────────────────────────────────────────────────────── */}
@@ -370,7 +370,7 @@ function IsolatedContent() {
                       {/* Pay button */}
                       <button
                         onClick={() => setOpenInvoiceId(isOpen ? null : invoice.id)}
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, width: '100%', background: isOpen ? 'rgba(99,102,241,0.2)' : 'linear-gradient(90deg, #6366f1, #8b5cf6)', color: isOpen ? '#a5b4fc' : '#ffffff', fontWeight: 700, padding: '11px 14px', borderRadius: 10, border: isOpen ? '1px solid rgba(99,102,241,0.4)' : 'none', cursor: 'pointer', fontSize: 13, transition: 'all .2s' }}
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, width: '100%', background: isOpen ? 'rgba(99,102,241,0.2)' : '#6366f1', color: isOpen ? '#a5b4fc' : '#ffffff', fontWeight: 700, padding: '11px 14px', borderRadius: 10, border: isOpen ? '1px solid rgba(99,102,241,0.4)' : 'none', cursor: 'pointer', fontSize: 13, transition: 'all .2s' }}
                       >
                         {isOpen ? (
                           <><ChevronUp className="w-4 h-4" /> Tutup Pilihan Pembayaran</>
@@ -393,10 +393,10 @@ function IsolatedContent() {
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                               {gateways.map((gw) => {
                                 const PG_BG: Record<string, string> = {
-                                  midtrans: 'linear-gradient(135deg, #003d71, #0369a1)',
-                                  xendit:   'linear-gradient(135deg, #1e3a8a, #1d4ed8)',
-                                  duitku:   'linear-gradient(135deg, #14532d, #15803d)',
-                                  tripay:   'linear-gradient(135deg, #4c1d95, #7c3aed)',
+                                  midtrans: '#003d71',
+                                  xendit:   '#1e3a8a',
+                                  duitku:   '#14532d',
+                                  tripay:   '#4c1d95',
                                 };
                                 const meta     = PG_META[gw.provider] ?? { label: gw.name, tag: '' };
                                 const payKey   = `${invoice.id}:${gw.provider}`;
@@ -506,7 +506,7 @@ function IsolatedContent() {
 export default function IsolatedPage() {
   return (
     <Suspense fallback={
-      <div style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+      <div style={{ background: '#0f172a', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ width: 56, height: 56, borderRadius: '50%', border: '3px solid rgba(99,102,241,0.3)', borderTopColor: '#6366f1', animation: 'spin 0.8s linear infinite', margin: '0 auto 16px' }} />
           <p style={{ color: '#e2e8f0', fontWeight: 600 }}>Memuat...</p>

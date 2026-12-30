@@ -25,7 +25,7 @@ function Summary({ summary }: { summary: any }) {
   return (
     <div className={cn(ui.card, 'p-4 mb-3 lg:mb-0')}>
       <p className="text-xs text-muted-foreground">Total setoran · {summary?.invoice_count || 0} tagihan</p>
-      <p className="text-2xl font-extrabold tracking-tight text-foreground">{fmtRp(summary?.total_amount)}</p>
+      <p className="text-2xl font-bold tracking-tight text-foreground">{fmtRp(summary?.total_amount)}</p>
       <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-3">
         {rows.map((r) => (
           <div key={r.label}>

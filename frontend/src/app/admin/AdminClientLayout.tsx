@@ -537,7 +537,7 @@ function CategoryItem({ titleKey, items, pendingCount, manualPaymentsCount, unre
           className="ao-focus group flex w-full items-center justify-between rounded-lg px-3 py-1.5"
           aria-expanded={open}
         >
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/80 transition-colors group-hover:text-foreground">
+          <span className="text-xs font-semibold text-muted-foreground/80 transition-colors group-hover:text-foreground">
             {t(titleKey)}
           </span>
           <ChevronDown className={cn('h-3.5 w-3.5 text-muted-foreground/70 transition-transform duration-200', open ? '' : '-rotate-90')} />
@@ -1135,7 +1135,7 @@ function AdminLayoutContent({
               </div>
             )}
             <div className={cn('min-w-0 flex-1', isCollapsed && 'lg:hidden')}>
-              <p className="truncate text-[15px] font-bold leading-tight text-foreground">{company.name || 'Salfanet Radius'}</p>
+              <p className="truncate text-base font-bold leading-tight text-foreground">{company.name || 'Salfanet Radius'}</p>
               <p className="truncate text-xs text-muted-foreground">{t('common.billingSystem')}</p>
             </div>
             <button

@@ -688,7 +688,7 @@ export default function CollectorBillingPage() {
 
             <div className="mt-4 rounded-xl bg-muted p-3">
               <p className="text-xs text-muted-foreground">Jumlah diterima</p>
-              <p className="text-2xl font-extrabold tracking-tight text-foreground">{fmtRp(payModal.amount)}</p>
+              <p className="text-2xl font-bold tracking-tight text-foreground">{fmtRp(payModal.amount)}</p>
             </div>
 
             <fieldset className="mt-4">

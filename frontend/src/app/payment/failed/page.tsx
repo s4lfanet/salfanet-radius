@@ -48,7 +48,7 @@ function PaymentFailedContent() {
       <div className="max-w-md mx-auto space-y-4 relative z-10">
         <div className="text-center">
           <div className="inline-block relative mb-4">
-            <div className="absolute inset-0 bg-red-500/30 rounded-full animate-pulse"></div>
+            <div className="absolute inset-0 bg-red-500/30 rounded-full"></div>
             <div className="relative w-20 h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto ">
               <XCircle className="w-10 h-10 text-white " />
             </div>

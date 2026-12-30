@@ -141,7 +141,7 @@ export function ChartCard({ title, subtitle, children, action }: ChartCardProps)
     <div className="ao-card p-4 sm:p-5 min-w-0">
       <div className="flex items-start justify-between gap-3 mb-3 min-w-0">
         <div className="min-w-0">
-          <h3 className="text-[15px] font-semibold text-card-foreground">{title}</h3>
+          <h3 className="text-base font-semibold text-card-foreground">{title}</h3>
           {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
         </div>
         {action}

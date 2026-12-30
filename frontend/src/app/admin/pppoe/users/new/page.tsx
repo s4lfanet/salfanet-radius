@@ -17,9 +17,9 @@ interface Router { id: string; name: string; nasname: string; ipAddress: string;
 interface Area { id: string; name: string; }
 
 const STEPS = [
-  { id: 'pelanggan', label: 'Data Pelanggan', icon: '👤' },
-  { id: 'pembayaran', label: 'Data Pembayaran', icon: '💳' },
-  { id: 'secret', label: 'Data Secret', icon: '🔐' },
+  { id: 'pelanggan', label: 'Data Pelanggan' },
+  { id: 'pembayaran', label: 'Data Pembayaran' },
+  { id: 'secret', label: 'Data Secret' },
 ];
 
 export default function NewPppoeUserPage() {

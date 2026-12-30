@@ -134,15 +134,15 @@ export default function CollectorOntPage() {
       <div className={cn(ui.card, 'p-4 mb-4 grid grid-cols-3 divide-x divide-border')}>
         <div className="pr-4">
           <p className="text-xs text-muted-foreground">Perlu dikerjakan</p>
-          <p className="text-2xl font-extrabold tracking-tight text-foreground">{meta.pending}</p>
+          <p className="text-2xl font-bold tracking-tight text-foreground">{meta.pending}</p>
         </div>
         <div className="px-4">
           <p className="text-xs text-muted-foreground">Selesai bulan ini</p>
-          <p className="text-2xl font-extrabold tracking-tight text-foreground">{meta.thisMonth}</p>
+          <p className="text-2xl font-bold tracking-tight text-foreground">{meta.thisMonth}</p>
         </div>
         <div className="pl-4">
           <p className="text-xs text-muted-foreground">Bulan lalu</p>
-          <p className="text-2xl font-extrabold tracking-tight text-foreground">{meta.lastMonth}</p>
+          <p className="text-2xl font-bold tracking-tight text-foreground">{meta.lastMonth}</p>
         </div>
       </div>
 
