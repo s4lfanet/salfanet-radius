@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.28 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.29 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1131,6 +1131,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 ### 30 Des 2026
 
+- APK admin 2.0.29, Kasir QRIS: pembayaran yang masuk saat pemantau mati dibaca ulang dari panel notifikasi, antrean tidak hilang, dan pemantauan hidup lagi setelah aplikasi diperbarui.
+- QRIS Mandiri: kiriman yang terlambat tetap dicocokkan dengan tagihannya, dan tidak lagi tertahan batas 5 kiriman per menit.
+- Pembayaran gateway: transaksi invoice yang sudah lunas tidak lagi tertulis pending (data lama ikut diperbaiki otomatis).
+- Webhook yang tidak sampai: status dicek otomatis ke gateway tiap 3 menit, untuk order 48 jam terakhir.
+- Tripay: pembayaran dengan biaya admin ditanggung pelanggan tidak lagi ditolak.
 - Perbaikan voucher hotspot mode API/lokal: voucher yang sudah dipakai tidak lagi tertahan di status Menunggu (voucher tanpa router, pengguna yang sudah logout, dan catatan penjualan RouterOS lama).
 - E-Voucher: link toko sendiri untuk tiap router/NAS (menu E-Voucher). Voucher dari link itu dibuat untuk router tersebut.
 
