@@ -1,5 +1,6 @@
 import 'server-only'
 import { RouterOSAPI } from 'node-routeros'
+import { isUsedOnRouter, parseSaleLine } from './hotspot-voucher-status'
 import { prisma } from '@/server/db/client'
 import { nowWIB } from '@/lib/timezone'
 
@@ -561,6 +562,12 @@ export async function removeBatchVouchersFromMikrotik(
   }
 }
 
+function expiryFrom(start: Date, profile: { validityValue: number; validityUnit: string }): Date | null {
+  const unitMs: Record<string, number> = { MINUTES: 60_000, HOURS: 3_600_000, DAYS: 86_400_000, MONTHS: 30 * 86_400_000 }
+  const ms = profile.validityValue * (unitMs[profile.validityUnit] || 0)
+  return ms > 0 ? new Date(start.getTime() + ms) : null
+}
+
 /**
  * Fetch voucher status from a MikroTik local-only router.
  * Reads active users, schedulers, and voucher scripts to determine
@@ -597,17 +604,18 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
 
     // 3. Get all hotspot users from MikroTik
     const mikrotikUsers = await safeWrite(menu, '/ip/hotspot/user/print')
-    const mikrotikUsernames = new Set(mikrotikUsers.map((u) => u.name).filter(Boolean))
+    const usersByName = new Map<string, any>(mikrotikUsers.filter((u) => u.name).map((u) => [u.name, u]))
 
-    // 4. Get all vouchers for this router from DB
+    // 4. Vouchers of this router, plus those without a router: they are pushed to every router
     const dbVouchers = await prisma.hotspotVoucher.findMany({
       where: {
-        routerId,
+        OR: [{ routerId }, { routerId: null }],
         status: { in: ['WAITING', 'ACTIVE'] },
       },
       select: {
         id: true,
         code: true,
+        routerId: true,
         status: true,
         firstLoginAt: true,
         expiresAt: true,
@@ -617,29 +625,20 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
 
     // 5. Update voucher statuses
     for (const voucher of dbVouchers) {
-      const isInMikrotik = mikrotikUsernames.has(voucher.code)
+      const mtUser = usersByName.get(voucher.code)
       const isActive = activeUsernames.has(voucher.code)
-      const hasScheduler = schedulerNames.has(voucher.code)
+      const used =
+        isActive ||
+        (!!mtUser && isUsedOnRouter({ isActive, hasScheduler: schedulerNames.has(voucher.code), uptime: mtUser.uptime }))
 
-      let newStatus: 'WAITING' | 'ACTIVE' | 'EXPIRED' | null = null
+      let newStatus: 'ACTIVE' | 'EXPIRED' | null = null
 
-      if (isActive) {
-        // User is currently connected
-        if (voucher.status !== 'ACTIVE') {
-          newStatus = 'ACTIVE'
-        }
-      } else if (isInMikrotik && hasScheduler) {
-        // User exists but not active, scheduler still running = valid but not connected
-        if (voucher.status !== 'ACTIVE') {
-          newStatus = 'ACTIVE'
-        }
-      } else if (!isInMikrotik && voucher.status === 'ACTIVE') {
-        // User was active but no longer in MikroTik = expired (scheduler removed it)
+      if (used) {
+        if (voucher.status !== 'ACTIVE') newStatus = 'ACTIVE'
+      } else if (!mtUser && voucher.status === 'ACTIVE' && voucher.routerId === routerId) {
+        // Removed by the expiry scheduler. A voucher without a router is not judged this way:
+        // being absent from one router says nothing about the others.
         newStatus = 'EXPIRED'
-      } else if (!isInMikrotik && hasScheduler === false && voucher.status === 'WAITING') {
-        // Check if the voucher was ever used — if not in MikroTik and no scheduler, still waiting
-        // (voucher hasn't been created on MikroTik yet, or was never used)
-        // Don't change status — keep as WAITING
       }
 
       if (newStatus) {
@@ -647,19 +646,7 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
         if (newStatus === 'ACTIVE' && !voucher.firstLoginAt) {
           const now = nowWIB()
           updateData.firstLoginAt = now
-          if (!voucher.expiresAt) {
-            const { validityValue, validityUnit } = voucher.profile
-            let intervalMs = 0
-            switch (validityUnit) {
-              case 'MINUTES': intervalMs = validityValue * 60 * 1000; break
-              case 'HOURS': intervalMs = validityValue * 60 * 60 * 1000; break
-              case 'DAYS': intervalMs = validityValue * 24 * 60 * 60 * 1000; break
-              case 'MONTHS': intervalMs = validityValue * 30 * 24 * 60 * 60 * 1000; break
-            }
-            if (intervalMs > 0) {
-              updateData.expiresAt = new Date(now.getTime() + intervalMs)
-            }
-          }
+          if (!voucher.expiresAt) updateData.expiresAt = expiryFrom(now, voucher.profile)
         }
 
         await prisma.hotspotVoucher.update({
@@ -703,27 +690,8 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
 
         const lines = scriptSource.split('\n').filter((l: string) => l.trim())
         for (const line of lines) {
-          const parts = line.split('/')
-          if (parts.length < 6) continue
-
-          const username = parts[0]?.trim()
-          const costPrice = parseFloat(parts[1]) || 0
-          const sellingPrice = parseFloat(parts[2]) || 0
-          const time = parts[4] || parts[6] || '00:00:00'
-          const phone = parts[7] || parts[5] || ''
-          const seller = parts[6] || parts[5] || ''
-
-          if (!username) continue
-
-          salesTransactions.push({
-            username,
-            costPrice,
-            sellingPrice,
-            saleDate: normalizedDate,
-            saleTime: time,
-            phone,
-            seller,
-          })
+          const sale = parseSaleLine(line)
+          if (sale) salesTransactions.push({ ...sale, saleDate: normalizedDate })
         }
       }
 
@@ -731,7 +699,13 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
       for (const tx of salesTransactions) {
         const voucher = await prisma.hotspotVoucher.findUnique({
           where: { code: tx.username },
-          select: { id: true, status: true, firstLoginAt: true },
+          select: {
+            id: true,
+            status: true,
+            firstLoginAt: true,
+            expiresAt: true,
+            profile: { select: { validityValue: true, validityUnit: true } },
+          },
         })
 
         if (voucher && !voucher.firstLoginAt) {
@@ -740,6 +714,7 @@ export async function fetchVoucherStatusFromMikrotik(routerId: string): Promise<
             where: { id: voucher.id },
             data: {
               firstLoginAt: loginDate,
+              expiresAt: voucher.expiresAt ?? expiryFrom(loginDate, voucher.profile),
               status: voucher.status === 'WAITING' ? 'ACTIVE' : voucher.status,
             },
           })
