@@ -177,12 +177,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ],
                     const SizedBox(height: 12),
-                    // Banner promo paling atas agar langsung terlihat tanpa scroll.
-                    if (banners.isNotEmpty) ...[
-                      PromoCarousel(banners: banners),
-                      const SizedBox(height: 14),
-                    ],
                     FadeSlideIn(child: _StatusHeroCard(customer: customer)),
+                    // Banner di bawah kartu paket: status layanan dibaca lebih dulu.
+                    if (banners.isNotEmpty) ...[
+                      const SizedBox(height: 14),
+                      PromoCarousel(banners: banners),
+                    ],
                     // Urutan menurut prioritas aksi: tagihan yang belum dibayar
                     // satu-satunya hal di layar ini yang merugikan bila terlewat.
                     if (invoiceProvider.nextUnpaid != null) ...[

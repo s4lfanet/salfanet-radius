@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 31 Des 2026
+
+- APK pelanggan dan agen 2.0.30: banner promo dipindah ke bawah kartu paket (pelanggan) dan kartu saldo (agen).
+
+---
+
 ## 30 Des 2026
 
 - Web semua portal: ukuran huruf dan tata letak sedikit diperkecil (halaman e-voucher tetap), tampilan dirapikan: tanpa gradasi dan emoji hiasan, teks lebih lugas.
