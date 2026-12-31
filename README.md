@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.29 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.30 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1129,6 +1129,10 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 31 Des 2026
+
+- APK pelanggan dan agen 2.0.30: banner promo dipindah ke bawah kartu paket (pelanggan) dan kartu saldo (agen).
+
 ### 30 Des 2026
 
 - Web semua portal: ukuran huruf dan tata letak sedikit diperkecil (halaman e-voucher tetap), tampilan dirapikan: tanpa gradasi dan emoji hiasan, teks lebih lugas.
@@ -1167,12 +1171,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Perbaikan: pengingat tagihan tidak lagi dikirim ulang tiap jam. WhatsApp dan email pengingat dicoba sekali per tagihan per hari jadwal; yang gagal dikirim manual.
 - WhatsApp: bila penyedia tidak memberi kepastian terkirim (terlalu lama menjawab), pesan tidak diulang dan tidak dialihkan ke cadangan agar pelanggan tidak menerima ganda. Gateway yang terputus tetap dialihkan seperti biasa.
-
-### 26 Des 2026 (7)
-
-- Perbaikan: notifikasi router mati/hidup dan PPPoE putus/tersambung kini berjalan otomatis. Job "Monitor Router dan PPPoE" dan "Notifikasi PPPoE Putus" tampil di halaman Cron Jobs, tetapi belum terdaftar di penjadwal.
-- Perbaikan: PPPoE putus kini dideteksi dari daftar pelanggan online di router, bukan dari jam di data RADIUS. Jam RADIUS berbeda dari jam server, sehingga putus yang baru terjadi terlewat dan yang sudah berjam-jam bisa dikabarkan.
-- Pelanggan harus hilang di dua pengecekan berturut-turut (sekitar 3 menit) sebelum dikabarkan putus. Pelanggan terisolir dan pelanggan di router yang sedang mati tidak ikut dikabarkan.
 
 <!-- AUTO-CHANGELOG:END -->
 
