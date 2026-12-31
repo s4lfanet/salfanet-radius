@@ -62,7 +62,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
     if (_banners.isEmpty) return const SizedBox.shrink();
     final c = context.colors;
     return Padding(
-      padding: const EdgeInsets.only(bottom: Gap.md),
+      padding: const EdgeInsets.only(top: Gap.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

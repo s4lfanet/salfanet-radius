@@ -223,9 +223,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.25),
                 ),
                 const SizedBox(height: Gap.sm),
-                const PromoCarousel(),
-                const SizedBox(height: Gap.xs),
                 _hero(context, agent, stats),
+                const PromoCarousel(),
                 const SizedBox(height: Gap.md),
                 const SectionHeader('Aksi Cepat'),
                 Card(
