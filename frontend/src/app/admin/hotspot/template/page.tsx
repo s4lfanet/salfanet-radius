@@ -321,7 +321,7 @@ export default function VoucherTemplatesPage() {
         {loading ? (
           <div className="hidden md:block text-center py-8 text-xs text-muted-foreground">{t('common.loading')}</div>
         ) : (
-          <div className="hidden md:block bg-card rounded-lg border border-border overflow-hidden">
+          <div className="hidden md:block bg-card rounded-lg border border-border overflow-x-auto">
             <table className="ao-table w-full">
               <thead className="bg-muted border-b border-border">
                 <tr>

@@ -266,7 +266,7 @@ export default function NewPppoeUserPage() {
       </div>
 
       {/* Step Content */}
-      <div className="flex-1 overflow-y-auto min-h-0">
+      <div className="flex-1">
         <form onSubmit={handleSubmit} className="space-y-3 pb-2">
 
           {/* ════════ STEP 1: Data Pelanggan ════════ */}
@@ -685,7 +685,8 @@ export default function NewPppoeUserPage() {
         <div className="flex-1 flex justify-center gap-1.5">
           {STEPS.map((_, i) => (
             <button key={i} type="button" onClick={() => setWizardStep(i + 1)}
-              className={`h-2 rounded-full transition ${wizardStep === i + 1 ? 'bg-primary w-4' : i + 1 < wizardStep ? 'bg-emerald-500 w-2' : 'bg-border w-2'}`} />
+              aria-label={`Langkah ${i + 1}`}
+              className={`compact-action h-2 rounded-full transition ${wizardStep === i + 1 ? 'bg-primary w-4' : i + 1 < wizardStep ? 'bg-emerald-500 w-2' : 'bg-border w-2'}`} />
           ))}
         </div>
         {wizardStep < STEPS.length ? (

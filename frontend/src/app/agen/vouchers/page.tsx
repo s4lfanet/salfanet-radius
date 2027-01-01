@@ -491,7 +491,7 @@ export default function AgentVouchersPage() {
       {/* WhatsApp Dialog */}
       {showWhatsAppDialog && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-card border border-border rounded-[20px] shadow-lg max-w-sm w-full">
+          <div className="bg-card border border-border rounded-[20px] shadow-lg max-w-sm w-full max-h-[90dvh] overflow-y-auto">
             <div className="px-5 py-4 border-b border-border">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <MessageCircle className="h-5 w-5 text-emerald-500" />

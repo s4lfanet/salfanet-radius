@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 2 Jan 2027
+
+- Web di HP: halaman yang tidak bisa digeser ke bawah (termasuk tambah pelanggan) sudah diperbaiki.
+- Web di HP: tabel GenieACS dan template hotspot bisa digeser ke samping, popup panjang bisa digulir, tombol simpan di konfigurasi FreeRADIUS tidak terpotong.
+
+---
+
 ## 1 Jan 2027
 
 - APK 2.0.31: tampilan dirapikan di kelima aplikasi. Warna solid tanpa gradien dan efek cahaya, ikon menu lebih lembut, beranda pelanggan lebih mudah dibaca.
