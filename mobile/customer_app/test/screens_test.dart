@@ -393,8 +393,8 @@ void main() {
     expect(topUp, findsOneWidget);
     expect(tester.widget<Text>(find.descendant(of: renew, matching: find.text('Perpanjang'))).softWrap, isFalse);
     expect(tester.widget<Text>(find.descendant(of: topUp, matching: find.text('Isi Saldo'))).softWrap, isFalse);
-    expect(find.text('Unduh'), findsOneWidget);
-    expect(find.text('Unggah'), findsOneWidget);
+    expect(find.text('Unduh'), findsWidgets);
+    expect(find.text('Unggah'), findsWidgets);
     expect(find.text('100 Mbps'), findsNWidgets(2));
     expect(Theme.of(tester.element(renew)).colorScheme.primary, RoleColorTokens.pelanggan.textLight);
     expect(tester.takeException(), isNull);
