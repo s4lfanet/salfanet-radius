@@ -5,6 +5,14 @@ library;
 // Hanya dijalankan oleh workflow ui-screenshots dengan --update-goldens; build biasa mengecualikan tag ini.
 
 import 'dart:io';
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import 'package:customer_app/core/api/api_client.dart';
+import 'package:customer_app/core/company/company_provider.dart';
+import 'package:customer_app/features/dashboard/dashboard_provider.dart';
+import 'package:customer_app/features/dashboard/dashboard_screen.dart';
+import 'package:customer_app/features/dashboard/promo_provider.dart';
+import 'package:customer_app/features/notifications/notifications_provider.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -56,6 +64,41 @@ class _FakeTickets extends TicketProvider {
 class _FakeInvoices extends InvoiceProvider {
   _FakeInvoices(List<Invoice> items) {
     invoices = items;
+  }
+  @override
+  Future<void> load({bool force = false}) async {}
+}
+
+class _FakeApi implements HttpClientAdapter {
+  _FakeApi(this.online);
+  final bool online;
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+    final body = options.path.contains('/api/customer/dashboard')
+        ? {
+            'success': true,
+            'data': {
+              'session': {'isOnline': online, 'ipAddress': '10.20.30.40', 'startTime': '2026-12-10T01:00:00Z'},
+              'usage': {'download': 85899345920, 'upload': 12884901888},
+              'invoice': {'unpaidCount': 2, 'totalUnpaid': 12250000, 'nextDueDate': '2026-12-25T00:00:00Z'},
+            }
+          }
+        : <String, dynamic>{};
+    return ResponseBody.fromString(jsonEncode(body), 200, headers: {
+      Headers.contentTypeHeader: ['application/json'],
+    });
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+class _DashInvoices extends InvoiceProvider {
+  _DashInvoices() {
+    invoices = [
+      Invoice(id: '1', invoiceNumber: 'INV-2026-12-0042', amount: 12250000, status: 'OVERDUE', dueDate: DateTime(2026, 12, 5), createdAt: DateTime(2026, 12, 1), invoiceType: 'MONTHLY'),
+    ];
   }
   @override
   Future<void> load({bool force = false}) async {}
@@ -155,4 +198,41 @@ void main() {
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_tagihan_$mode.png'));
     });
   }
+
+  for (final mode in ['terang', 'gelap']) {
+    testWidgets('beranda $mode', (t) async {
+      _size(t, 360, 1100);
+      ApiClient.instance.initForTest(_FakeApi(true));
+            await t.pumpWidget(MultiProvider(
+              providers: [
+                ChangeNotifierProvider<InvoiceProvider>(create: (_) => _DashInvoices()),
+                ChangeNotifierProvider(create: (_) => DashboardProvider()),
+                ChangeNotifierProvider(create: (_) => NotificationsProvider()),
+                ChangeNotifierProvider(create: (_) => CompanyProvider()),
+                ChangeNotifierProvider(create: (_) => PromoProvider()),
+                ChangeNotifierProvider(create: (_) => ThemeController()),
+                ChangeNotifierProvider(
+                  create: (_) => AuthProvider()
+                    ..status = AuthStatus.authenticated
+                    ..customer = CustomerProfile.fromJson(const {
+                      'id': 'u1',
+                      'username': 'budi.santoso',
+                      'name': 'Budi Santoso',
+                      'phone': '081234567890',
+                      'status': 'active',
+                      'customerId': '20250117', 'address': 'Jl. Melati No. 12', 'balance': 25000, 'expiredAt': '2031-01-05T00:00:00Z',
+                      'profile': {'id': 'p1', 'name': 'Fiber 30 Mbps Unlimited Keluarga', 'downloadSpeed': 30, 'uploadSpeed': 30, 'price': 200000},
+                    }),
+                ),
+              ],
+              child: MaterialApp(debugShowCheckedModeBanner: false, theme: mode == 'gelap' ? AppTheme.dark() : AppTheme.light(), home: Scaffold(body: DashboardScreen(onNavigateToTab: (_) {}))),
+            ));
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 300));
+      }
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_beranda_$mode.png'));
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+
 }
