@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext, PremiumBackdrop;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, HeroCard, ColoredStatCard, QuickActionTile, StatTone, FadeSlideIn, SalfanetThemeContext;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -169,8 +169,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         _Quick(Icons.map_rounded, Tone.primary, 'Peta Jaringan', () => _openGuided('/admin/network/map', const NetworkMapScreen())),
     ];
 
-    return PremiumBackdrop(
-      child: ResponsiveContainer(
+    return ResponsiveContainer(
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(Gap.page, Gap.xs, Gap.page, listBottomPadding(context)),
@@ -457,7 +456,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ],
       ),
-    ));
+    );
   }
 }
 

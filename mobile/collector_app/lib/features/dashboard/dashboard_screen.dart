@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../more/more_screen.dart' show confirmLogout;
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone, PremiumBackdrop, HeroCard, FadeSlideIn;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show ResponsiveContainer, ColoredStatCard, ProgressCard, StatTone, HeroCard, FadeSlideIn;
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -131,7 +131,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         emptyIcon: Icons.dashboard_outlined,
         emptyMessage: '',
         onRetry: _load,
-        child: PremiumBackdrop(child: RefreshIndicator(
+        child: RefreshIndicator(
           onRefresh: _load,
           child: ResponsiveContainer(
             child: ListView(
@@ -309,7 +309,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
-        )),
+        ),
       ),
     );
   }

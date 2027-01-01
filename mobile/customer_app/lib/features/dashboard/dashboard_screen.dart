@@ -151,7 +151,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(width: 4),
         ],
       ),
-      body: PremiumBackdrop(child: RefreshIndicator(
+      body: RefreshIndicator(
         onRefresh: _refresh,
         child: customer == null
             ? const ScrollableCenter(
@@ -159,7 +159,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               )
             : ResponsiveContainer(
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                   children: [
                     Text(
                       'Halo, ${customer.name.split(' ').first}',
@@ -192,7 +192,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const SizedBox(height: 18),
                     _SectionLabel('Menu Cepat'),
                     const SizedBox(height: 10),
-                    _QuickMenu(onNavigateToTab: widget.onNavigateToTab),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: _QuickMenu(onNavigateToTab: widget.onNavigateToTab),
+                      ),
+                    ),
                     const SizedBox(height: 18),
                     const _SectionLabel('Status Koneksi'),
                     const SizedBox(height: 10),
@@ -204,7 +209,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
               ),
-      )),
+      ),
     );
   }
 }
@@ -356,24 +361,17 @@ class _StatusHeroCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
+          Divider(height: 1, color: fg.withValues(alpha: 0.25)),
+          const SizedBox(height: 10),
           Wrap(
-            spacing: 8,
+            spacing: 24,
             runSpacing: 8,
             children: [
               if (profile?.downloadSpeed case final download?)
-                _HeroPill(
-                  icon: Icons.download_rounded,
-                  text: 'Unduh $download Mbps',
-                ),
+                _HeroStat(label: 'Unduh', value: '$download Mbps'),
               if (profile?.uploadSpeed case final upload?)
-                _HeroPill(
-                  icon: Icons.upload_rounded,
-                  text: 'Unggah $upload Mbps',
-                ),
-              _HeroPill(
-                icon: Icons.account_balance_wallet_outlined,
-                text: 'Saldo ${formatCurrency(customer.balance ?? 0)}',
-              ),
+                _HeroStat(label: 'Unggah', value: '$upload Mbps'),
+              _HeroStat(label: 'Saldo', value: formatCurrency(customer.balance ?? 0)),
             ],
           ),
           const SizedBox(height: 10),
@@ -462,36 +460,23 @@ class _StatusHeroCard extends StatelessWidget {
   }
 }
 
-class _HeroPill extends StatelessWidget {
-  const _HeroPill({required this.icon, required this.text});
-  final IconData icon;
-  final String text;
+class _HeroStat extends StatelessWidget {
+  const _HeroStat({required this.label, required this.value});
+  final String label;
+  final String value;
 
   @override
   Widget build(BuildContext context) {
     final fg = context.salfanetBrand.heroForeground;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-      decoration: BoxDecoration(
-        color: fg.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(AppRadius.control),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: fg),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              text,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: fg,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
+    final text = Theme.of(context).textTheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: text.labelSmall?.copyWith(color: fg.withValues(alpha: 0.85))),
+        const SizedBox(height: 2),
+        Text(value, style: text.titleMedium?.copyWith(color: fg)),
+      ],
     );
   }
 }
@@ -671,13 +656,13 @@ class _UnpaidInvoiceCard extends StatelessWidget {
     final overdue = invoice.isOverdue;
     final tone = overdue ? context.semanticColors.danger : context.semanticColors.warning;
 
-    // Tinted warning/danger panel: the only card on this screen that costs the customer something
-    // if missed. Status reads from icon + label too, not color alone.
+    // Only the status line carries the warning color; the amount stays in normal ink.
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: tone.container,
+        color: scheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: tone.fg.withValues(alpha: 0.35)),
+        border: Border.all(color: tone.fg.withValues(alpha: 0.5)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -695,7 +680,7 @@ class _UnpaidInvoiceCard extends StatelessWidget {
                 child: Text(
                   overdue ? 'Tagihan terlambat' : 'Tagihan belum dibayar',
                   style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(color: tone.onContainer),
+                      ?.copyWith(color: tone.fg),
                 ),
               ),
             ],
@@ -708,7 +693,7 @@ class _UnpaidInvoiceCard extends StatelessWidget {
               formatCurrency(invoice.amount),
               maxLines: 1,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: tone.onContainer,
+                color: scheme.onSurface,
                 fontWeight: FontWeight.w800,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
@@ -718,13 +703,11 @@ class _UnpaidInvoiceCard extends StatelessWidget {
           Text(
             'Jatuh tempo ${formatDate(invoice.dueDate)} · ${invoice.invoiceNumber}',
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: tone.onContainer.withValues(alpha: 0.85)),
+                ?.copyWith(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 14),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: tone.fg,
-              foregroundColor: tone.container,
               minimumSize: const Size.fromHeight(48),
             ),
             onPressed: () => Navigator.of(context).push(
@@ -760,17 +743,17 @@ class _ConnectionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: tone.container,
+          color: theme.colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: tone.fg.withValues(alpha: 0.3)),
+          border: Border.all(color: theme.colorScheme.outlineVariant),
         ),
         child: Row(
           children: [
             Container(
               width: 40,
               height: 40,
-              decoration: BoxDecoration(color: tone.fg, borderRadius: BorderRadius.circular(12)),
-              child: Icon(icon, color: tone.container, size: 22),
+              decoration: BoxDecoration(color: tone.container, borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, color: tone.onContainer, size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -778,9 +761,9 @@ class _ConnectionCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: theme.textTheme.titleSmall?.copyWith(color: tone.onContainer)),
+                    Text(label, style: theme.textTheme.titleSmall),
                     const SizedBox(height: 2),
-                    Text(hint, style: theme.textTheme.bodySmall?.copyWith(color: tone.onContainer.withValues(alpha: 0.85))),
+                    Text(hint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                   ],
                 ),
               ),

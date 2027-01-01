@@ -75,7 +75,7 @@ class _BalanceScreenState extends State<BalanceScreen> {
               Container(
                 padding: const EdgeInsets.all(Gap.lg),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [AppTheme.brandDeep, AppTheme.brand], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  color: AppTheme.brand,
                   borderRadius: BorderRadius.circular(AppTheme.radiusBrand),
                 ),
                 child: Column(

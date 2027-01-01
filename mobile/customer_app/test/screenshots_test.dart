@@ -232,6 +232,7 @@ void main() {
       }
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/customer_beranda_$mode.png'));
       await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(minutes: 1));
     });
   }
 

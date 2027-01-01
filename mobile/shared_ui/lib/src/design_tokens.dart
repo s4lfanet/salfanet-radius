@@ -297,11 +297,11 @@ class SalfanetBrand extends ThemeExtension<SalfanetBrand> {
     if (b == Brightness.dark) {
       return SalfanetBrand(
         heroStart: t.containerDark,
-        heroEnd: Color.lerp(t.containerDark, t.dark, 0.18)!,
+        heroEnd: t.containerDark,
         heroForeground: t.onContainerDark,
       );
     }
-    return SalfanetBrand(heroStart: t.light, heroEnd: t.deep, heroForeground: Colors.white);
+    return SalfanetBrand(heroStart: t.light, heroEnd: t.light, heroForeground: Colors.white);
   }
 
   /// Cadangan untuk tema yang belum memasang ekstensi: ikut warna primer tema.
@@ -309,11 +309,11 @@ class SalfanetBrand extends ThemeExtension<SalfanetBrand> {
     if (s.brightness == Brightness.dark) {
       return SalfanetBrand(
         heroStart: s.primaryContainer,
-        heroEnd: Color.lerp(s.primaryContainer, s.primary, 0.18)!,
+        heroEnd: s.primaryContainer,
         heroForeground: s.onPrimaryContainer,
       );
     }
-    return SalfanetBrand(heroStart: s.primary, heroEnd: Color.lerp(s.primary, Colors.black, 0.3)!, heroForeground: s.onPrimary);
+    return SalfanetBrand(heroStart: s.primary, heroEnd: s.primary, heroForeground: s.onPrimary);
   }
 
   @override

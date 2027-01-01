@@ -88,7 +88,7 @@ class WelcomeHeader extends StatelessWidget {
       child: Container(
       padding: const EdgeInsets.all(Gap.lg),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [brand.heroStart, brand.heroEnd], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        color: brand.heroStart,
         borderRadius: BorderRadius.circular(AppTheme.radiusCard + 2),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

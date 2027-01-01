@@ -6,6 +6,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 1 Jan 2027
+
+- APK 2.0.31: tampilan dirapikan di kelima aplikasi. Warna solid tanpa gradien dan efek cahaya, ikon menu lebih lembut, beranda pelanggan lebih mudah dibaca.
+- APK dibangun dengan Flutter 3.50.4.
+
 ## 31 Des 2026
 
 - APK pelanggan dan agen 2.0.30: banner promo dipindah ke bawah kartu paket (pelanggan) dan kartu saldo (agen).
