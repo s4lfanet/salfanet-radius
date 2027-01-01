@@ -4,7 +4,7 @@ Modern, full-stack billing & RADIUS management system for ISP/RTRW.NET with Free
 
 > **Architecture:** pnpm monorepo — **Two Next.js apps** (frontend UI + backend API) + Baileys WhatsApp service
 > **Version:** 5.52.0 - Rilis gabungan Desember 2026: APK 2.0.19, monitoring perangkat, dan Download APK baru
-> **APK terbaru:** 2.0.30 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
+> **APK terbaru:** 2.0.31 (Admin, Teknisi, Kolektor, Agen, Pelanggan)
 
 
 [![Telegram](https://img.shields.io/badge/Telegram-Grup%20Salfanet-26A5E4?logo=telegram&logoColor=white)](https://t.me/+WLSqwbXk59UxM2I1)
@@ -1129,6 +1129,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 1 Jan 2027
+
+- APK 2.0.31: tampilan dirapikan di kelima aplikasi. Warna solid tanpa gradien dan efek cahaya, ikon menu lebih lembut, beranda pelanggan lebih mudah dibaca.
+- APK dibangun dengan Flutter 3.50.4.
+
 ### 31 Des 2026
 
 - APK pelanggan dan agen 2.0.30: banner promo dipindah ke bawah kartu paket (pelanggan) dan kartu saldo (agen).
@@ -1166,11 +1171,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Perbaikan: sesi hasil scan QR tidak lagi bisa terhapus saat koneksi lambat setelah update.
 - Koneksi yang macet setelah update atau restart kini dicoba lagi sendiri.
 - Folder sesi yang tidak bisa ditulis (dibuat oleh root) otomatis diganti, agar tidak minta scan ulang setiap restart.
-
-### 27 Des 2026
-
-- Perbaikan: pengingat tagihan tidak lagi dikirim ulang tiap jam. WhatsApp dan email pengingat dicoba sekali per tagihan per hari jadwal; yang gagal dikirim manual.
-- WhatsApp: bila penyedia tidak memberi kepastian terkirim (terlalu lama menjawab), pesan tidak diulang dan tidak dialihkan ke cadangan agar pelanggan tidak menerima ganda. Gateway yang terputus tetap dialihkan seperti biasa.
 
 <!-- AUTO-CHANGELOG:END -->
 
