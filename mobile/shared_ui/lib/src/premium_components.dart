@@ -188,7 +188,7 @@ class HeroCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [brand.heroStart, brand.heroEnd]),
+        color: brand.heroStart,
       ),
       child: _Pressable(
         onTap: onTap,
@@ -469,45 +469,6 @@ class StatusChip extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-
-/// Latar halaman berwarna: wash gradien role di bagian atas layar, di bawah
-/// konten. Dekoratif saja (tidak menerima sentuhan, tidak masuk semantics).
-class PremiumBackdrop extends StatelessWidget {
-  const PremiumBackdrop({super.key, required this.child, this.height = 300});
-  final Widget child;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final b = context.salfanetBrand;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Stack(
-      children: [
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          height: height,
-          child: IgnorePointer(
-            child: ExcludeSemantics(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [b.heroStart.withValues(alpha: dark ? 0.34 : 0.20), b.heroEnd.withValues(alpha: 0)],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        Positioned.fill(child: child),
-      ],
     );
   }
 }

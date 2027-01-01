@@ -22,7 +22,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   late final _logoScale = CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.55, curve: Curves.easeOutBack));
   late final _logoFade = CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.25));
-  late final _glow = CurvedAnimation(parent: _controller, curve: const Interval(0.05, 0.65, curve: Curves.easeOut));
   late final _titleIn = CurvedAnimation(parent: _controller, curve: const Interval(0.3, 0.72, curve: Curves.easeOut));
   late final _subIn = CurvedAnimation(parent: _controller, curve: const Interval(0.45, 0.88, curve: Curves.easeOut));
   late final _bar = CurvedAnimation(parent: _controller, curve: const Interval(0.15, 1.0, curve: Curves.easeInOut));
@@ -41,37 +40,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     super.dispose();
   }
 
-  Widget _buildMark(Color accent, Widget mark) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        AnimatedBuilder(
-          animation: _glow,
-          builder: (_, __) => Transform.scale(
-            scale: 0.55 + 0.45 * _glow.value,
-            child: Opacity(
-              opacity: 0.6 * _glow.value,
-              child: Container(
-                width: 190,
-                height: 190,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      accent.withValues(alpha: 0.28),
-                      accent.withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        ScaleTransition(
-          scale: _logoScale,
-          child: FadeTransition(opacity: _logoFade, child: mark),
-        ),
-      ],
+  Widget _buildMark(Widget mark) {
+    return ScaleTransition(
+      scale: _logoScale,
+      child: FadeTransition(opacity: _logoFade, child: mark),
     );
   }
 
@@ -87,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildMark(scheme.primary, CompanyLogo(company: company, size: 84, radius: 24)),
+                  _buildMark(CompanyLogo(company: company, size: 84, radius: 24)),
                   const SizedBox(height: 24),
                   FadeTransition(
                     opacity: _titleIn,

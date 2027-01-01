@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Ikon dalam ubin berwarna solid (tanpa gradien dan bayangan, sesuai AGENTS.md). Warna dikirim pemanggil sehingga tiap
+/// Ikon berwarna di ubin bertint tipis. Warna dikirim pemanggil sehingga tiap
 /// role tetap memakai palet merek masing-masing.
 class RoleIconTile extends StatelessWidget {
   const RoleIconTile({super.key, required this.icon, required this.color, this.size = 42});
@@ -10,15 +10,16 @@ class RoleIconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onColor = ThemeData.estimateBrightnessForColor(color) == Brightness.dark ? Colors.white : const Color(0xFF0B1120);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final iconColor = dark ? Color.lerp(color, Colors.white, 0.45)! : color;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: color,
+        color: color.withValues(alpha: dark ? 0.24 : 0.11),
         borderRadius: BorderRadius.circular(size * 0.3),
       ),
-      child: Icon(icon, color: onColor, size: size * 0.52),
+      child: Icon(icon, color: iconColor, size: size * 0.52),
     );
   }
 }

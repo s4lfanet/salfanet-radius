@@ -21,7 +21,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   late final _logoScale = CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.55, curve: Curves.easeOutBack));
   late final _logoFade = CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.25));
-  late final _glow = CurvedAnimation(parent: _controller, curve: const Interval(0.05, 0.65, curve: Curves.easeOut));
   late final _titleIn = CurvedAnimation(parent: _controller, curve: const Interval(0.3, 0.72, curve: Curves.easeOut));
   late final _subIn = CurvedAnimation(parent: _controller, curve: const Interval(0.45, 0.88, curve: Curves.easeOut));
   late final _bar = CurvedAnimation(parent: _controller, curve: const Interval(0.15, 1.0, curve: Curves.easeInOut));
@@ -47,39 +46,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   }
 
   Widget _buildMark() {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        AnimatedBuilder(
-          animation: _glow,
-          builder: (_, __) => Transform.scale(
-            scale: 0.55 + 0.45 * _glow.value,
-            child: Opacity(
-              opacity: 0.6 * _glow.value,
-              child: Container(
-                width: 180,
-                height: 180,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      AppTheme.brand.withValues(alpha: 0.32),
-                      AppTheme.brand.withValues(alpha: 0.0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        ScaleTransition(
-          scale: _logoScale,
-          child: FadeTransition(
-            opacity: _logoFade,
-            child: const CompanyMark(icon: Icons.shield_rounded, size: 76),
-          ),
-        ),
-      ],
+    return ScaleTransition(
+      scale: _logoScale,
+      child: FadeTransition(opacity: _logoFade, child: const CompanyMark(icon: Icons.shield_rounded, size: 76)),
     );
   }
 

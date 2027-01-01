@@ -71,7 +71,7 @@ class CompanyMark extends StatelessWidget {
           width: size,
           height: size,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [AppTheme.brand, AppTheme.brandDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
+            color: AppTheme.brand,
             borderRadius: BorderRadius.circular(r),
             boxShadow: size >= 60 ? [BoxShadow(color: AppTheme.brand.withValues(alpha: 0.18), blurRadius: 12, offset: const Offset(0, 4))] : null,
           ),

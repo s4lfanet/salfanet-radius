@@ -1,4 +1,4 @@
-import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show PremiumBackdrop, SemanticPair, SalfanetThemeContext, StatusChip, StatTone;
+import 'package:salfanet_shared_ui/salfanet_shared_ui.dart' show SemanticPair, SalfanetThemeContext, StatusChip, StatTone;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -100,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().user;
-    return PremiumBackdrop(child: RefreshIndicator(
+    return RefreshIndicator(
       onRefresh: _load,
       child: ListView(
         padding: const EdgeInsets.all(Gap.page),
@@ -131,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ], aspect: 2.6),
         ],
       ),
-    ));
+    );
   }
 }
 
