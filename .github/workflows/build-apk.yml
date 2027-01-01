@@ -35,14 +35,15 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.47.9'
+          flutter-version: '3.50.4'
           cache: true
       - name: Pub get
         working-directory: mobile/shared_ui
         run: flutter pub get
       - name: Analyze
         working-directory: mobile/shared_ui
-        run: flutter analyze
+        # Info "material.dart usang" sejak Flutter 3.50 tidak memblokir sampai pindah ke material_ui.
+        run: flutter analyze --no-fatal-infos
       - name: Test
         if: ${{ inputs.update_goldens != true }}
         working-directory: mobile/shared_ui
@@ -89,7 +90,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Prepare release keystore
         run: |
@@ -106,10 +107,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          # Pinned to the stable that built all three apps on 2026-11-09. The unpinned channel moved to
-          # 3.50.0 on 2026-11-11, and the next run failed in the build step of all three apps. Raise this
-          # on purpose once the 3.50 build is known to work.
-          flutter-version: '3.47.9'
+          # Disematkan: naikkan dengan sengaja setelah build dengan versi baru lulus.
+          flutter-version: '3.50.4'
           cache: true
 
       - name: Pub get
