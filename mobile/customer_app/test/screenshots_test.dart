@@ -206,10 +206,10 @@ void main() {
             await t.pumpWidget(MultiProvider(
               providers: [
                 ChangeNotifierProvider<InvoiceProvider>(create: (_) => _DashInvoices()),
-                ChangeNotifierProvider(create: (_) => DashboardProvider()),
-                ChangeNotifierProvider(create: (_) => NotificationsProvider()),
-                ChangeNotifierProvider(create: (_) => CompanyProvider()),
-                ChangeNotifierProvider(create: (_) => PromoProvider()),
+                ChangeNotifierProvider<DashboardProvider>.value(value: DashboardProvider()),
+                ChangeNotifierProvider<NotificationsProvider>.value(value: NotificationsProvider()),
+                ChangeNotifierProvider<CompanyProvider>.value(value: CompanyProvider()),
+                ChangeNotifierProvider<PromoProvider>.value(value: PromoProvider()),
                 ChangeNotifierProvider(create: (_) => ThemeController()),
                 ChangeNotifierProvider(
                   create: (_) => AuthProvider()
