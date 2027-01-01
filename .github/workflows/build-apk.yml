@@ -42,7 +42,8 @@ jobs:
         run: flutter pub get
       - name: Analyze
         working-directory: mobile/shared_ui
-        run: flutter analyze
+        # Info "material.dart usang" sejak Flutter 3.50 tidak memblokir sampai pindah ke material_ui.
+        run: flutter analyze --no-fatal-infos
       - name: Test
         if: ${{ inputs.update_goldens != true }}
         working-directory: mobile/shared_ui
