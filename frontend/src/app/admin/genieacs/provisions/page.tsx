@@ -138,7 +138,7 @@ export default function GenieACSProvisionsPage() {
       {error && <div className="p-3 rounded-md bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/20 dark:border-red-800 dark:text-red-400 text-sm">{error}</div>}
       {successMsg && <div className="p-3 rounded-md bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400 text-sm">{successMsg}</div>}
 
-      <div className="border rounded-md overflow-hidden dark:border-slate-700">
+      <div className="border rounded-md overflow-x-auto dark:border-slate-700">
         <table className="ao-table w-full text-sm">
           <thead className="bg-muted">
             <tr>

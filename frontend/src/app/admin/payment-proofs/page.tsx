@@ -269,7 +269,7 @@ export default function AdminPaymentProofsPage() {
       {/* Reject Modal */}
       {rejectModal && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 z-50 flex items-center justify-center p-4" onClick={() => setRejectModal(null)}>
-          <div className="bg-card border border-border rounded-xl p-6 max-w-sm w-full" onClick={e => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-xl p-6 max-w-sm w-full max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-foreground mb-1 flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-red-500" /> Tolak Bukti Transfer
             </h3>

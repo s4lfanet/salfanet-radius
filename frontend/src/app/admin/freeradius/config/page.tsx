@@ -235,8 +235,8 @@ export default function RadiusConfigPage() {
                 {/* Main Editor Area */}
                 <div className="flex-1 bg-card rounded-xl border border-border flex flex-col overflow-hidden">
                     {/* Toolbar */}
-                    <div className="p-3 border-b border-border flex items-center justify-between bg-muted/20">
-                        <div className="flex items-center gap-3">
+                    <div className="p-3 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/20">
+                        <div className="flex min-w-0 items-center gap-3 break-all">
                             <span className="text-sm font-medium text-foreground flex items-center gap-2">
                                 <FileText className="w-4 h-4 text-primary" />
                                 {selectedFile || t('radius.selectFile')}

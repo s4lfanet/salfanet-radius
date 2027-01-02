@@ -121,7 +121,7 @@ function ScheduleEditor({ config, onSave, onClose }: {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-card border border-border rounded-[20px] shadow-lg w-full max-w-md mx-4 p-6 space-y-4" onClick={e => e.stopPropagation()}>
+      <div className="bg-card border border-border rounded-[20px] shadow-lg w-full max-w-md mx-4 p-6 space-y-4 max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-foreground flex items-center gap-2">

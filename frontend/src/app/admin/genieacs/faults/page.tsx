@@ -138,7 +138,7 @@ export default function GenieACSFaultsPage() {
         <div className="p-3 rounded-md bg-red-50 text-red-700 border border-red-200 text-sm">{error}</div>
       )}
 
-      <div className="border rounded-md overflow-hidden">
+      <div className="border rounded-md overflow-x-auto">
         <table className="ao-table w-full text-sm">
           <thead className="bg-muted">
             <tr>

@@ -306,7 +306,7 @@ export default function SessionsPage() {
     <>
     {showDateRangeModal && createPortal(
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/45 dark:bg-black/60 backdrop-blur-sm" onClick={() => setShowDateRangeModal(false)}>
-        <div className="bg-card border border-border rounded-lg w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
+        <div className="bg-card border border-border rounded-lg w-full max-w-sm mx-4 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between p-4 border-b border-border">
             <h2 className="text-base font-bold text-foreground">{t('sessions.exportHistory')}</h2>
             <button onClick={() => setShowDateRangeModal(false)} className="text-muted-foreground hover:text-foreground text-xl">&times;</button>

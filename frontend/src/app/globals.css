@@ -1332,8 +1332,6 @@ div[style*="z-index: 9999"].fixed.inset-0 {
  [role="navigation"] {
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
-  /* Allow scrolling inside elements but not bubble to body (no pull-to-refresh) */
-  overscroll-behavior: contain;
  }
 }
 

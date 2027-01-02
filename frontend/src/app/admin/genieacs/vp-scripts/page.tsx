@@ -302,7 +302,7 @@ export default function VpScriptsPage() {
       )}
 
       {/* Table */}
-      <div className="border rounded-lg overflow-hidden dark:border-slate-700">
+      <div className="border rounded-lg overflow-x-auto dark:border-slate-700">
         <table className="ao-table w-full text-sm">
           <thead className="bg-muted">
             <tr>

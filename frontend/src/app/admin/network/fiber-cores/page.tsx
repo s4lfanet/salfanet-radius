@@ -560,7 +560,7 @@ export default function FiberCoresPage() {
       {/* Action Dialog */}
       {isActionDialogOpen && (
         <div className="fixed inset-0 bg-slate-950/45 dark:bg-black/60 flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-[20px] shadow-lg max-w-md w-full border border-border">
+          <div className="bg-card rounded-[20px] shadow-lg max-w-md w-full border border-border max-h-[90dvh] overflow-y-auto">
             <div className="px-4 py-3 border-b dark:border-border flex items-center justify-between">
               <h2 className="text-sm font-semibold flex items-center gap-2">
                 {actionType === 'assign' && <Tag className="h-4 w-4 text-blue-500" />}
