@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/server/db/client';
-import { acsErrorMessage } from '@/lib/genieacs/acs-tasks';
+import { getParameterValue } from '@/lib/genieacs/tr069-parser';
+import { acsErrorMessage, fetchDevicesForUsername } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 
 // Helper to verify customer token
@@ -49,37 +50,19 @@ export async function POST(request: NextRequest) {
     const { host, username, password } = credentials;
     const auth = 'Basic ' + Buffer.from(`${username}:${password}`).toString('base64');
 
-    // Find device by PPPoE username (try multiple virtual parameter fields)
-    let deviceId: string | null = null;
-    const usernamePaths = [
-      'VirtualParameters.pppoeUsername',
-      'VirtualParameters.pppoeUsername2',
+    // Same lookup as the WiFi page, so a customer who sees the device can also reboot it.
+    const paths = [
       'VirtualParameters.pppUsername',
+      'VirtualParameters.pppoeUsername',
       'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection.1.Username',
       'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.2.WANPPPConnection.1.Username',
       'Device.PPP.Interface.1.Username',
     ];
-
-    for (const path of usernamePaths) {
-      if (deviceId) break;
-
-      const query = JSON.stringify({
-        [`${path}._value`]: user.username,
-      });
-      const devicesUrl = `${host}/devices?query=${encodeURIComponent(query)}&projection=${encodeURIComponent('_id')}`;
-
-      const response = await fetch(devicesUrl, {
-        method: 'GET',
-        headers: { Authorization: auth },
-      });
-
-      if (!response.ok) continue;
-
-      const devices = await response.json();
-      if (Array.isArray(devices) && devices.length > 0) {
-        deviceId = devices[0]._id;
-      }
-    }
+    const found = await fetchDevicesForUsername(credentials, user.username, paths, AbortSignal.timeout(10000));
+    const devices = found.ok ? await found.json() : [];
+    const wanted = user.username.toLowerCase();
+    const match = (devices as any[]).find((d) => paths.some((p) => getParameterValue(d, [p]).toLowerCase() === wanted));
+    const deviceId: string | null = match?._id ?? null;
 
     if (!deviceId) {
       return NextResponse.json(

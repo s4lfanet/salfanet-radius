@@ -90,6 +90,13 @@ const _securityModes = [
 /// dengan "online" huruf kecil sehingga semua perangkat tampil Offline. Perbandingan tidak peka huruf.
 bool acsIsOnline(Json d) => (str(d, 'status') ?? '').trim().toLowerCase() == 'online';
 
+/// API mengirim daya sudah bersatuan ("-20.00 dBm") atau "-" bila belum terbaca.
+String? acsPower(dynamic raw) {
+  final text = '${raw ?? ''}'.trim();
+  if (text.isEmpty || text == '-') return null;
+  return text.toLowerCase().contains('dbm') ? text : '$text dBm';
+}
+
 CrudConfig acsDevicesConfig() {
   String id(Json d) => _enc(d['_id']);
   CrudAction task(String label, IconData icon, String path, {String? confirm, Json? body, ActionKind kind = ActionKind.neutral}) => CommonActions.confirmPost(
@@ -117,7 +124,7 @@ CrudConfig acsDevicesConfig() {
     searchTextOf: (d) => '${d['serialNumber']} ${d['pppoeUsername']} ${d['model']} ${d['manufacturer']} ${d['macAddress']}',
     titleOf: (d) => str(d, 'pppoeUsername') ?? str(d, 'serialNumber') ?? str(d, '_id') ?? '-',
     subtitleOf: (d) => [str(d, 'manufacturer'), str(d, 'model'), str(d, 'serialNumber')].whereType<String>().join(' · '),
-    metaOf: (d) => [if (d['rxPower'] != null) 'Rx ${d['rxPower']} dBm', str(d, 'pppoeIP'), str(d, 'ssid')].whereType<String>().join(' · '),
+    metaOf: (d) => [if (acsPower(d['rxPower']) != null) 'Rx ${acsPower(d['rxPower'])}', str(d, 'pppoeIP'), str(d, 'ssid')].whereType<String>().join(' · '),
     toneOf: (d) => acsIsOnline(d) ? Tone.success : Tone.danger,
     statusOf: (d) => StatusPill(label: acsIsOnline(d) ? 'Online' : 'Offline', tone: acsIsOnline(d) ? Tone.success : Tone.danger),
     sectionsOf: (context, d) => [
@@ -130,7 +137,7 @@ CrudConfig acsDevicesConfig() {
           InfoRow('PPPoE', str(d, 'pppoeUsername'), copyable: true),
           InfoRow('IP PPPoE', str(d, 'pppoeIP'), copyable: true),
           InfoRow('IP TR-069', str(d, 'tr069IP')),
-          InfoRow('Rx power', d['rxPower'] == null ? null : '${d['rxPower']} dBm'),
+          InfoRow('Rx power', acsPower(d['rxPower'])),
           InfoRow('Mode PON', str(d, 'ponMode')),
           InfoRow('SSID', str(d, 'ssid')),
           InfoRow('User terhubung', str(d, 'userConnected')),
@@ -145,31 +152,40 @@ CrudConfig acsDevicesConfig() {
     deleteMessage: (_) => 'Perangkat dihapus dari GenieACS. Akan muncul lagi saat inform berikutnya.',
     itemActions: [
       CrudAction('Ubah WiFi', Icons.wifi_rounded, (ctx, d) async {
-        Json current = {};
+        // Daftar WLAN dibaca dari modem: nomor slot 5 GHz berbeda tiap merek.
+        var wlans = <Json>[];
         try {
-          current = mapOf(_map(await _api.get('/api/genieacs/devices/${id(d)}/wifi', query: {'wlanIndex': 1})), 'config') ?? {};
+          final detail = mapOf(_map(await _api.get('/api/settings/genieacs/devices/${id(d)}/detail')), 'device') ?? {};
+          wlans = [for (final w in (detail['wlanConfigs'] as List? ?? const [])) _map(w)];
         } on ApiException catch (_) {}
+        final first = wlans.isEmpty ? <String, dynamic>{} : wlans.first;
         if (!ctx.mounted) return false;
         return openForm(
           ctx,
           title: 'WiFi ${d['pppoeUsername'] ?? ''}',
           submitLabel: 'Kirim ke perangkat',
-          fields: const [
+          fields: [
             FieldSpec(
               'wlanIndex',
               'WLAN',
               type: FieldType.select,
-              initial: '1',
-              options: [('1', 'WLAN 1 (2.4 GHz)'), ('2', 'WLAN 2'), ('3', 'WLAN 3'), ('4', 'WLAN 4'), ('5', 'WLAN 5 (5 GHz)')],
+              initial: '${first['index'] ?? 1}',
+              options: wlans.isEmpty
+                  ? const [('1', 'WLAN 1 (2.4 GHz)'), ('5', 'WLAN 5 (5 GHz)')]
+                  : [for (final w in wlans) ('${w['index']}', 'WLAN ${w['index']} · ${w['ssid'] ?? '-'} (${w['band'] ?? '-'})')],
             ),
-            FieldSpec('ssid', 'Nama WiFi (SSID)', required: true),
-            FieldSpec('securityMode', 'Keamanan', type: FieldType.select, initial: 'WPA2-PSK', options: _securityModes),
-            FieldSpec('password', 'Password WiFi', type: FieldType.password, helper: 'Minimal 8 karakter. Kosongkan jika tidak diganti.', omitWhenEmpty: true),
-            FieldSpec('enabled', 'WiFi aktif', type: FieldType.toggle, initial: true),
+            const FieldSpec('ssid', 'Nama WiFi (SSID)', required: true),
+            const FieldSpec('securityMode', 'Keamanan', type: FieldType.select, initial: 'keep', options: [('keep', 'Tidak diubah'), ..._securityModes]),
+            const FieldSpec('password', 'Password WiFi', type: FieldType.password, helper: 'Minimal 8 karakter. Kosongkan jika tidak diganti.', omitWhenEmpty: true),
+            const FieldSpec('enabled', 'WiFi aktif', type: FieldType.toggle, initial: true),
           ],
-          initial: {'ssid': current['ssid'] ?? d['ssid'], 'enabled': current['enabled'] ?? true, 'securityMode': current['securityMode'] ?? 'WPA2-PSK'},
+          initial: {'ssid': first['ssid'] ?? d['ssid'], 'enabled': first['enabled'] ?? true, 'securityMode': 'keep'},
           success: 'Perubahan WiFi dikirim ke perangkat.',
-          onSubmit: (v) => _api.postLong('/api/genieacs/devices/${id(d)}/wifi', data: {...v, 'wlanIndex': int.tryParse('${v['wlanIndex']}') ?? 1}),
+          onSubmit: (v) => _api.postLong('/api/genieacs/devices/${id(d)}/wifi', data: {
+            ...v,
+            'wlanIndex': int.tryParse('${v['wlanIndex']}') ?? 1,
+            if (v['securityMode'] == 'keep') 'securityMode': null,
+          }),
         );
       }, kind: ActionKind.primary),
       CommonActions.form(

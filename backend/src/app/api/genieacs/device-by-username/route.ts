@@ -1,3 +1,4 @@
+import { getDeviceStatus } from '@/lib/genieacs/tr069-parser';
 import { type NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/server/middleware/api-auth';
 import { ok, fail } from '@/lib/genieacs/helpers';
@@ -52,9 +53,7 @@ export async function GET(req: NextRequest) {
 
     const idObj = device._deviceId || {};
     const lastInform = device._lastInform ?? null;
-    const online = lastInform
-      ? Date.now() - new Date(lastInform).getTime() < 15 * 60 * 1000
-      : false;
+    const online = getDeviceStatus(lastInform) === 'online';
     const rxRaw = getParam(device, RX_POWER_PATHS);
     const rxDbm = rxRaw !== null && !isNaN(parseFloat(rxRaw))
       ? (parseFloat(rxRaw) < -100 ? parseFloat(rxRaw) / 1000 : parseFloat(rxRaw))

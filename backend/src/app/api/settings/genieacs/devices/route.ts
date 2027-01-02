@@ -131,7 +131,7 @@ const parameterPaths = {
     'Device.DeviceInfo.Manufacturer'
   ],
   ssid: [
-    'VirtualParameters.getWlanPass24G-1',
+    'VirtualParameters.WlanSSID',
     'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID',
     'Device.WiFi.SSID.1.SSID'
   ],

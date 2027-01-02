@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getGenieACSCredentials } from '../../../route';
 import { requirePermission } from '@/server/middleware/api-auth';
-import { normalizeRxPower, normalizeUptime } from '@/lib/genieacs/tr069-parser';
-import { classifyWlanSlots, isSlotActive } from '@/lib/genieacs/wlan-band';
+import { normalizeRxPower, normalizeTxPower, normalizeUptime } from '@/lib/genieacs/tr069-parser';
+import { classifyWlanSlots, extractTr181Wlans, isSlotActive } from '@/lib/genieacs/wlan-band';
 
 // Helper to extract raw value from GenieACS format (handles {_value: x} format)
 function extractRawValue(val: unknown): unknown {
@@ -408,35 +408,8 @@ function extractWLANConfigs(device: Record<string, unknown>): WLANConfig[] {
     for (const entry of wlanConfigs) entry.band = bands.get(entry.index) ?? entry.band;
   }
 
-  // Try Device.WiFi.SSID for newer TR-181 devices
-  if (wlanConfigs.length === 0) {
-    const wifiSSID = getNestedValue(device, 'Device.WiFi.SSID') as Record<string, unknown>;
-    if (wifiSSID && typeof wifiSSID === 'object') {
-      for (const key of Object.keys(wifiSSID)) {
-        if (!isNaN(parseInt(key))) {
-          const ssidObj = wifiSSID[key] as Record<string, unknown>;
-          if (ssidObj && typeof ssidObj === 'object') {
-            const ssid = safeString(getNestedValue(ssidObj, 'SSID') as unknown);
-            if (ssid && ssid !== '-' && ssid !== '') {
-              const index = parseInt(key);
-              wlanConfigs.push({
-                index,
-                ssid,
-                enabled: isTruthyValue(getNestedValue(ssidObj, 'Enable') as unknown),
-                channel: '-',
-                standard: '-',
-                security: '-',
-                password: '-',
-                band: ssid.toLowerCase().includes('5g') ? '5GHz' : '2.4GHz',
-                totalAssociations: 0,
-                bssid: safeString(getNestedValue(ssidObj, 'BSSID') as unknown)
-              });
-            }
-          }
-        }
-      }
-    }
-  }
+  // ONTs on the TR-181 data model have no WLANConfiguration at all.
+  if (wlanConfigs.length === 0) wlanConfigs.push(...(extractTr181Wlans(device) as WLANConfig[]));
 
   // Sort by index
   wlanConfigs.sort((a, b) => a.index - b.index);
@@ -863,7 +836,7 @@ export async function GET(
       pppoeIP: withFallback(getParameterValue(deviceRaw, parameterPaths.pppoeIP), bestWanConnection?.externalIPAddress),
       tr069IP,
       rxPower: normalizeRxPower(getParameterValue(deviceRaw, parameterPaths.rxPower)),
-      txPower: getParameterValue(deviceRaw, parameterPaths.txPower),
+      txPower: normalizeTxPower(getParameterValue(deviceRaw, parameterPaths.txPower)),
       ponMode: getParameterValue(deviceRaw, parameterPaths.ponMode),
       uptime: normalizeUptime(getParameterValue(deviceRaw, parameterPaths.uptime)),
       macAddress: withFallback(getParameterValue(deviceRaw, parameterPaths.macAddress), bestWanConnection?.macAddress),
