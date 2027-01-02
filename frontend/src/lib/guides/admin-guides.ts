@@ -257,6 +257,13 @@ export const GUIDES: PageGuide[] = [
       'Pascabayar: tagihan awal hanya berisi biaya pemasangan. Bila biayanya 0 atau kosong, tidak ada tagihan awal. Tagihan layanan pertama dibuat otomatis oleh sistem bulan depan pada tanggal tagihan pelanggan, dan masa aktif tidak berubah. Prabayar: tagihan pertama tetap berisi paket ditambah biaya pemasangan.',
       'Tagihan awal pelanggan baru hanya terlihat di admin. Pelanggan tidak dikirimi tagihan atau pengingat jatuh tempo untuk tagihan itu, jadi lunasi lewat Tagihan, Tandai lunas di daftar pelanggan, kolektor, atau bukti bayar manual.',
       'Pelanggan baru dihubungi setelah layanan aktif: info akun (username, password, paket) dikirim lewat WhatsApp dan email saat tagihan awal dilunasi. Bila tidak ada tagihan awal, info akun langsung dikirim saat pelanggan dibuat.',
+      'Rumus prorata: harga paket setelah diskon x sisa hari sampai tanggal tagihan / jumlah hari dalam siklus (dari tanggal tagihan ke tanggal tagihan berikutnya), dibulatkan ke atas per Rp 100 dan tidak melebihi harga paket. Biaya pemasangan tidak diprorata. PPN dihitung dari jumlah tagihan layanan ditambah biaya pemasangan.',
+      'Contoh: paket Rp 150.000, daftar 10 Januari, tanggal tagihan 1. Sisa 22 dari 31 hari, jadi prorata Rp 106.500 dan masa aktif sampai 1 Februari.',
+      'Daftar tepat di tanggal tagihan: dihitung satu bulan penuh, tanpa prorata.',
+      'Sisa hari kurang dari 7: sisa hari ditambah satu bulan penuh. Contoh: paket Rp 150.000, daftar 28 Januari, tanggal tagihan 1. Sisa 4 hari (Rp 19.400) ditambah Rp 150.000 menjadi Rp 169.400, masa aktif sampai 1 Maret.',
+      'Prorata prabayar hanya untuk paket berdurasi 1 bulan. Paket harian, jam, atau lebih dari 1 bulan ditagih penuh. Bila Tanggal Expired diisi manual, tagihan pertama juga satu paket penuh.',
+      'Pada pascabayar, Hitung prorata hanya mengatur masa aktif. Tagihan layanan tidak dibuat saat pendaftaran, dan tagihan bulanan otomatis (dibuat tanggal 1) memakai harga paket penuh, bukan prorata. Contoh: daftar 10 Januari dengan tanggal tagihan 1, tagihan 1 Februari tetap satu bulan penuh. Dengan tanggal tagihan 20, tagihan penuh pertama jatuh tempo 20 Februari.',
+      'Tanggal tagihan di form ini 1 sampai 28.',
     ],
     related: [
       { label: 'Data Pelanggan', href: '/admin/pppoe/users' },
