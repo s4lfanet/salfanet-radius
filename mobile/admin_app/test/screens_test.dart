@@ -314,7 +314,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
       await _shot(tester, 'a-guide-sheet-$label');
-      expect(find.text('Pelanggan PPPoE'), findsWidgets);
+      expect(find.text('Data Pelanggan'), findsWidgets);
       expect(find.text('Cara pakai'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -323,7 +323,7 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pump();
       expect(find.text('Mulai di sini: urutan setup'), findsOneWidget);
-      expect(find.text('Isi profil perusahaan'), findsOneWidget);
+      expect(find.text('Login pertama dan ganti password'), findsOneWidget);
       await _shot(tester, 'a-guide-hub-$label');
       await tester.enterText(find.byType(TextField), 'isolir');
       await tester.pump(const Duration(milliseconds: 300));
