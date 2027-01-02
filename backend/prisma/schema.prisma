@@ -598,6 +598,8 @@ model pppoeUser {
   billingDay           Int?           @default(1) // 1-31, untuk POSTPAID (default: tanggal 1)
   autoIsolationEnabled Boolean        @default(true) // Allow auto isolation
   // POSTPAID: which date isolation runs on. The bill is due on billingDay either way.
+  // POSTPAID signed up with proration: the day service started. Prorates the first monthly bill only.
+  firstBillFrom        DateTime?
   postpaidIsolirMode   PostpaidIsolirMode @default(DUE_DATE)
   balance              Int            @default(0) // Saldo deposit (prepaid)
   autoRenewal          Boolean        @default(false) // Auto renew from balance

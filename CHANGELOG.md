@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 2 Jan 2027 - Prorata tagihan pertama pascabayar
+
+- **[FIX]** Pelanggan pascabayar baru dengan **Hitung prorata** menyala kini ditagih prorata pada tagihan bulanan pertamanya. Sebelumnya tagihan itu satu bulan penuh
+- Bila tagihan pertama jatuh satu siklus setelah tanggal tagihan berikutnya, isinya prorata ditambah satu bulan penuh. Sisa kurang dari 7 hari dibawa ke bulan berikutnya
+- Berlaku untuk pelanggan yang didaftarkan setelah update ini. Pelanggan lama dan tagihan yang sudah terbit tidak berubah. Kolom database baru diterapkan otomatis oleh updater
+
 ## 2 Jan 2027
 
 - Web di HP: halaman yang tidak bisa digeser ke bawah (termasuk tambah pelanggan) sudah diperbaiki.

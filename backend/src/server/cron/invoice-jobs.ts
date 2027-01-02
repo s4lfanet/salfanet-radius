@@ -17,6 +17,7 @@ import {
   isPostpaidGenerateDay,
 } from '@/server/services/billing/invoice-schedule';
 import { AUTO_RENEWAL_BILL_TYPES, autoRenewalCharge } from '@/server/services/billing/auto-renewal-charge';
+import { firstPostpaidCharge } from '@/server/services/billing/first-period-quote';
 import { dueBeforeSignup, hasFirstPeriodInvoice, isInitialInvoice } from '@/server/services/billing/first-period';
 
 /**
@@ -68,6 +69,15 @@ export async function runInvoiceGenerate(opts: { manual?: boolean } = {}): Promi
     select: { userId: true, dueDate: true },
   });
   const billedMonths = new Set(existingInvoices.map(i => `${i.userId}:${monthKey(i.dueDate)}`));
+
+  // Customers whose first monthly bill is still to be raised and must be prorated.
+  const pendingProrate = users.filter(u => u.firstBillFrom).map(u => u.id);
+  const alreadyBilled = new Set(
+    (await prisma.invoice.findMany({
+      where: { userId: { in: pendingProrate }, invoiceType: { in: ['MONTHLY', 'RENEWAL'] }, status: { not: 'CANCELLED' } },
+      select: { userId: true },
+    })).map(i => i.userId),
+  );
 
   // Phase 7: Batch fetch all recurring addons for all users upfront (N+1 fix)
   // Instead of querying addons per-user inside the loop, fetch all at once.
@@ -127,7 +137,14 @@ export async function runInvoiceGenerate(opts: { manual?: boolean } = {}): Promi
       const { start: monthStart, end: monthEnd } = companyMonthRange(dueC.year, dueC.month);
 
       // Calculate amount with PPN (subtract user discount from base price)
-      const baseAmount = Math.max(0, user.profile.price - (user.discount || 0));
+      let baseAmount = Math.max(0, user.profile.price - (user.discount || 0));
+      let prorateNote: string | null = null;
+      if (subscriptionType !== 'PREPAID' && user.firstBillFrom && !alreadyBilled.has(user.id)) {
+        const first = firstPostpaidCharge({ from: user.firstBillFrom, dueDate, billingDay: user.billingDay, monthlyPrice: baseAmount });
+        if (!first) { skipped++; continue; }
+        baseAmount = first.amount;
+        prorateNote = first.note;
+      }
       let amount = baseAmount;
       let taxRate: number | null = null;
       if (user.profile.ppnActive && user.profile.ppnRate > 0) {
@@ -183,6 +200,7 @@ export async function runInvoiceGenerate(opts: { manual?: boolean } = {}): Promi
               amount,
               baseAmount,
               addonAmount,
+              ...(prorateNote && { notes: prorateNote }),
               ...(taxRate !== null && { taxRate }),
               dueDate,
               status: 'PENDING',

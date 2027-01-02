@@ -188,6 +188,65 @@ export function quoteSignup(input: FirstPeriodInput, now: Date = new Date()): Fi
   return quote;
 }
 
+export interface FirstPostpaidCharge {
+  /** Service charge after discount, before tax. */
+  amount: number;
+  note: string;
+}
+
+/**
+ * The first monthly bill of a POSTPAID customer who signed up with proration: the days from `from`
+ * to the next billing day, plus one whole month when the bill is due a cycle after that (the
+ * billing day fell before the monthly run, or the short period was carried over).
+ *
+ * Null means no bill for this due date: it is not after the sign-up day, or it would cover fewer
+ * than MIN_FIRST_PERIOD_DAYS days, which the next month's bill then includes.
+ */
+export function firstPostpaidCharge(input: {
+  from: Date;
+  dueDate: Date;
+  billingDay: number | null | undefined;
+  monthlyPrice: number;
+}): FirstPostpaidCharge | null {
+  const start = companyDate(input.from);
+  const due = companyDate(input.dueDate);
+  if (daysBetween(start, due) <= 0) return null;
+
+  const billingDay = clampBillingDay(input.billingDay);
+  const thisMonth = anchorIn(start, billingDay);
+  const next = start.day < thisMonth.day ? thisMonth : anchorIn(shiftMonth(start, 1), billingDay);
+  const cyclesAfter = (due.year - next.year) * 12 + (due.month - next.month);
+  if (cyclesAfter < 0) return null;
+
+  const days = daysBetween(start, next);
+  const cycleDays = daysBetween(anchorIn(shiftMonth(next, -1), billingDay), next);
+  if (cyclesAfter === 0 && days < MIN_FIRST_PERIOD_DAYS) return null;
+
+  const prorated = days >= cycleDays ? input.monthlyPrice : Math.min(input.monthlyPrice, ceilToUnit((input.monthlyPrice * days) / cycleDays));
+  // Never more than one whole month on top, even when earlier monthly runs were missed.
+  const full = cyclesAfter > 0 ? input.monthlyPrice : 0;
+  return {
+    amount: prorated + full,
+    note: `Prorata ${formatYMD(start)} s/d ${formatYMD(next)}: ${days} dari ${cycleDays} hari${full ? ', ditambah 1 bulan penuh' : ''}`,
+  };
+}
+
+/** What the automatic run on the 1st will bill first, for showing before the customer is saved. */
+export function estimateFirstPostpaidBill(input: {
+  from: Date;
+  billingDay: number | null | undefined;
+  monthlyPrice: number;
+}): (FirstPostpaidCharge & { dueDate: Date }) | null {
+  const start = companyDate(input.from);
+  const billingDay = clampBillingDay(input.billingDay);
+  for (let months = 1; months <= 2; months++) {
+    const dueDate = endOfCompanyDay(anchorIn(shiftMonth(start, months), billingDay));
+    const charge = firstPostpaidCharge({ ...input, dueDate });
+    if (charge) return { ...charge, dueDate };
+  }
+  return null;
+}
+
 export function formatYMD({ year, month, day }: YMD): string {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }

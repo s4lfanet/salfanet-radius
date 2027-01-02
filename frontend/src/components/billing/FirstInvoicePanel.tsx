@@ -23,6 +23,8 @@ interface Preview {
   taxAmount: number;
   totalAmount: number;
   serviceDeferred?: boolean;
+  /** Postpaid with proration: what the first monthly run will bill. */
+  firstBill?: { amount: number; dueDate: string } | null;
 }
 
 interface Props {
@@ -156,7 +158,9 @@ export default function FirstInvoicePanel({
             <>
               <dl className="space-y-1.5">
                 {preview.serviceDeferred ? (
-                  <Row label="Tagihan layanan" value="Mulai bulan depan" />
+                  preview.firstBill
+                    ? <Row label={`Tagihan layanan pertama (tempo ${longDate(preview.firstBill.dueDate)})`} value={rupiah(preview.firstBill.amount)} />
+                    : <Row label="Tagihan layanan" value="Mulai bulan depan" />
                 ) : preview.prorated ? (
                   <>
                     <Row label="Paket per bulan" value={rupiah(preview.monthlyPrice)} />

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { companyDate, endOfCompanyDay } from '@/server/services/billing/invoice-schedule';
 import { prisma } from '@/server/db/client';
 import { requireAnyPermission } from '@/server/middleware/api-auth';
-import { quoteSignup, formatYMD, MIN_FIRST_PERIOD_DAYS } from '@/server/services/billing/first-period-quote';
+import { quoteSignup, estimateFirstPostpaidBill, formatYMD, MIN_FIRST_PERIOD_DAYS } from '@/server/services/billing/first-period-quote';
 
 /**
  * What a new customer's first invoice would be, without creating anything. The forms that sign a
@@ -41,7 +42,13 @@ export async function POST(request: NextRequest) {
       deferService: true,
     });
 
+    const firstBill = subscriptionType === 'POSTPAID' && quote.prorated
+      ? estimateFirstPostpaidBill({ from: endOfCompanyDay(quote.activationDate), billingDay: Number(body.billingDay) || 1, monthlyPrice: quote.monthlyPrice })
+      : null;
+    const tax = (amount: number) => (quote.taxRate ? Math.round((amount * quote.taxRate) / 100) : 0);
+
     return NextResponse.json({
+      firstBill: firstBill && { amount: firstBill.amount + tax(firstBill.amount), dueDate: formatYMD(companyDate(firstBill.dueDate)) },
       prorated: quote.prorated,
       unavailableReason: quote.unavailableReason,
       activationDate: formatYMD(quote.activationDate),

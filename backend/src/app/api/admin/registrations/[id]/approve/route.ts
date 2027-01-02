@@ -166,6 +166,7 @@ export async function POST(
         billingDay: validBillingDay,
         postpaidIsolirMode: await defaultPostpaidIsolirMode(),
         expiredAt: expiredAt,
+        ...(subscriptionType === 'POSTPAID' && quote.prorated && { firstBillFrom: now }),
         referredById: referredById,
         referralCode: await generateUniqueReferralCode(),
         connectionType: connectionType as 'PPPOE' | 'STATIC_IP' | 'HOTSPOT',

@@ -12,6 +12,7 @@ import {
   postpaidDueDate,
   prepaidDueDate,
 } from '@/server/services/billing/invoice-schedule';
+import { firstPostpaidCharge } from '@/server/services/billing/first-period-quote';
 
 /**
  * POST /api/invoices/generate
@@ -91,6 +92,14 @@ export async function POST(request: NextRequest) {
     });
     const billedMonths = new Set(existingInvoices.map(i => `${i.userId}:${monthKey(i.dueDate)}`));
 
+    const pendingProrate = users.filter(u => u.firstBillFrom).map(u => u.id);
+    const alreadyBilled = new Set(
+      (await prisma.invoice.findMany({
+        where: { userId: { in: pendingProrate }, invoiceType: { in: ['MONTHLY', 'RENEWAL'] }, status: { not: 'CANCELLED' } },
+        select: { userId: true },
+      })).map(i => i.userId),
+    );
+
     let generated = 0;
     let skipped = 0;
     let notDue = 0;
@@ -130,10 +139,16 @@ export async function POST(request: NextRequest) {
           skipped++;
           continue;
         }
-        billedMonths.add(`${user.id}:${monthKey(dueDate)}`);
-
         // Calculate amount (apply user discount + PPN if enabled)
-        const baseAmount = Math.max(0, user.profile.price - (user.discount || 0));
+        let baseAmount = Math.max(0, user.profile.price - (user.discount || 0));
+        let prorateNote: string | null = null;
+        if (subscriptionType !== 'PREPAID' && user.firstBillFrom && !alreadyBilled.has(user.id)) {
+          const first = firstPostpaidCharge({ from: user.firstBillFrom, dueDate, billingDay: user.billingDay, monthlyPrice: baseAmount });
+          if (!first) { skipped++; continue; }
+          baseAmount = first.amount;
+          prorateNote = first.note;
+        }
+        billedMonths.add(`${user.id}:${monthKey(dueDate)}`);
         let amount = baseAmount;
         let taxRate: number | null = null;
         if (user.profile.ppnActive && user.profile.ppnRate > 0) {
@@ -153,6 +168,7 @@ export async function POST(request: NextRequest) {
             userId: user.id,
             amount,
             baseAmount,
+            ...(prorateNote && { notes: prorateNote }),
             ...(taxRate !== null && { taxRate }),
             dueDate,
             status: 'PENDING',
