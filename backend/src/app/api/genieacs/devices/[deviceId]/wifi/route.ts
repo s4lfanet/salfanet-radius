@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
 import { getParam } from '@/lib/genieacs/param-paths';
-import { setAcsParameters, skippedNote, wifiPasswordGroup, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
+import { setAcsParameters, skippedNote, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
+import { fetchWifiDevice, tr181SecurityGroup, wifiKeyGroup, wifiTarget } from '@/lib/genieacs/wifi-target';
 import { requirePermission } from '@/server/middleware/api-auth';
 
 interface RouteParams {
@@ -71,7 +72,8 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     // Password validation - required if security mode is not None
-    const isOpen = !securityMode || securityMode === 'None';
+    // No mode sent means "leave the security as it is".
+    const isOpen = securityMode === 'None';
     if (!isOpen && password && password.trim()) {
       if (password.trim().length < 8 || password.trim().length > 63) {
         return NextResponse.json(
@@ -99,8 +101,16 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       );
     }
 
-    // Build TR-069 parameter paths
-    const basePath = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
+    const slot = Number(wlanIndex);
+    if (!Number.isInteger(slot) || slot < 1 || slot > 32) {
+      return NextResponse.json({ success: false, error: 'Nomor WiFi tidak valid' }, { status: 400 });
+    }
+    const device = await fetchWifiDevice(credentials, deviceId);
+    if (!device) {
+      return NextResponse.json({ success: false, error: 'Device tidak ditemukan' }, { status: 404 });
+    }
+    const target = wifiTarget(device, slot);
+    const basePath = target.base;
     const authHeader = Buffer.from(`${username}:${geniePassword}`).toString('base64');
     
     console.log('[Admin WiFi] Update request:', { deviceId, wlanIndex, ssid, securityMode, hasPassword: !!password });
@@ -119,7 +129,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     ];
 
     // Security mode — combined into same task
-    if (securityMode && securityModeMap[securityMode]) {
+    if (target.tr181) {
+      const group = securityMode ? tr181SecurityGroup(target, securityMode) : null;
+      if (group) groups.push(group);
+    } else if (securityMode && securityModeMap[securityMode]) {
       const { beaconType, authMode, encryptionMode } = securityModeMap[securityMode];
       groups.push(
         { label: 'Mode keamanan', params: [[`${basePath}.BeaconType`, beaconType, 'xsd:string']] },
@@ -132,7 +145,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     // Password — combined into same task
-    if (!isOpen && password?.trim()) groups.push(wifiPasswordGroup(basePath, password.trim()));
+    if (!isOpen && password?.trim()) groups.push(wifiKeyGroup(target, password.trim()));
 
     // Clear stale pending/fault tasks before submitting — prevents accumulation
     await clearPendingTasks(host, deviceId, authHeader);
@@ -192,7 +205,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       );
     }
 
-    const { host, username, password } = credentials;
+    const { host } = credentials;
 
     if (!host) {
       return NextResponse.json(
@@ -201,42 +214,15 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       );
     }
 
-    const authHeader = Buffer.from(`${username}:${password}`).toString('base64');
-
-    // NBI meminta daftar dipisah koma, dan nilainya bersarang.
-    const wlanPath = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
-    const projection = encodeURIComponent(
-      ['SSID', 'Enable', 'BeaconType', 'Standard', 'Channel'].map((leaf) => `${wlanPath}.${leaf}`).join(','),
-    );
-
-    const query = encodeURIComponent(JSON.stringify({ _id: deviceId }));
-    const url = `${host}/devices?query=${query}&projection=${projection}`;
-
-    const response = await fetchWithTimeout(url, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Basic ${authHeader}`
-      }
-    });
-
-    if (!response.ok) {
-      return NextResponse.json(
-        { success: false, error: 'Gagal mengambil data dari GenieACS' },
-        { status: response.status }
-      );
-    }
-
-    const devices = await response.json();
-    
-    if (!devices || devices.length === 0) {
+    const device = await fetchWifiDevice(credentials, deviceId);
+    if (!device) {
       return NextResponse.json(
         { success: false, error: 'Device tidak ditemukan' },
         { status: 404 }
       );
     }
-
-    const device = devices[0];
-    const basePath = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${wlanIndex}`;
+    const target = wifiTarget(device, Number(wlanIndex));
+    const basePath = target.base;
 
     // Extract values
     const getValue = (path: string): string => getParam(device, [path]) ?? '';
@@ -247,7 +233,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         wlanIndex: parseInt(wlanIndex),
         ssid: getValue(`${basePath}.SSID`),
         enabled: getValue(`${basePath}.Enable`) === 'true' || getValue(`${basePath}.Enable`) === '1',
-        beaconType: getValue(`${basePath}.BeaconType`),
+        beaconType: getValue(target.accessPoint ? `${target.accessPoint}.Security.ModeEnabled` : `${basePath}.BeaconType`),
         standard: getValue(`${basePath}.Standard`),
         channel: getValue(`${basePath}.Channel`),
       }

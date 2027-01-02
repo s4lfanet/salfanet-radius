@@ -82,6 +82,12 @@ export function normalizeRxPower(raw: string): string {
   return raw;
 }
 
+/** TX power is a small positive dBm figure, which `normalizeRxPower` would read as a raw unit. */
+export function normalizeTxPower(raw: string): string {
+  const num = parseFloat(raw);
+  return !isNaN(num) && num >= -10 && num <= 10 ? `${num.toFixed(2)} dBm` : normalizeRxPower(raw);
+}
+
 /** Normalize raw uptime readings into a consistent "Xd HH:MM:SS" string.
  * Some ONTs report a pre-formatted VirtualParameters.uptimeDevice string
  * already in this shape (or bare "HH:MM:SS"); the standard TR-069
@@ -135,6 +141,7 @@ export const TR069_PARAMETER_PATHS = {
     'InternetGatewayDevice.WANDevice.1.WANEponInterfaceConfig.RXPower',
   ],
   txPower: [
+    'VirtualParameters.TXPower',
     'VirtualParameters.txPower',
     'InternetGatewayDevice.WANDevice.1.X_ZTE-COM_WANPONInterfaceConfig.TXPower',
     'InternetGatewayDevice.WANDevice.1.X_GponInterafceConfig.TXPower',
@@ -194,7 +201,7 @@ export const TR069_PARAMETER_PATHS = {
     'Device.DeviceInfo.HardwareVersion',
   ],
   ssid: [
-    'VirtualParameters.getWlanPass24G-1',
+    'VirtualParameters.WlanSSID',
     'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID',
     'Device.WiFi.SSID.1.SSID',
   ],

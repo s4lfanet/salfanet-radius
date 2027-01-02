@@ -130,7 +130,7 @@ const parameterPaths = {
     'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.TotalAssociations'
   ],
   wifiPassword: [
-    'VirtualParameters.getWlanPass24G-1',
+    'VirtualParameters.WlanSSID',
     'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.PreSharedKey',
     'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.KeyPassphrase'
   ]

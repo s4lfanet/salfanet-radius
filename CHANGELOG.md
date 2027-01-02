@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 2 Jan 2027 - Integrasi ACS: WiFi, sinyal, dan status ONT
+
+- **[FIX]** Ganti nama dan password WiFi dari admin dan teknisi kini jalan untuk ONT model TR-181
+- **[FIX]** Daftar WiFi teknisi menampilkan band 2.4/5 GHz dan perangkat terhubung ONT TR-181
+- **[FIX]** Daya pancar (TX) tidak lagi tampil salah, dan kolom SSID tidak lagi bisa berisi password WiFi (GenieACS)
+- **[FIX]** Status online di popup peta sama dengan daftar perangkat
+- **[FIX]** Restart ONT dari pelanggan menemukan perangkat yang sama dengan halaman WiFi
+- **[FIX]** APK admin: pilihan WLAN sesuai modem, mode keamanan tidak berubah bila tidak dipilih, satuan dBm tidak dobel
+- APK 2.0.34
+
 ## 2 Jan 2027 - Prorata pascabayar otomatis
 
 - **[FIX]** Pascabayar kini diprorata secara bawaan. Di web dan APK admin cukup satu saklar **prorata**; pilihan bayar di awal hanya untuk prabayar

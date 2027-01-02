@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { prisma } from '@/server/db/client';
-import { acsErrorMessage, setAcsParameters, wifiPasswordGroup, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
+import { acsErrorMessage, setAcsParameters, type AcsParamGroup } from '@/lib/genieacs/acs-tasks';
 import { getGenieACSCredentials } from '@/app/api/settings/genieacs/route';
+import { fetchWifiDevice, wifiKeyGroup, wifiTarget } from '@/lib/genieacs/wifi-target';
+import { classifyWlanSlots, extractTr181Wlans, isSlotActive } from '@/lib/genieacs/wlan-band';
 import { TECH_JWT_SECRET } from '@/server/auth/technician-secret';
 import { logActivity } from '@/server/services/activity-log.service';
 import {
@@ -10,6 +12,7 @@ import {
   getParameterValue,
   extractIPFromURL,
   normalizeRxPower,
+  normalizeTxPower,
   getDeviceStatus,
   TR069_PARAMETER_PATHS,
 } from '@/lib/genieacs/tr069-parser';
@@ -41,23 +44,23 @@ async function verifyTechnician(req: NextRequest) {
 const pp = TR069_PARAMETER_PATHS;
 
 function extractWlanConfigs(device: any) {
-  const configs: any[] = [];
   const wlanBase = device?.InternetGatewayDevice?.LANDevice?.['1']?.WLANConfiguration;
-  if (!wlanBase || typeof wlanBase !== 'object') return configs;
-
-  for (const idx of Object.keys(wlanBase)) {
-    if (idx === '_writable' || idx === '_timestamp' || idx === '_object') continue;
-    const wlan = wlanBase[idx];
-    if (!wlan || typeof wlan !== 'object') continue;
-    configs.push({
-      index: Number(idx),
-      ssid: safeString(wlan.SSID),
-      enabled: safeString(wlan.Enable) === 'true' || safeString(wlan.Enable) === '1',
-      band: safeString(wlan.Standard),
-      totalAssociations: parseInt(safeString(wlan.TotalAssociations)) || 0,
-    });
+  const slots = Object.entries((wlanBase ?? {}) as Record<string, any>)
+    .filter(([key, wlan]) => !isNaN(parseInt(key)) && wlan && typeof wlan === 'object')
+    .map(([key, wlan]) => ({ index: Number(key), wlan, enabled: isSlotActive(wlan) }));
+  // ONTs on the TR-181 data model have no WLANConfiguration at all.
+  if (slots.length === 0) {
+    return extractTr181Wlans(device).map(({ index, ssid, enabled, band, totalAssociations }) =>
+      ({ index, ssid, enabled, band, totalAssociations }));
   }
-  return configs;
+  const bands = classifyWlanSlots(slots);
+  return slots.map(({ index, wlan, enabled }) => ({
+    index,
+    ssid: safeString(wlan.SSID),
+    enabled,
+    band: bands.get(index) ?? '2.4GHz',
+    totalAssociations: parseInt(safeString(wlan.TotalAssociations)) || 0,
+  }));
 }
 
 function extractConnectedDevices(device: any) {
@@ -65,13 +68,13 @@ function extractConnectedDevices(device: any) {
 
   // Build MAC -> host info map from LAN Hosts DHCP table
   const hostMap = new Map<string, { hostName: string; ipAddress: string }>();
-  const hostsBase = device?.InternetGatewayDevice?.LANDevice?.['1']?.Hosts?.Host;
+  const hostsBase = device?.InternetGatewayDevice?.LANDevice?.['1']?.Hosts?.Host ?? device?.Device?.Hosts?.Host;
   if (hostsBase && typeof hostsBase === 'object') {
     for (const idx of Object.keys(hostsBase)) {
       if (idx === '_writable' || idx === '_timestamp' || idx === '_object') continue;
       const host = hostsBase[idx];
       if (!host || typeof host !== 'object') continue;
-      const mac = safeString(host.MACAddress).toLowerCase();
+      const mac = safeString(host.MACAddress ?? host.PhysAddress).toLowerCase();
       if (mac && mac !== '-') {
         hostMap.set(mac, {
           hostName: safeString(host.HostName),
@@ -129,7 +132,7 @@ function extractConnectedDevices(device: any) {
 
   // Fallback: if no AssociatedDevice data, show LAN Hosts table
   if (devices.length === 0 && hostMap.size > 0) {
-    const hostsBaseArr = device?.InternetGatewayDevice?.LANDevice?.['1']?.Hosts?.Host;
+    const hostsBaseArr = hostsBase;
     if (hostsBaseArr && typeof hostsBaseArr === 'object') {
       for (const idx of Object.keys(hostsBaseArr)) {
         if (idx === '_writable' || idx === '_timestamp' || idx === '_object') continue;
@@ -138,7 +141,7 @@ function extractConnectedDevices(device: any) {
         devices.push({
           hostName: safeString(host.HostName),
           ipAddress: safeString(host.IPAddress),
-          macAddress: safeString(host.MACAddress),
+          macAddress: safeString(host.MACAddress ?? host.PhysAddress),
           interfaceType: safeString(host.InterfaceType),
           active: safeString(host.Active) === 'true' || safeString(host.Active) === '1',
           rssi: '-',
@@ -232,7 +235,7 @@ export async function GET(
       pppoeIP: getParameterValue(device, pp.pppoeIP),
       tr069IP,
       rxPower: normalizeRxPower(getParameterValue(device, pp.rxPower)),
-      txPower: normalizeRxPower(getParameterValue(device, pp.txPower)),
+      txPower: normalizeTxPower(getParameterValue(device, pp.txPower)),
       ponMode: getParameterValue(device, pp.ponMode),
       uptime: getParameterValue(device, pp.uptime),
       macAddress: getParameterValue(device, pp.macAddress),
@@ -360,7 +363,7 @@ export async function POST(
     const { wifiIndex, ssid, wifiPassword } = body;
     // wifiIndex goes into the TR-069 path, so only a small whole number.
     const idx = Number(wifiIndex ?? 1);
-    if (!Number.isInteger(idx) || idx < 1 || idx > 8) {
+    if (!Number.isInteger(idx) || idx < 1 || idx > 32) {
       return NextResponse.json({ error: 'Nomor WiFi tidak valid' }, { status: 400 });
     }
     if (ssid !== undefined && ssid !== '' && (typeof ssid !== 'string' || ssid.length > 32)) {
@@ -369,11 +372,18 @@ export async function POST(
     if (wifiPassword && (typeof wifiPassword !== 'string' || wifiPassword.length < 8 || wifiPassword.length > 63)) {
       return NextResponse.json({ error: 'Password WiFi harus 8 sampai 63 karakter' }, { status: 400 });
     }
-    const base = `InternetGatewayDevice.LANDevice.1.WLANConfiguration.${idx}`;
+    let device: any;
+    try {
+      device = await fetchWifiDevice(credentials, deviceId);
+    } catch {
+      return NextResponse.json({ success: false, error: 'ACS tidak merespons. Coba lagi.' }, { status: 200 });
+    }
+    if (!device) return NextResponse.json({ success: false, error: 'Perangkat tidak ditemukan di ACS' }, { status: 200 });
+    const target = wifiTarget(device, idx);
     const groups: AcsParamGroup[] = [];
-    if (ssid) groups.push({ label: 'Nama WiFi', required: true, params: [[`${base}.SSID`, ssid, 'xsd:string']] });
+    if (ssid) groups.push({ label: 'Nama WiFi', required: true, params: [[`${target.base}.SSID`, ssid, 'xsd:string']] });
     if (wifiPassword) {
-      const group = wifiPasswordGroup(base, wifiPassword);
+      const group = wifiKeyGroup(target, wifiPassword);
       // GenieACS: satu jalur seperti semula; alias lain bisa ditolak modem.
       groups.push(credentials.provider === 'native' ? group : { ...group, params: [group.params[0]], fallback: undefined });
     }
