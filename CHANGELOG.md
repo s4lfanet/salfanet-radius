@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 2 Jan 2027 - APK 2.0.32
+
+- APK 2.0.32: panduan di aplikasi admin diperbarui, termasuk cara pakai prorata.
+
 ## 2 Jan 2027 - Prorata tagihan pertama pascabayar
 
 - **[FIX]** Pelanggan pascabayar baru dengan **Hitung prorata** menyala kini ditagih prorata pada tagihan bulanan pertamanya. Sebelumnya tagihan itu satu bulan penuh
