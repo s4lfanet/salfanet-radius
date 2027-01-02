@@ -247,6 +247,19 @@ export function estimateFirstPostpaidBill(input: {
   return null;
 }
 
+/**
+ * Whether an invoice already charged a month of service, which is what ends the "first bill" of a
+ * prorated customer. A smaller manual bill (cable, fee) does not, so it cannot cancel the proration.
+ */
+export function isServiceBill(
+  invoice: { invoiceType?: string | null; baseAmount?: number | null; amount: number; notes?: string | null },
+  monthlyPrice: number,
+): boolean {
+  return invoice.invoiceType === 'RENEWAL'
+    || !!invoice.notes?.startsWith('Prorata ')
+    || (invoice.baseAmount ?? invoice.amount) >= monthlyPrice;
+}
+
 export function formatYMD({ year, month, day }: YMD): string {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }

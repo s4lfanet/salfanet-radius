@@ -17,7 +17,7 @@ import { generateInvoiceNumber } from '@/server/services/billing/invoice.service
 import { randomBytes } from 'crypto';
 import type { NextRequest } from 'next/server';
 import type { Session } from 'next-auth';
-import { endOfCompanyDay, isolirDateAfterPayment } from '@/server/services/billing/invoice-schedule';
+import { companyDate, endOfCompanyDay, isolirDateAfterPayment } from '@/server/services/billing/invoice-schedule';
 import { quoteSignup, formatYMD } from '@/server/services/billing/first-period-quote';
 import { defaultPostpaidIsolirMode, isIsolirMode } from '@/server/services/billing/postpaid-isolir.service';
 
@@ -402,9 +402,13 @@ export async function createPppoeUser(
   // The installation fee is billed with a first invoice, and for postpaid also on its own (the service
   // starts next month). A prepaid customer without a first invoice has nothing to carry it.
   const feeBilled = invoiceFollows && (firstInvoice !== 'none' || quoteType === 'POSTPAID');
-  const quoteFrom = (activation: Date) => quoteSignup({
+  // A postpaid customer is prorated unless the form says otherwise ('full'). Nothing is billed at
+  // sign-up for it, so this applies with or without a first invoice or a PPPoE account.
+  const postpaidProrate = quoteType === 'POSTPAID' && !pendingApproval
+    && (data as { firstInvoice?: string }).firstInvoice !== 'full';
+  const quoteFrom = (activation: Date, prorate: boolean) => quoteSignup({
     subscriptionType: quoteType,
-    prorate: firstInvoice === 'prorate' && !handPickedPrepaidExpiry,
+    prorate,
     activation,
     billingDay: storedBillingDay,
     price: profile.price,
@@ -417,8 +421,13 @@ export async function createPppoeUser(
   });
   // A past registration date bills from that day while the service then still runs (see quoteSignup).
   const registeredOn = registeredAt ? new Date(`${String(registeredAt).slice(0, 10)}T12:00:00+07:00`) : null;
-  const startsOn = firstInvoice !== 'none' && registeredOn && !Number.isNaN(registeredOn.getTime()) ? registeredOn : now;
-  const firstPeriod = quoteFrom(startsOn);
+  const prorateAsked = postpaidProrate || (firstInvoice === 'prorate' && !handPickedPrepaidExpiry);
+  const startsOn = (firstInvoice !== 'none' || postpaidProrate) && registeredOn && !Number.isNaN(registeredOn.getTime()) ? registeredOn : now;
+  let firstPeriod = quoteFrom(startsOn, prorateAsked);
+  // A registration date too old to bill from is an existing customer being entered: no proration.
+  const enteredLate = postpaidProrate && startsOn !== now
+    && formatYMD(firstPeriod.activationDate) !== formatYMD(companyDate(startsOn));
+  if (enteredLate) firstPeriod = quoteFrom(startsOn, false);
   const finalExpiredAt: Date = handPickedPrepaidExpiry ? new Date(expiredAt as string) : firstPeriod.expiredAt;
   // Postpaid with no installation fee has nothing to bill yet: the cron raises the first service bill.
   const initialInvoiceFollows = feeBilled && firstPeriod.totalAmount > 0;

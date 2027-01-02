@@ -17,7 +17,7 @@ import {
   isPostpaidGenerateDay,
 } from '@/server/services/billing/invoice-schedule';
 import { AUTO_RENEWAL_BILL_TYPES, autoRenewalCharge } from '@/server/services/billing/auto-renewal-charge';
-import { firstPostpaidCharge } from '@/server/services/billing/first-period-quote';
+import { firstPostpaidCharge, isServiceBill } from '@/server/services/billing/first-period-quote';
 import { dueBeforeSignup, hasFirstPeriodInvoice, isInitialInvoice } from '@/server/services/billing/first-period';
 
 /**
@@ -66,18 +66,20 @@ export async function runInvoiceGenerate(opts: { manual?: boolean } = {}): Promi
       dueDate: { gte: new Date(now.getTime() - 366 * 86_400_000) },
       status: { not: 'CANCELLED' },
     },
-    select: { userId: true, dueDate: true },
+    select: { userId: true, dueDate: true, invoiceType: true, amount: true, baseAmount: true, notes: true },
   });
-  const billedMonths = new Set(existingInvoices.map(i => `${i.userId}:${monthKey(i.dueDate)}`));
 
   // Customers whose first monthly bill is still to be raised and must be prorated.
-  const pendingProrate = users.filter(u => u.firstBillFrom).map(u => u.id);
-  const alreadyBilled = new Set(
-    (await prisma.invoice.findMany({
-      where: { userId: { in: pendingProrate }, invoiceType: { in: ['MONTHLY', 'RENEWAL'] }, status: { not: 'CANCELLED' } },
-      select: { userId: true },
-    })).map(i => i.userId),
-  );
+  const monthlyPriceOf = new Map(users.filter(u => u.firstBillFrom && u.profile).map(u => [u.id, Math.max(0, u.profile!.price - (u.discount || 0))]));
+  const priorBills = await prisma.invoice.findMany({
+    where: { userId: { in: [...monthlyPriceOf.keys()] }, invoiceType: { in: ['MONTHLY', 'RENEWAL'] }, status: { not: 'CANCELLED' } },
+    select: { userId: true, invoiceType: true, amount: true, baseAmount: true, notes: true },
+  });
+  const alreadyBilled = new Set(priorBills.filter(i => isServiceBill(i, monthlyPriceOf.get(i.userId!) ?? 0)).map(i => i.userId));
+  // While the first bill is pending, another manual charge does not count as that month's bill.
+  const billedMonths = new Set(existingInvoices
+    .filter(i => !monthlyPriceOf.has(i.userId!) || isServiceBill(i, monthlyPriceOf.get(i.userId!)!))
+    .map(i => `${i.userId}:${monthKey(i.dueDate)}`));
 
   // Phase 7: Batch fetch all recurring addons for all users upfront (N+1 fix)
   // Instead of querying addons per-user inside the loop, fetch all at once.

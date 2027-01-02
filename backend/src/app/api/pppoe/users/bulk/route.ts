@@ -7,7 +7,8 @@ import { generateExcelBuffer } from '@/lib/utils/export';
 import ExcelJS from 'exceljs';
 import { generateUniqueReferralCode } from '@/server/services/referral.service';
 import { generateInvoiceNumber } from '@/server/services/billing/invoice.service';
-import { quoteFirstPeriod } from '@/server/services/billing/first-period-quote';
+import { quoteSignup, formatYMD } from '@/server/services/billing/first-period-quote';
+import { companyDate, endOfCompanyDay } from '@/server/services/billing/invoice-schedule';
 
 function generateCustomerId(prefix = ''): string {
   return prefix + Math.floor(10000000 + Math.random() * 90000000).toString();
@@ -628,6 +629,20 @@ export async function POST(request: NextRequest) {
             if (!isNaN(d.getTime())) userData.createdAt = d;
           }
 
+          // Postpaid 'prorate': nothing is billed now, the first monthly bill is prorated. A register
+          // date too old to bill from means an existing customer, who is billed in full.
+          if (subscriptionType !== 'PREPAID' && rowProfile && (rowData.firstinvoice || '').toLowerCase().trim() === 'prorate') {
+            const from = userData.createdAt ? new Date(userData.createdAt) : new Date();
+            const period = quoteSignup({
+              subscriptionType: 'POSTPAID', prorate: true, activation: from,
+              billingDay: userData.billingDay, price: rowProfile.price, validity: rowProfile,
+            });
+            if (formatYMD(period.activationDate) === formatYMD(companyDate(from))) {
+              userData.firstBillFrom = endOfCompanyDay(period.activationDate);
+              if (!userData.expiredAt) userData.expiredAt = period.expiredAt;
+            }
+          }
+
           // Generate unique referral code for new user
           userData.referralCode = await generateUniqueReferralCode();
 
@@ -685,22 +700,12 @@ export async function POST(request: NextRequest) {
 
           // Create first invoice if requested (none/prorate/full) — only if profile exists
           const rawFirstInvoice = (rowData.firstinvoice || '').toLowerCase().trim();
-          const doFirstInvoice = rawFirstInvoice === 'prorate' || rawFirstInvoice === 'full';
+          // Postpaid 'prorate' was handled above: it is not billed at import.
+          const doFirstInvoice = rawFirstInvoice === 'full' || (rawFirstInvoice === 'prorate' && subscriptionType === 'PREPAID');
           if (doFirstInvoice && newUser.expiredAt && rowProfile) {
             try {
-              // Importing keeps the expiry from the file, so only a postpaid customer is prorated here;
-              // the amount comes from the same calculation as every other first invoice.
-              let invoiceAmount = rowProfile.price;
-              if (rawFirstInvoice === 'prorate' && subscriptionType !== 'PREPAID') {
-                invoiceAmount = quoteFirstPeriod({
-                  subscriptionType: 'POSTPAID',
-                  prorate: true,
-                  activation: userData.createdAt ? new Date(userData.createdAt) : new Date(),
-                  billingDay: userData.billingDay,
-                  price: rowProfile.price,
-                  validity: rowProfile,
-                }).serviceAmount;
-              }
+              // Importing keeps the expiry from the file: one whole package.
+              const invoiceAmount = rowProfile.price;
               const invId = randomUUID();
               const invNumber = generateInvoiceNumber();
               await tx.invoice.create({
