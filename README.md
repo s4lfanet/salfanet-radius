@@ -1133,7 +1133,8 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - **[FIX]** Pelanggan pascabayar baru dengan **Hitung prorata** menyala kini ditagih prorata pada tagihan bulanan pertamanya. Sebelumnya tagihan itu satu bulan penuh
 - Bila tagihan pertama jatuh satu siklus setelah tanggal tagihan berikutnya, isinya prorata ditambah satu bulan penuh. Sisa kurang dari 7 hari dibawa ke bulan berikutnya
-- Berlaku untuk pelanggan yang didaftarkan setelah update ini. Pelanggan lama dan tagihan yang sudah terbit tidak berubah. Kolom database baru diterapkan otomatis oleh updater
+- Pendaftaran oleh teknisi juga diprorata, dihitung sejak tanggal disetujui admin
+- Berlaku untuk pelanggan yang didaftarkan atau disetujui setelah update ini. Pelanggan lama dan tagihan yang sudah terbit tidak berubah. Kolom database baru diterapkan otomatis oleh updater
 
 ### 2 Jan 2027
 
