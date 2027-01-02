@@ -1129,6 +1129,12 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 2 Jan 2027 - Prorata tagihan pertama pascabayar
+
+- **[FIX]** Pelanggan pascabayar baru dengan **Hitung prorata** menyala kini ditagih prorata pada tagihan bulanan pertamanya. Sebelumnya tagihan itu satu bulan penuh
+- Bila tagihan pertama jatuh satu siklus setelah tanggal tagihan berikutnya, isinya prorata ditambah satu bulan penuh. Sisa kurang dari 7 hari dibawa ke bulan berikutnya
+- Berlaku untuk pelanggan yang didaftarkan setelah update ini. Pelanggan lama dan tagihan yang sudah terbit tidak berubah. Kolom database baru diterapkan otomatis oleh updater
+
 ### 2 Jan 2027
 
 - Web di HP: halaman yang tidak bisa digeser ke bawah (termasuk tambah pelanggan) sudah diperbaiki.
@@ -1153,22 +1159,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - Tripay: pembayaran dengan biaya admin ditanggung pelanggan tidak lagi ditolak.
 - Perbaikan voucher hotspot mode API/lokal: voucher yang sudah dipakai tidak lagi tertahan di status Menunggu (voucher tanpa router, pengguna yang sudah logout, dan catatan penjualan RouterOS lama).
 - E-Voucher: link toko sendiri untuk tiap router/NAS (menu E-Voucher). Voucher dari link itu dibuat untuk router tersebut.
-
-### 29 Des 2026
-
-- Halaman Tagihan: tombol kirim manual lewat WhatsApp Anda sendiri, tanpa gateway.
-- Kirim tagihan yang gagal sekarang menampilkan sebabnya (WhatsApp dan email), bukan hanya "Failed to send reminder".
-- Perbaikan penting: halaman admin dan portal pelanggan tidak bisa dibuka setelah update Pulsa & PPOB.
-- Perbaikan installer VPS 2 GB: swap ditambah sampai cukup untuk build, instalasi berhenti bila build gagal, dan cek akun admin tidak lagi error bcryptjs.
-- Perbaikan installer di Ubuntu 26.04: instalasi MySQL tidak lagi gagal (mysql_native_password) dan paket dasar terpasang (ntpdate dihapus).
-- Pulsa & PPOB lewat Digiflazz (semua produk prabayar) untuk admin, agen, dan pelanggan. Saldo agen/pelanggan dipotong dan dikembalikan otomatis bila gagal. Nonaktif sampai diaktifkan.
-- FUP per paket PPPoE: kuota bulanan, kecepatan turun setelah habis, pulih tanggal 1. Nonaktif selama kuota kosong.
-- Perbaikan: rate limit paket PPPoE dan Hotspot kini upload/download (paket tidak simetris sebelumnya terbalik); Shared User sesuai centang. APK 2.0.28.
-- Perintah WhatsApp Native (tagihan, status, menu) untuk nomor pelanggan terdaftar; nonaktif sampai dinyalakan.
-- Menu baru Stok Barang: barang, masuk/keluar/penyesuaian, riwayat, kategori dan supplier, tanda stok menipis.
-- APK 2.0.27: peta admin menandai pelanggan offline; APK teknisi punya Peta Pelanggan (ODP, garis, Posisi saya).
-- Peta teknisi (web): marker ODP beserta port terpakai, garis ke pelanggan, tombol Posisi saya, dan warna online/offline.
-- Peta Jaringan: warna pelanggan kini mengikuti koneksi saat ini. Hijau online, abu-abu offline (akun aktif tetapi PPPoE putus), merah isolir.
 
 <!-- AUTO-CHANGELOG:END -->
 
