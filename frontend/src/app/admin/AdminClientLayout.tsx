@@ -127,6 +127,12 @@ const menuGroups: MenuGroup[] = [
         requiredPermission: 'invoices.view',
       },
       {
+        titleKey: 'nav.tunggakan',
+        icon: <Clock className="w-4 h-4" />,
+        href: '/admin/invoices/tunggakan',
+        requiredPermission: 'invoices.view',
+      },
+      {
         titleKey: 'nav.payment',
         icon: <CreditCard className="w-4 h-4" />,
         // No group permission: Keuangan needs Pembayaran Manual without the
