@@ -1129,6 +1129,16 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 2 Jan 2027 - Integrasi ACS: WiFi, sinyal, dan status ONT
+
+- **[FIX]** Ganti nama dan password WiFi dari admin dan teknisi kini jalan untuk ONT model TR-181
+- **[FIX]** Daftar WiFi teknisi menampilkan band 2.4/5 GHz dan perangkat terhubung ONT TR-181
+- **[FIX]** Daya pancar (TX) tidak lagi tampil salah, dan kolom SSID tidak lagi bisa berisi password WiFi (GenieACS)
+- **[FIX]** Status online di popup peta sama dengan daftar perangkat
+- **[FIX]** Restart ONT dari pelanggan menemukan perangkat yang sama dengan halaman WiFi
+- **[FIX]** APK admin: pilihan WLAN sesuai modem, mode keamanan tidak berubah bila tidak dipilih, satuan dBm tidak dobel
+- APK 2.0.34
+
 ### 2 Jan 2027 - Prorata pascabayar otomatis
 
 - **[FIX]** Pascabayar kini diprorata secara bawaan. Di web dan APK admin cukup satu saklar **prorata**; pilihan bayar di awal hanya untuk prabayar
@@ -1151,11 +1161,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - Web di HP: halaman yang tidak bisa digeser ke bawah (termasuk tambah pelanggan) sudah diperbaiki.
 - Web di HP: tabel GenieACS dan template hotspot bisa digeser ke samping, popup panjang bisa digulir, tombol simpan di konfigurasi FreeRADIUS tidak terpotong.
-
-### 1 Jan 2027
-
-- APK 2.0.31: tampilan dirapikan di kelima aplikasi. Warna solid tanpa gradien dan efek cahaya, ikon menu lebih lembut, beranda pelanggan lebih mudah dibaca.
-- APK dibangun dengan Flutter 3.50.4.
 
 <!-- AUTO-CHANGELOG:END -->
 
