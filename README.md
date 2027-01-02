@@ -1129,6 +1129,11 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 2 Jan 2027
+
+- Web di HP: halaman yang tidak bisa digeser ke bawah (termasuk tambah pelanggan) sudah diperbaiki.
+- Web di HP: tabel GenieACS dan template hotspot bisa digeser ke samping, popup panjang bisa digulir, tombol simpan di konfigurasi FreeRADIUS tidak terpotong.
+
 ### 1 Jan 2027
 
 - APK 2.0.31: tampilan dirapikan di kelima aplikasi. Warna solid tanpa gradien dan efek cahaya, ikon menu lebih lembut, beranda pelanggan lebih mudah dibaca.
@@ -1164,13 +1169,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 - APK 2.0.27: peta admin menandai pelanggan offline; APK teknisi punya Peta Pelanggan (ODP, garis, Posisi saya).
 - Peta teknisi (web): marker ODP beserta port terpakai, garis ke pelanggan, tombol Posisi saya, dan warna online/offline.
 - Peta Jaringan: warna pelanggan kini mengikuti koneksi saat ini. Hijau online, abu-abu offline (akun aktif tetapi PPPoE putus), merah isolir.
-
-### 28 Des 2026
-
-- Perbaikan WhatsApp bawaan (Baileys): sesi tidak lagi dihapus saat server WhatsApp mengirim error sementara. Sesi hanya dihapus bila perangkat benar-benar dikeluarkan.
-- Perbaikan: sesi hasil scan QR tidak lagi bisa terhapus saat koneksi lambat setelah update.
-- Koneksi yang macet setelah update atau restart kini dicoba lagi sendiri.
-- Folder sesi yang tidak bisa ditulis (dibuat oleh root) otomatis diganti, agar tidak minta scan ulang setiap restart.
 
 <!-- AUTO-CHANGELOG:END -->
 
