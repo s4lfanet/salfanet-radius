@@ -62,13 +62,23 @@ List<FieldSpec> _fields({required bool editing, Map<String, dynamic>? installer}
       visibleIf: (v) => v['subscriptionType'] == 'POSTPAID',
     ),
   if (!editing)
-    const FieldSpec(
+    FieldSpec(
+      'prorateFirstBill',
+      'Prorata tagihan pertama',
+      type: FieldType.toggle,
+      initial: true,
+      helper: 'Tagihan bulanan pertama dihitung sesuai hari pakai. Saat daftar hanya biaya pemasangan. Matikan untuk pelanggan lama yang dipindahkan.',
+      visibleIf: (v) => v['subscriptionType'] == 'POSTPAID',
+    ),
+  if (!editing)
+    FieldSpec(
       'firstInvoice',
       'Tagihan pertama',
       type: FieldType.select,
       initial: 'none',
       required: true,
-      helper: 'Prorata menagih hanya sampai tanggal tagihan. Untuk prabayar, prorata hanya berlaku bagi paket berdurasi 1 bulan; paket lain ditagih penuh. Pascabayar: yang ditagih di awal hanya biaya pemasangan, tagihan layanan pertama dibuat otomatis bulan depan.',
+      helper: 'Prorata menagih hanya sampai tanggal tagihan dan hanya berlaku bagi paket berdurasi 1 bulan; paket lain ditagih penuh.',
+      visibleIf: (v) => v['subscriptionType'] == 'PREPAID',
       options: [('prorate', 'Prorata sampai tanggal tagihan'), ('full', 'Penuh satu periode'), ('none', 'Tidak dibuat')],
     ),
   if (!editing)
@@ -139,6 +149,9 @@ Future<bool> openCreateCustomer(BuildContext context) {
     success: 'Pelanggan ditambahkan.',
     onSubmit: (v) async {
       final hasAccount = v.remove('hasPppoeAccount') != false;
+      // Postpaid has one switch; the server takes it as the kind of first invoice.
+      final prorateFirstBill = v.remove('prorateFirstBill') != false;
+      if (v['subscriptionType'] == 'POSTPAID') v['firstInvoice'] = prorateFirstBill ? 'prorate' : 'full';
       await _api.post(
         '/api/pppoe/users',
         data: {

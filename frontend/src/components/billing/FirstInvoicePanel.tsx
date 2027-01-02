@@ -121,7 +121,9 @@ export default function FirstInvoicePanel({
           <p className="text-sm font-semibold text-foreground" id="prorate-label">Hitung prorata</p>
           <p className="mt-0.5 text-xs text-muted-foreground" id="prorate-help">
             {subscriptionType === 'POSTPAID'
-              ? `Tagih hanya sampai tanggal ${billingDay}, lalu tagihan berikutnya jatuh tempo tiap tanggal ${billingDay}.`
+              ? (prorate
+                ? 'Tagihan bulanan pertama dihitung sesuai hari pakai. Saat daftar hanya biaya pemasangan.'
+                : 'Tagihan bulanan pertama satu bulan penuh. Matikan hanya untuk pelanggan lama yang dipindahkan.')
               : `Bayar hanya sampai tanggal ${billingDay}, lalu perpanjangan berikutnya jatuh tiap tanggal ${billingDay}.`}
           </p>
         </div>

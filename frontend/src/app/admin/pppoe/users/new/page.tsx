@@ -34,7 +34,7 @@ export default function NewPppoeUserPage() {
   const [uploadingIdCard, setUploadingIdCard] = useState(false);
   const [uploadingInstallation, setUploadingInstallation] = useState(false);
   const [hasPppoeAccount, setHasPppoeAccount] = useState(true);
-  const [firstInvoice, setFirstInvoice] = useState<'none' | 'prorate' | 'full'>('none');
+  const [firstInvoice, setFirstInvoice] = useState<'none' | 'prorate' | 'full'>('prorate');
   const [installationFee, setInstallationFee] = useState('');
   const [formWarnings, setFormWarnings] = useState<{ nik: string; phone: string }>({ nik: '', phone: '' });
   const [createPppSecret, setCreatePppSecret] = useState(false);
@@ -474,23 +474,26 @@ export default function NewPppoeUserPage() {
 
               {/* Tagihan Pertama */}
               <div className="space-y-3">
-                <div className="bg-card border border-border rounded-xl p-4 space-y-3">
-                  <p className="text-xs font-semibold text-muted-foreground">Tagihan Pertama</p>
-                  <div role="radiogroup" aria-label="Kapan tagihan pertama dibuat" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <button type="button" role="radio" aria-checked={firstInvoice !== 'none'}
-                      onClick={() => { if (firstInvoice === 'none') setFirstInvoice(formData.subscriptionType === 'PREPAID' ? 'full' : 'prorate'); }}
-                      className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice !== 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
-                      <span className="text-xs font-semibold text-foreground">Bayar di awal</span>
-                      <span className="text-xs text-muted-foreground">Tagihan dibuat saat pelanggan didaftarkan</span>
-                    </button>
-                    <button type="button" role="radio" aria-checked={firstInvoice === 'none'}
-                      onClick={() => setFirstInvoice('none')}
-                      className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice === 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
-                      <span className="text-xs font-semibold text-foreground">Bayar setelah pemakaian</span>
-                      <span className="text-xs text-muted-foreground">Tagihan dibuat otomatis oleh sistem</span>
-                    </button>
+                {/* Postpaid pays nothing for service up front, so only the prorata switch below applies. */}
+                {formData.subscriptionType === 'PREPAID' && (
+                  <div className="bg-card border border-border rounded-xl p-4 space-y-3">
+                    <p className="text-xs font-semibold text-muted-foreground">Tagihan Pertama</p>
+                    <div role="radiogroup" aria-label="Kapan tagihan pertama dibuat" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <button type="button" role="radio" aria-checked={firstInvoice !== 'none'}
+                        onClick={() => { if (firstInvoice === 'none') setFirstInvoice(formData.subscriptionType === 'PREPAID' ? 'full' : 'prorate'); }}
+                        className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice !== 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
+                        <span className="text-xs font-semibold text-foreground">Bayar di awal</span>
+                        <span className="text-xs text-muted-foreground">Tagihan dibuat saat pelanggan didaftarkan</span>
+                      </button>
+                      <button type="button" role="radio" aria-checked={firstInvoice === 'none'}
+                        onClick={() => setFirstInvoice('none')}
+                        className={`flex min-h-11 flex-col items-start gap-0.5 rounded-xl border-2 p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${firstInvoice === 'none' ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/40'}`}>
+                        <span className="text-xs font-semibold text-foreground">Bayar setelah pemakaian</span>
+                        <span className="text-xs text-muted-foreground">Tagihan dibuat otomatis oleh sistem</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )}
                 {feeApplies && (
                   <label className="block space-y-1">
                     <span className="text-xs font-semibold text-muted-foreground">Biaya pemasangan (opsional)</span>

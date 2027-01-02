@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 2 Jan 2027 - Prorata pascabayar otomatis
+
+- **[FIX]** Pascabayar kini diprorata secara bawaan. Di web dan APK admin cukup satu saklar **prorata**; pilihan bayar di awal hanya untuk prabayar
+- **[FIX]** Tagihan manual di bawah harga paket (kabel, biaya lain) tidak lagi menghapus prorata atau menunda tagihan bulanan pertama
+- **[FIX]** Impor massal: pascabayar dengan `prorate` kini diprorata pada tagihan bulanan pertama, tanpa tagihan di muka
+- APK 2.0.33
+
 ## 2 Jan 2027 - APK 2.0.32
 
 - APK 2.0.32: panduan di aplikasi admin diperbarui, termasuk cara pakai prorata.

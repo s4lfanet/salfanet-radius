@@ -1,4 +1,4 @@
-import { firstPostpaidCharge, estimateFirstPostpaidBill } from '@/server/services/billing/first-period-quote';
+import { firstPostpaidCharge, isServiceBill, estimateFirstPostpaidBill } from '@/server/services/billing/first-period-quote';
 import { companyDate } from '@/server/services/billing/invoice-schedule';
 /**
  * First invoice quote tests (prorata for new customers)
@@ -249,6 +249,9 @@ console.log('\n--- First monthly bill of a prorated postpaid customer ---');
   eq(bill('2027-01-28', '2027-03-01', 1), 169_400, '4 days carried to the next bill');
   eq(bill('2027-01-23', '2027-01-10', 10), null, 'due before sign-up: no bill');
   eq(bill('2027-01-10', '2027-02-10', 10), 150_000, 'signed up on the billing day: whole month');
+  eq(isServiceBill({ invoiceType: 'MONTHLY', amount: 25_000 }, 150_000), false, 'a small manual charge is not a service bill');
+  eq(isServiceBill({ invoiceType: 'MONTHLY', amount: 166_500, baseAmount: 150_000 }, 150_000), true, 'a full month is');
+  eq(isServiceBill({ invoiceType: 'MONTHLY', amount: 87_100, notes: 'Prorata 2027-01-23' }, 150_000), true, 'a prorated bill is');
   const e = estimateFirstPostpaidBill({ from: day('2027-01-28'), billingDay: 1, monthlyPrice: 150_000 });
   eq(e && `${formatYMD(companyDate(e.dueDate))} ${e.amount}`, '2027-03-01 169400', 'estimate skips the short month');
 }
