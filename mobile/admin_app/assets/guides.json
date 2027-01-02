@@ -811,6 +811,28 @@
    ]
   },
   {
+   "path": "/admin/invoices/tunggakan",
+   "title": "Daftar Tunggakan",
+   "section": "Keuangan",
+   "summary": "Tagihan belum dibayar, dijumlahkan per pelanggan dan dikelompokkan menurut lama keterlambatan.",
+   "steps": [
+    "Ketuk salah satu kelompok umur, misalnya 31–60 hari, untuk melihat pelanggan di kelompok itu saja.",
+    "Saring per area atau router, atau cari nama, username, dan nomor HP.",
+    "Kirim WA mengirim pengingat tagihan tertua lewat gateway. Manual membuka WhatsApp Anda sendiri dengan pesan yang sudah terisi, dipakai saat gateway terputus.",
+    "Export CSV mengunduh daftar sesuai filter yang aktif."
+   ],
+   "notes": [
+    "Hari keterlambatan dihitung dari tanggal jatuh tempo menurut zona waktu perusahaan.",
+    "WA terakhir adalah pesan terakhir yang berhasil dikirim gateway ke nomor itu, apa pun isinya. Pesan yang dikirim manual tidak tercatat."
+   ],
+   "related": [
+    {
+     "label": "Tagihan",
+     "href": "/admin/invoices"
+    }
+   ]
+  },
+  {
    "path": "/admin/payment-gateway",
    "title": "Payment Gateway",
    "section": "Keuangan",

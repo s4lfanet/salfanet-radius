@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## 2 Jan 2027 - Daftar tunggakan
+
+- **[NEW]** Halaman Tagihan > Daftar Tunggakan: umur piutang per pelanggan, filter area dan router, WA terakhir, kirim pengingat, dan export CSV
+
 ## 2 Jan 2027 - Integrasi ACS: WiFi, sinyal, dan status ONT
 
 - **[FIX]** Ganti nama dan password WiFi dari admin dan teknisi kini jalan untuk ONT model TR-181
