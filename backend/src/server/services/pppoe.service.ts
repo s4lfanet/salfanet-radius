@@ -17,7 +17,7 @@ import { generateInvoiceNumber } from '@/server/services/billing/invoice.service
 import { randomBytes } from 'crypto';
 import type { NextRequest } from 'next/server';
 import type { Session } from 'next-auth';
-import { isolirDateAfterPayment } from '@/server/services/billing/invoice-schedule';
+import { endOfCompanyDay, isolirDateAfterPayment } from '@/server/services/billing/invoice-schedule';
 import { quoteSignup, formatYMD } from '@/server/services/billing/first-period-quote';
 import { defaultPostpaidIsolirMode, isIsolirMode } from '@/server/services/billing/postpaid-isolir.service';
 
@@ -453,6 +453,7 @@ export async function createPppoeUser(
 
   const user = await prisma.pppoeUser.create({
     data: {
+      ...(quoteType === 'POSTPAID' && firstPeriod.prorated && { firstBillFrom: endOfCompanyDay(firstPeriod.activationDate) }),
       id: crypto.randomUUID(),
       username,
       customerId,

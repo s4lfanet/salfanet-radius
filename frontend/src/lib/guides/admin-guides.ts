@@ -262,7 +262,8 @@ export const GUIDES: PageGuide[] = [
       'Daftar tepat di tanggal tagihan: dihitung satu bulan penuh, tanpa prorata.',
       'Sisa hari kurang dari 7: sisa hari ditambah satu bulan penuh. Contoh: paket Rp 150.000, daftar 28 Januari, tanggal tagihan 1. Sisa 4 hari (Rp 19.400) ditambah Rp 150.000 menjadi Rp 169.400, masa aktif sampai 1 Maret.',
       'Prorata prabayar hanya untuk paket berdurasi 1 bulan. Paket harian, jam, atau lebih dari 1 bulan ditagih penuh. Bila Tanggal Expired diisi manual, tagihan pertama juga satu paket penuh.',
-      'Pada pascabayar, Hitung prorata hanya mengatur masa aktif. Tagihan layanan tidak dibuat saat pendaftaran, dan tagihan bulanan otomatis (dibuat tanggal 1) memakai harga paket penuh, bukan prorata. Contoh: daftar 10 Januari dengan tanggal tagihan 1, tagihan 1 Februari tetap satu bulan penuh. Dengan tanggal tagihan 20, tagihan penuh pertama jatuh tempo 20 Februari.',
+      'Pascabayar dengan Hitung prorata menyala: tagihan layanan tidak dibuat saat pendaftaran, dan tagihan bulanan pertama (dibuat otomatis tanggal 1) hanya sebesar prorata. Contoh: paket Rp 150.000, daftar 23 Januari, tanggal tagihan 10, tagihan 1 Februari sebesar Rp 87.100 jatuh tempo 10 Februari. Bulan berikutnya penuh.',
+      'Bila tanggal tagihan pertama jatuh sebelum tanggal 1 berikutnya, tagihan pertama berisi prorata ditambah satu bulan penuh. Contoh: daftar 10 Januari, tanggal tagihan 20, tagihan jatuh tempo 20 Februari sebesar Rp 48.400 + Rp 150.000. Hitung prorata mati: tagihan pertama satu bulan penuh. Pada Tambah Pelanggan, saklar prorata ada di pilihan Bayar di awal.',
       'Tanggal tagihan di form ini 1 sampai 28.',
     ],
     related: [
@@ -356,7 +357,7 @@ export const GUIDES: PageGuide[] = [
     steps: [
       'Hubungi calon pelanggan dan cek lokasinya di peta.',
       'Klik Terima Pendaftaran: tentukan biaya instalasi (boleh 0 atau kosong), sistem membuat akun PPPoE. Pelanggan pascabayar hanya ditagih biaya instalasi; tanpa biaya itu tidak ada tagihan awal dan tagihan layanan pertama dibuat otomatis bulan depan. Tagihan awal dan link bayar tidak dikirim ke pelanggan; info akun dikirim setelah tagihan itu lunas, atau langsung bila tidak ada tagihan. Setelah disetujui, username dan password tampil di layar untuk Anda simpan.',
-      'Nyalakan atau matikan Hitung prorata untuk tagihan pertama. Menyala: pelanggan hanya ditagih sampai tanggal tagihan, sebanding dengan jumlah hari yang tersisa, dan masa aktifnya berakhir di tanggal itu. Mati: ditagih satu paket penuh. Untuk pascabayar, pilihan ini menentukan masa aktif; yang ditagih di awal hanya biaya instalasi. Rincian jumlah tampil sebelum disetujui.',
+      'Nyalakan atau matikan Hitung prorata untuk tagihan pertama. Menyala: pelanggan hanya ditagih sampai tanggal tagihan, sebanding dengan jumlah hari yang tersisa, dan masa aktifnya berakhir di tanggal itu. Mati: ditagih satu paket penuh. Untuk pascabayar, yang ditagih di awal hanya biaya instalasi, dan tagihan bulanan pertama nanti diprorata. Rincian jumlah tampil sebelum disetujui.',
       'Pascabayar menyala secara bawaan. Prabayar mati secara bawaan, dan prorata prabayar hanya untuk paket berdurasi 1 bulan: pilih Tanggal perpanjangan tetap, dan pelanggan memperpanjang di tanggal itu setiap bulan.',
       'Bila sisa hari sebelum tanggal tagihan kurang dari 7, tagihan pertama sekaligus mencakup satu bulan berikutnya, supaya pelanggan tidak menerima tagihan kecil lalu tagihan penuh beberapa hari kemudian.',
       'Setelah teknisi memasang, klik Tandai Sudah Terpasang. Invoice instalasi dibuat dan dikirim.',

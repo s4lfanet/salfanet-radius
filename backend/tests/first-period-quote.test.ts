@@ -1,3 +1,5 @@
+import { firstPostpaidCharge, estimateFirstPostpaidBill } from '@/server/services/billing/first-period-quote';
+import { companyDate } from '@/server/services/billing/invoice-schedule';
 /**
  * First invoice quote tests (prorata for new customers)
  *
@@ -233,6 +235,24 @@ function run() {
   billingDayInput();
   backdatedSignup();
   billBeforeSignup();
+
+console.log('\n--- First monthly bill of a prorated postpaid customer ---');
+{
+  const day = (ymd: string) => new Date(`${ymd}T12:00:00+07:00`);
+  const bill = (from: string, due: string, billingDay: number) =>
+    firstPostpaidCharge({ from: day(from), dueDate: day(due), billingDay, monthlyPrice: 150_000 })?.amount ?? null;
+  eq(bill('2027-01-23', '2027-02-10', 10), 87_100, '23 Jan, due 10 Feb: 18 of 31 days');
+  eq(bill('2027-01-10', '2027-02-01', 1), 106_500, '10 Jan, due 1 Feb: 22 of 31 days');
+  eq(bill('2027-01-10', '2027-02-20', 20), 198_400, 'due a cycle later adds one month');
+  eq(bill('2027-01-10', '2027-04-20', 20), 198_400, 'never more than one month added');
+  eq(bill('2027-01-28', '2027-02-01', 1), null, '4 days: no bill this month');
+  eq(bill('2027-01-28', '2027-03-01', 1), 169_400, '4 days carried to the next bill');
+  eq(bill('2027-01-23', '2027-01-10', 10), null, 'due before sign-up: no bill');
+  eq(bill('2027-01-10', '2027-02-10', 10), 150_000, 'signed up on the billing day: whole month');
+  const e = estimateFirstPostpaidBill({ from: day('2027-01-28'), billingDay: 1, monthlyPrice: 150_000 });
+  eq(e && `${formatYMD(companyDate(e.dueDate))} ${e.amount}`, '2027-03-01 169400', 'estimate skips the short month');
+}
+
 
   console.log(`\n${passed} passed, ${failed} failed`);
   // lib/timezone starts a database lookup that would keep the process open.
