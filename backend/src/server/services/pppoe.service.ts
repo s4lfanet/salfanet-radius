@@ -747,13 +747,29 @@ export async function approvePppoeUser(
     throw Object.assign(new Error('User is not pending approval'), { code: 'INVALID_STATE' });
   }
 
+  // A technician's sign-up is not billed until it is approved, so service counts from now. POSTPAID
+  // is prorated like the other sign-up paths: the expiry here, the amount on the first monthly bill.
+  const approvedAt = new Date();
+  const firstPeriod = user.subscriptionType === 'POSTPAID' && user.profile
+    ? quoteSignup({
+      subscriptionType: 'POSTPAID',
+      prorate: true,
+      activation: approvedAt,
+      billingDay: user.billingDay,
+      price: user.profile.price,
+      validity: user.profile,
+    })
+    : null;
+  if (firstPeriod) user.expiredAt = firstPeriod.expiredAt;
+
   await prisma.pppoeUser.update({
     where: { id: userId },
     data: {
       status: 'active',
       approvalStatus: 'approved',
       approvedBy: adminId,
-      approvedAt: new Date(),
+      approvedAt,
+      ...(firstPeriod && { firstBillFrom: approvedAt, expiredAt: firstPeriod.expiredAt }),
     },
   });
 

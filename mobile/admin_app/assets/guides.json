@@ -321,7 +321,7 @@
     "PRORATA sisa kurang dari 7 hari: tidak dibuat tagihan kecil, jumlahnya digabung ke tagihan berikutnya. Contoh daftar 28 Januari, tanggal tagihan 1: tidak ada tagihan 1 Februari; tagihan 1 Maret Rp 169.400 (Rp 19.400 ditambah Rp 150.000).",
     "PRORATA, rumus: harga paket setelah diskon x sisa hari sampai tanggal tagihan / jumlah hari dari tanggal tagihan sebelumnya sampai berikutnya, dibulatkan ke atas per Rp 100, tidak melebihi harga paket. Daftar tepat di tanggal tagihan berarti satu bulan penuh. PPN dihitung di atasnya. Add-on dan biaya pemasangan tidak diprorata.",
     "PRORATA prabayar: ditagih saat mendaftar, hanya untuk paket berdurasi 1 bulan. Paket harian, jam, atau lebih dari 1 bulan, atau Tanggal Expired yang diisi manual, ditagih satu paket penuh. Sisa kurang dari 7 hari ditambah 1 bulan penuh pada tagihan yang sama.",
-    "PRORATA pascabayar berlaku untuk pelanggan yang didaftarkan lewat Tambah Pelanggan atau Pendaftaran Online setelah pembaruan 2 Januari 2027. Pelanggan lama, tagihan yang sudah terbit, dan pendaftaran oleh teknisi (Approval Teknisi) tetap satu bulan penuh. Impor massal berbeda: tagihan pertama langsung dibuat saat impor, tanpa hitungan diskon dan PPN."
+    "PRORATA pascabayar berlaku untuk pelanggan yang didaftarkan lewat Tambah Pelanggan atau Pendaftaran Online, dan pendaftaran teknisi yang disetujui, setelah pembaruan 2 Januari 2027. Pendaftaran teknisi dihitung sejak tanggal disetujui. Pelanggan lama dan tagihan yang sudah terbit tidak berubah. Impor massal berbeda: tagihan pertama langsung dibuat saat impor, tanpa hitungan diskon dan PPN."
    ],
    "related": [
     {
@@ -453,7 +453,7 @@
     "Klik Setujui untuk mengaktifkan akun, atau Tolak dengan alasan yang jelas agar teknisi bisa memperbaiki."
    ],
    "notes": [
-    "Pelanggan yang didaftarkan teknisi belum diprorata: tagihan bulanan pertamanya satu bulan penuh."
+    "Pascabayar otomatis diprorata sejak tanggal disetujui: tagihan bulanan pertama hanya sesuai hari pakai. Contoh: paket Rp 150.000, disetujui 23 Januari, tanggal tagihan 10, tagihan 1 Februari Rp 87.100."
    ],
    "related": [
     {
