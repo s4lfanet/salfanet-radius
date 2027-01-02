@@ -1129,6 +1129,13 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 <!-- AUTO-CHANGELOG:START -->
 
+### 2 Jan 2027 - Prorata pascabayar otomatis
+
+- **[FIX]** Pascabayar kini diprorata secara bawaan. Di web dan APK admin cukup satu saklar **prorata**; pilihan bayar di awal hanya untuk prabayar
+- **[FIX]** Tagihan manual di bawah harga paket (kabel, biaya lain) tidak lagi menghapus prorata atau menunda tagihan bulanan pertama
+- **[FIX]** Impor massal: pascabayar dengan `prorate` kini diprorata pada tagihan bulanan pertama, tanpa tagihan di muka
+- APK 2.0.33
+
 ### 2 Jan 2027 - APK 2.0.32
 
 - APK 2.0.32: panduan di aplikasi admin diperbarui, termasuk cara pakai prorata.
@@ -1149,10 +1156,6 @@ Bagian ini otomatis sinkron dari `CHANGELOG.md` saat file changelog berubah di G
 
 - APK 2.0.31: tampilan dirapikan di kelima aplikasi. Warna solid tanpa gradien dan efek cahaya, ikon menu lebih lembut, beranda pelanggan lebih mudah dibaca.
 - APK dibangun dengan Flutter 3.50.4.
-
-### 31 Des 2026
-
-- APK pelanggan dan agen 2.0.30: banner promo dipindah ke bawah kartu paket (pelanggan) dan kartu saldo (agen).
 
 <!-- AUTO-CHANGELOG:END -->
 
